@@ -1,3 +1,3 @@
-PASS rear: red span 83x60; 3052 pixels; rear; 1/1 in original bounds
-PASS side: red span 57x66; 2173 pixels; side-sway-00; 18/29 in original bounds
-PASS front: red span 70x54; 1507 pixels; front; 1/1 in original bounds
+PASS rear: red span 83x60; 3054 pixels; rear; 1/1 in original bounds
+PASS side: red span 57x66; 2195 pixels; side-sway-01; 15/29 in original bounds
+PASS front: red span 70x54; 1623 pixels; front; 1/1 in original bounds

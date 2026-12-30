@@ -17,8 +17,8 @@ for name,body in re.findall(r'uint16_t (\w+)\[4096\].*?\{(.*?)\};',src,re.S):
     assert len(raw)==8192, name
     assets[name]=hashlib.sha256(raw).hexdigest()
 for name,expected in {
- 'day_alice_face':'56aaf8df00362738f051cd92d90c88058b79767024164a5ded98ce85e5ba69b9',
- 'day_alice_blink':'4349e59cae42fcce0621891f4ce7e86b1142e0d62c1ec7d6948c3b7a85562b98',
+ 'day_alice_face':'29582e20dc44abfafd51d666ea9c22f997148aa5b20a91e7d3c9229d65e393fa',
+ 'day_alice_blink':'ca7d84818c68a0b500a35f405d9a9647065bf9340396baaf1bb24fe56bb84e83',
  'day_bat_wood':'c6e46192014c6b1d3e8eb22ad56ebdd280b804aef9b2ac7c44a300a9e4f25a10',
  'day_bat_metal':'056f1cdd1be528ad35dc1bb06917f2ac9c430172fff9aeaaea3fe015fc354ab5',
 }.items():

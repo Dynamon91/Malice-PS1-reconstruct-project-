@@ -169,6 +169,7 @@ PASS C revised rear silhouette and Bat in normal zoom
 PASS C side orbit preserves pose and gameplay state
 PASS C full idle side sway cycle preserves camera and gameplay state
 PASS C face UV under front orbit
+PASS C open and closed face phases captured at fixed zoom and position
 PASS C Bat swing preserves logical attack and position
 PASS C daylight return restores old forest atlas
 PASS C selector 6/1/15 opens eclipse sequence
@@ -307,4 +308,4 @@ PASS C return to observed area-13 selector, no inferred original cause
 PASS C selector replay restores escort opening and all local state
 PASS C local escort reset restores opening
 PASS C escort study returns to original A forest
-Lightrec RAM usage: IR 435 KiB, CODE 2036 KiB, MIPS 391 KiB, TOTAL 5568 KiB, avg. IPI 5.206399
+Lightrec RAM usage: IR 435 KiB, CODE 2036 KiB, MIPS 391 KiB, TOTAL 5568 KiB, avg. IPI 5.206411

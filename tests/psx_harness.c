@@ -525,6 +525,17 @@ int main(int argc,char**argv){
 
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(32);keys=0;TICKS(2);
  assert(t->yaw==2048&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-front.ppm");printf("PASS C face UV under front orbit\n");
+ // g_trace.frames increments after drawing; capture both existing expression
+ // phases by ordinary idle updates, away from phase boundaries.
+ int gotopen=0,gotblink=0;
+ for(int i=0;i<120&&(!gotopen||!gotblink);i++){
+  TICKS(1);assert(t->yaw==2048&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);
+  unsigned phase=(t->frames+114)%115;
+  if(!gotopen&&phase>=20&&phase<=80){shot("build/day-model-face-open.ppm");gotopen=1;}
+  if(!gotblink&&phase>=111&&phase<=113){shot("build/day-model-face-blink.ppm");gotblink=1;}
+ }
+ assert(gotopen&&gotblink);printf("PASS C open and closed face phases captured at fixed zoom and position\n");
+
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_Y;TICKS(6);keys=0;TICKS(2);shot("build/day-model-swing.ppm");
  assert(t->dayslashes==1&&t->daykeys==0&&t->x==mx&&t->z==mz&&!t->overflow);printf("PASS C Bat swing preserves logical attack and position\n");
 
