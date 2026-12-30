@@ -39,7 +39,7 @@ static void poll(void){}
 static int16_t input(unsigned port,unsigned device,unsigned index,unsigned id){if(port||device!=RETRO_DEVICE_JOYPAD||index)return 0;if(id==RETRO_DEVICE_ID_JOYPAD_MASK)return keys;return !!(keys&(1u<<id));}
 static void shot(const char*path){FILE*f=fopen(path,"wb");assert(f&&W&&H);fprintf(f,"P6\n%u %u\n255\n",W,H);fwrite(rgb,1,W*H*3,f);fclose(f);}
 #define LOAD(name,ret,args) ret (*name)args=dlsym(h,#name);assert(name)
-typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower,dayexitseen,dayexitentered,dayexitland,dayhp,daydamage,dayinvuln,dayfoehp,dayfoehits,dayfoestate,dayfoephase;} Trace;
+typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower,dayexitseen,dayexitentered,dayexitland,dayhp,daydamage,dayinvuln,dayfoehp,dayfoehits,dayfoestate,dayfoephase,moonphase,moontick,moonzone,moonreached,moonwalls,moonlands;} Trace;
 int main(int argc,char**argv){
  assert(argc>=4);void*h=dlopen(argv[1],RTLD_NOW);if(!h){fprintf(stderr,"%s\n",dlerror());return 2;}
  LOAD(retro_set_environment,void,(retro_environment_t));LOAD(retro_set_video_refresh,void,(retro_video_refresh_t));LOAD(retro_set_audio_sample,void,(retro_audio_sample_t));LOAD(retro_set_audio_sample_batch,void,(retro_audio_sample_batch_t));LOAD(retro_set_input_poll,void,(retro_input_poll_t));LOAD(retro_set_input_state,void,(retro_input_state_t));LOAD(retro_init,void,(void));LOAD(retro_deinit,void,(void));LOAD(retro_load_game,bool,(const struct retro_game_info*));LOAD(retro_unload_game,void,(void));LOAD(retro_run,void,(void));LOAD(retro_get_memory_data,void*,(unsigned));LOAD(retro_get_memory_size,size_t,(unsigned));LOAD(retro_get_system_info,void,(struct retro_system_info*));
@@ -523,5 +523,31 @@ int main(int argc,char**argv){
 
  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT)|(1u<<RETRO_DEVICE_ID_JOYPAD_START);TICKS(2);keys=0;TICKS(3);assert(t->menustate==1);
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_X;TICKS(2);keys=0;TICKS(3);assert(t->scene==1&&!t->menustate);shot("build/day-return-a.ppm");printf("PASS C daylight return restores old forest atlas\n");
+ // C 6/1/15 genuine selector, independent eclipse and first corridor.
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT)|(1u<<RETRO_DEVICE_ID_JOYPAD_START);TICKS(2);keys=0;TICKS(3);assert(t->menustate==1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(2);assert(t->menustate==2&&t->menusub==6&&t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(1);keys=0;TICKS(1);
+ while(t->menuarea!=15){keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(1);keys=0;TICKS(1);}
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(1);keys=0;TICKS(2);shot("build/moon-selector.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);
+ assert(t->scene==4&&!t->menustate&&t->moonphase==1&&t->dayhp==5);printf("PASS C selector 6/1/15 opens eclipse sequence\n");
+ #define WAIT_MOON(v) do {unsigned left=8000;while(t->moontick<(v)&&left--)retro_run();assert(t->moontick>=(v));} while(0)
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;WAIT_MOON(170);TICKS(2);assert(t->moonphase==1&&t->x==0&&t->z==0);shot("build/moon-clouds.ppm");printf("PASS C moving clouds and input freeze during eclipse\n");
+ keys=0;WAIT_MOON(425);TICKS(2);assert(t->moonphase==2);shot("build/moon-separated.ppm");printf("PASS C native moon and spiral sun separate\n");
+ WAIT_MOON(645);TICKS(2);assert(t->moonphase==3);shot("build/moon-aligned.ppm");printf("PASS C celestial alignment and illuminated face\n");
+ WAIT_MOON(780);TICKS(2);assert(t->moonphase==4);shot("build/moon-fade.ppm");
+ WAIT_MOON(950);TICKS(2);assert(t->moonphase==5&&t->polys==0&&t->x==0&&t->z==0);shot("build/moon-black.ppm");printf("PASS C fade to observed black interval\n");
+ WAIT_MOON(1320);TICKS(3);assert(t->moonphase==0&&t->scene==4&&t->dayhp==5&&t->x==0&&t->z==0);shot("build/moon-corridor.ppm");printf("PASS C cutaway returns to playable first stone corridor\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(3);assert(t->x==190&&t->moonwalls>0);shot("build/moon-wall.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(19);keys=0;TICKS(2);assert(t->x==0);printf("PASS C corridor wall collision and recovery\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(70);keys=0;TICKS(2);assert(t->z==700&&t->moonzone==0);shot("build/moon-turn.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(25);keys=0;TICKS(2);assert(t->x==-250&&t->z==700&&t->moonzone==1&&t->yaw==3072);shot("build/moon-bend.ppm");printf("PASS C traversable local corridor bend and camera turn\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(90);keys=0;TICKS(3);assert(t->x==-1150&&t->moonreached&&t->moonzone==2);shot("build/moon-room.ppm");printf("PASS C first lit stone chamber reached under normal input\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(7);assert(t->y<0);shot("build/moon-jump.ppm");TICKS(27);assert(!t->y&&t->moonlands==1);printf("PASS C local corridor jump and landing\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(50);keys=0;TICKS(3);assert(t->x==-1420&&t->scene==4&&!t->overflow);shot("build/moon-limit.ppm");printf("PASS C room boundary with no invented further destination\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);assert(t->moonphase==1&&!t->moonreached&&!t->moonwalls&&!t->moonlands&&t->x==0&&t->z==0);printf("PASS C local reset restarts eclipse\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT)|(1u<<RETRO_DEVICE_ID_JOYPAD_START);TICKS(2);keys=0;TICKS(3);assert(t->menustate==1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_X;TICKS(2);keys=0;TICKS(3);assert(t->scene==1&&!t->menustate&&!t->overflow);shot("build/moon-return-a.ppm");printf("PASS C return from corridor restores previous study\n");
+
  retro_unload_game();retro_deinit();return 0;
 }

@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.24
+# Malice PS1 — native reconstruction study v0.25
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/5 meadow combat and health
+## Milestone: C 6/1/15 eclipse and first passage
+
+Native moving clouds, eclipsing sun and stone face, timed blackout; independently modeled green/gold tiled passage, relief trim, chain and first chamber. Camera, collisions, jump, restart and return to title verified. Geometry, timing and illumination remain approximate. 114 controller checks per format; see docs/moon-c615.md.
+
+## Previous work: C 6/1/5 meadow combat and health
 
 Local independently modeled orange/pale club-carrying opponent, timed attack, damage immunity, red feedback, two provisional hits and fragments. Dynamic C-only 0–5/5 gauge; Square forward and Circle nearby. Exact AI/damage timing and original Game Over remain unknown. 101 controller checks per format; three dynamic HUD glyphs visually verified. See docs/day-combat-c615.md.
 
