@@ -4,19 +4,25 @@
 #include "fire_textures.h"
 static uint16_t fire_page,fire_ring_page;
 static unsigned fire_mask,fire_flash,fire_last,fire_ring_seen,fire_room_seen,fire_shelf_seen,fire_lands,fire_walls,fire_damage_seen;
-enum {FIRE_END=2080,FIRE_GEMS=4};
-static const short fire_gx[]={-180,0,180,165},fire_gz[]={680,900,1180,1660},fire_gy[]={-75,-78,-95,-155};
-static int fire_halfwidth(int z){return z<620?330:z<1100?410:470;}
+static unsigned fire_late_seen,fire_late_damage,fire_puff,fire_zero_moves,fire_zero_jumps,fire_leaf_seen,fire_late_shelf,fire_late_ring;
+enum {FIRE_END=3880,FIRE_GEMS=8};
+static const short fire_gx[]={-180,0,180,165,160,0,-200,0},fire_gz[]={680,900,1180,1660,2280,2780,3200,3550},fire_gy[]={-75,-78,-95,-155,-70,-75,-150,-75};
+static int fire_halfwidth(int z){return z<620?330:z<1100?410:z<2080?470:z<2900?560:520;}
 static int fire_height(int x,int z){
  if(z< -240||z>FIRE_END||abs_i(x)>fire_halfwidth(z))return 9999;
  if(x>=60&&x<=270&&z>=1510&&z<=1790)return -85;
  if(x<-100&&x>=-285&&z>=250&&z<=410)return -45;
+ // Large local violet formation has a walk-blocking raised top.
+ if(x>=-420&&x<=-180&&z>=2380&&z<=2620)return -110;
+ // Triangular violet shelf study: conservative inner rectangular collision.
+ if(x>=-300&&x<=-105&&z>=3090&&z<=3310)return -80;
  return 0;
 }
 static void fire_reset(void){
  player=(Pos){0,0,0};grounded=1;vy=0;yaw=0;alice_heading=0;alice_motion=0;steps=0;closeup=0;
  jump_age=peak=0;day_slash_timer=day_quake_timer=day_hurt_timer=day_riding=0;day_hp=5;day_damage=day_invuln=0;
  fire_mask=fire_flash=fire_last=fire_ring_seen=fire_room_seen=fire_shelf_seen=fire_lands=fire_walls=fire_damage_seen=0;
+ fire_late_seen=fire_late_damage=fire_puff=fire_zero_moves=fire_zero_jumps=fire_leaf_seen=fire_late_shelf=fire_late_ring=0;
 }
 static void fire_load(void){
  RECT r={768,256,128,64},q={896,256,64,64};
@@ -26,20 +32,20 @@ static void fire_load(void){
 }
 static void fire_step(unsigned keys,unsigned pressed){
  if(pressed&PAD_START){fire_reset();return;}
- if(fire_flash)fire_flash--;if(day_hurt_timer)day_hurt_timer--;if(day_invuln)day_invuln--;
+ if(fire_flash)fire_flash--;if(fire_puff)fire_puff--;if(day_hurt_timer)day_hurt_timer--;if(day_invuln)day_invuln--;
  if(pressed&PAD_SELECT)closeup^=1;
  if(keys&PAD_L1)yaw=(yaw-32)&4095;if(keys&PAD_R1)yaw=(yaw+32)&4095;
  int dx=!!(keys&PAD_RIGHT)-!!(keys&PAD_LEFT),dz=!!(keys&PAD_UP)-!!(keys&PAD_DOWN);
- if((pressed&PAD_CROSS)&&grounded){grounded=0;vy=-21;jump_age=0;g_trace.jumps++;}
+ if((pressed&PAD_CROSS)&&grounded){grounded=0;vy=-21;jump_age=0;g_trace.jumps++;if(!day_hp)fire_zero_jumps++;}
  int nx=player.x+mul(icos(yaw),dx*10)+mul(isin(yaw),dz*10),nz=player.z-mul(isin(yaw),dx*10)+mul(icos(yaw),dz*10);
  int h=fire_height(nx,nz);
  if(h!=9999&&((grounded&&abs_i(h-player.y)<=7)||(!grounded&&player.y<=h+1))){
-  player.x=nx;player.z=nz;if(grounded)player.y=h;
+  if(!day_hp&&(nx!=player.x||nz!=player.z))fire_zero_moves++;player.x=nx;player.z=nz;if(grounded)player.y=h;
  }else if(dx||dz){fire_walls++;g_trace.collisions++;}
  alice_motion=!!(dx||dz);if(alice_motion){steps++;int a=dz>0?(dx>0?512:dx<0?3584:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(a+yaw)&4095;}
  if(!grounded){player.y+=vy;vy+=2;jump_age++;if(-player.y>peak)peak=-player.y;
   h=fire_height(player.x,player.z);
-  if(player.y>=h&&vy>0){player.y=h;vy=0;grounded=1;fire_lands++;g_trace.landings++;if(h==-85)fire_shelf_seen=1;}
+  if(player.y>=h&&vy>0){player.y=h;vy=0;grounded=1;fire_lands++;g_trace.landings++;if(h==-85)fire_shelf_seen=1;if(h==-80)fire_late_shelf=1;}
  }
  if(player.z>=360&&player.z<=600&&abs_i(player.x)<165)fire_ring_seen=1;
  if(player.z>1160)fire_room_seen=1;
@@ -48,6 +54,18 @@ static void fire_step(unsigned keys,unsigned pressed){
  if(!fire_damage_seen&&grounded&&player.z>=1280&&player.z<=1460&&abs_i(player.x)<130){
   day_hp--;day_damage++;fire_damage_seen=1;day_hurt_timer=25;day_invuln=55;
  }
+ if(player.z>2080)fire_late_seen=1;
+ // C 1186–1188 shows 3/5 and pale puff; C 1192 and subsequent motion show 0/5.
+ // Local triggers are estimates, gated by prior state and never repeat.
+ if(fire_damage_seen&&!(fire_late_damage&1)&&day_hp==4&&grounded&&player.z>=2180&&player.z<=2320&&abs_i(player.x-160)<130){
+  day_hp--;day_damage++;fire_late_damage|=1;fire_puff=35;day_hurt_timer=20;day_invuln=36;
+ }
+ if((fire_late_damage&1)&&!(fire_late_damage&2)&&day_hp==3&&!day_invuln&&grounded&&player.z>=2460&&player.z<=2640&&abs_i(player.x)<160){
+  day_hp=0;day_damage+=3;fire_late_damage|=2;day_hurt_timer=20;day_invuln=36;
+ }
+ // No terminal transition here: C visibly retains movement at 0/5.
+ if(abs_i(player.x-335)<230&&abs_i(player.z-2810)<170)fire_leaf_seen=1;
+ if(player.z>=3400&&player.z<=3750&&abs_i(player.x)<280)fire_late_ring=1;
  for(int i=0;i<FIRE_GEMS;i++)if(!(fire_mask&(1u<<i))){
   int gx=player.x-fire_gx[i],gz=player.z-fire_gz[i];
   if(gx*gx+gz*gz<68*68&&abs_i(player.y-45-fire_gy[i])<76){fire_mask|=1u<<i;fire_last=i;fire_flash=24;}
@@ -61,6 +79,15 @@ static unsigned fire_light(int x,int z,int y,int wall){
  r+=q;g+=q*4/5;b+=q/4;
  dx=x+150;dz=z-1450;q=clamp(170-(dx*dx+dz*dz)/1500,0,170);
  r+=q;g-=q/6;b+=q*3/4;
+ if(z>=2080){
+  int u=x+220,v=z-2850,red=clamp(170-(u*u+v*v)/1600,0,170);
+  u=x-320;v=z-3440;int gold=clamp(175-(u*u+v*v)/1150,0,175);
+  r=clamp(88+red+gold,0,255);g=clamp(68-red/3+gold,0,255);b=clamp(46+red*2/3+gold/4,0,255);
+  if(!wall){int a=x+110,v=z-2450,d=clamp(70-(a*a+v*v)/1250,0,70);
+   a=x-210;v=z-2920;d+=clamp(62-(a*a+v*v)/1100,0,62);
+   r=clamp(r-d,18,255);g=clamp(g-d,10,255);b=clamp(b-d/2,10,255);}
+
+ }
  if(wall){r+=16;g+=10;int a=clamp(190+y/3,32,190);r=r*a/160;g=g*a/160;b=b*a/160;}
  return (clamp(r,0,255)<<16)|(clamp(g,0,255)<<8)|clamp(b,0,255);
 }
@@ -93,29 +120,66 @@ static void fire_hanging(int x,int z){
  for(int i=0;i<8;i++){int y=-710+i*65,xx=x+mul(18,isin(i*550));moon_polyball(xx,y,z,20-i,0x151514,0x222020);
   if(i<7)box(xx,y,z,5,75,5,0x171811);}
 }
+static void fire_ring_draw(int x,int z,int rx,int rz){
+ uint16_t old=tpage;tpage=fire_ring_page;texture_tint=0xf6a88a;texture_shade=128;
+ Pos ct={x,-3,z};
+ for(int i=0;i<16;i++){int a=i*256,b=(i+1)*256;Pos p={x+mul(rx,icos(a)),-3,z+mul(rz,isin(a))},q={x+mul(rx,icos(b)),-3,z+mul(rz,isin(b))};ttri(ct,p,q,32,32,32+mul(31,icos(a)),32+mul(31,isin(a)),32+mul(31,icos(b)),32+mul(31,isin(b)));}
+ texture_tint=0;tpage=old;
+}
+static void fire_leaf_draw(void){
+ // C1202–1204 green faceted leaf-like form; identity/behavior unknown.
+ int x=335,z=2810,y=-22;
+ for(int i=0;i<6;i++){int a=i*683+mul(45,isin(g_trace.frames*27+i*340)),dx=mul(125,icos(a)),dz=mul(125,isin(a));
+ Pos p={x,y-35,z},mid={x+dx/2,y-117-(i%2)*35,z+dz/2},tip={x+dx,y-58,z+dz},l={mid.x+mul(29,isin(a)),mid.y+3,mid.z-mul(29,icos(a))},rr={mid.x-mul(29,isin(a)),mid.y+3,mid.z+mul(29,icos(a))};
+ tri(p,l,mid,0x54d91f);tri(p,mid,rr,0x176c13);tri(l,tip,mid,0x1ca20c);tri(mid,tip,rr,0x123e0b);
+ }
+}
+static void fire_puff_draw(void){
+ if(!fire_puff)return;
+ int t=35-fire_puff,y=-60-t*4;
+ for(int i=0;i<6;i++){int a=i*683+t*34,r=8+t/2;moon_polyball(162+mul(r,icos(a)),y-i*11,2200+mul(r,isin(a)),17+t/3,0xaab5a1,0x6a7462);}
+}
+static void fire_late_shapes(void){
+ if(coarse_visible(-300,2500,250)){
+  fire_growth(-300,2500,-110,150,155);
+  fire_growth(-365,2430,-175,100,85);
+  fire_growth(-275,2570,-165,105,85);
+ }
+ if(coarse_visible(220,2800,160))fire_growth(220,2770,-55,94,83);
+ if(coarse_visible(-290,2910,160))fire_growth(-290,2910,-62,100,90);
+ fire_leaf_draw();
+ // Local triangular ledge at C1225, raised center is used for collision.
+ if(coarse_visible(-200,3200,230)){
+  Pos a={-360,-80,3090},b={-45,-80,3090},c={-70,-80,3325},d={-330,-80,3325},p={-190,70,3210};
+  texture_shade=135;fire_quad(a,b,d,c,2);
+  texture_shade=95;ttri(a,b,p,64,0,95,0,80,63);ttri(b,c,p,64,0,95,0,80,63);ttri(c,d,p,64,0,95,0,80,63);ttri(d,a,p,64,0,95,0,80,63);texture_shade=128;
+ }
+ if(coarse_visible(0,3550,420)){
+  fire_ring_draw(0,3550,360,285);fire_growth(-350,3520,-38,92,80);fire_growth(210,3690,-78,83,105);
+  fire_hanging(60,3690);fire_hanging(-310,3400);
+ }
+ fire_puff_draw();
+}
 static void fire_render(void){
  setRGB0(&db[active].draw,3,1,6);tpage=fire_page;ground_pass=1;
- for(int z=-240;z<FIRE_END;){int zz=clamp(z+110,-240,FIRE_END);if(z<620&&zz>620)zz=620;if(z<1100&&zz>1100)zz=1100;
+ for(int z=-240;z<FIRE_END;){int zz=clamp(z+110,-240,FIRE_END);if(z<620&&zz>620)zz=620;if(z<1100&&zz>1100)zz=1100;if(z<2080&&zz>2080)zz=2080;if(z<2900&&zz>2900)zz=2900;
   int w=fire_halfwidth(z),ww=fire_halfwidth(zz);
   // Irregular burnt-red strip, warm surrounding bark.
-  int edge=125+mul(34,isin(z*8)),ee=125+mul(34,isin(zz*8));
+  int edge=125+mul(34,isin(z*8)),ee=125+mul(34,isin(zz*8));if(z>=2080){edge=200+mul(105,isin(z*6));ee=200+mul(105,isin(zz*6));}
   int x[5]={-w,-edge,0,edge,w},xx[5]={-ww,-ee,0,ee,ww};
   for(int i=0;i<4;i++){if(!coarse_visible((x[i]+x[i+1]+xx[i]+xx[i+1])/4,(z+zz)/2,260))continue;
-   fire_litquad((Pos){x[i],0,z},(Pos){x[i+1],0,z},(Pos){xx[i],0,zz},(Pos){xx[i+1],0,zz},i==1||i==2?(z>=1200&&z<1600?3:1):0,0);}
+   fire_litquad((Pos){x[i],0,z},(Pos){x[i+1],0,z},(Pos){xx[i],0,zz},(Pos){xx[i+1],0,zz},i==1||i==2?((z>=1200&&z<1600)||(z>=2670&&z<3100)?3:1):0,0);}
   z=zz;
  }
  // Concentric burnt-wood pad, slightly above floor to avoid overlap.
- ground_pass=0;tpage=fire_ring_page;texture_tint=0xf6a88a;texture_shade=128;
- Pos ct={0,-3,480};
- for(int i=0;i<12;i++){int a=i*341,b=(i+1)*341;Pos p={mul(180,icos(a)),-3,480+mul(145,isin(a))},q={mul(180,icos(b)),-3,480+mul(145,isin(b))};ttri(ct,p,q,32,32,32+mul(31,icos(a)),32+mul(31,isin(a)),32+mul(31,icos(b)),32+mul(31,isin(b)));}
- texture_tint=0;ground_pass=0;tpage=fire_page;
+ ground_pass=0;fire_ring_draw(0,480,180,145);tpage=fire_page;
  // Rounded sloping inner walls, dark upper ceiling. Omit near camera wall section only.
- for(int z=-240;z<FIRE_END;){int zz=clamp(z+140,-240,FIRE_END);if(z<620&&zz>620)zz=620;if(z<1100&&zz>1100)zz=1100;
+ for(int z=-240;z<FIRE_END;){int zz=clamp(z+140,-240,FIRE_END);if(z<620&&zz>620)zz=620;if(z<1100&&zz>1100)zz=1100;if(z<2080&&zz>2080)zz=2080;if(z<2900&&zz>2900)zz=2900;
   int w=fire_halfwidth(z),ww=fire_halfwidth(zz);
   for(int side=-1;side<=1;side+=2){
    if(!coarse_visible(side*w,(z+zz)/2,280)|| (abs_i(camera_eye.x)>w-50&&side*camera_eye.x>0&&z<camera_eye.z+250))continue;
    Pos a={side*w,0,z},b={side*ww,0,zz},c={side*(w+150),-155,z},d={side*(ww+150),-155,zz};
-   int mat=z>=1150&&side<0?3:0;fire_litquad(a,b,c,d,mat,1);
+   int mat=((z>=1150&&z<2080)||(z>=2580&&z<3150))&&side<0?3:0;fire_litquad(a,b,c,d,mat,1);
    Pos e={side*(w+100),-470,z},f={side*(ww+100),-470,zz};fire_litquad(c,d,e,f,mat,1);
    Pos g={side*(w-100),-730,z},h={side*(ww-100),-730,zz};fire_litquad(e,f,g,h,mat,1);
   }z=zz;
@@ -127,7 +191,7 @@ static void fire_render(void){
  }
  fire_growth(-190,330,-45,130,100);fire_growth(165,1650,-85,145,185);
  fire_growth(-350,1060,-110,95,115);fire_growth(335,1290,-120,105,125);
- fire_hanging(285,755);fire_hanging(-250,1130);
+ fire_hanging(285,755);fire_hanging(-250,1130);if(player.z>=1650)fire_late_shapes();
  for(int i=0;i<FIRE_GEMS;i++)if(!(fire_mask&(1u<<i)))moon_gem_draw(fire_gx[i],fire_gy[i],fire_gz[i],24,g_trace.frames*22,0xfff883,0xffd322,0xe6a004);
  if(fire_flash)moon_sparks(fire_gx[fire_last],fire_gy[fire_last],fire_gz[fire_last],fire_flash);
  int sy=fire_height(player.x,player.z)-2;Pos q={player.x,sy,player.z};

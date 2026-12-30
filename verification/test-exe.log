@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1415168 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:09:40
-End 00:11:40 (sector 865)
+Loaded CD Image: <local workspace> (1419264 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:09:42
+End 00:11:42 (sector 867)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
@@ -246,7 +246,14 @@ PASS C observed 5/5 to 4/5 sequence with provisional local trigger
 PASS C no repeated damage after provisional one-time contact
 PASS C purple raised shelf blocks grounded walk
 PASS C jump lands on violet shelf and gold sparkle
-PASS C local boundary, no inferred next map
+PASS C previous boundary reaches later dark interior
+PASS C pale puff and observed 4/5 to 3/5 sequence
+PASS C observed 3/5 to 0/5 remains in playable scene
+PASS C continued movement and gold contact at zero HUD, no inferred end
+PASS C green leaf form approached without invented reward or attack
+PASS C jump at 0/5 lands on local triangular purple ledge
+PASS C later red concentric pad and hanging forms reachable at 0/5
+PASS C local boundary, no inferred next map or Game Over
 PASS C reset restores fiery-area initial state
 PASS C fiery study returns to original A forest
-Lightrec RAM usage: IR 355 KiB, CODE 1706 KiB, MIPS 330 KiB, TOTAL 5098 KiB, avg. IPI 5.158567
+Lightrec RAM usage: IR 366 KiB, CODE 1750 KiB, MIPS 339 KiB, TOTAL 5162 KiB, avg. IPI 5.156283
