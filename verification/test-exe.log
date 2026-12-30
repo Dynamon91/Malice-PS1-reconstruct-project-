@@ -1,0 +1,147 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 29 2026 07:51:44
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: ./build/malice-calibration.exe[+cue] (1048576 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:07:11
+End 00:09:11 (sector 686)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 31 emu frames, trace 10 initial 0,0,0 polys504 video 320x240
+PASS V2 native title route traverses pillar, bridge, ramp, orb and beam
+PASS V2 24-second title phase and blinking upper demo label
+PASS V2 attract loops to New Game with no packet overflow
+PASS C selector shows 6 observed subcontinent values, 4 type/level examples, 16 area values
+PASS C title attract, selector row and observed code, unavailable guard, Continue preview
+move z 240 -> 680 pad=0 frames 3000 polys 462
+jump y -130 jumps 1 vy -2
+PASS jump/landing and orbit yaw 960, frames 3080, overflow 0
+PASS obstacle collision x 319 z 790 blocked 25 ticks
+PASS 600 emulated VBlanks, game ticks 300 max polygons 755, packet overflow 0
+PASS zoom and 3 model angles, yaw 2048
+PASS held-out camera view at player x187 z226
+PASS forest close-trunk approach and turn, x374 z292 clip events14384 polys443 overflow0
+PASS forest stability 600 VBlanks, updates 200 max polygons1070 overflow0
+warning approach x1001 z1106 flag1
+PASS striped barrier collision and warning at x1001 z1326
+PASS B double jump: quick tap peak 282, late tap peak 202
+PASS B L1 camera behind heading 1024
+PASS B R2 modifier: square/circle orbit, X distance, triangle lookaround
+PASS B square kick pose (no mushroom enemy yet)
+PASS B normal face blink frame 4598
+PASS B mode returns to separate A controls
+PASS A sandbox returns to C UI preview
+PASS C selector 6/1/2 loads partial cat forest
+PASS C cat flip lands; 5/5 distinct crystals collected mask 1f x-528 z883
+PASS C cat 600 VBlanks 600 ticks max 401 polys overflow 0
+PASS C cat reset restores five crystals
+PASS C cutaway duration 510 emulated VBlanks
+PASS C nest camera, caption, bird silhouette, freeze and return x0 z2500 mask 26, max 544 polys
+PASS C later clearing crystal collected, x176 z3501 mask 66, one nest visit
+witch path x176 z5415 mask 3e6
+PASS C witch 600 VBlanks, updates 300 max polygons 1062 overflow 0
+PASS C spore and mushroom cutaway 540 VBlanks, page9 auto return, player frozen
+PASS C eleven observed main dialogue pages, input freeze, return x0 z6108 mask 7e6
+PASS C circle startle and square swipe distinct edge-triggered actions
+PASS C witch doorway solid, no repeated dialogue at door x0 z6680
+PASS C witch revisit missing-ingredients response, quest not invented
+mushroom launch x-638 z6097 y0
+mushroom first x-836 z6097 y-80 landings 1
+mushroom second x-1056 z6097 y-155 landings 2
+mushroom third x-1221 z6207 y-225 landings 3
+PASS C three ascending mushroom landings (-80,-155,-225), walk off to ground
+side route x-4268 z5954 mask1ffe6
+PASS C side route, ivy arch and six additional pickups
+pond first x-4587 z5954 y-18 landings 1
+pond second x-4972 z5954 y-18 landings 2
+pond cluster x-5214 z5954 y-18
+pond cap x-5423 z5954 y-108 landings 3
+PASS C pond edge contact, two lily pads, and raised blue platform
+PASS C pond 600 VBlanks, updates 300 max polygons 811 overflow 0
+PASS C reset clears extension gems, nest script and witch pages
+PASS C trunk collision and camera turn x-561 z850
+PASS C return to title then A restores terrain atlas
+PASS C selector 6/1/5 loads riddle intro
+PASS C intro first riddle caption and normal-input lock
+PASS C intro second riddle caption and camera pullback
+PASS C timed cinematic returns to normal tutorial without extra game state
+PASS C three observed Bat tutorial pages and input freeze
+PASS C Square slash misses behind Alice
+PASS C Square forward hit on provisional creature
+PASS C Circle proximity quake reaches behind Alice
+day gem x-165 z611 mask1
+PASS C daylight gem and tree collision
+day cap x781 z611 y-68 landings1
+PASS C jump onto red cap from shore
+PASS C ride invitation and input lock on cap
+PASS C daylight 600 VBlanks updates 200 max polygons 1060 overflow 0
+PASS C boosted cap jump catches flying creature
+PASS C attached flight toward islands under normal input
+PASS C release above first island
+PASS C first island touchdown and fourth crystal
+key island x2214 z1600 y-180 index2 keys1 lands2
+PASS C jump across gap to adjacent key island
+PASS C unique local key pickup and HUD count
+return island x1939 z1600 y-230 index1 lands3
+PASS C return jump to first island retains key
+west island x1466 z1721 y-270 index4 lands4
+PASS C westward jump to third local cap
+PASS C local void safety reset (provisional)
+PASS C ride state resets with stage
+day ledge x-110 z963 y-55 nest0
+PASS C jump onto branch-side ledge behind tree
+PASS C landing on red lobes triggers local effect
+nest clear x-231 z963 y-85 state2 lands2 clears1
+PASS C white crescent effect and empty wicker opening
+PASS C empty nest persists during camera orbit
+hill center x319 z2250 y-129 mask34 seen1
+hill end x440 z2371 y-96 mask74
+PASS C behind-tree route and three yellow mound crystals
+bone x440 z3339 y-30 keys1 mask2 land1 page5
+PASS C cold shore-to-bone key collection count 1
+skull bank x440 z3581 y0 key1 seen1
+PASS C key caption permits moving and jump to skull bank
+PASS C attempted eye approach leaves unverified socket key untouched
+grass key x1001 z4120 y0 keys2 mask6 pickups2
+PASS C second observed grass key and no duplicate on idle
+cliff cap1 x1001 z4659 y-60 mask1 lands1
+PASS C first red cap landing after skull route
+cliff cap2 x1001 z4901 y-145 mask3 lands2
+PASS C second glowing cap landing
+cliff cap3 x1001 z5143 y-235 mask7 lands3
+PASS C third cap landing above blue cliff
+cliff terrace x1001 z5385 y-310 seen1
+PASS C jump from upper cap to elevated key terrace
+cliff key x1001 z5495 y-310 keys3 maske
+PASS C third observed key and unique pickup on high terrace
+PASS C tall nest forms approached with three carried ground-route keys
+bird 0 x1562 z5583 y-310 keys4 mask1e lower1
+PASS C unique local nest key 4 and lowered head
+bird 1 x1870 z5583 y-310 keys5 mask3e lower3
+PASS C unique local nest key 5 and lowered head
+bird 2 x2189 z5583 y-310 keys6 mask7e lower7
+PASS C unique local nest key 6 and lowered head
+bird head x2266 z5583 y-400 lands1
+PASS C jump onto lowered broad head platform after nest key sequence
+PASS C nest/mound reset
+PASS C daylight return restores old forest atlas
+Lightrec RAM usage: IR 208 KiB, CODE 1058 KiB, MIPS 206 KiB, TOTAL 4178 KiB, avg. IPI 5.138720

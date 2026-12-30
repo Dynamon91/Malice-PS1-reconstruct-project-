@@ -1,0 +1,249 @@
+#include <stdint.h>
+#include <stdio.h>
+#include <psxgpu.h>
+#include <psxgte.h>
+#include <psxpad.h>
+#include <psxapi.h>
+#include <psxetc.h>
+#include <inline_c.h>
+#define OT_LEN 1024
+#define PACKET_LEN (96*1024)
+typedef struct {DISPENV disp; DRAWENV draw; uint32_t ot[OT_LEN]; unsigned char packets[PACKET_LEN] __attribute__((aligned(4)));} Buff;
+static Buff db[2];static int active;static unsigned char *next;
+static unsigned char pad[2][34] __attribute__((aligned(4)));static short tex[64*32] __attribute__((aligned(4)));
+static uint16_t tpage,facepage;
+#include "alice_face_texture.h"
+static MATRIX view;
+typedef struct {int x,y,z;} Pos;
+static Pos camera_eye;
+typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower;} Trace;
+volatile Trace g_trace;
+static Pos player={0,0,-115};static int vy,grounded=1,heading=0,yaw=0,steps,closeup;
+static int forest_mode=1,forest_sign,forest_compare,forest_dialog_id,cal_font_id,menu_notice_id,cat_mode,cat_compare;
+static int texture_shade=128,texture_tint=0;
+static int day_mode,day_slash_timer,day_quake_timer;
+static unsigned day_intro_tick,day_intro_seen;
+static unsigned day_riding;static int day_flycam;
+static unsigned witch_page,witch_seen,witch_done,witch_start,witch_demo_tick,witch_demo_start;
+static unsigned cat_startle_timer,cat_swipe_timer,cat_startles,cat_swipes,mushroom_landings;
+static unsigned cat_nest_tick,cat_nest_seen,cat_nest_returns,cat_nest_start;
+static int b_controls,b_unarmed,kick_timer,lookaround,look_pitch,jump_age,double_used,peak;
+static int clamp(int x,int a,int b){return x<a?a:x>b?b:x;}
+static int abs_i(int a){return a<0?-a:a;}
+static int mul(int a,int b){return (a*b)>>12;}
+static void camera(void){
+ int cs=icos(yaw),sn=isin(yaw),cp=forest_mode?3473:3790,sp=forest_mode?2171:1550;
+ if(forest_mode&&b_controls){cp=icos(364+look_pitch);sp=isin(364+look_pitch);}
+ int rad=cat_mode?(closeup?330:447):forest_mode?(closeup?350:505):(closeup?400:760),high=forest_mode?(closeup?405:570):(closeup?270:360);Pos e={player.x-mul(sn,rad),player.y-high,player.z-mul(cs,rad)};
+ if(day_mode){cp=3513;sp=2105;int d=closeup?380:530;e=(Pos){player.x-mul(sn,d),player.y-(closeup?360:490),player.z-mul(cs,d)};}
+ if(day_mode&&player.z>=3050&&player.z<3650&&player.x<850&&!day_riding){cp=3800;sp=1530;int d=player.z<3450?820:650;e=(Pos){player.x-mul(sn,d),player.y-(player.z<3450?620:490),player.z-mul(cs,d)};}
+ if(day_mode&&day_intro_tick){
+  int t=day_intro_tick;
+  if(t<840){
+   int u=clamp(t-325,0,240),a=clamp(t-500,0,340)*950/340;
+   cs=icos(a);sn=isin(a);cp=icos(u*310/240);sp=isin(u*310/240);
+   int r=480+u*1000/240;
+   e=(Pos){-mul(sn,r),-52-u*315/240,80-mul(cs,r)};
+  }else{
+   int u=clamp(t-840,0,180);
+   cs=4096;sn=0;cp=icos(180+u*180/180);sp=isin(180+u*180/180);
+   e=(Pos){player.x,player.y-680+u*190/180,player.z-1000+u*470/180};
+  }
+ }
+ if(day_mode&&player.x>1480&&player.z>5300){cp=3800;sp=1530;int d=closeup?500:760;e=(Pos){player.x-mul(sn,d),player.y-(closeup?410:560),player.z-mul(cs,d)};}
+ if(day_mode&&(day_riding||day_flycam)){cp=3800;sp=1530;int d=850;e=(Pos){player.x-mul(sn,d),player.y-600,player.z-mul(cs,d)};}
+ if(cat_mode&&cat_compare){cs=4080;sn=-362;cp=3513;sp=2105;e=(Pos){-16,-575,-589};}
+ if(cat_mode&&cat_nest_tick){cs=4096;sn=0;cp=4096;sp=0;e=(Pos){0,0,0};}
+ if(cat_mode&&(witch_page&&witch_page!=12||witch_demo_tick)){cs=4096;sn=0;cp=4038;sp=687;e=(Pos){0,-330,4900};}
+ if(cat_mode&&witch_demo_tick>=240){cs=4096;sn=0;cp=3430;sp=2240;int t=clamp((int)witch_demo_tick-240,0,270);e=(Pos){-1000-t*200/270,-560+t*200/270,5480+t*420/270};}
+ if(forest_mode&&forest_compare){cs=3951;sn=1080;cp=3450;sp=2204;e=(Pos){-24,-620,-472};}
+ camera_eye=e;
+ view.m[0][0]=cs;view.m[0][1]=0;view.m[0][2]=-sn;
+ view.m[1][0]=-mul(sp,sn);view.m[1][1]=cp;view.m[1][2]=-mul(sp,cs);
+ view.m[2][0]=mul(cp,sn);view.m[2][1]=sp;view.m[2][2]=mul(cp,cs);
+ for(int j=0;j<3;j++)view.t[j]=-((view.m[j][0]*e.x+view.m[j][1]*e.y+view.m[j][2]*e.z)>>12);
+ gte_SetRotMatrix(&view);gte_SetTransMatrix(&view);
+}
+static int depth(Pos p){return ((view.m[2][0]*p.x+view.m[2][1]*p.y+view.m[2][2]*p.z)>>12)+view.t[2];}
+static int project(Pos a,Pos b,Pos c,short *xy,int *ot){
+ int z0=depth(a),z1=depth(b),z2=depth(c);
+ if(z0<90||z1<90||z2<90)return 0;
+ SVECTOR aa={a.x,a.y,a.z,0},bb={b.x,b.y,b.z,0},cc={c.x,c.y,c.z,0};
+ gte_ldv3(&aa,&bb,&cc);gte_rtpt();
+ gte_stsxy0((uint32_t*)(xy+0));gte_stsxy1((uint32_t*)(xy+2));gte_stsxy2((uint32_t*)(xy+4));
+ if((xy[0]<0&&xy[2]<0&&xy[4]<0)||(xy[0]>=320&&xy[2]>=320&&xy[4]>=320)||(xy[1]<0&&xy[3]<0&&xy[5]<0)||(xy[1]>=240&&xy[3]>=240&&xy[5]>=240))return 0;
+ *ot=(z0+z1+z2)/24;return *ot>0&&*ot<OT_LEN;
+}
+static int cull_back,ground_pass;
+static void tri_raw(Pos a,Pos b,Pos c,uint32_t color){
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ if(cull_back&&((xy[2]-xy[0])*(xy[5]-xy[1])-(xy[3]-xy[1])*(xy[4]-xy[0]))<=0)return;
+ if(next+sizeof(POLY_F3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_F3*p=(POLY_F3*)next;setPolyF3(p);setRGB0(p,color>>16,(color>>8)&255,color&255);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);addPrim(db[active].ot+clamp(z+(ground_pass==2?450:ground_pass?500:0),1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
+}
+typedef struct{Pos p;int u,v;} ClipVert;
+static unsigned clip_count;
+static int nearclip(ClipVert *in,ClipVert *out){
+ int n=0;
+ for(int i=0;i<3;i++){
+  ClipVert a=in[i],b=in[(i+1)%3];int da=depth(a.p)-104,dbb=depth(b.p)-104;
+  if(da>=0)out[n++]=a;
+  if((da<0)!=(dbb<0)){
+   int t=(da*4096)/(da-dbb);
+   ClipVert c={{a.p.x+mul(b.p.x-a.p.x,t),a.p.y+mul(b.p.y-a.p.y,t),a.p.z+mul(b.p.z-a.p.z,t)},a.u+mul(b.u-a.u,t),a.v+mul(b.v-a.v,t)};
+   out[n++]=c;
+  }
+ }
+ if(n>0&&n!=3)clip_count++;
+ return n;
+}
+static void tri(Pos a,Pos b,Pos c,uint32_t color){
+ if(!forest_mode|| (depth(a)>=104&&depth(b)>=104&&depth(c)>=104)){tri_raw(a,b,c,color);return;}
+ ClipVert in[3]={{a,0,0},{b,0,0},{c,0,0}},out[4];int n=nearclip(in,out);
+ for(int i=1;i<n-1;i++)tri_raw(out[0].p,out[i].p,out[i+1].p,color);
+}
+static void quad(Pos a,Pos b,Pos c,Pos d,uint32_t color){tri(a,b,c,color);tri(b,d,c,color);}
+static void ttri_raw(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2){
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ if(cull_back&&((xy[2]-xy[0])*(xy[5]-xy[1])-(xy[3]-xy[1])*(xy[4]-xy[0]))<=0)return;
+ if(next+sizeof(POLY_FT3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_FT3*p=(POLY_FT3*)next;setPolyFT3(p);if(texture_tint)setRGB0(p,texture_tint>>16,(texture_tint>>8)&255,texture_tint&255);else setRGB0(p,texture_shade,texture_shade,texture_shade);setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);
+ setUV3(p,u0,v0,u1,v1,u2,v2);p->tpage=tpage;p->clut=0;addPrim(db[active].ot+clamp(z+(ground_pass==2?450:ground_pass?500:0),1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
+}
+static void ttri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2){
+ if(!forest_mode|| (depth(a)>=104&&depth(b)>=104&&depth(c)>=104)){ttri_raw(a,b,c,u0,v0,u1,v1,u2,v2);return;}
+ ClipVert in[3]={{a,u0,v0},{b,u1,v1},{c,u2,v2}},out[4];int n=nearclip(in,out);
+ for(int i=1;i<n-1;i++)ttri_raw(out[0].p,out[i].p,out[i+1].p,out[0].u,out[0].v,out[i].u,out[i].v,out[i+1].u,out[i+1].v);
+}
+static void tile(int x,int z,int path){
+ int u=path?32:0;Pos a={x,0,z},b={x+192,0,z},c={x,0,z+192},d={x+192,0,z+192};
+ ttri(a,b,c,u,0,u+31,0,u,31);ttri(b,d,c,u+31,0,u+31,31,u,31);
+}
+static void box(int x,int y,int z,int w,int h,int d,unsigned c){
+ Pos a={x-w,y,z-d},b={x+w,y,z-d},cc={x-w,y,z+d},dd={x+w,y,z+d},e={x-w,y-h,z-d},f={x+w,y-h,z-d},g={x-w,y-h,z+d},j={x+w,y-h,z+d};
+ unsigned dark=((c&0xfefefe)>>1),mid=dark+((c&0xfcfcfc)>>2);
+ quad(a,b,e,f,c);quad(b,dd,f,j,mid);quad(dd,cc,j,g,dark);quad(cc,a,g,e,mid);quad(e,f,g,j,c);
+}
+static void tree(int x,int z){
+ box(x,0,z,24,176,24,0x76513a);
+ Pos n={x,-340,z},a={x-115,-146,z-95},b={x+102,-160,z-90},c={x-105,-135,z+105},d={x+110,-150,z+110};
+ tri(n,a,b,0x318e38);tri(n,b,d,0x21762d);tri(n,d,c,0x1b5b28);tri(n,c,a,0x287732);quad(a,b,c,d,0x1b4924);
+}
+#include "alice_model.h"
+#include "forest_textures.h"
+#include "forest_scene.h"
+#include "dialog_upload.h"
+#include "cat_scene.h"
+#include "day_scene.h"
+#include "menu_scene.h"
+static int solid(int x,int z){return cat_mode?cat_solid(x,z):forest_mode?forest_solid(x,z):abs_i(x-320)<100&&abs_i(z-900)<100;}
+static void step(unsigned keys){
+ unsigned pressed=keys&~game_last;game_last=keys;
+ if(day_mode){day_step(keys,pressed);return;}
+ if(cat_mode&&cat_nest_tick){
+  if(pressed&PAD_START){cat_reset();return;}
+  cat_nest_tick=1+(unsigned)VSync(-1)-cat_nest_start;
+  if(cat_nest_tick>=CAT_NEST_LENGTH){cat_nest_tick=0;cat_nest_returns++;}
+  return; // Freeze player input while camera cutaway plays.
+ }
+ if(cat_mode){int w=witch_update(pressed);if(w==2){cat_reset();return;}if(w)return;}
+ if(forest_mode&&!cat_mode&&(pressed&PAD_L2)){b_controls^=1;b_unarmed=b_controls;lookaround=0;look_pitch=0;kick_timer=0;double_used=0;}
+ int cam_mod=forest_mode&&b_controls&&(keys&PAD_R2);
+ int dx=!!(keys&PAD_RIGHT)-!!(keys&PAD_LEFT),dz=!!(keys&PAD_UP)-!!(keys&PAD_DOWN);
+ if(forest_mode&&b_controls){
+  // Reference B tutorial semantics. Rates and exact damping are estimates.
+  if(pressed&PAD_L1)yaw=alice_heading;
+  if(cam_mod){
+   if(keys&PAD_SQUARE)yaw=(yaw-32)&4095;
+   if(keys&PAD_CIRCLE)yaw=(yaw+32)&4095;
+   if(pressed&PAD_CROSS)closeup^=1;
+   if(pressed&PAD_TRIANGLE)lookaround^=1;
+   if(lookaround){yaw=(yaw+dx*32)&4095;look_pitch=clamp(look_pitch-dz*8,-180,180);dx=dz=0;}
+  }else if(pressed&PAD_SQUARE){kick_timer=12;g_trace.kicks++;}
+ }else{
+  if(keys&PAD_L1)yaw=(yaw-32)&4095;if(keys&PAD_R1)yaw=(yaw+32)&4095;
+ }
+ if(kick_timer>0)kick_timer--;
+ if(cat_mode){
+  if(cat_startle_timer)cat_startle_timer--;if(cat_swipe_timer)cat_swipe_timer--;
+  if(pressed&PAD_CIRCLE){cat_startle_timer=20;cat_swipe_timer=0;cat_startles++;}
+  if(pressed&PAD_SQUARE){cat_swipe_timer=16;cat_startle_timer=0;cat_swipes++;}
+ }
+ int cs=icos(yaw),sn=isin(yaw);
+ int nx=player.x+mul(cs,dx*11)+mul(sn,dz*11),nz=player.z-mul(sn,dx*11)+mul(cs,dz*11);
+ nx=clamp(nx,cat_mode?-7650:forest_mode?-1170:-1000,cat_mode?1420:forest_mode?1170:1000);nz=clamp(nz,forest_mode?-650:-120,cat_mode?7250:forest_mode?1580:2000);
+ if(!solid(nx,nz)||(!forest_mode&&player.y<-100)){player.x=nx;player.z=nz;}else g_trace.collisions++;
+ alice_motion=!!(dx||dz);
+ if(dx||dz){steps++;int target=dz>0?(dx>0?512:dx<0?-512:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(target+yaw)&4095;}
+ if(cat_mode&&grounded&&(witch_floor(player.x,player.z,player.y)<pond_floor(player.x,player.z,player.y)?witch_floor(player.x,player.z,player.y):pond_floor(player.x,player.z,player.y))>player.y){grounded=0;vy=0;jump_age=0;}
+ if(pressed&PAD_SELECT)closeup^=1;
+ if(!cam_mod&&(pressed&PAD_CROSS)){
+  if(grounded){vy=-22;grounded=0;if(cat_mode)cat_flips++;g_trace.jumps++;jump_age=0;double_used=0;peak=0;}
+  else if(forest_mode&&b_controls&&!double_used){
+   // A faster second press produces a higher apex, as described in B.
+   vy=-34+clamp(jump_age*2,0,18);double_used=1;g_trace.doublejumps++;
+  }
+ }
+ if(!grounded){
+  int floor=cat_mode&&vy>=0?witch_floor(player.x,player.z,player.y):0;
+  int pf=cat_mode&&vy>=0?pond_floor(player.x,player.z,player.y):0;if(pf<floor)floor=pf;
+  player.y+=vy;vy+=2;jump_age++;
+  if(-player.y>peak)peak=-player.y;
+  if(vy>=0&&player.y>=floor){player.y=floor;vy=0;grounded=1;g_trace.landings++;if(cat_mode&&floor<0){if(player.x<-4300)pond_lily_landings++;else mushroom_landings++;}double_used=0;}
+ }
+ if(!cat_mode&&!cam_mod&&(pressed&PAD_TRIANGLE)){forest_mode^=1;pressed|=PAD_START;b_controls=0;b_unarmed=0;lookaround=0;look_pitch=0;}
+ if(pressed&PAD_START&&cat_mode){cat_reset();}
+ else if(pressed&PAD_START){player=(Pos){0,0,forest_mode?-115:240};vy=0;grounded=1;yaw=0;alice_heading=forest_mode?1024:0;closeup=0;lookaround=0;look_pitch=0;kick_timer=0;jump_age=0;double_used=0;peak=0;}
+ cat_compare=cat_mode&&!!(keys&PAD_R2);
+ forest_compare=forest_mode&&!cat_mode&&!b_controls&&!!(keys&PAD_R2);
+ forest_sign=forest_mode&&!cat_mode&&abs_i(player.x-1060)<400&&abs_i(player.z-1380)<380;
+ if(cat_mode){cat_collect();pond_step();}
+}
+
+static void init(void){
+ ResetGraph(0);
+ SetDefDispEnv(&db[0].disp,0,0,320,240);SetDefDrawEnv(&db[0].draw,320,0,320,240);
+ SetDefDispEnv(&db[1].disp,320,0,320,240);SetDefDrawEnv(&db[1].draw,0,0,320,240);
+ for(int i=0;i<2;i++){db[i].draw.isbg=1;db[i].draw.dtd=1;setRGB0(&db[i].draw,37,42,76);ClearOTagR(db[i].ot,OT_LEN);}
+ PutDrawEnv(&db[0].draw);PutDispEnv(&db[0].disp);SetDispMask(1);
+ InitGeom();gte_SetGeomOffset(160,120);gte_SetGeomScreen(210);
+ uint32_t r=0x5e07u;
+ for(int y=0;y<32;y++)for(int x=0;x<64;x++){
+  r=r*1664525u+1013904223u;int n=(r>>28)&7;
+  int red=x<32?4+n/2:13+n,green=x<32?12+n:12+n,blue=x<32?4+n/3:8+n/2;
+  tex[y*64+x]=red|(green<<5)|(blue<<10);
+ }
+ RECT a={640,0,64,32};LoadImage(&a,(uint32_t*)tex);DrawSync(0);tpage=getTPage(2,0,640,0);
+ RECT f={704,0,64,64},fb={704,64,64,64};LoadImage(&f,(const uint32_t*)alice_face_tex);DrawSync(0);LoadImage(&fb,(const uint32_t*)alice_blink_tex);DrawSync(0);facepage=getTPage(2,0,704,0);
+ RECT g={640,256,256,256},b={768,0,64,64},p={832,0,64,64},hud={896,0,64,32};LoadImage(&g,(const uint32_t*)forest_ground_tex);DrawSync(0);LoadImage(&b,(const uint32_t*)forest_bark_tex);DrawSync(0);LoadImage(&p,(const uint32_t*)forest_pod_tex);DrawSync(0);LoadImage(&hud,(const uint32_t*)forest_hud_tex);DrawSync(0);
+ groundpage=getTPage(2,0,640,256);barkpage=getTPage(2,0,768,0);podpage=getTPage(2,0,832,0);hudpage=getTPage(2,0,896,0);
+ forest_mesh_init();cat_init();FntLoad(960,0);cal_font_id=FntOpen(8,8,304,36,0,168);forest_dialog_id=FntOpen(33,162,254,18,0,72);menu_notice_id=FntOpen(38,99,244,30,0,72);
+ for(int i=0;i<2;i++)for(int j=0;j<34;j++)pad[i][j]=255;
+ InitPAD((char*)pad[0],34,(char*)pad[1],34);StartPAD();ChangeClearPAD(0);
+}
+int main(void){
+ init();menu_atlas_load(1);title_begin();alice_heading=1024;g_trace.magic=0x4d414c31;
+ while(1){
+  unsigned keys=0;if(!pad[0][0]&&((pad[0][1]>>4)==4||(pad[0][1]>>4)==7))keys=(~((unsigned)pad[0][2]|((unsigned)pad[0][3]<<8)))&65535;
+  if(menu_state)menu_step(keys);
+  else if((keys&(PAD_SELECT|PAD_START))==(PAD_SELECT|PAD_START))menu_open(keys);
+  else step(keys);
+  camera();g_trace.polys=0;
+  next=db[active].packets;ClearOTagR(db[active].ot,OT_LEN);
+  if(menu_state){menu_render();}else if(day_mode){setRGB0(&db[active].draw,8,66,182);day_render();}else if(cat_mode){setRGB0(&db[active].draw,0,0,1);cat_render();}else{
+  if(forest_mode){setRGB0(&db[active].draw,10,19,32);forest_render();}else{setRGB0(&db[active].draw,37,42,76);
+  for(int z=-384;z<2304;z+=384)for(int x=-1152;x<1152;x+=384){if(x==-384){tile(x,z,0);tile(x+192,z,1);tile(x,z+192,0);tile(x+192,z+192,1);}else if(x==0){tile(x,z,1);tile(x+192,z,0);tile(x,z+192,1);tile(x+192,z+192,0);}else{Pos a={x,0,z},b={x+384,0,z},c={x,0,z+384},d={x+384,0,z+384};ttri(a,b,c,0,0,31,0,0,31);ttri(b,d,c,31,0,31,31,0,31);}}
+  for(int z=0;z<2200;z+=540){tree(-490,z+80);tree(520,z+180);}
+  box(320,0,900,85,110,85,0x766058);}
+  if(forest_mode)forest_shadow();
+  alice_draw();if(forest_mode)forest_hud();}
+  DrawSync(0);VSync(0);
+  active^=1;PutDrawEnv(&db[active].draw);PutDispEnv(&db[active].disp);SetDispMask(1);DrawOTag(db[1-active].ot+OT_LEN-1);
+  if(menu_state==MENU_UNAVAILABLE){FntPrint(menu_notice_id,"C AREA NOT YET REBUILT\nTRIANGLE: A FOREST STUDY");FntFlush(menu_notice_id);}
+  else if(!menu_state&&day_mode){}
+  else if(!menu_state&&forest_mode){if(forest_sign){FntPrint(forest_dialog_id,"FIRE HAZARD! DANGER OF DEATH");FntFlush(forest_dialog_id);}}
+  else if(!menu_state){FntPrint(cal_font_id,"MALICE PS1 - ALICE MODEL STUDY\nINTERPRETIVE MESH / TEST SCENE\nD-PAD MOVE  X JUMP  SELECT ZOOM\n");FntFlush(cal_font_id);}
+  g_trace.x=player.x;g_trace.y=player.y;g_trace.z=player.z;g_trace.vy=vy;g_trace.yaw=yaw;g_trace.pad=keys;g_trace.scene=day_mode?3:cat_mode?2:forest_mode;g_trace.warning=forest_sign;g_trace.clipped=clip_count;g_trace.bmode=b_controls;g_trace.look=lookaround;g_trace.zoom=closeup;g_trace.heading=alice_heading;g_trace.first_age=jump_age;g_trace.peak=peak;g_trace.menustate=menu_state;g_trace.menurow=menu_row;g_trace.menusub=subs[menu_sub];g_trace.menulevel=menu_level;g_trace.menuarea=areas[menu_area];g_trace.menuchoice=menu_choice;g_trace.catmask=cat_gems;g_trace.catpickups=cat_pickups;g_trace.catflips=cat_flips;g_trace.nesttick=cat_nest_tick;g_trace.nestseen=cat_nest_seen;g_trace.nestreturns=cat_nest_returns;g_trace.witchpage=witch_page;g_trace.witchseen=witch_seen;g_trace.witchdone=witch_done;g_trace.witchdemo=witch_demo_tick;g_trace.mushrooms=witch_mushrooms;g_trace.mushroomlandings=mushroom_landings;g_trace.catstartles=cat_startles;g_trace.catswipes=cat_swipes;g_trace.witchrepeat=witch_repeat;g_trace.pondseen=pond_seen;g_trace.pondwet=pond_wet;g_trace.watercontacts=pond_water_contacts;g_trace.lilylandings=pond_lily_landings;g_trace.daypage=day_page;g_trace.daygems=day_gems;g_trace.dayhits=day_hit;g_trace.dayslashes=day_slashes;g_trace.dayquakes=day_quakes;g_trace.daymushlands=day_mushlands;g_trace.dayfalls=day_falls;g_trace.dayenemy=day_enemy;g_trace.titlephase=title_phase;g_trace.titleelapsed=title_elapsed;g_trace.titlelabel=title_label;g_trace.titleroute=title_route;g_trace.dayinvited=day_invited;g_trace.dayriding=day_riding;g_trace.dayridetick=day_ride_tick;g_trace.dayrides=day_rides;g_trace.dayislandlands=day_island_lands;g_trace.dayboosts=day_boosts;g_trace.daykeys=day_keys;g_trace.daykeypickups=day_keypickups;g_trace.dayisland=day_island_at(player.x,player.z)+1;g_trace.dayneststate=day_nest_state;g_trace.daynesttick=day_nest_tick;g_trace.daynestlands=day_nest_lands;g_trace.daynestclears=day_nest_clears;g_trace.dayhillseen=day_hill_seen;g_trace.daykeymask=day_keymask;g_trace.daybonelands=day_bone_lands;g_trace.dayskullseen=day_skull_seen;g_trace.dayintrotick=day_intro_tick;g_trace.dayintroseen=day_intro_seen;g_trace.dayclifflands=day_cliff_lands;g_trace.daycliffmask=day_cliff_mask;g_trace.daycliffseen=day_cliff_seen;g_trace.daybirdlands=day_bird_lands;g_trace.daybirdseen=day_bird_seen;g_trace.daybirdlower=(day_bird_lower[0]>=60)|((day_bird_lower[1]>=60)<<1)|((day_bird_lower[2]>=60)<<2);g_trace.frames++;
+ }
+}

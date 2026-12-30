@@ -1,0 +1,533 @@
+/* C 6/1/5: first playable grassy tree/island edge study.
+ * 559–600s later PS1 recording; intro cinematic and onward islands pending.
+ * Local world coordinates and enemy response estimated from footage.
+ */
+#include "day_textures.h"
+#include "day_skull_mesh.h"
+static unsigned day_intro_start;
+static unsigned day_page,day_page_start,day_gems,day_hit,day_slashes,day_quakes,day_mushlands,day_falls,day_enemy;
+static int day_burst,day_enemy_timer,day_cap_pulse,day_launch;
+static unsigned day_invited,day_ride_start,day_ride_tick,day_rides,day_island_lands,day_boosts;
+static Pos day_ride_origin;
+static unsigned day_keys,day_keypickups,day_keymask,day_bone_lands,day_skull_seen;
+static uint16_t day_skull_page,day_cliff_page,day_cliff_red_page,day_cliff_pulse_page,day_bird_body_page,day_bird_head_page,day_bird_nest_page;
+static unsigned day_cliff_lands,day_cliff_mask,day_cliff_seen;
+static unsigned day_cliff_flash[3];
+typedef struct {short x,z,y,r;} DayCliffCap;
+static const DayCliffCap day_cliff_caps[]={{1000,4650,-60,145},{1000,4890,-145,145},{1000,5130,-235,145}};
+enum {DAY_CLIFF_Y=-310,DAY_CLIFF_KEY_X=1000,DAY_CLIFF_KEY_Z=5490};
+static int day_cliff_lower(int x,int z){return z>4460&&z<5320&&x>=710&&x<=1470;}
+static int day_cliff_upper(int x,int z){return z>=5320&&z<=5830&&x>=710&&x<=1470;}
+static const short day_bird_sites[]={1630,1940,2250};
+enum {DAY_BIRD_Z=5580};
+static unsigned day_bird_lower[3],day_bird_lands,day_bird_seen;
+static int day_bird_ground(int x,int z){return x>1470&&x<=2610&&z>=5430&&z<=5750;}
+static int day_bird_head(int i){
+ // Standing long legs; after local key pickup, crouch to a platform height.
+ int from=DAY_CLIFF_Y-420, to=DAY_CLIFF_Y-(90+(2-i)*64);
+ return from+(to-from)*(int)day_bird_lower[i]/60;
+}
+static int day_bird_head_at(int x,int z){for(int i=0;i<3;i++){int dx=x-day_bird_sites[i],dz=z-DAY_BIRD_Z;if(day_bird_lower[i]>=60&&dx*dx+dz*dz*9/4<105*105)return i;}return -1;}
+
+static int day_cliff_cap_at(int x,int z){for(int i=0;i<3;i++){const DayCliffCap*c=&day_cliff_caps[i];int dx=x-c->x,dz=z-c->z;if(dx*dx+dz*dz*16/9<(c->r-16)*(c->r-16))return i;}return -1;}
+enum {DAY_BONE_X=440,DAY_BONE_Z=3310,DAY_BONE_Y=-30,DAY_BONE_KEY_Z=3380,DAY_SKULL_X=350,DAY_SKULL_Z=3660,DAY_GRASS_KEY_X=980,DAY_GRASS_KEY_Z=4110};
+
+static unsigned day_nest_state,day_nest_start,day_nest_tick,day_nest_lands,day_nest_clears,day_hill_seen;
+enum {DAY_LEDGE_X=-140,DAY_LEDGE_Z=960,DAY_LEDGE_Y=-55,DAY_NEST_X=-240,DAY_NEST_Z=1000,DAY_NEST_TOP=-138,DAY_NEST_RIM=-85,DAY_NEST_LENGTH=140,DAY_HILL_X=300,DAY_HILL_Z=2270,DAY_HILL_R=340};
+static int day_keyflash;static uint16_t day_key_page;
+enum {DAY_ISLAND_X=1840,DAY_ISLAND_Y=-230,DAY_ISLAND_Z=1600,DAY_ISLAND_R=205,DAY_RIDE_LENGTH=600,DAY_KEY_X=2250,DAY_KEY_Z=1645,DAY_KEY_Y=-180};
+typedef struct {short x,y,z,r;} DayIsland;
+static const DayIsland day_islands[]={{1840,-230,1600,205},{2250,-180,1670,150},{1760,-420,2180,155},{1410,-270,1720,190}};
+enum {DAY_NISLANDS=sizeof day_islands/sizeof day_islands[0]};
+
+static const short day_rows[][3]={{-900,-1080,540},{-550,-1160,640},{-150,-1100,690},{250,-1030,720},{650,-1000,645},{1050,-900,480},{1450,-670,400},{1750,-410,180},{2100,-620,450},{2450,-500,680},{2800,-320,750},{3200,-450,650}};
+enum {DAY_NROWS=sizeof day_rows/sizeof day_rows[0]};
+static const short day_back_gems[3][2]={{120,2100},{300,2270},{420,2440}};
+static const short day_gemsites[3][2]={{-180,600},{-690,850},{-260,1000}};
+enum {DAY_MUSH_X=770,DAY_MUSH_Z=620,DAY_MUSH_Y=-68,DAY_MUSH_R=145,DAY_TREE_X=-490,DAY_TREE_Z=570,DAY_TREE_R=280,DAY_ENEMY_X=0,DAY_ENEMY_Z=370};
+static int day_edge(int z,int side){
+ for(int i=0;i<DAY_NROWS-1;i++)if(z<=day_rows[i+1][0])return day_rows[i][side]+(day_rows[i+1][side]-day_rows[i][side])*(z-day_rows[i][0])/(day_rows[i+1][0]-day_rows[i][0]);
+ return day_rows[DAY_NROWS-1][side];
+}
+static int day_mush_here(int x,int z){int dx=x-DAY_MUSH_X,dz=z-DAY_MUSH_Z;return dx*dx+dz*dz<DAY_MUSH_R*DAY_MUSH_R;}
+static int day_on_land(int x,int z){return z>=day_rows[0][0]&&z<=day_rows[DAY_NROWS-1][0]&&x>=day_edge(z,1)&&x<=day_edge(z,2);}
+static int day_island_at(int x,int z){
+ // 7-sided caps: conservative circular support radius inside the visible mesh.
+ for(int i=0;i<DAY_NISLANDS;i++){
+  const DayIsland *a=&day_islands[i];int dx=x-a->x,dz=z-a->z,r=a->r-18;
+  if(dx*dx+dz*dz<r*r)return i;
+ }
+ return -1;
+}
+static int day_island_here(int x,int z){return day_island_at(x,z)>=0;}
+static int day_ground_height(int x,int z){
+ int dx=x-DAY_HILL_X,dz=z-DAY_HILL_Z,d=dx*dx+dz*dz;
+ return d<DAY_HILL_R*DAY_HILL_R?-130*(DAY_HILL_R*DAY_HILL_R-d)/(DAY_HILL_R*DAY_HILL_R):0;
+}
+static int day_nest_here(int x,int z){int dx=x-DAY_NEST_X,dz=z-DAY_NEST_Z;return dx*dx+dz*dz<110*110;}
+static int day_ledge_here(int x,int z){return abs_i(x-DAY_LEDGE_X)<185&&abs_i(z-DAY_LEDGE_Z)<125;}
+static int day_bone_here(int x,int z){
+ int dx=abs_i(x-DAY_BONE_X),dz=abs_i(z-DAY_BONE_Z);
+ return dz<145&&dx<(dz>75?87:53);
+}
+static int day_skull_bank(int x,int z){
+ if(z>=3460&&z<=3980)return x>=-235&&x<=1200;
+ if(z>3980&&z<=4460)return x>=710&&x<=1460;
+ return 0;
+}
+static int day_skull_solid(int x,int z){return abs_i(x-DAY_SKULL_X)<445&&z>=DAY_SKULL_Z-18&&z<=DAY_SKULL_Z+410;}
+static int day_surface(int x,int z,int y){
+ int bi=day_bird_head_at(x,z);if(bi>=0&&y<=day_bird_head(bi)+8)return day_bird_head(bi);
+ if(day_bird_ground(x,z)&&y<=DAY_CLIFF_Y+8)return DAY_CLIFF_Y;
+ int ci=day_cliff_cap_at(x,z);if(ci>=0&&y<=day_cliff_caps[ci].y+8)return day_cliff_caps[ci].y;
+ if(day_cliff_upper(x,z)&&y<=DAY_CLIFF_Y+8)return DAY_CLIFF_Y;
+ if(day_cliff_lower(x,z))return 0;
+ if(day_bone_here(x,z)&&y<=DAY_BONE_Y+8)return DAY_BONE_Y;
+ if(day_mush_here(x,z)&&y<=DAY_MUSH_Y+8)return DAY_MUSH_Y;
+ int i=day_island_at(x,z);
+ if(i>=0&&y<=day_islands[i].y+8)return day_islands[i].y;
+ int top=day_nest_state==2?DAY_NEST_RIM:DAY_NEST_TOP;
+ if(day_nest_here(x,z)&&y<=top+8)return top;
+ if(day_ledge_here(x,z)&&y<=DAY_LEDGE_Y+8)return DAY_LEDGE_Y;
+ return day_on_land(x,z)?day_ground_height(x,z):day_skull_bank(x,z)?0:900;
+}
+static int day_tree_solid(int x,int z){int dx=x-DAY_TREE_X,dz=z-DAY_TREE_Z;return dx*dx+dz*dz<(DAY_TREE_R+28)*(DAY_TREE_R+28);}
+static void day_dialog_load(void){
+ static const PackedTexture pages[]={PACKED_TEXTURE(day_dialog1_tex),PACKED_TEXTURE(day_dialog2_tex),PACKED_TEXTURE(day_dialog3_tex),PACKED_TEXTURE(day_dialog4_tex),PACKED_TEXTURE(day_dialog5_tex),PACKED_TEXTURE(day_dialog6_tex),PACKED_TEXTURE(day_dialog7_tex)};
+ RECT r={640,168,256,48};dialog_upload(&r,pages[day_page-1]);day_page_start=(unsigned)VSync(-1);
+}
+static void day_reset(void){
+ day_intro_tick=0;day_cliff_lands=day_cliff_mask=day_cliff_seen=0;for(int i=0;i<3;i++)day_cliff_flash[i]=day_bird_lower[i]=0;day_bird_lands=day_bird_seen=0;
+ player=(Pos){0,0,-170};grounded=1;vy=0;yaw=0;alice_heading=0;alice_motion=0;closeup=0;steps=0;jump_age=0;peak=0;
+ day_gems=day_hit=day_slashes=day_quakes=day_mushlands=day_falls=day_enemy=0;
+ day_slash_timer=day_quake_timer=day_enemy_timer=day_burst=0;day_invited=day_riding=day_ride_tick=day_rides=day_island_lands=day_boosts=0;day_cap_pulse=day_launch=day_flycam=0;day_keys=day_keypickups=day_keyflash=0;day_keymask=day_bone_lands=day_skull_seen=0;day_nest_state=day_nest_tick=day_nest_lands=day_nest_clears=day_hill_seen=0;day_page=1;day_dialog_load();
+}
+static void day_load(void){
+ RECT r={640,256,128,192};DrawSync(0);LoadImage(&r,(const uint32_t*)day_atlas_tex);DrawSync(0);RECT k={768,256,128,32};LoadImage(&k,(const uint32_t*)day_keyhud_tex);DrawSync(0);day_key_page=getTPage(2,0,768,256);RECT sk={896,256,64,64};LoadImage(&sk,(const uint32_t*)day_skull_stone_tex);DrawSync(0);day_skull_page=getTPage(2,0,896,256);RECT dc={832,320,64,64};LoadImage(&dc,(const uint32_t*)day_cliff_tex);DrawSync(0);day_cliff_page=getTPage(2,0,832,256);RECT cr={768,320,64,64},cp={896,320,64,64};LoadImage(&cr,(const uint32_t*)day_cliff_red_tex);DrawSync(0);LoadImage(&cp,(const uint32_t*)day_cliff_pulse_tex);DrawSync(0);day_cliff_red_page=getTPage(2,0,768,256);day_cliff_pulse_page=getTPage(2,0,896,256);RECT bb={768,384,64,64},bh={832,384,64,64},bn={896,384,64,64};LoadImage(&bb,(const uint32_t*)day_bird_body_tex);DrawSync(0);LoadImage(&bh,(const uint32_t*)day_bird_head_tex);DrawSync(0);LoadImage(&bn,(const uint32_t*)day_bird_nest_tex);DrawSync(0);day_bird_body_page=getTPage(2,0,768,256);day_bird_head_page=getTPage(2,0,832,256);day_bird_nest_page=getTPage(2,0,896,256);RECT w={896,192,64,64};LoadImage(&w,(const uint32_t*)cat_nest_tex);DrawSync(0);day_reset();day_intro_seen=0;day_intro_tick=1;day_page=6;day_dialog_load();day_intro_start=(unsigned)VSync(-1);
+}
+static void day_attack(int quake){
+ if(day_enemy)return;
+ int dx=DAY_ENEMY_X-player.x,dz=DAY_ENEMY_Z-player.z;
+ int along=mul(dx,isin(alice_heading))+mul(dz,icos(alice_heading));
+ int across=mul(dx,icos(alice_heading))-mul(dz,isin(alice_heading));
+ // C tutorial: Square hits in front; Circle quake affects nearby enemies.
+ // Range, recovery and response are provisional. No guessed original HP.
+ if(quake?dx*dx+dz*dz<265*265:along>0&&along<200&&abs_i(across)<88){
+  day_hit++;day_enemy=1;day_enemy_timer=28;
+ }
+}
+static void day_ride_move(void){
+ unsigned t=clamp((int)((unsigned)VSync(-1)-day_ride_start),0,DAY_RIDE_LENGTH);
+ day_ride_tick=t;
+ // C 612–622s attached flight, then release and touchdown by 623.5s.
+ // Inferred local trajectory; not original camera/input script.
+ static const short times[]={0,100,225,370,540,600};
+ Pos p[]={day_ride_origin,{970,-380,815},{1250,-500,1080},{1570,-460,1370},{1840,-420,1600},{1840,DAY_ISLAND_Y,1600}};
+ int i=0;while(i<4&&t>=(unsigned)times[i+1])i++;
+ int f=(t-times[i])*4096/(times[i+1]-times[i]);
+ player=(Pos){p[i].x+mul(p[i+1].x-p[i].x,f),p[i].y+mul(p[i+1].y-p[i].y,f),p[i].z+mul(p[i+1].z-p[i].z,f)};
+ yaw=512;alice_heading=512;grounded=0;alice_motion=0;
+ if(t>=540)day_riding=2;
+ if(t>=DAY_RIDE_LENGTH){day_riding=0;day_flycam=0;grounded=1;vy=0;day_island_lands++;g_trace.landings++;day_rides++;day_launch=0;
+  if(!(day_gems&8)){day_gems|=8;day_burst=18;}
+ }
+}
+static void day_take_key(unsigned bit){
+ if(day_keymask&bit)return;day_keymask|=bit;day_keys++;day_keypickups++;day_keyflash=24;
+ if(bit==2){day_page=5;day_dialog_load();}
+}
+static void day_step(unsigned keys,unsigned pressed){
+ if(pressed&PAD_START){day_reset();return;}
+ if(day_intro_tick){
+  day_intro_tick=1+(unsigned)VSync(-1)-day_intro_start;
+  if(day_intro_tick>=1020){day_intro_seen=1;day_reset();return;}
+  if(day_intro_tick>=600)day_page=0;
+  else if(day_intro_tick>=315&&day_page!=7){day_page=7;day_dialog_load();}
+  return;
+ }
+ if(day_page==5){if((unsigned)VSync(-1)-day_page_start>=210)day_page=0;}
+ else if(day_page){
+  if((pressed&PAD_CROSS)&&(unsigned)VSync(-1)-day_page_start>=60){
+   if(day_page==4)day_page=0;else if(++day_page>3)day_page=0;else day_dialog_load();
+  }
+  return;
+ }
+ if(day_riding){day_ride_move();return;}
+ if(day_nest_state==1){day_nest_tick=clamp((int)((unsigned)VSync(-1)-day_nest_start),0,DAY_NEST_LENGTH);if(day_nest_tick>=DAY_NEST_LENGTH){day_nest_state=2;day_nest_clears++;}}
+
+ day_flycam=day_invited&&day_mush_here(player.x,player.z);
+ if(day_cap_pulse)day_cap_pulse--;for(int i=0;i<3;i++){if(day_cliff_flash[i])day_cliff_flash[i]--;if((day_keymask&(16u<<i))&&day_bird_lower[i]<60)day_bird_lower[i]++;}
+ if(day_slash_timer)day_slash_timer--;
+ if(day_quake_timer)day_quake_timer--;
+ if(day_enemy_timer)day_enemy_timer--;
+ if(day_burst)day_burst--;if(day_keyflash)day_keyflash--;
+ if(pressed&PAD_SQUARE){day_slash_timer=16;day_slashes++;day_attack(0);}
+ if(pressed&PAD_CIRCLE){day_quake_timer=22;day_quakes++;day_attack(1);}
+ if(keys&PAD_L1)yaw=(yaw-32)&4095;if(keys&PAD_R1)yaw=(yaw+32)&4095;
+ int dx=!!(keys&PAD_RIGHT)-!!(keys&PAD_LEFT),dz=!!(keys&PAD_UP)-!!(keys&PAD_DOWN);
+ if(pressed&PAD_SELECT)closeup^=1;
+ int cs=icos(yaw),sn=isin(yaw);
+ int nx=clamp(player.x+mul(cs,dx*11)+mul(sn,dz*11),-1700,2700);
+ int nz=clamp(player.z-mul(sn,dx*11)+mul(cs,dz*11),-1250,5830);
+ if(!day_tree_solid(nx,nz)&&!day_skull_solid(nx,nz)&&!((day_cliff_upper(nx,nz)||day_bird_ground(nx,nz))&&player.y>DAY_CLIFF_Y+8)){player.x=nx;player.z=nz;}else g_trace.collisions++;
+ alice_motion=!!(dx||dz);if(alice_motion){steps++;int target=dz>0?(dx>0?512:dx<0?-512:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(target+yaw)&4095;}
+ if(grounded){
+  int floor=day_surface(player.x,player.z,player.y);
+  if(day_on_land(player.x,player.z)&&floor==day_ground_height(player.x,player.z)&&abs_i(floor-player.y)<=18)player.y=floor;
+  else if(floor>player.y){grounded=0;vy=0;jump_age=0;}
+ }
+ if((pressed&PAD_CROSS)&&grounded){
+  day_launch=(day_invited&&day_mush_here(player.x,player.z)&&player.y==DAY_MUSH_Y);
+  grounded=0;vy=day_launch?-37:-22;g_trace.jumps++;jump_age=0;peak=0;
+  if(day_launch){day_boosts++;day_cap_pulse=12;}
+ }
+ if(!grounded){
+  int oldy=player.y;player.y+=vy;vy+=2;jump_age++;
+  if(-player.y>peak)peak=-player.y;
+  int floor=day_surface(player.x,player.z,oldy);
+  if(day_launch&&day_mush_here(player.x,player.z)&&player.y<-148){
+   day_riding=1;day_ride_start=(unsigned)VSync(-1);day_ride_tick=0;day_ride_origin=player;day_launch=0;return;
+  }
+  if(vy>=0&&oldy<=floor&&player.y>=floor&&floor<900){
+   player.y=floor;grounded=1;vy=0;g_trace.landings++;day_launch=0;
+   if(floor==DAY_MUSH_Y){day_mushlands++;day_cap_pulse=12;if(!day_invited){day_invited=1;day_flycam=1;day_page=4;day_dialog_load();}}
+   if(day_island_at(player.x,player.z)>=0&&floor==day_islands[day_island_at(player.x,player.z)].y)day_island_lands++;
+   if(floor==DAY_NEST_TOP&&day_nest_here(player.x,player.z)){day_nest_lands++;if(!day_nest_state){day_nest_state=1;day_nest_start=(unsigned)VSync(-1);day_nest_tick=0;}}
+   if(floor==DAY_NEST_RIM&&day_nest_here(player.x,player.z))day_nest_lands++;
+   if(floor==DAY_BONE_Y&&day_bone_here(player.x,player.z))day_bone_lands++;
+   int ci=day_cliff_cap_at(player.x,player.z);if(ci>=0&&floor==day_cliff_caps[ci].y){day_cliff_lands++;day_cliff_mask|=1u<<ci;day_cliff_flash[ci]=25;}
+   int bi=day_bird_head_at(player.x,player.z);if(bi>=0&&floor==day_bird_head(bi))day_bird_lands++;
+
+  }
+  // Local safety reset for unmodelled void; no claim about original death/HP.
+  if(player.y>540){player=(Pos){0,0,-170};grounded=1;vy=0;yaw=0;alice_heading=0;day_falls++;day_launch=0;}
+ }
+ for(int i=0;i<3;i++)if(!(day_gems&(1u<<i))){
+  int gx=player.x-day_gemsites[i][0],gz=player.z-day_gemsites[i][1];
+  if(gx*gx+gz*gz<105*105&&player.y>-190){day_gems|=1u<<i;day_burst=18;}
+ }
+ if(day_ground_height(player.x,player.z)<-20&&grounded)day_hill_seen=1;
+ for(int i=0;i<3;i++)if(!(day_gems&(16u<<i))){
+  int gx=player.x-day_back_gems[i][0],gz=player.z-day_back_gems[i][1];
+  if(gx*gx+gz*gz<105*105&&abs_i(player.y-day_ground_height(day_back_gems[i][0],day_back_gems[i][1]))<100){day_gems|=16u<<i;day_burst=18;}
+ }
+ // C shows a key on the neighbor and successful key pickups on the later
+ // skull route; exact original pickup radius is unknown. A local unique key.
+ if(!(day_keymask&1)&&grounded&&day_island_at(player.x,player.z)==1){
+  int dx=player.x-DAY_KEY_X,dz=player.z-DAY_KEY_Z;
+  if(dx*dx+dz*dz<82*82)day_take_key(1);
+ }
+
+ // C 694.5s shows key pickup on/above bone before skull; later grass pickup
+ // at 711.5s. No requirement or successful socket-key collection inferred.
+ if(!(day_keymask&2)&&grounded&&day_bone_here(player.x,player.z)){
+  int dx=player.x-DAY_BONE_X,dz=player.z-DAY_BONE_KEY_Z;if(dx*dx+dz*dz<85*85)day_take_key(2);
+ }
+ if(day_cliff_upper(player.x,player.z)&&grounded&&player.y==DAY_CLIFF_Y){
+  day_cliff_seen=1;if(!(day_keymask&8)){int dx=player.x-DAY_CLIFF_KEY_X,dz=player.z-DAY_CLIFF_KEY_Z;if(dx*dx+dz*dz<85*85)day_take_key(8);}
+ }
+ if(day_bird_ground(player.x,player.z)&&grounded&&player.y==DAY_CLIFF_Y){
+  day_bird_seen=1;
+  for(int i=0;i<3;i++){int dx=player.x-day_bird_sites[i],dz=player.z-DAY_BIRD_Z;if(dx*dx+dz*dz<82*82)day_take_key(16u<<i);}
+ }
+ if(day_skull_bank(player.x,player.z))day_skull_seen=1;
+ if(!(day_keymask&4)&&grounded&&day_skull_bank(player.x,player.z)){
+  int dx=player.x-DAY_GRASS_KEY_X,dz=player.z-DAY_GRASS_KEY_Z;if(dx*dx+dz*dz<85*85)day_take_key(4);
+ }
+
+}
+static void day_terrain(void){
+ uint16_t old=tpage;tpage=groundpage;
+ // Tiled native water lower than the grassy bank, independent world-space mesh.
+ ground_pass=1;
+ for(int z=-2200;z<6400;z+=480)for(int x=-2160;x<2640;x+=480){
+  if(abs_i(x+240-player.x)>2600||abs_i(z+240-player.z)>3200||!coarse_visible(x+240,z+240,480))continue;
+  int dist=abs_i(x+240-player.x)+abs_i(z+240-player.z);
+  texture_tint=dist>2200?0x2858a0:dist>1400?0x487099:0;
+  f_texquad((Pos){x,150,z},(Pos){x+480,150,z},(Pos){x,150,z+480},(Pos){x+480,150,z+480},0,64,63,127);
+ }
+ texture_tint=0;
+ // Grass across each longitudinal row; narrow pale green banks match C.
+ ground_pass=2;
+ for(int i=0;i<DAY_NROWS-1;i++){
+  int z=day_rows[i][0],z2=day_rows[i+1][0],l=day_rows[i][1],r=day_rows[i][2],l2=day_rows[i+1][1],r2=day_rows[i+1][2];
+  if(abs_i((z+z2)/2-player.z)>2000)continue;
+  f_texquad((Pos){l,0,z},(Pos){l+90,0,z},(Pos){l2,0,z2},(Pos){l2+90,0,z2},64,0,127,63);
+  f_texquad((Pos){r-135,0,z},(Pos){r,0,z},(Pos){r2-135,0,z2},(Pos){r2,0,z2},64,0,127,63);
+  int divs=(i>=7&&abs_i((z+z2)/2-player.z)>1150)?2:5;
+  for(int j=0;j<divs;j++){
+   int a=l+90+(r-l-225)*j/divs,b=l+90+(r-l-225)*(j+1)/divs,c=l2+90+(r2-l2-225)*j/divs,d=l2+90+(r2-l2-225)*(j+1)/divs;
+   f_texquad((Pos){a,0,z},(Pos){b,0,z},(Pos){c,0,z2},(Pos){d,0,z2},0,0,63,63);
+  }
+  ground_pass=0;texture_tint=0x508044;
+  f_texquad((Pos){l,0,z},(Pos){l2,0,z2},(Pos){l+40,170,z},(Pos){l2+40,170,z2},64,64,127,127);
+  f_texquad((Pos){r,0,z},(Pos){r2,0,z2},(Pos){r-45,170,z},(Pos){r2-45,170,z2},64,64,127,127);
+  ground_pass=2;texture_tint=0;
+ }
+ ground_pass=0;tpage=old;
+}
+static void day_tree(void){
+ Pos a[4][8];static const short rs[]={355,275,250,208},ys[]={0,-220,-700,-1500};
+ uint16_t old=tpage;tpage=groundpage;cull_back=1;
+ for(int j=0;j<4;j++)for(int i=0;i<8;i++){int ang=i*512;a[j][i]=(Pos){DAY_TREE_X+mul(rs[j],icos(ang)),ys[j],DAY_TREE_Z+mul(rs[j],isin(ang))};}
+ for(int j=0;j<3;j++)for(int i=0;i<8;i++){int k=(i+1)&7;f_texquad(a[j+1][i],a[j+1][k],a[j][i],a[j][k],64,64,127,127);}
+ cull_back=0;
+ for(int i=0;i<6;i++){int ang=i*683;Pos root={DAY_TREE_X+mul(470,icos(ang)),0,DAY_TREE_Z+mul(470,isin(ang))};tri(root,a[0][i],a[1][i],0x775313);}
+ tpage=old;
+}
+static void day_mush(void){
+ Pos top={DAY_MUSH_X,DAY_MUSH_Y-15,DAY_MUSH_Z},bot={DAY_MUSH_X,DAY_MUSH_Y+28,DAY_MUSH_Z};
+ Pos a[10],b[10];for(int i=0;i<10;i++){int ang=i*4096/10;a[i]=(Pos){DAY_MUSH_X+mul(139,icos(ang)),DAY_MUSH_Y,DAY_MUSH_Z+mul(125,isin(ang))};b[i]=(Pos){DAY_MUSH_X+mul(107,icos(ang)),DAY_MUSH_Y+34,DAY_MUSH_Z+mul(95,isin(ang))};}
+ box(DAY_MUSH_X,150,DAY_MUSH_Z,17,DAY_MUSH_Y<0?215:150,17,0xace0cc);
+ for(int i=0;i<10;i++){int k=(i+1)%10;tri(top,a[i],a[k],day_cap_pulse?((i&1)?0xb538e8:0x8526bf):((i&1)?0xf52c4e:0xd11937));quad(a[i],a[k],b[i],b[k],day_cap_pulse?0x4c157e:0x940d34);tri(bot,b[k],b[i],0xd18c9a);}
+}
+static void day_islet(int x,int z,int radius,int height){
+ if(!coarse_visible(x,z,radius))return;
+ Pos a[8],b[8];uint16_t old=tpage;tpage=groundpage;
+ for(int i=0;i<8;i++){int t=i*512;a[i]=(Pos){x+mul(radius,icos(t)),-height,z+mul(radius,isin(t))};b[i]=(Pos){x+mul(radius*2/3,icos(t)),180,z+mul(radius*2/3,isin(t))};}
+ for(int i=0;i<8;i++){int k=(i+1)&7;ttri((Pos){x,-height,z},a[i],a[k],31,31,(i&1)?0:63,0,(k&1)?0:63,63);f_texquad(a[i],a[k],b[i],b[k],64,64,127,127);}
+ tpage=old;
+}
+static void day_creature(void){
+ if(day_enemy&&!day_enemy_timer)return;
+ int x=DAY_ENEMY_X,z=DAY_ENEMY_Z,y=-mul(8,isin(g_trace.frames*180));
+ if(day_enemy){y-=mul(95,isin((28-day_enemy_timer)*2048/28));x+=(28-day_enemy_timer)*4;}
+ // Purple cap/blue body observed at tree (590s); hit effect a proxy.
+ Pos a[6],b[6];for(int i=0;i<6;i++){int ang=i*683;a[i]=(Pos){x+mul(44,icos(ang)),y-65,z+mul(43,isin(ang))};b[i]=(Pos){x+mul(29,icos(ang)),y-28,z+mul(27,isin(ang))};}
+ for(int i=0;i<6;i++){int k=(i+1)%6;tri((Pos){x,y-87,z},a[i],a[k],(i&1)?0x8429ad:0x9b48cc);quad(a[i],a[k],b[i],b[k],0x68368c);tri((Pos){x,y-5,z},b[i],b[k],0x438eaa);}
+ for(int s=-1;s<=1;s+=2)box(x+22*s,y,z,10,18,14,0x18272c);
+}
+static void day_float_island(int x,int y,int z,int r,int solid){
+ if(!coarse_visible(x,z,r+100))return;
+ Pos top[7],low[7],tip={x,y+290,z};uint16_t old=tpage;tpage=groundpage;
+ for(int i=0;i<7;i++){int ang=i*4096/7;top[i]=(Pos){x+mul(r,icos(ang)),y,z+mul(r,isin(ang))};low[i]=(Pos){x+mul(r*3/4,icos(ang)),y+120,z+mul(r*3/4,isin(ang))};}
+ for(int i=0;i<7;i++){int k=(i+1)%7,ang=i*4096/7,aa=k*4096/7;
+  ttri((Pos){x,y,z},top[i],top[k],31,31,31+mul(30,icos(ang)),31+mul(30,isin(ang)),31+mul(30,icos(aa)),31+mul(30,isin(aa)));
+  quad(top[i],top[k],low[i],low[k],(i&1)?0x172b0e:0x263916);tri(tip,low[k],low[i],0x101d0f);
+ }
+ tpage=old;
+}
+static Pos flypos(Pos c,int x,int y,int z,int cs,int sn){return (Pos){c.x+mul(cs,x)+mul(sn,z),c.y+y,c.z-mul(sn,x)+mul(cs,z)};}
+static void day_flying(void){
+ if(!day_invited||day_riding==2|| (day_rides&&!day_riding&&!day_mush_here(player.x,player.z)))return;
+ Pos c=day_riding==1?(Pos){player.x,player.y-330,player.z}:(Pos){DAY_MUSH_X+20,-425+mul(18,isin(g_trace.frames*90)),DAY_MUSH_Z+15};
+ if(!coarse_visible(c.x,c.z,450))return;
+ int q=day_riding?alice_heading:1024,cs=icos(q),sn=isin(q);
+ #define FLY(x,y,z) flypos(c,x,y,z,cs,sn)
+ Pos a=FLY(0,-62,0),b=FLY(0,66,0),r=FLY(46,8,0),l=FLY(-46,8,0),f=FLY(0,8,30),back=FLY(0,8,-27);
+ tri(a,r,f,0xfa321d);tri(a,f,l,0xe52310);tri(a,l,back,0xca1c13);tri(a,back,r,0xf3421b);
+ tri(b,f,r,0xd52912);tri(b,l,f,0xf04a0d);tri(b,back,l,0xb91d10);tri(b,r,back,0xae190b);
+ // Thin elongated dark neck and yellow angular head with a short red beak.
+ Pos neck0=FLY(0,-56,0),neck1=FLY(0,-165,13);
+ quad(FLY(-4,-56,0),FLY(4,-56,0),FLY(-4,-165,13),FLY(4,-165,13),0x62492b);
+ quad(FLY(0,-56,-4),FLY(0,-56,4),FLY(0,-165,9),FLY(0,-165,17),0x352826);
+ Pos h0=FLY(0,-215,8),h1=FLY(0,-155,5),h2=FLY(-33,-180,6),h3=FLY(33,-180,6),h4=FLY(0,-179,48),h5=FLY(0,-176,-21);
+ tri(h0,h2,h4,0xeed038);tri(h0,h4,h3,0xffdb3c);tri(h0,h3,h5,0xa9a735);tri(h0,h5,h2,0xd1ae25);
+ tri(h1,h4,h2,0xed9e23);tri(h1,h3,h4,0xf7b621);tri(h1,h5,h3,0xc58220);tri(h1,h2,h5,0xcfa82d);
+ for(int s=-1;s<=1;s+=2){tri(FLY(s*24,-194,19),FLY(s*29,-176,24),FLY(s*19,-175,34),0x1b1715);}
+ tri(FLY(-15,-175,42),FLY(15,-175,42),FLY(0,-167,72),0xf75317);
+ // Jointed dark/red wings, fast flap localized to the shoulders.
+ int flap=mul(83,isin(g_trace.frames*425));
+ for(int s=-1;s<=1;s+=2){
+  Pos w0=FLY(s*30,-24,-4),w1=FLY(s*100,-50-flap,4),w2=FLY(s*145,-40-flap*3/2,-8),w3=FLY(s*182,-2-flap*3/2,-35),w4=FLY(s*102,8-flap,-35);
+  tri(w0,w1,w4,0xca261b);tri(w1,w2,w4,0x781d20);tri(w2,w3,w4,0x962620);
+  tri(w0,FLY(s*44,-16,8),w1,0xf64b24);tri(w1,FLY(s*112,-43-flap,8),w2,0xf03c1a);
+ }
+ // Golden lower gripping form. Alice hangs underneath, not on the back.
+ Pos k0=FLY(0,56,0),k1=FLY(-25,93,4),k2=FLY(25,93,4),k3=FLY(0,104,35);
+ tri(k0,k1,k3,0xf6c84a);tri(k0,k3,k2,0xf49823);tri(k0,k2,k1,0xd94319);
+ tri(k1,k2,k3,0xf6d04a);
+ #undef FLY
+}
+static void day_ride_environment(void){
+ // The same four caps now share render and collision coordinates.
+ for(int i=0;i<DAY_NISLANDS;i++)day_float_island(day_islands[i].x,day_islands[i].y,day_islands[i].z,day_islands[i].r,1);
+ if(!(day_gems&8)){
+  int x=DAY_ISLAND_X,z=DAY_ISLAND_Z,y=DAY_ISLAND_Y-75;Pos top={x,y-49,z},bt={x,y+30,z};
+  for(int i=0;i<6;i++){int a=i*683,b=(i+1)*683;Pos p={x+mul(32,icos(a)),y,z+mul(32,isin(a))},q={x+mul(32,icos(b)),y,z+mul(32,isin(b))};tri(top,p,q,0xffdb29);tri(bt,q,p,0xe8a923);}
+ }
+ // Upright rotating key: visually documented on the adjacent islet.
+ if(!(day_keymask&1)&&coarse_visible(DAY_KEY_X,DAY_KEY_Z,180)){
+  int x=DAY_KEY_X,y=DAY_KEY_Y-77,z=DAY_KEY_Z;
+  int cs=icos(g_trace.frames*27),sn=isin(g_trace.frames*27);
+  #define KP(u,v) ((Pos){x+mul((u),cs),y+(v),z+mul((u),sn)})
+  for(int i=0;i<8;i++){int a=i*512,b=(i+1)*512;
+   quad(KP(mul(23,icos(a)),mul(23,isin(a))),KP(mul(23,icos(b)),mul(23,isin(b))),KP(mul(12,icos(a)),mul(12,isin(a))),KP(mul(12,icos(b)),mul(12,isin(b))),i&1?0xeac961:0xc49136);
+  }
+  quad(KP(-5,17),KP(5,17),KP(-5,61),KP(5,61),0xedc650);
+  quad(KP(5,44),KP(22,44),KP(5,55),KP(22,55),0xd6ac39);
+  #undef KP
+ }
+}
+static void day_keys_hud(void){
+ if(!day_keys)return;
+ if(next+2*sizeof(POLY_FT4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);setXY4(p,15,62,47,62,15,94,47,94);setUV4(p,0,0,31,0,0,31,31,31);p->tpage=day_key_page;p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);
+ int u=33+13*(clamp(day_keys,1,7)-1);p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);setXY4(p,55,67,68,67,55,88,68,88);setUV4(p,u,5,u+12,5,u,25,u+12,25);p->tpage=day_key_page;p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);
+}
+
+static void day_dialog_draw(void){
+ if(!day_page)return;
+ if(next+sizeof(TILE)+sizeof(POLY_FT4)+2*sizeof(POLY_F4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ int w=clamp(((int)((unsigned)VSync(-1)-day_page_start))*5,1,256);
+ POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);setXY4(p,25,156,25+w,156,25,204,25+w,204);setUV4(p,0,168,w-1,168,0,215,w-1,215);p->tpage=getTPage(2,0,640,0);p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);
+ if(day_page<5&&(unsigned)VSync(-1)-day_page_start>=60){
+ for(int i=0;i<2;i++){POLY_F4*q=(POLY_F4*)next;setPolyF4(q);setRGB0(q,120,143,209);if(!i)setXY4(q,299,211,301,211,306,218,308,218);else setXY4(q,306,211,308,211,299,218,301,218);addPrim(db[active].ot,q);next+=sizeof(*q);}
+ }
+ TILE*b=(TILE*)next;setTile(b);setRGB0(b,0,0,0);setXY0(b,0,150);setWH(b,320,75);addPrim(db[active].ot,b);next+=sizeof(*b);
+}
+static void day_sky(void){
+ if(next+sizeof(POLY_FT4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);
+ setXY4(p,0,0,320,0,0,104,320,104);setUV4(p,0,128,127,128,0,191,127,191);
+ p->tpage=groundpage;p->clut=0;addPrim(db[active].ot+OT_LEN-1,p);next+=sizeof(*p);
+}
+static void day_leaf_border(void){
+ for(int i=0;i<16;i++){
+  int z=-650+i*125,x=day_edge(z,2)-150;
+  if(!coarse_visible(x,z,120))continue;
+  for(int j=0;j<3;j++){
+   int a=x-17*j,b=z+(j-1)*23;
+   tri((Pos){a-50,-4,b-16},(Pos){a+12,-22,b},(Pos){a-24,-4,b+15},0x164719);
+   tri((Pos){a-38,-4,b-12},(Pos){a+12,-22,b},(Pos){a-19,-4,b+12},0x286d27);
+  }
+ }
+}
+static void day_back_gem(int x,int z,int index){
+ int y=day_ground_height(x,z)-75+mul(10,isin(g_trace.frames*90+index*400)),phase=g_trace.frames*36+index*381;
+ Pos top={x,y-50,z},bot={x,y+40,z};
+ for(int i=0;i<6;i++){int a=i*683+phase,b=(i+1)*683+phase;Pos p={x+mul(33,icos(a)),y,z+mul(33,isin(a))},q={x+mul(33,icos(b)),y,z+mul(33,isin(b))};tri(top,p,q,(i&1)?0xf1bd04:0xffe144);tri(bot,q,p,0xeac029);}
+}
+static void day_mound(void){
+ if(player.z<1400||!coarse_visible(DAY_HILL_X,DAY_HILL_Z,DAY_HILL_R+150))return;
+ Pos r[3][10];uint16_t old=tpage;tpage=groundpage;texture_tint=0xb9a84a;
+ for(int j=0;j<3;j++)for(int i=0;i<10;i++){int rr=DAY_HILL_R*(3-j)/3,a=i*4096/10,x=DAY_HILL_X+mul(rr,icos(a)),z=DAY_HILL_Z+mul(rr,isin(a));r[j][i]=(Pos){x,day_ground_height(x,z)-2,z};}
+ for(int j=0;j<2;j++)for(int i=0;i<10;i++){int k=(i+1)%10;f_texquad(r[j][i],r[j][k],r[j+1][i],r[j+1][k],64,0,127,63);}
+ for(int i=0;i<10;i++)ttri((Pos){DAY_HILL_X,-132,DAY_HILL_Z},r[2][i],r[2][(i+1)%10],96,31,64,0,127,63);
+ texture_tint=0;tpage=old;
+ // Tall warm ochre rock at the far bank, visual silhouette only.
+ if(player.z<2850)witch_round(600,-180,2680,230,260,175,0xd29719);
+}
+static void day_nest_render(void){
+ if(player.x>490||abs_i(player.z-DAY_NEST_Z)>1100||!coarse_visible(DAY_NEST_X,DAY_NEST_Z,320))return;
+ // Low brown branch-side ledge beneath the red lobes.
+ uint16_t old=tpage;tpage=groundpage;
+ f_texquad((Pos){DAY_LEDGE_X-185,DAY_LEDGE_Y,DAY_LEDGE_Z-125},(Pos){DAY_LEDGE_X+185,DAY_LEDGE_Y,DAY_LEDGE_Z-125},(Pos){DAY_LEDGE_X-185,DAY_LEDGE_Y,DAY_LEDGE_Z+125},(Pos){DAY_LEDGE_X+185,DAY_LEDGE_Y,DAY_LEDGE_Z+125},64,64,127,127);
+ // The branch reaches from the large trunk to the local ledge. Its
+ // exact hidden geometry is uncertain, but it is a connected 3D form.
+ Pos a={DAY_TREE_X+60,-80,DAY_TREE_Z+100},b={DAY_NEST_X,-75,DAY_NEST_Z};
+ Pos aa={a.x-85,a.y,a.z+50},ab={a.x+85,a.y,a.z-50},ba={b.x-110,b.y,b.z+70},bb={b.x+110,b.y,b.z-70};
+ f_texquad(aa,ab,ba,bb,64,64,127,127);
+ f_texquad(aa,ba,(Pos){aa.x,aa.y+100,aa.z},(Pos){ba.x,ba.y+52,ba.z},64,64,127,127);
+ f_texquad(ab,bb,(Pos){ab.x,ab.y+100,ab.z},(Pos){bb.x,bb.y+52,bb.z},64,64,127,127);
+ tpage=old;
+ // Wicker bowl attached to trunk, dark opening and gold-brown rim.
+ Pos r[2][10];for(int i=0;i<10;i++){int a=i*4096/10;r[0][i]=(Pos){DAY_NEST_X+mul(120,icos(a)),DAY_NEST_RIM,DAY_NEST_Z+mul(112,isin(a))};r[1][i]=(Pos){DAY_NEST_X+mul(88,icos(a)),DAY_LEDGE_Y+14,DAY_NEST_Z+mul(78,isin(a))};}
+ tpage=getTPage(2,0,896,0);texture_tint=0xe0b060;
+ for(int i=0;i<10;i++){int k=(i+1)%10;f_texquad(r[0][i],r[0][k],r[1][i],r[1][k],0,192,63,255);}
+ texture_tint=0;tpage=old;
+ for(int i=0;i<10;i++){int k=(i+1)%10;tri((Pos){DAY_NEST_X,DAY_NEST_RIM+9,DAY_NEST_Z},r[0][i],r[0][k],0x100a06);
+  Pos a=r[0][i],b=r[0][k];quad(a,b,(Pos){a.x,a.y+10,a.z},(Pos){b.x,b.y+10,b.z},(i&1)?0xeeb33e:0x96702a);}
+ if(day_nest_state!=2){
+  int sc=day_nest_state==1?clamp(4096-((int)day_nest_tick*3000/DAY_NEST_LENGTH),900,4096):4096;
+  for(int j=0;j<3;j++){int a=j*1365,xx=DAY_NEST_X+mul(60,icos(a)),zz=DAY_NEST_Z+mul(48,isin(a));
+   witch_round(xx,DAY_NEST_RIM-mul(38,sc),zz,mul(73,sc),mul(47,sc),mul(63,sc),j==0?0xf12643:0xd71b59);
+  }
+  witch_round(DAY_NEST_X,DAY_NEST_RIM-mul(65,sc),DAY_NEST_Z,mul(72,sc),mul(40,sc),mul(66,sc),0xf82b4a);
+ }
+ if(day_nest_state==1){
+  int t=day_nest_tick,y=-245-t*2;Pos c={DAY_NEST_X,y,DAY_NEST_Z};
+  int rx=view.m[0][0],rz=view.m[0][2],f=mul(15,isin(t*83));
+  #define CW(xx,yy) ((Pos){c.x+mul((xx)+f,rx),c.y+(yy),c.z+mul((xx)+f,rz)})
+  Pos a=CW(42,-67),b=CW(-12,-79),c0=CW(-65,-42),d=CW(-72,6),e=CW(-50,58),h=CW(0,79),i=CW(44,55);
+  Pos m=CW(9,-34),n=CW(-19,-8),o=CW(-12,33);
+  tri(a,b,m,0xe5ffff);tri(b,c0,m,0xf5ffff);quad(c0,m,d,n,0xf2ffff);quad(d,n,e,o,0xcdf9fc);quad(e,o,h,i,0xf3ffff);tri(o,h,i,0xe4ffff);
+  #undef CW
+  for(int j=0;j<9;j++){int a=j*455+t*41;cat_star((Pos){DAY_NEST_X+mul(70,icos(a)),y+80+j*9,DAY_NEST_Z+mul(55,isin(a))},5+(j&3),0xbbfaff);}
+ }
+}
+static void day_key_model(int x,int y,int z){
+ if(!coarse_visible(x,z,180))return;
+ int cs=icos(g_trace.frames*27),sn=isin(g_trace.frames*27);
+ #define KPP(u,v) ((Pos){x+mul((u),cs),y+(v),z+mul((u),sn)})
+ for(int i=0;i<8;i++){int a=i*512,b=(i+1)*512;quad(KPP(mul(23,icos(a)),mul(23,isin(a))),KPP(mul(23,icos(b)),mul(23,isin(b))),KPP(mul(11,icos(a)),mul(11,isin(a))),KPP(mul(11,icos(b)),mul(11,isin(b))),i&1?0xeac961:0xc49136);}
+ quad(KPP(-5,17),KPP(5,17),KPP(-5,61),KPP(5,61),0xedc650);
+ quad(KPP(5,44),KPP(22,44),KPP(5,55),KPP(22,55),0xd6ac39);
+ #undef KPP
+}
+static void day_bone_render(void){
+ if(player.z<2340||!coarse_visible(DAY_BONE_X,DAY_BONE_Z,200))return;
+ static const short zz[]={-145,-120,-82,-48,48,82,120,145},ww[]={45,87,72,49,49,72,87,45};
+ Pos r[8][8];for(int j=0;j<8;j++)for(int i=0;i<8;i++){int a=i*512;r[j][i]=(Pos){DAY_BONE_X+mul(ww[j],icos(a)),DAY_BONE_Y+28+mul(28,isin(a)),DAY_BONE_Z+zz[j]};}
+ for(int j=0;j<7;j++)for(int i=0;i<8;i++){int k=(i+1)&7;unsigned c=j==0||j==6?0xd4ae49:i<4?0x909a59:0xc6b66f;quad(r[j][i],r[j][k],r[j+1][i],r[j+1][k],c);}
+ for(int i=0;i<8;i++){int k=(i+1)&7;tri((Pos){DAY_BONE_X,DAY_BONE_Y+28,DAY_BONE_Z-145},r[0][i],r[0][k],0xd0a44c);tri((Pos){DAY_BONE_X,DAY_BONE_Y+28,DAY_BONE_Z+145},r[7][i],r[7][k],0xd0a44c);}
+ if(!(day_keymask&2))day_key_model(DAY_BONE_X,DAY_BONE_Y-84,DAY_BONE_KEY_Z);
+}
+static void day_skull_ground(void){
+ if(player.z<2500)return;
+ uint16_t old=tpage;tpage=groundpage;ground_pass=2;
+ for(int z=3460;z<4460;z+=260){
+  int ze=z+260;if(ze>4460)ze=4460;
+  int l=z<3980?-235:710,r=z<3980?1200:1460;
+  for(int x=l;x<r;x+=260){int xe=x+260;if(xe>r)xe=r;f_texquad((Pos){x,0,z},(Pos){xe,0,z},(Pos){x,0,ze},(Pos){xe,0,ze},0,0,63,63);}
+ }
+ ground_pass=0;tpage=old;
+}
+static Pos skull_pos(int i){
+ int x=skull_xy[i][0],y=skull_xy[i][1];
+ int z=DAY_SKULL_Z+x*x*65/(450*450)+(y+400)*(y+400)*48/(425*425);
+ return (Pos){DAY_SKULL_X+x,y,z};
+}
+static void skull_face_tex(Pos a,Pos b,Pos c){
+ int ax=clamp((a.x-DAY_SKULL_X+450)*63/900,0,63),ay=clamp((a.y+825)*63/825,0,63);
+ int bx=clamp((b.x-DAY_SKULL_X+450)*63/900,0,63),by=clamp((b.y+825)*63/825,0,63);
+ int cx=clamp((c.x-DAY_SKULL_X+450)*63/900,0,63),cy=clamp((c.y+825)*63/825,0,63);
+ ttri(a,b,c,ax,ay,bx,by,cx,cy);
+}
+static void skull_cavity(const unsigned char *loop,int n,int cx,int cy,int nz){
+ Pos mid={DAY_SKULL_X+cx,cy,nz+115};
+ for(int i=0;i<n;i++){Pos a=skull_pos(loop[i]),b=skull_pos(loop[(i+1)%n]),aa={a.x,a.y,a.z+92},bb={b.x,b.y,b.z+92};
+  quad(a,b,aa,bb,0x243b42);tri(mid,aa,bb,0x020609);
+ }
+}
+static void day_skull_render(void){
+ if(player.z<2480||!coarse_visible(DAY_SKULL_X,DAY_SKULL_Z,570))return;
+ uint16_t old=tpage;tpage=day_skull_page;
+ // 156 triangles on faceted front, excluding both eye holes and nose.
+ for(int i=0;i<sizeof skull_faces/sizeof skull_faces[0];i++){
+  Pos a=skull_pos(skull_faces[i][0]),b=skull_pos(skull_faces[i][1]),c=skull_pos(skull_faces[i][2]);
+  skull_face_tex(a,b,c);
+ }
+ for(int i=0;i<sizeof skull_outer;i++){Pos a=skull_pos(skull_outer[i]),b=skull_pos(skull_outer[(i+1)%sizeof skull_outer]),aa={DAY_SKULL_X+(a.x-DAY_SKULL_X)*3/4,a.y+20,DAY_SKULL_Z+395},bb={DAY_SKULL_X+(b.x-DAY_SKULL_X)*3/4,b.y+20,DAY_SKULL_Z+395};skull_face_tex(a,b,aa);skull_face_tex(b,bb,aa);tri((Pos){DAY_SKULL_X,-390,DAY_SKULL_Z+430},aa,bb,0x4d7883);}
+ tpage=old;
+ skull_cavity(skull_left,sizeof skull_left,-210,-400,DAY_SKULL_Z);
+ skull_cavity(skull_right,sizeof skull_right,210,-400,DAY_SKULL_Z);
+ skull_cavity(skull_nose,sizeof skull_nose,0,-155,DAY_SKULL_Z);
+ // Key remains visibly in right socket; no successful pickup shown in C.
+ day_key_model(DAY_SKULL_X+210,-415,DAY_SKULL_Z+25);
+ // Pale crescent in left socket is a visible animated effect, not a new mechanic.
+ int x=DAY_SKULL_X-205,y=-410+mul(10,isin(g_trace.frames*110)),z=DAY_SKULL_Z+22;
+ Pos a={x+16,y-35,z},b={x-16,y-32,z},c={x-28,y,z},d={x-12,y+32,z},e={x+20,y+28,z},f={x-1,y-18,z},g={x-8,y+12,z};
+ tri(a,b,f,0xb7eaff);quad(b,f,c,g,0xeaffff);quad(c,g,d,e,0xc3f5ff);
+ if(!(day_keymask&4))day_key_model(DAY_GRASS_KEY_X,-90,DAY_GRASS_KEY_Z);
+}
+#include "day_intro.h"
+#include "day_cliff.h"
+#include "day_birds.h"
+static void day_render(void){
+ if(day_intro_tick&&day_intro_tick<840){day_intro_render();return;}
+ day_sky();day_terrain();day_leaf_border();day_tree();day_mush();day_nest_render();day_mound();day_skull_ground();day_bone_render();day_skull_render();day_cliff_decor();for(int i=0;i<3;i++)day_cliff_cap(i);day_cliff_marker();day_bird_draw();
+ // Distant visual elements only, no traversable floating island topology yet.
+ day_islet(-1950,2700,370,220);day_islet(-1800,3900,220,200);day_islet(2950,2900,340,350);day_ride_environment();day_flying();
+ for(int i=0;i<3;i++)if(!(day_gems&(1u<<i)))cat_crystal_draw(day_gemsites[i][0],day_gemsites[i][1],i);
+ for(int i=0;i<3;i++)if(!(day_gems&(16u<<i))&&coarse_visible(day_back_gems[i][0],day_back_gems[i][1],90))day_back_gem(day_back_gems[i][0],day_back_gems[i][1],i);
+ day_creature();
+ if(day_on_land(player.x,player.z)&&!day_riding)forest_shadow();else if(player.z>4460)day_cliff_shadow();
+ alice_draw();
+ if((day_burst&&day_island_here(player.x,player.z))||day_keyflash){for(int i=0;i<7;i++){int a=i*585+(day_burst+day_keyflash)*100;cat_star((Pos){player.x+mul(50,icos(a)),player.y-110+mul(75,isin(a)),player.z+mul(50,isin(a))},14,0xffdc21);}}
+ if(day_quake_timer){
+  int r=45+(22-day_quake_timer)*11;
+  for(int i=0;i<10;i++){int a=i*4096/10,b=(i+1)*4096/10;quad((Pos){player.x+mul(r,icos(a)),player.y-3,player.z+mul(r,isin(a))},(Pos){player.x+mul(r,icos(b)),player.y-3,player.z+mul(r,isin(b))},(Pos){player.x+mul(r-12,icos(a)),player.y-3,player.z+mul(r-12,isin(a))},(Pos){player.x+mul(r-12,icos(b)),player.y-3,player.z+mul(r-12,isin(b))},0xffd654);}
+ }
+ forest_hud();day_keys_hud();day_dialog_draw();
+}

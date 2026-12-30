@@ -1,0 +1,224 @@
+/* C 319–354s: estimated local stone approach and facade, supported by
+ * user-01 still. Independent geometry/materials; not a recovered map. */
+enum {WITCH_Z=6820,WITCH_PAGES=12,WITCH_MAIN_END=11};
+static unsigned witch_spores,witch_mushrooms,witch_repeat,witch_repeat_armed;
+static const PackedTexture witch_text[WITCH_PAGES]={
+ PACKED_TEXTURE(cat_witch_dialog0_tex),PACKED_TEXTURE(cat_witch_dialog1_tex),PACKED_TEXTURE(cat_witch_dialog2_tex),PACKED_TEXTURE(cat_witch_dialog3_tex),
+ PACKED_TEXTURE(cat_witch_dialog4_tex),PACKED_TEXTURE(cat_witch_dialog5_tex),PACKED_TEXTURE(cat_witch_dialog6_tex),PACKED_TEXTURE(cat_witch_dialog7_tex),
+ PACKED_TEXTURE(cat_witch_dialog8_tex),PACKED_TEXTURE(cat_witch_dialog9_tex),PACKED_TEXTURE(cat_witch_dialog10_tex),PACKED_TEXTURE(cat_witch_dialog11_tex)};
+static void witch_reset(void){
+ witch_page=witch_seen=witch_done=witch_spores=witch_start=witch_demo_tick=witch_demo_start=witch_mushrooms=witch_repeat=witch_repeat_armed=0;
+ cat_startle_timer=cat_swipe_timer=cat_startles=cat_swipes=mushroom_landings=0;
+}
+static void witch_load(void){
+ RECT a={640,64,64,64},b={768,64,64,64},c={832,64,64,64},d={640,32,64,32};
+ DrawSync(0);LoadImage(&a,(const uint32_t*)cat_flagstone_tex);DrawSync(0);
+ LoadImage(&b,(const uint32_t*)cat_house_grass_tex);DrawSync(0);LoadImage(&c,(const uint32_t*)cat_house_wall_tex);DrawSync(0);
+ LoadImage(&d,(const uint32_t*)cat_house_roof_tex);DrawSync(0);
+}
+static void witch_show(unsigned page){
+ RECT r={640,168,256,56};dialog_upload(&r,witch_text[page-1]);
+ witch_page=page;witch_start=(unsigned)VSync(-1);
+}
+static int witch_update(unsigned pressed){
+ // The two observed cutaways run on VBlank time, not variable renderer updates.
+ if(witch_demo_tick){
+  if(pressed&PAD_START)return 2;
+  witch_demo_tick=1+(unsigned)VSync(-1)-witch_demo_start;
+  if(witch_demo_tick>=240&&!witch_mushrooms){witch_mushrooms=1;witch_show(8);}
+  if(witch_demo_tick>=540){witch_demo_tick=0;witch_spores=0;witch_show(9);}
+  else if(witch_demo_tick<240)witch_spores=clamp(240-witch_demo_tick,1,100);
+  return 1;
+ }
+ if(witch_spores)witch_spores--;
+ if(witch_page){
+  if(pressed&PAD_START)return 2;
+  if((pressed&PAD_CROSS)&&((unsigned)VSync(-1)-witch_start>=90)){
+   if(witch_page==7){witch_page=0;witch_demo_tick=1;witch_demo_start=(unsigned)VSync(-1);witch_spores=100;}
+   else if(witch_page==WITCH_MAIN_END){witch_page=0;witch_done=1;}
+   else if(witch_page==12){witch_page=0;witch_repeat++;witch_repeat_armed=0;}
+   else witch_show(witch_page+1);
+  }
+  return 1;
+ }
+ if(!witch_seen&&player.z>=6100&&abs_i(player.x)<330&&grounded){
+  witch_seen=1;witch_show(1);alice_motion=0;alice_heading=1024;return 1;
+ }
+ // Original C revisit gives missing ingredients line. Exact proximity inferred.
+ if(witch_done){
+  int dx=player.x-475,dz=player.z-6665,d=dx*dx+dz*dz;
+  if(d>600*600)witch_repeat_armed=1;
+  if(witch_repeat_armed&&d<240*240&&grounded){witch_show(12);alice_motion=0;return 1;}
+ }
+ return 0;
+}
+typedef struct {short x,z,r,h;} Mushroom;
+static const Mushroom witch_caps[]={{-825,6070,128,80},{-1055,6135,123,155},{-1240,6240,128,225},{-1220,5850,70,55}};
+enum {WITCH_CAPS=sizeof witch_caps/sizeof witch_caps[0]};
+static int witch_floor(int x,int z,int y){
+ if(!witch_mushrooms||witch_demo_tick)return 0;
+ int floor=0;
+ for(int i=0;i<WITCH_CAPS;i++){Mushroom m=witch_caps[i];int dx=x-m.x,dz=z-m.z;
+  if(dx*dx+dz*dz<(m.r-12)*(m.r-12)&&y<=-m.h&&-m.h<floor)floor=-m.h;
+ }
+ return floor;
+}
+static void witch_mushroom_draw(void){
+ if(!witch_mushrooms||player.z<4350||player.x<-3000)return;
+ int grow=witch_demo_tick?clamp((int)(witch_demo_tick-240)*4096/215,0,4096):4096;
+ if(!grow)return;
+ for(int i=0;i<WITCH_CAPS;i++){
+  Mushroom m=witch_caps[i];int r=mul(m.r,grow),h=mul(m.h,grow),stem=r/5;
+  if(!coarse_visible(m.x,m.z,r))continue;
+  // Dark teal vegetation fringe around the observed growing patch.
+  for(int j=0;j<20;j++){int a=j*4096/20,d=m.r+35+(j%3)*15;
+   int x=m.x+mul(d,icos(a)),z=m.z+mul(d,isin(a));
+   tri((Pos){x-13,0,z},(Pos){x+17,0,z+8},(Pos){x+mul(28,icos(a)),-33,z+mul(25,isin(a))},(j&1)?0x0b302d:0x123e37);
+  }
+  Pos cap[3][10],st[2][8];
+  for(int j=0;j<2;j++)for(int k=0;k<8;k++){int a=k*512;st[j][k]=(Pos){m.x+mul(stem,icos(a)),j?-h+13:0,m.z+mul(stem,isin(a))};}
+  for(int k=0;k<8;k++){int l=(k+1)%8;quad(st[0][k],st[0][l],st[1][k],st[1][l],(k&1)?0x160b5b:0x101245);}
+  for(int k=0;k<10;k++){int a=k*4096/10,rr=r-mul(r/9,isin(a*3+i*273));
+   cap[0][k]=(Pos){m.x+mul(rr*3/4,icos(a)),-h,m.z+mul(rr*3/4,isin(a))};
+   cap[1][k]=(Pos){m.x+mul(rr,icos(a)),-h+14,m.z+mul(rr,isin(a))};
+   cap[2][k]=(Pos){m.x+mul(rr*4/5,icos(a)),-h+25,m.z+mul(rr*4/5,isin(a))};
+  }
+  for(int k=0;k<10;k++){int l=(k+1)%10;
+   tri((Pos){m.x,-h-3,m.z},cap[0][k],cap[0][l],(k&1)?0x100b4e:0x120d56);
+   quad(cap[0][k],cap[0][l],cap[1][k],cap[1][l],(k&1)?0x171156:0x1b135b);
+   quad(cap[1][k],cap[1][l],cap[2][k],cap[2][l],0x100a4e);
+  }
+ }
+}
+static int witch_solid(int x,int z){
+ if(z>WITCH_Z-140&&abs_i(x)<270)return 1;
+ int a=x+510,b=z-(WITCH_Z-180);if(a*a+b*b<265*265)return 1;
+ a=x-710;b=z-(WITCH_Z-50);if(a*a+b*b<195*195)return 1;
+ return 0;
+}
+static int witch_path_center(int z){return z<5900?130-(z-5376)/4:0;}
+static void witch_ground(void){
+ if(player.z<4300)return;
+ uint16_t old=tpage;ground_pass=1;
+ for(int z=5376;z<7872;z+=192)for(int x=-2304;x<1536;x+=192){
+  int focus=witch_demo_tick>=240?camera_eye.x:player.x;
+  if(abs_i(x+96-focus)>1450||abs_i(z+96-player.z)>1750||!coarse_visible(x+96,z+96,192))continue;
+  int path=abs_i(x+96-witch_path_center(z))<((z>5900)?475:330);
+  tpage=getTPage(2,0,path?640:768,0);
+  if(!path&&x<-700)texture_tint=0x456b65;
+  f_texquad((Pos){x,0,z},(Pos){x+192,0,z},(Pos){x,0,z+192},(Pos){x+192,0,z+192},0,64,63,127);texture_tint=0;
+ }
+ ground_pass=0;tpage=old;
+ for(int z=5470;z<6600;z+=95)for(int side=-1;side<=1;side+=2){
+  int x=witch_path_center(z)+side*(z>5900?475:330);
+  if(!coarse_visible(x,z,45))continue;
+  tri((Pos){x-24,0,z},(Pos){x+22,0,z+20},(Pos){x+side*35,-45,z-17},0x16483b);
+  tri((Pos){x-14,0,z+25},(Pos){x+8,0,z-20},(Pos){x-side*20,-30,z+8},0x1f6450);
+ }
+}
+static void witch_stonequad(Pos a,Pos b,Pos c,Pos d,int u0,int v0,int u1,int v1){
+ uint16_t old=tpage;tpage=getTPage(2,0,832,0);f_texquad(a,b,c,d,u0,64+v0,u1,64+v1);tpage=old;
+}
+static void witch_window(int x,int y,int z,int skew,int w,int h){
+ // dark frame, glowing cyan, violet and magenta leaded panes
+ Pos a={x-w,y-h,z},b={x+w,y-h,z},c={x-w+skew,y+h,z},d={x+w+skew,y+h,z};
+ quad(a,b,c,d,0x151327);
+ static const unsigned cols[9]={0x15c9b9,0xc529cc,0x22b4d8,0x8127b0,0x16e9d3,0xdd4dd5,0x1ba0a2,0xb51ec0,0x48dadd};
+ for(int j=0;j<3;j++)for(int i=0;i<3;i++){
+  int yy=y-h+9+j*(2*h-12)/3,xx=x-w+9+i*(2*w-12)/3+skew*j/3;
+  int ww=(2*w-12)/3-6,hh=(2*h-12)/3-6;
+  quad((Pos){xx,yy,z-3},(Pos){xx+ww,yy,z-3},(Pos){xx+skew/3,yy+hh,z-3},(Pos){xx+ww+skew/3,yy+hh,z-3},cols[j*3+i]);
+ }
+}
+static void witch_lantern(int x,int y,int z,int size){
+ int w=size/2,h=size*3/4;
+ Pos a={x-w,y-h,z},b={x+w,y-h,z},c={x-w*3/4,y+h,z},d={x+w*3/4,y+h,z};
+ tri((Pos){x,y-h-23,z},a,b,0x514c13);quad(a,b,c,d,0xf5ed54);
+ quad((Pos){x-5,y-h,z-4},(Pos){x+5,y-h,z-4},(Pos){x-4,y+h,z-4},(Pos){x+4,y+h,z-4},0x555219);
+ tri(c,d,(Pos){x,y+h+12,z},0x837d1e);
+ // Suspension line, visible between branch and lantern.
+ quad((Pos){x-3,y-h-130,z},(Pos){x+3,y-h-130,z},(Pos){x-3,y-h-20,z},(Pos){x+3,y-h-20,z},0x565132);
+}
+static void witch_round(int x,int y,int z,int rx,int ry,int rz,unsigned c){
+ Pos r[5][8];static const int radii[5]={900,3500,4096,3500,900},ys[5]={-4096,-2300,0,2300,4096};
+ for(int j=0;j<5;j++)for(int i=0;i<8;i++){int a=i*512;r[j][i]=(Pos){x+mul(mul(rx,radii[j]),icos(a)),y+mul(ry,ys[j]),z+mul(mul(rz,radii[j]),isin(a))};}
+ for(int j=0;j<4;j++)for(int i=0;i<8;i++){int k=(i+1)&7;unsigned col=i<4?c:((c&0xfefefe)>>1)+((c&0xfcfcfc)>>2);quad(r[j][i],r[j][k],r[j+1][i],r[j+1][k],col);}
+}
+static void witch_architecture(void){
+ if(player.z<4830||player.z>7600||player.x<-2500)return;
+ int z=WITCH_Z;
+ // Curving tapered front: broader at eaves, smaller at base.
+ // Front ring dimensions follow high-resolution user still; unseen sides approximate.
+ static const short yy[]={0,-210,-430,-625,-805},ww[]={235,275,315,470,580},depths[]={300,320,350,380,390};
+ for(int j=0;j<4;j++){
+  int y0=yy[j],y1=yy[j+1],w0=ww[j],w1=ww[j+1],d0=depths[j],d1=depths[j+1];
+  // vertical dark doorway cut from lower front centre; opening rendered as black recess.
+  if(j==0){
+   witch_stonequad((Pos){-w0,y0,z},(Pos){-128,y0,z},(Pos){-w1,y1,z},(Pos){-137,y1,z},0,32,30,63);
+   witch_stonequad((Pos){128,y0,z},(Pos){w0,y0,z},(Pos){137,y1,z},(Pos){w1,y1,z},30,32,63,63);
+  }else if(j==1){
+   witch_stonequad((Pos){-w0,y0,z},(Pos){-137,y0,z},(Pos){-w1,y1,z},(Pos){-137,y1,z},0,0,31,31);
+   witch_stonequad((Pos){137,y0,z},(Pos){w0,y0,z},(Pos){137,y1,z},(Pos){w1,y1,z},32,0,63,31);
+   witch_stonequad((Pos){-137,y0-95,z},(Pos){137,y0-95,z},(Pos){-137,y1,z},(Pos){137,y1,z},0,0,63,35);
+  }else{
+   witch_stonequad((Pos){-w0,y0,z},(Pos){w0,y0,z},(Pos){-w1,y1,z},(Pos){w1,y1,z},0,0,63,63);
+  }
+  witch_stonequad((Pos){-w0,y0,z},(Pos){-w0*3/4,y0,z+d0},(Pos){-w1,y1,z},(Pos){-w1*3/4,y1,z+d1},0,0,63,63);
+  witch_stonequad((Pos){w0,y0,z},(Pos){w0*3/4,y0,z+d0},(Pos){w1,y1,z},(Pos){w1*3/4,y1,z+d1},0,0,63,63);
+  witch_stonequad((Pos){-w0*3/4,y0,z+d0},(Pos){w0*3/4,y0,z+d0},(Pos){-w1*3/4,y1,z+d1},(Pos){w1*3/4,y1,z+d1},0,0,63,63);
+ }
+ quad((Pos){-130,0,z+8},(Pos){130,0,z+8},(Pos){-137,-305,z+8},(Pos){137,-305,z+8},0x030605);
+ // Pointed over-door canopy and slender glowing jamb at left.
+ tri((Pos){-165,-305,z-15},(Pos){165,-305,z-15},(Pos){0,-390,z-24},0x473024);
+ quad((Pos){-94,-225,z-8},(Pos){-82,-225,z-8},(Pos){-94,0,z-8},(Pos){-82,0,z-8},0xc5c16a);
+ witch_window(-205,-620,z-35,-28,91,82);witch_window(245,-630,z-37,-57,100,84);
+ witch_lantern(85,-445,z-55,72);
+ // sweeping bent blue roof. Each eave climbs again at the tips.
+ uint16_t old=tpage;tpage=getTPage(2,0,640,0);
+ static const short rx[]={-710,-550,-340,-120,100,340,560,730},ry[]={-865,-815,-830,-900,-940,-895,-805,-840};
+ for(int i=0;i<7;i++){
+  Pos a={rx[i],ry[i],z-110},b={rx[i+1],ry[i+1],z-110};
+  Pos c={rx[i]*3/5,-1110+abs_i(rx[i])/5,z+230},d={rx[i+1]*3/5,-1110+abs_i(rx[i+1])/5,z+230};
+  f_texquad(a,b,c,d,0,32,63,63);
+  Pos e={rx[i],ry[i]+20,z-110},f={rx[i+1],ry[i+1]+20,z-110};quad(a,b,e,f,0x283866);
+ }
+ tpage=old;witch_window(80,-975,z-4,0,53,52);
+ // Two framing woodland trunks and curved limbs, drawn as native faceted tubes.
+ texture_tint=0x5c7730;
+ cat_nest_branch((Pos){-510,0,z-180},(Pos){-440,-430,z-170},245,180,83);
+ cat_nest_branch((Pos){-440,-430,z-170},(Pos){-760,-850,z-120},180,150,87);
+ cat_nest_branch((Pos){-760,-850,z-120},(Pos){-1100,-1230,z-50},150,80,54);
+ cat_nest_branch((Pos){-440,-430,z-170},(Pos){-890,-610,z-40},140,80,66);
+ cat_nest_branch((Pos){710,0,z-50},(Pos){650,-460,z-45},170,125,72);
+ cat_nest_branch((Pos){650,-460,z-45},(Pos){1030,-870,z},125,85,58);
+ texture_tint=0;
+ witch_lantern(-845,-660,z-195,90);witch_lantern(-590,-355,z-210,85);witch_lantern(-905,-290,z-145,52);witch_lantern(820,-365,z-110,84);
+ // Witch silhouette: grey head, purple-blue dress, green shawl, staff.
+ int x=475,zz=z-155,osc=mul(8,isin(g_trace.frames*69));
+ box(x,0,zz,43,36,35,0x182122);
+ witch_round(x,-101,zz,72,81,48,0x41385e);
+ witch_round(x,-161,zz,52,35,44,0x69734b);
+ witch_round(x,-211+osc,zz,40,43,38,0x929e87);
+ witch_round(x+8,-235+osc,zz-1,36,16,34,0x657367);
+ tri((Pos){x-60,-145,zz},(Pos){x-98,-65,zz-12},(Pos){x-35,-80,zz},0x313949);
+ int gesture=witch_demo_tick&&witch_demo_tick<240?mul(100,isin((int)witch_demo_tick*7)):0;
+ tri((Pos){x+50,-142,zz},(Pos){x+95+gesture/2,-70-gesture,zz-25},(Pos){x+32,-78,zz},0x313449);
+ quad((Pos){x-105,0,zz-30},(Pos){x-98,0,zz-30},(Pos){x-90,-150,zz-30},(Pos){x-83,-150,zz-30},0x888751);
+ if(witch_spores&&witch_demo_tick>=100)for(int i=0;i<24;i++){
+  int t=(int)witch_demo_tick-100,ang=i*373+t*50;Pos p={x+mul(20+t*3,icos(ang)),-150-mul(120,isin(ang))-t/2,zz-100+mul(20+t*2,isin(ang))};
+  cat_star(p,13+(i&3),0xdf32c9);
+ }
+}
+static void witch_dialog_draw(void){
+ if(!witch_page)return;
+ // opaque bottom band, blue text revealed horizontally, cross prompt after reveal.
+ if(next+sizeof(TILE)+sizeof(POLY_FT4)+2*sizeof(POLY_F4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ unsigned tick=(unsigned)VSync(-1)-witch_start;int width=clamp((int)tick*4,1,256);
+ POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);
+ setXY4(p,25,155,25+width,155,25,211,25+width,211);setUV4(p,0,168,width-1,168,0,223,width-1,223);p->tpage=getTPage(2,0,640,0);p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);
+ if(tick>=90&&witch_page!=8){
+  // blue X made of two screen-space triangles.
+  for(int i=0;i<2;i++){POLY_F4*q=(POLY_F4*)next;setPolyF4(q);setRGB0(q,114,142,207);if(!i)setXY4(q,299,211,301,211,306,218,308,218);else setXY4(q,306,211,308,211,299,218,301,218);addPrim(db[active].ot,q);next+=sizeof(*q);}
+ }
+ TILE*b=(TILE*)next;setTile(b);setRGB0(b,0,0,0);setXY0(b,0,150);setWH(b,320,75);addPrim(db[active].ot,b);next+=sizeof(*b);
+}

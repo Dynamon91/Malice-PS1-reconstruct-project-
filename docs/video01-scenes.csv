@@ -1,0 +1,31 @@
+start_s,end_s,observed_scene,observed_features,certainty
+0,18,Intro,Logos; no gameplay,high
+18,34,Dark green forest,Circular light/fire effects; oversized creatures; heart HUD,high
+34,51,Night forest and tree dwelling,Orange striped cat; lamp lights; cobblestone; dialogue,high
+51,63,Turquoise pond,Giant lily pads; green eyed creatures; cat jumping,high
+63,73,High nest,Large dark bird; blue egg-like objects,high
+73,102,Purple-lit interior,Cat form; furniture; green cauldron; yellow pickups,high
+102,119,Blue-lit woods,Alice; cracked stone track; trees; hanging pod; striped barrier,high
+119,132,Bright grassy cliff and NPC,Riddle dialogue; creature at shelter; large yellow shapes,high
+132,155,Grassy water edge,Alice; flying creatures; yellow pickups; turquoise water; key dialogue,high
+155,171,Floating grassy islands,Alice traverses suspended objects/islands; key counter; blue sky,high
+171,186,Dark aperture and bright clearing,Rock cavity; key symbol; NPC,medium
+186,196,Large nest sequence,Stacked nest platforms; large bird-like creatures; keys,high
+196,207,Grassy coastline,Copper-colored pipe; dialogue; NPC,high
+207,226,Grassy cliff confrontation,Alice; attacks or knockback; yellow pickups; small NPCs,high
+226,247,Enlarged head magic,Enlarged facial model; rolling movement; hammer; pipe,high
+247,277,Dark cave and glowing platforms,Yellow pools; large hanging insect; rope-like traversal; crystalline pickups,high
+277,296,Dark cave to sandy forest,Bridge steps; then orange ground with trunks,high
+296,309,Sandy clearing,Fast ground displacement; footprints or dust trail; Alice,high
+309,328,Tree base and ascent,Purple protrusions; star effects; yellow pickups; large orange-green plant,high
+328,340,Tree stump,Concentric growth rings; purple object; giant plant,high
+340,363,Pale tree trunk platforms,White and purple tree surfaces; green leaf footholds; pickups,high
+363,386,Bright treetop area,Pale branching trunk; foliage platforms; blue sky; dialogue,high
+386,424,Dark grass and purple platforms,Large red heart; face-like monster; red waves; transformation or attack effects,high
+424,448,Green-lit stone corridor,Carved walls; glowing gates; green liquid; pipes,high
+448,474,Stone room and passages,Falling or cracking tiled floor; overhead camera; green illumination,high
+474,493,Root-filled green chamber,Purple roots; pickups; moving platform-like objects; insect-like character,high
+493,535,Blue water environment,Waterfall; dark rock platforms; raft; water-associated effect,high
+535,560,Dark forest and mechanisms,Fire projectiles; green effects; chain/platform and statue,high
+560,580,Snowy area,Ice object; hedges; lamps; ground switch with blue wave symbol,high
+580,599.633,Memorial and credits,No playable imagery,high

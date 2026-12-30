@@ -1,0 +1,11 @@
+source,has_audio_stream,codec,channels,sample_rate_hz,duration_s,native_music_verified
+video01,True,aac,2,44100,599.701769,no
+video02,True,aac,2,44100,531.620862,no
+video03,True,aac,2,44100,1743.121995,no
+video04,True,aac,2,48000,25.854708,no
+video05,True,aac,2,44100,379.739138,no
+video06,True,aac,2,48000,40.105375,no
+video07,True,aac,2,44100,599.701769,no
+video08,True,aac,2,44100,85.101134,no
+video09,True,aac,2,44100,75.557732,no
+video10,True,aac,2,44100,54.915193,no

@@ -1,0 +1,24 @@
+start_s,end_s,observed_scene,features,relation_to_A
+0,5,Intro,Publisher watermark and logo,metadata
+5,19,Bright cliff riddle,Creature and dialogue; floating land,similar visual motif A 119-132
+19,40,Dark green forest,Giant light creature; pole or rope traversal; yellow pickups,similar motif A 18-34
+40,46,Transition,Black and edit,not connected proof
+46,77,Sandy clearing and tree base,Alice movement roll/jump and ramp; yellow crystals; tree-like NPC,similar A 277-328
+77,99,Nest and cliff,Large bird creatures and nests,similar A 186-196
+99,128,Dark cat woodland,Striped cat form; green ground and yellow crystals; cobble; dwelling,similar A 34-51
+128,150,Tree house conversation,Cat and NPC; dialogue,similar motif A 34-51
+150,212,Bright grassy cliffs,Alice; pipes; keys; NPC; enlarged-head spell; bridge,similar A 132-247 but different clips
+212,263,Purple-lit witch interior,Cat form; books furniture; cauldron; witch,similar A 73-102
+263,270,Blue woods stone path,Alice and curved stones; brighter light and dense grass,similar A 102-119; no established same geometry
+270,295,Caverns,Glowing platforms; purple objects; yellow pickup; fiery chamber,additional/reference B
+295,325,Bright treetop tutorial,Normal face; L1 and R2 camera; Square kick; cross double jump; branch stomp boss,explicit controls B
+325,335,Treetop route,Branch platforms; pink bark and bright leaves,similar A 340-386
+335,360,Snowy courtyard,Brick ramps; hedges; brown snowy ground,additional B view of snowy motif A 560-580
+360,370,Dark vegetation and carved pillar,Green ground and blue pillar,additional B
+370,407,Purple platforms,Blue and purple mushrooms; yellow crystals; enemy contact,similar A 386-424
+407,434,Green liquid machinery,Pipes; circular platforms; giant vat; moving surfaces,similar A 424-493
+434,444,Tiled floor,Cracked tile overhead scene,similar A 448-474
+444,475,Green and red tunnels,Brick passage; lit water floor,similar A 448-474 plus red tunnel
+475,503,Water world,Blue waterfalls; water-running effect; opponent on rock,similar A 493-535
+503,525,Red industrial mechanism,Octagonal platforms and red cylindrical structures,additional B
+525,531.548,Outro,PtoPOnline logo,metadata

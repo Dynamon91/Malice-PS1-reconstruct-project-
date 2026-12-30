@@ -1,0 +1,36 @@
+# Malice PS1 — whole reconstruction checklist
+
+Scope: preserve the *more recent PS1 prototype's* observed art direction,
+UI, movement, camera, cutscenes, puzzles, objects, models, audio (only
+authorized or original replacement material) and gameplay. Do not mix
+early-build content by default or invent unseen material as recovered fact.
+Give credit to the original Argonaut PS1 team. Only the available recorded
+excerpts can be used to establish factual fidelity. No original ROM/source.
+
+## Later build C documented areas
+| Area (6/Level1) | Observed location | Status, v0.21 |
+|---|---|---|
+| 1 | Forest, winged creature, orb | C footage catalogued; A/B local study exists, not this exact C area |
+| 2 | Cat woods, witch, nest, lily pond | Partial playable native recreation; refined cat rig; exact physics, full route, ingredients, creatures and visuals pending |
+| 5 | Bright cliffs, hut, bat tutorial, floating islands | Shore, carrier ride, three tested islets/local key, branch/nest effect, mound, bone and skull route with two observed pickups; initial hut/riddle cinematic approximation, red cap ascent and third observed key; higher island route, combat, three tall nests/local keys and first head landing; onward entrance and exact creature trigger pending |
+| 7 | Sandy clearing, ramps, purple protuberances | Documented; pending |
+| 9 | Fiery interior | Documented; pending |
+| 13 | Dark forest, pillars, escort | Documented; pending |
+| 15 | Moonlike introduction and corridors | Documented; pending |
+Other selectors without confirmed footage remain unverified. Seven area
+codes are not proof of total game size. No percentage of the whole game can
+honestly be measured from these files.
+
+## Cross-area work
+- Title/selector/Continue: V2 attract cycle and estimated 16-keyframe route (v0.13); partial native UI; exact demo sequence, menu completeness, fonts,
+  transitions, results/health/keys/crystals and inventory pending.
+- Human Alice: partial A/B appearance and controls; later-build model,
+  weapons, animation, movement and camera validation pending.
+- Cat Alice: native articulated visual approximation (v0.11);
+  movement/animations, combat semantics, water and interactions remain approximate.
+- All enemies/NPCs, effects, collectibles, geometry, textures, lighting,
+  event order, puzzles and camera behavior: reconstruct from C where shown.
+- Sound: no protected music fetched or recreated; retain silence until
+  authorized material or original replacements selected. Ten source AAC tracks inventoried; cue attribution not yet verified (v0.19).
+- Integration: 17 dialogue pages losslessly compressed (v0.18), 802 KiB static RAM headroom. Asset streaming, runtime high-water and real PS1 hardware validation pending.
+- Unseen content: clearly distinguish confirmed context, hypotheses and unknown details. Original PS1 story/quest clues: docs/plot-ps1-source-notes.md.

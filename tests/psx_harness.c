@@ -1,0 +1,468 @@
+#include <stdio.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdarg.h>
+#include <assert.h>
+#include <dlfcn.h>
+#include "libretro.h"
+static enum retro_pixel_format fmt=RETRO_PIXEL_FORMAT_0RGB1555;
+static unsigned W,H,keys,frame,video_frames;
+static uint8_t rgb[1024*768*3]; 
+static const char* sysdir="build/bios";
+static void logcb(enum retro_log_level l,const char* f,...){va_list a;va_start(a,f);vfprintf(stderr,f,a);va_end(a);}
+static bool env(unsigned cmd,void *data){
+ switch(cmd){
+ case RETRO_ENVIRONMENT_GET_SYSTEM_DIRECTORY: case RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY: *(const char**)data=sysdir;return true;
+ case RETRO_ENVIRONMENT_SET_PIXEL_FORMAT: fmt=*(enum retro_pixel_format*)data;return true;
+ case RETRO_ENVIRONMENT_GET_CAN_DUPE: *(bool*)data=true;return true;
+ case RETRO_ENVIRONMENT_GET_LOG_INTERFACE: ((struct retro_log_callback*)data)->log=logcb;return true;
+ case RETRO_ENVIRONMENT_GET_VARIABLE:{struct retro_variable *v=data; if(!strcmp(v->key,"pcsx_rearmed_bios")){v->value="hle";return true;}return false;}
+ case RETRO_ENVIRONMENT_GET_VARIABLE_UPDATE:*(bool*)data=false;return true;
+ case RETRO_ENVIRONMENT_GET_AUDIO_VIDEO_ENABLE:*(int*)data=3;return true;
+ case RETRO_ENVIRONMENT_GET_CORE_OPTIONS_VERSION:*(unsigned*)data=0;return true;
+ case RETRO_ENVIRONMENT_SET_SUPPORT_NO_GAME: case RETRO_ENVIRONMENT_SET_VARIABLES:case RETRO_ENVIRONMENT_SET_INPUT_DESCRIPTORS:case RETRO_ENVIRONMENT_SET_CONTROLLER_INFO:return true;
+ default:return false;
+ }
+}
+static void video(const void*d,unsigned w,unsigned h,size_t pitch){
+ if(!d)return;W=w;H=h;video_frames++;assert(w*h<=1024*768);
+ for(unsigned y=0;y<h;y++)for(unsigned x=0;x<w;x++){
+  unsigned r,g,b; if(fmt==RETRO_PIXEL_FORMAT_XRGB8888){uint32_t p=((const uint32_t*)((const uint8_t*)d+y*pitch))[x];r=(p>>16)&255;g=(p>>8)&255;b=p&255;}
+  else{uint16_t p=((const uint16_t*)((const uint8_t*)d+y*pitch))[x];if(fmt==RETRO_PIXEL_FORMAT_RGB565){r=((p>>11)&31)*255/31;g=((p>>5)&63)*255/63;b=(p&31)*255/31;}else{r=((p>>10)&31)*255/31;g=((p>>5)&31)*255/31;b=(p&31)*255/31;}}
+  unsigned i=(y*w+x)*3;rgb[i]=r;rgb[i+1]=g;rgb[i+2]=b;
+ }
+}
+static void audio(int16_t l,int16_t r){(void)l;(void)r;}
+static size_t batch(const int16_t*d,size_t n){(void)d;return n;}
+static void poll(void){}
+static int16_t input(unsigned port,unsigned device,unsigned index,unsigned id){if(port||device!=RETRO_DEVICE_JOYPAD||index)return 0;if(id==RETRO_DEVICE_ID_JOYPAD_MASK)return keys;return !!(keys&(1u<<id));}
+static void shot(const char*path){FILE*f=fopen(path,"wb");assert(f&&W&&H);fprintf(f,"P6\n%u %u\n255\n",W,H);fwrite(rgb,1,W*H*3,f);fclose(f);}
+#define LOAD(name,ret,args) ret (*name)args=dlsym(h,#name);assert(name)
+typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower;} Trace;
+int main(int argc,char**argv){
+ assert(argc>=4);void*h=dlopen(argv[1],RTLD_NOW);if(!h){fprintf(stderr,"%s\n",dlerror());return 2;}
+ LOAD(retro_set_environment,void,(retro_environment_t));LOAD(retro_set_video_refresh,void,(retro_video_refresh_t));LOAD(retro_set_audio_sample,void,(retro_audio_sample_t));LOAD(retro_set_audio_sample_batch,void,(retro_audio_sample_batch_t));LOAD(retro_set_input_poll,void,(retro_input_poll_t));LOAD(retro_set_input_state,void,(retro_input_state_t));LOAD(retro_init,void,(void));LOAD(retro_deinit,void,(void));LOAD(retro_load_game,bool,(const struct retro_game_info*));LOAD(retro_unload_game,void,(void));LOAD(retro_run,void,(void));LOAD(retro_get_memory_data,void*,(unsigned));LOAD(retro_get_memory_size,size_t,(unsigned));LOAD(retro_get_system_info,void,(struct retro_system_info*));
+ retro_set_environment(env);retro_set_video_refresh(video);retro_set_audio_sample(audio);retro_set_audio_sample_batch(batch);retro_set_input_poll(poll);retro_set_input_state(input);retro_init();
+ struct retro_system_info inf={0};retro_get_system_info(&inf);printf("Core %s %s extensions %s\n",inf.library_name,inf.library_version,inf.valid_extensions);
+ struct retro_game_info game={.path=argv[2]};assert(retro_load_game(&game));
+ unsigned off=strtoul(argv[3],0,16)&0x1fffff;Trace*t=0;unsigned n;
+ for(n=0;n<600;n++){retro_run();frame++;uint8_t*ram=retro_get_memory_data(RETRO_MEMORY_SYSTEM_RAM);if(ram&&retro_get_memory_size(RETRO_MEMORY_SYSTEM_RAM)>=off+sizeof(Trace)){t=(Trace*)(ram+off);if(t->magic==0x4d414c31&&t->frames>=10)break;}}
+ if(!t||t->magic!=0x4d414c31||t->frames<10){fprintf(stderr,"FAIL boot n%u magic=%08x video %u %ux%u\n",n,t?t->magic:0,video_frames,W,H);shot("build/boot-fail.ppm");return 1;}
+ printf("PASS boot after %u emu frames, trace %u initial %d,%d,%d polys%u video %ux%u\n",n,t->frames,t->x,t->y,t->z,t->polys,W,H);
+ #define TICKS(n) do {unsigned end=t->frames+(n),budget=(n)*12+30;while(t->frames<end&&budget--)retro_run();assert(t->frames>=end);} while(0)
+ TICKS(8);assert(t->menustate==1&&t->titlephase==0&&t->titlelabel==1);shot("build/menu-title.ppm");
+ // V2/C observed attract route: time in VBlanks, independent of render ticks.
+ #define WAIT_TITLE(v) do {unsigned left=8000;while(t->titleelapsed<(v)&&left--)retro_run();assert(t->titleelapsed>=(v));} while(0)
+ WAIT_TITLE(390);TICKS(2);assert(t->titlephase==0&&t->titleroute>=4);shot("build/title-pillar.ppm");
+ WAIT_TITLE(660);TICKS(2);assert(t->titlephase==0&&t->titleroute>=7);shot("build/title-bridge.ppm");
+ WAIT_TITLE(960);TICKS(2);assert(t->titlephase==0&&t->titleroute>=10);shot("build/title-ramp.ppm");
+ WAIT_TITLE(1170);TICKS(2);assert(t->titlephase==0&&t->titleroute>=12);shot("build/title-moon.ppm");
+ WAIT_TITLE(1380);TICKS(2);assert(t->titlephase==0&&t->titleroute>=14);shot("build/title-beam.ppm");
+ printf("PASS V2 native title route traverses pillar, bridge, ramp, orb and beam\n");
+ WAIT_TITLE(1440);TICKS(2);assert(t->titlephase==1&&!t->titlelabel&&t->polys==0);shot("build/title-black.ppm");
+ WAIT_TITLE(1860);TICKS(2);assert(t->titlephase==2&&!t->titlelabel&&t->titleroute==0);shot("build/title-demo-off.ppm");
+ WAIT_TITLE(1890);TICKS(2);assert(t->titlephase==2&&t->titlelabel==2);shot("build/menu-demo.ppm");
+ WAIT_TITLE(1920);TICKS(2);assert(t->titlephase==2&&!t->titlelabel);shot("build/title-demo-off2.ppm");
+ printf("PASS V2 24-second title phase and blinking upper demo label\n");
+ WAIT_TITLE(3300);TICKS(2);assert(t->titlephase==3&&!t->titlelabel);
+ unsigned wrap=1000;while(t->titlephase==3&&wrap--)retro_run();assert(t->titlephase==0&&t->titleelapsed<20&&t->titlelabel==1);printf("PASS V2 attract loops to New Game with no packet overflow\n");
+ WAIT_TITLE(1890);TICKS(1);assert(t->titlephase==2&&t->titlelabel==2&&t->overflow==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(4);assert(t->menustate==2&&t->menurow==3&&t->menusub==1&&t->menuarea==0);shot("build/menu-selector.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(2);keys=0;TICKS(3);assert(t->menurow==2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(2);keys=0;TICKS(3);assert(t->menuarea==1);shot("build/menu-area.ppm");
+ for(int n=2;n<=16;n++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(1);keys=0;TICKS(1);assert(t->menuarea==(unsigned)(n%16));}
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(1);keys=0;TICKS(2);assert(t->menuarea==1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(1);keys=0;TICKS(1);assert(t->menurow==1);
+ for(int n=1;n<=4;n++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(1);keys=0;TICKS(1);assert(t->menulevel==(unsigned)(n%4));}
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(1);keys=0;TICKS(1);assert(t->menurow==0);
+ for(int n=1;n<=6;n++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(1);keys=0;TICKS(1);assert(t->menusub==(unsigned)(n%6+1));}
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(1);keys=0;TICKS(1);assert(t->menurow==3);
+ printf("PASS C selector shows 6 observed subcontinent values, 4 type/level examples, 16 area values\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->menustate==3);shot("build/menu-unavailable.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->menustate==2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_A;TICKS(2);keys=0;TICKS(3);assert(t->menustate==1);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_L)|(1u<<RETRO_DEVICE_ID_JOYPAD_R);TICKS(2);keys=0;TICKS(3);assert(t->menustate==4);shot("build/menu-continue.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(2);keys=0;TICKS(3);assert(t->menuchoice==1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->menustate==1);
+ printf("PASS C title attract, selector row and observed code, unavailable guard, Continue preview\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_X;TICKS(2);keys=0;TICKS(4);assert(t->menustate==0&&t->scene==1);shot("build/forest-initial.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_X;TICKS(2);keys=0;TICKS(4);assert(!t->scene&&t->z==240);
+ TICKS(30);shot("build/calibration-initial.ppm");
+ int initialz=t->z;keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(40);keys=0;TICKS(8);
+ printf("move z %d -> %d pad=%x frames %u polys %u\n",initialz,t->z,t->pad,t->frames,t->polys);
+ assert(t->z>initialz+400&&t->z<initialz+470);shot("build/calibration-move.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(3);keys=0;TICKS(8);
+ printf("jump y %d jumps %u vy %d\n",t->y,t->jumps,t->vy);assert(t->jumps==1&&t->y<0);shot("build/calibration-jump.ppm");
+ TICKS(35);assert(t->y==0&&t->landings);keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(30);keys=0;TICKS(4);
+ assert(t->yaw>0&&t->overflow==0);shot("build/calibration-camera.ppm");printf("PASS jump/landing and orbit yaw %d, frames %u, overflow %u\n",t->yaw,t->frames,t->overflow);
+ // Reset, drive into the calibration obstacle, and verify collision.
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);assert(t->x==0&&t->z==240&&t->yaw==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(40);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(29);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(35);keys=0;TICKS(4);
+ assert(t->collisions>0&&t->z<=800&&t->z>=780);shot("build/calibration-collision.ppm");printf("PASS obstacle collision x %d z %d blocked %u ticks\n",t->x,t->z,t->collisions);
+ unsigned f0=t->frames,maxpoly=t->polys;for(int i=0;i<600;i++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
+ assert(t->frames>=f0+240&&t->overflow==0);printf("PASS 600 emulated VBlanks, game ticks %u max polygons %u, packet overflow %u\n",t->frames-f0,maxpoly,t->overflow);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(4);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_SELECT;TICKS(2);keys=0;TICKS(6);shot("build/model-rear.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(32);keys=0;TICKS(6);shot("build/model-side.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(32);keys=0;TICKS(6);shot("build/model-front.ppm");
+ assert(t->overflow==0);printf("PASS zoom and 3 model angles, yaw %d\n",t->yaw);
+
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_X;TICKS(2);keys=0;TICKS(4);assert(t->scene==1&&t->z==-115);
+ // Reproduce held-out camera angle; actor moved by normal inputs (not RAM writes).
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(14);keys=0;TICKS(2);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);TICKS(17);keys=0;TICKS(2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_R2;TICKS(6);shot("build/forest-heldout.ppm");keys=0;TICKS(3);
+ printf("PASS held-out camera view at player x%d z%d\n",t->x,t->z);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(37);keys=0;TICKS(3);
+ assert(t->z>240);shot("build/forest-path.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(65);keys=0;TICKS(3);
+ assert(t->collisions>0&&t->x<450);shot("build/forest-trunk.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(5);shot("build/forest-turned.ppm");
+ assert(t->clipped>0&&t->overflow==0);printf("PASS forest close-trunk approach and turn, x%d z%d clip events%u polys%u overflow%u\n",t->x,t->z,t->clipped,t->polys,t->overflow);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);assert(t->scene==1&&t->z==-115);
+ f0=t->frames;maxpoly=t->polys;for(int i=0;i<600;i++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
+ assert(t->frames>=f0+100&&t->overflow==0);printf("PASS forest stability 600 VBlanks, updates %u max polygons%u overflow%u\n",t->frames-f0,maxpoly,t->overflow);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(111);keys=0;TICKS(3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(91);keys=0;TICKS(4);
+ printf("warning approach x%d z%d flag%u\n",t->x,t->z,t->warning);assert(t->warning);
+ shot("build/forest-warning.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(50);keys=0;TICKS(4);
+ assert(t->z<1380&&t->z>=1300&&t->warning&&t->overflow==0);printf("PASS striped barrier collision and warning at x%d z%d\n",t->x,t->z);
+
+ // B-specific controls explicitly documented by tutorial; mode separate from A geometry.
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_L2;TICKS(2);keys=0;TICKS(3);assert(t->bmode);
+ unsigned basejump=t->jumps,base2=t->doublejumps;
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(1);keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(2);keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(9);shot("build/b-doublejump.ppm");TICKS(40);
+ unsigned fast=t->peak;assert(t->y==0&&t->jumps==basejump+1&&t->doublejumps==base2+1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(9);keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(40);
+ unsigned late=t->peak;assert(t->y==0&&t->doublejumps==base2+2&&fast>late);printf("PASS B double jump: quick tap peak %u, late tap peak %u\n",fast,late);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_L;TICKS(1);keys=0;TICKS(4);assert(t->yaw==t->heading);printf("PASS B L1 camera behind heading %d\n",t->heading);
+ int yaw0=t->yaw;
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_R2)|(1u<<RETRO_DEVICE_ID_JOYPAD_Y);TICKS(8);keys=0;TICKS(3);assert(t->yaw!=yaw0);
+ int yaw1=t->yaw;keys=(1u<<RETRO_DEVICE_ID_JOYPAD_R2)|(1u<<RETRO_DEVICE_ID_JOYPAD_A);TICKS(8);keys=0;TICKS(3);assert(t->yaw==yaw0&&t->yaw!=yaw1);
+ unsigned z0=t->zoom;keys=(1u<<RETRO_DEVICE_ID_JOYPAD_R2)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(2);keys=0;TICKS(3);assert(t->zoom!=z0&&t->jumps==basejump+2);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_R2)|(1u<<RETRO_DEVICE_ID_JOYPAD_X);TICKS(2);assert(t->look&&t->scene==1);
+ int x0=t->x,zz0=t->z;keys=(1u<<RETRO_DEVICE_ID_JOYPAD_R2)|(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);TICKS(6);keys=0;TICKS(3);assert(t->x==x0&&t->z==zz0&&t->yaw!=yaw0);
+ printf("PASS B R2 modifier: square/circle orbit, X distance, triangle lookaround\n");
+ unsigned k0=t->kicks;keys=1u<<RETRO_DEVICE_ID_JOYPAD_Y;TICKS(2);keys=0;TICKS(4);assert(t->kicks==k0+1);shot("build/b-kick.ppm");TICKS(15);
+ assert(t->overflow==0);printf("PASS B square kick pose (no mushroom enemy yet)\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_L;TICKS(1);keys=0;TICKS(2);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_R2)|(1u<<RETRO_DEVICE_ID_JOYPAD_A);TICKS(64);keys=0;TICKS(2);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_R2)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(2);keys=0;TICKS(3);assert(t->bmode&&t->zoom);
+ while(t->frames%115>105)TICKS(1);
+ shot("build/b-front.ppm");
+ while(t->frames%115!=113)TICKS(1);
+ shot("build/b-blink.ppm");printf("PASS B normal face blink frame %u\n",t->frames);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_L2;TICKS(2);keys=0;TICKS(3);assert(!t->bmode);printf("PASS B mode returns to separate A controls\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT)|(1u<<RETRO_DEVICE_ID_JOYPAD_START);TICKS(2);keys=0;TICKS(3);assert(t->menustate==1&&t->overflow==0);printf("PASS A sandbox returns to C UI preview\n");
+ // Exact supported C selector tuple: Subcontinent6 / Level1 / Area2.
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(2);assert(t->menustate==2);
+ for(int i=0;i<3;i++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(1);keys=0;TICKS(1);}assert(t->menurow==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(1);keys=0;TICKS(1);assert(t->menusub==6);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(1);keys=0;TICKS(1);assert(t->menurow==1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(1);keys=0;TICKS(1);assert(t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(1);keys=0;TICKS(1);assert(t->menurow==2);
+ while(t->menuarea!=2){keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(1);keys=0;TICKS(1);}
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(1);keys=0;TICKS(2);assert(t->menurow==3);shot("build/cat-selector.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(4);assert(!t->menustate&&t->scene==2&&t->catmask==0);shot("build/cat-initial.ppm");printf("PASS C selector 6/1/2 loads partial cat forest\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_R2;TICKS(3);shot("build/cat-reference-angle.ppm");keys=0;TICKS(2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(3);keys=0;TICKS(6);assert(t->catflips==1&&t->y<0);shot("build/cat-flip.ppm");TICKS(30);assert(t->y==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(5);keys=0;TICKS(3);shot("build/cat-side.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);
+
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(104);keys=0;TICKS(3);assert(t->catmask&2);shot("build/cat-first-pickup.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(46);keys=0;TICKS(3);assert(t->catmask&4);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(38);keys=0;TICKS(2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(32);keys=0;TICKS(3);assert(t->catmask&8);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(44);keys=0;TICKS(2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(16);keys=0;TICKS(3);assert(t->catmask&16);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(124);keys=0;TICKS(3);assert(t->catmask==31&&t->catpickups==5);
+ printf("PASS C cat flip lands; 5/5 distinct crystals collected mask %x x%d z%d\n",t->catmask,t->x,t->z);
+ TICKS(15);assert(t->catpickups==5);shot("build/cat-collected.ppm");
+ f0=t->frames;maxpoly=t->polys;for(int i=0;i<600;i++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
+ assert(t->frames>=f0+100&&t->overflow==0);printf("PASS C cat 600 VBlanks %u ticks max %u polys overflow %u\n",t->frames-f0,maxpoly,t->overflow);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);assert(t->catmask==0&&t->catpickups==0&&t->z==-173);
+ printf("PASS C cat reset restores five crystals\n");
+ // Travel forward through extension using only pad input. Nest trigger,
+ // input freeze, caption/bird shots, and exactly one return to cat play.
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;
+ for(int i=0;i<530&&!t->nesttick;i++){retro_run();if(t->z>2200&&t->z<2230)shot("build/cat-extension.ppm");}
+ keys=0;assert(t->nesttick&&t->nestseen==1&&(t->catmask&32));
+ int nestx=t->x,nestz=t->z;unsigned nestmask=t->catmask;
+ unsigned nestblanks=0;
+ while(t->nesttick<133){retro_run();nestblanks++;}shot("build/cat-nest-caption.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;for(int i=0;i<30;i++){retro_run();nestblanks++;}keys=0;
+ assert(t->x==nestx&&t->z==nestz&&t->catmask==nestmask);
+ while(t->nesttick<360){retro_run();nestblanks++;}shot("build/cat-nest-bird.ppm");
+ unsigned maxnest=t->polys;
+ for(int i=0;i<1200&&t->nesttick;i++){retro_run();nestblanks++;if(t->polys>maxnest)maxnest=t->polys;}
+ assert(nestblanks>=506&&nestblanks<=513);
+ printf("PASS C cutaway duration %u emulated VBlanks\n",nestblanks);
+ assert(t->nesttick==0&&t->nestreturns==1&&t->x==nestx&&t->z==nestz&&t->overflow==0);TICKS(4);shot("build/cat-nest-return.ppm");
+ printf("PASS C nest camera, caption, bird silhouette, freeze and return x%d z%d mask %x, max %u polys\n",t->x,t->z,t->catmask,maxnest);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<240&&t->z<3490;i++)retro_run();keys=0;TICKS(2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;for(int i=0;i<150&&!(t->catmask&64);i++)retro_run();keys=0;TICKS(3);
+ assert((t->catmask&64)&&t->nestreturns==1&&t->nesttick==0);shot("build/cat-after-nest.ppm");
+ printf("PASS C later clearing crystal collected, x%d z%d mask %x, one nest visit\n",t->x,t->z,t->catmask);
+ // Continue natural-input route from z3501 into the witch-house approach.
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;
+ for(int i=0;i<750&&t->z<5400;i++){retro_run();if(t->z>=5040&&t->z<5070)shot("build/witch-path.ppm");}
+ keys=0;TICKS(3);printf("witch path x%d z%d mask %x\n",t->x,t->z,t->catmask);assert((t->catmask&0x380)==0x380);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;for(int i=0;i<90&&t->x>20;i++)retro_run();keys=0;TICKS(2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;
+ for(int i=0;i<450&&!t->witchpage;i++){retro_run();if(t->z>5900&&t->z<5925)shot("build/witch-approach.ppm");}
+ keys=0;assert(t->witchpage==1&&t->witchseen==1&&(t->catmask&0x400));
+ int wx=t->x,wz=t->z;unsigned oldmask=t->catmask;
+ TICKS(65);shot("build/witch-first.ppm");
+ f0=t->frames;maxpoly=t->polys;for(int i=0;i<600;i++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
+ assert(t->frames>=f0+100&&t->overflow==0&&t->witchpage==1);printf("PASS C witch 600 VBlanks, updates %u max polygons %u overflow %u\n",t->frames-f0,maxpoly,t->overflow);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(15);keys=0;assert(t->x==wx&&t->z==wz&&t->witchpage==1);
+ for(unsigned page=2;page<=7;page++){
+  for(int i=0;i<180;i++)retro_run();
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(4);assert(t->witchpage==page);
+  if(page==6){TICKS(65);shot("build/witch-items.ppm");}
+ }
+ for(int i=0;i<180;i++)retro_run();shot("build/witch-spore-prompt.ppm");
+ // Page seven launches the actual two-stage timed cutaway.
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;
+ for(int i=0;i<30&&!t->witchdemo;i++)retro_run();
+ keys=0;assert(t->witchdemo&&!t->witchdone&&!t->mushrooms);
+ unsigned demoblanks=0;
+ while(t->witchdemo<175&&demoblanks<600){retro_run();demoblanks++;}shot("build/witch-spores.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;
+ while(t->witchdemo<370&&demoblanks<600){retro_run();demoblanks++;}keys=0;
+ assert(t->witchpage==8&&t->mushrooms&&t->x==wx&&t->z==wz);shot("build/mushroom-growing.ppm");
+ while(t->witchdemo<510&&demoblanks<600){retro_run();demoblanks++;}shot("build/mushroom-tutorial.ppm");
+ while(t->witchdemo&&demoblanks<600){retro_run();demoblanks++;}
+ assert(demoblanks>=537&&demoblanks<=542&&t->witchpage==9&&t->x==wx&&t->z==wz&&t->catmask==oldmask);
+ printf("PASS C spore and mushroom cutaway %u VBlanks, page9 auto return, player frozen\n",demoblanks);
+ for(unsigned page=10;page<=11;page++){
+  for(int i=0;i<180;i++)retro_run();keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(5);assert(t->witchpage==page);
+  TICKS(65);if(page==10)shot("build/cat-control-circle.ppm");else shot("build/cat-control-square.ppm");
+ }
+ for(int i=0;i<180;i++)retro_run();keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(10);
+ assert(t->witchpage==0&&t->witchseen&&t->witchdone&&t->mushrooms&&t->catmask==oldmask&&t->x==wx&&t->z==wz);
+ printf("PASS C eleven observed main dialogue pages, input freeze, return x%d z%d mask %x\n",t->x,t->z,t->catmask);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_A;TICKS(10);keys=0;TICKS(1);assert(t->catstartles==1&&t->catswipes==0);shot("build/cat-startle.ppm");TICKS(24);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_Y;TICKS(5);keys=0;TICKS(1);assert(t->catstartles==1&&t->catswipes==1);shot("build/cat-swipe.ppm");TICKS(24);
+ printf("PASS C circle startle and square swipe distinct edge-triggered actions\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<280;i++)retro_run();keys=0;TICKS(4);
+ assert(t->z>=6500&&t->z<6820&&!t->witchpage&&t->witchdone&&t->overflow==0);
+ shot("build/witch-door.ppm");printf("PASS C witch doorway solid, no repeated dialogue at door x%d z%d\n",t->x,t->z);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;for(int i=0;i<150&&!t->witchpage;i++)retro_run();keys=0;assert(t->witchpage==12);TICKS(65);shot("build/witch-repeat.ppm");
+ for(int i=0;i<180;i++)retro_run();keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(5);assert(!t->witchpage&&t->witchrepeat==1&&t->witchdone);
+ printf("PASS C witch revisit missing-ingredients response, quest not invented\n");
+ // Return to the side clearing and reach mushroom platform tops by normal jumps.
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;for(int i=0;i<300&&t->z>6108;i++)retro_run();keys=0;TICKS(2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;for(int i=0;i<400&&t->x>-620;i++)retro_run();keys=0;TICKS(2);
+ printf("mushroom launch x%d z%d y%d\n",t->x,t->z,t->y);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(18);keys=0;TICKS(18);
+ printf("mushroom first x%d z%d y%d landings %u\n",t->x,t->z,t->y,t->mushroomlandings);
+ assert(t->y==-80&&t->mushroomlandings==1);shot("build/mushroom-land1.ppm");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);
+ printf("mushroom second x%d z%d y%d landings %u\n",t->x,t->z,t->y,t->mushroomlandings);
+ assert(t->y==-155&&t->mushroomlandings==2);shot("build/mushroom-land2.ppm");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT)|(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(10);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(5);keys=0;TICKS(25);
+ printf("mushroom third x%d z%d y%d landings %u\n",t->x,t->z,t->y,t->mushroomlandings);
+ assert(t->y==-225&&t->mushroomlandings==3);shot("build/mushroom-land3.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(23);keys=0;TICKS(40);assert(t->y==0);
+ printf("PASS C three ascending mushroom landings (-80,-155,-225), walk off to ground\n");
+ // Continue west from the side clearing at z5954. Six observed yellow pickups.
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_L;TICKS(32);keys=0;TICKS(2);assert(t->yaw==3072);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;
+ for(int i=0;i<1200&&t->x>-4250;i++){retro_run();if(t->x<-1780&&t->x>-1810)shot("build/side-route.ppm");if(t->x<-2410&&t->x>-2440)shot("build/side-arch.ppm");}
+ keys=0;TICKS(4);printf("side route x%d z%d mask%x\n",t->x,t->z,t->catmask);
+ assert(t->x<=-4250&&(t->catmask&0x1f800)==0x1f800);printf("PASS C side route, ivy arch and six additional pickups\n");
+ // Orbit to look west along the pond (D-pad is camera-relative).
+ shot("build/pond-shore.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<150&&t->x>-4350;i++)retro_run();keys=0;TICKS(3);
+ assert(t->pondseen&&t->pondwet&&t->watercontacts>=1);shot("build/pond-water.ppm");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(20);
+ printf("pond first x%d z%d y%d landings %u\n",t->x,t->z,t->y,t->lilylandings);
+ assert(t->y==-18&&t->lilylandings==1&&!t->pondwet);shot("build/pond-lily1.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<150&&t->x>-4690;i++)retro_run();keys=0;TICKS(2);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(20);
+ printf("pond second x%d z%d y%d landings %u\n",t->x,t->z,t->y,t->lilylandings);
+ assert(t->y==-18&&t->lilylandings==2);shot("build/pond-lily2.ppm");
+ // Walk across the overlapping lily cluster, then jump on the blue cap.
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<200&&t->x>-5200;i++)retro_run();keys=0;TICKS(3);
+ printf("pond cluster x%d z%d y%d\n",t->x,t->z,t->y);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(19);keys=0;TICKS(25);
+ printf("pond cap x%d z%d y%d landings %u\n",t->x,t->z,t->y,t->lilylandings);
+ assert(t->y==-108&&t->lilylandings>=3);shot("build/pond-cap.ppm");
+ printf("PASS C pond edge contact, two lily pads, and raised blue platform\n");
+ f0=t->frames;maxpoly=t->polys;for(int i=0;i<600;i++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
+ assert(t->frames>=f0+100&&t->overflow==0);printf("PASS C pond 600 VBlanks, updates %u max polygons %u overflow %u\n",t->frames-f0,maxpoly,t->overflow);
+
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);assert(!t->catmask&&!t->nesttick&&!t->nestseen&&!t->nestreturns&&!t->witchpage&&!t->witchseen&&!t->witchdone&&!t->witchdemo&&!t->mushrooms&&!t->mushroomlandings&&!t->witchrepeat&&!t->catstartles&&!t->catswipes&&!t->pondseen&&!t->pondwet&&!t->watercontacts&&!t->lilylandings);
+ printf("PASS C reset clears extension gems, nest script and witch pages\n");
+ unsigned col0=t->collisions;
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(93);keys=0;TICKS(2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(100);keys=0;TICKS(3);
+ assert(t->collisions>col0&&t->x>-700);shot("build/cat-trunk.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(20);keys=0;TICKS(3);assert(t->overflow==0);printf("PASS C trunk collision and camera turn x%d z%d\n",t->x,t->z);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT)|(1u<<RETRO_DEVICE_ID_JOYPAD_START);TICKS(2);keys=0;TICKS(3);assert(t->menustate==1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_X;TICKS(2);keys=0;TICKS(3);assert(t->scene==1&&!t->menustate);shot("build/cat-return-a.ppm");
+ printf("PASS C return to title then A restores terrain atlas\n");
+ // Genuine 6/1/5 selector entry alongside prior 6/1/2.
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT)|(1u<<RETRO_DEVICE_ID_JOYPAD_START);TICKS(2);keys=0;TICKS(3);assert(t->menustate==1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(2);assert(t->menustate==2&&t->menusub==6&&t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(1);keys=0;TICKS(1);assert(t->menurow==2);
+ while(t->menuarea!=5){keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(1);keys=0;TICKS(1);}
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(1);keys=0;TICKS(1);shot("build/day-selector.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(!t->menustate&&t->scene==3&&t->daypage==6&&t->dayintrotick);printf("PASS C selector 6/1/5 loads riddle intro\n");
+ int ix=t->x,iz=t->z;keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;
+ for(int i=0;i<500&&t->dayintrotick<250;i++)retro_run();
+ assert(t->daypage==6&&t->dayintrotick>=250&&t->x==ix&&t->z==iz&&!t->overflow);shot("build/day-riddle-first.ppm");printf("PASS C intro first riddle caption and normal-input lock\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_Y;
+ for(int i=0;i<500&&t->dayintrotick<505;i++)retro_run();
+ assert(t->daypage==7&&t->dayintrotick>=505&&!t->dayslashes&&!t->overflow);shot("build/day-riddle-second.ppm");printf("PASS C intro second riddle caption and camera pullback\n");
+ keys=0;for(int i=0;i<500&&t->dayintrotick<760;i++)retro_run();
+ assert(t->dayintrotick>=760&&!t->daypage&&!t->overflow);shot("build/day-riddle-pan.ppm");
+ for(int i=0;i<500&&t->dayintrotick<950;i++)retro_run();
+ assert(t->dayintrotick>=950&&!t->daypage);shot("build/day-riddle-shore.ppm");
+ for(int i=0;i<250&&t->dayintrotick;i++)retro_run();TICKS(3);
+ assert(!t->dayintrotick&&t->dayintroseen&&t->daypage==1&&t->x==ix&&t->z==iz&&!t->daygems&&!t->overflow);printf("PASS C timed cinematic returns to normal tutorial without extra game state\n");
+ int dx0=t->x,dz0=t->z;keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(12);keys=0;TICKS(2);assert(t->x==dx0&&t->z==dz0);
+ for(int pg=1;pg<=3;pg++){assert(t->daypage==(unsigned)pg);TICKS(45);if(pg==1)shot("build/day-tutorial.ppm");if(pg==2)shot("build/day-square-text.ppm");if(pg==3)shot("build/day-circle-text.ppm");keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(2);}
+ assert(!t->daypage&&t->x==dx0&&t->z==dz0);shot("build/day-initial.ppm");printf("PASS C three observed Bat tutorial pages and input freeze\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(38);keys=0;TICKS(2);assert(t->z>=230&&t->z<=260);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(1);keys=0;TICKS(1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_Y;TICKS(3);keys=0;TICKS(2);assert(t->dayslashes==1&&!t->dayhits);printf("PASS C Square slash misses behind Alice\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(1);keys=0;TICKS(1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_Y;TICKS(4);keys=0;TICKS(2);assert(t->dayslashes==2&&t->dayhits==1&&t->dayenemy);shot("build/day-slash.ppm");printf("PASS C Square forward hit on provisional creature\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);assert(t->daypage==1&&!t->dayenemy&&!t->dayhits&&!t->daygems);
+ for(int pg=1;pg<=3;pg++){TICKS(45);keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(2);}
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(38);keys=0;TICKS(2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(1);keys=0;TICKS(1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_A;TICKS(4);keys=0;TICKS(2);assert(t->dayquakes==1&&t->dayhits==1&&t->dayenemy);shot("build/day-quake.ppm");printf("PASS C Circle proximity quake reaches behind Alice\n");
+ // Normal input: yellow pickup, trunk collision, then shore red cap.
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(15);keys=0;TICKS(2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<400&&t->z<590;i++)retro_run();keys=0;TICKS(2);
+ printf("day gem x%d z%d mask%x\n",t->x,t->z,t->daygems);assert(t->daygems&1);shot("build/day-gem.ppm");
+ col0=t->collisions;keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(25);keys=0;TICKS(2);assert(t->collisions>col0);printf("PASS C daylight gem and tree collision\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;for(int i=0;i<500&&t->x<610;i++)retro_run();keys=0;TICKS(2);assert(t->x>=610&&t->y==0);shot("build/day-shore.ppm");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(14);keys=0;TICKS(20);
+ printf("day cap x%d z%d y%d landings%u\n",t->x,t->z,t->y,t->daymushlands);
+ assert(t->y==-68&&t->daymushlands==1);shot("build/day-red-cap.ppm");printf("PASS C jump onto red cap from shore\n");
+ // The cap's first contact reveals the documented ride invitation.
+ assert(t->daypage==4&&t->dayinvited&&!t->dayriding);
+ int px=t->x,pz=t->z;keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(10);keys=0;TICKS(40);assert(t->x==px&&t->z==pz&&t->daypage==4);shot("build/day-ride-invite.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(!t->daypage&&t->y==-68&&t->dayinvited);printf("PASS C ride invitation and input lock on cap\n");
+ f0=t->frames;maxpoly=t->polys;for(int i=0;i<600;i++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}assert(t->frames>=f0+100&&t->overflow==0);printf("PASS C daylight 600 VBlanks updates %u max polygons %u overflow %u\n",t->frames-f0,maxpoly,t->overflow);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(5);assert(t->dayriding==1&&t->dayboosts==1&&t->y<-148);shot("build/day-ride-catch.ppm");printf("PASS C boosted cap jump catches flying creature\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;for(int i=0;i<220&&t->dayridetick<100;i++)retro_run();keys=0;TICKS(2);assert(t->dayriding==1&&t->x>=960&&t->z>=800);shot("build/day-ride-flight.ppm");
+ for(int i=0;i<420&&t->dayridetick<400;i++)retro_run();assert(t->dayriding==1&&t->y<-420);shot("build/day-ride-islands.ppm");printf("PASS C attached flight toward islands under normal input\n");
+ for(int i=0;i<200&&t->dayridetick<545;i++)retro_run();assert(t->dayriding==2&&t->x==1840&&t->z==1600);shot("build/day-ride-release.ppm");printf("PASS C release above first island\n");
+ for(int i=0;i<180&&!t->dayrides;i++)retro_run();TICKS(3);assert(!t->dayriding&&t->dayrides==1&&t->dayislandlands==1&&t->x==1840&&t->z==1600&&t->y==-230&&(t->daygems&8)&&t->dayridetick==600);shot("build/day-island-land.ppm");printf("PASS C first island touchdown and fourth crystal\n");
+ // Native adjacent-island traversal: align the camera, then jump the gap.
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_L;TICKS(16);keys=0;TICKS(2);assert(t->yaw==0&&t->dayisland==1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(12);keys=0;TICKS(2);assert(t->y==-230&&t->dayisland==1&&!t->daykeys);shot("build/day-key-launch.ppm");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(22);keys=0;TICKS(12);
+ printf("key island x%d z%d y%d index%u keys%u lands%u\n",t->x,t->z,t->y,t->dayisland,t->daykeys,t->dayislandlands);
+ assert(t->dayisland==2&&t->y==-180&&t->dayislandlands==2);shot("build/day-key-island.ppm");printf("PASS C jump across gap to adjacent key island\n");
+ assert(t->daykeys==1&&t->daykeypickups==1);TICKS(45);assert(t->daykeys==1&&t->daykeypickups==1);shot("build/day-key-hud.ppm");printf("PASS C unique local key pickup and HUD count\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(3);keys=0;TICKS(2);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(22);keys=0;TICKS(12);
+ printf("return island x%d z%d y%d index%u lands%u\n",t->x,t->z,t->y,t->dayisland,t->dayislandlands);
+ assert(t->dayisland==1&&t->y==-230&&t->dayislandlands==3&&t->daykeys==1);shot("build/day-key-return.ppm");printf("PASS C return jump to first island retains key\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;for(int i=0;i<200&&t->x>1690;i++)retro_run();keys=0;TICKS(2);assert(t->dayisland==1&&t->y==-230);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT)|(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(11);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(8);keys=0;TICKS(13);
+ printf("west island x%d z%d y%d index%u lands%u\n",t->x,t->z,t->y,t->dayisland,t->dayislandlands);
+ assert(t->dayisland==4&&t->y==-270&&t->dayislandlands==4&&t->daykeys==1);shot("build/day-west-island.ppm");printf("PASS C westward jump to third local cap\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(35);keys=0;TICKS(45);assert(t->dayfalls>=1&&t->y==0&&t->daykeys==1);printf("PASS C local void safety reset (provisional)\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);assert(t->daypage==1&&!t->dayinvited&&!t->dayriding&&!t->dayrides&&!t->dayislandlands&&!t->dayboosts&&!t->daykeys&&!t->daykeypickups);printf("PASS C ride state resets with stage\n");
+ // The source returns to the main shore before walking behind the tree.
+ for(int pg=1;pg<=3;pg++){TICKS(45);keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(2);}
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<600&&t->z<840;i++)retro_run();keys=0;TICKS(2);
+ assert(t->x==0&&t->y==0&&t->z>=840);shot("build/day-nest-approach.ppm");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT)|(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(10);keys=0;TICKS(27);
+ printf("day ledge x%d z%d y%d nest%u\n",t->x,t->z,t->y,t->dayneststate);
+ assert(t->y==-55&&!t->dayneststate);shot("build/day-nest-ledge.ppm");printf("PASS C jump onto branch-side ledge behind tree\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(11);keys=0;
+ for(int i=0;i<160&&!t->dayneststate;i++)retro_run();assert(t->dayneststate==1&&t->daynestlands==1&&t->y==-138);
+ shot("build/day-nest-red.ppm");printf("PASS C landing on red lobes triggers local effect\n");
+ for(int i=0;i<100&&t->daynesttick<70;i++)retro_run();assert(t->dayneststate==1&&t->daynesttick>=70);shot("build/day-nest-effect.ppm");
+ for(int i=0;i<150&&t->dayneststate!=2;i++)retro_run();TICKS(25);
+ printf("nest clear x%d z%d y%d state%u lands%u clears%u\n",t->x,t->z,t->y,t->dayneststate,t->daynestlands,t->daynestclears);
+ assert(t->dayneststate==2&&t->daynestclears==1&&t->daynestlands>=2&&t->y==-85);shot("build/day-nest-empty.ppm");printf("PASS C white crescent effect and empty wicker opening\n");
+ // Orbit to see the branch from the same general side as C.
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_L;TICKS(48);keys=0;TICKS(3);assert(t->yaw==2560&&t->y==-85&&t->dayneststate==2);shot("build/day-nest-orbit.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(48);keys=0;TICKS(2);assert(t->yaw==0&&t->y==-85);printf("PASS C empty nest persists during camera orbit\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;for(int i=0;i<180&&t->x<70;i++)retro_run();keys=0;TICKS(25);assert(t->y==0&&t->dayneststate==2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<600&&t->z<2050;i++)retro_run();keys=0;TICKS(2);assert(t->z>=2050&&!t->dayfalls);shot("build/day-hill-approach.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;for(int i=0;i<180&&t->x<120;i++)retro_run();keys=0;TICKS(2);
+ assert(t->daygems&16);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT)|(1u<<RETRO_DEVICE_ID_JOYPAD_UP);for(int i=0;i<200&&t->x<300;i++)retro_run();keys=0;TICKS(2);
+ printf("hill center x%d z%d y%d mask%x seen%u\n",t->x,t->z,t->y,t->daygems,t->dayhillseen);
+ assert((t->daygems&48)==48&&t->dayhillseen&&t->y<-80);shot("build/day-hill-center.ppm");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT)|(1u<<RETRO_DEVICE_ID_JOYPAD_UP);for(int i=0;i<200&&t->x<420;i++)retro_run();keys=0;TICKS(3);
+ printf("hill end x%d z%d y%d mask%x\n",t->x,t->z,t->y,t->daygems);
+ assert((t->daygems&112)==112&&!t->dayfalls);shot("build/day-hill-gems.ppm");printf("PASS C behind-tree route and three yellow mound crystals\n");
+ // This is a separate cold main-shore route after the stage reset, not the
+ // prior floating island key. C shows key 1 near the bone and key 2 on grass.
+ assert(!t->daykeys&&!t->daykeymask&&!t->daykeypickups);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<500&&t->z<3080;i++)retro_run();keys=0;TICKS(2);
+ assert(t->y==0&&t->z>=3080&&!t->daykeys);shot("build/day-bone-approach.ppm");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(22);keys=0;TICKS(10);
+ printf("bone x%d z%d y%d keys%u mask%x land%u page%u\n",t->x,t->z,t->y,t->daykeys,t->daykeymask,t->daybonelands,t->daypage);
+ assert(t->y==-30&&t->daybonelands==1&&t->daykeys==1&&t->daykeymask==2&&t->daykeypickups==1);shot("build/day-bone-key.ppm");
+ printf("PASS C cold shore-to-bone key collection count 1\n");
+ assert(t->daypage==5);int bz=t->z;
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(22);keys=0;TICKS(12);
+ printf("skull bank x%d z%d y%d key%u seen%u\n",t->x,t->z,t->y,t->daykeys,t->dayskullseen);
+ assert(t->z>bz&&t->dayskullseen&&t->y==0&&t->daykeys==1);shot("build/day-skull-approach.ppm");printf("PASS C key caption permits moving and jump to skull bank\n");
+ col0=t->collisions;keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(25);keys=0;TICKS(15);
+ assert(t->collisions>col0&&t->daykeys==1&&t->daykeymask==2);shot("build/day-skull-eye.ppm");printf("PASS C attempted eye approach leaves unverified socket key untouched\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;for(int i=0;i<350&&t->x<980;i++)retro_run();keys=0;TICKS(2);assert(t->x>=980&&t->daykeys==1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<400&&t->z<4100;i++)retro_run();keys=0;TICKS(4);
+ printf("grass key x%d z%d y%d keys%u mask%x pickups%u\n",t->x,t->z,t->y,t->daykeys,t->daykeymask,t->daykeypickups);
+ assert(t->y==0&&t->daykeys==2&&t->daykeymask==6&&t->daykeypickups==2&&!t->dayfalls);shot("build/day-grass-key.ppm");TICKS(55);assert(t->daykeys==2&&t->daykeypickups==2);printf("PASS C second observed grass key and no duplicate on idle\n");
+ // The source shows a continuous grass-to-red-cap ascent after key 2.
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<300&&t->z<4480;i++)retro_run();keys=0;TICKS(2);
+ assert(t->y==0&&t->daykeys==2&&!t->dayfalls);shot("build/day-cliff-approach.ppm");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(15);keys=0;TICKS(18);
+ printf("cliff cap1 x%d z%d y%d mask%x lands%u\n",t->x,t->z,t->y,t->daycliffmask,t->dayclifflands);
+ assert(t->y==-60&&t->daycliffmask==1&&t->dayclifflands==1&&!t->dayfalls);shot("build/day-cliff-cap1.ppm");printf("PASS C first red cap landing after skull route\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(22);keys=0;TICKS(10);
+ printf("cliff cap2 x%d z%d y%d mask%x lands%u\n",t->x,t->z,t->y,t->daycliffmask,t->dayclifflands);
+ assert(t->y==-145&&t->daycliffmask==3&&t->dayclifflands==2&&!t->dayfalls);shot("build/day-cliff-cap2.ppm");printf("PASS C second glowing cap landing\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(22);keys=0;TICKS(10);
+ printf("cliff cap3 x%d z%d y%d mask%x lands%u\n",t->x,t->z,t->y,t->daycliffmask,t->dayclifflands);
+ assert(t->y==-235&&t->daycliffmask==7&&t->dayclifflands==3&&!t->dayfalls);shot("build/day-cliff-cap3.ppm");printf("PASS C third cap landing above blue cliff\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(22);keys=0;TICKS(12);
+ printf("cliff terrace x%d z%d y%d seen%u\n",t->x,t->z,t->y,t->daycliffseen);
+ assert(t->y==-310&&t->daycliffseen&&t->daykeys==2&&!t->dayfalls);shot("build/day-cliff-terrace.ppm");printf("PASS C jump from upper cap to elevated key terrace\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<150&&t->z<5480;i++)retro_run();keys=0;TICKS(2);
+ printf("cliff key x%d z%d y%d keys%u mask%x\n",t->x,t->z,t->y,t->daykeys,t->daykeymask);
+ assert(t->y==-310&&t->daykeys==3&&t->daykeymask==14&&t->daykeypickups==3&&!t->dayfalls);shot("build/day-cliff-key.ppm");
+ TICKS(50);assert(t->daykeys==3&&t->daykeypickups==3&&!t->overflow);printf("PASS C third observed key and unique pickup on high terrace\n");
+ // Continuous route along the upper terrace toward three tall nest creatures.
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<150&&t->z<5570;i++)retro_run();keys=0;TICKS(2);assert(t->y==-310);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;for(int i=0;i<220&&t->x<1480;i++)retro_run();keys=0;TICKS(2);
+ assert(t->daybirdseen&&t->daykeys==3&&!t->daybirdlower&&!t->dayfalls);shot("build/day-bird-standing.ppm");printf("PASS C tall nest forms approached with three carried ground-route keys\n");
+ for(int n=0;n<3;n++){
+  unsigned k=4+n;keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;for(int i=0;i<160&&t->daykeys<k;i++)retro_run();keys=0;TICKS(65);
+  printf("bird %d x%d z%d y%d keys%u mask%x lower%x\n",n,t->x,t->z,t->y,t->daykeys,t->daykeymask,t->daybirdlower);
+  assert(t->y==-310&&t->daykeys==k&&t->daykeypickups==k&&t->daybirdlower==((1u<<(n+1))-1)&&!t->dayfalls&&!t->overflow);
+  if(n==0)shot("build/day-bird-key4.ppm");if(n==1)shot("build/day-bird-key5.ppm");if(n==2)shot("build/day-bird-key6.ppm");
+  printf("PASS C unique local nest key %u and lowered head\n",k);
+ }
+ assert(t->daykeymask==126&&t->daybirdlower==7);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;for(int i=0;i<150&&t->x<2250;i++)retro_run();keys=0;TICKS(2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(30);
+ printf("bird head x%d z%d y%d lands%u\n",t->x,t->z,t->y,t->daybirdlands);
+ assert(t->y==-400&&t->daybirdlands==1&&t->daykeys==6&&!t->dayfalls);shot("build/day-bird-head.ppm");printf("PASS C jump onto lowered broad head platform after nest key sequence\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);assert(!t->dayneststate&&!t->daynestclears&&!t->daynestlands&&!t->dayhillseen&&!t->daygems&&!t->daykeys&&!t->daykeymask&&!t->daybonelands&&!t->dayskullseen&&!t->dayclifflands&&!t->daycliffmask&&!t->daycliffseen&&!t->daybirdlands&&!t->daybirdseen&&!t->daybirdlower);printf("PASS C nest/mound reset\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT)|(1u<<RETRO_DEVICE_ID_JOYPAD_START);TICKS(2);keys=0;TICKS(3);assert(t->menustate==1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_X;TICKS(2);keys=0;TICKS(3);assert(t->scene==1&&!t->menustate);shot("build/day-return-a.ppm");printf("PASS C daylight return restores old forest atlas\n");
+ retro_unload_game();retro_deinit();return 0;
+}

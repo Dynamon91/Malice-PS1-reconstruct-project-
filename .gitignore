@@ -1,0 +1,12 @@
+/build/
+/.toolchain/
+/reference/
+/release/
+/evidence/
+**/__pycache__/
+*.state
+*.sav
+*.mcr
+*.mp4
+*.wav
+*.mp3

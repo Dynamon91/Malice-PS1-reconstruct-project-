@@ -1,0 +1,133 @@
+/* C side route 383–425 and local pond 425–450. Separate local estimates,
+ * no original world transform. Water locomotion/unknown fall behavior provisional. */
+typedef struct {short x,z,r,h;} Lily;
+static const Lily pond_lilies[]={{-4580,5950,172,18},{-5010,5950,208,18},{-5230,5750,220,18},{-5230,6140,210,18},{-5480,5940,212,18}};
+enum {POND_LILIES=sizeof pond_lilies/sizeof pond_lilies[0],POND_X=-5950,POND_Z=5950,POND_RX=1650,POND_RZ=1450};
+static const Trunk pond_trees[]={{-1630,5580,155,1450},{-1740,6400,190,1540},{-2200,5510,220,1560},{-2300,6460,200,1460},{-2850,5460,250,1690},{-2800,6480,210,1490},{-3450,5550,185,1580},{-3690,6520,220,1560},{-4160,5480,135,1400},{-4140,6520,180,1450},{-5900,5050,180,1550},{-6300,6870,160,1460}};
+enum {POND_TREES=sizeof pond_trees/sizeof pond_trees[0]};
+static unsigned pond_lily_landings,pond_water_contacts,pond_seen,pond_wet;
+static void pond_reset(void){pond_lily_landings=pond_water_contacts=pond_seen=pond_wet=0;}
+static void pond_load(void){RECT r={640,224,64,32},s={704,224,64,32};DrawSync(0);LoadImage(&r,(const uint32_t*)cat_water_tex);DrawSync(0);LoadImage(&s,(const uint32_t*)cat_lily_tex);DrawSync(0);}
+static int pond_inside(int x,int z){
+ // fixed-point elliptical membership with 32-bit intermediates.
+ int a=(x-POND_X)*256/POND_RX,b=(z-POND_Z)*256/POND_RZ;
+ return a*a+b*b<256*256;
+}
+static int pond_solid(int x,int z){
+ if(x>-1400)return 0;
+ for(int i=0;i<POND_TREES;i++){Trunk t=pond_trees[i];int dx=x-t.x,dz=z-t.z,r=t.r+38;if(dx*dx+dz*dz<r*r)return 1;}
+ return 0;
+}
+static int pond_floor(int x,int z,int y){
+ int floor=0;
+ for(int i=0;i<POND_LILIES;i++){Lily m=pond_lilies[i];int dx=x-m.x,dz=z-m.z;
+  if(dx*dx+dz*dz<(m.r-16)*(m.r-16)&&y<=-m.h&&-m.h<floor)floor=-m.h;}
+ if(witch_mushrooms){int dx=x+5410,dz=z-5940;if(dx*dx+dz*dz<120*120&&y<=-108)floor=-108;}
+ return floor;
+}
+static void pond_step(void){
+ if(player.x<-4300)pond_seen=1;
+ int wet=pond_inside(player.x,player.z)&&player.y>=0&&grounded;
+ if(wet&&!pond_wet)pond_water_contacts++;
+ pond_wet=wet;
+}
+static void pond_ground(void){
+ if(player.x>-900)return;
+ uint16_t old=tpage;tpage=getTPage(2,0,768,0);ground_pass=1;
+ for(int z=4032;z<7872;z+=192)for(int x=-8064;x<-2304;x+=192){
+  if(abs_i(x+96-player.x)>1650||abs_i(z+96-player.z)>1700||!coarse_visible(x+96,z+96,192))continue;
+  // Muted forest ground under the route; scattered brighter moss by the arch.
+  int light=abs_i(x+96+2870)<400&&abs_i(z+96-5950)<470;
+  texture_tint=light?0x60984d:0x355d59;
+  f_texquad((Pos){x,0,z},(Pos){x+192,0,z},(Pos){x,0,z+192},(Pos){x+192,0,z+192},0,64,63,127);
+ }
+ texture_tint=0;ground_pass=0;tpage=old;
+}
+static void pond_root_arch(void){
+ if(abs_i(player.x+2800)>1400)return;
+ // Ivy-covered bent root arch across observed path, open center.
+ texture_tint=0x45672e;
+ cat_nest_branch((Pos){-2830,0,5520},(Pos){-2800,-320,5640},240,145,67);
+ cat_nest_branch((Pos){-2800,-320,5640},(Pos){-2740,-380,5940},145,125,70);
+ cat_nest_branch((Pos){-2740,-380,5940},(Pos){-2790,-260,6230},125,110,65);
+ cat_nest_branch((Pos){-2790,-260,6230},(Pos){-2830,0,6400},110,175,59);
+ texture_tint=0;
+ for(int i=0;i<17;i++){int y=-60-i*18,z=5580+i*13,x=-2820+(i&1)*60;
+  Pos p={x,y,z};tri(p,(Pos){x-38,y-20,z+18},(Pos){x-8,y+30,z+35},(i&1)?0x216c2a:0x123b20);}
+}
+#include "pond_water_mesh.h"
+static void pond_water(void){
+ if(player.x>-3100)return;
+ uint16_t old=tpage;tpage=getTPage(2,0,640,0);ground_pass=2;
+ // Mesh grids are clipped against the irregular shore outline offline.
+ for(int i=0;i<sizeof pond_water_mesh/sizeof pond_water_mesh[0];i++){
+  const short *p=pond_water_mesh[i];int x=(p[0]+p[4]+p[8])/3,z=(p[1]+p[5]+p[9])/3;
+  if(abs_i(x-player.x)>3500||abs_i(z-player.z)>2400||!coarse_visible(x,z,192))continue;
+  ttri((Pos){p[0],-1,p[1]},(Pos){p[4],-1,p[5]},(Pos){p[8],-1,p[9]},p[2],p[3],p[6],p[7],p[10],p[11]);
+ }
+ // Soft darker shoreline band; same outline as generated clipped mesh.
+ for(int i=0;i<40;i++){int a=i*4096/40,b=(i+1)*4096/40;
+  int k0=4096+mul(143,isin(a*3))+mul(82,isin(a*5)),k1=4096+mul(143,isin(b*3))+mul(82,isin(b*5));
+  Pos p={POND_X+mul(mul(POND_RX,k0),icos(a)),-1,POND_Z+mul(mul(POND_RZ,k0),isin(a))};
+  Pos q={POND_X+mul(mul(POND_RX,k1),icos(b)),-1,POND_Z+mul(mul(POND_RZ,k1),isin(b))};
+  Pos r={POND_X+mul(mul(POND_RX,k0+240),icos(a)),0,POND_Z+mul(mul(POND_RZ,k0+240),isin(a))};
+  Pos t={POND_X+mul(mul(POND_RX,k1+240),icos(b)),0,POND_Z+mul(mul(POND_RZ,k1+240),isin(b))};
+  if(coarse_visible(p.x,p.z,250))quad(p,q,r,t,0x103e36);
+ }
+ ground_pass=0;tpage=old;
+}
+static void pond_flower(int x,int y,int z,int big){
+ int h=big?80:47,w=big?50:34;
+ for(int k=0;k<6;k++){int a=k*683;Pos p={x+mul(w,icos(a)),y-h,z+mul(w,isin(a))};
+  Pos q={x+mul(w/2,icos(a+350)),y-h/2,z+mul(w/2,isin(a+350))};
+  tri((Pos){x,y,z},p,q,(k&1)?0x2669d1:0x112677);
+  tri((Pos){x,y,z},p,(Pos){x+mul(w/2,icos(a-350)),y-h/2,z+mul(w/2,isin(a-350))},0x2142ac);
+ }
+}
+static void pond_lily_draw(void){
+ if(player.x>-3300)return;
+ uint16_t old=tpage;tpage=getTPage(2,0,704,0);
+ for(int i=0;i<POND_LILIES;i++){
+  Lily m=pond_lilies[i];if(!coarse_visible(m.x,m.z,m.r))continue;
+  Pos c={m.x,-m.h,m.z};Pos p[12];int u[12],v[12];
+  for(int k=0;k<12;k++){int a=k*4096/12,rr=m.r+(k%3-1)*12;if(k==0)rr=m.r/4;
+   p[k]=(Pos){m.x+mul(rr,icos(a)),-m.h,m.z+mul(rr,isin(a))};u[k]=31+mul(29,icos(a));v[k]=240+mul(14,isin(a));}
+  for(int k=0;k<12;k++){int l=(k+1)%12;ttri(c,p[k],p[l],31,240,u[k],v[k],u[l],v[l]);
+   quad(p[k],p[l],(Pos){p[k].x,p[k].y+10,p[k].z},(Pos){p[l].x,p[l].y+10,p[l].z},0x12351b);}
+  if(i==0||i==2||i==3)pond_flower(m.x,-m.h,m.z,i==2);
+ }
+ tpage=old;
+ if(witch_mushrooms){
+  int x=-5410,z=5940,h=-108,r=139;
+  Pos c={x,h,z};
+  for(int i=0;i<10;i++){int a=i*4096/10,b=(i+1)*4096/10;
+   Pos p={x+mul(r,icos(a)),h+6,z+mul(r,isin(a))},q={x+mul(r,icos(b)),h+6,z+mul(r,isin(b))};
+   tri(c,p,q,(i&1)?0x21137e:0x25158c);
+   quad(p,q,(Pos){p.x,p.y+18,p.z},(Pos){q.x,q.y+18,q.z},0x16104f);
+  }
+  box(x,-17,z,13,91,13,0x236b89);
+ }
+}
+static void pond_green_shape(void){
+ if(player.x>-3800)return;
+ int t=g_trace.frames%180,arc=t<50?mul(100,isin(t*2048/50)):0;
+ int x=-4780-(t<50?t:50),y=-23-arc,z=5710+mul(45,isin(g_trace.frames*18));
+ if(!coarse_visible(x,z,45))return;
+ Pos a={x-24,y,z},b={x+25,y,z},c={x,y-44,z-10},d={x,y+12,z+11},e={x,y-8,z+35};
+ tri(a,b,c,0x15591e);tri(a,c,e,0x1d7a29);tri(b,c,e,0x246315);tri(a,d,e,0x16482a);tri(b,d,e,0x2d9532);
+}
+static void pond_render(void){
+ if(player.x>-1000)return;
+ pond_ground();pond_water();pond_lily_draw();pond_green_shape();pond_root_arch();
+ if(player.x<-1700&&player.x>-4450)for(int x=-2400;x>-4350;x-=84)for(int side=-1;side<=1;side+=2){
+  int z=5950+side*(230+mul(80,isin(x*3)));
+  if(abs_i(x-player.x)>1350||!coarse_visible(x,z,46))continue;
+  tri((Pos){x-19,0,z},(Pos){x+17,0,z+8},(Pos){x+25,-40,z+side*25},0x16412d);
+ }
+ for(int i=0;i<POND_TREES;i++){Trunk t=pond_trees[i];
+  if(abs_i(t.x-player.x)>1250||abs_i(t.z-player.z)>1400||!coarse_visible(t.x,t.z,t.r))continue;
+  texture_tint=0x243b35;cat_nest_branch((Pos){t.x,0,t.z},(Pos){t.x,-t.h,t.z},t.r,t.r*3/4,42);texture_tint=0;
+ }
+ if(pond_wet&&alice_motion)for(int i=0;i<5;i++){
+  int a=g_trace.frames*124+i*819;Pos p={player.x+mul(75,icos(a)),player.y-8-(i&1)*6,player.z+mul(75,isin(a))};cat_star(p,9,0x8dd3d5);}
+}

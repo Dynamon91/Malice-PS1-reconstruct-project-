@@ -1,0 +1,19 @@
+start_s,end_s,observed,classification
+0,121,Title attract sequence New Game / Demo Mode; host menu and fades,UI reference
+123,168,Debug area selector; Subcontinent Level Area Code Return,UI reference
+174,250,6-1-1 dark forest and red winged creature,confirmed area C
+255,260,Continue Yes / No,UI reference
+270,286,Selector 6-1-1 to 6-1-2,UI reference
+292,500,6-1-2 striped cat wooded area witch tree home and lily pond; void at end,confirmed area C
+505,534,Selector 6-1-2 to 6-1-5,UI reference
+545,780,6-1-5 bright grassy cliff and NPCs; hammer tutorial; nests,confirmed area C
+785,804,Selector 6-1-5 to 6-1-7,UI reference
+810,930,6-1-7 sandy clearing and tree ramps,confirmed area C
+930,1020,Black resets host menus and boot,not native content
+1020,1160,Title selectors resets; selected 6-1-9,UI reference
+1165,1285,6-1-9 glowing orange tree interior and purple nodes,confirmed area C
+1290,1301,Selector 6-1-9 to 6-1-13,UI reference
+1310,1460,6-1-13 dark leafy environment and carved pillars,confirmed area C
+1465,1479,Selector 6-1-13 to 6-1-15,UI reference
+1481,1630,6-1-15 moonlike intro and stone corridors,confirmed area C
+1635,1743.05,Selector 1 Level 1 Area Code 1 not followed by visible gameplay,UI reference not load evidence

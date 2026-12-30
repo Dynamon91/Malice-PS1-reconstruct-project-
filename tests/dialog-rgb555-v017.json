@@ -1,0 +1,70 @@
+{
+  "cat_witch_dialog0_tex": {
+    "pixels": 14336,
+    "sha256": "a170b0c5d839c7b252f42de8b366f7dd9de21ab54a325d511ac22bdcf70667d5"
+  },
+  "cat_witch_dialog1_tex": {
+    "pixels": 14336,
+    "sha256": "849d262c9f823533c3102da28db4118a96bdc5329c746958048512a6a4050978"
+  },
+  "cat_witch_dialog2_tex": {
+    "pixels": 14336,
+    "sha256": "e03a1c667e7c0a01a59116abdc69fe0210a20b9c3279fa352cee24553c575a28"
+  },
+  "cat_witch_dialog3_tex": {
+    "pixels": 14336,
+    "sha256": "053ead5af7ecae904c3e78c186cb211c8b00f5ef4ae9603f8cb719675edc8078"
+  },
+  "cat_witch_dialog4_tex": {
+    "pixels": 14336,
+    "sha256": "81ee02abe5f25860e93fe35cfb04235a79b49e100330150ad9f03d2449e58f51"
+  },
+  "cat_witch_dialog5_tex": {
+    "pixels": 14336,
+    "sha256": "1c1c3a08f55a3fc809d63e5628dbfc0a1f8027649b5ba4345de18e515a027f8a"
+  },
+  "cat_witch_dialog6_tex": {
+    "pixels": 14336,
+    "sha256": "dc7c37ebd6d63da0f9d962460be9cef40f21b2428d120b3d68776ab0d98852ce"
+  },
+  "cat_witch_dialog7_tex": {
+    "pixels": 14336,
+    "sha256": "73aba6d0712ab37ea644e6dd9be3533c5fa3ed54f2217a6bb86bafad0db2d6e3"
+  },
+  "cat_witch_dialog8_tex": {
+    "pixels": 14336,
+    "sha256": "09792355259a677c78c59d49330535edec4656eb68e63d05295d288fe94a4bc7"
+  },
+  "cat_witch_dialog9_tex": {
+    "pixels": 14336,
+    "sha256": "3f31a94d98a66c6f5808a3bfd9af2732f4bb9988cb8b9befbbd5bb38450ce8d4"
+  },
+  "cat_witch_dialog10_tex": {
+    "pixels": 14336,
+    "sha256": "e1bcd6040df3a7e8267fb12db5672ad0a82d96f74886d21785e94527f7b4a88d"
+  },
+  "cat_witch_dialog11_tex": {
+    "pixels": 14336,
+    "sha256": "b4bdd16bcaa0c3e8fd13686f409dd285f58a46b4421879e13028dd78e8ba6ce4"
+  },
+  "day_dialog1_tex": {
+    "pixels": 12288,
+    "sha256": "bfb5aa6feaee379dbae0e81971ac1dc49be79e79e008098fed8775b80e344c49"
+  },
+  "day_dialog2_tex": {
+    "pixels": 12288,
+    "sha256": "3a7d1013a6530a47fb016517efec85cb42b9bc47c67251b38f495f41a64e1382"
+  },
+  "day_dialog3_tex": {
+    "pixels": 12288,
+    "sha256": "0e75f6be962739781b5d9d7e44c2410c0a0503d07e92d1992f5516ce930598e7"
+  },
+  "day_dialog4_tex": {
+    "pixels": 12288,
+    "sha256": "ff0dc4b6bc2c6b598a16e0ff4c376675cae1d4c5dcf21ab0d9e33c7fe317560b"
+  },
+  "day_dialog5_tex": {
+    "pixels": 12288,
+    "sha256": "815bec7bfd4b4ea524a4db1ca0b704eb86637d4177dbf5a86ab3a34fe1f0e946"
+  }
+}

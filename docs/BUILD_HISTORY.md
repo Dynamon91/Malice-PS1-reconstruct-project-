@@ -1,0 +1,185 @@
+# Malice PS1 — native reconstruction study v0.21
+
+Independent reconstruction of Argonaut's cancelled PlayStation project from
+ten user-supplied video files (nine visually nonidentical files, 58:55 summed durations with overlaps). Not a recovered original
+prototype, nor a conversion of the later Xbox/PS2 game.
+
+The independent recreation honors the original Argonaut Games PS1 team.
+
+## Milestone: C 6/1/5 tall nest creatures and six-key route
+
+Three native modeled tall red/green creatures over woven nests, with
+jointed legs and a provisional key-triggered fold to jumpable heads.
+Three further unique local keys bring the ground-route count to six.
+84 checks per format. See docs/day-birds-c615.md. Original PS1
+story/quest leads from PlayStation Museum and surviving pearl dialogue
+are catalogued in docs/plot-ps1-source-notes.md, separately from
+unverified links and later retail plot.
+
+## Previous work: C 6/1/5 cliff caps and third observed key
+
+Continued from the prior skull/meadow key route: dark blue cliff,
+three rounded red/magenta stepping caps, raised grass terrace and
+third observed key with unique pickup. Geometry and landing heights
+are approximate. Fight, health changes, later tall nest creatures and
+orange-rimmed entrance are not yet reconstructed.
+79 checks per format; see docs/day-cliff-c615.md.
+
+## Previous work: C 6/1/5 opening riddle
+
+The stage now begins with a native 3D approximation of the observed
+skeletal figure, red/orange hut, pyramids, two timed captions and
+camera pullback, followed by the existing Bat tutorial. 74 checks per
+format. All source audio tracks have been inventoried, but their native
+music/effect provenance is not yet confirmed. No source audio included.
+See docs/day-intro-c615.md.
+
+## Previous work: lossless dialogue storage for native PS1 RAM
+
+All 17 witch/Bat dialogue pages are compressed losslessly, verified
+pixel-for-pixel against v0.17 (233,472 RGB555 pixels). Static RAM headroom
+increased by 323,248 bytes, from 486 to 802 KiB before heap/stack.
+Existing 71 controller checks pass for each format; 17 page and five
+malformed-stream verification cases also pass. No new scene in this
+maintenance milestone. See docs/ps1-memory-v018.md.
+
+## Previous work: C 6/1/5 bone, skull and two observed pickups
+
+Native bone platform, moving-player key caption, faceted skull with
+recessed eyes and nose, grassy continuation. Dense C footage distinguishes
+the successful bone and grassy pickups from the visible but uncollected
+socket key; no original carryover from floating islands inferred.
+71 checks per PS1 format. See docs/day-skull-c615.md.
+
+## Previous work: C 6/1/5 behind-tree branch and yellow mound
+
+Extended main-shore route around the giant tree, a connected branch ledge,
+red lobes and a timed white crescent effect exposing a wicker-rimmed
+opening. The local trigger and coordinates are estimates. Walkable
+yellow mound and three additional crystal sites. See docs/day-nest-hill-c615.md.
+Three new user-supplied ultrawide stills separately documented; 41 distinct
+static references. Skull route and its key interactions remain pending.
+
+## Previous work: C 6/1/5 adjacent islets and key HUD
+
+Four visible local caps have conservative collision; normal-input landings
+on three verified, including the neighbor with rotating key. A local
+unique pickup and native count icon are implemented, based on the visible
+key and later observed successful key pickups on the skull route.
+Exact original neighboring-islet pickup and path remain uncertain.
+61 checks per PS1 format. See docs/day-islands-c615.md.
+
+## Previous work: C 6/1/5 winged carrier and first island
+
+The red cap now introduces the observed ride invitation; a boosted
+jump attaches Alice to an independent articulated flying proxy.
+A provisional native trajectory releases her above the first grass
+island, with one additional crystal and a visual neighboring key.
+Original route, attach controls and damage rules remain unknown;
+neighboring islets are decorative for now. See docs/day-ride-c615.md.
+
+## Previous work: V2/C title and native attract route
+
+Title and demo now follow approximate observed V2 phases (24 s visible,
+black interval, 24 s demo with upper half-second blinking label). The
+3D backdrop follows a 16-keyframe route through stone platforms, a wooden
+bridge, carved walls, water ramp, moon-face and dark beam. Geometry and
+timing are illustrative, not recovered original assets or code. V1 menu
+entries remain excluded. See docs/title-v2-v013.md and visual comparison
+docs/video08-video09-title-comparison.md. 51 checks per PS1 format.
+
+## Previous work: C 6/1/5 first grassy shore
+
+New independent selector entry 6/Level1/Area5. Bounded playable area with
+grass, monumental tree, cyan water, red mushroom platform, three local
+crystal sites and visually estimated distant islands. Three observed Bat
+tutorial pages introduce forward Square slash and Circle proximity quake.
+The original ranges/target reactions are unknown; a single provisional
+creature proxy enables testing of the documented semantics. Human Alice
+model remains a provisional approximation. Hut cinematic, riding creature,
+actual floating-island topology and onward route pending; see
+docs/day-area-c615.md. Both PS1 formats pass 48 normal-input checks.
+
+## Previous work: C 6/1/2 articulated feline model
+
+Separate tapered torso, broad articulated tail, four short paws, extended muzzle,
+and independently drawn striped material. See docs/cat-model-v011.md.
+Controls, collision and route logic remain unchanged; 38 checks per format.
+The full-game scope is tracked in docs/whole-game-roadmap.md.
+
+## Previous work: C 6/1/2 side path and pond
+
+Reference C's title attract screen, area selector and Continue prompt now have
+native UI studies. The static icy lettering is cleaned from the supplied video
+rather than the changing scenery; textures from the reference are explicitly
+identified in source. The water/rock demo backdrop is independent native 3D,
+not a captured video or the exact recovered original stage. Source C associates
+seven area codes with observed environments. Area C 6/Level1/Area2 now loads an initial bounded cat-form clearing,
+with five crystals, jump/flip, trunk collision and spark effects. Two additional
+local clearings with two more gems extend the path; a native 3D nest camera
+cutaway and observed caption play once, then return to the player. The approach extends to the witch house with four more crystal sites, a
+3D façade, stained-glass windows, lamps, a character proxy and the observed dialogue pages. The spore demonstration now grows four provisional
+3D mushroom platforms, followed by the remaining three control-dialogue
+pages and a separate missing-ingredients response on revisit. Circle and Square
+trigger different estimated poses; no monster or item logic yet. Geometry,
+triggers, character and animation remain provisional. The lateral route now reaches a provisional 3D pond with turquoise water,
+notched lily pads, blue flowers, six additional gems and a raised mushroom.
+Two lily jumps and the raised cap were validated; further floating gems and
+exact water physics remain unresolved. The rest of the area and other C stages
+are not reconstructed. The user prioritizes the more recent PS1 build (C as primary gameplay evidence).
+Earlier footage A/B, D and newly supplied V1 footage E remain separately documented, not merged by default; surviving public screenshots are catalogued with provenance.
+The additional press/collector screenshots are not included as assets.
+
+## Play / controls
+
+- Boot: title. X or START opens the C selector; D-pad navigates values;
+  X on Return loads partial C 6/Level1/Area2 or Area5, or shows an unavailable
+  notice for unreconstructed C areas.
+  Circle returns to title. L1+R1 title previews Continue Yes/No.
+  These UI controls/preview shortcut are this reconstruction's implementation,
+  not verified exact original input bindings.
+- **C cat clearing 6/1/2:** D-pad move, X flip jump, L1/R1 orbit, SELECT zoom,
+  R2 comparison, START reset; SELECT+START returns title. See docs/cat-area-c612.md and cat-nest-c612.md and cat-witch-c612.md and cat-spores-c612.md and cat-pond-c612.md. Cross advances the witch dialogue
+  once revealed; Circle startle and Square swipe are approximate poses, and
+  the blue mushrooms support jumps after the spore demonstration.
+- **C grassy shore 6/1/5:** Cross advances tutorial or jumps (boosted from the invited red cap); D-pad moves, L1/R1 orbit, SELECT zoom, Square forward slash, Circle nearby quake, START reset; SELECT+START title. Local safety reset on a fall is provisional.
+- **Triangle on title or selector** opens available A forest study.
+  SELECT+START from game returns to title.
+- **A forest:** D-pad move, X jump, L1/R1 orbit, SELECT zoom, START reset,
+  Triangle toggles calibration sandbox, hold R2 for comparison view.
+- **B tutorial study:** press L2 in forest to toggle B input and unarmed Alice.
+  L1 camera behind, R2+Triangle lookaround, R2+Square/Circle rotate,
+  R2+X distance, X twice double jump (quicker second tap higher), Square kick
+  pose (no mushroom enemy yet). L2 returns A. Exact physics estimates.
+- C's observed area numbers are catalogued in docs/video03-area-evidence.csv.
+  Connecting remaining selector entries to accurate level geometry is future work.
+
+## Build and verification
+
+Open build/malice-calibration.cue with BIN in same folder, or the EXE in a
+compatible PS1 emulator. Genuine PS1 GPU/GTE. PCSX-ReARMed r26 e18c574 HLE tested
+both formats with UI navigation, selector values, unavailable guard and
+A/B regression tests and C cat pickup, collision, nest input lock/return, witch approach, dialogue, solid doorway, timed spore cutaway, cat actions, three mushroom
+landings, revisit, pond traversal and reset tests. No real PS1 hardware tested, no original video/audio/BIOS
+included. No copyrighted music reconstructed. Video-derived C lettering only
+is retained, as explicitly documented; public reference screenshots not
+embedded.
+
+PSn00bSDK v0.24 (GCC MIPS 12.3, mkpsxiso 2.03): install its official release
+with tools/bootstrap.sh or set SDK in Makefile. make builds EXE, make disc
+builds BIN/CUE. bash tools/test.sh exercises normal controller input through
+PCSX-ReARMed via libretro and reads trace data without game RAM writes.
+Generated headers included; rebuilding does not require the source footage.
+Source video required only to regenerate the C title texture.
+
+## Evidence
+
+docs/video01-analysis.md, forest-local-study.md, video02-analysis.md,
+video03-analysis.md, video04-analysis.md, video05-v1-analysis.md,
+video06-cat-reference.md and video07-museum-duplicate.md describe the separate references.
+press-reference-notes.md, press-reference-provenance.csv and the supplemental
+press-additional-* and press-third-pass-* and user-image-comparison files give surviving
+still-image sources, exact links, dates and classification (41 unique static
+references, not counting video frames). We do not have
+a verified contemporaneous PS1 print-magazine press screenshot. No exact
+original level, sequence order, character mesh, or timings claimed recovered.

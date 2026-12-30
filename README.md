@@ -2,7 +2,7 @@
 
 # Malice PS1 — Reconstruction Project
 
-**An independent native PlayStation recreation of Argonaut Games' cancelled original PS1 prototype**
+**An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
 `PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.21`
 
@@ -10,11 +10,13 @@
 
 </div>
 
+> **Active work in progress — incomplete reconstruction.** This is an early development snapshot, not a finished game. The original PS1 prototype ROM has not been made publicly available to this project.
+
 ## About
 
-This preservation-oriented recreation studies surviving footage and still images of the cancelled **PlayStation 1** edition of *Malice*. It prioritizes the later documented PS1 prototype; the earlier PS1 build is used for corroboration only, not merged indiscriminately with it. The goal is to rebuild its observable environments, characters, animations, textures, interface, mechanics and story clues in a native PS1 program.
+This preservation-oriented recreation studies surviving footage and still images of the cancelled **PlayStation 1** edition of *Malice*. It prioritizes the later documented PS1 prototype; the earlier PS1 build is used for corroboration only, not merged indiscriminately with it. Until an authentic prototype ROM becomes available, the aim is to use the surviving preserved footage, screenshots, historical accounts and frame-by-frame study to recreate the documented original as faithfully and accurately as possible, including environments, character models, animations, textures, interface, mechanics and story clues. Development is ongoing and each milestone is independently tested.
 
-**This is an unofficial reconstruction, not a recovered prototype, original ROM dump, decompilation, or official Argonaut release.** The original source code and assets have not been recovered. Geometry, controls, timing and connections between incomplete recordings remain estimates where evidence is missing. Later Xbox/PS2 content is not treated as original PS1 evidence.
+**This is an unofficial reconstruction, not a recovered prototype, original ROM dump, decompilation, or official Argonaut release.** The original source code and assets have not been recovered. Geometry, controls, timing and connections between incomplete recordings remain estimates where evidence is missing. Later Xbox/PS2 content is not treated as original PS1 evidence. Any proposed connections across cuts or missing footage are explicitly identified as hypotheses, rather than facts about the original game.
 
 ## Downloads
 

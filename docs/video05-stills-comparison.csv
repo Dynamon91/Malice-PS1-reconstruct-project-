@@ -1,0 +1,7 @@
+upload,matching_previous_copy,approx_crop_RGB_MAE,classification
+user-01.png,vandal-original-gallery-1.jpg,1.16,crop duplicate
+user-02.png,vandal-original-gallery-2.jpg,1.83,crop duplicate
+user-03.png,vandal-body-3.jpg,2.40,crop duplicate
+user-04.png,unseen64/malice-thumb-4.jpg,0.64,crop duplicate
+user-05.png,vandal-original-gallery-5.jpg,2.35,crop duplicate
+user-06.png,vandal-body-2.jpg,1.80,crop duplicate
