@@ -1,0 +1,83 @@
+<div align="center">
+
+# Malice PS1 — Reconstruction Project
+
+**An independent native PlayStation recreation of Argonaut Games' cancelled original PS1 prototype**
+
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.21`
+
+[Download the current test build](#downloads) · [Project status](#project-status) · [Build from source](#build-from-source) · [Historical references](#historical-references)
+
+</div>
+
+## About
+
+This preservation-oriented recreation studies surviving footage and still images of the cancelled **PlayStation 1** edition of *Malice*. It prioritizes the later documented PS1 prototype; the earlier PS1 build is used for corroboration only, not merged indiscriminately with it. The goal is to rebuild its observable environments, characters, animations, textures, interface, mechanics and story clues in a native PS1 program.
+
+**This is an unofficial reconstruction, not a recovered prototype, original ROM dump, decompilation, or official Argonaut release.** The original source code and assets have not been recovered. Geometry, controls, timing and connections between incomplete recordings remain estimates where evidence is missing. Later Xbox/PS2 content is not treated as original PS1 evidence.
+
+## Downloads
+
+| Build | File |
+|---|---|
+| v0.21 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.21/malice-calibration.exe) |
+| v0.21 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.21/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.21/malice-calibration.cue) |
+
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.21/SHA256SUMS).
+
+**Validation:** 84 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. No physical PS1 hardware validation yet. See the [EXE](verification/test-exe.log) and [CUE](verification/test-cue.log) test logs.
+
+## Project status
+
+| Recorded selector | Location | Reconstruction status |
+|---|---|---|
+| 6 / 1 / 1 | Forest, winged creature, orb | Documented; not yet reconstructed |
+| 6 / 1 / 2 | Cat woods, witch, nest, lily pond | Partial playable native recreation |
+| 6 / 1 / 5 | Grassy islands, riddle, Bat tutorial, cliff and nests | Partial playable native recreation |
+| 6 / 1 / 7 | Sandy clearing and ramps | Documented; pending |
+| 6 / 1 / 9 | Fiery interior | Documented; pending |
+| 6 / 1 / 13 | Dark forest, pillars, escort | Documented; pending |
+| 6 / 1 / 15 | Moonlike entrance and corridors | Documented; pending |
+
+Two of seven **documented** area codes are partially playable. This is not a percentage of the original full game. The current build includes a native title/selector, an A/B forest study, cat exploration and witch cutaway, riddle intro, tutorial, floating islands, a skull/grass route, three cap platforms, and six local keys through the tall nest creatures.
+
+The [roadmap](docs/whole-game-roadmap.md) distinguishes confirmed observations, tentative hypotheses and pending work. [Full development history](docs/BUILD_HISTORY.md) contains detailed controls and milestone notes.
+
+### Controls
+
+- **D-pad**: move / menu navigation
+- **Cross**: jump or advance revealed dialogue; select menu item
+- **Square / Circle**: local attack/action studies
+- **L1 / R1**: orbit camera
+- **SELECT**: zoom in gameplay
+- **START**: local reset (development behavior)
+- **SELECT + START**: return to title
+- **Triangle on title/selector**: A/B forest study shortcut
+
+These are reconstruction controls; exact original input bindings are not established.
+
+## Build from source
+
+The current native binary is built using [PSn00bSDK v0.24](https://github.com/Lameguy64/PSn00bSDK/releases/tag/v0.24), with MIPS GCC 12.3, `elf2x` and `mkpsxiso`.
+
+```bash
+bash tools/bootstrap.sh
+make
+make disc
+python3 tests/check_dialog_rle.py
+```
+
+Set `SDK=/path/to/PSn00bSDK-0.24-Linux` when you already have the SDK. Checked-in generated RGB555 assets allow compilation without source footage. Some research/generation scripts require the original visual references, which are deliberately not distributed.
+
+To run the controller test harness, provide the PCSX-ReARMed libretro core and its matching `libretro.h` locally as documented in [the development history](docs/BUILD_HISTORY.md); `tools/test.sh` exercises both formats. No original retail BIOS is supplied.
+
+## Historical references
+
+- [PlayStation Museum — Malice](https://www.playstationmuseum.com/malice.html)
+- [Recorded selector-to-area evidence](docs/video03-area-evidence.csv)
+- [PS1 story and quest clues](docs/plot-ps1-source-notes.md)
+- [Reference catalogue](docs/REFERENCE.md)
+
+## Credits and disclaimer
+
+Original *Malice* concept, characters and PlayStation prototype: Argonaut Games and its original creative team. This fan reconstruction is an independent tribute and is not affiliated with the original developers or rights holders. All rights in the original property remain with their respective owners. The repository excludes raw reference videos, original ROMs, commercial BIOS files and original music. The source and test builds here are explicitly incomplete, reference-based recreation work.
