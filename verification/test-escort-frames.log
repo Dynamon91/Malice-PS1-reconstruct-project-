@@ -8,7 +8,19 @@ escort-ledge.ppm best 5 [36, 43, 46, 28, 41, 13]
 escort-dialog.ppm best 5 [36, 43, 46, 28, 41, 13]
 escort-accepted.ppm best 5 [36, 43, 46, 28, 41, 13]
 escort-follow.ppm best 5 [36, 43, 46, 28, 41, 13]
-escort-limit.ppm best 5 [36, 43, 46, 28, 41, 13]
-PASS eleven native escort-area HUD captures retain 5/5
+escort-gap-edge.ppm best 5 [36, 43, 46, 28, 41, 13]
+escort-gap-land.ppm best 5 [36, 43, 46, 28, 41, 13]
+escort-gold.ppm best 5 [36, 43, 46, 28, 41, 13]
+escort-first-reaction.ppm best 5 [36, 43, 46, 28, 41, 13]
+escort-second-approach.ppm best 5 [36, 43, 46, 28, 41, 13]
+escort-bat-reaction.ppm best 5 [36, 43, 46, 28, 41, 13]
+escort-hp4.ppm best 4 [42, 21, 40, 36, 13, 37]
+escort-gold2.ppm best 4 [42, 21, 40, 36, 13, 37]
+escort-pink.ppm best 4 [42, 21, 40, 36, 13, 37]
+escort-stone.ppm best 4 [42, 21, 40, 36, 13, 37]
+escort-limit.ppm best 4 [42, 21, 40, 36, 13, 37]
+PASS 21 native escort-area HUD captures confirm 5/5 and 4/5
 caption glyphs 2643 reference 2588 within one pixel precision/recall 0.993946273174423 0.990340030911901
 PASS visible native caption matches generated three-line glyph image within one pixel
+visible magenta bloom pixels 840
+PASS visible magenta blooms

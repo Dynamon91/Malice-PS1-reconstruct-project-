@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.36
+# Malice PS1 — native reconstruction study v0.37
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/13 dark foliage, carved pillars and escort request
+## Milestone: C 6/1/13 later clearing, flying forms and pink blooms
+
+Local gap jump and provisional recovery, dark blue-walled clearing, three provisional gold contacts, two visible-reaction studies with 5/5 then 4/5, close Bat reaction, three pink blooms and raised blue stone threshold. All seven documented selector codes partially playable; original encounter identity, triggers, nest and reward remain uncertain. 223 controller checks per format; see docs/escort-clearing-c6113.md.
+
+## Previous work: C 6/1/13 dark foliage, carved pillars and escort request
 
 Separate native opening scene with curved turquoise trunk, dark foliage, Bat-carrying Alice, carved blue stone tiers and mossy ledge, pale winged form and observed escort caption. Four local tier jumps and request acceptance/following are playable; original topology and quest behavior remain estimates. All seven documented selector codes now partially playable, not the complete original. 213 controller checks per format; see docs/escort-opening-c6113.md.
 

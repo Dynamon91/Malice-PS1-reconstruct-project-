@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1735776 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:09:63
-End 00:11:63 (sector 888)
+Loaded CD Image: <local workspace> (1742832 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:09:66
+End 00:11:66 (sector 891)
 CheckCdrom: missing lic sector?
 CD-ROM Label: MALICE_CALIBRATION              
 CD-ROM ID: MALICEEXE
@@ -28,7 +28,7 @@ non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
 HLE BIOS initialized.
-manual booting 'MALICE.EXE;1' pc=8004da7c
+manual booting 'MALICE.EXE;1' pc=8004ee80
 note: running with HLE BIOS, expect compatibility problems
 ----------------------------------------------------------
 PASS boot after 31 emu frames, trace 10 initial 0,0,0 polys501 video 320x240
@@ -37,7 +37,7 @@ PASS V2 24-second title phase and blinking upper demo label
 PASS V2 attract loops to New Game with no packet overflow
 PASS C selector shows 6 observed subcontinent values, 4 type/level examples, 16 area values
 PASS C title attract, selector row and observed code, unavailable guard, Continue preview
-move z 240 -> 680 pad=0 frames 2907 polys 456
+move z 240 -> 680 pad=0 frames 2907 polys 455
 jump y -130 jumps 1 vy -2
 PASS jump/landing and orbit yaw 960, frames 2987, overflow 0
 PASS obstacle collision x 319 z 790 blocked 25 ticks
@@ -279,7 +279,17 @@ PASS C upper mossy ledge reached by normal input
 PASS C observed escort caption, input frozen during reading
 PASS C local request acceptance releases normal movement
 PASS C pale winged form flutters near Alice during movement
-PASS C local escort boundary, no invented nest reward or enemy outcome
+PASS C ledge brink prevents grounded movement into gap
+PASS C provisional recovery from gap keeps health and escort state
+PASS C local gap jump reaches blue-wall clearing
+PASS C gold contact near blue wall, no invented reward
+PASS C first bright winged encounter and red reaction, HUD stays 5/5
+PASS C provisional close Bat reaction on bright faceted form
+PASS C second encounter produces observed 5/5 to 4/5 change
+PASS C second local gold contact, 4/5 retained
+PASS C pink faceted blooms reached beyond dark foliage
+PASS C raised stone threshold reached, no inferred nest delivery
+PASS C local escort boundary and health retained
 PASS C escort study reset restores opening
 PASS C escort study returns to original A forest
-Lightrec RAM usage: IR 389 KiB, CODE 1882 KiB, MIPS 362 KiB, TOTAL 5339 KiB, avg. IPI 5.196757
+Lightrec RAM usage: IR 412 KiB, CODE 1954 KiB, MIPS 375 KiB, TOTAL 5447 KiB, avg. IPI 5.203443
