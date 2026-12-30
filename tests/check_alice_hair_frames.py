@@ -1,0 +1,21 @@
+"""C normal-form shape regression in native orbit frames; not a similarity score."""
+from pathlib import Path
+from PIL import Image
+import numpy as np
+root=Path(__file__).resolve().parents[1]
+def bbox(view,box):
+    a=np.asarray(Image.open(root/f'build/day-model-{view}.ppm').convert('RGB').crop(box),dtype=np.int16)
+    r,g,b=a.transpose(2,0,1)
+    mask=(r>90)&(r>g*2.35)&(g>b+7)&(g<90)&(r-b>65)
+    y,x=np.where(mask)
+    return int(np.ptp(x)+1),int(np.ptp(y)+1),len(x)
+# Range excludes the yellow-brown scene bark and the more muted face/handle.
+for view,box,limits in [
+    ('rear',(96,35,224,116),(75,93,53,70,2600,3500)),
+    ('side',(120,26,220,117),(42,60,52,68,1550,2200)),
+    ('front',(96,33,224,118),(60,80,45,63,1250,1800))
+]:
+    w,h,n=bbox(view,box)
+    lo,hi,lh,hh,ln,hn=limits
+    assert lo<=w<=hi and lh<=h<=hh and ln<=n<=hn,(view,w,h,n)
+    print(f'PASS {view}: red span {w}x{h}; {n} pixels')

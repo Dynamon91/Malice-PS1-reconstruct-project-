@@ -1,0 +1,3 @@
+PASS rear: red span 83x60; 3052 pixels
+PASS side: red span 53x61; 1882 pixels
+PASS front: red span 70x52; 1513 pixels

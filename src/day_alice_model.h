@@ -22,41 +22,52 @@ static void day_a_face_tri(Pos a,Pos b,Pos c,int bob){
  tpage=saved;texture_tint=old;
 }
 static void day_a_head(int bob){
- // Fuller cheek line tapering toward a small chin; orange scalp rear.
+ // Cheek line tapering toward a small chin; deeper red scalp rear.
  const int rx[4]={23,30,27,19},rz[4]={20,27,25,18},yy[4]={-187,-165,-143,-125};
  Pos ring[4][8],top={0,-197-bob,-3},chin={0,-116-bob,6};
  for(int j=0;j<4;j++)for(int i=0;i<8;i++){
   int ang=i*512;ring[j][i]=(Pos){mul(rx[j],icos(ang)),yy[j]-bob,mul(rz[j],isin(ang))+2};
  }
  for(int i=0;i<8;i++){
-  int n=(i+1)&7,face=i<4;unsigned col=tint(0xee5210,203+mul(44,icos(i*512-1024)));
+  int n=(i+1)&7,face=i<4;unsigned col=tint(0xd93510,201+mul(48,icos(i*512-1024)));
   if(face)day_a_face_tri(top,ring[0][i],ring[0][n],bob);else a_tri(top,ring[0][i],ring[0][n],col);
   for(int j=0;j<3;j++){
    if(face){day_a_face_tri(ring[j][i],ring[j][n],ring[j+1][i],bob);day_a_face_tri(ring[j][n],ring[j+1][n],ring[j+1][i],bob);}
    else a_quad(ring[j][i],ring[j][n],ring[j+1][i],ring[j+1][n],col);
   }
-  if(face)day_a_face_tri(chin,ring[3][n],ring[3][i],bob);else a_tri(chin,ring[3][n],ring[3][i],0xd04410);
+  if(face)day_a_face_tri(chin,ring[3][n],ring[3][i],bob);else a_tri(chin,ring[3][n],ring[3][i],0xb63210);
  }
  // Blue band mostly visible across forehead; red bangs above and side locks.
  a_ell(0,-184-bob,1,29,4,26,0x174bc4);
- a_ell(0,-194-bob,-3,27,9,23,0xee4e0b);
+ a_ell(0,-193-bob,-4,28,12,25,0xe04412);
  for(int side=-1;side<=1;side+=2)
-  a_ell(side*28,-158-bob,8,6,18,9,0xc8490d);
+  a_ell(side*28,-158-bob,8,6,18,9,0xc83a10);
 }
 static void day_a_tail(int side,int bob,int sway){
- // Thin gold ties; broad lobes curving out and backwards rather than sharp rigid triangles.
- Pos c[5]={{side*24,-185-bob,-4},{side*39,-207-bob+sway,-7},
-  {side*56,-212-bob+sway,-17},{side*65,-193-bob+sway*2,-36-sway},
-  {side*54,-171-bob+sway*3,-47-sway}};
- int w[5]={6,13,16,12,2},dep[5]={7,13,16,10,2};Pos r[5][6];
- a_ell(c[0].x,c[0].y,c[0].z,9,7,9,0xdfb12d);
- for(int j=0;j<5;j++){int a=j?j-1:j,b=j==4?j:j+1;tail_ring(r[j],c[j],c[b].x-c[a].x,c[b].y-c[a].y,w[j],dep[j]);}
+ // C 730, 1308, 1332: thick compact swept locks, not lateral ribbon shapes.
+ // Narrow root, raised rounded crown and broader downward/backward lobe.
+ // Six articulated rings, preserving the existing sway and head attachment.
+ enum {R=6,N=6};
+ Pos c[R]={
+  {side*23,-186-bob,-5},
+  {side*32,-200-bob+sway,-10},
+  {side*39,-204-bob+sway,-20},
+  {side*42,-187-bob+sway*2,-32-sway},
+  {side*38,-166-bob+sway*2,-42-sway},
+  {side*30,-150-bob+sway*3,-45-sway}};
+ int w[R]={5,13,16,16,12,2},dep[R]={6,13,16,17,13,2};Pos r[R][N];
+ a_ell(c[0].x,c[0].y,c[0].z,8,6,8,0xdfb12d);
+ for(int j=0;j<R;j++){
+  int a=j?j-1:j,b=j==R-1?j:j+1;
+  tail_ring(r[j],c[j],c[b].x-c[a].x,c[b].y-c[a].y,w[j],dep[j]);
+ }
  int old=cull_back;cull_back=0;
- for(int j=0;j<4;j++)for(int k=0;k<6;k++){
-  int n=(k+1)%6;unsigned col=tint(j==0?0xf3530c:0xed4609,205+mul(50,icos(k*683-1024)));
+ const unsigned base[R-1]={0xd93e14,0xe62b0d,0xe0340e,0xd7310c,0xc5270a};
+ for(int j=0;j<R-1;j++)for(int k=0;k<N;k++){
+  int n=(k+1)%N;unsigned col=tint(base[j],203+mul(52,icos(k*683-1024)));
   a_quad(r[j][k],r[j][n],r[j+1][k],r[j+1][n],col);
  }
- for(int k=0;k<6;k++)a_tri(c[4],r[4][(k+1)%6],r[4][k],0xd33c0c);
+ for(int k=0;k<N;k++)a_tri(c[R-1],r[R-1][(k+1)%N],r[R-1][k],0xb82c0d);
  cull_back=old;
 }
 static Pos day_bat_point(Pos grip,int len,int x,int y,int ang,int drop){
