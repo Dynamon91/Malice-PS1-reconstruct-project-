@@ -1,0 +1,7 @@
+sand-entry.ppm best 5 [36, 43, 46, 28, 41, 13]
+sand-clearing.ppm best 5 [36, 43, 46, 28, 41, 13]
+sand-rock.ppm best 5 [36, 43, 46, 28, 41, 13]
+sand-ramp.ppm best 5 [36, 43, 46, 28, 41, 13]
+sand-plant.ppm best 5 [36, 43, 46, 28, 41, 13]
+sand-limit.ppm best 5 [36, 43, 46, 28, 41, 13]
+PASS six native sand-area HUD captures retain 5/5

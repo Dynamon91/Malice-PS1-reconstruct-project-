@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1634640 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:09:20
-End 00:11:20 (sector 845)
+Loaded CD Image: <local workspace> (1665216 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:09:33
+End 00:11:33 (sector 858)
 CheckCdrom: missing lic sector?
 CD-ROM Label: MALICE_CALIBRATION              
 CD-ROM ID: MALICEEXE
@@ -28,7 +28,7 @@ non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
 HLE BIOS initialized.
-manual booting 'MALICE.EXE;1' pc=80042c5c
+manual booting 'MALICE.EXE;1' pc=80044e8c
 note: running with HLE BIOS, expect compatibility problems
 ----------------------------------------------------------
 PASS boot after 31 emu frames, trace 10 initial 0,0,0 polys501 video 320x240
@@ -226,4 +226,14 @@ PASS C Continue Yes restarts tutorial like source
 PASS C forest run reset restores tutorial
 PASS C Continue No returns to selector as provisional choice
 PASS C wing study returns to original A forest mode
-Lightrec RAM usage: IR 313 KiB, CODE 1513 KiB, MIPS 293 KiB, TOTAL 4825 KiB, avg. IPI 5.148881
+PASS C selector 6/1/7 distinct dark sandy area
+PASS C slope to ochre clearing, golden contact without health change
+PASS C raised mossy rock blocks grounded movement
+PASS C jump lands on rock and contacts second route gold object
+PASS C jump off raised rock onto ramp base
+PASS C traversable violet ramp, local gold spark
+PASS C orange-green plant approach, no unverified damage or reward
+PASS C local boundary, no invented next map
+PASS C local reset clears contacts and restores initial state
+PASS C sandy study exits to original A forest
+Lightrec RAM usage: IR 328 KiB, CODE 1577 KiB, MIPS 306 KiB, TOTAL 4917 KiB, avg. IPI 5.144860

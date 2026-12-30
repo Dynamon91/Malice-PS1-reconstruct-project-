@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.30
+# Malice PS1 — native reconstruction study v0.31
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/1 later forest, striated interior and Continue
+## Milestone: C 6/1/7 sandy clearing and violet ramp
+
+Separate native scene: dark sloping entry, ochre clearing, mossy raised rocks with collision and jump, provisional gold-contact sparks, violet ramp and orange-green plant. The observed 5/5 gauge remains unchanged. Five local object placements and topology are estimates, not recovered map data. 167 controller checks per format; see docs/sand-clearing-c617.md. The remaining footage from this area is pending.
+
+## Previous work: C 6/1/1 later forest, striated interior and Continue
 
 Independent local flaming arches, stumps, Danger signs, six provisional gold placements, visible heart without an inferred reward, red interior and black fade to the observed Continue menu with HP unchanged. Yes returns to tutorial; No selector as development choice. 157 controller checks per format; see docs/wing-late-c611.md.
 

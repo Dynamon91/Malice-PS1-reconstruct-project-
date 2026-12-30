@@ -168,34 +168,38 @@ static void menu_render(void){
  }
 }
 static void menu_play_a(unsigned keys){
- menu_state=MENU_PLAY;wing_mode=0;moon_mode=day_mode=cat_mode=cat_compare=0;menu_atlas_load(0);forest_mode=1;player=(Pos){0,0,-115};
+ menu_state=MENU_PLAY;sand_mode=0;wing_mode=0;moon_mode=day_mode=cat_mode=cat_compare=0;menu_atlas_load(0);forest_mode=1;player=(Pos){0,0,-115};
  vy=0;grounded=1;closeup=0;yaw=0;alice_heading=1024;b_controls=b_unarmed=0;
  lookaround=look_pitch=kick_timer=jump_age=double_used=peak=0;forest_compare=forest_sign=0;
  game_last=keys;
 }
 static void menu_play_cat(unsigned keys){
- menu_state=MENU_PLAY;wing_mode=0;moon_mode=day_mode=0;forest_mode=1;cat_mode=1;forest_compare=forest_sign=cat_compare=0;
+ menu_state=MENU_PLAY;sand_mode=0;wing_mode=0;moon_mode=day_mode=0;forest_mode=1;cat_mode=1;forest_compare=forest_sign=cat_compare=0;
  b_controls=b_unarmed=0;lookaround=look_pitch=kick_timer=jump_age=double_used=peak=0;
  cat_load_ground();cat_reset();game_last=keys;
 }
 static void menu_play_day(unsigned keys){
- menu_state=MENU_PLAY;wing_mode=0;moon_mode=0;day_mode=1;cat_mode=cat_compare=0;forest_mode=1;forest_compare=forest_sign=0;
+ menu_state=MENU_PLAY;sand_mode=0;wing_mode=0;moon_mode=0;day_mode=1;cat_mode=cat_compare=0;forest_mode=1;forest_compare=forest_sign=0;
  b_controls=b_unarmed=0;lookaround=look_pitch=kick_timer=jump_age=double_used=peak=0;day_load();game_last=keys;
 }
 static void menu_play_moon(unsigned keys){
- menu_state=MENU_PLAY;wing_mode=0;moon_mode=1;day_mode=cat_mode=cat_compare=0;forest_mode=1;forest_compare=forest_sign=0;
+ menu_state=MENU_PLAY;sand_mode=0;wing_mode=0;moon_mode=1;day_mode=cat_mode=cat_compare=0;forest_mode=1;forest_compare=forest_sign=0;
  b_controls=b_unarmed=0;lookaround=look_pitch=kick_timer=jump_age=double_used=peak=0;moon_load();game_last=keys;
 }
 static void menu_play_wing(unsigned keys){
- menu_state=MENU_PLAY;wing_mode=1;moon_mode=day_mode=cat_mode=cat_compare=0;forest_mode=1;forest_compare=forest_sign=0;
+ menu_state=MENU_PLAY;sand_mode=0;wing_mode=1;moon_mode=day_mode=cat_mode=cat_compare=0;forest_mode=1;forest_compare=forest_sign=0;
  b_controls=b_unarmed=0;lookaround=look_pitch=kick_timer=jump_age=double_used=peak=0;wing_load();game_last=keys;
+}
+static void menu_play_sand(unsigned keys){
+ menu_state=MENU_PLAY;sand_mode=1;wing_mode=moon_mode=day_mode=cat_mode=cat_compare=0;forest_mode=1;forest_compare=forest_sign=0;
+ b_controls=b_unarmed=0;lookaround=look_pitch=kick_timer=jump_age=double_used=peak=0;sand_load();game_last=keys;
 }
 static void menu_wing_continue(unsigned keys){
  menu_state=MENU_CONTINUE;menu_choice=0;menu_last=keys;menu_ticks=0;menu_atlas_load(1);
 }
 static void menu_open(unsigned keys){
  menu_state=MENU_TITLE;menu_ticks=0;menu_last=keys;menu_atlas_load(1);title_begin();
- b_controls=b_unarmed=wing_mode=moon_mode=day_mode=cat_mode=cat_compare=0;forest_compare=0;forest_mode=1;
+ b_controls=b_unarmed=sand_mode=wing_mode=moon_mode=day_mode=cat_mode=cat_compare=0;forest_compare=0;forest_mode=1;
 }
 static void menu_step(unsigned keys){
  unsigned pressed=keys&~menu_last;menu_last=keys;menu_ticks++;
@@ -209,7 +213,7 @@ static void menu_step(unsigned keys){
   if(pressed&PAD_DOWN)menu_row=(menu_row+1)&3;
   int delta=!!(pressed&PAD_RIGHT)-!!(pressed&PAD_LEFT);
   if(delta){if(menu_row==0)menu_sub=(menu_sub+delta+6)%6;else if(menu_row==1)menu_level=(menu_level+delta+4)%4;else if(menu_row==2)menu_area=(menu_area+delta+16)%16;}
-  if((pressed&PAD_CROSS)&&menu_row==3){if(subs[menu_sub]==6&&menu_level==3&&areas[menu_area]==1)menu_play_wing(keys);else if(subs[menu_sub]==6&&menu_level==3&&areas[menu_area]==2)menu_play_cat(keys);else if(subs[menu_sub]==6&&menu_level==3&&areas[menu_area]==5)menu_play_day(keys);else if(subs[menu_sub]==6&&menu_level==3&&areas[menu_area]==15)menu_play_moon(keys);else menu_state=MENU_UNAVAILABLE;}
+  if((pressed&PAD_CROSS)&&menu_row==3){if(subs[menu_sub]==6&&menu_level==3&&areas[menu_area]==1)menu_play_wing(keys);else if(subs[menu_sub]==6&&menu_level==3&&areas[menu_area]==2)menu_play_cat(keys);else if(subs[menu_sub]==6&&menu_level==3&&areas[menu_area]==5)menu_play_day(keys);else if(subs[menu_sub]==6&&menu_level==3&&areas[menu_area]==7)menu_play_sand(keys);else if(subs[menu_sub]==6&&menu_level==3&&areas[menu_area]==15)menu_play_moon(keys);else menu_state=MENU_UNAVAILABLE;}
   if(pressed&PAD_CIRCLE){menu_state=MENU_TITLE;menu_ticks=0;title_begin();}
  }else if(menu_state==MENU_UNAVAILABLE){
   if(pressed&(PAD_CROSS|PAD_CIRCLE))menu_state=MENU_SELECTOR;
