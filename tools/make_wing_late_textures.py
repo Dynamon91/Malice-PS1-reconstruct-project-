@@ -1,6 +1,7 @@
 """Independently authored warning sign and red/orange striated interior."""
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 import math,random
+from pack_texture import write_packed
 r=random.Random(61130);im=Image.new('RGB',(128,64));p=im.load()
 for y in range(64):
  for x in range(64):
@@ -17,9 +18,8 @@ d.text((69,21),'Danger!',font=f,fill='#8b2619',stroke_width=0)
 im.save('build/wing-late-atlas.png')
 px=[(a>>3)|((b>>3)<<5)|((c>>3)<<10) for a,b,c in im.get_flattened_data()]
 with open('src/wing_late_textures.h','w') as f:
- f.write('/* Independent red interior and danger sign texture. */\nstatic const uint16_t wing_late_tex[8192] __attribute__((aligned(4)))={\n')
- for i in range(0,len(px),16):f.write(','.join('0x%04x'%v for v in px[i:i+16])+',\n')
- f.write('};\n')
+ f.write('/* Independent red interior and danger sign texture; lossless RLE. */\n')
+ write_packed(f,'wing_late_tex_rle',px)
 # Soft cutout dust surface. RGB555 zero pixels are transparent on the GPU;
 # stochastic shrinking opaque coverage avoids a square background.
 sm=Image.new('RGB',(64,64));pix=sm.load()
@@ -33,6 +33,4 @@ for y in range(64):
 sm.save('build/wing-dust-atlas.png')
 px=[(a>>3)|((b>>3)<<5)|((c>>3)<<10) for a,b,c in sm.get_flattened_data()]
 with open('src/wing_late_textures.h','a') as f:
- f.write('static const uint16_t wing_dust_tex[4096] __attribute__((aligned(4)))={\n')
- for i in range(0,len(px),16):f.write(','.join('0x%04x'%v for v in px[i:i+16])+',\n')
- f.write('};\n')
+ write_packed(f,'wing_dust_tex_rle',px)

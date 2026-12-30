@@ -8,13 +8,13 @@ Give credit to the original Argonaut PS1 team. Only the available recorded
 excerpts can be used to establish factual fidelity. No original ROM/source.
 
 ## Primary later PS1 source C documented areas (build number unverified)
-| Area (6/Level1) | Observed location | Status, v0.32 |
+| Area (6/Level1) | Observed location | Status, v0.33 |
 |---|---|---|
 | 1 | Forest, red wing-like silhouette and orb | Partial playable native recreation; six tutorial pages, scroll/steering, delayed leap, knockdown and double-tap recovery; extended local forest with fire arches, stumps, Danger signs, gold/heart shapes, striated tunnel and observed Continue/replay; exact original map/physics and fidelity pending |
 | 2 | Cat woods, witch, nest, lily pond | Partial playable native recreation; refined cat rig; exact physics, full route, ingredients, creatures and visuals pending |
 | 5 | Bright cliffs, hut, bat tutorial, floating islands | Shore, carrier ride, three tested islets/local key, branch/nest effect, mound, bone and skull route with two observed pickups; initial hut/riddle cinematic approximation, red cap ascent and third observed key; higher island route, combat, three tall nests/local keys, full three-head ascent and seventh observed key at orange entrance; refined Alice normal model and Bat, optional meadow opponent and health gauge approximation, unknown destination and exact creature trigger pending |
 | 7 | Sandy clearing, ramps, purple protuberances | Partial playable native recreation; dark slope, ochre clearing, three local rock platforms, gold effects, violet ramp and orange-green plant; later clearing with additional mossy rocks, provisional gold contacts, footprint-like marks, white bulb and yellow light, pale wall and purple shelf; exact topology and fidelity pending |
-| 9 | Fiery interior | Documented; pending |
+| 9 | Fiery interior | Partial playable native recreation; warm sloping walls, maroon ground, circular ring, violet growth, gold sparks, red chamber and raised shelf; 5/5 to 4/5 provisional trigger; remaining route and exact topology pending |
 | 13 | Dark forest, pillars, escort | Documented; pending |
 | 15 | Moonlike introduction and corridors | Partial playable native recreation; eclipse, first stone passage, illuminated chamber, provisional luminous hazard with 5/5→4/5, dark extension and gold-object flare, mossy ledges with two provisional jump gaps, torch-lit ruins and return to masonry corridor; gold/purple object chamber, observed 4/5 to 0/5 and fade; exact map, geometry and enemy/object semantics pending |
 Other selectors without confirmed footage remain unverified. Seven area
@@ -32,5 +32,5 @@ honestly be measured from these files.
   event order, puzzles and camera behavior: reconstruct from C where shown.
 - Sound: no protected music fetched or recreated; retain silence until
   authorized material or original replacements selected. Ten source AAC tracks inventoried; cue attribution not yet verified (v0.19).
-- Integration: 17 dialogue pages losslessly compressed (v0.18), 802 KiB static RAM headroom. Asset streaming, runtime high-water and real PS1 hardware validation pending.
+- Integration: 17 dialogue pages losslessly compressed (v0.18); four additional texture arrays losslessly compressed (v0.33, 42,176 net static bytes in isolated v0.32 comparison). Combined v0.33 static headroom about 351.1 KiB below 2 MiB before heap/stack. Asset streaming, runtime high-water and real PS1 hardware validation pending.
 - Unseen content: clearly distinguish confirmed context, hypotheses and unknown details. Original PS1 story/quest clues: docs/plot-ps1-source-notes.md.

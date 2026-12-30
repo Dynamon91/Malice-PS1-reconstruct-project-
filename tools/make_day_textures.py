@@ -45,6 +45,8 @@ def intro_dialog(lines):
 pages += [intro_dialog(["Riddle me this..? I smells a rat","I sniffs me a girl,","I sniffs me a cat?"]),intro_dialog(["By my rattling beetle'd bones,","She will not have my magic","Moonstones"])]
 def out(name,im):
  a=np.asarray(im,dtype=np.uint16);v=(a[:,:,0]>>3)|((a[:,:,1]>>3)<<5)|((a[:,:,2]>>3)<<10)
+ if name=='day_keyhud_tex':
+  write_packed(f,name+'_rle',v.ravel());return
  if name.startswith('day_dialog'):
   write_packed(f,name,v.ravel());return
  f.write(f'static const uint16_t {name}[{v.size}] __attribute__((aligned(4)))={{\n')

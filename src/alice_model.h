@@ -15,7 +15,7 @@ static unsigned tint(unsigned rgb,int light){
  return ((((rgb>>16)&255)*light/256)<<16)|((((rgb>>8)&255)*light/256)<<8)|((rgb&255)*light/256);
 }
 static void a_tri(Pos a,Pos b,Pos c,unsigned rgb){
- if((day_mode||moon_mode||wing_mode)&&day_hurt_timer&&(day_hurt_timer&4))rgb=((128+((rgb>>16)&255)/2)<<16)|((((rgb>>8)&255)/5)<<8)|((rgb&255)/5);
+ if((day_mode||moon_mode||wing_mode||fire_mode)&&day_hurt_timer&&(day_hurt_timer&4))rgb=((128+((rgb>>16)&255)/2)<<16)|((((rgb>>8)&255)/5)<<8)|((rgb&255)/5);
  tri(alice_local(a.x,a.y,a.z),alice_local(b.x,b.y,b.z),alice_local(c.x,c.y,c.z),rgb);
 }
 static void a_quad(Pos a,Pos b,Pos c,Pos d,unsigned rgb){a_tri(a,b,c,rgb);a_tri(b,d,c,rgb);}
@@ -123,7 +123,7 @@ static void alice_draw(void){
  int bob=alice_motion?abs_i(mul(3,isin(steps*140))):0;
  int arm=walk/2, hair=alice_motion?mul(9,isin(steps*140-512)):mul(13,isin(g_trace.frames*154));
  if(!grounded){walk=9;bob=0;hair=9;}
- if(day_mode||moon_mode||sand_mode){day_a_body(walk,bob,hair);cull_back=0;return;}
+ if(day_mode||moon_mode||sand_mode||fire_mode){day_a_body(walk,bob,hair);cull_back=0;return;}
  if(day_mode&&day_slash_timer)arm=mul(56,isin(day_slash_timer*2048/16));
  if(day_mode&&day_quake_timer)arm=-mul(43,isin(day_quake_timer*2048/22));
  // Large russet twin tails, blue band, warm pale face, white arms and blue trousers.

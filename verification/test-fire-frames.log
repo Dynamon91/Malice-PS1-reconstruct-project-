@@ -1,0 +1,10 @@
+fire-entry.ppm best 5 [36, 43, 46, 28, 41, 13]
+fire-rings.ppm best 5 [36, 43, 46, 28, 41, 13]
+fire-gold.ppm best 5 [36, 43, 46, 28, 41, 13]
+fire-yellow.ppm best 5 [36, 43, 46, 28, 41, 13]
+fire-room.ppm best 5 [36, 43, 46, 28, 41, 13]
+fire-damage.ppm best 4 [42, 21, 40, 36, 13, 37]
+fire-health4.ppm best 4 [42, 21, 40, 36, 13, 37]
+fire-shelf.ppm best 4 [42, 21, 40, 36, 13, 37]
+fire-limit.ppm best 4 [42, 21, 40, 36, 13, 37]
+PASS nine native fiery-area HUD captures confirm 5/5 and 4/5

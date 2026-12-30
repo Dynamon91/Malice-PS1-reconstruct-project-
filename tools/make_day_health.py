@@ -1,6 +1,7 @@
 """Independent painterly health HUD variants, C 715–723. No source pixels."""
 from PIL import Image,ImageDraw,ImageFont
 from math import sqrt
+from pack_texture import write_packed
 im=Image.new('RGB',(64,192))
 font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf',14)
 for hp in range(6):
@@ -25,6 +26,5 @@ for hp in range(6):
 im.save('build/day-health.png')
 pix=[(r>>3)|((g>>3)<<5)|((b>>3)<<10) for r,g,b in im.get_flattened_data()]
 with open('src/day_health_texture.h','w') as f:
- f.write('/* Independent C-style health gauge, six native RGB555 states. */\nstatic const uint16_t day_health_tex[12288] __attribute__((aligned(4)))={\n')
- for i in range(0,len(pix),16): f.write(','.join('0x%04x'%v for v in pix[i:i+16])+',\n')
- f.write('};\n')
+ f.write('/* Independent C-style health gauge, six native RGB555 states; lossless RLE. */\n')
+ write_packed(f,'day_health_tex_rle',pix)

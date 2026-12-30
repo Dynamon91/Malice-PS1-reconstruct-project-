@@ -117,7 +117,7 @@ static void day_a_body(int walk,int bob,int hair){
   int stance=alice_motion?14:21,w=walk*side;
   Pos shoulder={side*18,-106-bob,0};
   Pos elbow={side*26,-85-bob,-w/2},wrist={side*28,-69-bob,5-w};
-  if(side>0&&!sand_mode){elbow=(Pos){30,-96-bob,0};wrist=grip;}
+  if(side>0&&!sand_mode&&!fire_mode){elbow=(Pos){30,-96-bob,0};wrist=grip;}
   if(day_riding==1){elbow.y=-145;elbow.z=15;wrist.y=-198;wrist.z=15;if(side>0)wrist=grip;}
   a_ell(shoulder.x,shoulder.y,shoulder.z,10,13,10,0xeee3cc);
   a_limb(elbow,wrist,6,5,0xebaa72);a_limb(shoulder,elbow,7,6,0xe2a36d);
@@ -131,5 +131,5 @@ static void day_a_body(int walk,int bob,int hair){
   a_ell(ankle.x,ankle.y-4,ankle.z+16,13,4,19,0x38d4e4);
   a_limb((Pos){ankle.x,ankle.y-13,ankle.z},(Pos){ankle.x,ankle.y-6,ankle.z},10,12,0xf0e9ce);
  }
- if(!sand_mode)day_a_bat(grip,angle,drop);
+ if(!sand_mode&&!fire_mode)day_a_bat(grip,angle,drop);
 }

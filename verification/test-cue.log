@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1691088 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:09:44
-End 00:11:44 (sector 869)
+Loaded CD Image: <local workspace> (1681680 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:09:40
+End 00:11:40 (sector 865)
 CheckCdrom: missing lic sector?
 CD-ROM Label: MALICE_CALIBRATION              
 CD-ROM ID: MALICEEXE
@@ -28,7 +28,7 @@ non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
 HLE BIOS initialized.
-manual booting 'MALICE.EXE;1' pc=80046948
+manual booting 'MALICE.EXE;1' pc=80049020
 note: running with HLE BIOS, expect compatibility problems
 ----------------------------------------------------------
 PASS boot after 31 emu frames, trace 10 initial 0,0,0 polys501 video 320x240
@@ -242,4 +242,16 @@ PASS C jump reaches local purple shelf before recording blackout
 PASS C local boundary, no invented next map or forced crash
 PASS C local reset clears contacts and restores initial state
 PASS C sandy study exits to original A forest
-Lightrec RAM usage: IR 338 KiB, CODE 1631 KiB, MIPS 315 KiB, TOTAL 4991 KiB, avg. IPI 5.164105
+PASS C selector 6/1/9 opens distinct warm inner corridor
+PASS C red concentric pad reached from opening
+PASS C first local gold object and spark, HP retained
+PASS C yellow side opening and second local gold contact
+PASS C red chamber approached through dark inner route
+PASS C observed 5/5 to 4/5 sequence with provisional local trigger
+PASS C no repeated damage after provisional one-time contact
+PASS C purple raised shelf blocks grounded walk
+PASS C jump lands on violet shelf and gold sparkle
+PASS C local boundary, no inferred next map
+PASS C reset restores fiery-area initial state
+PASS C fiery study returns to original A forest
+Lightrec RAM usage: IR 355 KiB, CODE 1706 KiB, MIPS 330 KiB, TOTAL 5098 KiB, avg. IPI 5.158567

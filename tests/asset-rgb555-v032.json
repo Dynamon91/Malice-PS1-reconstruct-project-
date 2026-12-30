@@ -1,0 +1,22 @@
+{
+  "wing_late_tex": {
+    "pixels": 8192,
+    "packed_words": 3763,
+    "sha256": "4b828775522156481725d4654487a1d2a81cb18cb3a27784da0dd3eb0f1c052d"
+  },
+  "wing_dust_tex": {
+    "pixels": 4096,
+    "packed_words": 1705,
+    "sha256": "90c3a1bfd99f50cf65926620c8dcf5afe3af22218b1f821ae66673f81b2d67d7"
+  },
+  "day_health_tex": {
+    "pixels": 12288,
+    "packed_words": 5069,
+    "sha256": "e24cc9cb574775ce0321c1d730d77ccfd28a1a9cdf847b90bb44184e323ef457"
+  },
+  "day_keyhud_tex": {
+    "pixels": 8192,
+    "packed_words": 1223,
+    "sha256": "74cd8da0a82c73cdff083ad542342d80a058e221c9dd2aa04b36b60139c50369"
+  }
+}

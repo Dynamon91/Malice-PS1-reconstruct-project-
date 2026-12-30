@@ -1,0 +1,5 @@
+PASS wing_late_tex 8192 RGB555 pixels unchanged
+PASS wing_dust_tex 4096 RGB555 pixels unchanged
+PASS day_health_tex 12288 RGB555 pixels unchanged
+PASS day_keyhud_tex 8192 RGB555 pixels unchanged
+PASS five malformed/truncated/overflow streams rejected
