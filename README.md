@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/images/malice-ps1-logo.png" alt="Malice — original PlayStation title artwork" width="480" />
+
 # Malice PS1 — Reconstruction Project
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
@@ -82,4 +84,4 @@ To run the controller test harness, provide the PCSX-ReARMed libretro core and i
 
 ## Credits and disclaimer
 
-Original *Malice* concept, characters and PlayStation prototype: Argonaut Games and its original creative team. This fan reconstruction is an independent tribute and is not affiliated with the original developers or rights holders. All rights in the original property remain with their respective owners. The repository excludes raw reference videos, original ROMs, commercial BIOS files and original music. The source and test builds here are explicitly incomplete, reference-based recreation work.
+The historical title artwork shown above is a visual reference only, not an official endorsement. Original *Malice* concept, characters and PlayStation prototype: Argonaut Games and its original creative team. This fan reconstruction is an independent tribute and is not affiliated with the original developers or rights holders. All rights in the original property remain with their respective owners. The repository excludes raw reference videos, original ROMs, commercial BIOS files and original music. The source and test builds here are explicitly incomplete, reference-based recreation work.
