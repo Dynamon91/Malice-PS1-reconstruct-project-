@@ -8,7 +8,7 @@ Give credit to the original Argonaut PS1 team. Only the available recorded
 excerpts can be used to establish factual fidelity. No original ROM/source.
 
 ## Primary later PS1 source C documented areas (build number unverified)
-| Area (6/Level1) | Observed location | Status, v0.39 |
+| Area (6/Level1) | Observed location | Status, v0.40 |
 |---|---|---|
 | 1 | Forest, red wing-like silhouette and orb | Partial playable native recreation; six tutorial pages, scroll/steering, delayed leap, knockdown and double-tap recovery; extended local forest with fire arches, stumps, Danger signs, gold/heart shapes, striated tunnel and observed Continue/replay; exact original map/physics and fidelity pending |
 | 2 | Cat woods, witch, nest, lily pond | Partial playable native recreation; refined cat rig; exact physics, full route, ingredients, creatures and visuals pending |
@@ -25,7 +25,7 @@ honestly be measured from these files.
 - Title/selector/Continue: V2 attract cycle and estimated 16-keyframe route (v0.13); partial native UI; exact demo sequence, menu completeness, fonts,
   transitions, results/health/keys/crystals and inventory pending.
 - Human Alice: partial A/B appearance and controls; later-build model,
-  weapons, animation, movement and camera validation pending.
+  v0.40 beveled Bat head and stamped/olive RGB555 material refined from C; further character proportions, animation, movement and camera validation pending.
 - Cat Alice: native articulated visual approximation (v0.11);
   movement/animations, combat semantics, water and interactions remain approximate.
 - All enemies/NPCs, effects, collectibles, geometry, textures, lighting,
@@ -46,3 +46,6 @@ matching with held-out views, texture and lighting/material refinement,
 and visible interaction/quest mechanics. Preserve the existing playable
 baseline and regression checks. Original unknown connections, unrecorded
 content and audio remain separate from documented fidelity.
+
+### v0.40 fidelity pass
+Bat shape and materials refined from C; 237 checks per format, 7 new rendered/asset checks. Static end 0x801b94e4 (~282.8 KiB before heap/stack). All seven area studies remain partial.

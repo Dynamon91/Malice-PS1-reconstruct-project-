@@ -1,0 +1,7 @@
+PASS 64x64 RGB555 day_alice_face 56aaf8df00362738f051cd92d90c88058b79767024164a5ded98ce85e5ba69b9
+PASS 64x64 RGB555 day_alice_blink 4349e59cae42fcce0621891f4ce7e86b1142e0d62c1ec7d6948c3b7a85562b98
+PASS 64x64 RGB555 day_bat_wood c6e46192014c6b1d3e8eb22ad56ebdd280b804aef9b2ac7c44a300a9e4f25a10
+PASS 64x64 RGB555 day_bat_metal 056f1cdd1be528ad35dc1bb06917f2ac9c430172fff9aeaaea3fe015fc354ab5
+PASS rear: silver=848; olive end=858; amber=0
+PASS side: silver=730; dark engraved center/edge=207
+PASS front: silver=410; exposed handle colors=535

@@ -70,35 +70,38 @@ static void day_bat_texquad(Pos a,Pos b,Pos c,Pos d,uint16_t page,int shade){
  ttri(alice_local(b.x,b.y,b.z),alice_local(d.x,d.y,d.z),alice_local(c.x,c.y,c.z),63,192,63,255,0,255);
  tpage=old;texture_shade=os;texture_tint=ot;
 }
+static void day_bat_endtri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2,int shade){
+ uint16_t old=tpage;int os=texture_shade,ot=texture_tint;
+ tpage=day_bat_woodpage;texture_shade=shade;texture_tint=0;
+ ttri(alice_local(a.x,a.y,a.z),alice_local(b.x,b.y,b.z),alice_local(c.x,c.y,c.z),u0,192+v0,u1,192+v1,u2,192+v2);
+ tpage=old;texture_shade=os;texture_tint=ot;
+}
 static void day_a_bat(Pos grip,int angle,int drop){
- // Long tapered wooden body, polygonal cut end, pale riveted metal collar.
- // Angle and drop follow current strike; the shaft always begins at the hand.
- enum {N=6,R=6};const int dist[R]={-12,9,29,43,70,86},rad[R]={5,6,21,30,30,25};
+ // Chamfered square head, stamped silver flanks and yellow-olive end.
+ // Source C 728/1308/1332/1348. Dimensions and hidden sides are estimates.
+ enum {N=8,R=5};
+ const int dist[R]={-12,23,36,79,86},rad[R]={5,7,28,30,26};
+ const int px[N]={-22,22,30,30,22,-22,-30,-30},py[N]={-30,-30,-22,22,30,30,22,-22};
  Pos r[R][N];
- for(int j=0;j<R;j++)for(int k=0;k<N;k++){
-  int a=k*4096/N+341;
-  r[j][k]=day_bat_point(grip,dist[j],mul(rad[j],icos(a)),mul(rad[j],isin(a)),angle,drop);
- }
+ for(int j=0;j<R;j++)for(int k=0;k<N;k++)
+  r[j][k]=day_bat_point(grip,dist[j],px[k]*rad[j]/30,py[k]*rad[j]/30,angle,drop);
  int old=cull_back;cull_back=0;
- // Collar covers two central sections; shaft and exposed ends remain wooden.
  for(int j=0;j<R-1;j++)for(int k=0;k<N;k++){
-  int n=(k+1)%N,shade=105+mul(20,isin(k*683));
-  if(j==2||j==3)day_bat_texquad(r[j][k],r[j][n],r[j+1][k],r[j+1][n],day_bat_metalpage,shade+7);
-  else day_bat_texquad(r[j][k],r[j][n],r[j+1][k],r[j+1][n],day_bat_woodpage,shade);
+  int n=(k+1)%N,shade=112+mul(18,isin(k*512));
+  if(j==2 && !(k&1))
+   day_bat_texquad(r[j][k],r[j][n],r[j+1][k],r[j+1][n],day_bat_metalpage,shade);
+  else {
+   unsigned col=j==0?0x96602d:j==1?0x8c6b40:j==3?0x73818b:0x9ca9ad;
+   a_quad(r[j][k],r[j][n],r[j+1][k],r[j+1][n],tint(col,215+mul(38,isin(k*512))));
+  }
  }
- // Concentric hexagonal end-grain accents; separately modeled not a billboard.
- Pos end=day_bat_point(grip,86,0,0,angle,drop);const int rr[]={0,7,10,17,20,25};
- const unsigned cols[]={0xdba447,0x946029,0xe5b755,0xb27b36,0xd4a048};
- for(int k=0;k<N;k++)for(int j=0;j<5;j++){
-  int a=k*4096/N+341,b=((k+1)%N)*4096/N+341;
-  Pos p=day_bat_point(grip,86,mul(rr[j],icos(a)),mul(rr[j],isin(a)),angle,drop),
-      q=day_bat_point(grip,86,mul(rr[j],icos(b)),mul(rr[j],isin(b)),angle,drop),
-      f=day_bat_point(grip,86,mul(rr[j+1],icos(a)),mul(rr[j+1],isin(a)),angle,drop),
-      g=day_bat_point(grip,86,mul(rr[j+1],icos(b)),mul(rr[j+1],isin(b)),angle,drop);
-  if(!j)a_tri(end,f,g,cols[j]);else a_quad(p,q,f,g,cols[j]);
+ Pos end=day_bat_point(grip,86,0,0,angle,drop);
+ for(int k=0;k<N;k++){
+  int n=(k+1)%N;
+  day_bat_endtri(end,r[4][k],r[4][n],31,31,(px[k]+30)*63/60,(py[k]+30)*63/60,(px[n]+30)*63/60,(py[n]+30)*63/60,116);
  }
  Pos start=day_bat_point(grip,-12,0,0,angle,drop);
- for(int k=0;k<N;k++)a_tri(start,r[0][k],r[0][(k+1)%N],0xb08040);
+ for(int k=0;k<N;k++)a_tri(start,r[0][k],r[0][(k+1)%N],0x8f6030);
  cull_back=old;
 }
 static void day_a_body(int walk,int bob,int hair){

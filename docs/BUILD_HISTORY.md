@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.39
+# Malice PS1 — native reconstruction study v0.40
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/13 last green clearing and selector return
+## Milestone: C normal-form Bat shape and material fidelity
+
+Independent beveled eight-sided head with four broad engraved flanks, olive-yellow spiral end cap and brown grip, based on C 728/1308/1332/1348 plus a held-out view at 1363. Unchanged face/blink RGB555 assets, native VRAM footprint and gameplay; 237 controller checks per format plus 7 material/frame checks. See docs/bat-shape-c-v040.md.
+
+## Previous work: C 6/1/13 last green clearing and selector return
 
 Independent luminous angular leafy form, local lower/upper green ledges, pink blooms, carved stump, crooked pale stem with purple cap and green arch. The observed 4/5 remains unchanged. Explicit local SELECT+START at terminal boundary shows black and returns to area-13 selector; original reason and quest outcome unknown. 237 controller checks per format; see docs/escort-final-c6113.md.
 
