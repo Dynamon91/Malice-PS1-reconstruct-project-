@@ -36,7 +36,7 @@ caption glyphs 2643 reference 2588 within one pixel precision/recall 0.993946273
 PASS visible native caption matches generated three-line glyph image within one pixel
 visible magenta bloom pixels 933
 PASS visible magenta blooms
-visible bright green foliage pixels 7424
+visible bright green foliage pixels 7357
 PASS visible bright green clearing
 PASS explicit return black frame
 PASS rendered selector title and Return glyphs

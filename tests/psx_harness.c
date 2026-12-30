@@ -516,6 +516,13 @@ int main(int argc,char**argv){
  assert(t->zoom&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-rear.ppm");printf("PASS C revised rear silhouette and Bat in normal zoom\n");
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(32);keys=0;TICKS(2);
  assert(t->yaw==1024&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-side.ppm");printf("PASS C side orbit preserves pose and gameplay state\n");
+ // Cover one full idle hair sway cycle; retain the normal orbit state.
+ for(int i=0;i<28;i++){
+  char path[80];TICKS(1);assert(t->yaw==1024&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);
+  snprintf(path,sizeof(path),"build/day-model-side-sway-%02d.ppm",i);shot(path);
+ }
+ printf("PASS C full idle side sway cycle preserves camera and gameplay state\n");
+
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(32);keys=0;TICKS(2);
  assert(t->yaw==2048&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-front.ppm");printf("PASS C face UV under front orbit\n");
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_Y;TICKS(6);keys=0;TICKS(2);shot("build/day-model-swing.ppm");

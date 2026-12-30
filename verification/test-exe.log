@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1484800 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:09:74
-End 00:11:74 (sector 899)
+Loaded CD Image: <local workspace> (1486848 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:00
+End 00:12:00 (sector 900)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
@@ -93,7 +93,7 @@ PASS C daylight gem and tree collision
 day cap x781 z611 y-68 landings1
 PASS C jump onto red cap from shore
 PASS C ride invitation and input lock on cap
-PASS C daylight 600 VBlanks updates 200 max polygons 1097 overflow 0
+PASS C daylight 600 VBlanks updates 150 max polygons 1127 overflow 0
 PASS C boosted cap jump catches flying creature
 PASS C attached flight toward islands under normal input
 PASS C release above first island
@@ -162,6 +162,7 @@ PASS C local alcove ends without invented destination or duplicate key
 PASS C nest/mound reset, health and local foe restored
 PASS C revised rear silhouette and Bat in normal zoom
 PASS C side orbit preserves pose and gameplay state
+PASS C full idle side sway cycle preserves camera and gameplay state
 PASS C face UV under front orbit
 PASS C Bat swing preserves logical attack and position
 PASS C daylight return restores old forest atlas
@@ -301,4 +302,4 @@ PASS C return to observed area-13 selector, no inferred original cause
 PASS C selector replay restores escort opening and all local state
 PASS C local escort reset restores opening
 PASS C escort study returns to original A forest
-Lightrec RAM usage: IR 433 KiB, CODE 2020 KiB, MIPS 388 KiB, TOTAL 5547 KiB, avg. IPI 5.204639
+Lightrec RAM usage: IR 435 KiB, CODE 2036 KiB, MIPS 391 KiB, TOTAL 5568 KiB, avg. IPI 5.206399

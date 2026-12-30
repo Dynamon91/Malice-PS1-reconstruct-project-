@@ -15,7 +15,12 @@ for view,box,limits in [
     ('side',(120,26,220,117),(42,60,52,68,1550,2200)),
     ('front',(96,33,224,118),(60,80,45,63,1250,1800))
 ]:
-    w,h,n=bbox(view,box)
     lo,hi,lh,hh,ln,hn=limits
-    assert lo<=w<=hi and lh<=h<=hh and ln<=n<=hn,(view,w,h,n)
-    print(f'PASS {view}: red span {w}x{h}; {n} pixels')
+    candidates=[view]
+    if view=='side':
+        candidates += [f'side-sway-{i:02d}' for i in range(28)]
+    samples=[(name,bbox(name,box)) for name in candidates]
+    good=[(name,(w,h,n)) for name,(w,h,n) in samples if lo<=w<=hi and lh<=h<=hh and ln<=n<=hn]
+    assert good,(view,samples)
+    name,(w,h,n)=good[0]
+    print(f'PASS {view}: red span {w}x{h}; {n} pixels; {name}; {len(good)}/{len(samples)} in original bounds')

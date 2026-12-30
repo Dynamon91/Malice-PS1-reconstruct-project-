@@ -115,14 +115,59 @@ static void day_a_bat(Pos grip,int angle,int drop){
  for(int k=0;k<N;k++)a_tri(start,r[0][k],r[0][(k+1)%N],0x8f6030);
  cull_back=old;
 }
+// C 730/715 clothing silhouette: tailored overall bib over pale short
+// upper shirt; original seam layout is unresolved, so keep details simple.
+static void day_a_overalls(int bob){
+ enum {N=8,R=5};
+ const int y[R]={-116,-106,-91,-77,-54};
+ const int rx[R]={16,20,16,15,22},rz[R]={11,14,13,13,16};
+ Pos ring[R][N];
+ for(int j=0;j<R;j++)for(int k=0;k<N;k++){
+  int ang=k*512;
+  ring[j][k]=(Pos){mul(rx[j],icos(ang)),y[j]-bob,mul(rz[j],isin(ang))};
+ }
+ for(int j=0;j<R-1;j++)for(int k=0;k<N;k++){
+  int n=(k+1)%N, light=215+mul(37,isin(k*512+256));
+  unsigned col=j==0?0xf0e3c5:j==1?0x1f43c0:j==2?0x153eb5:0x1734a8;
+  a_quad(ring[j][k],ring[j][n],ring[j+1][k],ring[j+1][n],tint(col,light));
+ }
+ // Simple front bib and two blue straps. Slightly forward of the base mesh.
+ a_quad((Pos){12,-106-bob,12},(Pos){-12,-106-bob,12},(Pos){12,-89-bob,14},(Pos){-12,-89-bob,14},0x2151d0);
+ for(int side=-1;side<=1;side+=2){
+  int left=side>0?5:12,right=side>0?12:5;
+  a_quad((Pos){side*right,-115-bob,9},(Pos){side*left,-115-bob,10},(Pos){side*right,-106-bob,13},(Pos){side*left,-106-bob,14},0x214ec8);
+ }
+}
+// Compact chunky C shoe: flat cream sole, deep blue body, cyan toe band
+// and pale toe panel. Eight-point plan, layered bevel; no texture footprint.
+static void day_a_shoe(Pos ankle){
+ enum {N=8,R=5};
+ const int xx[N]={-12,12,17,17,11,-11,-17,-17};
+ const int zz[N]={-13,-13,-5,28,37,37,28,-5};
+ const int yy[R]={10,6,0,-8,-14};
+ const int sx[R]={100,100,100,93,65},sz[R]={100,100,98,90,54};
+ Pos r[R][N];
+ for(int j=0;j<R;j++)for(int k=0;k<N;k++){
+  r[j][k]=(Pos){ankle.x+xx[k]*sx[j]/100,ankle.y+yy[j],ankle.z+11+(zz[k]-11)*sz[j]/100};
+ }
+ for(int j=0;j<R-1;j++)for(int k=0;k<N;k++){
+  int n=(k+1)%N,front=k>=3&&k<=5;
+  unsigned col=j==0?0xe8e5c7:j==1?0x173da9:j==2?(front?0x38cfe8:0x1b50c6):(front?0xd9e8d1:0x1644c5);
+  a_quad(r[j+1][k],r[j+1][n],r[j][k],r[j][n],tint(col,221+mul(32,icos(k*512-1024))));
+ }
+ Pos top={ankle.x,ankle.y-14,ankle.z+11},bottom={ankle.x,ankle.y+10,ankle.z+11};
+ for(int k=0;k<N;k++){
+  int n=(k+1)%N;
+  a_tri(top,r[R-1][k],r[R-1][n],k>=3&&k<=5?0x49d5e7:0x2353d0);
+  a_tri(bottom,r[0][n],r[0][k],0xd4d8c2);
+ }
+}
 static void day_a_body(int walk,int bob,int hair){
  day_a_head(bob);
  for(int side=-1;side<=1;side+=2)day_a_tail(side,bob,hair*side/2);
  // A blue fitted overall tunic with ivory collar and short sleeves, not a solid cylinder.
  a_limb((Pos){0,-124-bob,0},(Pos){0,-110-bob,0},8,10,0xe9a46c);
- a_limb((Pos){0,-115-bob,0},(Pos){0,-78-bob,0},20,15,0x174bc8);
- a_limb((Pos){0,-79-bob,0},(Pos){0,-54-bob,0},16,22,0x142ba2);
- a_quad((Pos){-12,-116-bob,15},(Pos){0,-102-bob,21},(Pos){0,-118-bob,18},(Pos){12,-116-bob,15},0xf3e6cf);
+ day_a_overalls(bob);
  Pos grip={27,-104-bob,17};int angle=260,drop=-45;
  if(day_slash_timer){int f=isin(day_slash_timer*2048/16);angle=260+mul(2050,f);grip.y=-89-bob;grip.z=19+mul(23,f);}
  if(day_quake_timer){int f=isin(day_quake_timer*2048/22);drop=mul(890,f);angle=260+mul(750,f);grip.y=-104-bob+mul(25,f);}
@@ -140,9 +185,7 @@ static void day_a_body(int walk,int bob,int hair){
   if(day_riding==1){knee.y=-40;knee.z=24;ankle.z=48;}
   a_limb(hip,knee,12,9,0x152ca9);a_limb(knee,ankle,9,10,0x1d44c3);
   // Broad deep-blue footwear, cyan toe stripe, thick off-white sole.
-  a_ell(ankle.x,ankle.y+7,ankle.z+11,16,5,25,0xe8e8d1);
-  a_ell(ankle.x,ankle.y+2,ankle.z+11,16,10,24,0x1534a8);
-  a_ell(ankle.x,ankle.y-4,ankle.z+16,13,4,19,0x38d4e4);
+  day_a_shoe(ankle);
   a_limb((Pos){ankle.x,ankle.y-13,ankle.z},(Pos){ankle.x,ankle.y-6,ankle.z},10,12,0xf0e9ce);
  }
  if(!sand_mode&&!fire_mode)day_a_bat(grip,angle,drop);
