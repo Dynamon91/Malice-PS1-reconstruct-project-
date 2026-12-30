@@ -2,7 +2,11 @@
  * The silhouette, tether, orb and captions are observed; identity, placement,
  * physical model and continuation are estimated. No earlier A/B map reused. */
 #include "wing_textures.h"
-static uint16_t wing_page;
+#include "wing_late_textures.h"
+static uint16_t wing_page,wing_late_page,wing_dust_page;
+static unsigned wing_late_seen,wing_gems,wing_gem_flash,wing_gem_last,wing_heart_seen,wing_tunnel_seen,wing_tunnel_exit,wing_end_tick;
+enum {WING_END_Z=7900,WING_GEMS=6,WING_HAZARDS=7};
+static const short wing_gx[]={0,0,180,-180,0,0},wing_gz[]={3510,4210,4820,5650,6610,7570};
 static unsigned wing_page_start,wing_pages_seen,wing_run,wing_hits,wing_recoveries,wing_contact_mask,wing_jump_count,wing_finish,wing_tap,wing_flap;
 static int wing_lead_x;
 typedef struct {short x,z,r,h;} WingTree;
@@ -10,9 +14,12 @@ static const WingTree wing_trees[]={
  {-540,-120,140,1100},{510,120,115,1250},{-420,430,105,1170},{500,540,125,1330},
  {-470,880,150,1190},{455,1020,115,1200},{180,1500,105,1270},{-500,1380,130,1320},
  {540,1690,150,1200},{-465,1950,130,1160},{-180,2350,100,1220},{540,2180,125,1350},
- {-550,2700,145,1160},{475,2860,120,1300},{-420,3250,110,1150},{525,3480,140,1250}
+ {-550,2700,145,1160},{475,2860,120,1300},{-420,3250,110,1150},{525,3480,140,1250},{-500,3600,150,1170},{500,3900,110,1200},{-440,4300,150,1230},
+ {500,4690,145,1270},{-420,4850,110,1260},{480,5340,100,1240},{-525,5500,155,1300},
+ {550,5880,110,1250},{-450,6200,160,1190},{495,6470,130,1280},{-430,6750,120,1280},
+ {530,7490,145,1250},{-500,7700,155,1200},{505,8050,100,1250}
 };
-static const short wing_ox[]={0,180,-180},wing_oz[]={800,1500,2350},wing_or[]={85,133,126};
+static const short wing_ox[]={0,180,-180,-180,0,180,-170},wing_oz[]={800,1500,2350,3800,4400,5200,6000},wing_or[]={85,133,126,126,95,126,95};
 static void wing_dialog_load(void){
  static const PackedTexture pages[]={PACKED_TEXTURE(wing_dialog1_tex),PACKED_TEXTURE(wing_dialog2_tex),PACKED_TEXTURE(wing_dialog3_tex),PACKED_TEXTURE(wing_dialog4_tex),PACKED_TEXTURE(wing_dialog5_tex),PACKED_TEXTURE(wing_dialog6_tex)};
  RECT r={640,168,256,48};dialog_upload(&r,pages[wing_tutorial-1]);wing_page_start=(unsigned)VSync(-1);wing_pages_seen|=1u<<(wing_tutorial-1);
@@ -21,10 +28,10 @@ static void wing_reset(void){
  player=(Pos){0,0,0};grounded=1;vy=0;yaw=0;alice_heading=0;alice_motion=0;steps=0;closeup=0;peak=jump_age=0;
  day_hp=5;day_damage=day_invuln=day_hurt_timer=0;day_slash_timer=day_quake_timer=day_riding=0;
  wing_tutorial=1;wing_pages_seen=wing_run=wing_hits=wing_recoveries=wing_contact_mask=wing_jump_count=wing_finish=wing_tap=wing_flap=0;
- wing_down=wing_crouch=wing_lead_x=0;wing_dialog_load();
+ wing_down=wing_crouch=wing_lead_x=0;wing_late_seen=wing_gems=wing_gem_flash=wing_gem_last=wing_heart_seen=wing_tunnel_seen=wing_tunnel_exit=wing_end_tick=0;wing_dialog_load();
 }
 static void wing_load(void){
- RECT r={640,256,128,128};DrawSync(0);LoadImage(&r,(const uint32_t*)wing_atlas_tex);DrawSync(0);wing_page=getTPage(2,0,640,256);
+ RECT r={640,256,128,128};DrawSync(0);LoadImage(&r,(const uint32_t*)wing_atlas_tex);DrawSync(0);wing_page=getTPage(2,0,640,256);RECT q={768,256,128,64};LoadImage(&q,(const uint32_t*)wing_late_tex);DrawSync(0);wing_late_page=getTPage(2,0,768,256);RECT dust={896,256,64,64};LoadImage(&dust,(const uint32_t*)wing_dust_tex);DrawSync(0);wing_dust_page=getTPage(2,0,896,256);
  day_alice_load();day_combat_load();wing_reset();
 }
 static void wing_step(unsigned keys,unsigned pressed){
@@ -36,7 +43,9 @@ static void wing_step(unsigned keys,unsigned pressed){
    wing_tutorial++;wing_dialog_load();
   }return;
  }
- if(wing_finish||!day_hp)return;
+ if(wing_finish){if(wing_finish==1&&++wing_end_tick>=52)wing_finish=2;return;}
+ if(!day_hp){wing_finish=1;wing_end_tick=0;return;}
+ if(wing_gem_flash)wing_gem_flash--;
  if(day_invuln)day_invuln--;if(day_hurt_timer)day_hurt_timer--;
  if(wing_tap)wing_tap--;
  int dx=!!(keys&PAD_RIGHT)-!!(keys&PAD_LEFT);
@@ -44,7 +53,7 @@ static void wing_step(unsigned keys,unsigned pressed){
  if(!dx&&abs_i(wing_analog)>28){dx=wing_analog>0?1:-1;steer=wing_analog*(wing_down?6:13)/127;} // digital fallback plus DualShock left X
  int speed=wing_down?8:14;
  player.x=clamp(player.x+steer,-370,370);
- player.z+=speed;wing_run++;steps++;alice_motion=1;
+ int prevz=player.z;player.z+=speed;if(prevz<3300&&player.z>=3300)player.z=3300;wing_run++;steps++;alice_motion=1;
  alice_heading=dx*100;wing_lead_x+=clamp(player.x-wing_lead_x,-8,8);
  if(wing_down){
   if(pressed&PAD_CROSS){if(wing_tap){wing_down=0;wing_tap=0;wing_recoveries++;}else wing_tap=24;}
@@ -53,16 +62,21 @@ static void wing_step(unsigned keys,unsigned pressed){
   if(wing_crouch&&!--wing_crouch){grounded=0;vy=-27;wing_jump_count++;g_trace.jumps++;}
  }
  if(!grounded){player.y+=vy;vy+=2;jump_age++;if(-player.y>peak)peak=-player.y;if(player.y>=0&&vy>0){player.y=0;vy=0;grounded=1;g_trace.landings++;}}
- for(int i=0;i<3;i++)if(!(wing_contact_mask&(1u<<i))&&abs_i(player.z-wing_oz[i])<58&&abs_i(player.x-wing_ox[i])<wing_or[i]&&player.y>-105){
+ for(int i=0;i<WING_HAZARDS;i++)if(!(wing_contact_mask&(1u<<i))&&abs_i(player.z-wing_oz[i])<58&&abs_i(player.x-wing_ox[i])<wing_or[i]&&player.y>-105){
   wing_contact_mask|=1u<<i;g_trace.collisions++;
   if(!day_invuln&&day_hp){day_hp--;day_damage++;wing_hits++;wing_down=1;wing_crouch=0;wing_tap=0;day_invuln=48;day_hurt_timer=28;player.y=0;vy=0;grounded=1;}
  }
- if(player.z>=3300){player.z=3300;wing_finish=1;alice_motion=0;}
+ if(player.z>=3300)wing_late_seen=1;
+ for(int i=0;i<WING_GEMS;i++)if(!(wing_gems&(1u<<i))&&abs_i(player.z-wing_gz[i])<60&&abs_i(player.x-wing_gx[i])<60&&player.y>-110){wing_gems|=1u<<i;wing_gem_last=i;wing_gem_flash=20;}
+ if(abs_i(player.z-6510)<90&&abs_i(player.x)<160)wing_heart_seen=1; // visible red heart, no inferred effect
+ if(player.z>=6800&&player.z<7410)wing_tunnel_seen=1;
+ if(player.z>=7410&&wing_tunnel_seen)wing_tunnel_exit=1;
+ if(player.z>=WING_END_Z){player.z=WING_END_Z;wing_finish=1;wing_end_tick=0;alice_motion=0;}
 }
 static void wing_floor_draw(void){
  uint16_t old=tpage;tpage=wing_page;ground_pass=1;
- for(int z=clamp(player.z-600,-480,3000)/160*160;z<player.z+1650&&z<3700;z+=160)for(int x=-720;x<720;x+=240){
-  if(!coarse_visible(x+120,z+80,160))continue;
+ for(int z=clamp(player.z-600,-480,WING_END_Z)/160*160;z<player.z+1650&&z<8300;z+=160)for(int x=-720;x<720;x+=240){
+  if(!coarse_visible(x+120,z+80,160)||z>=6720&&z<7520)continue;
   int light=clamp(125-abs_i(x+120)/7,45,128);
   if(z>1100&&z<1900)texture_tint=0x6abfb2;
   else texture_tint=(light<<16)|((light+28)<<8)|light;
@@ -135,10 +149,83 @@ static void wing_tutorial_draw(void){
  if((unsigned)VSync(-1)-wing_page_start>=60)for(int i=0;i<2;i++){POLY_F4*q=(POLY_F4*)next;setPolyF4(q);setRGB0(q,120,143,209);if(!i)setXY4(q,299,211,301,211,306,218,308,218);else setXY4(q,306,211,308,211,299,218,301,218);addPrim(db[active].ot,q);next+=sizeof(*q);}
  TILE*b=(TILE*)next;setTile(b);setRGB0(b,0,0,0);setXY0(b,0,150);setWH(b,320,75);addPrim(db[active].ot,b);next+=sizeof(*b);
 }
+static void wing_fire_arch(int x,int z){
+ if(abs_i(player.z-z)>1300||!coarse_visible(x,z,230))return;
+ for(int i=0;i<16;i++){
+  int a=i*2048/16,b=(i+1)*2048/16;
+  int r=143+mul(10,isin(wing_flap*170+i*350));int rr=r+10;
+  Pos p={x+mul(r,icos(a)),-mul(r*2,isin(a)),z},q={x+mul(r,icos(b)),-mul(r*2,isin(b)),z};
+  Pos u={x+mul(rr,icos(a)),-mul(rr*2,isin(a)),z+5},v={x+mul(rr,icos(b)),-mul(rr*2,isin(b)),z+5};
+  quad(p,q,u,v,(i&1)?0xef3b0a:0xffa01b);
+  tri(p,q,(Pos){p.x+mul(21,icos(a)),p.y-25,z-6},0xffed63);
+ }
+}
+static void wing_stump(int x,int z){
+ if(abs_i(z-player.z)>1300||!coarse_visible(x,z,160))return;
+ Pos r[8],b[8];uint16_t old=tpage;tpage=wing_page;texture_tint=0x8c7c40;
+ for(int i=0;i<8;i++){int a=i*512;r[i]=(Pos){x+mul(96,icos(a)),-92,z+mul(96,isin(a))};b[i]=(Pos){x+mul(125,icos(a)),0,z+mul(125,isin(a))};}
+ for(int i=0;i<8;i++){int j=(i+1)&7;f_texquad(r[i],r[j],b[i],b[j],64,0,127,63);tri((Pos){x,-92,z},r[i],r[j],(i&1)?0x927c2d:0xc2a243);}
+ for(int k=0;k<2;k++)for(int i=0;i<8;i++){int a=i*512,b=(i+1)*512,rr=30+k*29;quad((Pos){x+mul(rr,icos(a)),-93,z+mul(rr,isin(a))},(Pos){x+mul(rr,icos(b)),-93,z+mul(rr,isin(b))},(Pos){x+mul(rr+3,icos(a)),-93,z+mul(rr+3,isin(a))},(Pos){x+mul(rr+3,icos(b)),-93,z+mul(rr+3,isin(b))},0x68551c);}
+ texture_tint=0;tpage=old;
+}
+static void wing_danger(int x,int z){
+ if(abs_i(player.z-z)>800||!coarse_visible(x,z,120))return;
+ box(x,0,z,9,142,8,0x6a542b);
+ uint16_t old=tpage;tpage=wing_late_page;texture_tint=0x839548;
+ f_texquad((Pos){x-88,-205,z-8},(Pos){x+88,-198,z-8},(Pos){x-88,-137,z-8},(Pos){x+88,-130,z-8},64,0,127,63);
+ texture_tint=0;tpage=old;
+}
+static void wing_heart_draw(void){
+ int z=6510,y=-100+mul(8,isin(wing_flap*120));if(abs_i(player.z-z)>1000||!coarse_visible(0,z,100))return;
+ moon_polyball(-24,y-12,z,27,0xdf1014,0xff4630);moon_polyball(24,y-12,z,27,0xdf1014,0xff4630);
+ tri((Pos){-45,y,z},(Pos){45,y,z},(Pos){0,y+54,z},0xe71a12);
+ for(int i=0;i<4;i++){int a=i*1024;tri((Pos){0,-5,z},(Pos){mul(48,icos(a)),0,z+mul(48,isin(a))},(Pos){mul(20,icos(a+1024)),-13,z+mul(20,isin(a+1024))},0x7ab73b);}
+}
+static void wing_tunnel_draw(void){
+ if(player.z<6100||player.z>7850)return;
+ uint16_t old=tpage;tpage=wing_late_page;texture_tint=0xb7744b;
+ for(int z=6750;z<7450;z+=140){
+  for(int i=0;i<12;i++){
+   // Open cylindrical trunk-like interior, radial red-brown ridges and dark center.
+   int a=i*4096/12,b=(i+1)*4096/12,r=450+mul(18,isin(i*900));
+   Pos p={mul(r,icos(a)),-360+mul(r,isin(a)),z},q={mul(r,icos(b)),-360+mul(r,isin(b)),z};
+   Pos u={p.x,p.y,z+140},v={q.x,q.y,z+140};
+   if((p.y>4&&q.y>4)||(!coarse_visible((p.x+q.x)/2,z+70,260)))continue;
+   f_texquad(p,q,u,v,0,0,63,63);
+  }
+  {ground_pass=1;
+   f_texquad((Pos){-440,-1,z},(Pos){440,-1,z},(Pos){-440,-1,z+140},(Pos){440,-1,z+140},0,0,63,63);
+   ground_pass=0;}
+ }
+ texture_tint=0;tpage=old;
+ wing_fire_arch(0,7160);
+}
+static void wing_dust_draw(void){
+ if(wing_tutorial||wing_finish||player.z<250)return;
+ uint16_t old=tpage;tpage=wing_dust_page;texture_tint=0x75b1a1;
+ for(int i=0;i<4;i++){int z=player.z-55-i*65-((int)wing_flap%9)*6,x=player.x+mul(22,isin(wing_flap*90+i*800)),r=30+i*9,h=30+i*7;
+  f_texquad((Pos){x-r,-h*2,z},(Pos){x+r,-h*2,z},(Pos){x-r,-5,z},(Pos){x+r,-5,z},0,0,63,63);}
+ texture_tint=0;tpage=old;
+}
+static void wing_late_draw(void){
+ if(player.z<2650)return;
+ wing_fire_arch(-180,3800);wing_fire_arch(180,5200);wing_stump(0,4400);wing_stump(-170,6000);
+ wing_danger(325,4050);wing_danger(-330,6390);wing_heart_draw();
+ for(int i=0;i<WING_GEMS;i++)if(!(wing_gems&(1u<<i))&&abs_i(player.z-wing_gz[i])<1400&&coarse_visible(wing_gx[i],wing_gz[i],90))
+  moon_gem_draw(wing_gx[i],-100+mul(7,isin(wing_flap*103+i*300)),wing_gz[i],24,wing_flap*60+i*400,0xffeb49,0xffc72b,0xdd9508);
+ if(wing_gem_flash)moon_sparks(wing_gx[wing_gem_last],-100,wing_gz[wing_gem_last],wing_gem_flash);
+ wing_tunnel_draw();
+}
+static void wing_fade_draw(void){
+ int n=clamp(1+((int)wing_end_tick-12)/7,1,3);
+ if(next+n*sizeof(TILE)+sizeof(DR_TPAGE)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ for(int i=0;i<n;i++){TILE*p=(TILE*)next;setTile(p);setRGB0(p,0,0,0);setXY0(p,0,0);setWH(p,320,240);setSemiTrans(p,1);addPrim(db[active].ot,p);next+=sizeof(*p);}
+ DR_TPAGE*m=(DR_TPAGE*)next;setDrawTPage(m,0,1,getTPage(0,0,0,0));addPrim(db[active].ot,m);next+=sizeof(*m);
+}
 static void wing_render(void){
- setRGB0(&db[active].draw,0,0,0);wing_floor_draw();
+ setRGB0(&db[active].draw,0,0,0);if(wing_finish&&wing_end_tick>=34)return;if(wing_finish&&wing_end_tick>=12)wing_fade_draw();wing_floor_draw();
  for(int i=0;i<(int)(sizeof wing_trees/sizeof wing_trees[0]);i++)wing_tree_draw(wing_trees[i]);
- wing_obstacle_draw();wing_rider_draw();wing_lead_draw();
+ wing_obstacle_draw();wing_late_draw();wing_dust_draw();wing_rider_draw();wing_lead_draw();
  if(wing_hits&&day_hurt_timer)moon_sparks(player.x,-100,player.z,clamp(day_hurt_timer,1,24));
  day_health_hud();wing_tutorial_draw();
 }

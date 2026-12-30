@@ -190,6 +190,9 @@ static void menu_play_wing(unsigned keys){
  menu_state=MENU_PLAY;wing_mode=1;moon_mode=day_mode=cat_mode=cat_compare=0;forest_mode=1;forest_compare=forest_sign=0;
  b_controls=b_unarmed=0;lookaround=look_pitch=kick_timer=jump_age=double_used=peak=0;wing_load();game_last=keys;
 }
+static void menu_wing_continue(unsigned keys){
+ menu_state=MENU_CONTINUE;menu_choice=0;menu_last=keys;menu_ticks=0;menu_atlas_load(1);
+}
 static void menu_open(unsigned keys){
  menu_state=MENU_TITLE;menu_ticks=0;menu_last=keys;menu_atlas_load(1);title_begin();
  b_controls=b_unarmed=wing_mode=moon_mode=day_mode=cat_mode=cat_compare=0;forest_compare=0;forest_mode=1;
@@ -212,6 +215,11 @@ static void menu_step(unsigned keys){
   if(pressed&(PAD_CROSS|PAD_CIRCLE))menu_state=MENU_SELECTOR;
  }else{
   if(pressed&(PAD_LEFT|PAD_RIGHT))menu_choice^=1;
-  if(pressed&(PAD_CROSS|PAD_CIRCLE)){menu_state=MENU_TITLE;menu_ticks=0;title_begin();}
+  if(pressed&(PAD_CROSS|PAD_CIRCLE)){
+   if(wing_mode&&wing_finish==2){
+    if((pressed&PAD_CROSS)&&menu_choice==0)menu_play_wing(keys);
+    else{wing_mode=0;menu_state=MENU_SELECTOR;menu_row=3;menu_ticks=0;}
+   }else{menu_state=MENU_TITLE;menu_ticks=0;title_begin();}
+  }
  }
 }

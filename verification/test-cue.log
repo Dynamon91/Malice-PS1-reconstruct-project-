@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1599360 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:09:05
-End 00:11:05 (sector 830)
+Loaded CD Image: <local workspace> (1634640 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:09:20
+End 00:11:20 (sector 845)
 CheckCdrom: missing lic sector?
 CD-ROM Label: MALICE_CALIBRATION              
 CD-ROM ID: MALICEEXE
@@ -28,7 +28,7 @@ non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
 HLE BIOS initialized.
-manual booting 'MALICE.EXE;1' pc=800413c0
+manual booting 'MALICE.EXE;1' pc=80042c5c
 note: running with HLE BIOS, expect compatibility problems
 ----------------------------------------------------------
 PASS boot after 31 emu frames, trace 10 initial 0,0,0 polys501 video 320x240
@@ -213,7 +213,17 @@ PASS C timed jump clears first provisional creature obstacle
 PASS C normal horizontal steering during automatic advance
 PASS C collision knocks rider over with one visible health loss
 PASS C double tap Cross recovers upright; single tap does not
-PASS C local run reaches bounded endpoint with lateral avoidance
+PASS C reaches prior forest boundary with lateral avoidance
+PASS C local gold contact sparks without inferred health reward
+PASS C first fire arch avoided; warning sign route
+PASS C delayed leap clears second local stump obstacle
+PASS C steering between side gold object and second fire arch
+PASS C red heart approach remains visible with no unsupported health change
+PASS C red striated interior reached under normal input
+PASS C local tunnel exits to forest; gold contact and health retained
+PASS C terminal fade reaches observed Continue menu with HP unchanged
+PASS C Continue Yes restarts tutorial like source
 PASS C forest run reset restores tutorial
+PASS C Continue No returns to selector as provisional choice
 PASS C wing study returns to original A forest mode
-Lightrec RAM usage: IR 297 KiB, CODE 1451 KiB, MIPS 281 KiB, TOTAL 4735 KiB, avg. IPI 5.148063
+Lightrec RAM usage: IR 313 KiB, CODE 1513 KiB, MIPS 293 KiB, TOTAL 4825 KiB, avg. IPI 5.148881

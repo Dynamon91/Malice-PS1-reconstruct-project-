@@ -39,7 +39,7 @@ static void poll(void){}
 static int16_t input(unsigned port,unsigned device,unsigned index,unsigned id){if(port||device!=RETRO_DEVICE_JOYPAD||index)return 0;if(id==RETRO_DEVICE_ID_JOYPAD_MASK)return keys;return !!(keys&(1u<<id));}
 static void shot(const char*path){FILE*f=fopen(path,"wb");assert(f&&W&&H);fprintf(f,"P6\n%u %u\n255\n",W,H);fwrite(rgb,1,W*H*3,f);fclose(f);}
 #define LOAD(name,ret,args) ret (*name)args=dlsym(h,#name);assert(name)
-typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower,dayexitseen,dayexitentered,dayexitland,dayhp,daydamage,dayinvuln,dayfoehp,dayfoehits,dayfoestate,dayfoephase,moonphase,moontick,moonzone,moonreached,moonwalls,moonlands,moonorbstate,moonorbhits,moonflash,moongold,moongoldflash,moonside,moonplatformmask,moonplatformlands,moonvoidreturns,moonlater,moonfinal,moongemmask,moongemflash,moonpurple,moonpurplejumps,moonsweep,moonend,moonendtick,wingpage,wingpages,wingrun,winghits,wingdown,wingcrouch,wingjumps,wingrecoveries,wingfinish,wingmask;} Trace;
+typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower,dayexitseen,dayexitentered,dayexitland,dayhp,daydamage,dayinvuln,dayfoehp,dayfoehits,dayfoestate,dayfoephase,moonphase,moontick,moonzone,moonreached,moonwalls,moonlands,moonorbstate,moonorbhits,moonflash,moongold,moongoldflash,moonside,moonplatformmask,moonplatformlands,moonvoidreturns,moonlater,moonfinal,moongemmask,moongemflash,moonpurple,moonpurplejumps,moonsweep,moonend,moonendtick,wingpage,wingpages,wingrun,winghits,wingdown,wingcrouch,wingjumps,wingrecoveries,wingfinish,wingmask,winglate,winggems,winggemflash,wingheart,wingtunnel,wingtunnelexit,wingendtick;} Trace;
 int main(int argc,char**argv){
  assert(argc>=4);void*h=dlopen(argv[1],RTLD_NOW);if(!h){fprintf(stderr,"%s\n",dlerror());return 2;}
  LOAD(retro_set_environment,void,(retro_environment_t));LOAD(retro_set_video_refresh,void,(retro_video_refresh_t));LOAD(retro_set_audio_sample,void,(retro_audio_sample_t));LOAD(retro_set_audio_sample_batch,void,(retro_audio_sample_batch_t));LOAD(retro_set_input_poll,void,(retro_input_poll_t));LOAD(retro_set_input_state,void,(retro_input_state_t));LOAD(retro_init,void,(void));LOAD(retro_deinit,void,(void));LOAD(retro_load_game,bool,(const struct retro_game_info*));LOAD(retro_unload_game,void,(void));LOAD(retro_run,void,(void));LOAD(retro_get_memory_data,void*,(unsigned));LOAD(retro_get_memory_size,size_t,(unsigned));LOAD(retro_get_system_info,void,(struct retro_system_info*));
@@ -607,10 +607,35 @@ int main(int argc,char**argv){
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(5);assert(t->wingdown&&!t->wingrecoveries);
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(4);assert(!t->wingdown&&t->wingrecoveries==1&&t->dayhp==4);shot("build/wing-recover.ppm");printf("PASS C double tap Cross recovers upright; single tap does not\n");
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(14);keys=0;TICKS(2);assert(t->x==0);
- while(!t->wingfinish)TICKS(1);
- assert(t->z==3300&&t->dayhp==4&&t->wingmask==2&&!t->overflow);shot("build/wing-limit.ppm");printf("PASS C local run reaches bounded endpoint with lateral avoidance\n");
+ while(t->z<3300)TICKS(1);
+ assert(t->z==3300&&t->winglate&&t->dayhp==4&&t->wingmask==2&&!t->overflow);shot("build/wing-limit.ppm");printf("PASS C reaches prior forest boundary with lateral avoidance\n");
+ while(t->z<3540)TICKS(1);
+ assert(t->winggems&1);shot("build/wing-late-gold.ppm");printf("PASS C local gold contact sparks without inferred health reward\n");
+ while(t->z<3680)TICKS(1);shot("build/wing-late-arch.ppm");
+ while(t->z<4100)TICKS(1);assert(t->dayhp==4&&!(t->wingmask&8));shot("build/wing-late-sign.ppm");printf("PASS C first fire arch avoided; warning sign route\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(11);assert(t->wingjumps==2&&t->y<0);shot("build/wing-late-stump.ppm");
+ while(t->z<4660)TICKS(1);assert(t->dayhp==4&&!(t->wingmask&16)&&t->y==0);printf("PASS C delayed leap clears second local stump obstacle\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(14);keys=0;TICKS(3);assert(t->x==182&&(t->winggems&4));
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(14);keys=0;TICKS(2);assert(t->x==0);
+ while(t->z<5420)TICKS(1);assert(t->dayhp==4&&!(t->wingmask&32));printf("PASS C steering between side gold object and second fire arch\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(14);keys=0;TICKS(3);assert(t->x==-182&&(t->winggems&8));
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(14);keys=0;TICKS(2);assert(t->x==0);
+ while(t->z<6540)TICKS(1);assert(t->wingheart&&t->dayhp==4&&!(t->wingmask&64));shot("build/wing-late-heart.ppm");printf("PASS C red heart approach remains visible with no unsupported health change\n");
+ while(t->z<7150)TICKS(1);assert(t->wingtunnel&&!t->wingtunnelexit);shot("build/wing-late-tunnel.ppm");printf("PASS C red striated interior reached under normal input\n");
+ while(t->z<7590)TICKS(1);assert(t->wingtunnelexit&&(t->winggems&32)&&t->dayhp==4);shot("build/wing-late-exit.ppm");printf("PASS C local tunnel exits to forest; gold contact and health retained\n");
+ while(!t->wingfinish)TICKS(1);assert(t->z==7900&&t->wingfinish==1&&t->dayhp==4);shot("build/wing-late-end.ppm");
+ TICKS(20);assert(t->wingendtick>=18&&!t->menustate);shot("build/wing-late-fade.ppm");
+ TICKS(18);assert(!t->polys&&!t->menustate&&t->wingfinish==1);shot("build/wing-late-black.ppm");
+ TICKS(20);assert(t->menustate==4&&t->wingfinish==2&&t->menuchoice==0&&t->dayhp==4);shot("build/wing-late-continue.ppm");printf("PASS C terminal fade reaches observed Continue menu with HP unchanged\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(!t->menustate&&t->scene==5&&t->wingpage==1&&t->dayhp==5&&!t->winglate&&!t->winggems&&!t->wingtunnel);printf("PASS C Continue Yes restarts tutorial like source\n");
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);assert(t->wingpage==1&&t->wingpages==1&&!t->wingrun&&!t->winghits&&!t->wingdown&&!t->wingrecoveries&&!t->wingfinish&&t->dayhp==5&&t->z==0);printf("PASS C forest run reset restores tutorial\n");
- keys=(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT)|(1u<<RETRO_DEVICE_ID_JOYPAD_START);TICKS(2);keys=0;TICKS(3);assert(t->menustate==1);
+ TICKS(65);
+ for(int pg=2;pg<=6;pg++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(65);assert(t->wingpage==(unsigned)pg);}
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(3);
+ unsigned wb=1500;while(t->menustate!=4&&wb--)TICKS(1);assert(t->menustate==4&&t->wingfinish==2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(1);keys=0;TICKS(2);assert(t->menuchoice==1);shot("build/wing-late-continue-no.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->menustate==2&&t->menuarea==1&&t->scene==1);printf("PASS C Continue No returns to selector as provisional choice\n");
+
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_X;TICKS(2);keys=0;TICKS(3);assert(t->scene==1&&!t->menustate&&!t->overflow);printf("PASS C wing study returns to original A forest mode\n");
 
 

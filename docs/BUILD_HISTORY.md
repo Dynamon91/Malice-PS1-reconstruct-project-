@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.29
+# Malice PS1 — native reconstruction study v0.30
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/1 tethered forest tutorial and first local run
+## Milestone: C 6/1/1 later forest, striated interior and Continue
+
+Independent local flaming arches, stumps, Danger signs, six provisional gold placements, visible heart without an inferred reward, red interior and black fade to the observed Continue menu with HP unchanged. Yes returns to tutorial; No selector as development choice. 157 controller checks per format; see docs/wing-late-c611.md.
+
+## Previous work: C 6/1/1 tethered forest tutorial and first local run
 
 Six native tutorial pages, separate woodland scene, red wing-like appendages, luminous orb and thin tether, provisional advance and steering, crouch-delay jump, contact/health and double-Cross recovery. The original map, object identity and exact physics remain unknown. 147 controller checks per format; see docs/wing-forest-c611.md.
 
