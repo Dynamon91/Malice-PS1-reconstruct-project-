@@ -18,9 +18,19 @@ escort-hp4.ppm best 4 [42, 21, 40, 36, 13, 37]
 escort-gold2.ppm best 4 [42, 21, 40, 36, 13, 37]
 escort-pink.ppm best 4 [42, 21, 40, 36, 13, 37]
 escort-stone.ppm best 4 [42, 21, 40, 36, 13, 37]
+escort-inner.ppm best 4 [42, 21, 40, 36, 13, 37]
+escort-inner-climb.ppm best 4 [42, 21, 40, 36, 13, 37]
+escort-green-entry.ppm best 4 [42, 21, 40, 36, 13, 37]
+escort-green-gold.ppm best 4 [42, 21, 40, 36, 13, 37]
+escort-green-stem.ppm best 4 [42, 21, 40, 36, 13, 37]
+escort-lower-edge.ppm best 4 [42, 21, 40, 36, 13, 37]
+escort-lower.ppm best 4 [42, 21, 40, 36, 13, 37]
+escort-upper.ppm best 4 [42, 21, 40, 36, 13, 37]
 escort-limit.ppm best 4 [42, 21, 40, 36, 13, 37]
-PASS 21 native escort-area HUD captures confirm 5/5 and 4/5
+PASS 29 native escort-area HUD captures confirm 5/5 and 4/5
 caption glyphs 2643 reference 2588 within one pixel precision/recall 0.993946273174423 0.990340030911901
 PASS visible native caption matches generated three-line glyph image within one pixel
-visible magenta bloom pixels 840
+visible magenta bloom pixels 933
 PASS visible magenta blooms
+visible bright green foliage pixels 6932
+PASS visible bright green clearing

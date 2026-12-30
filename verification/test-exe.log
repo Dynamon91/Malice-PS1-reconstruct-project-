@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1468416 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:09:66
-End 00:11:66 (sector 891)
+Loaded CD Image: <local workspace> (1480704 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:09:72
+End 00:11:72 (sector 897)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
@@ -284,7 +284,14 @@ PASS C second encounter produces observed 5/5 to 4/5 change
 PASS C second local gold contact, 4/5 retained
 PASS C pink faceted blooms reached beyond dark foliage
 PASS C raised stone threshold reached, no inferred nest delivery
-PASS C local escort boundary and health retained
+PASS C blue carved interior and further raised threshold
+PASS C local ascent out of carved passage
+PASS C brighter mossy clearing reached, 4/5 unchanged
+PASS C later local gold contact with no invented reward
+PASS C slender blue stalk on lit foliage reached
+PASS C provisional lower passage reached by jump without health loss
+PASS C jump back to raised green flower platform
+PASS C local green route boundary, no inferred nest delivery
 PASS C escort study reset restores opening
 PASS C escort study returns to original A forest
-Lightrec RAM usage: IR 412 KiB, CODE 1954 KiB, MIPS 375 KiB, TOTAL 5447 KiB, avg. IPI 5.203443
+Lightrec RAM usage: IR 420 KiB, CODE 1993 KiB, MIPS 382 KiB, TOTAL 5501 KiB, avg. IPI 5.207520

@@ -2,14 +2,16 @@
  * carved blue pillar, mossy ledge, pale winged shape and visible escort caption.
  * Local geometry, climbing path and guide movement are independent estimates. */
 #include "escort_textures.h"
-static uint16_t escort_page;
+#include "escort_green_textures.h"
+static uint16_t escort_page,escort_green_page;
 static unsigned escort_root_seen,escort_pillar_seen,escort_tiers,escort_lands,escort_walls,escort_dialog,escort_dialog_start,escort_seen,escort_active,escort_moves;
 static int escort_npc_x,escort_npc_z;
 static unsigned escort_late,escort_voids,escort_gold_mask,escort_gold_flash,escort_gold_last,escort_foe_stage,escort_foe_tick,escort_foe_contacts,escort_foe_hits,escort_foe_flash,escort_flowers,escort_stone;
 static int escort_foe_x,escort_foe_z;
 static Pos escort_safe;
-enum {ESCORT_END=4600,ESCORT_GEMS=3};
-static const short escort_gx[]={0,250,-120},escort_gz[]={2660,3240,3440};
+static unsigned escort_inner,escort_green,escort_stem,escort_lower,escort_upper,escort_newlands;
+enum {ESCORT_END=7050,ESCORT_GEMS=4};
+static const short escort_gx[]={0,250,-120,180},escort_gz[]={2660,3240,3440,5500};
 static int escort_gap(int x,int z){return abs_i(x)<=420&&z>2300&&z<2440;}
 static int escort_height(int x,int z){
  if(z< -250||z>ESCORT_END)return 9999;
@@ -22,17 +24,22 @@ static int escort_height(int x,int z){
  if(z<3290)return abs_i(x)<=560?-185:9999;
  if(z<3750)return abs_i(x)<=420?-185:9999;
  if(z<4310)return abs_i(x)<=470?-185:9999;
- return abs_i(x)<=260?-215:9999;
+ if(z<5050)return abs_i(x)<=260?-215:9999;
+ if(z<5280)return abs_i(x)<=240?-260:9999;
+ if(z<6050)return abs_i(x)<=570?-290:9999;
+ if(z<6220)return abs_i(x)<=280?-220:9999;
+ return abs_i(x)<=510?-290:9999;
 }
 static void escort_reset(void){
  player=(Pos){0,0,0};grounded=1;vy=0;yaw=0;alice_heading=0;alice_motion=0;steps=0;closeup=0;
  jump_age=peak=0;day_slash_timer=day_quake_timer=day_hurt_timer=day_riding=0;day_hp=5;day_damage=day_invuln=0;
  escort_root_seen=escort_pillar_seen=escort_tiers=escort_lands=escort_walls=escort_dialog=escort_dialog_start=escort_seen=escort_active=escort_moves=0;
  escort_npc_x=0;escort_npc_z=1770;escort_safe=player;
- escort_late=escort_voids=escort_gold_mask=escort_gold_flash=escort_gold_last=escort_foe_stage=escort_foe_tick=escort_foe_contacts=escort_foe_hits=escort_foe_flash=escort_flowers=escort_stone=0;escort_foe_x=280;escort_foe_z=2770;
+ escort_late=escort_voids=escort_gold_mask=escort_gold_flash=escort_gold_last=escort_foe_stage=escort_foe_tick=escort_foe_contacts=escort_foe_hits=escort_foe_flash=escort_flowers=escort_stone=0;escort_foe_x=280;escort_foe_z=2770;escort_inner=escort_green=escort_stem=escort_lower=escort_upper=escort_newlands=0;
 }
 static void escort_load(void){
  RECT r={768,256,128,64};dialog_upload(&r,(PackedTexture)PACKED_TEXTURE(escort_atlas_rle));escort_page=getTPage(2,0,768,256);
+ RECT g={896,256,64,64};dialog_upload(&g,(PackedTexture)PACKED_TEXTURE(escort_green_rle));escort_green_page=getTPage(2,0,896,256);
  RECT p={640,168,256,48};dialog_upload(&p,(PackedTexture)PACKED_TEXTURE(escort_dialog_rle));
  day_alice_load();day_combat_load();escort_reset();
 }
@@ -40,7 +47,7 @@ static void escort_encounter(unsigned pressed){
  if(escort_gold_flash)escort_gold_flash--;if(escort_foe_flash)escort_foe_flash--;
  for(int i=0;i<ESCORT_GEMS;i++)if(!(escort_gold_mask&(1u<<i))){
   int dx=player.x-escort_gx[i],dz=player.z-escort_gz[i];
-  if(dx*dx+dz*dz<65*65&&abs_i(player.y+185)<95){escort_gold_mask|=1u<<i;escort_gold_last=i;escort_gold_flash=24;}
+  if(dx*dx+dz*dz<65*65&&abs_i(player.y+(i==3?290:185))<95){escort_gold_mask|=1u<<i;escort_gold_last=i;escort_gold_flash=24;}
  }
  if(!escort_foe_stage&&player.z>=2600){escort_foe_stage=1;escort_foe_tick=0;}
  if(escort_foe_stage==3&&player.z>=3150){escort_foe_stage=4;escort_foe_tick=0;}
@@ -85,13 +92,18 @@ static void escort_step(unsigned keys,unsigned pressed){
  if(!grounded){player.y+=vy;vy+=2;jump_age++;if(-player.y>peak)peak=-player.y;
   h=escort_height(player.x,player.z);
   if(h!=9999&&player.y>=h&&vy>0){player.y=h;vy=0;grounded=1;escort_lands++;g_trace.landings++;
-   if(h==-50)escort_tiers|=1;if(h==-100)escort_tiers|=2;if(h==-150)escort_tiers|=4;if(h==-185)escort_tiers|=8;}
+   if(player.z>=5050)escort_newlands++;if(h==-50)escort_tiers|=1;if(h==-100)escort_tiers|=2;if(h==-150)escort_tiers|=4;if(h==-185)escort_tiers|=8;}
   else if(player.y>escort_safe.y+230){player=escort_safe;grounded=1;vy=0;escort_voids++;}
  }
  if(grounded)escort_safe=player;
  if(player.z>=2440)escort_late=1;
  if(player.z>=3850&&abs_i(player.x)<300)escort_flowers=1;
  if(player.z>=4310&&player.y==-215)escort_stone=1;
+ if(player.z>=4750&&player.z<5050)escort_inner=1;
+ if(player.z>=5280&&player.z<6050&&player.y==-290)escort_green=1;
+ if(player.z>=5820&&player.z<6050&&abs_i(player.x)<300)escort_stem=1;
+ if(player.z>=6050&&player.z<6220&&player.y==-220)escort_lower=1;
+ if(player.z>=6220&&player.y==-290)escort_upper=1;
  escort_encounter(pressed);
  if(player.z>300)escort_root_seen=1;
  if(player.z>750)escort_pillar_seen=1;
@@ -147,7 +159,7 @@ static void escort_trunk(int x,int z,int h,int r){
 }
 static void escort_npc_draw(void){
  if(player.z<1250)return;
- int x=escort_npc_x,z=escort_npc_z,y=-280+mul(10,isin(g_trace.frames*92)),flap=mul(22,isin(g_trace.frames*256));
+ int x=escort_npc_x,z=escort_npc_z,h=escort_height(x,z);if(h==9999)h=player.y;int y=h-95+mul(10,isin(g_trace.frames*92)),flap=mul(22,isin(g_trace.frames*256));
  moon_polyball(x,y,z,20,0xaac7aa,0x53789d);
  for(int side=-1;side<=1;side+=2){
   Pos a={x+side*8,y,z},b={x+side*40,y-13-flap,z+16},c={x+side*83,y-8-flap*2,z+24},d={x+side*94,y+1-flap*2,z+10},e={x+side*77,y+16-flap*2,z-9},f={x+side*45,y+22-flap,z-27};
@@ -186,7 +198,7 @@ static void escort_pink(int x,int z,int h,int r){
 }
 static void escort_late_world(void){
  escort_floor(-560,560,2440,3290,-185,3,1);escort_floor(-420,420,3290,3750,-185,0,2);escort_floor(-470,470,3750,4310,-185,3,2);
- escort_floor(-260,260,4310,ESCORT_END,-215,2,1);
+ escort_floor(-260,260,4310,5050,-215,2,1);
  // Blue stone wall along first clearing; broken relief panels and nearby trees.
  for(int z=2480;z<3280;z+=160){int zz=clamp(z+160,2480,3280);texture_shade=100;
   for(int y=-185;y>-720;y-=180)escort_quad((Pos){560,y,z},(Pos){560,y,zz},(Pos){590,y-180,z},(Pos){590,y-180,zz},2);}
@@ -197,15 +209,69 @@ static void escort_late_world(void){
   box(x,-185,z,7,-185-h-24,7,0xb65a6a);escort_pink(x,z,h,38+(i&1)*7);}
  // Carved blue stone threshold; destination remains future work.
  escort_column(-275,4440,-65,650,95);escort_column(275,4440,-65,650,95);
- for(int i=0;i<ESCORT_GEMS;i++)if(!(escort_gold_mask&(1u<<i)))moon_gem_draw(escort_gx[i],-255,escort_gz[i],24,g_trace.frames*22,0xfff883,0xffd322,0xe6a004);
- if(escort_gold_flash)moon_sparks(escort_gx[escort_gold_last],-255,escort_gz[escort_gold_last],escort_gold_flash);
+ for(int i=0;i<ESCORT_GEMS;i++)if(!(escort_gold_mask&(1u<<i)))moon_gem_draw(escort_gx[i],i==3?-360:-255,escort_gz[i],24,g_trace.frames*22,0xfff883,0xffd322,0xe6a004);
+ if(escort_gold_flash)moon_sparks(escort_gx[escort_gold_last],escort_gold_last==3?-360:-255,escort_gz[escort_gold_last],escort_gold_flash);
  escort_foe_draw();texture_shade=128;
+}
+static unsigned escort_glow(int x,int z){
+ int dx=x+150,dz=z-5520,q=clamp(195-(dx*dx+dz*dz)/1600,0,195);
+ dx=x-35;dz=z-6550;int b=clamp(195-(dx*dx+dz*dz)/1800,0,195);if(b>q)q=b;
+ if(z>=6050&&z<6220)q=q/5;
+ return (clamp(50+q*3/4,0,255)<<16)|(clamp(65+q,0,255)<<8)|clamp(45+q/2,0,255);
+}
+static void escort_glowtri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2){
+ if(depth(a)<104||depth(b)<104||depth(c)<104){texture_tint=escort_glow((a.x+b.x+c.x)/3,(a.z+b.z+c.z)/3);ttri(a,b,c,u0,v0,u1,v1,u2,v2);texture_tint=0;return;}
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ if(next+sizeof(POLY_GT3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_GT3*p=(POLY_GT3*)next;setPolyGT3(p);
+ unsigned ca=escort_glow(a.x,a.z),cb=escort_glow(b.x,b.z),cc=escort_glow(c.x,c.z);
+ setRGB0(p,ca>>16,(ca>>8)&255,ca&255);setRGB1(p,cb>>16,(cb>>8)&255,cb&255);setRGB2(p,cc>>16,(cc>>8)&255,cc&255);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);setUV3(p,u0,v0,u1,v1,u2,v2);p->tpage=tpage;p->clut=0;
+ addPrim(db[active].ot+clamp(z+500,1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
+}
+static void escort_glowfloor(int w,int z0,int z1,int h,int front){
+ uint16_t old=tpage;tpage=escort_green_page;ground_pass=1;
+ for(int z=z0;z<z1;z+=120){int zz=clamp(z+120,z0,z1);
+  for(int x=-w;x<w;x+=120){int xx=clamp(x+120,-w,w);if(!coarse_visible((x+xx)/2,(z+zz)/2,150))continue;
+   Pos a={x,h,z},b={xx,h,z},c={x,h,zz},d={xx,h,zz};
+   escort_glowtri(a,b,c,0,0,63,0,0,63);escort_glowtri(b,d,c,63,0,63,63,0,63);
+  }}
+ ground_pass=0;tpage=escort_page;texture_shade=70;
+ for(int z=z0;z<z1;z+=120){int zz=clamp(z+120,z0,z1);
+  escort_quad((Pos){-w,h,z},(Pos){-w,h,zz},(Pos){-w,h+170,z},(Pos){-w,h+170,zz},1);
+  escort_quad((Pos){w,h,z},(Pos){w,h,zz},(Pos){w,h+170,z},(Pos){w,h+170,zz},1);}
+ if(front)for(int x=-w;x<w;x+=120){int xx=clamp(x+120,-w,w);escort_quad((Pos){x,h,z0},(Pos){xx,h,z0},(Pos){x,h+170,z0},(Pos){xx,h+170,z0},1);}
+ texture_shade=128;tpage=old;
+}
+static void escort_blue_stem(int x,int z,int base){
+ Pos ring[4][6];static const short xo[]={0,-14,32,55},yo[]={0,-135,-275,-420};
+ for(int j=0;j<4;j++)for(int i=0;i<6;i++){int a=i*683,r=j==0?17:j==3?7:10;ring[j][i]=(Pos){x+xo[j]+mul(r,icos(a)),base+yo[j],z+mul(r,isin(a))};}
+ for(int j=0;j<3;j++)for(int i=0;i<6;i++){int k=(i+1)%6;quad(ring[j][i],ring[j][k],ring[j+1][i],ring[j+1][k],i&1?0x4c79c4:0x314d93);}
+}
+static void escort_final_green(void){
+ escort_floor(-240,240,5050,5280,-260,2,1);
+ escort_glowfloor(570,5280,6050,-290,1);
+ escort_glowfloor(280,6050,6220,-220,1);
+ escort_glowfloor(510,6220,ESCORT_END,-290,1);
+ // Blue carved side walls through opening; dark cavity beyond relief.
+ for(int z=4340;z<5050;z+=135){int zz=clamp(z+135,4340,5050);for(int side=-1;side<=1;side+=2){
+  if(abs_i(camera_eye.x)>190&&side*camera_eye.x>0&&z<camera_eye.z+250)continue;
+  for(int y=-215;y>-690;y-=155){texture_shade=65+(y>-400?30:0);escort_quad((Pos){side*260,y,z},(Pos){side*260,y,zz},(Pos){side*285,y-155,z},(Pos){side*285,y-155,zz},2);}
+ }}
+ texture_shade=128;
+ escort_trunk(-680,5440,1200,205);escort_trunk(680,5760,1270,180);escort_trunk(-620,6600,1200,175);escort_trunk(620,6900,1130,190);
+ escort_column(-450,5680,-170,650,95);
+ // Repeated visible pink clusters; local placement only, not a counted original map.
+ for(int k=0;k<2;k++)for(int i=0;i<3;i++){int x=(k?245:-310)+(i-1)*60,z=(k?6600:5630)+(i&1)*38,h=-495-(i%2)*52;
+  box(x,-290,z,7,-290-h-24,7,0xb65a6a);escort_pink(x,z,h,38+(i&1)*7);}
+ escort_blue_stem(205,5900,-290);
+ texture_shade=128;
 }
 static void escort_render(void){
  setRGB0(&db[active].draw,1,4,4);tpage=escort_page;texture_tint=0;
  escort_floor(-560,560,-250,820,0,0,0);
  escort_floor(-230,230,820,1050,-50,2,1);escort_floor(-205,205,1050,1270,-100,2,1);escort_floor(-190,190,1270,1450,-150,2,1);
- escort_floor(-420,420,1450,2300,-185,3,1);if(player.z>=1800)escort_late_world();
+ escort_floor(-420,420,1450,2300,-185,3,1);if(player.z>=1800)escort_late_world();if(player.z>=3700)escort_final_green();
  // Do not let the near side of the arch hide Alice after crossing it.
  if(player.z<620||camera_eye.z>550)escort_root();
  escort_trunk(-645,730,1050,170);escort_trunk(650,930,1200,195);escort_trunk(-620,1800,1200,145);escort_trunk(650,2100,1180,200);

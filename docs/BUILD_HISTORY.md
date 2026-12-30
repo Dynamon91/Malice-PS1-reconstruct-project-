@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.37
+# Malice PS1 — native reconstruction study v0.38
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/13 later clearing, flying forms and pink blooms
+## Milestone: C 6/1/13 carved interior and brighter green terraces
+
+Local blue passage, rising steps, independent native foliage material with vertex lighting, additional gold contact, pink blooms and slender blue stalk, lower path and jump to raised green ground. The observed 4/5 remains unchanged; no inferred nest delivery or reward. 230 controller checks per format; see docs/escort-green-c6113.md.
+
+## Previous work: C 6/1/13 later clearing, flying forms and pink blooms
 
 Local gap jump and provisional recovery, dark blue-walled clearing, three provisional gold contacts, two visible-reaction studies with 5/5 then 4/5, close Bat reaction, three pink blooms and raised blue stone threshold. All seven documented selector codes partially playable; original encounter identity, triggers, nest and reward remain uncertain. 223 controller checks per format; see docs/escort-clearing-c6113.md.
 
