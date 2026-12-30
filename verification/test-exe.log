@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1425408 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:09:45
-End 00:11:45 (sector 870)
+Loaded CD Image: <local workspace> (1462272 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:09:63
+End 00:11:63 (sector 888)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
@@ -264,4 +264,17 @@ PASS C local replay of observed interior return retaining 1/5; skipped unverifie
 PASS C observed 1/5 to 0/5 reaction after return, no invented ending
 PASS C reset restores fiery-area initial state
 PASS C fiery study returns to original A forest
-Lightrec RAM usage: IR 373 KiB, CODE 1797 KiB, MIPS 347 KiB, TOTAL 5223 KiB, avg. IPI 5.176317
+PASS C selector 6/1/13 opens distinct dark foliage area
+PASS C traversable curved turquoise root
+PASS C carved pillar approached, raised step collision
+PASS C first local blue stone tier jump
+PASS C second local blue stone tier jump
+PASS C third local blue stone tier jump
+PASS C upper mossy ledge reached by normal input
+PASS C observed escort caption, input frozen during reading
+PASS C local request acceptance releases normal movement
+PASS C pale winged form flutters near Alice during movement
+PASS C local escort boundary, no invented nest reward or enemy outcome
+PASS C escort study reset restores opening
+PASS C escort study returns to original A forest
+Lightrec RAM usage: IR 389 KiB, CODE 1882 KiB, MIPS 362 KiB, TOTAL 5339 KiB, avg. IPI 5.196757

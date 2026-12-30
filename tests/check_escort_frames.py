@@ -1,0 +1,26 @@
+"""Verify actual 5/5 HUD and escort caption in rendered area 13 frames."""
+from PIL import Image
+import numpy as np
+atlas=np.array(Image.open('build/day-health.png').convert('RGB'))
+def bright(rgb):return (rgb[:,:,0]>100)&(rgb[:,:,1]>100)&(rgb[:,:,2]>110)
+for file in ['escort-entry.ppm','escort-root.ppm','escort-pillar-base.ppm','escort-tier1.ppm','escort-tier2.ppm','escort-tier3.ppm','escort-ledge.ppm','escort-dialog.ppm','escort-accepted.ppm','escort-follow.ppm','escort-limit.ppm']:
+ screen=np.array(Image.open('build/'+file).convert('RGB'))
+ assert screen.shape[:2]==(240,320)
+ actual=bright(screen[11:43,18:82])
+ scores=[]
+ for h in range(6):
+  mask=bright(atlas[h*32:(h+1)*32])
+  scores.append(min(int(np.sum((actual!=np.roll(np.roll(mask,dx,axis=1),dy,axis=0))[:25,30:46])) for dx in range(-2,3) for dy in range(-2,3)))
+ print(file,'best',np.argmin(scores),scores)
+ assert np.argmin(scores)==5
+print('PASS eleven native escort-area HUD captures retain 5/5')
+
+cap=bright(np.asarray(Image.open('build/escort-caption.png').convert('RGB')))
+scr=bright(np.asarray(Image.open('build/escort-dialog.ppm').convert('RGB'))[156:204,25:281])
+# GPU rasterization and RGB555 quantization can move an edge by one pixel.
+from scipy.ndimage import binary_dilation
+precision=(scr&binary_dilation(cap,iterations=1)).sum()/scr.sum()
+recall=(cap&binary_dilation(scr,iterations=1)).sum()/cap.sum()
+print('caption glyphs',int(scr.sum()),'reference',int(cap.sum()),'within one pixel precision/recall',float(precision),float(recall))
+assert scr.sum()>700 and min(precision,recall)>.95
+print('PASS visible native caption matches generated three-line glyph image within one pixel')

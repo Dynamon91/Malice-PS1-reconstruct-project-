@@ -1,0 +1,14 @@
+escort-entry.ppm best 5 [36, 43, 46, 28, 41, 13]
+escort-root.ppm best 5 [36, 43, 46, 28, 41, 13]
+escort-pillar-base.ppm best 5 [36, 43, 46, 28, 41, 13]
+escort-tier1.ppm best 5 [36, 43, 46, 28, 41, 13]
+escort-tier2.ppm best 5 [36, 43, 46, 28, 41, 13]
+escort-tier3.ppm best 5 [36, 43, 46, 28, 41, 13]
+escort-ledge.ppm best 5 [36, 43, 46, 28, 41, 13]
+escort-dialog.ppm best 5 [36, 43, 46, 28, 41, 13]
+escort-accepted.ppm best 5 [36, 43, 46, 28, 41, 13]
+escort-follow.ppm best 5 [36, 43, 46, 28, 41, 13]
+escort-limit.ppm best 5 [36, 43, 46, 28, 41, 13]
+PASS eleven native escort-area HUD captures retain 5/5
+caption glyphs 2643 reference 2588 within one pixel precision/recall 0.993946273174423 0.990340030911901
+PASS visible native caption matches generated three-line glyph image within one pixel
