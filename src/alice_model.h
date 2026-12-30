@@ -7,6 +7,7 @@
 static int alice_heading=0,alice_motion,alice_cs,alice_sn,alice_blink;
 static Pos alice_local(int x,int y,int z){
  int c=alice_cs,s=alice_sn;
+ if(wing_mode&&wing_down){int yy=y;y=-25+x/5;x=-yy;}else if(wing_mode&&wing_crouch)y=y*3/4;
  if(forest_mode){x=x*5/4;y=y*5/4;z=z*5/4;}
  return (Pos){player.x+mul(c,x)+mul(s,z),player.y+y,player.z-mul(s,x)+mul(c,z)};
 }
@@ -14,7 +15,7 @@ static unsigned tint(unsigned rgb,int light){
  return ((((rgb>>16)&255)*light/256)<<16)|((((rgb>>8)&255)*light/256)<<8)|((rgb&255)*light/256);
 }
 static void a_tri(Pos a,Pos b,Pos c,unsigned rgb){
- if((day_mode||moon_mode)&&day_hurt_timer&&(day_hurt_timer&4))rgb=((128+((rgb>>16)&255)/2)<<16)|((((rgb>>8)&255)/5)<<8)|((rgb&255)/5);
+ if((day_mode||moon_mode||wing_mode)&&day_hurt_timer&&(day_hurt_timer&4))rgb=((128+((rgb>>16)&255)/2)<<16)|((((rgb>>8)&255)/5)<<8)|((rgb&255)/5);
  tri(alice_local(a.x,a.y,a.z),alice_local(b.x,b.y,b.z),alice_local(c.x,c.y,c.z),rgb);
 }
 static void a_quad(Pos a,Pos b,Pos c,Pos d,unsigned rgb){a_tri(a,b,c,rgb);a_tri(b,d,c,rgb);}

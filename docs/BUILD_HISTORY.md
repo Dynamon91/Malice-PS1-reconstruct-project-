@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.28
+# Malice PS1 — native reconstruction study v0.29
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/15 gold shapes, suspended object and terminal fade
+## Milestone: C 6/1/1 tethered forest tutorial and first local run
+
+Six native tutorial pages, separate woodland scene, red wing-like appendages, luminous orb and thin tether, provisional advance and steering, crouch-delay jump, contact/health and double-Cross recovery. The original map, object identity and exact physics remain unknown. 147 controller checks per format; see docs/wing-forest-c611.md.
+
+## Previous work: C 6/1/15 gold shapes, suspended object and terminal fade
 
 Independent local chamber with twisted green pillars, mottled floor, gold shape contact flashes (eight estimated local placements), magenta/gold suspended shape and animated luminous streak. Observed 4/5 to 0/5 and blackout reproduced with provisional trigger, no invented next map or score. 134 controller checks per format; see docs/moon-final-chamber-c615.md.
 

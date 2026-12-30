@@ -17,29 +17,29 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1241088 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:08:30
-End 00:10:30 (sector 780)
+Loaded CD Image: <local workspace> (1343488 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:09:05
+End 00:11:05 (sector 830)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
 HLE BIOS initialized.
 note: running with HLE BIOS, expect compatibility problems
 ----------------------------------------------------------
-PASS boot after 31 emu frames, trace 10 initial 0,0,0 polys503 video 320x240
+PASS boot after 31 emu frames, trace 10 initial 0,0,0 polys501 video 320x240
 PASS V2 native title route traverses pillar, bridge, ramp, orb and beam
 PASS V2 24-second title phase and blinking upper demo label
 PASS V2 attract loops to New Game with no packet overflow
 PASS C selector shows 6 observed subcontinent values, 4 type/level examples, 16 area values
 PASS C title attract, selector row and observed code, unavailable guard, Continue preview
-move z 240 -> 680 pad=0 frames 2991 polys 459
+move z 240 -> 680 pad=0 frames 2907 polys 456
 jump y -130 jumps 1 vy -2
-PASS jump/landing and orbit yaw 960, frames 3071, overflow 0
+PASS jump/landing and orbit yaw 960, frames 2987, overflow 0
 PASS obstacle collision x 319 z 790 blocked 25 ticks
 PASS 600 emulated VBlanks, game ticks 300 max polygons 755, packet overflow 0
 PASS zoom and 3 model angles, yaw 2048
 PASS held-out camera view at player x187 z226
-PASS forest close-trunk approach and turn, x374 z292 clip events14354 polys440 overflow0
+PASS forest close-trunk approach and turn, x374 z292 clip events13499 polys439 overflow0
 PASS forest stability 600 VBlanks, updates 200 max polygons1070 overflow0
 warning approach x1001 z1106 flag1
 PASS striped barrier collision and warning at x1001 z1326
@@ -47,7 +47,7 @@ PASS B double jump: quick tap peak 282, late tap peak 202
 PASS B L1 camera behind heading 1024
 PASS B R2 modifier: square/circle orbit, X distance, triangle lookaround
 PASS B square kick pose (no mushroom enemy yet)
-PASS B normal face blink frame 4598
+PASS B normal face blink frame 4483
 PASS B mode returns to separate A controls
 PASS A sandbox returns to C UI preview
 PASS C selector 6/1/2 loads partial cat forest
@@ -93,7 +93,7 @@ PASS C daylight gem and tree collision
 day cap x781 z611 y-68 landings1
 PASS C jump onto red cap from shore
 PASS C ride invitation and input lock on cap
-PASS C daylight 600 VBlanks updates 200 max polygons 1115 overflow 0
+PASS C daylight 600 VBlanks updates 150 max polygons 1115 overflow 0
 PASS C boosted cap jump catches flying creature
 PASS C attached flight toward islands under normal input
 PASS C release above first island
@@ -198,4 +198,17 @@ PASS C observed 4/5 to 0/5 terminal contact reaction
 PASS C local ending fades to black, no invented next area
 PASS C local reset restarts eclipse
 PASS C return from corridor restores previous study
-Lightrec RAM usage: IR 278 KiB, CODE 1382 KiB, MIPS 269 KiB, TOTAL 4635 KiB, avg. IPI 5.137223
+PASS C selector 6/1/1 opens distinct forest tutorial
+PASS C tutorial freezes steering; native caption one
+PASS C all six observed instruction pages
+PASS C tutorial releases to advancing tethered forest run
+PASS C Cross starts grounded crouch delay before leap
+PASS C delayed leap animation
+PASS C timed jump clears first provisional creature obstacle
+PASS C normal horizontal steering during automatic advance
+PASS C collision knocks rider over with one visible health loss
+PASS C double tap Cross recovers upright; single tap does not
+PASS C local run reaches bounded endpoint with lateral avoidance
+PASS C forest run reset restores tutorial
+PASS C wing study returns to original A forest mode
+Lightrec RAM usage: IR 297 KiB, CODE 1451 KiB, MIPS 281 KiB, TOTAL 4735 KiB, avg. IPI 5.148063
