@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.27
+# Malice PS1 — native reconstruction study v0.28
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/15 moss-covered ruins and broken passage
+## Milestone: C 6/1/15 gold shapes, suspended object and terminal fade
+
+Independent local chamber with twisted green pillars, mottled floor, gold shape contact flashes (eight estimated local placements), magenta/gold suspended shape and animated luminous streak. Observed 4/5 to 0/5 and blackout reproduced with provisional trigger, no invented next map or score. 134 controller checks per format; see docs/moon-final-chamber-c615.md.
+
+## Previous work: C 6/1/15 moss-covered ruins and broken passage
 
 Independent native moss and timber materials, raised ledges with two estimated jumps, carved green pillars, animated torch flames, provisional void recovery and return to a stone corridor. The recorded layout and exact original jump rules remain uncertain. 125 controller checks per format; see docs/moon-ruins-c615.md.
 

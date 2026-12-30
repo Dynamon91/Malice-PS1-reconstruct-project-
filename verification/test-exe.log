@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1224704 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:08:22
-End 00:10:22 (sector 772)
+Loaded CD Image: <local workspace> (1241088 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:08:30
+End 00:10:30 (sector 780)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
@@ -32,7 +32,7 @@ PASS V2 24-second title phase and blinking upper demo label
 PASS V2 attract loops to New Game with no packet overflow
 PASS C selector shows 6 observed subcontinent values, 4 type/level examples, 16 area values
 PASS C title attract, selector row and observed code, unavailable guard, Continue preview
-move z 240 -> 680 pad=0 frames 2991 polys 460
+move z 240 -> 680 pad=0 frames 2991 polys 459
 jump y -130 jumps 1 vy -2
 PASS jump/landing and orbit yaw 960, frames 3071, overflow 0
 PASS obstacle collision x 319 z 790 blocked 25 ticks
@@ -186,7 +186,16 @@ PASS C platform brink blocks grounded walk into gap
 PASS C provisional void recovery retains health and last solid position
 PASS C first gap jump lands on raised mossy platform
 PASS C second gap jump lands on higher platform
-PASS C return to stone corridor and bounded endpoint
+PASS C return to stone corridor and previous wall boundary
+PASS C three corridor gold objects and no inferred HUD reward
+PASS C distinct chamber and first local gold object
+PASS C central carved pillar blocks movement
+PASS C suspended magenta-gold object approached with no invented effect
+PASS C jump beside suspended object preserves object and HP
+PASS C eight independently placed local gold shapes uniquely encountered
+PASS C animated luminous sweep without imposed damage before local contact
+PASS C observed 4/5 to 0/5 terminal contact reaction
+PASS C local ending fades to black, no invented next area
 PASS C local reset restarts eclipse
 PASS C return from corridor restores previous study
-Lightrec RAM usage: IR 266 KiB, CODE 1332 KiB, MIPS 259 KiB, TOTAL 4563 KiB, avg. IPI 5.139804
+Lightrec RAM usage: IR 278 KiB, CODE 1382 KiB, MIPS 269 KiB, TOTAL 4635 KiB, avg. IPI 5.137223

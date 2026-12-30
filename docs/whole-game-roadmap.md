@@ -8,7 +8,7 @@ Give credit to the original Argonaut PS1 team. Only the available recorded
 excerpts can be used to establish factual fidelity. No original ROM/source.
 
 ## Primary later PS1 source C documented areas (build number unverified)
-| Area (6/Level1) | Observed location | Status, v0.27 |
+| Area (6/Level1) | Observed location | Status, v0.28 |
 |---|---|---|
 | 1 | Forest, winged creature, orb | C footage catalogued; A/B local study exists, not this exact C area |
 | 2 | Cat woods, witch, nest, lily pond | Partial playable native recreation; refined cat rig; exact physics, full route, ingredients, creatures and visuals pending |
@@ -16,7 +16,7 @@ excerpts can be used to establish factual fidelity. No original ROM/source.
 | 7 | Sandy clearing, ramps, purple protuberances | Documented; pending |
 | 9 | Fiery interior | Documented; pending |
 | 13 | Dark forest, pillars, escort | Documented; pending |
-| 15 | Moonlike introduction and corridors | Partial playable native recreation; eclipse, first stone passage, illuminated chamber, provisional luminous hazard with 5/5→4/5, dark extension and gold-object flare, mossy ledges with two provisional jump gaps, torch-lit ruins and return to masonry corridor; later gold/purple objects and remaining maze, exact geometry and enemy/object semantics pending |
+| 15 | Moonlike introduction and corridors | Partial playable native recreation; eclipse, first stone passage, illuminated chamber, provisional luminous hazard with 5/5→4/5, dark extension and gold-object flare, mossy ledges with two provisional jump gaps, torch-lit ruins and return to masonry corridor; gold/purple object chamber, observed 4/5 to 0/5 and fade; exact map, geometry and enemy/object semantics pending |
 Other selectors without confirmed footage remain unverified. Seven area
 codes are not proof of total game size. No percentage of the whole game can
 honestly be measured from these files.
