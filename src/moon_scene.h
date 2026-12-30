@@ -3,30 +3,50 @@
  * V1 N corroborates celestial motif only; its outdoor level is not used.
  */
 #include "moon_textures.h"
-static uint16_t moon_page;
+#include "moon_platform_textures.h"
+static uint16_t moon_page,moon_platform_page;
+static unsigned moon_platform_mask,moon_platform_lands,moon_void_returns,moon_later_seen;
+static Pos moon_safe;
 static unsigned moon_epoch,moon_tick,moon_phase,moon_reached,moon_walls,moon_lands;
 static unsigned moon_orb_state,moon_orb_tick,moon_orb_hits,moon_flash,moon_gold_seen,moon_gold_flash,moon_side_seen;
 static int moon_orb_x,moon_orb_z;
 enum {MOON_ORB_X=-1370,MOON_ORB_Z=825,MOON_GOLD_X=-1260,MOON_GOLD_Z=1570};
-enum {MOON_GROUND=0,MOON_END=1320};
+enum {MOON_GROUND=0,MOON_END=1320,MOON_VOID=9999};
 static void moon_reset(void){
  player=(Pos){0,0,0};grounded=1;vy=0;yaw=0;alice_heading=0;alice_motion=0;steps=0;closeup=0;moon_zone=0;
  jump_age=peak=0;day_slash_timer=day_quake_timer=day_hurt_timer=day_riding=0;day_hp=5;
  day_damage=day_invuln=0;
  moon_orb_state=moon_orb_tick=moon_orb_hits=moon_flash=moon_gold_seen=moon_gold_flash=moon_side_seen=0;
  moon_orb_x=MOON_ORB_X;moon_orb_z=MOON_ORB_Z;
+ moon_safe=player;moon_platform_mask=moon_platform_lands=moon_void_returns=moon_later_seen=0;
  moon_epoch=(unsigned)VSync(-1);moon_tick=0;moon_phase=1;moon_reached=moon_walls=moon_lands=0;
 }
 static void moon_load(void){
  RECT r={640,256,128,192};DrawSync(0);LoadImage(&r,(const uint32_t*)moon_atlas_tex);DrawSync(0);
- moon_page=getTPage(2,0,640,256);day_alice_load();day_combat_load();moon_reset();
+ moon_page=getTPage(2,0,640,256);RECT p={768,256,128,64};LoadImage(&p,(const uint32_t*)moon_platform_tex);DrawSync(0);moon_platform_page=getTPage(2,0,768,256);day_alice_load();day_combat_load();moon_reset();
 }
-static int moon_walkable(int x,int z){
+static int moon_old_floor(int x,int z){
  return (x>=-190&&x<=190&&z>=-340&&z<=900)||
         (x>=-1070&&x<=-190&&z>=535&&z<=900)||
         (x>=-1420&&x<=-1070&&z>=415&&z<=1025)||
         (x>=-1400&&x<=-1160&&z>=1025&&z<=2070)||
         (x>=-1420&&x<=-1140&&z>=2070&&z<=2370);
+}
+static int moon_platform_at(int x,int z){
+ if(z>=2100&&z<=2370){
+  if(x>=-1140&&x<=-650)return 1;
+  if(x>=-500&&x<=-70)return 2;
+  if(x>=60&&x<=430)return 3;
+ }
+ if(x>=430&&x<=970&&z>=2150&&z<=2370)return 4;
+ return 0;
+}
+static int moon_height_at(int x,int z){
+ int p=moon_platform_at(x,z);if(p)return p==1?0:p==2?-35:-55;
+ return moon_old_floor(x,z)?0:MOON_VOID;
+}
+static int moon_gap(int x,int z){
+ return z>=2100&&z<=2370&&((x>-650&&x<-500)||(x>-70&&x<60));
 }
 static void moon_encounter_step(void){
  if(day_hurt_timer)day_hurt_timer--;if(day_invuln)day_invuln--;
@@ -71,16 +91,24 @@ static void moon_step(unsigned keys,unsigned pressed){
  if(keys&PAD_L1)yaw=(yaw-32)&4095;if(keys&PAD_R1)yaw=(yaw+32)&4095;
  int dx=!!(keys&PAD_RIGHT)-!!(keys&PAD_LEFT),dz=!!(keys&PAD_UP)-!!(keys&PAD_DOWN);
  int nx=player.x+mul(icos(yaw),dx*10)+mul(isin(yaw),dz*10),nz=player.z-mul(isin(yaw),dx*10)+mul(icos(yaw),dz*10);
- if(moon_walkable(nx,nz)){player.x=nx;player.z=nz;}
+ int nh=moon_height_at(nx,nz);
+ if((nh!=MOON_VOID&&(!grounded||abs_i(nh-player.y)<=22))||(!grounded&&moon_gap(nx,nz))){player.x=nx;player.z=nz;if(grounded)player.y=nh;}
  else if(dx||dz){moon_walls++;g_trace.collisions++;}
  alice_motion=!!(dx||dz);if(alice_motion){steps++;int a=dz>0?(dx>0?512:dx<0?3584:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(a+yaw)&4095;}
  if(!moon_zone&&player.x<-240){moon_zone=1;yaw=3072;}
- if(moon_zone&&player.x>-190){moon_zone=0;yaw=0;}
- if(player.z>1080&&player.x<-1120){if(moon_zone!=3)yaw=0;moon_zone=3;}
+ if(moon_zone&&moon_zone<4&&player.x>-190){moon_zone=0;yaw=0;}
+ if(player.x>-1080&&player.z>=2090&&player.z<=2390){if(moon_zone!=4)yaw=1024;moon_zone=4;}
+ else if(player.z>1080&&player.x<-1120){if(moon_zone!=3)yaw=0;moon_zone=3;}
  else if(player.x<-1120){moon_reached=1;if(moon_zone==3)yaw=3072;moon_zone=2;}
  else if(moon_zone==2)moon_zone=1;
  if((pressed&PAD_CROSS)&&grounded){grounded=0;vy=-19;jump_age=0;g_trace.jumps++;}
- if(!grounded){player.y+=vy;vy+=2;jump_age++;if(-player.y>peak)peak=-player.y;if(player.y>=0&&vy>0){player.y=0;vy=0;grounded=1;moon_lands++;g_trace.landings++;}}
+ if(!grounded){
+  player.y+=vy;vy+=2;jump_age++;if(-player.y>peak)peak=-player.y;
+  int h=moon_height_at(player.x,player.z);
+  if(h!=MOON_VOID&&player.y>=h&&vy>0){player.y=h;vy=0;grounded=1;moon_lands++;g_trace.landings++;if(moon_platform_at(player.x,player.z)>=2)moon_platform_lands++;}
+  else if(player.y>260){player=moon_safe;vy=0;grounded=1;moon_void_returns++;} // local safety, original failure behavior unknown
+ }
+ if(grounded){int p=moon_platform_at(player.x,player.z);if(p)moon_platform_mask|=1u<<(p-1);if(p==4)moon_later_seen=1;moon_safe=player;}
  moon_encounter_step();
 }
 static void moon_sprite(int x,int y,int w,int h,int u,int v,int r,int g,int b,int z){
@@ -118,10 +146,10 @@ static void moon_celestial(void){
  day_health_hud();
 }
 static unsigned moon_lighting(int x,int z){
- static const short lx[]={0,-280,-1300,-1270},lz[]={30,750,740,2270};
- static const unsigned cols[]={0xd9d05d,0x68bf75,0xffd96a,0x86e576};
+ static const short lx[]={0,-280,-1300,-1270,705},lz[]={30,750,740,2270,2240};
+ static const unsigned cols[]={0xd9d05d,0x68bf75,0xffd96a,0x86e576,0x4a9d48};
  int cr=19,cg=36,cb=28;
- for(int i=0;i<4;i++){
+ for(int i=0;i<5;i++){
   int dist=abs_i(x-lx[i])+abs_i(z-lz[i]);
   int v=clamp(550-dist,0,550);
   unsigned q=cols[i];int r=19+((q>>16)&255)*v/550,g=36+((q>>8)&255)*v/550,b=28+(q&255)*v/550;
@@ -129,28 +157,30 @@ static unsigned moon_lighting(int x,int z){
  }
  return (clamp(cr,0,255)<<16)|(clamp(cg,0,255)<<8)|clamp(cb,0,255);
 }
-static void moon_floor(int x0,int z0,int x1,int z1){
+static void moon_floor_y(int x0,int z0,int x1,int z1,int h){
  ground_pass=1;
  for(int z=z0;z<z1;z+=160)for(int x=x0;x<x1;x+=160){
   int xx=clamp(x+160,x0,x1),zz=clamp(z+160,z0,z1);
   if(!coarse_visible((x+xx)/2,(z+zz)/2,130))continue;
   texture_tint=moon_lighting((x+xx)/2,(z+zz)/2);
-  f_texquad((Pos){x,0,z},(Pos){xx,0,z},(Pos){x,0,zz},(Pos){xx,0,zz},0,64,63,127);
+  f_texquad((Pos){x,h,z},(Pos){xx,h,z},(Pos){x,h,zz},(Pos){xx,h,zz},0,64,63,127);
  }
  ground_pass=0;
 }
-static void moon_wall(int x0,int z0,int x1,int z1){
+static void moon_floor(int x0,int z0,int x1,int z1){moon_floor_y(x0,z0,x1,z1,0);}
+static void moon_wall_y(int x0,int z0,int x1,int z1,int h){
  int len=abs_i(x1-x0)+abs_i(z1-z0);if(!len)return;
  for(int k=0;k<len;k+=160){
   int b=clamp(k+160,0,len),x=x0+(x1-x0)*k/len,z=z0+(z1-z0)*k/len,xx=x0+(x1-x0)*b/len,zz=z0+(z1-z0)*b/len;
   if(!coarse_visible((x+xx)/2,(z+zz)/2,200))continue;
   texture_tint=moon_lighting((x+xx)/2,(z+zz)/2);
-  f_texquad((Pos){x,-104,z},(Pos){xx,-104,zz},(Pos){x,0,z},(Pos){xx,0,zz},64,0,127,63);
-  f_texquad((Pos){x,-385,z},(Pos){xx,-385,zz},(Pos){x,-104,z},(Pos){xx,-104,zz},0,0,63,63);
+  f_texquad((Pos){x,h-104,z},(Pos){xx,h-104,zz},(Pos){x,h,z},(Pos){xx,h,zz},64,0,127,63);
+  f_texquad((Pos){x,h-385,z},(Pos){xx,h-385,zz},(Pos){x,h-104,z},(Pos){xx,h-104,zz},0,0,63,63);
   // A thin carved band bead, slightly inset from the wall face.
-  quad((Pos){x,-108,z},(Pos){xx,-108,zz},(Pos){x,-115,z},(Pos){xx,-115,zz},tint(texture_tint,150));
+  quad((Pos){x,h-108,z},(Pos){xx,h-108,zz},(Pos){x,h-115,z},(Pos){xx,h-115,zz},tint(texture_tint,150));
  }
 }
+static void moon_wall(int x0,int z0,int x1,int z1){moon_wall_y(x0,z0,x1,z1,0);}
 static void moon_chain(void){
  // Alternating metal link rings suspended near the illuminated bend.
  for(int i=0;i<7;i++){
@@ -211,22 +241,81 @@ static void moon_encounter_draw(void){
  if(!moon_gold_seen&&coarse_visible(MOON_GOLD_X,MOON_GOLD_Z,170))moon_polyball(MOON_GOLD_X,-85+mul(8,isin(g_trace.frames*120)),MOON_GOLD_Z,18,0xffda28,0xffee8a);
  if(moon_gold_flash)moon_sparks(MOON_GOLD_X,-85,MOON_GOLD_Z,moon_gold_flash);
 }
+static void moon_ruin_torch(int x,int h,int z){
+ box(x,h,z,22,32,22,0x3c5640);box(x,h-32,z,15,20,15,0x55482c);
+ int f=mul(8,isin(g_trace.frames*220+x)),q=mul(10,icos(g_trace.frames*173+z));
+ for(int i=0;i<5;i++){
+  int a=i*819;int dx=mul(15,icos(a)),dz=mul(15,isin(a));
+  Pos b={x+dx,h-50,z+dz},c={x+mul(18,icos(a+1024)),h-66,z+mul(18,isin(a+1024))},t={x+f+dx/3,h-137-q-i*3,z+dz/3};
+  tri(b,c,t,i&1?0xf9a021:0xffe26b);
+  tri((Pos){x+dx/2,h-57,z+dz/2},(Pos){x-dx/2,h-63,z-dz/2},(Pos){x+f,h-106-q,z},0xffffbb);
+ }
+}
+static void moon_ruin_platform(int x0,int x1,int h){
+ const int z0=2070,z1=2410;
+ uint16_t old=tpage;tpage=moon_platform_page;
+ for(int x=x0;x<x1;x+=120)for(int z=z0;z<z1;z+=120){
+  int xx=clamp(x+120,x0,x1),zz=clamp(z+120,z0,z1);
+  if(!coarse_visible((x+xx)/2,(z+zz)/2,155))continue;
+  texture_tint=0x78966d;ground_pass=1;
+  f_texquad((Pos){x,h,z},(Pos){xx,h,z},(Pos){x,h,zz},(Pos){xx,h,zz},0,0,63,63);
+  ground_pass=0;
+ }
+ texture_tint=0x605641;for(int z=z0;z<z1;z+=110){
+  int zz=clamp(z+110,z0,z1);
+  f_texquad((Pos){x0,h,z},(Pos){x0,h,zz},(Pos){x0,h+155,z},(Pos){x0,h+155,zz},64,0,127,63);
+  f_texquad((Pos){x1,h,z},(Pos){x1,h,zz},(Pos){x1,h+155,z},(Pos){x1,h+155,zz},64,0,127,63);
+ }
+ for(int x=x0;x<x1;x+=120){
+  int xx=clamp(x+120,x0,x1);
+  f_texquad((Pos){x,h,z1},(Pos){xx,h,z1},(Pos){x,h+155,z1},(Pos){xx,h+155,z1},64,0,127,63);
+  f_texquad((Pos){x,h,z0},(Pos){xx,h,z0},(Pos){x,h+155,z0},(Pos){xx,h+155,z0},64,0,127,63);
+ }
+ texture_tint=0;tpage=old;
+ // Timber braces are modeled on the side faces, not a flat copied image.
+ for(int x=x0;x+130<x1;x+=170){
+  int xx=x+130;quad((Pos){x,h+133,z0-1},(Pos){x+17,h+143,z0-1},(Pos){xx-15,h+5,z0-1},(Pos){xx,h+15,z0-1},0x392b1d);
+  quad((Pos){x,h+133,z1+1},(Pos){x+17,h+143,z1+1},(Pos){xx-15,h+5,z1+1},(Pos){xx,h+15,z1+1},0x392b1d);
+ }
+}
+static void moon_ruin_pillar(int x,int h,int z){
+ box(x,h,z,45,52,45,0x3a5741);
+ box(x,h-52,z,30,185,30,0x31543b);
+ box(x,h-237,z,38,26,38,0x476d50);
+ // spiral lower relief on independent native textured quad.
+ uint16_t old=tpage;tpage=moon_page;texture_tint=0x567d64;
+ f_texquad((Pos){x-44,h-50,z-46},(Pos){x+44,h-50,z-46},(Pos){x-44,h,z-46},(Pos){x+44,h,z-46},64,0,127,63);
+ tpage=old;texture_tint=0;
+}
+static void moon_ruin_route(void){
+ if(player.z<1470)return;
+ moon_ruin_platform(-1110,-650,0);moon_ruin_platform(-500,-70,-35);moon_ruin_platform(60,430,-55);
+ uint16_t old=tpage;tpage=moon_page;
+ moon_floor_y(430,2110,1020,2410,-55);
+ moon_wall_y(430,2110,1020,2110,-55);moon_wall_y(430,2410,1020,2410,-55);moon_wall_y(1020,2110,1020,2410,-55);
+ texture_tint=0;tpage=old;
+ moon_ruin_pillar(-930,0,2435);moon_ruin_pillar(-270,-35,2435);moon_ruin_pillar(205,-55,2045);
+ moon_ruin_torch(-715,0,2090);moon_ruin_torch(-450,-35,2390);moon_ruin_torch(-115,-35,2090);moon_ruin_torch(340,-55,2390);moon_relief(999,2240,1,0);
+ // Timber rail glimpses are decorative at the extreme margins.
+ box(-275,-72,2396,190,12,10,0x5c4027);box(245,-94,2084,160,12,10,0x5c4027);
+}
 static void moon_corridor(void){
  uint16_t old=tpage;tpage=moon_page;cull_back=0;
  moon_floor(-240,-600,240,960);moon_floor(-1120,480,-240,960);moon_floor(-1480,360,-1120,1080);moon_floor(-1450,1080,-1110,2420);
  moon_wall(240,-600,240,960);moon_wall(-240,-600,-240,480);moon_wall(-240,-600,240,-600);
  moon_wall(-1120,960,240,960);moon_wall(-1120,480,-240,480);
  moon_wall(-1480,360,-1120,360);moon_wall(-1480,1080,-1450,1080);moon_wall(-1110,1080,-1120,1080);moon_wall(-1480,360,-1480,1080);
- moon_wall(-1450,1080,-1450,2420);moon_wall(-1110,1080,-1110,2420);moon_wall(-1450,2420,-1110,2420);
+ moon_wall(-1450,1080,-1450,2070);if(moon_zone!=4){moon_wall(-1450,2070,-1450,2420);moon_wall(-1450,2420,-1110,2420);}moon_wall(-1110,1080,-1110,2070);
  moon_wall(-1120,360,-1120,480);moon_wall(-1120,960,-1120,1080);
  // Chamber ceiling closes the room above the wall relief, like C.
  if(moon_zone>=2){texture_tint=0x5c6329;for(int x=-1480;x<-1120;x+=180)for(int z=360;z<1080;z+=180)
  f_texquad((Pos){x,-385,z},(Pos){x+180,-385,z},(Pos){x,-385,z+180},(Pos){x+180,-385,z+180},0,64,63,127);}
  texture_tint=0;tpage=old;moon_chain();
- moon_relief(-1465,700,0,0);moon_relief(-1280,2405,1,1);moon_encounter_draw();
+ moon_relief(-1465,700,0,0);moon_relief(-1280,2405,1,1);moon_encounter_draw();moon_ruin_route();
  moon_sconce(214,60,0);moon_sconce(-290,938,1);moon_sconce(-1430,740,0);
- // Dark grounding shadow, independent mesh; not original scene data.
- for(int i=0;i<8;i++){int a=i*512,b=(i+1)*512;tri((Pos){player.x,-2,player.z},(Pos){player.x+mul(30,icos(a)),-2,player.z+mul(25,isin(a))},(Pos){player.x+mul(30,icos(b)),-2,player.z+mul(25,isin(b))},0x101911);}
+ // Dark grounding shadow, only above a solid landing surface.
+ int sh=moon_height_at(player.x,player.z);
+ if(sh!=MOON_VOID)for(int i=0;i<8;i++){int a=i*512,b=(i+1)*512;tri((Pos){player.x,sh-2,player.z},(Pos){player.x+mul(30,icos(a)),sh-2,player.z+mul(25,isin(a))},(Pos){player.x+mul(30,icos(b)),sh-2,player.z+mul(25,isin(b))},0x101911);}
  alice_draw();day_health_hud();
 }
 static void moon_render(void){setRGB0(&db[active].draw,0,0,0);if(moon_phase)moon_celestial();else moon_corridor();}

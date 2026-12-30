@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1204224 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:08:12
-End 00:10:12 (sector 762)
+Loaded CD Image: <local workspace> (1224704 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:08:22
+End 00:10:22 (sector 772)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
@@ -180,7 +180,13 @@ PASS C local corridor jump and landing
 PASS C chamber far wall collision
 PASS C darker continuation reachable from chamber
 PASS C gold object contact produces flash without invented HUD reward
-PASS C green relief corridor bounded without invented further map
+PASS C green relief corridor end and existing health retained
+PASS C lateral exit to mossy platforms
+PASS C platform brink blocks grounded walk into gap
+PASS C provisional void recovery retains health and last solid position
+PASS C first gap jump lands on raised mossy platform
+PASS C second gap jump lands on higher platform
+PASS C return to stone corridor and bounded endpoint
 PASS C local reset restarts eclipse
 PASS C return from corridor restores previous study
-Lightrec RAM usage: IR 265 KiB, CODE 1306 KiB, MIPS 254 KiB, TOTAL 4531 KiB, avg. IPI 5.127330
+Lightrec RAM usage: IR 266 KiB, CODE 1332 KiB, MIPS 259 KiB, TOTAL 4563 KiB, avg. IPI 5.139804
