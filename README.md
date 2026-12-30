@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.25`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.26`
 
 [Download the current test build](#downloads) · [Project status](#project-status) · [Build from source](#build-from-source) · [Historical references](#historical-references)
 
@@ -24,12 +24,12 @@ This preservation-oriented recreation studies surviving footage and still images
 
 | Build | File |
 |---|---|
-| v0.25 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.25/malice-calibration.exe) |
-| v0.25 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.25/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.25/malice-calibration.cue) |
+| v0.26 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.26/malice-calibration.exe) |
+| v0.26 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.26/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.26/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.25/SHA256SUMS).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.26/SHA256SUMS).
 
-**Validation:** 114 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. No physical PS1 hardware validation yet. [Previous v0.24 snapshot](downloads/v0.24/) · [v0.23 snapshot](downloads/v0.23/) · [v0.22 snapshot](downloads/v0.22/) · [v0.21 rollback](downloads/v0.21/). See the [EXE](verification/test-exe.log) and [CUE](verification/test-cue.log) test logs. The [health glyph checks](verification/test-health-glyphs.log) verify three rendered states.
+**Validation:** 119 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. No physical PS1 hardware validation yet. [Previous v0.25 snapshot](downloads/v0.25/) · [v0.24 snapshot](downloads/v0.24/) · [v0.23 snapshot](downloads/v0.23/) · [v0.22 snapshot](downloads/v0.22/) · [v0.21 rollback](downloads/v0.21/). See the [EXE](verification/test-exe.log) and [CUE](verification/test-cue.log) test logs. The [health glyph checks](verification/test-health-glyphs.log) verify three rendered states; [moon chamber health checks](verification/test-moon-health.log) verify five further captures.
 
 ## Project status
 
@@ -43,7 +43,7 @@ Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulat
 | 6 / 1 / 13 | Dark forest, pillars, escort | Documented; pending |
 | 6 / 1 / 15 | Eclipse and stone corridors | Partial playable native recreation |
 
-Three of seven **documented** area codes are partially playable. This is not a percentage of the original full game. The current build includes a native title/selector, an A/B forest study, cat exploration and witch cutaway, riddle intro, tutorial, floating islands, a skull/grass route, three cap platforms, seven local keys through tall nest creatures and the orange octagonal entrance. The v0.23 model refinement added a sculpted normal-form head, articulated hair, refined clothing and a hand-attached wooden Bat with metal collar. The v0.24 local meadow opponent has estimated attacks, damage feedback, dynamic HP gauge and defeat fragments; original combat timing is still unknown. The next destination is unknown. The v0.25 milestone adds a separate native eclipse cutaway followed by the green/gold tiled corridor, carved relief, turn, chain and first chamber in 6/1/15. The next encounter, exact geometry and illumination remain pending.
+Three of seven **documented** area codes are partially playable. This is not a percentage of the original full game. The current build includes a native title/selector, an A/B forest study, cat exploration and witch cutaway, riddle intro, tutorial, floating islands, a skull/grass route, three cap platforms, seven local keys through tall nest creatures and the orange octagonal entrance. The v0.23 model refinement added a sculpted normal-form head, articulated hair, refined clothing and a hand-attached wooden Bat with metal collar. The v0.24 local meadow opponent has estimated attacks, damage feedback, dynamic HP gauge and defeat fragments; original combat timing is still unknown. The next destination is unknown. The v0.25 milestone adds a separate native eclipse cutaway followed by the green/gold tiled corridor, carved relief, turn, chain and first chamber in 6/1/15. The v0.26 adds golden/green wall reliefs, a luminous moving hazard and local 5/5 to 4/5 health reaction, a dark passage and a gold object with a flash. The original object identity, map connections, exact geometry and illumination remain uncertain.
 
 The [roadmap](docs/whole-game-roadmap.md) distinguishes confirmed observations, tentative hypotheses and pending work. [Full development history](docs/BUILD_HISTORY.md) contains detailed controls and milestone notes.
 
@@ -62,7 +62,7 @@ These are reconstruction controls; exact original input bindings are not establi
 
 ## Build from source
 
-The current native binary is built using [PSn00bSDK v0.25](https://github.com/Lameguy64/PSn00bSDK/releases/tag/v0.25), with MIPS GCC 12.3, `elf2x` and `mkpsxiso`.
+The current native binary is built using [PSn00bSDK v0.24](https://github.com/Lameguy64/PSn00bSDK/releases/tag/v0.24), with MIPS GCC 12.3, `elf2x` and `mkpsxiso`.
 
 ```bash
 bash tools/bootstrap.sh

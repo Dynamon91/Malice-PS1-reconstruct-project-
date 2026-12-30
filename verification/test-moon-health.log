@@ -1,0 +1,6 @@
+moon-orb-approach.ppm expected 5 best 5 [36, 43, 46, 28, 41, 13]
+moon-orb-hit.ppm expected 4 best 4 [42, 21, 40, 36, 13, 37]
+moon-orb-rest.ppm expected 4 best 4 [42, 21, 40, 36, 13, 37]
+moon-gold-flash.ppm expected 4 best 4 [42, 21, 40, 36, 13, 37]
+moon-green-relief.ppm expected 4 best 4 [42, 21, 40, 36, 13, 37]
+PASS five native moon HUD captures, one damage and no invented reward

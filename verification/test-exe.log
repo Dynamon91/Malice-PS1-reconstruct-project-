@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1200128 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:08:10
-End 00:10:10 (sector 760)
+Loaded CD Image: <local workspace> (1204224 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:08:12
+End 00:10:12 (sector 762)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
@@ -32,14 +32,14 @@ PASS V2 24-second title phase and blinking upper demo label
 PASS V2 attract loops to New Game with no packet overflow
 PASS C selector shows 6 observed subcontinent values, 4 type/level examples, 16 area values
 PASS C title attract, selector row and observed code, unavailable guard, Continue preview
-move z 240 -> 680 pad=0 frames 2997 polys 461
+move z 240 -> 680 pad=0 frames 2991 polys 460
 jump y -130 jumps 1 vy -2
-PASS jump/landing and orbit yaw 960, frames 3077, overflow 0
+PASS jump/landing and orbit yaw 960, frames 3071, overflow 0
 PASS obstacle collision x 319 z 790 blocked 25 ticks
 PASS 600 emulated VBlanks, game ticks 300 max polygons 755, packet overflow 0
 PASS zoom and 3 model angles, yaw 2048
 PASS held-out camera view at player x187 z226
-PASS forest close-trunk approach and turn, x374 z292 clip events14366 polys442 overflow0
+PASS forest close-trunk approach and turn, x374 z292 clip events14354 polys440 overflow0
 PASS forest stability 600 VBlanks, updates 200 max polygons1070 overflow0
 warning approach x1001 z1106 flag1
 PASS striped barrier collision and warning at x1001 z1326
@@ -174,8 +174,13 @@ PASS C cutaway returns to playable first stone corridor
 PASS C corridor wall collision and recovery
 PASS C traversable local corridor bend and camera turn
 PASS C first lit stone chamber reached under normal input
+PASS C chamber orange luminous hazard and single health loss
+PASS C hazard rebounds, rests at wall and does not repeat damage
 PASS C local corridor jump and landing
-PASS C room boundary with no invented further destination
+PASS C chamber far wall collision
+PASS C darker continuation reachable from chamber
+PASS C gold object contact produces flash without invented HUD reward
+PASS C green relief corridor bounded without invented further map
 PASS C local reset restarts eclipse
 PASS C return from corridor restores previous study
-Lightrec RAM usage: IR 253 KiB, CODE 1265 KiB, MIPS 246 KiB, TOTAL 4470 KiB, avg. IPI 5.129468
+Lightrec RAM usage: IR 265 KiB, CODE 1306 KiB, MIPS 254 KiB, TOTAL 4531 KiB, avg. IPI 5.127330
