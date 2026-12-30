@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.34
+# Malice PS1 — native reconstruction study v0.35
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/9 later interior and zero-health movement
+## Milestone: C 6/1/9 final recorded corridor and bright opening
+
+Narrow amber-lit continuation, overhead violet forms, observed HUD recovery from 0/5 to 1/5 with provisional trigger, return near concentric pad and pale puff, side corridor with bright yellow polygon. Local black hold and interior replay retain 1/5, then model the observed 1/5 to 0/5 red reaction. The intervening outdoor glimpse and original destination are unverified and not reconstructed as a connector. 200 controller checks per format; see docs/fire-final-c619.md.
+
+## Previous work: C 6/1/9 later interior and zero-health movement
 
 The local route extends through pale puff reaction, 4/5 to 3/5 then 0/5 HUD sequence, dark/magenta chamber, violet clusters, green leaf-like form, jumpable triangular purple shelf and large red concentric pad. The recording visibly retains movement at 0/5, so no automatic ending or original death logic is assumed. 192 controller checks per format; see docs/fire-late-c619.md. Local placements and triggers remain provisional.
 

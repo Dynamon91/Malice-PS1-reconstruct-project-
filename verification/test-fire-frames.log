@@ -14,5 +14,13 @@ fire-late-move-zero.ppm best 0 [11, 56, 47, 39, 46, 34]
 fire-late-leaf.ppm best 0 [11, 56, 47, 39, 46, 34]
 fire-late-wedge.ppm best 0 [11, 56, 47, 39, 46, 34]
 fire-late-rings.ppm best 0 [11, 56, 47, 39, 46, 34]
+fire-old-late-limit.ppm best 0 [11, 56, 47, 39, 46, 34]
+fire-final-health1.ppm best 1 [61, 8, 33, 33, 31, 40]
+fire-final-cluster.ppm best 1 [61, 8, 33, 33, 31, 40]
+fire-final-ring-return.ppm best 1 [61, 8, 33, 33, 31, 40]
+fire-final-yellow.ppm best 1 [61, 8, 33, 33, 31, 40]
+fire-final-enter.ppm best 1 [61, 8, 33, 33, 31, 40]
+fire-final-return.ppm best 1 [61, 8, 33, 33, 31, 40]
 fire-limit.ppm best 0 [11, 56, 47, 39, 46, 34]
-PASS 17 native fiery-area HUD captures confirm 5/5, 4/5, 3/5 and 0/5
+PASS 24 native fiery-area HUD captures confirm 5/5, 4/5, 3/5, 1/5 and 0/5
+PASS black transition has no residual scene or HUD

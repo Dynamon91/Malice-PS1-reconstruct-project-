@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1686384 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:09:42
-End 00:11:42 (sector 867)
+Loaded CD Image: <local workspace> (1693440 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:09:45
+End 00:11:45 (sector 870)
 CheckCdrom: missing lic sector?
 CD-ROM Label: MALICE_CALIBRATION              
 CD-ROM ID: MALICEEXE
@@ -28,7 +28,7 @@ non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
 HLE BIOS initialized.
-manual booting 'MALICE.EXE;1' pc=8004a294
+manual booting 'MALICE.EXE;1' pc=8004b594
 note: running with HLE BIOS, expect compatibility problems
 ----------------------------------------------------------
 PASS boot after 31 emu frames, trace 10 initial 0,0,0 polys501 video 320x240
@@ -44,7 +44,7 @@ PASS obstacle collision x 319 z 790 blocked 25 ticks
 PASS 600 emulated VBlanks, game ticks 300 max polygons 755, packet overflow 0
 PASS zoom and 3 model angles, yaw 2048
 PASS held-out camera view at player x187 z226
-PASS forest close-trunk approach and turn, x374 z292 clip events13499 polys439 overflow0
+PASS forest close-trunk approach and turn, x374 z292 clip events13499 polys438 overflow0
 PASS forest stability 600 VBlanks, updates 200 max polygons1070 overflow0
 warning approach x1001 z1106 flag1
 PASS striped barrier collision and warning at x1001 z1326
@@ -258,7 +258,15 @@ PASS C continued movement and gold contact at zero HUD, no inferred end
 PASS C green leaf form approached without invented reward or attack
 PASS C jump at 0/5 lands on local triangular purple ledge
 PASS C later red concentric pad and hanging forms reachable at 0/5
-PASS C local boundary, no inferred next map or Game Over
+PASS C narrow continuation from previous local boundary
+PASS C observed zero to one HUD recovery with provisional trigger
+PASS C overhead violet cluster and local narrow passage boundary
+PASS C return to concentric pad and pale puff, HP retained
+PASS C lateral route to bright yellow polygon
+PASS C bright opening reached; no original destination asserted
+PASS C black transition consistent with recording
+PASS C local replay of observed interior return retaining 1/5; skipped unverified exterior
+PASS C observed 1/5 to 0/5 reaction after return, no invented ending
 PASS C reset restores fiery-area initial state
 PASS C fiery study returns to original A forest
-Lightrec RAM usage: IR 366 KiB, CODE 1750 KiB, MIPS 339 KiB, TOTAL 5162 KiB, avg. IPI 5.156283
+Lightrec RAM usage: IR 373 KiB, CODE 1797 KiB, MIPS 347 KiB, TOTAL 5223 KiB, avg. IPI 5.176317
