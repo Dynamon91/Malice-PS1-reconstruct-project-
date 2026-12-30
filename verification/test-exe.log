@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1400832 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:09:33
-End 00:11:33 (sector 858)
+Loaded CD Image: <local workspace> (1423360 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:09:44
+End 00:11:44 (sector 869)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
@@ -228,7 +228,13 @@ PASS C jump lands on rock and contacts second route gold object
 PASS C jump off raised rock onto ramp base
 PASS C traversable violet ramp, local gold spark
 PASS C orange-green plant approach, no unverified damage or reward
-PASS C local boundary, no invented next map
+PASS C local descent to wider ochre clearing and ground gold contact
+PASS C taller mossy rock blocks grounded movement
+PASS C leap onto later high mossy rock, original HP retained
+PASS C yellow light pool and white bulb reached without invented action
+PASS C pale mottled wall collision and transient trail marks
+PASS C jump reaches local purple shelf before recording blackout
+PASS C local boundary, no invented next map or forced crash
 PASS C local reset clears contacts and restores initial state
 PASS C sandy study exits to original A forest
-Lightrec RAM usage: IR 328 KiB, CODE 1577 KiB, MIPS 306 KiB, TOTAL 4917 KiB, avg. IPI 5.144860
+Lightrec RAM usage: IR 338 KiB, CODE 1631 KiB, MIPS 315 KiB, TOTAL 4991 KiB, avg. IPI 5.164105

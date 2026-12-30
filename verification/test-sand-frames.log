@@ -4,4 +4,9 @@ sand-rock.ppm best 5 [36, 43, 46, 28, 41, 13]
 sand-ramp.ppm best 5 [36, 43, 46, 28, 41, 13]
 sand-plant.ppm best 5 [36, 43, 46, 28, 41, 13]
 sand-limit.ppm best 5 [36, 43, 46, 28, 41, 13]
-PASS six native sand-area HUD captures retain 5/5
+sand-late-clearing.ppm best 5 [262, 271, 270, 252, 269, 237]
+sand-late-rock.ppm best 5 [208, 215, 218, 198, 213, 183]
+sand-late-lamp.ppm best 5 [36, 43, 46, 28, 41, 13]
+sand-late-wall.ppm best 5 [294, 307, 304, 289, 300, 274]
+sand-late-shelf.ppm best 5 [36, 43, 46, 28, 41, 13]
+PASS eleven native sand-area HUD captures retain 5/5

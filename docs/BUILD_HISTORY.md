@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.31
+# Malice PS1 — native reconstruction study v0.32
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/7 sandy clearing and violet ramp
+## Milestone: C 6/1/7 later clearing, mottled wall and purple shelf
+
+Extended local walkable route with descending ramp, additional mossy rocks, provisional gold-contact effects, transient footprint-like ground marks, smooth textured Gouraud illumination from a thin white bulb, pale curved wall and raised purple shelf. Observed 5/5 retained. No inferred original destination, level completion or cause for the subsequent recording blackout. 173 controller checks per format; see docs/sand-late-c617.md.
+
+## Previous work: C 6/1/7 sandy clearing and violet ramp
 
 Separate native scene: dark sloping entry, ochre clearing, mossy raised rocks with collision and jump, provisional gold-contact sparks, violet ramp and orange-green plant. The observed 5/5 gauge remains unchanged. Five local object placements and topology are estimates, not recovered map data. 167 controller checks per format; see docs/sand-clearing-c617.md. The remaining footage from this area is pending.
 

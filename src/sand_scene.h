@@ -2,13 +2,24 @@
  * gold objects, violet tree ramp, orange-green plant.
  * Local walkable geometry and mechanics are independent estimates. */
 #include "sand_textures.h"
-static uint16_t sand_page;
+#include "sand_late_textures.h"
+static uint16_t sand_page,sand_late_page;
+static unsigned sand_late_seen,sand_lamp_seen,sand_pale_seen,sand_shelf_seen,sand_late_lands,sand_foot_count,sand_foot_head,sand_step_tick;
+typedef struct {short x,z;unsigned age;} SandPrint;
+static SandPrint sand_prints[16];
+enum {SAND_GEMS=8,SAND_END=5200,SAND_LAMP_X=370,SAND_LAMP_Z=4360};
+static const short late_rx[]={-340,0,350},late_rz[]={3650,4000,4130},late_rh[]={-78,-82,-42};
 static unsigned sand_mask,sand_flash,sand_last,sand_ramp,sand_rocks,sand_plant,sand_walls,sand_lands;
 static const short sand_rx[]={-220,0,240},sand_rz[]={980,1200,1010};
-static const short sand_gh[]={-78,-115,-90,-205,-270};
-static const short sand_gx[]={0,-220,0,0,0},sand_gz[]={650,980,1200,1860,2160};
+static const short sand_gh[]={-78,-115,-90,-205,-270,-143,-142,-55};
+static const short sand_gx[]={0,-220,0,0,0,-340,0,0},sand_gz[]={650,980,1200,1860,2160,3650,4000,3490};
 static int sand_height(int x,int z){
- if(abs_i(x)>(z<400?480:900)||z< -220||z>2560) return 9999;
+ if(abs_i(x)>(z<400?480:z>3220?940:900)||z< -220||z>SAND_END) return 9999;
+ if(z>=3250&&x< -690&&z>=3800&&z<=4850)return 9999;
+ if(z>=5000&&abs_i(x)>145)return 9999;
+ if(z>=4960&&abs_i(x)<=145)return -75;
+ if(z>3220){for(int i=0;i<3;i++)if(abs_i(x-late_rx[i])<=105&&abs_i(z-late_rz[i])<=100)return late_rh[i];return 0;}
+ if(z>2560&&abs_i(x)<=125)return -clamp(220-(z-2560)/3,0,220);
  if(z<400)return (400-z)/3;
  if(z>=1520&&abs_i(x)<=125)return -clamp((z-1520)/3,0,220);
  for(int i=0;i<3;i++)if(abs_i(x-sand_rx[i])<=105&&abs_i(z-sand_rz[i])<=100)return i==1?-65:-42;
@@ -18,9 +29,12 @@ static void sand_reset(void){
  player=(Pos){0,133,0};grounded=1;vy=0;yaw=0;alice_heading=0;alice_motion=0;steps=0;closeup=0;
  jump_age=peak=0;day_slash_timer=day_quake_timer=day_hurt_timer=day_riding=0;day_hp=5;day_damage=day_invuln=0;
  sand_mask=sand_flash=sand_last=sand_ramp=sand_rocks=sand_plant=sand_walls=sand_lands=0;
+ sand_late_seen=sand_lamp_seen=sand_pale_seen=sand_shelf_seen=sand_late_lands=sand_foot_count=sand_foot_head=sand_step_tick=0;
+ for(int i=0;i<16;i++)sand_prints[i].age=0;
 }
 static void sand_load(void){
  RECT r={768,256,128,64};DrawSync(0);LoadImage(&r,(const uint32_t*)sand_tex);DrawSync(0);sand_page=getTPage(2,0,768,256);
+ RECT q={896,256,128,64};LoadImage(&q,(const uint32_t*)sand_late_tex);DrawSync(0);sand_late_page=getTPage(2,0,896,256);
  day_alice_load();day_combat_load();sand_reset();
 }
 static void sand_step(unsigned keys,unsigned pressed){
@@ -38,11 +52,20 @@ static void sand_step(unsigned keys,unsigned pressed){
  alice_motion=!!(dx||dz);if(alice_motion){steps++;int a=dz>0?(dx>0?512:dx<0?3584:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(a+yaw)&4095;}
  if(!grounded){player.y+=vy;vy+=2;jump_age++;if(-player.y>peak)peak=-player.y;
   h=sand_height(player.x,player.z);
-  if(player.y>=h&&vy>0){player.y=h;vy=0;grounded=1;sand_lands++;g_trace.landings++;if(h==-42||h==-65)sand_rocks++;}
+  if(player.y>=h&&vy>0){player.y=h;vy=0;grounded=1;sand_lands++;g_trace.landings++;if(player.z<3220&&(h==-42||h==-65))sand_rocks++;if(player.z>3220&&h<0)sand_late_lands++;}
  }
  if(player.z>1720&&abs_i(player.x)<=125)sand_ramp=1;
- if(player.z>2130&&abs_i(player.x)<=125)sand_plant=1;
- for(int i=0;i<5;i++)if(!(sand_mask&(1u<<i))){
+ if(player.z>2130&&player.z<2560&&abs_i(player.x)<=125)sand_plant=1;
+ if(player.z>3220)sand_late_seen=1;
+ if(abs_i(player.x-SAND_LAMP_X)<250&&abs_i(player.z-SAND_LAMP_Z)<240)sand_lamp_seen=1;
+ if(player.x<-430&&player.z>=3850&&player.z<=4800)sand_pale_seen=1;
+ if(player.z>=4960&&player.y<=-75&&abs_i(player.x)<=145)sand_shelf_seen=1;
+ for(int i=0;i<16;i++)if(sand_prints[i].age)sand_prints[i].age--;
+ if(player.z>3220&&grounded&&!player.y&&alice_motion&&++sand_step_tick%7==0){
+  SandPrint *q=&sand_prints[sand_foot_head++&15];int off=(sand_foot_count&1)?12:-12;
+  q->x=player.x+mul(icos(alice_heading),off);q->z=player.z-mul(isin(alice_heading),off);q->age=100;sand_foot_count++;
+ }
+ for(int i=0;i<SAND_GEMS;i++)if(!(sand_mask&(1u<<i))){
   int gx=player.x-sand_gx[i],gz=player.z-sand_gz[i];
   if(gx*gx+gz*gz<65*65&&abs_i(player.y-45-sand_gh[i])<75){sand_mask|=1u<<i;sand_last=i;sand_flash=24;}
  }
@@ -68,6 +91,83 @@ static void sand_plant_draw(void){
  moon_gem_draw(x,y-223,z,65,g_trace.frames*9,0xff9632,0xd96b10,0x8b2f0a);
  for(int i=0;i<8;i++){int a=i*512;Pos p={x+mul(48,icos(a)),y-197,z+mul(48,isin(a))},q={x+mul(56,icos(a)),y-150,z+mul(56,isin(a))};tri((Pos){x,y-190,z},p,q,0x7bbd24);}
 }
+// Observed ochre clearing, pools of yellow light, pale mottled wall and purple shelf.
+static int sand_light(int x,int z){
+ int dx=x-SAND_LAMP_X,dz=z-SAND_LAMP_Z;
+ int q=clamp(150-(dx*dx+dz*dz)/620,0,150);
+ // Broad shadow patches close to roots and rocks, continuous vertex tint.
+ int d1=(x+630)*(x+630)+(z-4220)*(z-4220),d2=(x-660)*(x-660)+(z-3460)*(z-3460);
+ int moss=clamp(72-d1/3200,0,72)+clamp(60-d2/3000,0,60);
+ return (clamp(125+q-moss,0,255)<<16)|(clamp(116+q-moss/2,0,255)<<8)|clamp(100+q/2-moss/2,0,255);
+}
+static void sand_gttri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2){
+ if(depth(a)<104||depth(b)<104||depth(c)<104){
+  texture_tint=sand_light((a.x+b.x+c.x)/3,(a.z+b.z+c.z)/3);ttri(a,b,c,u0,v0,u1,v1,u2,v2);texture_tint=0;return;}
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ if(next+sizeof(POLY_GT3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_GT3*p=(POLY_GT3*)next;setPolyGT3(p);
+ unsigned ca=sand_light(a.x,a.z),cb=sand_light(b.x,b.z),cc=sand_light(c.x,c.z);
+ setRGB0(p,ca>>16,(ca>>8)&255,ca&255);setRGB1(p,cb>>16,(cb>>8)&255,cb&255);setRGB2(p,cc>>16,(cc>>8)&255,cc&255);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);setUV3(p,u0,v0,u1,v1,u2,v2);p->tpage=tpage;p->clut=0;
+ addPrim(db[active].ot+clamp(z+500,1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
+}
+static void sand_late_world(void){
+ uint16_t old=tpage;tpage=sand_late_page;ground_pass=1;
+ for(int z=2560;z<SAND_END;){int zz=clamp(z+110,2560,SAND_END);
+  if(z<3220&&zz>3220)zz=3220;if(z<3800&&zz>3800)zz=3800;if(z<4850&&zz>4850)zz=4850;if(z<4960&&zz>4960)zz=4960;if(z<5000&&zz>5000)zz=5000;
+  static const short e[]={-940,-690,-500,-300,-145,-125,0,125,145,300,500,680,940};
+  for(int i=0;i<12;i++){
+   int x=e[i],xx=e[i+1];if(z<3220&&x>=-125&&xx<=125)continue;
+   if(z>=3800&&z<=4850&&xx<=-690)continue;
+   if(z>=5000&&(x< -145||xx>145))continue;
+   if(z>=4960&&x>=-145&&xx<=145)continue;
+   if(!coarse_visible((x+xx)/2,(z+zz)/2,150))continue;
+   int mat=(x< -500&&z>3900&&z<4550)||(x>500&&z<3700)?1:0;int u=mat*32;
+   Pos a={x,0,z},b={xx,0,z},c={x,0,zz},d={xx,0,zz};
+   sand_gttri(a,b,c,u,0,u+31,0,u,63);sand_gttri(b,d,c,u+31,0,u+31,63,u,63);
+  }z=zz;
+ }
+ texture_tint=0;texture_shade=128;
+ // Native purple cap: horizontal playable center with faceted sloping skirt.
+ // The screenshot shows a rounded bright cap against an unidentified dark cavity.
+ Pos top[8],rim[8],bottom[8];int cx=0,cz=5080;
+ for(int i=0;i<8;i++){int a=i*512;top[i]=(Pos){mul(207,icos(a)),-75,cz+mul(170,isin(a))};rim[i]=(Pos){mul(240,icos(a)),-25,cz+mul(200,isin(a))};bottom[i]=(Pos){mul(185,icos(a)),0,cz+mul(160,isin(a))};}
+ texture_shade=170;
+ for(int i=0;i<8;i++){int j=(i+1)&7;ttri((Pos){cx,-75,cz},top[i],top[j],112,32,112+mul(15,icos(i*512)),32+mul(30,isin(i*512)),112+mul(15,icos(j*512)),32+mul(30,isin(j*512)));}
+ ground_pass=0;
+ for(int i=0;i<8;i++){int j=(i+1)&7;texture_shade=155;sand_quad(top[i],top[j],rim[i],rim[j],3);texture_shade=65;sand_quad(rim[i],rim[j],bottom[i],bottom[j],3);}
+ // Dark oval in a striated blue flank; purely scenic, not an asserted doorway.
+ if(coarse_visible(0,5400,500)){
+  Pos center={0,-380,5435},p[10],outer[10];
+  for(int i=0;i<10;i++){int a=i*4096/10;p[i]=(Pos){mul(245,icos(a)),-380+mul(275,isin(a)),5430};outer[i]=(Pos){mul(425,icos(a)),-380+mul(390,isin(a)),5450};}
+  for(int i=0;i<10;i++){int j=(i+1)%10;tri(center,p[i],p[j],0x08070b);texture_shade=44+i*3;sand_quad(p[i],p[j],outer[i],outer[j],3);}
+ }
+ // Pale irregular wall along left of clearing. Ground collision uses same inner edge.
+ for(int z=3800;z<4850;z+=150){int zz=clamp(z+150,3800,4850);
+  if(!coarse_visible(-690,(z+zz)/2,260))continue;texture_shade=110;
+  for(int y=0;y>-680;y-=170){
+   int b=-690-mul(clamp(-y/4,0,42),isin(z*3+y*2)),c=-690-mul(clamp(-y/4,0,42),isin(zz*3+y*2));
+   int d=-690-mul(clamp((170-y)/4,0,42),isin(z*3+(y-170)*2)),e=-690-mul(clamp((170-y)/4,0,42),isin(zz*3+(y-170)*2));
+   f_texquad((Pos){b,y,z},(Pos){c,y,zz},(Pos){d,y-170,z},(Pos){e,y-170,zz},64,clamp(63+y*63/680,0,63),95,clamp(63+(y-170)*63/680,0,63));
+  }
+ }
+ texture_shade=128;tpage=sand_page;
+ for(int i=0;i<3;i++)if(coarse_visible(late_rx[i],late_rz[i],170))sand_rock(late_rx[i],late_rz[i],late_rh[i],142);
+ sand_trunk(690,3400,200,1120);sand_trunk(-850,3460,160,1030);sand_trunk(825,4600,225,1290);sand_trunk(-320,5170,180,1180);sand_trunk(315,5180,175,1240);
+ // Thin curved stem and small white bulb, observed source C 898s.
+ if(coarse_visible(SAND_LAMP_X,SAND_LAMP_Z,180)){
+  int x=SAND_LAMP_X,z=SAND_LAMP_Z;box(x,0,z,9,130,9,0x35621d);
+  box(x+8,-120,z,8,50,8,0x4c7924);box(x+17,-160,z,7,40,7,0x43781f);
+  moon_polyball(x+20,-210,z,18,0xffffce,0xffe953);
+ }
+ // Short-lived dark marks, local trail spacing/decay estimated.
+ for(int i=0;i<16;i++)if(sand_prints[i].age){
+  int x=sand_prints[i].x,z=sand_prints[i].z;unsigned col=sand_prints[i].age>35?0x53311c:0x735025;
+  Pos q={x,-3,z};
+  for(int j=0;j<6;j++){int a=j*683,b=(j+1)*683;tri(q,(Pos){x+mul(8,icos(a)),-3,z+mul(14,isin(a))},(Pos){x+mul(8,icos(b)),-3,z+mul(14,isin(b))},col);}
+ }
+ tpage=old;texture_shade=128;texture_tint=0;ground_pass=0;
+}
 static void sand_render(void){
  setRGB0(&db[active].draw,19,12,100);tpage=sand_page;ground_pass=1;
  // Grid strips use exact walk surface heights. Violet ramp and brown floor separate.
@@ -81,11 +181,11 @@ static void sand_render(void){
   }z=zz;
  }
  // Solid ramp, same slope as collision, over the ground.
- for(int z=1520;z<2560;z+=130){int zz=clamp(z+130,1520,2560);
-  int h=-clamp((z-1520)/3,0,220),hh=-clamp((zz-1520)/3,0,220);
+ for(int z=1520;z<3220;){int zz=clamp(z+130,1520,3220);if(z<2560&&zz>2560)zz=2560;
+  int h=sand_height(0,z),hh=sand_height(0,zz);
   texture_shade=120;sand_quad((Pos){-125,h-1,z},(Pos){125,h-1,z},(Pos){-125,hh-1,zz},(Pos){125,hh-1,zz},3);
   texture_shade=60;sand_quad((Pos){-125,0,z},(Pos){-125,0,zz},(Pos){-125,h,z},(Pos){-125,hh,zz},3);
-  sand_quad((Pos){125,0,z},(Pos){125,0,zz},(Pos){125,h,z},(Pos){125,hh,zz},3);
+  sand_quad((Pos){125,0,z},(Pos){125,0,zz},(Pos){125,h,z},(Pos){125,hh,zz},3);z=zz;
  }
  ground_pass=0;texture_shade=128;
  // Exposed dark cliff sides and irregular tree silhouettes, not a regular corridor.
@@ -101,7 +201,8 @@ static void sand_render(void){
  // Purple rounded protuberances on the sides of the dark ramp.
  for(int i=0;i<4;i++){int x=i&1?210:-210,z=1700+i*195;moon_polyball(x,-135-i*22,z,62,0x532fac,0x30216c);moon_polyball(x+18,-157-i*22,z+12,42,0x6935bd,0x38277d);}
  sand_plant_draw();
- for(int i=0;i<5;i++)if(!(sand_mask&(1u<<i)))moon_gem_draw(sand_gx[i],sand_gh[i],sand_gz[i],24,g_trace.frames*22,0xfff883,0xffd322,0xe6a004);
+ if(player.z>1850)sand_late_world();
+ for(int i=0;i<SAND_GEMS;i++)if(!(sand_mask&(1u<<i)))moon_gem_draw(sand_gx[i],sand_gh[i],sand_gz[i],24,g_trace.frames*22,0xfff883,0xffd322,0xe6a004);
  if(sand_flash)moon_sparks(sand_gx[sand_last],sand_gh[sand_last],sand_gz[sand_last],sand_flash);
  // Ground shadow at actual local height.
  int sy=sand_height(player.x,player.z)-2;Pos q={player.x,sy,player.z};
