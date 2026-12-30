@@ -1,0 +1,4 @@
+4 expected state mismatch 13 best 4 [42, 21, 40, 36, 13, 37]
+3 expected state mismatch 15 best 3 [43, 36, 31, 15, 34, 32]
+2 expected state mismatch 13 best 2 [47, 40, 13, 27, 40, 44]
+PASS 6 unique HUD states, 3 observed dynamic frame glyphs

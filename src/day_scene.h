@@ -105,16 +105,19 @@ static void day_dialog_load(void){
  static const PackedTexture pages[]={PACKED_TEXTURE(day_dialog1_tex),PACKED_TEXTURE(day_dialog2_tex),PACKED_TEXTURE(day_dialog3_tex),PACKED_TEXTURE(day_dialog4_tex),PACKED_TEXTURE(day_dialog5_tex),PACKED_TEXTURE(day_dialog6_tex),PACKED_TEXTURE(day_dialog7_tex)};
  RECT r={640,168,256,48};dialog_upload(&r,pages[day_page-1]);day_page_start=(unsigned)VSync(-1);
 }
+#include "day_combat.h"
 static void day_reset(void){
+ day_combat_reset();
  day_intro_tick=0;day_cliff_lands=day_cliff_mask=day_cliff_seen=0;for(int i=0;i<3;i++)day_cliff_flash[i]=day_bird_lower[i]=0;day_bird_lands=day_bird_seen=0;day_exit_seen=day_exit_entered=day_exit_land=0;
  player=(Pos){0,0,-170};grounded=1;vy=0;yaw=0;alice_heading=0;alice_motion=0;closeup=0;steps=0;jump_age=0;peak=0;
  day_gems=day_hit=day_slashes=day_quakes=day_mushlands=day_falls=day_enemy=0;
  day_slash_timer=day_quake_timer=day_enemy_timer=day_burst=0;day_invited=day_riding=day_ride_tick=day_rides=day_island_lands=day_boosts=0;day_cap_pulse=day_launch=day_flycam=0;day_keys=day_keypickups=day_keyflash=0;day_keymask=day_bone_lands=day_skull_seen=0;day_nest_state=day_nest_tick=day_nest_lands=day_nest_clears=day_hill_seen=0;day_page=1;day_dialog_load();
 }
 static void day_load(void){
- RECT r={640,256,128,192};DrawSync(0);LoadImage(&r,(const uint32_t*)day_atlas_tex);DrawSync(0);RECT k={768,256,128,64};LoadImage(&k,(const uint32_t*)day_keyhud_tex);DrawSync(0);day_key_page=getTPage(2,0,768,256);RECT sk={896,256,64,64};LoadImage(&sk,(const uint32_t*)day_skull_stone_tex);DrawSync(0);day_skull_page=getTPage(2,0,896,256);RECT dc={832,320,64,64};LoadImage(&dc,(const uint32_t*)day_cliff_tex);DrawSync(0);day_cliff_page=getTPage(2,0,832,256);RECT cr={768,320,64,64},cp={896,320,64,64};LoadImage(&cr,(const uint32_t*)day_cliff_red_tex);DrawSync(0);LoadImage(&cp,(const uint32_t*)day_cliff_pulse_tex);DrawSync(0);day_cliff_red_page=getTPage(2,0,768,256);day_cliff_pulse_page=getTPage(2,0,896,256);RECT bb={768,384,64,64},bh={832,384,64,64},bn={896,384,64,64};LoadImage(&bb,(const uint32_t*)day_bird_body_tex);DrawSync(0);LoadImage(&bh,(const uint32_t*)day_bird_head_tex);DrawSync(0);LoadImage(&bn,(const uint32_t*)day_bird_nest_tex);DrawSync(0);day_bird_body_page=getTPage(2,0,768,256);day_bird_head_page=getTPage(2,0,832,256);day_bird_nest_page=getTPage(2,0,896,256);RECT em={768,448,64,64};LoadImage(&em,(const uint32_t*)day_exit_metal_tex);DrawSync(0);day_exit_metal_page=getTPage(2,0,768,256);RECT w={896,192,64,64};LoadImage(&w,(const uint32_t*)cat_nest_tex);DrawSync(0);day_alice_load();day_reset();day_intro_seen=0;day_intro_tick=1;day_page=6;day_dialog_load();day_intro_start=(unsigned)VSync(-1);
+ RECT r={640,256,128,192};DrawSync(0);LoadImage(&r,(const uint32_t*)day_atlas_tex);DrawSync(0);RECT k={768,256,128,64};LoadImage(&k,(const uint32_t*)day_keyhud_tex);DrawSync(0);day_key_page=getTPage(2,0,768,256);RECT sk={896,256,64,64};LoadImage(&sk,(const uint32_t*)day_skull_stone_tex);DrawSync(0);day_skull_page=getTPage(2,0,896,256);RECT dc={832,320,64,64};LoadImage(&dc,(const uint32_t*)day_cliff_tex);DrawSync(0);day_cliff_page=getTPage(2,0,832,256);RECT cr={768,320,64,64},cp={896,320,64,64};LoadImage(&cr,(const uint32_t*)day_cliff_red_tex);DrawSync(0);LoadImage(&cp,(const uint32_t*)day_cliff_pulse_tex);DrawSync(0);day_cliff_red_page=getTPage(2,0,768,256);day_cliff_pulse_page=getTPage(2,0,896,256);RECT bb={768,384,64,64},bh={832,384,64,64},bn={896,384,64,64};LoadImage(&bb,(const uint32_t*)day_bird_body_tex);DrawSync(0);LoadImage(&bh,(const uint32_t*)day_bird_head_tex);DrawSync(0);LoadImage(&bn,(const uint32_t*)day_bird_nest_tex);DrawSync(0);day_bird_body_page=getTPage(2,0,768,256);day_bird_head_page=getTPage(2,0,832,256);day_bird_nest_page=getTPage(2,0,896,256);RECT em={768,448,64,64};LoadImage(&em,(const uint32_t*)day_exit_metal_tex);DrawSync(0);day_exit_metal_page=getTPage(2,0,768,256);RECT w={896,192,64,64};LoadImage(&w,(const uint32_t*)cat_nest_tex);DrawSync(0);day_alice_load();day_combat_load();day_reset();day_intro_seen=0;day_intro_tick=1;day_page=6;day_dialog_load();day_intro_start=(unsigned)VSync(-1);
 }
 static void day_attack(int quake){
+ day_combat_attack(quake);
  if(day_enemy)return;
  int dx=DAY_ENEMY_X-player.x,dz=DAY_ENEMY_Z-player.z;
  int along=mul(dx,isin(alice_heading))+mul(dz,icos(alice_heading));
@@ -162,6 +165,7 @@ static void day_step(unsigned keys,unsigned pressed){
   return;
  }
  if(day_riding){day_ride_move();return;}
+ if(!day_hp)return;
  if(day_nest_state==1){day_nest_tick=clamp((int)((unsigned)VSync(-1)-day_nest_start),0,DAY_NEST_LENGTH);if(day_nest_tick>=DAY_NEST_LENGTH){day_nest_state=2;day_nest_clears++;}}
 
  day_flycam=day_invited&&day_mush_here(player.x,player.z);
@@ -247,6 +251,7 @@ static void day_step(unsigned keys,unsigned pressed){
    int dx=player.x-DAY_EXIT_X,dz=player.z-DAY_EXIT_KEY_Z;if(dx*dx+dz*dz<82*82)day_take_key(128);
   }
  }
+ day_combat_step();
  if(day_skull_bank(player.x,player.z))day_skull_seen=1;
  if(!(day_keymask&4)&&grounded&&day_skull_bank(player.x,player.z)){
   int dx=player.x-DAY_GRASS_KEY_X,dz=player.z-DAY_GRASS_KEY_Z;if(dx*dx+dz*dz<85*85)day_take_key(4);
@@ -539,7 +544,7 @@ static void day_render(void){
  day_islet(-1950,2700,370,220);day_islet(-1800,3900,220,200);day_islet(2950,2900,340,350);day_ride_environment();day_flying();
  for(int i=0;i<3;i++)if(!(day_gems&(1u<<i)))cat_crystal_draw(day_gemsites[i][0],day_gemsites[i][1],i);
  for(int i=0;i<3;i++)if(!(day_gems&(16u<<i))&&coarse_visible(day_back_gems[i][0],day_back_gems[i][1],90))day_back_gem(day_back_gems[i][0],day_back_gems[i][1],i);
- day_creature();
+ day_creature();day_foe_draw();
  if(day_on_land(player.x,player.z)&&!day_riding)forest_shadow();else if(player.z>4460)day_cliff_shadow();
  alice_draw();
  if((day_burst&&day_island_here(player.x,player.z))||day_keyflash){for(int i=0;i<7;i++){int a=i*585+(day_burst+day_keyflash)*100;cat_star((Pos){player.x+mul(50,icos(a)),player.y-110+mul(75,isin(a)),player.z+mul(50,isin(a))},14,0xffdc21);}}
@@ -547,5 +552,5 @@ static void day_render(void){
   int r=45+(22-day_quake_timer)*11;
   for(int i=0;i<10;i++){int a=i*4096/10,b=(i+1)*4096/10;quad((Pos){player.x+mul(r,icos(a)),player.y-3,player.z+mul(r,isin(a))},(Pos){player.x+mul(r,icos(b)),player.y-3,player.z+mul(r,isin(b))},(Pos){player.x+mul(r-12,icos(a)),player.y-3,player.z+mul(r-12,isin(a))},(Pos){player.x+mul(r-12,icos(b)),player.y-3,player.z+mul(r-12,isin(b))},0xffd654);}
  }
- forest_hud();day_keys_hud();day_dialog_draw();
+ day_health_hud();day_keys_hud();day_dialog_draw();
 }

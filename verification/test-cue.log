@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: ./build/malice-calibration.cue[+cue] (1333584 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:07:42
-End 00:09:42 (sector 717)
+Loaded CD Image: ./build/malice-calibration.cue[+cue] (1368864 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:07:57
+End 00:09:57 (sector 732)
 CheckCdrom: missing lic sector?
 CD-ROM Label: MALICE_CALIBRATION              
 CD-ROM ID: MALICEEXE
@@ -28,7 +28,7 @@ non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
 HLE BIOS initialized.
-manual booting 'MALICE.EXE;1' pc=80037b08
+manual booting 'MALICE.EXE;1' pc=8003971c
 note: running with HLE BIOS, expect compatibility problems
 ----------------------------------------------------------
 PASS boot after 31 emu frames, trace 10 initial 0,0,0 polys504 video 320x240
@@ -37,14 +37,14 @@ PASS V2 24-second title phase and blinking upper demo label
 PASS V2 attract loops to New Game with no packet overflow
 PASS C selector shows 6 observed subcontinent values, 4 type/level examples, 16 area values
 PASS C title attract, selector row and observed code, unavailable guard, Continue preview
-move z 240 -> 680 pad=0 frames 2998 polys 461
+move z 240 -> 680 pad=0 frames 2997 polys 461
 jump y -130 jumps 1 vy -2
-PASS jump/landing and orbit yaw 960, frames 3078, overflow 0
+PASS jump/landing and orbit yaw 960, frames 3077, overflow 0
 PASS obstacle collision x 319 z 790 blocked 25 ticks
 PASS 600 emulated VBlanks, game ticks 300 max polygons 755, packet overflow 0
 PASS zoom and 3 model angles, yaw 2048
 PASS held-out camera view at player x187 z226
-PASS forest close-trunk approach and turn, x374 z292 clip events14372 polys443 overflow0
+PASS forest close-trunk approach and turn, x374 z292 clip events14366 polys442 overflow0
 PASS forest stability 600 VBlanks, updates 200 max polygons1070 overflow0
 warning approach x1001 z1106 flag1
 PASS striped barrier collision and warning at x1001 z1326
@@ -128,6 +128,14 @@ PASS C key caption permits moving and jump to skull bank
 PASS C attempted eye approach leaves unverified socket key untouched
 grass key x1001 z4120 y0 keys2 mask6 pickups2
 PASS C second observed grass key and no duplicate on idle
+PASS C meadow opponent winds up with keys retained
+PASS C one damage per enemy swing and immunity, HUD 4/5
+PASS C one damage per enemy swing and immunity, HUD 3/5
+PASS C one damage per enemy swing and immunity, HUD 2/5
+PASS C side-facing slash misses meadow opponent
+PASS C Circle proximity hit interrupts attack
+PASS C forward Square hit defeats local foe with fragments
+PASS C cleared opponent cannot deal more damage or duplicate keys
 cliff cap1 x1001 z4659 y-60 mask1 lands1
 PASS C first red cap landing after skull route
 cliff cap2 x1001 z4901 y-145 mask3 lands2
@@ -156,10 +164,10 @@ PASS C high grass ledge above three lowered heads
 exit key x1617 z6166 y-712 keys7 maskfe entered1
 PASS C seventh observed key collected by jumping into orange aperture
 PASS C local alcove ends without invented destination or duplicate key
-PASS C nest/mound reset
+PASS C nest/mound reset, health and local foe restored
 PASS C revised rear silhouette and Bat in normal zoom
 PASS C side orbit preserves pose and gameplay state
 PASS C face UV under front orbit
 PASS C Bat swing preserves logical attack and position
 PASS C daylight return restores old forest atlas
-Lightrec RAM usage: IR 224 KiB, CODE 1151 KiB, MIPS 223 KiB, TOTAL 4304 KiB, avg. IPI 5.158741
+Lightrec RAM usage: IR 234 KiB, CODE 1195 KiB, MIPS 232 KiB, TOTAL 4367 KiB, avg. IPI 5.144936

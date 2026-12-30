@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.23
+# Malice PS1 — native reconstruction study v0.24
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/5 refined Alice and Bat
+## Milestone: C 6/1/5 meadow combat and health
+
+Local independently modeled orange/pale club-carrying opponent, timed attack, damage immunity, red feedback, two provisional hits and fragments. Dynamic C-only 0–5/5 gauge; Square forward and Circle nearby. Exact AI/damage timing and original Game Over remain unknown. 101 controller checks per format; three dynamic HUD glyphs visually verified. See docs/day-combat-c615.md.
+
+## Previous work: C 6/1/5 refined Alice and Bat
 
 Independent four-ring normal face, articulated five-ring pigtails, fitted clothing, cyan/white shoes, hand-attached six-section wood/metal Bat with new materials. 93 checks per format; see docs/day-alice-bat-c615.md. Source C is primary later PS1 footage, exact build not verified; B is explicitly V2. See docs/SOURCE_INDEX.md.
 

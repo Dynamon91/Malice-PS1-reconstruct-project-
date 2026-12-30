@@ -14,6 +14,7 @@ static unsigned tint(unsigned rgb,int light){
  return ((((rgb>>16)&255)*light/256)<<16)|((((rgb>>8)&255)*light/256)<<8)|((rgb&255)*light/256);
 }
 static void a_tri(Pos a,Pos b,Pos c,unsigned rgb){
+ if(day_mode&&day_hurt_timer&&(day_hurt_timer&4))rgb=((128+((rgb>>16)&255)/2)<<16)|((((rgb>>8)&255)/5)<<8)|((rgb&255)/5);
  tri(alice_local(a.x,a.y,a.z),alice_local(b.x,b.y,b.z),alice_local(c.x,c.y,c.z),rgb);
 }
 static void a_quad(Pos a,Pos b,Pos c,Pos d,unsigned rgb){a_tri(a,b,c,rgb);a_tri(b,d,c,rgb);}

@@ -126,5 +126,5 @@ static void day_intro_render(void){
  // Small distant spires and a bone-like yellow bridge visible in pullback.
  for(int i=0;i<7;i++)intro_pyramid(-1050+i*330,1900+(i%3)*230,80+(i%3)*20,200+(i%4)*72);
  for(int i=0;i<10;i++)box(445+i*30,-8+mul(8,isin(i*360)),100,13,5,25,0xe2bb54);
- forest_hud();day_dialog_draw();
+ day_health_hud();day_dialog_draw();
 }

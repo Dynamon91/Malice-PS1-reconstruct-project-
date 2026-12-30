@@ -14,12 +14,12 @@ static void day_alice_load(void){
  day_bat_woodpage=getTPage(2,0,640,256);day_bat_metalpage=getTPage(2,0,704,256);
 }
 static void day_a_face_tri(Pos a,Pos b,Pos c,int bob){
- uint16_t saved=tpage;tpage=alice_blink?day_alice_blinkpage:day_alice_facepage;
+ uint16_t saved=tpage;int old=texture_tint;tpage=alice_blink?day_alice_blinkpage:day_alice_facepage;if(day_hurt_timer&&(day_hurt_timer&4))texture_tint=0xff5555;
  ttri(alice_local(a.x,a.y,a.z),alice_local(b.x,b.y,b.z),alice_local(c.x,c.y,c.z),
  clamp((a.x+30)*63/60,0,63),192+clamp((a.y+194+bob)*63/78,0,63),
  clamp((b.x+30)*63/60,0,63),192+clamp((b.y+194+bob)*63/78,0,63),
  clamp((c.x+30)*63/60,0,63),192+clamp((c.y+194+bob)*63/78,0,63));
- tpage=saved;
+ tpage=saved;texture_tint=old;
 }
 static void day_a_head(int bob){
  // Fuller cheek line tapering toward a small chin; orange scalp rear.

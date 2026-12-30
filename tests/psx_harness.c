@@ -39,7 +39,7 @@ static void poll(void){}
 static int16_t input(unsigned port,unsigned device,unsigned index,unsigned id){if(port||device!=RETRO_DEVICE_JOYPAD||index)return 0;if(id==RETRO_DEVICE_ID_JOYPAD_MASK)return keys;return !!(keys&(1u<<id));}
 static void shot(const char*path){FILE*f=fopen(path,"wb");assert(f&&W&&H);fprintf(f,"P6\n%u %u\n255\n",W,H);fwrite(rgb,1,W*H*3,f);fclose(f);}
 #define LOAD(name,ret,args) ret (*name)args=dlsym(h,#name);assert(name)
-typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower,dayexitseen,dayexitentered,dayexitland;} Trace;
+typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower,dayexitseen,dayexitentered,dayexitland,dayhp,daydamage,dayinvuln,dayfoehp,dayfoehits,dayfoestate,dayfoephase;} Trace;
 int main(int argc,char**argv){
  assert(argc>=4);void*h=dlopen(argv[1],RTLD_NOW);if(!h){fprintf(stderr,"%s\n",dlerror());return 2;}
  LOAD(retro_set_environment,void,(retro_environment_t));LOAD(retro_set_video_refresh,void,(retro_video_refresh_t));LOAD(retro_set_audio_sample,void,(retro_audio_sample_t));LOAD(retro_set_audio_sample_batch,void,(retro_audio_sample_batch_t));LOAD(retro_set_input_poll,void,(retro_input_poll_t));LOAD(retro_set_input_state,void,(retro_input_state_t));LOAD(retro_init,void,(void));LOAD(retro_deinit,void,(void));LOAD(retro_load_game,bool,(const struct retro_game_info*));LOAD(retro_unload_game,void,(void));LOAD(retro_run,void,(void));LOAD(retro_get_memory_data,void*,(unsigned));LOAD(retro_get_memory_size,size_t,(unsigned));LOAD(retro_get_system_info,void,(struct retro_system_info*));
@@ -426,6 +426,35 @@ int main(int argc,char**argv){
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<400&&t->z<4100;i++)retro_run();keys=0;TICKS(4);
  printf("grass key x%d z%d y%d keys%u mask%x pickups%u\n",t->x,t->z,t->y,t->daykeys,t->daykeymask,t->daykeypickups);
  assert(t->y==0&&t->daykeys==2&&t->daykeymask==6&&t->daykeypickups==2&&!t->dayfalls);shot("build/day-grass-key.ppm");TICKS(55);assert(t->daykeys==2&&t->daykeypickups==2);printf("PASS C second observed grass key and no duplicate on idle\n");
+ // Local optional encounter: approach the side meadow and observe health.
+ assert(t->dayhp==5&&t->dayfoehp==2&&!t->daydamage);
+ int gx=t->x,gz=t->z;
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(32);keys=0;TICKS(2);assert(t->yaw==1024);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(22);keys=0;TICKS(2);
+ assert(t->x==gx+242&&t->z==gz&&t->dayfoestate==1&&t->dayhp==5);shot("build/day-foe-approach.ppm");
+ printf("PASS C meadow opponent winds up with keys retained\n");
+ for(int h=4;h>=2;h--){
+  for(int i=0;i<800&&t->dayhp>h;i++)retro_run();
+  assert(t->dayhp==h&&t->daydamage==5-h&&t->dayinvuln&&t->daykeys==2);
+  TICKS(5);if(h==4)shot("build/day-health4.ppm");if(h==3)shot("build/day-health3.ppm");if(h==2)shot("build/day-health2.ppm");
+  TICKS(7);assert(t->dayhp==h&&t->daydamage==5-h);
+  printf("PASS C one damage per enemy swing and immunity, HUD %d/5\n",h);
+ }
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_Y;TICKS(1);keys=0;TICKS(2);
+ assert(t->dayfoehp==2&&!t->dayfoehits);printf("PASS C side-facing slash misses meadow opponent\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_A;TICKS(1);keys=0;TICKS(2);
+ assert(t->dayfoehp==1&&t->dayfoehits==1&&t->dayfoestate==2&&t->dayhp==2);
+ shot("build/day-foe-recoil.ppm");printf("PASS C Circle proximity hit interrupts attack\n");
+ TICKS(20);keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(1);keys=0;TICKS(2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_Y;TICKS(1);keys=0;TICKS(5);
+ assert(!t->dayfoehp&&t->dayfoehits==2&&t->dayfoestate==3&&t->dayhp==2);shot("build/day-foe-fragments.ppm");
+ printf("PASS C forward Square hit defeats local foe with fragments\n");
+ TICKS(90);assert(t->dayhp==2&&t->daydamage==3&&t->dayfoephase==45&&t->daykeys==2);shot("build/day-foe-cleared.ppm");
+ printf("PASS C cleared opponent cannot deal more damage or duplicate keys\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(1);keys=0;TICKS(1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(22);keys=0;TICKS(2);assert(t->x==gx&&t->z==gz&&t->dayhp==2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_L;TICKS(32);keys=0;TICKS(2);assert(t->yaw==0);
+
  // The source shows a continuous grass-to-red-cap ascent after key 2.
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<300&&t->z<4480;i++)retro_run();keys=0;TICKS(2);
  assert(t->y==0&&t->daykeys==2&&!t->dayfalls);shot("build/day-cliff-approach.ppm");
@@ -480,7 +509,7 @@ int main(int argc,char**argv){
  assert(t->daykeys==7&&t->daykeymask==254&&t->daykeypickups==7&&t->dayexitentered&&!t->dayfalls);shot("build/day-exit-key.ppm");printf("PASS C seventh observed key collected by jumping into orange aperture\n");
  TICKS(30);keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(40);keys=0;TICKS(2);
  assert(t->z==6210&&t->y==-600&&t->daykeys==7&&t->scene==3&&!t->overflow);shot("build/day-exit-limit.ppm");printf("PASS C local alcove ends without invented destination or duplicate key\n");
- keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);assert(!t->dayneststate&&!t->daynestclears&&!t->daynestlands&&!t->dayhillseen&&!t->daygems&&!t->daykeys&&!t->daykeymask&&!t->daybonelands&&!t->dayskullseen&&!t->dayclifflands&&!t->daycliffmask&&!t->daycliffseen&&!t->daybirdlands&&!t->daybirdseen&&!t->daybirdlower&&!t->dayexitseen&&!t->dayexitentered&&!t->dayexitland);printf("PASS C nest/mound reset\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);assert(!t->dayneststate&&!t->daynestclears&&!t->daynestlands&&!t->dayhillseen&&!t->daygems&&!t->daykeys&&!t->daykeymask&&!t->daybonelands&&!t->dayskullseen&&!t->dayclifflands&&!t->daycliffmask&&!t->daycliffseen&&!t->daybirdlands&&!t->daybirdseen&&!t->daybirdlower&&!t->dayexitseen&&!t->dayexitentered&&!t->dayexitland);assert(t->dayhp==5&&t->dayfoehp==2&&!t->daydamage&&!t->dayfoehits&&!t->dayfoestate);printf("PASS C nest/mound reset, health and local foe restored\n");
  // Model inspection via ordinary controller inputs; no change to position/keys.
  for(int pg=1;pg<=3;pg++){TICKS(45);keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(2);}
  int mx=t->x,mz=t->z;keys=1u<<RETRO_DEVICE_ID_JOYPAD_SELECT;TICKS(1);keys=0;TICKS(2);
