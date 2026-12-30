@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.21
+# Malice PS1 — native reconstruction study v0.22
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 ten user-supplied video files (nine visually nonidentical files, 58:55 summed durations with overlaps). Not a recovered original
@@ -6,7 +6,15 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/5 tall nest creatures and six-key route
+## Milestone: C 6/1/5 highest ledge and orange aperture
+
+The three lowered heads now form a traversable ascent, leading to a
+blue-cliff ledge and an orange octagonal metal entrance with a seventh
+observed key. The recording is obstructed after pickup; the local
+alcove deliberately does not claim a recovered destination.
+89 checks per format; see docs/day-exit-c615.md.
+
+## Previous work: C 6/1/5 tall nest creatures and six-key route
 
 Three native modeled tall red/green creatures over woven nests, with
 jointed legs and a provisional key-triggered fold to jumpable heads.

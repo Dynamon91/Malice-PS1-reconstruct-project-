@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: ./build/malice-calibration.cue[+cue] (1260672 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:07:11
-End 00:09:11 (sector 686)
+Loaded CD Image: ./build/malice-calibration.cue[+cue] (1284192 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:07:21
+End 00:09:21 (sector 696)
 CheckCdrom: missing lic sector?
 CD-ROM Label: MALICE_CALIBRATION              
 CD-ROM ID: MALICEEXE
@@ -28,7 +28,7 @@ non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
 HLE BIOS initialized.
-manual booting 'MALICE.EXE;1' pc=800348a8
+manual booting 'MALICE.EXE;1' pc=80035910
 note: running with HLE BIOS, expect compatibility problems
 ----------------------------------------------------------
 PASS boot after 31 emu frames, trace 10 initial 0,0,0 polys504 video 320x240
@@ -147,6 +147,15 @@ bird 2 x2189 z5583 y-310 keys6 mask7e lower7
 PASS C unique local nest key 6 and lowered head
 bird head x2266 z5583 y-400 lands1
 PASS C jump onto lowered broad head platform after nest key sequence
+head middle x1925 z5583 y-464 lands2
+PASS C second head platform reached by jump
+head high x1617 z5583 y-528 lands3
+PASS C third highest head reached by jump
+exit ledge x1617 z5825 y-600 seen1 lands1
+PASS C high grass ledge above three lowered heads
+exit key x1617 z6166 y-712 keys7 maskfe entered1
+PASS C seventh observed key collected by jumping into orange aperture
+PASS C local alcove ends without invented destination or duplicate key
 PASS C nest/mound reset
 PASS C daylight return restores old forest atlas
-Lightrec RAM usage: IR 208 KiB, CODE 1058 KiB, MIPS 206 KiB, TOTAL 4178 KiB, avg. IPI 5.138720
+Lightrec RAM usage: IR 214 KiB, CODE 1094 KiB, MIPS 212 KiB, TOTAL 4226 KiB, avg. IPI 5.154777

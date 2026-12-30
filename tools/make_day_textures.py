@@ -53,7 +53,7 @@ def out(name,im):
  f.write('};\n')
 # Independently redrawn key HUD icon and numeral, informed by C 699/712.
 # Image uses native black transparent RGB555 background.
-keyhud=Image.new('RGB',(128,32))
+keyhud=Image.new('RGB',(128,64))
 kd=ImageDraw.Draw(keyhud)
 kd.ellipse((4,2,16,15),outline='#a9762a',width=3)
 kd.ellipse((5,2,16,13),outline='#e8ca6c',width=2)
@@ -67,6 +67,7 @@ kd.text((47,8),'2',font=nf,fill='#d3e2e8',stroke_width=1,stroke_fill='#537385')
 kd.text((60,8),'3',font=nf,fill='#d3e2e8',stroke_width=1,stroke_fill='#537385')
 kd.text((73,8),'4',font=nf,fill='#d3e2e8',stroke_width=1,stroke_fill='#537385')
 for j in range(5,8):kd.text((34+(j-1)*13,8),str(j),font=nf,fill='#d3e2e8',stroke_width=1,stroke_fill='#537385')
+kd.text((34,40),'8',font=nf,fill='#d3e2e8',stroke_width=1,stroke_fill='#537385')
 stone_n=gaussian_filter(rng.normal(0,1,(64,64)),1.0)*18
 skull_stone=rgb(73+stone_n,119+stone_n,130+stone_n)
 # Dark layered rock behind the lower red caps, separately drawn, no source pixels.
@@ -102,8 +103,16 @@ for yy in range(0,64,5):
   nd.line([(xx+off,yy+4),(xx+off+9,yy+3),(xx+off+18,yy+5)],fill=(20,38,5),width=1)
 
 
+# Oxidized copper / glowing orange metal rim, independently painted.
+n=gaussian_filter(rng.normal(0,1,(64,64)),.8)*14
+band=np.exp(-((cy-10)/3)**2)*75+np.exp(-((cy-54)/3)**2)*98
+light=np.exp(-((cy-32)/16)**2)*24
+metal=rgb(115+band+light+n,34+band*.65+light*.3+n*.5,9+band*.20+n*.25)
+d=ImageDraw.Draw(metal)
+for xx in (8,29,51):
+ d.rectangle((xx-4,29,xx+4,37),fill='#9f4b24');d.rectangle((xx-3,29,xx+3,34),fill='#e9a458')
 Path('build').mkdir(exist_ok=True)
 with open('src/day_textures.h','w') as f:
- f.write('/* Independent generated C 6/1/5 materials and tutorial captions. */\n');out('day_atlas_tex',atlas);out('day_keyhud_tex',keyhud);out('day_skull_stone_tex',skull_stone);out('day_cliff_tex',cliff);out('day_cliff_red_tex',capred);out('day_cliff_pulse_tex',cappulse);out('day_bird_body_tex',body);out('day_bird_head_tex',head);out('day_bird_nest_tex',nest)
+ f.write('/* Independent generated C 6/1/5 materials and tutorial captions. */\n');out('day_atlas_tex',atlas);out('day_keyhud_tex',keyhud);out('day_skull_stone_tex',skull_stone);out('day_cliff_tex',cliff);out('day_cliff_red_tex',capred);out('day_cliff_pulse_tex',cappulse);out('day_bird_body_tex',body);out('day_bird_head_tex',head);out('day_bird_nest_tex',nest);out('day_exit_metal_tex',metal)
  for i,p in enumerate(pages):out(f'day_dialog{i+1}_tex',p)
 atlas.save('build/day-atlas.png')

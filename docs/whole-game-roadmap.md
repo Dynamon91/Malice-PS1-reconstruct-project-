@@ -8,11 +8,11 @@ Give credit to the original Argonaut PS1 team. Only the available recorded
 excerpts can be used to establish factual fidelity. No original ROM/source.
 
 ## Later build C documented areas
-| Area (6/Level1) | Observed location | Status, v0.21 |
+| Area (6/Level1) | Observed location | Status, v0.22 |
 |---|---|---|
 | 1 | Forest, winged creature, orb | C footage catalogued; A/B local study exists, not this exact C area |
 | 2 | Cat woods, witch, nest, lily pond | Partial playable native recreation; refined cat rig; exact physics, full route, ingredients, creatures and visuals pending |
-| 5 | Bright cliffs, hut, bat tutorial, floating islands | Shore, carrier ride, three tested islets/local key, branch/nest effect, mound, bone and skull route with two observed pickups; initial hut/riddle cinematic approximation, red cap ascent and third observed key; higher island route, combat, three tall nests/local keys and first head landing; onward entrance and exact creature trigger pending |
+| 5 | Bright cliffs, hut, bat tutorial, floating islands | Shore, carrier ride, three tested islets/local key, branch/nest effect, mound, bone and skull route with two observed pickups; initial hut/riddle cinematic approximation, red cap ascent and third observed key; higher island route, combat, three tall nests/local keys, full three-head ascent and seventh observed key at orange entrance; unknown destination and exact creature trigger pending |
 | 7 | Sandy clearing, ramps, purple protuberances | Documented; pending |
 | 9 | Fiery interior | Documented; pending |
 | 13 | Dark forest, pillars, escort | Documented; pending |

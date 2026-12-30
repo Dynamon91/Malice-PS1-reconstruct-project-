@@ -17,7 +17,7 @@ static void day_bird_ground_draw(void){
  }
  // Outer face of ledge and cliff backdrop.
  f_texquad((Pos){2610,DAY_CLIFF_Y,5430},(Pos){2610,DAY_CLIFF_Y,5750},(Pos){2610,90,5430},(Pos){2610,90,5750},0,64,63,127);
- for(int x=1470;x<2400;x+=230)f_texquad((Pos){x,-1150,5820},(Pos){x+230,-1150,5820},(Pos){x,DAY_CLIFF_Y,5820},(Pos){x+230,DAY_CLIFF_Y,5820},0,64,63,127);
+ // The continuous cliff backdrop is drawn by day_exit_draw.
  tpage=old;
  for(int i=0;i<32;i++){
   int x=1480+i*34;

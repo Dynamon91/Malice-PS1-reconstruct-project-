@@ -10,7 +10,7 @@ static int day_burst,day_enemy_timer,day_cap_pulse,day_launch;
 static unsigned day_invited,day_ride_start,day_ride_tick,day_rides,day_island_lands,day_boosts;
 static Pos day_ride_origin;
 static unsigned day_keys,day_keypickups,day_keymask,day_bone_lands,day_skull_seen;
-static uint16_t day_skull_page,day_cliff_page,day_cliff_red_page,day_cliff_pulse_page,day_bird_body_page,day_bird_head_page,day_bird_nest_page;
+static uint16_t day_skull_page,day_cliff_page,day_cliff_red_page,day_cliff_pulse_page,day_bird_body_page,day_bird_head_page,day_bird_nest_page,day_exit_metal_page;
 static unsigned day_cliff_lands,day_cliff_mask,day_cliff_seen;
 static unsigned day_cliff_flash[3];
 typedef struct {short x,z,y,r;} DayCliffCap;
@@ -28,6 +28,14 @@ static int day_bird_head(int i){
  return from+(to-from)*(int)day_bird_lower[i]/60;
 }
 static int day_bird_head_at(int x,int z){for(int i=0;i<3;i++){int dx=x-day_bird_sites[i],dz=z-DAY_BIRD_Z;if(day_bird_lower[i]>=60&&dx*dx+dz*dz*9/4<105*105)return i;}return -1;}
+enum {DAY_EXIT_X=1630,DAY_EXIT_Y=-600,DAY_EXIT_FRONT=6050,DAY_EXIT_KEY_Z=6120,DAY_EXIT_BACK=6210};
+static unsigned day_exit_seen,day_exit_entered,day_exit_land;
+static int day_exit_ground(int x,int z){return z>=5750&&z<=DAY_EXIT_BACK&&x>=1450&&x<=1840&&(z<DAY_EXIT_FRONT||abs_i(x-DAY_EXIT_X)<=118);}
+static int day_exit_solid(int x,int z,int y){
+ if(z>=DAY_EXIT_FRONT&&z<=DAY_EXIT_BACK&&x>=1450&&x<=1840&&abs_i(x-DAY_EXIT_X)>118)return 1;
+ return day_exit_ground(x,z)&&y>DAY_EXIT_Y+8;
+}
+
 
 static int day_cliff_cap_at(int x,int z){for(int i=0;i<3;i++){const DayCliffCap*c=&day_cliff_caps[i];int dx=x-c->x,dz=z-c->z;if(dx*dx+dz*dz*16/9<(c->r-16)*(c->r-16))return i;}return -1;}
 enum {DAY_BONE_X=440,DAY_BONE_Z=3310,DAY_BONE_Y=-30,DAY_BONE_KEY_Z=3380,DAY_SKULL_X=350,DAY_SKULL_Z=3660,DAY_GRASS_KEY_X=980,DAY_GRASS_KEY_Z=4110};
@@ -77,6 +85,7 @@ static int day_skull_bank(int x,int z){
 }
 static int day_skull_solid(int x,int z){return abs_i(x-DAY_SKULL_X)<445&&z>=DAY_SKULL_Z-18&&z<=DAY_SKULL_Z+410;}
 static int day_surface(int x,int z,int y){
+ if(day_exit_ground(x,z)&&y<=DAY_EXIT_Y+8)return DAY_EXIT_Y;
  int bi=day_bird_head_at(x,z);if(bi>=0&&y<=day_bird_head(bi)+8)return day_bird_head(bi);
  if(day_bird_ground(x,z)&&y<=DAY_CLIFF_Y+8)return DAY_CLIFF_Y;
  int ci=day_cliff_cap_at(x,z);if(ci>=0&&y<=day_cliff_caps[ci].y+8)return day_cliff_caps[ci].y;
@@ -97,13 +106,13 @@ static void day_dialog_load(void){
  RECT r={640,168,256,48};dialog_upload(&r,pages[day_page-1]);day_page_start=(unsigned)VSync(-1);
 }
 static void day_reset(void){
- day_intro_tick=0;day_cliff_lands=day_cliff_mask=day_cliff_seen=0;for(int i=0;i<3;i++)day_cliff_flash[i]=day_bird_lower[i]=0;day_bird_lands=day_bird_seen=0;
+ day_intro_tick=0;day_cliff_lands=day_cliff_mask=day_cliff_seen=0;for(int i=0;i<3;i++)day_cliff_flash[i]=day_bird_lower[i]=0;day_bird_lands=day_bird_seen=0;day_exit_seen=day_exit_entered=day_exit_land=0;
  player=(Pos){0,0,-170};grounded=1;vy=0;yaw=0;alice_heading=0;alice_motion=0;closeup=0;steps=0;jump_age=0;peak=0;
  day_gems=day_hit=day_slashes=day_quakes=day_mushlands=day_falls=day_enemy=0;
  day_slash_timer=day_quake_timer=day_enemy_timer=day_burst=0;day_invited=day_riding=day_ride_tick=day_rides=day_island_lands=day_boosts=0;day_cap_pulse=day_launch=day_flycam=0;day_keys=day_keypickups=day_keyflash=0;day_keymask=day_bone_lands=day_skull_seen=0;day_nest_state=day_nest_tick=day_nest_lands=day_nest_clears=day_hill_seen=0;day_page=1;day_dialog_load();
 }
 static void day_load(void){
- RECT r={640,256,128,192};DrawSync(0);LoadImage(&r,(const uint32_t*)day_atlas_tex);DrawSync(0);RECT k={768,256,128,32};LoadImage(&k,(const uint32_t*)day_keyhud_tex);DrawSync(0);day_key_page=getTPage(2,0,768,256);RECT sk={896,256,64,64};LoadImage(&sk,(const uint32_t*)day_skull_stone_tex);DrawSync(0);day_skull_page=getTPage(2,0,896,256);RECT dc={832,320,64,64};LoadImage(&dc,(const uint32_t*)day_cliff_tex);DrawSync(0);day_cliff_page=getTPage(2,0,832,256);RECT cr={768,320,64,64},cp={896,320,64,64};LoadImage(&cr,(const uint32_t*)day_cliff_red_tex);DrawSync(0);LoadImage(&cp,(const uint32_t*)day_cliff_pulse_tex);DrawSync(0);day_cliff_red_page=getTPage(2,0,768,256);day_cliff_pulse_page=getTPage(2,0,896,256);RECT bb={768,384,64,64},bh={832,384,64,64},bn={896,384,64,64};LoadImage(&bb,(const uint32_t*)day_bird_body_tex);DrawSync(0);LoadImage(&bh,(const uint32_t*)day_bird_head_tex);DrawSync(0);LoadImage(&bn,(const uint32_t*)day_bird_nest_tex);DrawSync(0);day_bird_body_page=getTPage(2,0,768,256);day_bird_head_page=getTPage(2,0,832,256);day_bird_nest_page=getTPage(2,0,896,256);RECT w={896,192,64,64};LoadImage(&w,(const uint32_t*)cat_nest_tex);DrawSync(0);day_reset();day_intro_seen=0;day_intro_tick=1;day_page=6;day_dialog_load();day_intro_start=(unsigned)VSync(-1);
+ RECT r={640,256,128,192};DrawSync(0);LoadImage(&r,(const uint32_t*)day_atlas_tex);DrawSync(0);RECT k={768,256,128,64};LoadImage(&k,(const uint32_t*)day_keyhud_tex);DrawSync(0);day_key_page=getTPage(2,0,768,256);RECT sk={896,256,64,64};LoadImage(&sk,(const uint32_t*)day_skull_stone_tex);DrawSync(0);day_skull_page=getTPage(2,0,896,256);RECT dc={832,320,64,64};LoadImage(&dc,(const uint32_t*)day_cliff_tex);DrawSync(0);day_cliff_page=getTPage(2,0,832,256);RECT cr={768,320,64,64},cp={896,320,64,64};LoadImage(&cr,(const uint32_t*)day_cliff_red_tex);DrawSync(0);LoadImage(&cp,(const uint32_t*)day_cliff_pulse_tex);DrawSync(0);day_cliff_red_page=getTPage(2,0,768,256);day_cliff_pulse_page=getTPage(2,0,896,256);RECT bb={768,384,64,64},bh={832,384,64,64},bn={896,384,64,64};LoadImage(&bb,(const uint32_t*)day_bird_body_tex);DrawSync(0);LoadImage(&bh,(const uint32_t*)day_bird_head_tex);DrawSync(0);LoadImage(&bn,(const uint32_t*)day_bird_nest_tex);DrawSync(0);day_bird_body_page=getTPage(2,0,768,256);day_bird_head_page=getTPage(2,0,832,256);day_bird_nest_page=getTPage(2,0,896,256);RECT em={768,448,64,64};LoadImage(&em,(const uint32_t*)day_exit_metal_tex);DrawSync(0);day_exit_metal_page=getTPage(2,0,768,256);RECT w={896,192,64,64};LoadImage(&w,(const uint32_t*)cat_nest_tex);DrawSync(0);day_reset();day_intro_seen=0;day_intro_tick=1;day_page=6;day_dialog_load();day_intro_start=(unsigned)VSync(-1);
 }
 static void day_attack(int quake){
  if(day_enemy)return;
@@ -168,8 +177,8 @@ static void day_step(unsigned keys,unsigned pressed){
  if(pressed&PAD_SELECT)closeup^=1;
  int cs=icos(yaw),sn=isin(yaw);
  int nx=clamp(player.x+mul(cs,dx*11)+mul(sn,dz*11),-1700,2700);
- int nz=clamp(player.z-mul(sn,dx*11)+mul(cs,dz*11),-1250,5830);
- if(!day_tree_solid(nx,nz)&&!day_skull_solid(nx,nz)&&!((day_cliff_upper(nx,nz)||day_bird_ground(nx,nz))&&player.y>DAY_CLIFF_Y+8)){player.x=nx;player.z=nz;}else g_trace.collisions++;
+ int nz=clamp(player.z-mul(sn,dx*11)+mul(cs,dz*11),-1250,6210);
+ if(!day_tree_solid(nx,nz)&&!day_skull_solid(nx,nz)&&!day_exit_solid(nx,nz,player.y)&&!((day_cliff_upper(nx,nz)||day_bird_ground(nx,nz))&&player.y>DAY_CLIFF_Y+8)){player.x=nx;player.z=nz;}else g_trace.collisions++;
  alice_motion=!!(dx||dz);if(alice_motion){steps++;int target=dz>0?(dx>0?512:dx<0?-512:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(target+yaw)&4095;}
  if(grounded){
   int floor=day_surface(player.x,player.z,player.y);
@@ -197,6 +206,7 @@ static void day_step(unsigned keys,unsigned pressed){
    if(floor==DAY_BONE_Y&&day_bone_here(player.x,player.z))day_bone_lands++;
    int ci=day_cliff_cap_at(player.x,player.z);if(ci>=0&&floor==day_cliff_caps[ci].y){day_cliff_lands++;day_cliff_mask|=1u<<ci;day_cliff_flash[ci]=25;}
    int bi=day_bird_head_at(player.x,player.z);if(bi>=0&&floor==day_bird_head(bi))day_bird_lands++;
+   if(floor==DAY_EXIT_Y&&day_exit_ground(player.x,player.z))day_exit_land++;
 
   }
   // Local safety reset for unmodelled void; no claim about original death/HP.
@@ -229,6 +239,13 @@ static void day_step(unsigned keys,unsigned pressed){
  if(day_bird_ground(player.x,player.z)&&grounded&&player.y==DAY_CLIFF_Y){
   day_bird_seen=1;
   for(int i=0;i<3;i++){int dx=player.x-day_bird_sites[i],dz=player.z-DAY_BIRD_Z;if(dx*dx+dz*dz<82*82)day_take_key(16u<<i);}
+ }
+ if(day_exit_ground(player.x,player.z)&&player.y<=DAY_EXIT_Y+8){
+  day_exit_seen=1;
+  if(player.z>=DAY_EXIT_FRONT)day_exit_entered=1;
+  if(!(day_keymask&128)&&!grounded&&player.y<DAY_EXIT_Y-30){
+   int dx=player.x-DAY_EXIT_X,dz=player.z-DAY_EXIT_KEY_Z;if(dx*dx+dz*dz<82*82)day_take_key(128);
+  }
  }
  if(day_skull_bank(player.x,player.z))day_skull_seen=1;
  if(!(day_keymask&4)&&grounded&&day_skull_bank(player.x,player.z)){
@@ -363,7 +380,7 @@ static void day_keys_hud(void){
  if(!day_keys)return;
  if(next+2*sizeof(POLY_FT4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
  POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);setXY4(p,15,62,47,62,15,94,47,94);setUV4(p,0,0,31,0,0,31,31,31);p->tpage=day_key_page;p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);
- int u=33+13*(clamp(day_keys,1,7)-1);p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);setXY4(p,55,67,68,67,55,88,68,88);setUV4(p,u,5,u+12,5,u,25,u+12,25);p->tpage=day_key_page;p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);
+ int u=day_keys>=8?33:33+13*(clamp(day_keys,1,7)-1);int v=day_keys>=8?37:5;p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);setXY4(p,55,67,68,67,55,88,68,88);setUV4(p,u,v,u+12,v,u,v+20,u+12,v+20);p->tpage=day_key_page;p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);
 }
 
 static void day_dialog_draw(void){
@@ -514,9 +531,10 @@ static void day_skull_render(void){
 #include "day_intro.h"
 #include "day_cliff.h"
 #include "day_birds.h"
+#include "day_exit.h"
 static void day_render(void){
  if(day_intro_tick&&day_intro_tick<840){day_intro_render();return;}
- day_sky();day_terrain();day_leaf_border();day_tree();day_mush();day_nest_render();day_mound();day_skull_ground();day_bone_render();day_skull_render();day_cliff_decor();for(int i=0;i<3;i++)day_cliff_cap(i);day_cliff_marker();day_bird_draw();
+ day_sky();day_terrain();day_leaf_border();day_tree();day_mush();day_nest_render();day_mound();day_skull_ground();day_bone_render();day_skull_render();day_cliff_decor();for(int i=0;i<3;i++)day_cliff_cap(i);day_cliff_marker();day_bird_draw();day_exit_draw();
  // Distant visual elements only, no traversable floating island topology yet.
  day_islet(-1950,2700,370,220);day_islet(-1800,3900,220,200);day_islet(2950,2900,340,350);day_ride_environment();day_flying();
  for(int i=0;i<3;i++)if(!(day_gems&(1u<<i)))cat_crystal_draw(day_gemsites[i][0],day_gemsites[i][1],i);

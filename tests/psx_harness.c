@@ -39,7 +39,7 @@ static void poll(void){}
 static int16_t input(unsigned port,unsigned device,unsigned index,unsigned id){if(port||device!=RETRO_DEVICE_JOYPAD||index)return 0;if(id==RETRO_DEVICE_ID_JOYPAD_MASK)return keys;return !!(keys&(1u<<id));}
 static void shot(const char*path){FILE*f=fopen(path,"wb");assert(f&&W&&H);fprintf(f,"P6\n%u %u\n255\n",W,H);fwrite(rgb,1,W*H*3,f);fclose(f);}
 #define LOAD(name,ret,args) ret (*name)args=dlsym(h,#name);assert(name)
-typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower;} Trace;
+typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower,dayexitseen,dayexitentered,dayexitland;} Trace;
 int main(int argc,char**argv){
  assert(argc>=4);void*h=dlopen(argv[1],RTLD_NOW);if(!h){fprintf(stderr,"%s\n",dlerror());return 2;}
  LOAD(retro_set_environment,void,(retro_environment_t));LOAD(retro_set_video_refresh,void,(retro_video_refresh_t));LOAD(retro_set_audio_sample,void,(retro_audio_sample_t));LOAD(retro_set_audio_sample_batch,void,(retro_audio_sample_batch_t));LOAD(retro_set_input_poll,void,(retro_input_poll_t));LOAD(retro_set_input_state,void,(retro_input_state_t));LOAD(retro_init,void,(void));LOAD(retro_deinit,void,(void));LOAD(retro_load_game,bool,(const struct retro_game_info*));LOAD(retro_unload_game,void,(void));LOAD(retro_run,void,(void));LOAD(retro_get_memory_data,void*,(unsigned));LOAD(retro_get_memory_size,size_t,(unsigned));LOAD(retro_get_system_info,void,(struct retro_system_info*));
@@ -461,7 +461,26 @@ int main(int argc,char**argv){
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(30);
  printf("bird head x%d z%d y%d lands%u\n",t->x,t->z,t->y,t->daybirdlands);
  assert(t->y==-400&&t->daybirdlands==1&&t->daykeys==6&&!t->dayfalls);shot("build/day-bird-head.ppm");printf("PASS C jump onto lowered broad head platform after nest key sequence\n");
- keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);assert(!t->dayneststate&&!t->daynestclears&&!t->daynestlands&&!t->dayhillseen&&!t->daygems&&!t->daykeys&&!t->daykeymask&&!t->daybonelands&&!t->dayskullseen&&!t->dayclifflands&&!t->daycliffmask&&!t->daycliffseen&&!t->daybirdlands&&!t->daybirdseen&&!t->daybirdlower);printf("PASS C nest/mound reset\n");
+ // Ascend the second and third broad heads from their conservative edges.
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;for(int i=0;i<100&&t->x>2180;i++)retro_run();keys=0;TICKS(2);assert(t->y==-400);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(22);keys=0;TICKS(12);
+ printf("head middle x%d z%d y%d lands%u\n",t->x,t->z,t->y,t->daybirdlands);
+ assert(t->y==-464&&t->daybirdlands==2&&!t->dayfalls);shot("build/day-bird-head-middle.ppm");printf("PASS C second head platform reached by jump\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;for(int i=0;i<100&&t->x>1870;i++)retro_run();keys=0;TICKS(2);assert(t->y==-464);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(22);keys=0;TICKS(12);
+ printf("head high x%d z%d y%d lands%u\n",t->x,t->z,t->y,t->daybirdlands);
+ assert(t->y==-528&&t->daybirdlands==3&&!t->dayfalls);shot("build/day-bird-head-high.ppm");printf("PASS C third highest head reached by jump\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(22);keys=0;TICKS(12);
+ printf("exit ledge x%d z%d y%d seen%u lands%u\n",t->x,t->z,t->y,t->dayexitseen,t->dayexitland);
+ assert(t->y==-600&&t->dayexitseen&&t->dayexitland==1&&t->daykeys==6&&!t->dayfalls);shot("build/day-exit-ledge.ppm");printf("PASS C high grass ledge above three lowered heads\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<150&&t->z<5980;i++)retro_run();keys=0;TICKS(2);
+ assert(t->daykeys==6&&!t->dayexitentered&&t->y==-600);shot("build/day-exit-approach.ppm");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(15);keys=0;TICKS(2);
+ printf("exit key x%d z%d y%d keys%u mask%x entered%u\n",t->x,t->z,t->y,t->daykeys,t->daykeymask,t->dayexitentered);
+ assert(t->daykeys==7&&t->daykeymask==254&&t->daykeypickups==7&&t->dayexitentered&&!t->dayfalls);shot("build/day-exit-key.ppm");printf("PASS C seventh observed key collected by jumping into orange aperture\n");
+ TICKS(30);keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(40);keys=0;TICKS(2);
+ assert(t->z==6210&&t->y==-600&&t->daykeys==7&&t->scene==3&&!t->overflow);shot("build/day-exit-limit.ppm");printf("PASS C local alcove ends without invented destination or duplicate key\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);assert(!t->dayneststate&&!t->daynestclears&&!t->daynestlands&&!t->dayhillseen&&!t->daygems&&!t->daykeys&&!t->daykeymask&&!t->daybonelands&&!t->dayskullseen&&!t->dayclifflands&&!t->daycliffmask&&!t->daycliffseen&&!t->daybirdlands&&!t->daybirdseen&&!t->daybirdlower&&!t->dayexitseen&&!t->dayexitentered&&!t->dayexitland);printf("PASS C nest/mound reset\n");
  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT)|(1u<<RETRO_DEVICE_ID_JOYPAD_START);TICKS(2);keys=0;TICKS(3);assert(t->menustate==1);
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_X;TICKS(2);keys=0;TICKS(3);assert(t->scene==1&&!t->menustate);shot("build/day-return-a.ppm");printf("PASS C daylight return restores old forest atlas\n");
  retro_unload_game();retro_deinit();return 0;
