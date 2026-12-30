@@ -481,6 +481,17 @@ int main(int argc,char**argv){
  TICKS(30);keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(40);keys=0;TICKS(2);
  assert(t->z==6210&&t->y==-600&&t->daykeys==7&&t->scene==3&&!t->overflow);shot("build/day-exit-limit.ppm");printf("PASS C local alcove ends without invented destination or duplicate key\n");
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);assert(!t->dayneststate&&!t->daynestclears&&!t->daynestlands&&!t->dayhillseen&&!t->daygems&&!t->daykeys&&!t->daykeymask&&!t->daybonelands&&!t->dayskullseen&&!t->dayclifflands&&!t->daycliffmask&&!t->daycliffseen&&!t->daybirdlands&&!t->daybirdseen&&!t->daybirdlower&&!t->dayexitseen&&!t->dayexitentered&&!t->dayexitland);printf("PASS C nest/mound reset\n");
+ // Model inspection via ordinary controller inputs; no change to position/keys.
+ for(int pg=1;pg<=3;pg++){TICKS(45);keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(2);}
+ int mx=t->x,mz=t->z;keys=1u<<RETRO_DEVICE_ID_JOYPAD_SELECT;TICKS(1);keys=0;TICKS(2);
+ assert(t->zoom&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-rear.ppm");printf("PASS C revised rear silhouette and Bat in normal zoom\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(32);keys=0;TICKS(2);
+ assert(t->yaw==1024&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-side.ppm");printf("PASS C side orbit preserves pose and gameplay state\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(32);keys=0;TICKS(2);
+ assert(t->yaw==2048&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-front.ppm");printf("PASS C face UV under front orbit\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_Y;TICKS(6);keys=0;TICKS(2);shot("build/day-model-swing.ppm");
+ assert(t->dayslashes==1&&t->daykeys==0&&t->x==mx&&t->z==mz&&!t->overflow);printf("PASS C Bat swing preserves logical attack and position\n");
+
  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT)|(1u<<RETRO_DEVICE_ID_JOYPAD_START);TICKS(2);keys=0;TICKS(3);assert(t->menustate==1);
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_X;TICKS(2);keys=0;TICKS(3);assert(t->scene==1&&!t->menustate);shot("build/day-return-a.ppm");printf("PASS C daylight return restores old forest atlas\n");
  retro_unload_game();retro_deinit();return 0;

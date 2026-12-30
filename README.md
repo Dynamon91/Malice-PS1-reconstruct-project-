@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.22`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.23`
 
 [Download the current test build](#downloads) · [Project status](#project-status) · [Build from source](#build-from-source) · [Historical references](#historical-references)
 
@@ -16,7 +16,7 @@
 
 ## About
 
-This preservation-oriented recreation studies surviving footage and still images of the cancelled **PlayStation 1** edition of *Malice*. It prioritizes the later documented PS1 prototype; the earlier PS1 build is used for corroboration only, not merged indiscriminately with it. Until an authentic prototype ROM becomes available, the aim is to use the surviving preserved footage, screenshots, historical accounts and frame-by-frame study to recreate the documented original as faithfully and accurately as possible, including environments, character models, animations, textures, interface, mechanics and story clues. Development is ongoing and each milestone is independently tested.
+This preservation-oriented recreation studies surviving footage and still images of the cancelled **PlayStation 1** edition of *Malice*. It prioritizes the later PS1 evidence (source C, build number not verified); the earlier PS1 build is used for corroboration only, not merged indiscriminately with it. Until an authentic prototype ROM becomes available, the aim is to use the surviving preserved footage, screenshots, historical accounts and frame-by-frame study to recreate the documented original as faithfully and accurately as possible, including environments, character models, animations, textures, interface, mechanics and story clues. Development is ongoing and each milestone is independently tested.
 
 **This is an unofficial reconstruction, not a recovered prototype, original ROM dump, decompilation, or official Argonaut release.** The original source code and assets have not been recovered. Geometry, controls, timing and connections between incomplete recordings remain estimates where evidence is missing. Later Xbox/PS2 content is not treated as original PS1 evidence. Any proposed connections across cuts or missing footage are explicitly identified as hypotheses, rather than facts about the original game.
 
@@ -24,12 +24,12 @@ This preservation-oriented recreation studies surviving footage and still images
 
 | Build | File |
 |---|---|
-| v0.22 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.22/malice-calibration.exe) |
-| v0.22 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.22/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.22/malice-calibration.cue) |
+| v0.23 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.23/malice-calibration.exe) |
+| v0.23 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.23/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.23/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.22/SHA256SUMS).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.23/SHA256SUMS).
 
-**Validation:** 89 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. No physical PS1 hardware validation yet. [Previous v0.21 snapshot](downloads/v0.21/). See the [EXE](verification/test-exe.log) and [CUE](verification/test-cue.log) test logs.
+**Validation:** 93 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. No physical PS1 hardware validation yet. [Previous v0.22 snapshot](downloads/v0.22/) · [v0.21 rollback](downloads/v0.21/). See the [EXE](verification/test-exe.log) and [CUE](verification/test-cue.log) test logs.
 
 ## Project status
 
@@ -43,7 +43,7 @@ Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulat
 | 6 / 1 / 13 | Dark forest, pillars, escort | Documented; pending |
 | 6 / 1 / 15 | Moonlike entrance and corridors | Documented; pending |
 
-Two of seven **documented** area codes are partially playable. This is not a percentage of the original full game. The current build includes a native title/selector, an A/B forest study, cat exploration and witch cutaway, riddle intro, tutorial, floating islands, a skull/grass route, three cap platforms, seven local keys through tall nest creatures and the orange octagonal entrance. The next destination is unknown.
+Two of seven **documented** area codes are partially playable. This is not a percentage of the original full game. The current build includes a native title/selector, an A/B forest study, cat exploration and witch cutaway, riddle intro, tutorial, floating islands, a skull/grass route, three cap platforms, seven local keys through tall nest creatures and the orange octagonal entrance. The v0.23 native model refinement adds a sculpted normal-form head, articulated hair, refined clothing and a hand-attached wooden Bat with metal collar. The next destination is unknown.
 
 The [roadmap](docs/whole-game-roadmap.md) distinguishes confirmed observations, tentative hypotheses and pending work. [Full development history](docs/BUILD_HISTORY.md) contains detailed controls and milestone notes.
 
@@ -80,7 +80,8 @@ To run the controller test harness, provide the PCSX-ReARMed libretro core and i
 - [PlayStation Museum — Malice](https://www.playstationmuseum.com/malice.html)
 - [Recorded selector-to-area evidence](docs/video03-area-evidence.csv)
 - [PS1 story and quest clues](docs/plot-ps1-source-notes.md)
-- [Reference catalogue](docs/REFERENCE.md)
+- [Current reference index](docs/SOURCE_INDEX.md)
+- [Historical initial catalogue](docs/REFERENCE.md)
 
 ## Credits and disclaimer
 

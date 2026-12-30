@@ -1,12 +1,16 @@
-# Malice PS1 — native reconstruction study v0.22
+# Malice PS1 — native reconstruction study v0.23
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
-ten user-supplied video files (nine visually nonidentical files, 58:55 summed durations with overlaps). Not a recovered original
+fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
 prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/5 highest ledge and orange aperture
+## Milestone: C 6/1/5 refined Alice and Bat
+
+Independent four-ring normal face, articulated five-ring pigtails, fitted clothing, cyan/white shoes, hand-attached six-section wood/metal Bat with new materials. 93 checks per format; see docs/day-alice-bat-c615.md. Source C is primary later PS1 footage, exact build not verified; B is explicitly V2. See docs/SOURCE_INDEX.md.
+
+## Previous work: C 6/1/5 highest ledge and orange aperture
 
 The three lowered heads now form a traversable ascent, leading to a
 blue-cliff ledge and an orange octagonal metal entrance with a seventh
@@ -187,7 +191,7 @@ video03-analysis.md, video04-analysis.md, video05-v1-analysis.md,
 video06-cat-reference.md and video07-museum-duplicate.md describe the separate references.
 press-reference-notes.md, press-reference-provenance.csv and the supplemental
 press-additional-* and press-third-pass-* and user-image-comparison files give surviving
-still-image sources, exact links, dates and classification (41 unique static
+still-image sources, exact links, dates and classification (42 unique static
 references, not counting video frames). We do not have
 a verified contemporaneous PS1 print-magazine press screenshot. No exact
 original level, sequence order, character mesh, or timings claimed recovered.

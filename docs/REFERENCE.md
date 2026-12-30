@@ -1,4 +1,6 @@
-# Malice — ricostruzione PS1: registro iniziale
+# Malice — ricostruzione PS1: registro iniziale (storico)
+
+This initial catalogue is historical. See [current source index](SOURCE_INDEX.md) and [current roadmap](whole-game-roadmap.md).
 Obiettivo: ricostruzione indipendente nativa per PlayStation 1 del progetto cancellato Argonaut. Non usare contenuti della versione PS2/Xbox come se appartenessero alla versione PS1. Non è stato verificato un dump PS1 pubblico accessibile e non si assume di possedere il codice originale.
 
 ## Riferimenti

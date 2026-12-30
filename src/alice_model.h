@@ -112,6 +112,7 @@ static void a_tail(int side,int bob,int sway){
  for(int j=0;j<3;j++)for(int k=0;k<6;k++){int n=(k+1)%6;unsigned col=tint(j==0?0xc4441b:j==1?0xe4511a:0xd54b1a,205+mul(42,icos(k*683-1024)));a_quad(r[j][k],r[j][n],r[j+1][k],r[j+1][n],col);}
  cull_back=old;
 }
+#include "day_alice_model.h"
 static void alice_draw(void){
  alice_blink=(g_trace.frames%115>=109)?64:0;
  alice_cs=icos(alice_heading);alice_sn=isin(alice_heading);
@@ -120,6 +121,7 @@ static void alice_draw(void){
  int bob=alice_motion?abs_i(mul(3,isin(steps*140))):0;
  int arm=walk/2, hair=alice_motion?mul(9,isin(steps*140-512)):mul(13,isin(g_trace.frames*154));
  if(!grounded){walk=9;bob=0;hair=9;}
+ if(day_mode){day_a_body(walk,bob,hair);cull_back=0;return;}
  if(day_mode&&day_slash_timer)arm=mul(56,isin(day_slash_timer*2048/16));
  if(day_mode&&day_quake_timer)arm=-mul(43,isin(day_quake_timer*2048/22));
  // Large russet twin tails, blue band, warm pale face, white arms and blue trousers.
