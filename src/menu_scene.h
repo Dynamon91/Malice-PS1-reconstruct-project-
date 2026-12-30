@@ -202,6 +202,10 @@ static void menu_play_escort(unsigned keys){
  menu_state=MENU_PLAY;escort_mode=1;fire_mode=sand_mode=wing_mode=moon_mode=day_mode=cat_mode=cat_compare=0;forest_mode=1;forest_compare=forest_sign=0;
  b_controls=b_unarmed=0;lookaround=look_pitch=kick_timer=jump_age=double_used=peak=0;escort_load();game_last=keys;
 }
+static void menu_escort_return(unsigned keys){
+ // C ends at the selector; cause unknown. Explicit development shortcut only.
+ escort_mode=0;menu_state=MENU_SELECTOR;menu_row=3;menu_ticks=0;menu_last=keys;menu_atlas_load(1);
+}
 static void menu_wing_continue(unsigned keys){
  menu_state=MENU_CONTINUE;menu_choice=0;menu_last=keys;menu_ticks=0;menu_atlas_load(1);
 }

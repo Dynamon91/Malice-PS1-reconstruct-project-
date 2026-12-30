@@ -3,7 +3,7 @@ from PIL import Image
 import numpy as np
 atlas=np.array(Image.open('build/day-health.png').convert('RGB'))
 def bright(rgb):return (rgb[:,:,0]>100)&(rgb[:,:,1]>100)&(rgb[:,:,2]>110)
-for file,hp in [(n,5) for n in ['escort-entry.ppm','escort-root.ppm','escort-pillar-base.ppm','escort-tier1.ppm','escort-tier2.ppm','escort-tier3.ppm','escort-ledge.ppm','escort-dialog.ppm','escort-accepted.ppm','escort-follow.ppm','escort-gap-edge.ppm','escort-gap-land.ppm','escort-gold.ppm','escort-first-reaction.ppm','escort-second-approach.ppm','escort-bat-reaction.ppm']]+[(n,4) for n in ['escort-hp4.ppm','escort-gold2.ppm','escort-pink.ppm','escort-stone.ppm','escort-inner.ppm','escort-inner-climb.ppm','escort-green-entry.ppm','escort-green-gold.ppm','escort-green-stem.ppm','escort-lower-edge.ppm','escort-lower.ppm','escort-upper.ppm','escort-limit.ppm']]:
+for file,hp in [(n,5) for n in ['escort-entry.ppm','escort-root.ppm','escort-pillar-base.ppm','escort-tier1.ppm','escort-tier2.ppm','escort-tier3.ppm','escort-ledge.ppm','escort-dialog.ppm','escort-accepted.ppm','escort-follow.ppm','escort-gap-edge.ppm','escort-gap-land.ppm','escort-gold.ppm','escort-first-reaction.ppm','escort-second-approach.ppm','escort-bat-reaction.ppm']]+[(n,4) for n in ['escort-hp4.ppm','escort-gold2.ppm','escort-pink.ppm','escort-stone.ppm','escort-inner.ppm','escort-inner-climb.ppm','escort-green-entry.ppm','escort-green-gold.ppm','escort-green-stem.ppm','escort-lower-edge.ppm','escort-lower.ppm','escort-upper.ppm','escort-final-leaf.ppm','escort-final-lower.ppm','escort-final-flowers.ppm','escort-final-stem.ppm','escort-limit.ppm']]:
  screen=np.array(Image.open('build/'+file).convert('RGB'))
  assert screen.shape[:2]==(240,320)
  actual=bright(screen[11:43,18:82])
@@ -13,7 +13,7 @@ for file,hp in [(n,5) for n in ['escort-entry.ppm','escort-root.ppm','escort-pil
   scores.append(min(int(np.sum((actual!=np.roll(np.roll(mask,dx,axis=1),dy,axis=0))[:25,30:46])) for dx in range(-2,3) for dy in range(-2,3)))
  print(file,'best',np.argmin(scores),scores)
  assert np.argmin(scores)==hp
-print('PASS 29 native escort-area HUD captures confirm 5/5 and 4/5')
+print('PASS 33 native escort-area HUD captures confirm 5/5 and 4/5')
 
 cap=bright(np.asarray(Image.open('build/escort-caption.png').convert('RGB')))
 scr=bright(np.asarray(Image.open('build/escort-dialog.ppm').convert('RGB'))[156:204,25:281])
@@ -36,3 +36,9 @@ n=int(((green[:,:,1]>120)&(green[:,:,1]>green[:,:,0]*2)&(green[:,:,1]>green[:,:,
 print('visible bright green foliage pixels',n)
 assert n>2500
 print('PASS visible bright green clearing')
+
+assert np.asarray(Image.open('build/escort-final-black.ppm').convert('RGB')).max()==0
+print('PASS explicit return black frame')
+sel=np.asarray(Image.open('build/escort-final-selector.ppm').convert('RGB'))
+assert bright(sel[15:42,65:255]).sum()>100 and bright(sel[194:225,110:220]).sum()>35
+print('PASS rendered selector title and Return glyphs')

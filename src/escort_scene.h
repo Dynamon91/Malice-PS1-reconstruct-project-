@@ -10,7 +10,8 @@ static unsigned escort_late,escort_voids,escort_gold_mask,escort_gold_flash,esco
 static int escort_foe_x,escort_foe_z;
 static Pos escort_safe;
 static unsigned escort_inner,escort_green,escort_stem,escort_lower,escort_upper,escort_newlands;
-enum {ESCORT_END=7050,ESCORT_GEMS=4};
+static unsigned escort_leaf_seen,escort_lastlower,escort_lastupper,escort_laststem,escort_return_state,escort_return_tick;
+enum {ESCORT_END=9100,ESCORT_GEMS=4};
 static const short escort_gx[]={0,250,-120,180},escort_gz[]={2660,3240,3440,5500};
 static int escort_gap(int x,int z){return abs_i(x)<=420&&z>2300&&z<2440;}
 static int escort_height(int x,int z){
@@ -28,7 +29,9 @@ static int escort_height(int x,int z){
  if(z<5280)return abs_i(x)<=240?-260:9999;
  if(z<6050)return abs_i(x)<=570?-290:9999;
  if(z<6220)return abs_i(x)<=280?-220:9999;
- return abs_i(x)<=510?-290:9999;
+ if(z<7800)return abs_i(x)<=510?-290:9999;
+ if(z<8000)return abs_i(x)<=280?-230:9999;
+ return abs_i(x)<=500?-290:9999;
 }
 static void escort_reset(void){
  player=(Pos){0,0,0};grounded=1;vy=0;yaw=0;alice_heading=0;alice_motion=0;steps=0;closeup=0;
@@ -36,6 +39,7 @@ static void escort_reset(void){
  escort_root_seen=escort_pillar_seen=escort_tiers=escort_lands=escort_walls=escort_dialog=escort_dialog_start=escort_seen=escort_active=escort_moves=0;
  escort_npc_x=0;escort_npc_z=1770;escort_safe=player;
  escort_late=escort_voids=escort_gold_mask=escort_gold_flash=escort_gold_last=escort_foe_stage=escort_foe_tick=escort_foe_contacts=escort_foe_hits=escort_foe_flash=escort_flowers=escort_stone=0;escort_foe_x=280;escort_foe_z=2770;escort_inner=escort_green=escort_stem=escort_lower=escort_upper=escort_newlands=0;
+ escort_leaf_seen=escort_lastlower=escort_lastupper=escort_laststem=escort_return_state=escort_return_tick=0;
 }
 static void escort_load(void){
  RECT r={768,256,128,64};dialog_upload(&r,(PackedTexture)PACKED_TEXTURE(escort_atlas_rle));escort_page=getTPage(2,0,768,256);
@@ -72,6 +76,7 @@ static void escort_encounter(unsigned pressed){
  }
 }
 static void escort_step(unsigned keys,unsigned pressed){
+ if(escort_return_state){if(escort_return_state==1&&++escort_return_tick>=32)escort_return_state=2;return;}
  if(pressed&PAD_START){escort_reset();return;}
  if(escort_dialog){
   if((pressed&PAD_CROSS)&&(unsigned)VSync(-1)-escort_dialog_start>=60){escort_dialog=0;escort_active=1;}
@@ -104,6 +109,10 @@ static void escort_step(unsigned keys,unsigned pressed){
  if(player.z>=5820&&player.z<6050&&abs_i(player.x)<300)escort_stem=1;
  if(player.z>=6050&&player.z<6220&&player.y==-220)escort_lower=1;
  if(player.z>=6220&&player.y==-290)escort_upper=1;
+ if(player.z>=7200&&player.z<=7500&&abs_i(player.x-160)<240)escort_leaf_seen=1;
+ if(player.z>=7800&&player.z<8000&&player.y==-230)escort_lastlower=1;
+ if(player.z>=8000&&player.y==-290)escort_lastupper=1;
+ if(player.z>=8640&&abs_i(player.x)<300)escort_laststem=1;
  escort_encounter(pressed);
  if(player.z>300)escort_root_seen=1;
  if(player.z>750)escort_pillar_seen=1;
@@ -216,7 +225,9 @@ static void escort_late_world(void){
 static unsigned escort_glow(int x,int z){
  int dx=x+150,dz=z-5520,q=clamp(195-(dx*dx+dz*dz)/1600,0,195);
  dx=x-35;dz=z-6550;int b=clamp(195-(dx*dx+dz*dz)/1800,0,195);if(b>q)q=b;
- if(z>=6050&&z<6220)q=q/5;
+ dx=x-150;dz=z-7330;b=clamp(195-(dx*dx+dz*dz)/1700,0,195);if(b>q)q=b;
+ dx=x+70;dz=z-8780;b=clamp(195-(dx*dx+dz*dz)/1800,0,195);if(b>q)q=b;
+ if((z>=6050&&z<6220)||(z>=7800&&z<8000))q=q/5;
  return (clamp(50+q*3/4,0,255)<<16)|(clamp(65+q,0,255)<<8)|clamp(45+q/2,0,255);
 }
 static void escort_glowtri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2){
@@ -252,7 +263,7 @@ static void escort_final_green(void){
  escort_floor(-240,240,5050,5280,-260,2,1);
  escort_glowfloor(570,5280,6050,-290,1);
  escort_glowfloor(280,6050,6220,-220,1);
- escort_glowfloor(510,6220,ESCORT_END,-290,1);
+ escort_glowfloor(510,6220,7800,-290,1);
  // Blue carved side walls through opening; dark cavity beyond relief.
  for(int z=4340;z<5050;z+=135){int zz=clamp(z+135,4340,5050);for(int side=-1;side<=1;side+=2){
   if(abs_i(camera_eye.x)>190&&side*camera_eye.x>0&&z<camera_eye.z+250)continue;
@@ -267,11 +278,62 @@ static void escort_final_green(void){
  escort_blue_stem(205,5900,-290);
  texture_shade=128;
 }
+// C1445–1447: large angular luminous green form with open spaces in ribs.
+// Its identity is not established; no attack, pickup, or HP effect assigned.
+static void escort_leaf_rib(int x,int y,int z,int side,int n){
+ int yy=y-65*n,span=95+n*9;Pos a={x,yy+22,z},b={x+side*span,yy-2,z+mul(18,isin(n*550))},c={x+side*(span-15),yy-38,z-8},d={x+side*17,yy-14,z+12};
+ tri(a,b,d,0x3de95e);tri(b,c,d,0x1bac55);
+ // A forked tip, with gaps between the lateral ribs.
+ tri(b,(Pos){x+side*(span+16),yy-47,z+5},c,0x63f68e);
+}
+static void escort_luminous_form(void){
+ int x=160,z=7350,base=-290,y=base-30;
+ if(!coarse_visible(x,z,330))return;
+ Pos a={x,y,z},b={x-23,y-260,z+15},c={x+20,y-260,z+15},d={x,y-292,z+22};
+ tri(a,b,d,0x44f16f);tri(a,d,c,0x14b852);
+ for(int n=0;n<4;n++)for(int side=-1;side<=1;side+=2)escort_leaf_rib(x,y-38,z,side,n);
+ // The upper fingers and bluish angular braces are scenic, not an asserted creature.
+ int top=y-300;
+ for(int side=-1;side<=1;side+=2){
+  Pos p={x,top,z},q={x+side*115,top-12,z+38},r={x+side*90,top+18,z-36};
+  tri(p,q,r,0x3ae971);
+  for(int n=0;n<4;n++){int xx=x+side*(28+n*24);
+   tri((Pos){xx,top,z+15},(Pos){xx+side*25,top-53,z+35},(Pos){xx+side*8,top-8,z-26},n&1?0x64ff83:0x2fca66);}
+  tri((Pos){x+side*75,top+5,z+15},(Pos){x+side*142,top+65,z+25},(Pos){x+side*85,top+80,z+2},0x16458b);
+ }
+}
+static void escort_last_cap(void){
+ // Crooked pale stalk and round violet form in the last green clearing.
+ int x=170,z=8770,base=-290;
+ Pos ring[5][6];static const short xo[]={0,-35,17,2,45},yo[]={0,-74,-180,-282,-420};
+ for(int j=0;j<5;j++)for(int i=0;i<6;i++){int a=i*683,r=j==0?25:j==1?16:j==4?8:11;ring[j][i]=(Pos){x+xo[j]+mul(r,icos(a)),base+yo[j],z+mul(r,isin(a))};}
+ for(int j=0;j<4;j++)for(int i=0;i<6;i++){int k=(i+1)%6;quad(ring[j][i],ring[j][k],ring[j+1][i],ring[j+1][k],i&1?0xc0aac3:0x8669ac);}
+ int cy=base-442,cx=x+45,r=62;Pos top={cx,cy-55,z},lo={cx,cy+35,z},mid[10];
+ for(int i=0;i<10;i++){int a=i*4096/10;mid[i]=(Pos){cx+mul(r,icos(a)),cy,z+mul(r,isin(a))};}
+ for(int i=0;i<10;i++){int j=(i+1)%10;tri(top,mid[i],mid[j],i&1?0x572e9f:0x43247b);tri(mid[i],mid[j],lo,0x241d69);}
+}
+static void escort_last_arch(void){
+ static const short xx[]={-640,-420,-220,0,240,450,640},yy[]={50,-200,-355,-415,-365,-205,50},zz[]={8910,8900,8915,8930,8940,8945,8950};
+ Pos r[7][8];for(int j=0;j<7;j++)for(int i=0;i<8;i++){int a=i*512,rad=120+(j==0||j==6?40:0);r[j][i]=(Pos){xx[j],-290+yy[j]+mul(rad,icos(a)),zz[j]+mul(rad,isin(a))};}
+ for(int j=0;j<6;j++)for(int i=0;i<8;i++){int k=(i+1)&7;texture_shade=160+i*5;escort_quad(r[j][i],r[j][k],r[j+1][i],r[j+1][k],3);}
+ texture_shade=128;
+}
+static void escort_last_world(void){
+ escort_glowfloor(280,7800,8000,-230,1);escort_glowfloor(500,8000,ESCORT_END,-290,1);
+ if(player.z<7550||camera_eye.z>7480)escort_luminous_form();
+ escort_trunk(-635,7410,1280,190);escort_trunk(640,8280,1180,175);escort_trunk(-635,8650,1120,220);
+ for(int i=0;i<3;i++){int x=-250+(i-1)*60,z=8280+(i&1)*38,h=-495-(i%2)*52;
+  box(x,-290,z,7,-290-h-24,7,0xb65a6a);escort_pink(x,z,h,38+(i&1)*7);}
+ escort_column(300,8350,-290,180,73);escort_last_cap();
+ if(player.z<8950||camera_eye.z>9050)escort_last_arch();
+ texture_shade=128;
+}
 static void escort_render(void){
+ if(escort_return_state){setRGB0(&db[active].draw,0,0,0);return;}
  setRGB0(&db[active].draw,1,4,4);tpage=escort_page;texture_tint=0;
  escort_floor(-560,560,-250,820,0,0,0);
  escort_floor(-230,230,820,1050,-50,2,1);escort_floor(-205,205,1050,1270,-100,2,1);escort_floor(-190,190,1270,1450,-150,2,1);
- escort_floor(-420,420,1450,2300,-185,3,1);if(player.z>=1800)escort_late_world();if(player.z>=3700)escort_final_green();
+ escort_floor(-420,420,1450,2300,-185,3,1);if(player.z>=1800)escort_late_world();if(player.z>=3700)escort_final_green();if(player.z>=6600)escort_last_world();
  // Do not let the near side of the arch hide Alice after crossing it.
  if(player.z<620||camera_eye.z>550)escort_root();
  escort_trunk(-645,730,1050,170);escort_trunk(650,930,1200,195);escort_trunk(-620,1800,1200,145);escort_trunk(650,2100,1180,200);

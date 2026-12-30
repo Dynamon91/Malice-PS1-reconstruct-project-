@@ -17,16 +17,16 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1480704 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:09:72
-End 00:11:72 (sector 897)
+Loaded CD Image: <local workspace> (1484800 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:09:74
+End 00:11:74 (sector 899)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
 HLE BIOS initialized.
 note: running with HLE BIOS, expect compatibility problems
 ----------------------------------------------------------
-PASS boot after 31 emu frames, trace 10 initial 0,0,0 polys501 video 320x240
+PASS boot after 31 emu frames, trace 10 initial 0,0,0 polys500 video 320x240
 PASS V2 native title route traverses pillar, bridge, ramp, orb and beam
 PASS V2 24-second title phase and blinking upper demo label
 PASS V2 attract loops to New Game with no packet overflow
@@ -291,7 +291,14 @@ PASS C later local gold contact with no invented reward
 PASS C slender blue stalk on lit foliage reached
 PASS C provisional lower passage reached by jump without health loss
 PASS C jump back to raised green flower platform
-PASS C local green route boundary, no inferred nest delivery
-PASS C escort study reset restores opening
+PASS C luminous angular green form approached without invented effect
+PASS C last local lower passage reached at unchanged 4/5
+PASS C last green ledge with pink blooms and carved form reached
+PASS C curved stem with purple cap and final green root
+PASS C local final boundary retains control and HP, no quest-success trigger
+PASS C explicit development return displays black as observed
+PASS C return to observed area-13 selector, no inferred original cause
+PASS C selector replay restores escort opening and all local state
+PASS C local escort reset restores opening
 PASS C escort study returns to original A forest
-Lightrec RAM usage: IR 420 KiB, CODE 1993 KiB, MIPS 382 KiB, TOTAL 5501 KiB, avg. IPI 5.207520
+Lightrec RAM usage: IR 434 KiB, CODE 2020 KiB, MIPS 388 KiB, TOTAL 5548 KiB, avg. IPI 5.203504
