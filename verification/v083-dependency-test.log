@@ -1,0 +1,4 @@
+mkdir -p build
+<local workspace> -O2 -ffreestanding -fno-builtin -fno-pic -mno-abicalls -mno-gpopt -G0 -msoft-float -march=r3000 -mtune=r3000 -mabi=32 -mno-llsc -fdata-sections -ffunction-sections -I<local workspace> -nostdlib -static -Wl,--gc-sections,-Map,build/calibration.map -T<local workspace> src/calibration.c -L<local workspace> -Wl,--start-group -lpsxgpu_exe_nogprel -lpsxgte_exe_nogprel -lpsxapi_exe_nogprel -lpsxetc_exe_nogprel -lpsxsio_exe_nogprel -lpsxcd_exe_nogprel -lpsxspu_exe_nogprel -lpsxpress_exe_nogprel -lc_exe_nogprel -lgcc -Wl,--end-group -o build/malice-calibration.elf
+<local workspace> build/malice-calibration.elf build/malice-calibration.exe
+<local workspace> -y disc.xml

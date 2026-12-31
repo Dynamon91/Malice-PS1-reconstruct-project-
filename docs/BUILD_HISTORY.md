@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.82
+# Malice PS1 — native reconstruction study v0.83
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/13 bright angular form
+## Milestone: C 6/1/13 fluted blue pillar material
+
+Independent opaque RGB555 flutes and dark double collars, separate native VRAM material preserving other scene textures. Actual 22 paired controller views per format isolate 288,460 changed pixels to the pillars. Local five-view color distance 564→193; independent holdout aggregate 625→514 with one local regression. Reproduced missing incremental dependency corrected. 100/600 VBlank updates retained, 240 controls per format. See docs/escort-pillar-c-v083.md.
+
+## Previous work: C 6/1/13 bright angular form
 
 Independent flaring orange/cream shell rings, long slate-blue plate, pale angular panels and emerald lower facets reflect the later PS1 footage. Actual 12 controller views per format isolate 22,504 changed pixels exclusively to the creature; one pre-encounter view is exact. Contact/Bat/health trace and 100/600 VBlank updates retained, all 240 controls per format. See docs/escort-foe-c-v082.md.
 

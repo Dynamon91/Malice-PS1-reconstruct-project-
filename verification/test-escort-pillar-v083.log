@@ -1,0 +1,25 @@
+PASS only the independent pillar atlas upload and column material UV change; geometry, all other textures, actors, motion, and collision exact
+PASS new atlas header explicitly added to Makefile dependency list, correcting reproduced stale incremental build
+PASS generator reproduces exactly 2,048 opaque RGB555 words; no transparent holes; isolated VRAM rectangle 768,320 32×64
+PASS harness changes only add optional real controller capture, normal 240 test route exact
+PASS actual independent column-off diagnostics suppress only the same column function
+SOURCE C1331/1332/1333 blue flutes with dark horizontal collars; independent C1334 holdout; local palette comparison not original texture recovery
+PASS exe: 22 matched controller views, all 288,460 changed pixels within actual column support; actor-off backgrounds exact; gameplay exact; five near-column views add 2–3 packets, other 17 packet counts exact
+PASS exe base: local palette quantile errors 114 -> 36, independent holdout 123 -> 95
+PASS exe tier1: local palette quantile errors 114 -> 36, independent holdout 123 -> 95
+PASS exe tier2: local palette quantile errors 122 -> 36, independent holdout 131 -> 95
+PASS exe tier3: local palette quantile errors 114 -> 36, independent holdout 123 -> 95
+PASS exe ledge: local palette quantile errors 100 -> 49, independent holdout 125 -> 134
+PASS exe: primary palette distance 564 -> 193 across five views; independent holdout 625 -> 514 in aggregate (four improve, ledge worsens 125 -> 134). No global accuracy percentage.
+PASS exe: dedicated 100/600 VBlank updates, max polygons 2101, zero overflow exact
+PASS cue: 22 matched controller views, all 288,460 changed pixels within actual column support; actor-off backgrounds exact; gameplay exact; five near-column views add 2–3 packets, other 17 packet counts exact
+PASS cue base: local palette quantile errors 114 -> 36, independent holdout 123 -> 95
+PASS cue tier1: local palette quantile errors 114 -> 36, independent holdout 123 -> 95
+PASS cue tier2: local palette quantile errors 122 -> 36, independent holdout 131 -> 95
+PASS cue tier3: local palette quantile errors 114 -> 36, independent holdout 123 -> 95
+PASS cue ledge: local palette quantile errors 100 -> 49, independent holdout 125 -> 134
+PASS cue: primary palette distance 564 -> 193 across five views; independent holdout 625 -> 514 in aggregate (four improve, ledge worsens 125 -> 134). No global accuracy percentage.
+PASS cue: dedicated 100/600 VBlank updates, max polygons 2101, zero overflow exact
+PASS exe: 240 controls and earlier budgets retained
+PASS cue: 240 controls and earlier budgets retained
+PASS 409 matching full-suite non-Area13 capture files byte-identical across old/new build

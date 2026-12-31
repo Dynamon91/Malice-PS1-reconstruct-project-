@@ -3,6 +3,7 @@
  * Local geometry, climbing path and guide movement are independent estimates. */
 #include "escort_textures.h"
 #include "escort_green_textures.h"
+#include "escort_pillar_texture.h"
 static uint16_t escort_page,escort_green_page;
 static unsigned escort_root_seen,escort_pillar_seen,escort_tiers,escort_lands,escort_walls,escort_dialog,escort_dialog_start,escort_seen,escort_active,escort_moves;
 static int escort_npc_x,escort_npc_z;
@@ -43,6 +44,7 @@ static void escort_reset(void){
 }
 static void escort_load(void){
  RECT r={768,256,128,64};dialog_upload(&r,(PackedTexture)PACKED_TEXTURE(escort_atlas_rle));escort_page=getTPage(2,0,768,256);
+ RECT col={768,320,32,64};dialog_upload(&col,(PackedTexture)PACKED_TEXTURE(escort_pillar_rle));
  RECT g={896,256,64,64};dialog_upload(&g,(PackedTexture)PACKED_TEXTURE(escort_green_rle));escort_green_page=getTPage(2,0,896,256);
  RECT p={640,168,256,48};dialog_upload(&p,(PackedTexture)PACKED_TEXTURE(escort_dialog_rle));
  day_alice_load();day_combat_load();escort_reset();
@@ -157,7 +159,7 @@ static void escort_column(int x,int z,int base,int height,int r){
  if(!coarse_visible(x,z,r+210))return;
  Pos ring[8][10];static const short taper[]={112,96,81,106,82,104,88,120};
  for(int j=0;j<8;j++)for(int i=0;i<10;i++){int a=i*4096/10,rr=r*taper[j]/100;ring[j][i]=(Pos){x+mul(rr,icos(a)),base-j*height/7,z+mul(rr,isin(a))};}
- for(int j=0;j<7;j++)for(int i=0;i<10;i++){int k=(i+1)%10;texture_shade=70+i*5+(j&1)*10;escort_quad(ring[j][i],ring[j][k],ring[j+1][i],ring[j+1][k],2);}
+ for(int j=0;j<7;j++)for(int i=0;i<10;i++){int k=(i+1)%10;texture_shade=70+i*5+(j&1)*10;f_texquad(ring[j][i],ring[j][k],ring[j+1][i],ring[j+1][k],0,64,31,127);}
  texture_shade=128;
 }
 static void escort_trunk(int x,int z,int h,int r){

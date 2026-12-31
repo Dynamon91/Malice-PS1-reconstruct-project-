@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.82`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.83`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.82 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.82/malice-calibration.exe) |
-| v0.82 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.82/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.82/malice-calibration.cue) |
+| v0.83 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.83/malice-calibration.exe) |
+| v0.83 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.83/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.83/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.82/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.83/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.82 bright form proof](verification/test-escort-foe-v082.log) covers 12 matched controller views, independent actor-on/off isolation, and preserved encounter state and update budget. [Regression log](verification/test-v082-regressions.log) preserves the earlier verified milestones through v0.81. [Clean build comparison](verification/verify-v082-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
+**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.83 pillar proof](verification/test-escort-pillar-v083.log) covers 22 matched controller views, independent column-on/off isolation, and preserved encounter state and update budget. [Regression log](verification/test-v083-regressions.log) preserves the earlier verified milestones through v0.82. [Clean build comparison](verification/verify-v083-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
 
 Real PlayStation hardware validation is still pending.
 
@@ -42,14 +42,14 @@ Real PlayStation hardware validation is still pending.
 | 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight |
 | 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation |
 | 6 / 1 / 9 | Fiery interior | Partial playable native recreation |
-| 6 / 1 / 13 | Dark forest, pillars and escort | Partial playable native recreation; both distinct winged forms refined; pillars and clearings next |
+| 6 / 1 / 13 | Dark forest, pillars and escort | Partial playable native recreation; both winged forms and blue pillar material refined; threshold and clearings next |
 | 6 / 1 / 15 | Eclipse and stone corridors | Partial playable native recreation |
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.82):** the distinct bright angular form now has a flaring orange/cream shell, elongated slate-blue plate, pale angular panels and emerald accents. All 22,504 changed pixels across 12 matched controller views per format are isolated to the actor. Contact, Bat and health trace, actor-off backgrounds and 100/600 update budget remain unchanged. [Evidence notes](docs/escort-foe-c-v082.md).
+**Latest milestone (v0.83):** a separate opaque blue fluted pillar material with dark double collars, retaining the existing geometry and other environment textures. Actual 22 paired controller views isolate 288,460 changes to the columns; the local five-view color distance improves 564→193. The generated header now correctly triggers recompilation. [Evidence notes](docs/escort-pillar-c-v083.md).
 
-**Next:** refine the Area 13 pillars, carved stone materials and clearings against the later PS1 footage. The exact original map, names, routes and quest outcomes remain unknown.
+**Next:** correct pre-existing side-threshold occlusion and refine the local carved stone border, clearings and environment against later PS1 evidence. The exact original map and quest outcomes remain unknown.
 
 The [coverage roadmap](docs/whole-game-roadmap.md) distinguishes recreated features, remaining evidence-guided work and undocumented details. The [full build history](docs/BUILD_HISTORY.md) retains earlier detail and milestone evidence.
 
