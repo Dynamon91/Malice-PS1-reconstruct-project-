@@ -630,3 +630,10 @@ The late tunnel opening now uses independently authored transparent native flame
 The tunnel surfaces now use an independently authored darker entrance, red interior phase and asymmetric amber/gold cast near the fire opening, based on C249–251. The sign and dust texture words, tunnel geometry, flame, camera and gameplay are all unchanged. The source light phase is an approximation, not a recovered original animation.
 
 68 fixed-phase late-route views, 29 visibly altered, 411,831 pixel changes confined to tunnel surfaces. The same 329 gameplay updates remain exactly 1,110 VBlanks, peak packet usage 42,152 bytes with zero rejects. Five selected local RGB quantile comparisons improve in aggregate from 1,889 to 1,332; viewpoints differ, so this is not a global fidelity score. All 67 preceding rider/UI captures remain exact. Full suite 240 per format. See docs/wing-tunnel-light-v121.md.
+
+
+## Milestone v0.122: golden ground motif
+
+The broad golden ground motif visible in C248 is now represented by an independently authored rough radial 64 × 64 RGB555 texture, an irregular cutout and four native flat ground quadrants. Its exact source identity, elevation and lighting are unknown, so the existing collision height and all gameplay remain unchanged. The earlier more costly fan was rejected; the final quadrants preserve the previous update pace.
+
+68 fixed-phase late-route views, seven visibly altered, 141,064 pixel changes confined to golden floor support. All 440,025 previously visible rider-support pixels remain visible, and the same 329 gameplay updates remain exactly 1,110 VBlanks, peak packet usage 42,152 bytes with zero rejects. Three selected local C248 RGB quantile distances change 1,795→73, 1,834→114, 1,856→151; viewpoint differs, not a global fidelity score. All 67 preceding rider/UI captures remain exact. Full suite 240 per format. See docs/wing-gold-floor-v122.md.

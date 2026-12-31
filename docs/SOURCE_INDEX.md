@@ -9,4 +9,10 @@
 - [Museum description](https://www.playstationmuseum.com/malice.html), [Unseen64](https://www.unseen64.net/2010/03/20/malice-psx-cancelled/), [source notes](plot-ps1-source-notes.md), [2013 collector correspondence](https://thecodelair.com/assemblergames/threads/42535/page-2/), [PtoP index](https://web.archive.org/web/20130511082847/http://ptoponline.com/?p=1000), [further visual research](press-forum-ark-followup.md).
 - 42 verified distinct static visual references, including modern collector captures, sketches and 2013 March 25 title still. No proven period press scan. 14 user-supplied videos, ~63:32 summed durations excluding known duplicate G and re-encoded overlapping K/L/M; remaining overlaps not removed. Only the provided logo is displayed publicly by user authorization. No raw footage, original ROM/BIOS/music included.
 
+
+## Provenance exclusions
+
+- **Audio, separate from source B:** On 29 March 2010, the author of the [Unseen64 retrospective](https://www.unseen64.net/2010/03/20/malice-psx-cancelled/#comments) attributed the music in that article's second embedded video to *Um Jammer Lammy*. The original embed ID/order has not been verified; exclude the attributed soundtrack as evidence for Malice audio, without assigning it to source C, the Museum montage or another local file. This is not a recovered native score or effect.
+- **Transition history only:** [Edge issue 98, June 2001, pp. 46–53](https://en.magazedia.com/edge-no-98-june-2001) is an Xbox preview that discusses the PlayStation transition. No image there has been verified as a PS1 capture; do not use its visuals or gameplay as PS1 evidence.
+
 The [historical initial catalogue](REFERENCE.md) records the first research pass, not the current implementation state.

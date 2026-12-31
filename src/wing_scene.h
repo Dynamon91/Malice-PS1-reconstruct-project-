@@ -4,7 +4,8 @@
 #include "wing_textures.h"
 #include "wing_dialog_font.h"
 #include "wing_late_textures.h"
-static uint16_t wing_page,wing_late_page,wing_dust_page;
+#include "wing_gold_floor.h"
+static uint16_t wing_page,wing_late_page,wing_dust_page,wing_gold_floor_page;
 static unsigned wing_late_seen,wing_gems,wing_gem_flash,wing_gem_last,wing_heart_seen,wing_tunnel_seen,wing_tunnel_exit,wing_end_tick;
 enum {WING_END_Z=7900,WING_GEMS=6,WING_HAZARDS=7};
 static const short wing_gx[]={0,0,180,-180,0,0},wing_gz[]={3510,4210,4820,5650,6610,7570};
@@ -33,6 +34,7 @@ static void wing_reset(void){
 }
 static void wing_load(void){
  RECT r={640,256,128,128};DrawSync(0);LoadImage(&r,(const uint32_t*)wing_atlas_tex);DrawSync(0);wing_page=getTPage(2,0,640,256);RECT q={768,256,128,64};dialog_upload(&q,(PackedTexture)PACKED_TEXTURE(wing_late_tex_rle));wing_late_page=getTPage(2,0,768,256);RECT dust={896,256,64,64};dialog_upload(&dust,(PackedTexture)PACKED_TEXTURE(wing_dust_tex_rle));wing_dust_page=getTPage(2,0,896,256);
+ RECT gold={960,256,64,64};dialog_upload(&gold,(PackedTexture)PACKED_TEXTURE(wing_gold_floor_tex));wing_gold_floor_page=getTPage(2,0,960,256);
  day_alice_load();day_combat_load();wing_reset();
 }
 static void wing_step(unsigned keys,unsigned pressed){
@@ -499,8 +501,27 @@ static void wing_dust_draw(void){
   f_texquad((Pos){x-r,-h*2,z},(Pos){x+r,-h*2,z},(Pos){x-r,-5,z},(Pos){x+r,-5,z},0,0,63,63);}
  texture_tint=0;tpage=old;
 }
+/* C248: broad golden circular ground motif just before the tunnel.
+ * Its exact geometry/lighting and identity are unknown. Render a
+ * source-guided floor patch, not a new collision height or trigger. */
+static void wing_gold_floor_draw(void){
+ if(player.z<6480||player.z>=6820||!coarse_visible(0,6490,560))return;
+ int phase=clamp(170-abs_i(player.z-6650),0,170),light=phase*145/170;
+ if(light<=0)return;
+ uint16_t old=tpage;tpage=wing_gold_floor_page;int ot=texture_tint;
+ texture_tint=(clamp(light,1,160)<<16)|(clamp(light,1,160)<<8)|clamp(light*3/4,1,128);
+ // Four flat quadrants with cutout corners: preserve the actual ground
+ // and avoid a high-cost fan or an invented raised collision surface.
+ ground_pass=2;
+ for(int j=0;j<2;j++)for(int i=0;i<2;i++){
+  int x=-560+i*560,z=6200+j*290,u=i*32,v=j*32;
+  f_texquad((Pos){x,-2,z},(Pos){x+560,-2,z},(Pos){x,-2,z+290},(Pos){x+560,-2,z+290},u,v,u+31,v+31);
+ }
+ ground_pass=0;texture_tint=ot;tpage=old;
+}
 static void wing_late_draw(void){
  if(player.z<2650)return;
+ wing_gold_floor_draw();
  wing_fire_arch(-180,3800);wing_fire_arch(180,5200);wing_stump(0,4400);wing_stump(-170,6000);
  wing_danger(325,4050);wing_danger(-330,6390);wing_heart_draw();
  for(int i=0;i<WING_GEMS;i++)if(!(wing_gems&(1u<<i))&&abs_i(player.z-wing_gz[i])<1400&&coarse_visible(wing_gx[i],wing_gz[i],90))

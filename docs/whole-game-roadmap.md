@@ -186,3 +186,8 @@ The late tunnel opening now uses independently authored transparent native flame
 ### v0.121 late tunnel illumination
 
 The tunnel surfaces now use an independently authored darker entrance, red interior phase and asymmetric amber/gold cast near the fire opening, based on C249–251. The sign and dust texture words, tunnel geometry, flame, camera and gameplay are all unchanged. The source light phase is an approximation, not a recovered original animation. 68 native late-route views; remaining rider, exterior and original source details not yet matched.
+
+
+### v0.122 golden ground motif
+
+The broad golden ground motif visible in C248 is now represented by an independently authored rough radial 64 × 64 RGB555 texture, an irregular cutout and four native flat ground quadrants. Its exact source identity, elevation and lighting are unknown, so the existing collision height and all gameplay remain unchanged. The earlier more costly fan was rejected; the final quadrants preserve the previous update pace. 68 native late-route views; remaining heart/foliage/props and original source details not yet matched.
