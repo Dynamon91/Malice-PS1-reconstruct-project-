@@ -1,0 +1,25 @@
+PASS only hut model/material, dedicated texture slot, and initial one-tick phase compensation for synchronized upload; no gameplay, character or other renderer change
+PASS independently generated native RGB555 material exact
+PASS exe: 455 matched actual updates, exact 1020 VBlank transition and zero rejects; 409 same-tick diagnostic/model views with 2490841 changes solely on hut support; actor, subtitles, background exact
+PASS exe: escortpacket 2816 earlier stress records and captures exact
+PASS exe: escortfirstpacket 256 earlier stress records and captures exact
+PASS exe: sandplant 256 earlier stress records and captures exact
+PASS exe: sandrock 256 earlier stress records and captures exact
+PASS exe: sandlight 256 earlier stress records and captures exact
+PASS exe: firecorridor 512 earlier stress records and captures exact
+PASS exe: fireleaf 256 earlier stress records and captures exact
+PASS exe: fireoverhead 256 earlier stress records and captures exact
+PASS exe: mooncorridor 768 earlier stress records and captures exact
+PASS exe: current human, witch, moon load and other side route images unchanged
+PASS cue: 455 matched actual updates, exact 1020 VBlank transition and zero rejects; 409 same-tick diagnostic/model views with 2490841 changes solely on hut support; actor, subtitles, background exact
+PASS cue: escortpacket 2816 earlier stress records and captures exact
+PASS cue: escortfirstpacket 256 earlier stress records and captures exact
+PASS cue: sandplant 256 earlier stress records and captures exact
+PASS cue: sandrock 256 earlier stress records and captures exact
+PASS cue: sandlight 256 earlier stress records and captures exact
+PASS cue: firecorridor 512 earlier stress records and captures exact
+PASS cue: fireleaf 256 earlier stress records and captures exact
+PASS cue: fireoverhead 256 earlier stress records and captures exact
+PASS cue: mooncorridor 768 earlier stress records and captures exact
+PASS cue: current human, witch, moon load and other side route images unchanged
+PASS 443 matching unrelated full-suite frames identical; 3 intentional hut-visible changes

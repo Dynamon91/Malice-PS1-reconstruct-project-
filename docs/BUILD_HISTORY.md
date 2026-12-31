@@ -531,3 +531,11 @@ Independently authored tapered hair rings, offset bun, darker vertex ridges, wid
 ### v0.107 — skeletal riddle speaker
 
 Independent source-guided skull, dark sockets, pale collar, short ragged coat, elongated curved bones and subdued hat from C542–546. 268 same-tick paired actual model-off diagnostic views each, 824,681 changes solely speaker support; 455 timed updates and 1,020 VBlanks exact. 240 controller verifications, 5,632 prior stress records and 39 human/44 witch poses retained. [Evidence notes](docs/riddle-model-v107.md).
+
+
+## Milestone v0.108: riddle hut architecture
+
+Later PS1 reference C542–548 shows a dark broad eave, mottled horizontal warm shingle roof, bent chimney, weathered slate/teal left panels, warm orange right panels and dark arched entry. The independently authored low-poly geometry and four native 64 × 64 indexed RGB555 tiles refine those local features without importing source pixels. The tiles occupy previously free VRAM; the original architecture, topology and material remain unknown. The existing timed sequence, speaker and captions remain intact. Small scheduling corrections preserve the previous native cue pace.
+
+
+409 real paired same-tick views per format; 2,490,841 changes confined to hut support, 455 updates and 1,020 VBlanks preserved. All 240 controller checks and the previous 5,632 stress updates remain exact. See docs/riddle-hut-v108.md.

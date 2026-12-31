@@ -116,3 +116,8 @@ Native independent silhouette and articulation refinements of the source witch. 
 ### v0.107 riddle speaker
 
 Independent source-guided visual model of the skeletal speaker, preserving all timed-dialogue mechanics and other stages. 268 exact cue-tick model comparisons; further architecture, UI and other character/environment likeness remain.
+
+
+### v0.108 riddle hut
+
+Independently authored source-guided architecture and indexed textures; precise native dialogue pace retained in 409 matched actual views per format. Further surrounding terrain, character models, UI and unknown details remain.

@@ -7,47 +7,74 @@ static void intro_frustum(int x,int y,int z,int rx,int rz,int h,int r2,int z2,in
  Pos low[12],hi[12];intro_ring(low,x,y,z,rx,rz,n);intro_ring(hi,x,y-h,z,r2,z2,n);
  for(int i=0;i<n;i++){int j=(i+1)%n;quad(low[i],low[j],hi[i],hi[j],i&1?a:b);tri((Pos){x,y-h,z},hi[i],hi[j],b);}
 }
+static Pos intro_front(int x,int y,int z,int xx,int yy){
+ return (Pos){x+xx,yy,z-144+abs_i(xx)*42/132+(-yy)*8/190};
+}
 static void intro_hut(int x,int z){
- // Irregular red/orange plank walls, open doorway, bent pointed roof.
+ // Native weathered cylindrical hut; front arch and eave visible in C.
+ uint16_t old=tpage;tpage=getTPage(2,0,960,256);
  Pos b[8],t[8];intro_ring(b,x,0,z,188,144,8);intro_ring(t,x,-190,z,173,136,8);
- for(int i=0;i<8;i++){int j=(i+1)%8;
-  // Camera faces front (-Z). Build real aperture in the central face.
-  if(i==5||i==6){
-   Pos p=b[i],q=b[j],v=t[i],w=t[j];Pos mid={x,-130,z-155};
-   tri(v,w,mid,0x8e2910);
-   if(i==5)quad(p,(Pos){x-53,0,z-149},v,(Pos){x-53,-115,z-149},0xb63810);
-   else quad((Pos){x+53,0,z-149},q,(Pos){x+53,-115,z-149},w,0xca5118);
-  }else{
-   for(int k=0;k<6;k++){
-    int f=k*4096/6,g=(k+1)*4096/6;
-    Pos p={b[i].x+mul(t[i].x-b[i].x,f),-190*k/6,b[i].z+mul(t[i].z-b[i].z,f)},q={b[j].x+mul(t[j].x-b[j].x,f),p.y,b[j].z+mul(t[j].z-b[j].z,f)};
-    Pos v={b[i].x+mul(t[i].x-b[i].x,g),-190*(k+1)/6,b[i].z+mul(t[i].z-b[i].z,g)},w={b[j].x+mul(t[j].x-b[j].x,g),v.y,b[j].z+mul(t[j].z-b[j].z,g)};
-    quad(p,q,v,w,(i==7||i==0)?(k&1?0x9a2c14:0xe37c26):(k&1?0x5c2322:0xb75816));
-   }
+ for(int i=0;i<8;i++){if(i==5||i==6)continue;int j=(i+1)%8;
+  int u=(b[i].x+b[j].x<x*2)?16:0;texture_tint=i<4?0x595951:0x9c9b82;
+  f_texquad(b[i],b[j],t[i],t[j],u,63,u+15,0);
+ }
+ // Faceted front walls, preserve a true aperture under a curved arch.
+ for(int side=-1;side<=1;side+=2){
+  int u=side<0?16:0;texture_tint=side<0?0x717e72:0xc2a36a;
+  Pos a=intro_front(x,0,z,side*132,0),b=intro_front(x,0,z,side*66,0),c=intro_front(x,0,z,side*122,-190),d=intro_front(x,0,z,side*66,-190);
+  f_texquad(a,b,c,d,u,63,u+15,0);
+ }
+ // Dark room recessed behind the actual curved entrance; amber stone trim.
+ Pos archi[7],archo[7];
+ for(int i=0;i<=6;i++){
+  int a=i*2048/6;archi[i]=intro_front(x,0,z,mul(51,icos(a)),-99-mul(51,isin(a)));
+  archo[i]=intro_front(x,0,z,mul(70,icos(a)),-99-mul(65,isin(a)));
+  archi[i].z-=4;archo[i].z-=4;
+ }
+ Pos mid=intro_front(x,0,z,0,-94);mid.z+=10;
+ for(int i=0;i<6;i++){
+  Pos a=archi[i],b=archi[i+1];a.z+=12;b.z+=12;tri(mid,a,b,0x08070b);
+  texture_tint=i==0||i==5?0x966b44:0xc29870;
+  f_texquad(archi[i],archi[i+1],archo[i],archo[i+1],48,50,63,5);
+  Pos c=intro_front(x,0,z,archo[i].x-x,-190),d=intro_front(x,0,z,archo[i+1].x-x,-190);
+  texture_tint=0x9b6946;f_texquad(archo[i],archo[i+1],c,d,0,63,15,0);
+ }
+ Pos door_a=intro_front(x,0,z,-51,0),door_b=intro_front(x,0,z,51,0),door_c=archi[6],door_d=archi[0];door_a.z+=8;door_b.z+=8;door_c.z+=8;door_d.z+=8;quad(door_a,door_b,door_c,door_d,0x08070b);
+ for(int side=-1;side<=1;side+=2){
+  int i=side<0?6:0;Pos a=intro_front(x,0,z,side*51,0),b=intro_front(x,0,z,side*70,0);
+  texture_tint=side<0?0x78553b:0xc58b5e;f_texquad(a,b,archi[i],archo[i],48,63,63,0);
+ }
+ // Broad dark underside and angular eaves, then weathered shingle rows.
+ Pos roof[6][10];const short widths[]={236,249,195,132,72,19},depths[]={186,199,155,105,58,21},ys[]={-176,-190,-221,-260,-301,-342},offset[]={0,0,1,7,23,37};
+ for(int k=0;k<6;k++)intro_ring(roof[k],x+offset[k],ys[k],z,widths[k],depths[k],10);
+ for(int i=0;i<10;i++){
+  int j=(i+1)%10;quad(roof[0][i],roof[0][j],roof[1][i],roof[1][j],0x08070a);
+  tri((Pos){x,-176,z},roof[0][j],roof[0][i],0x060609);
+ }
+ // Above the eave the worn shingle rows are visible. The low close
+ // view shows the shadowed underside/front rather than bright roof tiles.
+ // The crossover models the two observed camera views, not a recovered
+ // original light map. Keep the four continuous shingle UV bands.
+ int low=clamp((-camera_eye.y-105)*256/120,0,256);
+ for(int k=1;k<5;k++)for(int i=0;i<10;i++){
+  int j=(i+1)%10;
+  if(low<20)quad(roof[k][i],roof[k][j],roof[k+1][i],roof[k+1][j],0x09080a);
+  else{
+   texture_tint=tint(i<5?0x82806a:0xaa8363,26+low*230/256);
+   int top=(k-1)*63/4,bot=k*63/4;
+   f_texquad(roof[k][i],roof[k][j],roof[k+1][i],roof[k+1][j],32,bot,47,top);
   }
  }
- // Arch jambs and shadow inside doorway.
- quad((Pos){x-53,0,z-145},(Pos){x+53,0,z-145},(Pos){x-53,-118,z-145},(Pos){x+53,-118,z-145},0x100b10);
- tri((Pos){x-53,-118,z-145},(Pos){x+53,-118,z-145},(Pos){x,-155,z-145},0x100b10);
- for(int s=-1;s<=1;s+=2){
-  box(x+s*69,0,z-145,12,116,7,0xcc5323);
-  quad((Pos){x+s*58,-114,z-149},(Pos){x+s*83,-114,z-149},(Pos){x+s*5,-163,z-149},(Pos){x+s*26,-160,z-149},0x98451c);
- }
- // Uneven dark shingled rings and leaning chimney.
- uint16_t old=tpage;tpage=groundpage;
- Pos r[5][10];
- const short widths[]={245,188,127,68,18},depths[]={194,153,100,57,20},ys[]={-181,-213,-251,-292,-337},offset[]={0,0,9,27,42};
- for(int k=0;k<5;k++)intro_ring(r[k],x+offset[k],ys[k],z,widths[k],depths[k],10);
- for(int k=0;k<4;k++)for(int i=0;i<10;i++){
-  int j=(i+1)%10;texture_tint=k&1?0x77532e:0x493320;
-  f_texquad(r[k][i],r[k][j],r[k+1][i],r[k+1][j],64,64,127,127);
- }
  texture_tint=0;tpage=old;
- box(x+45,-327,z,23,55,22,0x85532a);
- for(int s=-1;s<=1;s+=2){
-  int xx=x+s*123;box(xx,-63,z-105,27,48,9,0x39211b);
-  for(int j=0;j<2;j++)for(int k=0;k<2;k++)box(xx-13+26*k,-68-j*22,z-116,10,17,3,0xffcb24);
- }
+ // Leaning taper and amber cap, not an inferred interactive object.
+ Pos p[4]={{x+21,-337,z-14},{x+52,-337,z-14},{x+52,-337,z+14},{x+21,-337,z+14}};
+ Pos q[4]={{x+27,-395,z-13},{x+53,-405,z-13},{x+53,-405,z+12},{x+27,-395,z+12}};
+ for(int i=0;i<4;i++){int j=(i+1)&3;quad(p[i],p[j],q[i],q[j],i&1?0x775024:0x48351b);}
+ quad(q[0],q[1],q[3],q[2],0xd2ab38);
+ // Distinct pale cyan detail on left and orange on right; no inferred sign text.
+ Pos l=intro_front(x,0,z,-110,-95),r=intro_front(x,0,z,-83,-95);
+ l.z-=5;r.z-=5;quad(l,r,(Pos){l.x,l.y-8,l.z},(Pos){r.x,r.y-8,r.z},0x9ac2b6);
+ int xx=x-99,zz=z-117;quad((Pos){xx-4,-75,zz},(Pos){xx+5,-75,zz},(Pos){xx-4,-110,zz},(Pos){xx+5,-110,zz},0xc5eee3);
 }
 static void intro_pyramid(int x,int z,int radius,int h){
  Pos top={x,-h,z},a={x-radius,0,z-radius},b={x+radius,0,z-radius},c={x+radius,0,z+radius},d={x-radius,0,z+radius};
