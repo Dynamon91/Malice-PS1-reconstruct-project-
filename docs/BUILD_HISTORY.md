@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.62
+# Malice PS1 — native reconstruction study v0.63
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/2 first woodland clearing materials
+## Milestone: C 6/1/2 curved trunks and dark bark
+
+Independently authored native bark material, bent/narrowed five-ring silhouettes, low flared root buttresses and placement/height-dependent green and cool-blue shading. The fifteen original collision centers and radii remain untouched. Five local bark colors move toward C reference samples, while all six v0.62 ground regions and 200,558 model/HUD/collectible marker pixels remain exact. A native no-trunk diagnostic verifies the projected root change without changing physics. See docs/cat-trunks-c-v063.md.
+
+## Previous work: C 6/1/2 first woodland clearing materials
 
 Repainted independent RGB555 atlas for the first clearing: asymmetric emerald grass lighting, cool dark foreground, worn copper paving and broken green/olive fringe. First contour's paired leaf triangles lean outward without adding clumps. Six local mean RGB distances to the C293.4 sample improve, while model/HUD/collectible markers are exact across 56 matched native views. See docs/cat-clearing-c-v062.md.
 

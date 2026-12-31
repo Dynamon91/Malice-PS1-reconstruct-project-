@@ -6,9 +6,10 @@
  */
 #include "cat_textures.h"
 #include "cat_tail_texture.h"
+#include "cat_bark_texture.h"
 static void pond_reset(void);static void pond_load(void);static int pond_solid(int x,int z);
 static void witch_reset(void);static void witch_load(void);static int witch_solid(int x,int z);
-static uint16_t catpage,catground2page,catnestpage;
+static uint16_t catpage,catground2page,catnestpage,catbarkpage;
 enum {CAT_NEST_LENGTH=510};
 static unsigned cat_gems,cat_pickups,cat_flips;
 static int cat_burst,cat_last_gem,cat_cs,cat_sn,cat_cp,cat_sp;
@@ -16,13 +17,41 @@ static const short cat_crystals[17][2]={{-542,889},{-101,1099},{31,1576},{352,10
 static const Trunk cat_trunks[]={{-700,848,96,1420},{1161,1361,220,1480},{-1060,380,195,1470},{1270,-20,230,1570},{-900,1570,135,1450},{-320,2050,180,1560},{500,2140,190,1520},{1330,2020,140,1510},{-1390,1700,170,1490},{-1060,2720,160,1560},{810,2760,135,1500},{-750,3470,210,1650},{1000,3750,200,1650},{-190,4170,180,1580},{740,4430,195,1600}};
 enum {CAT_NTRUNKS=sizeof cat_trunks/sizeof cat_trunks[0]};
 static Pos cat_trunk_mesh[CAT_NTRUNKS][5][8];
+static uint32_t cat_trunk_tint[CAT_NTRUNKS][4][8];
+static const short cat_trunk_nx[8]={4096,1697,-1697,-4096,-4096,-1697,1697,4096},
+                   cat_trunk_nz[8]={1697,4096,4096,1697,-1697,-4096,-4096,-1697};
 static void cat_init(void){
  catpage=getTPage(2,0,896,0);catground2page=getTPage(2,0,896,256);catnestpage=getTPage(2,0,896,0);
+ catbarkpage=getTPage(2,0,704,0);
  static const short cs[8]={4096,2896,0,-2896,-4096,-2896,0,2896},sn[8]={0,2896,4096,2896,0,-2896,-4096,-2896};
+ static const short heights[5]={0,512,1365,2731,4096},bends[5]={0,256,1024,2458,4096};
+ static const short radii[5]={4096,3970,3690,3277,2867};
+ static const short green[4]={32,24,11,5};
  for(int n=0;n<CAT_NTRUNKS;n++){Trunk t=cat_trunks[n];
+  // The source's trunks flare at their feet and curve away above them.
+  // Collision radii stay at the earlier measured center/extent.
+  int bx=(t.x<0?-1:1)*t.r*(n==1?3:2)/4,bz=((n&1)?-1:1)*t.r/3;
   for(int j=0;j<5;j++)for(int i=0;i<8;i++){
-   int h=j*t.h/4,v=j==0?t.r*6/5:t.r-(t.r/4)*j/4;
-   cat_trunk_mesh[n][j][i]=(Pos){t.x+mul(v,cs[i]),-h,t.z+mul(v,sn[i])};
+   int h=mul(heights[j],t.h),v=j==0?t.r+24:mul(t.r,radii[j]);
+   int variation=((i*7+n*11)%9)-4;
+   v+=v*variation/48;
+   if(j==0)v=clamp(v,t.r-4,t.r+35);
+   int cx=t.x+mul(bx,bends[j]),cz=t.z+mul(bz,bends[j]);
+   cat_trunk_mesh[n][j][i]=(Pos){cx+mul(v,cs[i]),-h,cz+mul(v,sn[i])};
+  }
+  int dx=70-t.x,dz=940-t.z,den=abs_i(dx)+abs_i(dz);
+  int near=clamp((2000-clamp(den-t.r*2,0,2000))*4096/2000,0,4096);
+  for(int j=0;j<4;j++)for(int i=0;i<8;i++){
+   int facing=den?(cat_trunk_nx[i]*dx+cat_trunk_nz[i]*dz)/den:4096;
+   int shadow=clamp(-facing,0,4096);facing=clamp(facing,0,4096);
+   int light=mul(near,facing);
+   // C293.4: left trunk remains in shade, right inner base receives green light.
+   // C296–297: obscured faces retain cold blue bark ridges, not a pure black pole.
+   if(n==0)light=light*3/5;
+   int rr=2+mul(5,light),gg=4+mul(green[j],light),bb=14+j*2+mul(20,shadow)-mul(7,light);
+   if(n==0&&j==0)gg+=6;
+   if(n==1)gg+=j==0?18:j==1?14:j==2?5:0;
+   cat_trunk_tint[n][j][i]=(rr<<16)|(gg<<8)|bb;
   }
  }
 }
@@ -40,6 +69,7 @@ static void cat_load_model(void){
 }
 static void cat_load_ground(void){
  cat_load_model();forest_reload_shared();
+ RECT bark={704,64,64,64};dialog_upload(&bark,(PackedTexture)PACKED_TEXTURE(cat_bark_tex_rle));
  RECT r={640,256,256,256},s={896,256,128,256},n={896,192,64,64},c={640,128,256,40};DrawSync(0);LoadImage(&r,(const uint32_t*)cat_ground_tex);DrawSync(0);LoadImage(&s,(const uint32_t*)cat_ground2_tex);DrawSync(0);LoadImage(&n,(const uint32_t*)cat_nest_tex);DrawSync(0);LoadImage(&c,(const uint32_t*)cat_caption_tex);DrawSync(0);witch_load();pond_load();
 }
 static int cat_solid(int x,int z){
@@ -101,19 +131,31 @@ static void cat_ground_draw(void){
 }
 static void cat_wood(int n){
  Trunk t=cat_trunks[n];if(abs_i(t.z-player.z)>1900||abs_i(t.x-player.x)>1900||!coarse_visible(t.x,t.z,t.r*2))return;
- Pos (*r)[8]=cat_trunk_mesh[n];uint16_t old=tpage;tpage=barkpage;cull_back=1;
+ Pos (*r)[8]=cat_trunk_mesh[n];uint16_t old=tpage;tpage=catbarkpage;cull_back=1;
  int ex=camera_eye.x-t.x,ez=camera_eye.z-t.z;
- static const short nx[8]={4096,1697,-1697,-4096,-4096,-1697,1697,4096},nz[8]={1697,4096,4096,1697,-1697,-4096,-4096,-1697};
- // Dark trunks on C have only low green light near bases.
- int oldshade=texture_shade;texture_shade=30;
+ int oldtint=texture_tint;static const short vv[5]={127,112,96,80,64};
  for(int j=0;j<4;j++)for(int i=0;i<8;i++){
-  int k=(i+1)&7;if(ex*nx[i]+ez*nz[i]<0&&ex*ex+ez*ez>t.r*t.r*3)continue;
+  int k=(i+1)&7;
+  // A small angular margin keeps bent silhouettes from losing side faces.
+  if(ex*cat_trunk_nx[i]+ez*cat_trunk_nz[i]<-(abs_i(ex)+abs_i(ez))*512&&ex*ex+ez*ez>t.r*t.r*3)continue;
   if(depth(r[j][i])<70&&depth(r[j][k])<70)continue;
-  f_texquad(r[j+1][i],r[j+1][k],r[j][i],r[j][k],(i&1)*32,0,(i&1)*32+31,63);
+  texture_tint=cat_trunk_tint[n][j][i];
+  f_texquad(r[j+1][i],r[j+1][k],r[j][i],r[j][k],i*8,vv[j+1],i*8+7,vv[j]);
  }
- texture_shade=oldshade;cull_back=0;tpage=old;
- // Flared roots; material darkness informed by reference.
- for(int i=0;i<4;i++){int a=i*1024;Pos p={t.x+mul(t.r*3/2,icos(a)),0,t.z+mul(t.r*3/2,isin(a))};tri(p,r[0][i*2],r[1][i*2],0x102512);}
+ texture_tint=oldtint;cull_back=0;tpage=old;
+ // Low asymmetric buttress leaves the existing collision cylinder intact.
+ // Two faces for the two prominent first-clearing trunks, four
+ // single broad root faces for the other local trunks.
+ for(int i=0;i<4;i++){
+  int idx=(i*2+(n&1))&7,a=idx*512;
+  int reach=t.r*3/2+((i+n)%3)*12;
+  Pos p={t.x+mul(reach,icos(a)),0,t.z+mul(reach,isin(a))};
+  Pos ridge={r[0][idx].x,-clamp(t.r/2,32,95),r[0][idx].z};
+  unsigned color=cat_trunk_tint[n][0][idx],g=(color>>8)&255;
+  unsigned col=0x020006|((g/2+3)<<8);
+  tri(p,r[0][(idx+7)&7],ridge,col);
+  if(n<2)tri(p,ridge,r[0][(idx+1)&7],col+0x000402);
+ }
 }
 static const short cat_edge[][2]={{-614,1328},{-471,1615},{-170,1656},{191,1656},{469,1394},{611,1125},{594,910},{417,718},{217,606},{25,576},{-158,652},{-360,809},{-495,1000}};
 static const short cat_edge2[][2]={{-470,2640},{-230,2490},{85,2450},{450,2540},{620,2820},{470,3010},{170,3100},{-140,3080},{-420,2930}};

@@ -1,0 +1,225 @@
+{
+  "scope": "C293.4 primary R2 relative camera; C297.2 close dark blue bark corroboration, not aligned views",
+  "zones": [
+    {
+      "name": "left-core",
+      "source": "C293.4",
+      "source_box": [
+        70,
+        51,
+        84,
+        72
+      ],
+      "native_mode": "catground",
+      "native_frame": "reference",
+      "native_box": [
+        68,
+        47,
+        83,
+        70
+      ],
+      "source_samples": 294,
+      "mean_rgb": [
+        0.0374,
+        0.619,
+        0.0816
+      ],
+      "source_blue_dominant": 0
+    },
+    {
+      "name": "left-base",
+      "source": "C293.4",
+      "source_box": [
+        72,
+        72,
+        91,
+        84
+      ],
+      "native_mode": "catground",
+      "native_frame": "reference",
+      "native_box": [
+        71,
+        67,
+        91,
+        81
+      ],
+      "source_samples": 228,
+      "mean_rgb": [
+        0.0351,
+        3.1535,
+        0.3026
+      ],
+      "source_blue_dominant": 0
+    },
+    {
+      "name": "right-high",
+      "source": "C293.4",
+      "source_box": [
+        302,
+        22,
+        319,
+        45
+      ],
+      "native_mode": "catground",
+      "native_frame": "reference",
+      "native_box": [
+        306,
+        22,
+        319,
+        45
+      ],
+      "source_samples": 391,
+      "mean_rgb": [
+        0.4859,
+        3.243,
+        0.2455
+      ],
+      "source_blue_dominant": 0
+    },
+    {
+      "name": "right-low",
+      "source": "C293.4",
+      "source_box": [
+        287,
+        45,
+        310,
+        64
+      ],
+      "native_mode": "catground",
+      "native_frame": "reference",
+      "native_box": [
+        295,
+        46,
+        319,
+        68
+      ],
+      "source_samples": 437,
+      "mean_rgb": [
+        0.5835,
+        8.7231,
+        0.6796
+      ],
+      "source_blue_dominant": 0
+    },
+    {
+      "name": "close-blue",
+      "source": "C297.2",
+      "source_box": [
+        12,
+        65,
+        58,
+        185
+      ],
+      "native_mode": "cattrunk",
+      "native_frame": "2",
+      "native_box": [
+        130,
+        44,
+        175,
+        145
+      ],
+      "source_samples": 5520,
+      "mean_rgb": [
+        0.0168,
+        0.3534,
+        4.3147
+      ],
+      "source_blue_dominant": 3073
+    }
+  ],
+  "bark_rgb555_sha256": "ae50b4366283ddf80ff98df4be4f75c718f44c7625697c18edabeef67318131e",
+  "v062_cat_atlas_file_sha256": "424082f4046dc4474e0947ce327a23e59f598523b31e0337f47cebd45cf50265",
+  "v062_collision_trunks": [
+    [
+      -700,
+      848,
+      96,
+      1420
+    ],
+    [
+      1161,
+      1361,
+      220,
+      1480
+    ],
+    [
+      -1060,
+      380,
+      195,
+      1470
+    ],
+    [
+      1270,
+      -20,
+      230,
+      1570
+    ],
+    [
+      -900,
+      1570,
+      135,
+      1450
+    ],
+    [
+      -320,
+      2050,
+      180,
+      1560
+    ],
+    [
+      500,
+      2140,
+      190,
+      1520
+    ],
+    [
+      1330,
+      2020,
+      140,
+      1510
+    ],
+    [
+      -1390,
+      1700,
+      170,
+      1490
+    ],
+    [
+      -1060,
+      2720,
+      160,
+      1560
+    ],
+    [
+      810,
+      2760,
+      135,
+      1500
+    ],
+    [
+      -750,
+      3470,
+      210,
+      1650
+    ],
+    [
+      1000,
+      3750,
+      200,
+      1650
+    ],
+    [
+      -190,
+      4170,
+      180,
+      1580
+    ],
+    [
+      740,
+      4430,
+      195,
+      1600
+    ]
+  ],
+  "v062_cat_solid_sha256": "df088f635b2ec6196793926b69b628c798807c53fee02824b18eb1de45bc2c95"
+}

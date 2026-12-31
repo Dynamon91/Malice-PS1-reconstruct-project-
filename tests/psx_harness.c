@@ -219,6 +219,20 @@ int main(int argc,char**argv){
   }
   retro_unload_game();retro_deinit();dlclose(h);return 0;
  }
+ if(argc>4&&!strcmp(argv[4],"cattrunk")){
+  unsigned col0=t->collisions;
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(93);keys=0;TICKS(2);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(100);keys=0;TICKS(3);
+  assert(t->collisions>col0&&t->x==-561&&t->z==850&&t->y==0&&!t->overflow);
+  int x=t->x,z=t->z,head=t->heading,yaw=t->yaw;
+  for(int n=0;n<8;n++){
+   if(n){int goal=(yaw+n*512)&4095;keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;for(int a=0;a<100&&t->yaw!=goal;a++)retro_run();keys=0;assert(t->yaw==goal);}
+   TICKS(2);assert(t->x==x&&t->z==z&&t->y==0&&t->heading==head&&!t->overflow);
+   char file[90];snprintf(file,sizeof file,"build/cattrunk-%d.ppm",n);shot(file);
+   printf("CATTRUNK %d frame %u yaw %d root %d %d %d heading %d cols %u polys %u mask %x\n",n,t->frames,t->yaw,t->x,t->y,t->z,t->heading,t->collisions-col0,t->polys,t->catmask);
+  }
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
  if(argc>4&&!strcmp(argv[4],"catframe")){
   for(int zoom=0;zoom<2;zoom++){
    keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);
