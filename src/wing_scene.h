@@ -370,12 +370,17 @@ static void wing_stump(int x,int z){
  for(int k=0;k<2;k++)for(int i=0;i<8;i++){int a=i*512,b=(i+1)*512,rr=30+k*29;quad((Pos){x+mul(rr,icos(a)),-93,z+mul(rr,isin(a))},(Pos){x+mul(rr,icos(b)),-93,z+mul(rr,isin(b))},(Pos){x+mul(rr+3,icos(a)),-93,z+mul(rr+3,isin(a))},(Pos){x+mul(rr+3,icos(b)),-93,z+mul(rr+3,isin(b))},0x68551c);}
  texture_tint=0;tpage=old;
 }
+/* C240: irregular lime-yellow warning plank, red uneven letters
+ * and narrow leaning tan post. Existing placements are estimates. */
 static void wing_danger(int x,int z){
- if(abs_i(player.z-z)>800||!coarse_visible(x,z,120))return;
- box(x,0,z,9,142,8,0x6a542b);
- uint16_t old=tpage;tpage=wing_late_page;texture_tint=0x839548;
- f_texquad((Pos){x-88,-205,z-8},(Pos){x+88,-198,z-8},(Pos){x-88,-137,z-8},(Pos){x+88,-130,z-8},64,0,127,63);
- texture_tint=0;tpage=old;
+ if(abs_i(player.z-z)>800||!coarse_visible(x,z,135))return;
+ Pos a={x-8,0,z-7},b={x+8,0,z-7},c={x-8,0,z+7},d={x+8,0,z+7};
+ Pos e={x-23,-145,z-6},f={x-7,-145,z-6},g={x-23,-145,z+7},h={x-7,-145,z+7};
+ quad(a,b,e,f,0x927039);quad(a,c,e,g,0x6f5025);quad(b,d,f,h,0x5c421e);
+ uint16_t old=tpage;tpage=wing_late_page;int ot=texture_tint;
+ texture_tint=0x9b9b80;
+ f_texquad((Pos){x-99,-203,z-8},(Pos){x+89,-226,z-9},(Pos){x-94,-111,z-8},(Pos){x+94,-136,z-9},64,0,127,63);
+ texture_tint=ot;tpage=old;
 }
 /* C247: bright angular red heart above a small lime-green leafy
  * base to the rider's right. Position and hidden thickness are

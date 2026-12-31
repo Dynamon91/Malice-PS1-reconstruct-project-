@@ -644,3 +644,10 @@ The broad golden ground motif visible in C248 is now represented by an independe
 The bright red angular heart and lime-green leafy base visible to the rider’s right in C247 are now represented by an independently authored low-poly two-lobed silhouette, beveled visible side and five leaf lobes. Placement and visual culling after passage are estimates from the footage; the original function, reward and full geometry remain unknown. The existing seen state, HP, controls and route are unchanged.
 
 68 fixed-phase late-route views, 17 visibly altered, 14,370 changes constrained to heart/leaf support. All 440,025 previously visible rider-support pixels remain visible, with 1,263 additional pixels. The same 329 gameplay updates remain exactly 1,110 VBlanks, peak packet usage 42,152 bytes with zero rejects. All 67 preceding rider/UI captures remain exact. Full suite 240 per format. See docs/wing-heart-v123.md.
+
+
+## Milestone v0.124: warning signs
+
+The two existing warning signs are now independently modeled as irregular tilted lime/yellow planks, narrow leaning tan posts and uneven red bitmap lettering based on the visible C240 “Danger!” motif. The right 64 × 64 atlas tile changes while the tunnel/dust words, placements and all gameplay remain unchanged. Exact original sign layout and texture are unknown.
+
+68 fixed-phase late-route views, 35 visibly altered, 38,286 changes constrained to sign support. Of the 67 preceding views, 65 remain exact; two at sign approach have 891 sign-only changes. All 441,288 previously visible rider-support pixels remain visible. The same 329 gameplay updates remain exactly 1,110 VBlanks, peak packet usage 42,152→42,072 bytes with zero rejects. Earlier idle pace and 186 sampled advances remain exact. Full suite 240 per format. See docs/wing-sign-v124.md.

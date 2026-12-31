@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.123`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.124`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.123 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.123/malice-calibration.exe) |
-| v0.123 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.123/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.123/malice-calibration.cue) |
+| v0.124 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.124/malice-calibration.exe) |
+| v0.124 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.124/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.124/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.123/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.124/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.123 proof](verification/test-wing-heart-v123.log) verifies 68 late-route views, 329 actual moving updates in exactly 1,110 VBlanks, zero rejects and earlier wing rider/UI exact. Earlier human, witch and 5,632 stress updates remain verified per format. [Regression log](verification/test-v123-regressions.log) preserves the earlier verified milestones through v0.122. [Clean build comparison](verification/verify-v123-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
+**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.124 proof](verification/test-wing-sign-v124.log) verifies 68 late-route views, two sign-visible early views and 329 actual moving updates in exactly 1,110 VBlanks, zero rejects and rider visibility preserved. Earlier human, witch and 5,632 stress updates remain verified per format. [Regression log](verification/test-v124-regressions.log) preserves the earlier verified milestones through v0.123. [Clean build comparison](verification/verify-v124-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -37,7 +37,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 
 | Recorded selector | Location | Reconstruction status |
 |---|---|---|
-| 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation; refined rider appendages and head and local illumination, bark and forest floor materials, sculpted trunks and roots, round luminous orb and separate leading form; refined six tutorial pages and late tunnel geometry/material/flame opening/illumination, golden ground motif and red heart |
+| 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation; refined rider appendages and head and local illumination, bark and forest floor materials, sculpted trunks and roots, round luminous orb and separate leading form; refined six tutorial pages and late tunnel geometry/material/flame opening/illumination, golden ground motif red heart and warning signs |
 | 6 / 1 / 2 | Feline woods, witch, nest, lily pond | Partial playable native recreation; refined feline head, body, tail and pond; witch silhouette and hands refined |
 | 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight; revised human Alice, Bat, boots, riddle speaker and hut |
 | 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation; sculpted orange-green plant and early ochre floor/shadows and layered rocks, bark, late floor lighting and flank refined; lossless texture memory optimization |
@@ -47,7 +47,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.123, red heart and leafy base):** The bright red angular heart and lime-green leafy base visible to the rider’s right in C247 are now represented by an independently authored low-poly two-lobed silhouette, beveled visible side and five leaf lobes. Placement and visual culling after passage are estimates from the footage; the original function, reward and full geometry remain unknown. The existing seen state, HP, controls and route are unchanged. [Evidence notes](docs/wing-heart-v123.md).
+**Latest milestone (v0.124, warning signs):** The two existing warning signs are now independently modeled as irregular tilted lime/yellow planks, narrow leaning tan posts and uneven red bitmap lettering based on the visible C240 “Danger!” motif. The right 64 × 64 atlas tile changes while the tunnel/dust words, placements and all gameplay remain unchanged. Exact original sign layout and texture are unknown. [Evidence notes](docs/wing-sign-v124.md).
 
 **Next:** continue refining scene architecture, character designs, models and interface against surviving PS1 evidence. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 

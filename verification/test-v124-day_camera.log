@@ -1,0 +1,16 @@
+CAM gem yaw=0 angle=3264 eye=343,-490,457 blocked=1
+PASS near trunk camera finds clear sight ray while requested yaw stays 0
+CAM after release yaw=32 angle=3264 pos=-165,0,611 corrected=110 maxstep=96
+PASS near-trunk 128-step orbit: 110 corrected angles, max step 96, no player movement or overflow
+PASS near-trunk ground intersects near plane and oversized screen geometry is clipped
+PASS near-trunk zoom preserves clear ray and position
+CAM departing pos=535,0,611 yaw=32 angle=32 blocked=0
+PASS departing trunk restores requested camera and normal rightward movement
+CAM gem yaw=0 angle=3264 eye=343,-490,457 blocked=1
+PASS near trunk camera finds clear sight ray while requested yaw stays 0
+CAM after release yaw=32 angle=3264 pos=-165,0,611 corrected=110 maxstep=96
+PASS near-trunk 128-step orbit: 110 corrected angles, max step 96, no player movement or overflow
+PASS near-trunk ground intersects near plane and oversized screen geometry is clipped
+PASS near-trunk zoom preserves clear ray and position
+CAM departing pos=535,0,611 yaw=32 angle=32 blocked=0
+PASS departing trunk restores requested camera and normal rightward movement
