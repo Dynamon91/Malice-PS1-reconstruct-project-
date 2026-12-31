@@ -2,6 +2,7 @@
  * The silhouette, tether, orb and captions are observed; identity, placement,
  * physical model and continuation are estimated. No earlier A/B map reused. */
 #include "wing_textures.h"
+#include "wing_dialog_font.h"
 #include "wing_late_textures.h"
 static uint16_t wing_page,wing_late_page,wing_dust_page;
 static unsigned wing_late_seen,wing_gems,wing_gem_flash,wing_gem_last,wing_heart_seen,wing_tunnel_seen,wing_tunnel_exit,wing_end_tick;
@@ -21,7 +22,7 @@ static const WingTree wing_trees[]={
 };
 static const short wing_ox[]={0,180,-180,-180,0,180,-170},wing_oz[]={800,1500,2350,3800,4400,5200,6000},wing_or[]={85,133,126,126,95,126,95};
 static void wing_dialog_load(void){
- static const PackedTexture pages[]={PACKED_TEXTURE(wing_dialog1_tex),PACKED_TEXTURE(wing_dialog2_tex),PACKED_TEXTURE(wing_dialog3_tex),PACKED_TEXTURE(wing_dialog4_tex),PACKED_TEXTURE(wing_dialog5_tex),PACKED_TEXTURE(wing_dialog6_tex)};
+ static const PackedTexture pages[]={PACKED_TEXTURE(wing_handwritten_1_tex),PACKED_TEXTURE(wing_handwritten_2_tex),PACKED_TEXTURE(wing_handwritten_3_tex),PACKED_TEXTURE(wing_handwritten_4_tex),PACKED_TEXTURE(wing_handwritten_5_tex),PACKED_TEXTURE(wing_handwritten_6_tex)};
  RECT r={640,168,256,48};dialog_upload(&r,pages[wing_tutorial-1]);wing_page_start=(unsigned)VSync(-1);wing_pages_seen|=1u<<(wing_tutorial-1);
 }
 static void wing_reset(void){
@@ -329,11 +330,24 @@ static void wing_obstacle_draw(void){
 }
 static void wing_tutorial_draw(void){
  if(!wing_tutorial)return;
- if(next+sizeof(TILE)+sizeof(POLY_FT4)+2*sizeof(POLY_F4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
- int w=clamp(((int)((unsigned)VSync(-1)-wing_page_start))*5,1,256);
- POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);setXY4(p,25,156,25+w,156,25,204,25+w,204);setUV4(p,0,168,w-1,168,0,215,w-1,215);p->tpage=getTPage(2,0,640,0);p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);
- if((unsigned)VSync(-1)-wing_page_start>=60)for(int i=0;i<2;i++){POLY_F4*q=(POLY_F4*)next;setPolyF4(q);setRGB0(q,120,143,209);if(!i)setXY4(q,299,211,301,211,306,218,308,218);else setXY4(q,306,211,308,211,299,218,301,218);addPrim(db[active].ot,q);next+=sizeof(*q);}
- TILE*b=(TILE*)next;setTile(b);setRGB0(b,0,0,0);setXY0(b,0,150);setWH(b,320,75);addPrim(db[active].ot,b);next+=sizeof(*b);
+ if(next+2*sizeof(TILE)+sizeof(DR_TPAGE)+3*sizeof(POLY_FT4)+2*sizeof(POLY_F4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ unsigned tick=(unsigned)VSync(-1)-wing_page_start;
+ // Keep the existing 60-VBlank acceptance rule. The independent
+ // sequential reveal completes within that interval for every page.
+ int remaining=(int)tick*12,page=wing_tutorial-1;
+ for(int row=0;row<3;row++){
+  int width=wing_text_widths[page][row],w=clamp(remaining,0,width);remaining-=width;
+  if(w<=0)continue;
+  POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);
+  int y=157+row*16,v=168+row*16;
+  setXY4(p,25,y,25+w,y,25,y+16,25+w,y+16);setUV4(p,0,v,w-1,v,0,v+15,w-1,v+15);
+  p->tpage=getTPage(2,0,640,0);p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);
+ }
+ if(tick>=60)for(int i=0;i<2;i++){POLY_F4*q=(POLY_F4*)next;setPolyF4(q);setRGB0(q,120,143,209);if(!i)setXY4(q,299,211,301,211,306,218,308,218);else setXY4(q,306,211,308,211,299,218,301,218);addPrim(db[active].ot,q);next+=sizeof(*q);}
+ for(int i=0;i<2;i++){
+  TILE*b=(TILE*)next;setTile(b);setRGB0(b,0,0,0);setXY0(b,0,150);setWH(b,320,75);setSemiTrans(b,1);addPrim(db[active].ot,b);next+=sizeof(*b);
+ }
+ DR_TPAGE*m=(DR_TPAGE*)next;setDrawTPage(m,0,1,getTPage(0,0,0,0));addPrim(db[active].ot,m);next+=sizeof(*m);
 }
 static void wing_fire_arch(int x,int z){
  if(abs_i(player.z-z)>1300||!coarse_visible(x,z,230))return;

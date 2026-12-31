@@ -161,3 +161,8 @@ The bright white/gold form from C174–218 now uses independent native camera-fa
 ### v0.116 leading form
 
 The distinct dark leading form now uses independently authored elongated brown segmented volumes, a warm raised taper and selected pale angular highlights from C174/C205/C215/C230. The original form identity and anatomy remain unresolved. Existing orb, tether anchor, illumination and gameplay are preserved. An initial higher-polygon crest caused an update-rate regression; the final optimized six-sided seven-ring crest restores the earlier pace. 67 fixed-phase matched native views per format. Other models, UI and unknown details remain.
+
+
+### v0.117 forest tutorial UI
+
+All six forest tutorial pages now use independently hand-authored blue-white irregular letterforms, sequential per-row revelation and a dark translucent band. Existing previously transcribed content and 60-VBlank acceptance rule are retained; exact original timing and font data remain unknown. The native reveal completes every line before the existing acceptance gate, with no imported source pixels. 150 native reveal frames plus 67 direct fixed-phase views. Other models, environments and unknown details remain.

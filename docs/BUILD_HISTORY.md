@@ -595,3 +595,10 @@ The bright white/gold form from C174–218 now uses independent native camera-fa
 The distinct dark leading form now uses independently authored elongated brown segmented volumes, a warm raised taper and selected pale angular highlights from C174/C205/C215/C230. The original form identity and anatomy remain unresolved. Existing orb, tether anchor, illumination and gameplay are preserved. An initial higher-polygon crest caused an update-rate regression; the final optimized six-sided seven-ring crest restores the earlier pace.
 
 67 actual fixed-phase matched views and 26,906 changes confined to the leading-form support per format; model-off backgrounds identical. Independent tether-only suppression confirms every one of the 2,022 previously visible tether pixels retains the same location and color, including steer, jump, knockdown and recovery. The page-six acceptance and first translated frame retain previous camera and root states. Full suite 240 per format. See docs/wing-leader-v116.md.
+
+
+## Milestone v0.117: forest tutorial UI
+
+All six forest tutorial pages now use independently hand-authored blue-white irregular letterforms, sequential per-row revelation and a dark translucent band. Existing previously transcribed content and 60-VBlank acceptance rule are retained; exact original timing and font data remain unknown. The native reveal completes every line before the existing acceptance gate, with no imported source pixels.
+
+67 actual fixed-phase matched views, 388,567 changes confined to the caption band across 37 changed views; neutral scenes and non-tutorial views exact. A separate 150-view native reveal route verifies ordered starts/completions, exact line extents, 1,439,174 caption-band-only changes, and unchanged stationary acceptance/first gameplay state. All 186 sampled moving updates remain free of GPU rejects and the 200/600 idle pace is preserved. Full suite 240 per format. See docs/wing-dialog-v117.md.

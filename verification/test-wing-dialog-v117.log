@@ -1,0 +1,40 @@
+PASS only tutorial glyph data, page load and local UI draw change; all gameplay, 60-VBlank acceptance, other atlases and scene renderers exact
+PASS exe: 67 fixed-phase actual matched poses, 388567 changes solely tutorial band in 37 views; neutral background and all gameplay states exact
+PASS exe: idle pace 200/600 VBlanks retained; 186 advance updates zero rejects, peak 45392 unchanged
+PASS exe: page 1 ordered row starts [1, 1, 5], completions [1, 5, 11], exact line extents (27, 235, 222)
+PASS exe: page 2 ordered row starts [1, 6, 11], completions [6, 11, 17], exact line extents (197, 196, 205)
+PASS exe: page 3 ordered row starts [1, 7, 12], completions [7, 12, 17], exact line extents (250, 160, 181)
+PASS exe: page 4 ordered row starts [1, 6, 11], completions [5, 10, 15], exact line extents (180, 180, 158)
+PASS exe: page 5 ordered row starts [1, 6, 11], completions [6, 11, 18], exact line extents (190, 195, 244)
+PASS exe: page 6 ordered row starts [1, 7], completions [7, 14], exact line extents (239, 256, 0)
+PASS exe: 150 actual reveal/acceptance views, 1439174 changes inside tutorial band only; existing acceptance and root transition exact
+PASS exe: escortpacket 2816 earlier stress records and captures exact
+PASS exe: escortfirstpacket 256 earlier stress records and captures exact
+PASS exe: sandplant 256 earlier stress records and captures exact
+PASS exe: sandrock 256 earlier stress records and captures exact
+PASS exe: sandlight 256 earlier stress records and captures exact
+PASS exe: firecorridor 512 earlier stress records and captures exact
+PASS exe: fireleaf 256 earlier stress records and captures exact
+PASS exe: fireoverhead 256 earlier stress records and captures exact
+PASS exe: mooncorridor 768 earlier stress records and captures exact
+PASS exe: current human, witch, riddle scene and other side route images unchanged
+PASS cue: 67 fixed-phase actual matched poses, 388567 changes solely tutorial band in 37 views; neutral background and all gameplay states exact
+PASS cue: idle pace 200/600 VBlanks retained; 186 advance updates zero rejects, peak 45392 unchanged
+PASS cue: page 1 ordered row starts [1, 1, 5], completions [1, 5, 11], exact line extents (27, 235, 222)
+PASS cue: page 2 ordered row starts [1, 6, 11], completions [6, 11, 17], exact line extents (197, 196, 205)
+PASS cue: page 3 ordered row starts [1, 7, 12], completions [7, 12, 17], exact line extents (250, 160, 181)
+PASS cue: page 4 ordered row starts [1, 6, 11], completions [5, 10, 15], exact line extents (180, 180, 158)
+PASS cue: page 5 ordered row starts [1, 6, 11], completions [6, 11, 18], exact line extents (190, 195, 244)
+PASS cue: page 6 ordered row starts [1, 7], completions [7, 14], exact line extents (239, 256, 0)
+PASS cue: 150 actual reveal/acceptance views, 1439174 changes inside tutorial band only; existing acceptance and root transition exact
+PASS cue: escortpacket 2816 earlier stress records and captures exact
+PASS cue: escortfirstpacket 256 earlier stress records and captures exact
+PASS cue: sandplant 256 earlier stress records and captures exact
+PASS cue: sandrock 256 earlier stress records and captures exact
+PASS cue: sandlight 256 earlier stress records and captures exact
+PASS cue: firecorridor 512 earlier stress records and captures exact
+PASS cue: fireleaf 256 earlier stress records and captures exact
+PASS cue: fireoverhead 256 earlier stress records and captures exact
+PASS cue: mooncorridor 768 earlier stress records and captures exact
+PASS cue: current human, witch, riddle scene and other side route images unchanged
+PASS 440 matching unrelated full-suite frames identical; 6 intentional tutorial-visible changes
