@@ -1,0 +1,27 @@
+day-health.png: 12288 native RGB555 pixels
+escort-caption.png: 12288 native RGB555 pixels
+check_alice_locks_frames PASS
+check_alice_profile_frames PASS
+check_alice_materials_frames PASS
+check_alice_head_frames PASS
+check_alice_face_frames PASS
+check_alice_clothing_frames PASS
+check_bat_frames PASS
+check_day_foliage_frames PASS
+check_day_camera_frames PASS
+check_day_health_frames PASS
+check_moon_health_frames PASS
+check_moon_final_frames PASS
+check_wing_frames PASS
+check_wing_late_frames PASS
+check_sand_frames PASS
+check_fire_frames PASS
+check_escort_frames PASS
+check_dialog_rle PASS
+check_asset_rle PASS
+ALL_PASS
+V062_ALL_PASS
+V063_ALL_PASS
+V064_ALL_PASS
+V065_ALL_PASS
+V066_ALL_PASS

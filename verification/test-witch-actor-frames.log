@@ -1,0 +1,24 @@
+PASS exe: seven pose/phase states and ten prior camera rays exact; witch 300/600, zero overflow
+PASS exe approach: old/new no-actor world exact; changes confined to actor mask 823->484 pixels
+PASS exe dialog: old/new no-actor world exact; changes confined to actor mask 418->393 pixels
+PASS exe: stationary silhouette height 32 -> 44 pixels, reference C350 annotated ~52.5 native px
+PASS exe indigo: local mean RGB distance 52.14 -> 5.63
+PASS exe warm: local mean RGB distance 61.29 -> 6.36
+PASS exe: visible cyan eye accents 0 -> 3 native pixels
+PASS exe: 22287 prior colored cat/scene marker pixels exact in nine camera views
+PASS exe: 12 distinct live gesture crops, 11 visible right-hand accents, longitudinal extent 224..247 and height 59..76; constant player root
+PASS exe: all 76 earlier cat/forest captures exact
+PASS cue: seven pose/phase states and ten prior camera rays exact; witch 300/600, zero overflow
+PASS cue approach: old/new no-actor world exact; changes confined to actor mask 823->484 pixels
+PASS cue dialog: old/new no-actor world exact; changes confined to actor mask 418->393 pixels
+PASS cue: stationary silhouette height 32 -> 44 pixels, reference C350 annotated ~52.5 native px
+PASS cue indigo: local mean RGB distance 52.14 -> 5.63
+PASS cue warm: local mean RGB distance 61.29 -> 6.36
+PASS cue: visible cyan eye accents 0 -> 3 native pixels
+PASS cue: 22287 prior colored cat/scene marker pixels exact in nine camera views
+PASS cue: 12 distinct live gesture crops, 11 visible right-hand accents, longitudinal extent 224..247 and height 59..76; constant player root
+PASS cue: all 76 earlier cat/forest captures exact
+PASS all current witch path and gesture views EXE/CUE identical
+PASS exe: all 26 later daylight horizon/flight captures pixel-identical to v0.65
+PASS cue: all 26 later daylight horizon/flight captures pixel-identical to v0.65
+PASS v0.65 entire cat/house texture atlas byte-identical

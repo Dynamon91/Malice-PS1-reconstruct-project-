@@ -12,11 +12,12 @@ static void witch_reset(void){
 }
 static void witch_leaf_init(void);
 static void witch_root_init(void);
+static void witch_actor_init(void);
 static void witch_load(void){
  RECT a={640,64,64,64},b={768,64,64,64},c={832,64,64,64},d={640,32,64,32};
  DrawSync(0);LoadImage(&a,(const uint32_t*)cat_flagstone_tex);DrawSync(0);
  LoadImage(&b,(const uint32_t*)cat_house_grass_tex);DrawSync(0);LoadImage(&c,(const uint32_t*)cat_house_wall_tex);DrawSync(0);
- LoadImage(&d,(const uint32_t*)cat_house_roof_tex);DrawSync(0);witch_leaf_init();witch_root_init();
+ LoadImage(&d,(const uint32_t*)cat_house_roof_tex);DrawSync(0);witch_leaf_init();witch_root_init();witch_actor_init();
 }
 static void witch_show(unsigned page){
  RECT r={640,168,256,56};dialog_upload(&r,witch_text[page-1]);
@@ -272,6 +273,7 @@ static void witch_round(int x,int y,int z,int rx,int ry,int rz,unsigned c){
  for(int j=0;j<5;j++)for(int i=0;i<8;i++){int a=i*512;r[j][i]=(Pos){x+mul(mul(rx,radii[j]),icos(a)),y+mul(ry,ys[j]),z+mul(mul(rz,radii[j]),isin(a))};}
  for(int j=0;j<4;j++)for(int i=0;i<8;i++){int k=(i+1)&7;unsigned col=i<4?c:((c&0xfefefe)>>1)+((c&0xfcfcfc)>>2);quad(r[j][i],r[j][k],r[j+1][i],r[j+1][k],col);}
 }
+#include "cat_witch_actor.h"
 static void witch_architecture(void){
  if(player.z<4830||player.z>7600||player.x<-2500)return;
  int z=WITCH_Z;
@@ -320,17 +322,9 @@ static void witch_architecture(void){
  cat_nest_branch((Pos){-516,-515,z-155},(Pos){-890,-610,z-40},140,80,66);
  texture_tint=0;
  witch_lantern(-845,-660,z-195,101);witch_lantern(-590,-355,z-210,96);witch_lantern(-905,-290,z-145,64);witch_lantern(820,-365,z-110,93);
- // Witch silhouette: grey head, purple-blue dress, green shawl, staff.
- int x=475,zz=z-155,osc=mul(8,isin(g_trace.frames*69));
- box(x,0,zz,43,36,35,0x182122);
- witch_round(x,-101,zz,72,81,48,0x41385e);
- witch_round(x,-161,zz,52,35,44,0x69734b);
- witch_round(x,-211+osc,zz,40,43,38,0x929e87);
- witch_round(x+8,-235+osc,zz-1,36,16,34,0x657367);
- tri((Pos){x-60,-145,zz},(Pos){x-98,-65,zz-12},(Pos){x-35,-80,zz},0x313949);
- int gesture=witch_demo_tick&&witch_demo_tick<240?mul(100,isin((int)witch_demo_tick*7)):0;
- tri((Pos){x+50,-142,zz},(Pos){x+95+gesture/2,-70-gesture,zz-25},(Pos){x+32,-78,zz},0x313449);
- quad((Pos){x-105,0,zz-30},(Pos){x-98,0,zz-30},(Pos){x-90,-150,zz-30},(Pos){x-83,-150,zz-30},0x888751);
+ // Local independent articulated witch. Root and all gameplay remain unchanged.
+ int x=475,zz=z-155;
+ witch_actor_draw();
  if(witch_spores&&witch_demo_tick>=100)for(int i=0;i<24;i++){
   int t=(int)witch_demo_tick-100,ang=i*373+t*50;Pos p={x+mul(20+t*3,icos(ang)),-150-mul(120,isin(ang))-t/2,zz-100+mul(20+t*2,isin(ang))};
   cat_star(p,13+(i&3),0xdf32c9);

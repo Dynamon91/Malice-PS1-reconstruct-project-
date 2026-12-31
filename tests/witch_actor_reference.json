@@ -1,0 +1,54 @@
+{
+  "source": "User-supplied C PS1 footage, stationary C350 and close C377; manually annotated C350 top bun at y145, feet at y250, source 640x480. Different cameras and low fidelity; no whole-image pixel match.",
+  "stationary_height_native_approx": 52.5,
+  "colors": [
+    {
+      "frame": "C350.png",
+      "box": [
+        420,
+        145,
+        475,
+        206
+      ],
+      "kind": "indigo",
+      "mean_rgb": [
+        19.98422712933754,
+        16.62460567823344,
+        48.48738170347003
+      ],
+      "count": 634
+    },
+    {
+      "frame": "C350.png",
+      "box": [
+        420,
+        145,
+        475,
+        206
+      ],
+      "kind": "warm",
+      "mean_rgb": [
+        138.40700808625337,
+        120.91374663072776,
+        82.81940700808626
+      ],
+      "count": 371
+    },
+    {
+      "frame": "C377.png",
+      "box": [
+        446,
+        84,
+        525,
+        195
+      ],
+      "kind": "cyan",
+      "mean_rgb": [
+        18.3,
+        123.2,
+        169.04
+      ],
+      "count": 50
+    }
+  ]
+}

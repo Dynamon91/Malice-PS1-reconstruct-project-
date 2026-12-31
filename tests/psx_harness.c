@@ -367,6 +367,22 @@ int main(int argc,char**argv){
  for(int i=0;i<180;i++)retro_run();keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(10);
  assert(t->witchpage==0&&t->witchseen&&t->witchdone&&t->mushrooms&&t->catmask==oldmask&&t->x==wx&&t->z==wz);
  printf("PASS C eleven observed main dialogue pages, input freeze, return x%d z%d mask %x\n",t->x,t->z,t->catmask);
+ if(argc>4&&!strcmp(argv[4],"witchactor")){
+  // Walk toward the witch while staying outside repeat-dialogue proximity.
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;
+  for(int i=0;i<240&&t->x<285;i++)retro_run();
+  keys=0;TICKS(2);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;
+  for(int i=0;i<240&&t->z<6340;i++)retro_run();
+  keys=0;TICKS(4);
+  int x=t->x,z=t->z;assert(x>=285&&x<=345&&z>=6340&&z<=6400&&!t->witchpage&&!t->overflow);
+  for(int i=0;i<12;i++){
+   char name[90];snprintf(name,sizeof name,"build/witchactor-%02d.ppm",i);shot(name);
+   printf("WACTOR %d frame %u root %d %d %d yaw %d page %u polys %u\n",i,t->frames,t->x,t->y,t->z,t->yaw,t->witchpage,t->polys);
+   assert(t->x==x&&t->z==z&&!t->witchpage&&!t->overflow);TICKS(12);
+  }
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_A;TICKS(10);keys=0;TICKS(1);assert(t->catstartles==1&&t->catswipes==0);shot("build/cat-startle.ppm");TICKS(24);
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_Y;TICKS(5);keys=0;TICKS(1);assert(t->catstartles==1&&t->catswipes==1);shot("build/cat-swipe.ppm");TICKS(24);
  printf("PASS C circle startle and square swipe distinct edge-triggered actions\n");

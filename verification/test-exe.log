@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1593344 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:10:52
-End 00:12:52 (sector 952)
+Loaded CD Image: <local workspace> (1599488 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:55
+End 00:12:55 (sector 955)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
@@ -58,7 +58,7 @@ PASS C cutaway duration 510 emulated VBlanks
 PASS C nest camera, caption, bird silhouette, freeze and return x0 z2500 mask 26, max 557 polys
 PASS C later clearing crystal collected, x176 z3501 mask 66, one nest visit
 witch path x176 z5415 mask 3e6
-PASS C witch 600 VBlanks, updates 300 max polygons 1291 overflow 0
+PASS C witch 600 VBlanks, updates 300 max polygons 1362 overflow 0
 PASS C spore and mushroom cutaway 540 VBlanks, page9 auto return, player frozen
 PASS C eleven observed main dialogue pages, input freeze, return x0 z6108 mask 7e6
 PASS C circle startle and square swipe distinct edge-triggered actions
@@ -319,4 +319,4 @@ PASS C return to observed area-13 selector, no inferred original cause
 PASS C selector replay restores escort opening and all local state
 PASS C local escort reset restores opening
 PASS C escort study returns to original A forest
-Lightrec RAM usage: IR 512 KiB, CODE 2430 KiB, MIPS 472 KiB, TOTAL 6120 KiB, avg. IPI 5.142395
+Lightrec RAM usage: IR 520 KiB, CODE 2478 KiB, MIPS 482 KiB, TOTAL 6186 KiB, avg. IPI 5.136794
