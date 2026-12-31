@@ -175,6 +175,17 @@ static void wing_tree_draw(WingTree t){
   wing_lit_tri(r[0][k],tip,ridge,64,v1,96,v1,64,v0+10,light[0][k],warm?light[0][k]:tl,warm?light[1][k]:rl);
   wing_lit_tri(tip,r[0][n],ridge,96,v1,127,v1,127,v0+10,warm?light[0][n]:tl,light[0][n],warm?light[1][n]:rl);
  }
+ // C240: irregular side branch with upturned tip, independent
+ // approximation on the existing warm trunk. Keep its silhouette
+ // outside the traversed lane and never change collision geometry.
+ if(warm&&coarse_visible(t.x-160,t.z,240)){
+  Pos a={t.x-20,-235,t.z-69},b={t.x-190,-258,t.z-51},c={t.x-308,-348,t.z-26};
+  Pos d={t.x-17,-115,t.z-63},e={t.x-190,-180,t.z-47},f={t.x-288,-295,t.z-23};
+  texture_tint=light[2][4];f_texquad(a,b,d,e,64,64,105,127);
+  texture_tint=light[2][5];f_texquad(b,c,e,f,105,64,127,127);
+  texture_tint=light[1][2];ttri(a,d,(Pos){t.x-20,-174,t.z+48},64,64,64,127,96,96);
+  texture_tint=light[2][3];ttri(b,c,(Pos){t.x-285,-305,t.z+24},105,64,127,64,122,127);
+ }
  texture_tint=0;tpage=old;
  for(int i=0;i<8;i++){int a=i*512;Pos top={t.x+mul(t.r*2,icos(a)),-t.h+80,t.z+mul(t.r*2,isin(a))};tri((Pos){t.x,-t.h-100,t.z},top,(Pos){t.x+mul(t.r*3,icos(a+390)),-t.h+150,t.z+mul(t.r*3,isin(a+390))},0x21461b);}
 }
