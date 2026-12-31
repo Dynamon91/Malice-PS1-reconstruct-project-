@@ -1,7 +1,7 @@
 PASS archived v0.50 zoom reproduces 2502 false blue pixels in each format
 PASS exe: all 14400 lower-screen rays inside land (min side margin 491); false blue pixels 2502 -> 0; crossed near plane 16, ground 16, viewport clips 4
 PASS exe: real water crop (6400 pixels) byte-identical to v0.50
-PASS exe: daylight benchmark retains 150/600 updates, max 1473 polygons, no overflow
+PASS exe: daylight benchmark retains 150/600 updates, max 1489 polygons, no overflow
 PASS cue: all 14400 lower-screen rays inside land (min side margin 491); false blue pixels 2502 -> 0; crossed near plane 16, ground 16, viewport clips 4
 PASS cue: real water crop (6400 pixels) byte-identical to v0.50
-PASS cue: daylight benchmark retains 150/600 updates, max 1473 polygons, no overflow
+PASS cue: daylight benchmark retains 150/600 updates, max 1489 polygons, no overflow

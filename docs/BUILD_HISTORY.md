@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.52
+# Malice PS1 — native reconstruction study v0.53
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/5 distant skyline panorama
+## Milestone: C 6/1/5 distant water transition
+
+Four fixed-point native RGB555 fade surfaces extend the visual water grid into the blue distant backdrop, using the existing water edge texels and a smoothstep blend generated once at stage entry. The existing near-water tiles, skyline, player physics and collision remain untouched. Selected lower-grid edge colour changes decrease substantially in five orbit views; no daylight benchmark slowdown. See docs/day-water-fades-c-v053.md.
+
+## Previous work: C 6/1/5 distant skyline panorama
 
 Independent periodic 512×64 native 8-bit skyline, with warm capped trunks, irregular pointed silhouettes, cyan-white clouds and blue haze based on C605/610/730. Two RLE-compressed VRAM pages and an RGB555 CLUT rotate with the actual visual camera, without inventing collision or map topology. The panorama restores the selected pixels exactly after a full camera orbit. See docs/day-horizon-c-v052.md.
 

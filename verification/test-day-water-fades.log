@@ -1,0 +1,18 @@
+PASS four native RGB555 64x64 transition masks have exact old inner edges and clear-blue outer edges
+PASS archived v0.52 native frame hashes and five numerical masks reproduce
+PASS exe: all four runtime-generated tile hashes match; 8 visible fade strips at first island
+PASS exe orbit 000: 88 old edge samples mean RGB L1 172.5 -> 23.2; lower clear pixels 3524 -> 0
+PASS exe orbit 016: 227 old edge samples mean RGB L1 123.8 -> 24.3; lower clear pixels 1909 -> 0
+PASS exe orbit 032: 78 old edge samples mean RGB L1 164.9 -> 22.9; lower clear pixels 2870 -> 6
+PASS exe orbit 048: 30 old edge samples mean RGB L1 125.8 -> 26.6; lower clear pixels 2208 -> 0
+PASS exe orbit 112: 22 old edge samples mean RGB L1 119.8 -> 26.3; lower clear pixels 1759 -> 0
+PASS exe: 1400 nearby water pixels and 15200 skyline pixels byte-identical to v0.52
+PASS exe: transition near upper blue band median (4, 97, 197), C610 sampled RGB L1 51 -> 17
+PASS cue: all four runtime-generated tile hashes match; 8 visible fade strips at first island
+PASS cue orbit 000: 88 old edge samples mean RGB L1 172.5 -> 23.2; lower clear pixels 3524 -> 0
+PASS cue orbit 016: 227 old edge samples mean RGB L1 123.8 -> 24.3; lower clear pixels 1909 -> 0
+PASS cue orbit 032: 78 old edge samples mean RGB L1 164.9 -> 22.9; lower clear pixels 2870 -> 6
+PASS cue orbit 048: 30 old edge samples mean RGB L1 125.8 -> 26.6; lower clear pixels 2208 -> 0
+PASS cue orbit 112: 22 old edge samples mean RGB L1 119.8 -> 26.3; lower clear pixels 1759 -> 0
+PASS cue: 1400 nearby water pixels and 15200 skyline pixels byte-identical to v0.52
+PASS cue: transition near upper blue band median (4, 97, 197), C610 sampled RGB L1 51 -> 17
