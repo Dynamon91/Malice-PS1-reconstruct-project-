@@ -176,3 +176,8 @@ The late forest tunnel now uses an independently authored opaque 64 × 64 RGB555
 ### v0.119 late tunnel geometry
 
 The late forest tunnel now has an irregular shared 12-vertex cross section, a lower visible roof and two floor columns using native FT4 polygons with near-plane clipped FT3 fallback. This reduces the previous discontinuities and pronounced affine zigzags without changing gameplay or collision. An initial candidate obscured the rider boots; redundant near-ground wall facets were removed and independent visibility tests now pass. The original source geometry remains unknown. 68 native late-route views; remaining flame opening, illumination and other visual details not yet matched.
+
+
+### v0.120 late tunnel flame opening
+
+The late tunnel opening now uses independently authored transparent native flame ribbons with irregular vertical red/orange edges, bright yellow cores and a curved upper opening, inferred from C249–251. The former unused lower-right 64 × 64 atlas tile is used without changing other atlas words. Ground-level flame light no longer incorrectly obscures boots; the effect tapers near the exit as a visual estimate from the observed cut, not an original trigger. Outdoor arches, camera and gameplay remain unchanged. 68 native late-route views; remaining illumination and other visual details not yet matched.

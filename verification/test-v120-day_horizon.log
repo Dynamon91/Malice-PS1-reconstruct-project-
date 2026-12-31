@@ -1,0 +1,4 @@
+PASS C horizon 128 orbit increments, 1 full wraps, 2 page crossings, 54 split-page views; position/gems/collision preserved
+PASS C horizon settles at original yaw 512, offset 8, pages 1 after wrap
+PASS C horizon 128 orbit increments, 1 full wraps, 2 page crossings, 54 split-page views; position/gems/collision preserved
+PASS C horizon settles at original yaw 512, offset 8, pages 1 after wrap

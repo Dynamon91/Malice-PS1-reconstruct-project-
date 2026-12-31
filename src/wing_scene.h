@@ -401,6 +401,46 @@ static void wing_tunnel_floor_quad(Pos a,Pos b,Pos c,Pos d,int u0,int u1){
  setXY4(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5],xy[6],xy[7]);setUV4(p,u0,0,u1,0,u0,63,u1,63);
  p->tpage=tpage;p->clut=0;addPrim(db[active].ot+clamp(z+500,1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
 }
+/* C249--251: irregular red/orange flame curtains around a dark
+ * opening, with vertical yellow cores. Independent native cutout
+ * texture and phase-estimated sway; no new collision or trigger. */
+static void wing_tunnel_flame(int x,int z){
+ if(abs_i(player.z-z)>1300||!coarse_visible(x,z,230))return;
+ // Source exit cut shows no persistent curtain across the rider.
+ // This visual taper is an estimate, not an original trigger.
+ int after=clamp(player.z-z-40,0,200),rise=200-after;
+ if(!rise)return;
+ uint16_t old=tpage;tpage=wing_page;int ot=texture_tint;
+ // Two thick, vertically rising, asymmetric side curtains.
+ for(int side=-1;side<=1;side+=2){
+  int phase=mul(16,isin(wing_flap*170+side*622));
+  int inner=x+side*(76+phase/4+after/5),outer=x+side*(174+after/8);
+  int off=mul(8,isin(wing_flap*270+side*991));
+  texture_tint=0xb6a190;
+  f_texquad((Pos){inner+off,(-283-phase)*rise/200,z},(Pos){outer+off,(-314+phase)*rise/200,z},(Pos){inner,0,z},(Pos){outer,0,z},64,64,127,127);
+  texture_tint=0xbe9b82;
+  int mid=x+side*(126+after/6);
+  f_texquad((Pos){inner-4,(-240+phase)*rise/200,z-9},(Pos){mid+off,(-278-phase)*rise/200,z-9},(Pos){inner+4,-4,z-9},(Pos){mid,-4,z-9},64,64,127,127);
+ }
+ // Rounded irregular upper opening. Use the same vertical tongues
+ // but omit the bright last rows so no straight solid yellow crossbar.
+ static const short xx[]={-174,-112,0,110,174},yy[]={-219,-285,-311,-278,-219};
+ texture_tint=0xb69b87;
+ int h=mul(10,isin(wing_flap*220));
+ if(after<70)for(int i=0;i<4;i++){
+  int x0=x+xx[i],x1=x+xx[i+1],y0=yy[i],y1=yy[i+1];
+  f_texquad((Pos){x0,-45+y0+h,z+5},(Pos){x1,-57+y1-h,z+5},(Pos){x0,y0,z+5},(Pos){x1,y1,z+5},64,64,127,117);
+ }
+ texture_tint=0xb49b7e;
+ if(after<70){
+  // The bright lower strip represents light/fire on the floor, not a
+  // second occluding wall across the actor's boots.
+  ground_pass=1;
+  f_texquad((Pos){x-154,-2,z-28},(Pos){x+154,-2,z-28},(Pos){x-154,-2,z+35},(Pos){x+154,-2,z+35},64,100,127,127);
+  ground_pass=0;
+ }
+ texture_tint=ot;tpage=old;
+}
 static void wing_tunnel_draw(void){
  if(player.z<6100||player.z>7850)return;
  uint16_t old=tpage;tpage=wing_late_page;
@@ -442,7 +482,7 @@ static void wing_tunnel_draw(void){
    ground_pass=0;}
  }
  texture_tint=0;tpage=old;
- wing_fire_arch(0,7160);
+ wing_tunnel_flame(0,7160);
 }
 static void wing_dust_draw(void){
  if(wing_tutorial||wing_finish||player.z<250)return;
