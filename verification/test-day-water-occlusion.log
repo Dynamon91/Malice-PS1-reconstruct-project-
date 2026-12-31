@@ -1,0 +1,22 @@
+PASS exe orbit 000: 3829 blue overlay pixels replaced; 762 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS exe orbit 016: 0 blue overlay pixels replaced; 0 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS exe orbit 032: 6229 blue overlay pixels replaced; 1077 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS exe orbit 048: 11878 blue overlay pixels replaced; 621 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS exe orbit 064: 10360 blue overlay pixels replaced; 1175 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS exe orbit 080: 3499 blue overlay pixels replaced; 0 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS exe orbit 096: 8144 blue overlay pixels replaced; 507 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS exe orbit 112: 10636 blue overlay pixels replaced; 2133 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS exe orbit 128: 4311 blue overlay pixels replaced; 684 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS exe orbit settled: 3848 blue overlay pixels replaced; 762 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS exe: 62,734 corrected upper pixels in ten captures; 7,721 restored warm pixels; 384,000 lower pixels byte-identical to v0.53
+PASS cue orbit 000: 3829 blue overlay pixels replaced; 762 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS cue orbit 016: 0 blue overlay pixels replaced; 0 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS cue orbit 032: 6229 blue overlay pixels replaced; 1077 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS cue orbit 048: 11878 blue overlay pixels replaced; 621 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS cue orbit 064: 10360 blue overlay pixels replaced; 1175 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS cue orbit 080: 3499 blue overlay pixels replaced; 0 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS cue orbit 096: 8144 blue overlay pixels replaced; 507 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS cue orbit 112: 10636 blue overlay pixels replaced; 2133 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS cue orbit 128: 4311 blue overlay pixels replaced; 684 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS cue orbit settled: 3848 blue overlay pixels replaced; 762 warm silhouette pixels restored; all lower 38,400 RGB pixels exact
+PASS cue: 62,734 corrected upper pixels in ten captures; 7,721 restored warm pixels; 384,000 lower pixels byte-identical to v0.53

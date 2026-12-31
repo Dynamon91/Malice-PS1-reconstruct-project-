@@ -1,7 +1,7 @@
 PASS ground: baseline (0, 80, 8), native (0, 72, 0), reference palette (1, 72, 5); RGB median L1 12 -> 6
 PASS tree: baseline (98, 56, 8), native (74, 64, 0), reference palette (68, 66, 0); RGB median L1 48 -> 8
 PASS near water: baseline (0, 137, 213), native (0, 178, 238), reference palette (2, 203, 244); RGB median L1 99 -> 33
-PASS far water: baseline (0, 97, 255), native (0, 64, 205), reference palette (0, 86, 200); RGB median L1 66 -> 27
+PASS far water: baseline (0, 97, 255), native (8, 80, 189), reference palette (0, 86, 200); RGB median L1 66 -> 25
 PASS day-model-rear: 3322 retained red pixels at identical positions and RGB
 PASS day-model-front: 1765 retained red pixels at identical positions and RGB
 PASS day-model-side: 2025 retained red pixels at identical positions and RGB

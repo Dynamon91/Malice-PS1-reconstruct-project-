@@ -98,4 +98,4 @@ PASS near-trunk ground intersects near plane and oversized screen geometry is cl
 PASS near-trunk zoom preserves clear ray and position
 CAM departing pos=535,0,611 yaw=32 angle=32 blocked=0
 PASS departing trunk restores requested camera and normal rightward movement
-Lightrec RAM usage: IR 252 KiB, CODE 1166 KiB, MIPS 227 KiB, TOTAL 4351 KiB, avg. IPI 5.118322
+Lightrec RAM usage: IR 249 KiB, CODE 1165 KiB, MIPS 227 KiB, TOTAL 4348 KiB, avg. IPI 5.119760

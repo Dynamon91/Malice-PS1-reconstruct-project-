@@ -1,0 +1,92 @@
+{
+  "000": {
+    "old_rgb_sha": "3b0c38e9bb393ee00780ec0a41a8a1104f16a8894113277081c78e6dfa8dc8d1",
+    "new_rgb_sha": "c614abb575de8baef493c6938b3fb037ff4ebb8d343d275a947c52fc42af8313",
+    "lower_rgb_sha": "befc90229aa8fdb7b4103a85183099183ad804bcdd922ef1cd7040a1dfb9dee8",
+    "changed": 3829,
+    "old_warm": 3451,
+    "new_warm": 4213,
+    "changed_mask_sha": "6fed7c7f39b17b5155775d48612f10cf8eae0163cd2e98d6dff53f46490135de"
+  },
+  "016": {
+    "old_rgb_sha": "488e6ef8df5e60ff7ea1219f2895d76af21a6d1f7b9e4a3f86330fa65a81eae6",
+    "new_rgb_sha": "488e6ef8df5e60ff7ea1219f2895d76af21a6d1f7b9e4a3f86330fa65a81eae6",
+    "lower_rgb_sha": "78c1c8202a07a262abea47857fe32aaa083d3463e648e3acfc8d8e416b8258bd",
+    "changed": 0,
+    "old_warm": 3489,
+    "new_warm": 3489,
+    "changed_mask_sha": "5c9b37300155c1f3338bc88f17d69c51fb248b0de0155630962ca6504d789bba"
+  },
+  "032": {
+    "old_rgb_sha": "cc8cdf231ee1749a5ddb0ecc0dd5ad92b3b95c50ec91db12c97d50dfae265d79",
+    "new_rgb_sha": "15d7484c2055dbebccf599a9bd3c8eb33d23b168109e6a719bf6ac29878e4b6b",
+    "lower_rgb_sha": "26c0610c6c920ec9e359fd67d45000df3ae7f2a50a00848e7cc8ad6df79d66c8",
+    "changed": 6229,
+    "old_warm": 2151,
+    "new_warm": 3228,
+    "changed_mask_sha": "8413a2d660f987011b13b2f41eb39dfcdf16e45f348c12657abdf245def7e47f"
+  },
+  "048": {
+    "old_rgb_sha": "93c2d1494c047fd129196ccb7fdcbe34d3c9cedb3aa8dc0b0fbbd30a76270c1f",
+    "new_rgb_sha": "fb268b86789054398d6fba718afb90542cb0b3131c883952431c24821276e907",
+    "lower_rgb_sha": "6c664fa1decb8a1b2f39d74155e983e1c2d5fbb1f22e00b2bad50b7b489da237",
+    "changed": 11878,
+    "old_warm": 1770,
+    "new_warm": 2391,
+    "changed_mask_sha": "e093a1de0f742ecef0ff4ad1ac3b8b6536953fa9188dc9a51c1bd2e4de61e168"
+  },
+  "064": {
+    "old_rgb_sha": "7a79acb7096da8d5916e2850ce74739a5cf7b9341057fdd9e9e0acc3eefb8a0e",
+    "new_rgb_sha": "bb1caf62af33aa2158541f317bbc893d1de6c0a49d4e25a95cd067202b3c8ea1",
+    "lower_rgb_sha": "04147a796512d24f0bb75ca7b9ac956d4064a94edc394e5150a27504cc8d3026",
+    "changed": 10360,
+    "old_warm": 834,
+    "new_warm": 2009,
+    "changed_mask_sha": "559583e514e947461a0a57c01df1961e4c7ed3fb84303edc8f8e934704faacc3"
+  },
+  "080": {
+    "old_rgb_sha": "1cc8d8714eefe97987ebdda2b30a70f42686597af8cfc7ad58ec6e59beca8d0c",
+    "new_rgb_sha": "fe2cb0d170dfc52b81480317a7db704076e28d42e97716cd1c8cae9398334c1a",
+    "lower_rgb_sha": "bc45c29fc2b6250472002bc2870590b5aa2dc727245babea16223ceeaca5c489",
+    "changed": 3499,
+    "old_warm": 885,
+    "new_warm": 885,
+    "changed_mask_sha": "e5585c89259f13e2c30a88186603f22ad2566a9762ea18ccf2ae3339bf518d53"
+  },
+  "096": {
+    "old_rgb_sha": "cd8a4764baceca7adbc514d8b881d7b752231527d48ae36072e588618ec2c574",
+    "new_rgb_sha": "d4d8f87c86792a2ddb015cacdb571e18db18619933935eaa45a60c688a03a99c",
+    "lower_rgb_sha": "9744f75e32c4b334c0c6282457fe8ce44998fb4195a870ea4d6f32bc3458dfa4",
+    "changed": 8144,
+    "old_warm": 743,
+    "new_warm": 1250,
+    "changed_mask_sha": "0a7bc3bd785c3e06a37bb14295b778b1d9c439a3dda0f2b4739fc37d3bf90c4c"
+  },
+  "112": {
+    "old_rgb_sha": "705aa53db54cf012a87760d483295615942f4c38c1622734f8ac5b57cb4a317c",
+    "new_rgb_sha": "cee5b680fdd0b9fd159a6d4a9176143b6313aa3dd904caa516f6408fc4988c8e",
+    "lower_rgb_sha": "f095ecca4a48f26d299b51fef129d4cc6591bd1feeb6df126ee6b8fe38161014",
+    "changed": 10636,
+    "old_warm": 1219,
+    "new_warm": 3352,
+    "changed_mask_sha": "91cbe167bf1389fe6670f690d6e8237b2f577900455377a3276a28c5384a030d"
+  },
+  "128": {
+    "old_rgb_sha": "c39e5eb6e50bd98c268ce13c27ecffab73d1b0ac94e70d6bdc1343979d6751b4",
+    "new_rgb_sha": "e25d3ba4ddbac92414f90573fe50b16b218b99aae1e141de707cdf268405b371",
+    "lower_rgb_sha": "c6c2bf84b54037aa332f40faef5ca32dbe91458bda0a0e8ecde96e3496b709c5",
+    "changed": 4311,
+    "old_warm": 3156,
+    "new_warm": 3840,
+    "changed_mask_sha": "af3aa7d614ca86cc4dd2d3d05f7e0484ca8044911a9f769df027f505b83fd04d"
+  },
+  "settled": {
+    "old_rgb_sha": "d0dc4624fbe27337a2af874232a420e8fc061893b388a8c2bca3ef5293af8cb8",
+    "new_rgb_sha": "fcd7adb7042622bc9632f67a9c5afba0842770f8ffc6610a311b906dd5e0a41d",
+    "lower_rgb_sha": "7f5a928c25b4f4279b5a0ac0bea23a391bf451a30d8e2e56f538bb4fedec62ca",
+    "changed": 3848,
+    "old_warm": 3428,
+    "new_warm": 4190,
+    "changed_mask_sha": "c4e1283ab8aad0d768070926204d44c86a808b2e306c46cc559955f5e524c730"
+  }
+}

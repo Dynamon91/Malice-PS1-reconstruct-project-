@@ -420,7 +420,12 @@ static void day_lit_tri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int
  if(s0<=255)s0*=0x010101;if(s1<=255)s1*=0x010101;if(s2<=255)s2*=0x010101;
  setRGB0(p,s0>>16,(s0>>8)&255,s0&255);setRGB1(p,s1>>16,(s1>>8)&255,s1&255);setRGB2(p,s2>>16,(s2>>8)&255,s2&255);
  setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);setUV3(p,u0,v0,u1,v1,u2,v2);
- p->tpage=tpage;p->clut=0;addPrim(db[active].ot+(ground_pass==3?OT_LEN-1:clamp(z+(ground_pass==2?450:ground_pass?500:0),1,OT_LEN-1)),p);next+=sizeof(*p);g_trace.polys++;
+ // Day water is the background layer, just like its fade strips.
+ // day_sky() submits the opaque distant panorama first in this same
+ // bucket; the reverse OT draws water before the panorama and therefore
+ // cannot cover distant trees or clouds when the finite grid projects
+ // above the blue haze. Foreground terrain and objects keep depth order.
+ p->tpage=tpage;p->clut=0;addPrim(db[active].ot+((ground_pass==1||ground_pass==3)?OT_LEN-1:clamp(z+(ground_pass==2?450:ground_pass?500:0),1,OT_LEN-1)),p);next+=sizeof(*p);g_trace.polys++;
 }
 static void day_lit_quad(Pos a,Pos b,Pos c,Pos d,int u,int v,int u2,int v2,int s0,int s1,int s2,int s3){
  day_lit_tri(a,b,c,u,v,u2,v,u,v2,s0,s1,s2);
