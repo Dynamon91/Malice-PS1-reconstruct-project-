@@ -1,0 +1,20 @@
+PASS only origin flag, local visual pitch/tail curve and two origin event assignments differ; all actual movement, jump physics, collision, texture/mesh and other sources byte-identical
+PASS six source frames C447.0–447.5 selected red/pale pixels 8157/338 (96.02% red; local appearance ratio not whole-game fidelity)
+PASS exe: pondjump 23 matched controller states (13 changed elevated-flight poses, 10 exact standing/landing/water-origin poses), 66888 changed actor-local pixels; actual no-actor diagnostic bounds (89, 35, 214, 205), no viewport edge contact
+PASS exe: pondjump selected middle-flight red fraction 26.35% -> 79.31% (source 96.02%, local color ratio, not global accuracy)
+PASS exe: pondjump-side 23 matched controller states (13 changed elevated-flight poses, 10 exact standing/landing/water-origin poses), 66291 changed actor-local pixels; actual no-actor diagnostic bounds (97, 39, 243, 188), no viewport edge contact
+PASS exe: pondjump-side selected middle-flight red fraction 31.46% -> 76.30% (source 96.02%, local color ratio, not global accuracy)
+PASS exe: all 29 established pond/cap/edge frames and state records exact
+PASS exe: all 10 actual crystal-route states exact; only 3 raised-air actor poses differ, cap bleed correction retained (0 selected green pixels), pickup/revisit/reset exact
+PASS exe: all 164 earlier native gameplay, conversations, idle, lateral, camera/flight views pixel-identical
+PASS exe: all 14 native menu/return views exact
+PASS exe: 240 controls, all benchmark update thresholds unchanged, zero overflows
+PASS cue: pondjump 23 matched controller states (13 changed elevated-flight poses, 10 exact standing/landing/water-origin poses), 66888 changed actor-local pixels; actual no-actor diagnostic bounds (89, 35, 214, 205), no viewport edge contact
+PASS cue: pondjump selected middle-flight red fraction 26.35% -> 79.31% (source 96.02%, local color ratio, not global accuracy)
+PASS cue: pondjump-side 23 matched controller states (13 changed elevated-flight poses, 10 exact standing/landing/water-origin poses), 66291 changed actor-local pixels; actual no-actor diagnostic bounds (97, 39, 243, 188), no viewport edge contact
+PASS cue: pondjump-side selected middle-flight red fraction 31.46% -> 76.30% (source 96.02%, local color ratio, not global accuracy)
+PASS cue: all 29 established pond/cap/edge frames and state records exact
+PASS cue: all 10 actual crystal-route states exact; only 3 raised-air actor poses differ, cap bleed correction retained (0 selected green pixels), pickup/revisit/reset exact
+PASS cue: all 164 earlier native gameplay, conversations, idle, lateral, camera/flight views pixel-identical
+PASS cue: all 14 native menu/return views exact
+PASS cue: 240 controls, all benchmark update thresholds unchanged, zero overflows

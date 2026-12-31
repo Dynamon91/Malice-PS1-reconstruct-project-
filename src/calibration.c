@@ -324,10 +324,10 @@ static void step(unsigned keys){
  if(!solid(nx,nz)||(!forest_mode&&player.y<-100)){player.x=nx;player.z=nz;}else g_trace.collisions++;
  alice_motion=!!(dx||dz);
  if(dx||dz){steps++;int target=dz>0?(dx>0?512:dx<0?-512:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(target+yaw)&4095;}
- if(cat_mode&&grounded&&(witch_floor(player.x,player.z,player.y)<pond_floor(player.x,player.z,player.y)?witch_floor(player.x,player.z,player.y):pond_floor(player.x,player.z,player.y))>player.y){grounded=0;vy=0;jump_age=0;}
+ if(cat_mode&&grounded&&(witch_floor(player.x,player.z,player.y)<pond_floor(player.x,player.z,player.y)?witch_floor(player.x,player.z,player.y):pond_floor(player.x,player.z,player.y))>player.y){cat_raised_pond_air=player.x<-4300&&player.y<0;grounded=0;vy=0;jump_age=0;}
  if(pressed&PAD_SELECT)closeup^=1;
  if(!cam_mod&&(pressed&PAD_CROSS)){
-  if(grounded){vy=-22;grounded=0;if(cat_mode)cat_flips++;g_trace.jumps++;jump_age=0;double_used=0;peak=0;}
+  if(grounded){if(cat_mode)cat_raised_pond_air=player.x<-4300&&player.y<0;vy=-22;grounded=0;if(cat_mode)cat_flips++;g_trace.jumps++;jump_age=0;double_used=0;peak=0;}
   else if(forest_mode&&b_controls&&!double_used){
    // A faster second press produces a higher apex, as described in B.
    vy=-34+clamp(jump_age*2,0,18);double_used=1;g_trace.doublejumps++;

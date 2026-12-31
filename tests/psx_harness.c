@@ -509,14 +509,38 @@ int main(int argc,char**argv){
  assert(t->x<=-4250&&(t->catmask&0x1f800)==0x1f800);printf("PASS C side route, ivy arch and six additional pickups\n");
  // Orbit to look west along the pond (D-pad is camera-relative).
  shot("build/pond-shore.ppm");POND_SHOT("shore");
+ if(argc>4&&!strcmp(argv[4],"pondcross")){
+  assert(t->x==-4268&&t->z==5954&&t->yaw==3072&&t->y==0);
+  unsigned flips=t->catflips,mask=t->catmask;
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(7);
+  for(int j=0;j<5;j++){
+   char f[72];snprintf(f,sizeof f,"build/pondcross-%u.ppm",j);shot(f);
+   printf("PONDCROSS %d frame %u root %d %d %d age %d vy %d yaw %d flips %u mask %x wet %u contacts %u overflow %u\n",j,t->frames,t->x,t->y,t->z,t->first_age,t->vy,t->yaw,t->catflips,t->catmask,t->pondwet,t->watercontacts,t->overflow);
+   if(j<4){keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(1);}
+  }
+  keys=0;assert(t->x<-4300&&t->catmask==mask&&t->catflips==flips+1&&t->y<0);
+  TICKS(25);assert(t->y==0&&t->pondwet&&t->catmask==mask&&t->catflips==flips+1&&!t->overflow);
+  printf("PASS C shoreline jump crosses X cutoff without pose-family reset; normal landing\n");
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<150&&t->x>-4350;i++)retro_run();keys=0;TICKS(3);
  assert(t->pondseen&&t->pondwet&&t->watercontacts>=1);shot("build/pond-water.ppm");POND_SHOT("water");
- if(argc>4&&!strcmp(argv[4],"pondedge")){
+ if(argc>4&&(!strcmp(argv[4],"pondedge")||!strcmp(argv[4],"pondwalkoff"))){
   int contact=t->watercontacts;
   keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(7);keys=0;TICKS(33);
   printf("PONDEDGE x%d y%d z%d wet %u contacts %u landings %u frame %u overflow %u\n",t->x,t->y,t->z,t->pondwet,t->watercontacts,t->lilylandings,t->frames,t->overflow);
   assert(t->x>-4450&&t->x<=-4424&&t->y==-18&&t->lilylandings==1&&!t->pondwet&&t->watercontacts==contact&&!t->overflow);
   shot("build/pondedge-land.ppm");
+  if(!strcmp(argv[4],"pondwalkoff")){
+   unsigned flips=t->catflips,mask=t->catmask,contact=t->watercontacts;
+   for(int j=0;j<10;j++){
+    char f[72];snprintf(f,sizeof f,"build/pondwalkoff-%u.ppm",j);shot(f);
+    printf("PONDWALKOFF %d frame %u root %d %d %d age %d vy %d yaw %d flips %u mask %x wet %u contacts %u overflow %u\n",j,t->frames,t->x,t->y,t->z,t->first_age,t->vy,t->yaw,t->catflips,t->catmask,t->pondwet,t->watercontacts,t->overflow);
+    if(j<9){keys=j<3?(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN):0;TICKS(1);}
+   }
+   keys=0;assert(t->x>-4430&&t->y==0&&t->pondwet&&t->watercontacts==contact+1&&t->catflips==flips&&t->catmask==mask&&!t->overflow);
+   printf("PASS C plain pad walk-off creates no Cross flip and unchanged wet landing\n");
+  }
   retro_unload_game();retro_deinit();dlclose(h);return 0;
  }
  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(20);
@@ -610,6 +634,32 @@ int main(int argc,char**argv){
    for(int r=0;r<3;r++)for(int k=0;k<8;k++)printf("CAPSTEM %d %d %d %d %d\n",r,k,stem[r][k][0],stem[r][k][1],stem[r][k][2]);
    printf("PASS native cached blue cap: all 16 top edges enclose unchanged 120-unit support, 48 cap rim and 24 stem vertices\n");
   }
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
+ if(argc>4&&(!strcmp(argv[4],"pondjump")||!strcmp(argv[4],"pondjump-side"))){
+  int side=!strcmp(argv[4],"pondjump-side");
+  unsigned mask=t->catmask,pickups=t->catpickups;
+  assert(mask==0x1ffe6&&pickups==14&&t->yaw==3072&&t->y==-108);
+  if(side){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(32);keys=0;TICKS(4);assert(t->yaw==0);}
+  #define PONDJUMP_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/pondjump-%02d.ppm",tag);shot(file);printf("PONDJUMP %d frame %u root %d %d %d yaw %d heading %d age %d vy %d flips %u landings %u mask %x picks %u contacts %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->first_age,t->vy,t->catflips,t->lilylandings,t->catmask,t->catpickups,t->watercontacts,t->overflow,t->polys);}while(0)
+  PONDJUMP_SHOT(0);
+  unsigned diag=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<(side?RETRO_DEVICE_ID_JOYPAD_LEFT:RETRO_DEVICE_ID_JOYPAD_RIGHT));
+  unsigned forward=1u<<(side?RETRO_DEVICE_ID_JOYPAD_LEFT:RETRO_DEVICE_ID_JOYPAD_UP);
+  // Same diagonal world movement in either view: first jump from the cap.
+  for(int j=1;j<=13;j++){keys=diag|(j==1?(1u<<RETRO_DEVICE_ID_JOYPAD_B):0);TICKS(1);if(j%2||j==13)PONDJUMP_SHOT(j);}
+  keys=0;TICKS(2);PONDJUMP_SHOT(15);
+  for(int j=16;j<=31;j++){keys=j<=19?forward:0;TICKS(1);if(j%2)PONDJUMP_SHOT(j);}
+  keys=0;assert(t->y>=-18&&!t->overflow&&(t->catmask&0x20000)&&t->catpickups==15);
+  printf("PASS C sampled pond cap jump and first crystal, natural landing unchanged\n");
+  // A separate stationary water-origin jump retains the established flip.
+  assert(t->y==0&&t->pondwet);unsigned wm=t->catmask,wp=t->catpickups;
+  for(int j=1;j<=27;j++){
+   keys=j==1?(1u<<RETRO_DEVICE_ID_JOYPAD_B):0;TICKS(1);
+   if(j==1||j==7||j==13||j==17||j==21||j==27)PONDJUMP_SHOT(100+j);
+  }
+  keys=0;assert(t->y==0&&t->catmask==wm&&t->catpickups==wp&&!t->overflow);
+  printf("PASS C separate water-origin flip and landing preserved\n");
+  #undef PONDJUMP_SHOT
   retro_unload_game();retro_deinit();dlclose(h);return 0;
  }
  if(argc>4&&!strcmp(argv[4],"pondgems")){

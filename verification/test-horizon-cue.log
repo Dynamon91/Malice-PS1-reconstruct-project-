@@ -28,7 +28,7 @@ non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
 HLE BIOS initialized.
-manual booting 'MALICE.EXE;1' pc=80061ee4
+manual booting 'MALICE.EXE;1' pc=80062090
 note: running with HLE BIOS, expect compatibility problems
 ----------------------------------------------------------
 PASS boot after 33 emu frames, trace 10 initial 0,0,0 polys500 video 320x240
@@ -124,4 +124,4 @@ FERNS orbit union=1f max=142 far=0
 HAZE orbit 79 shore views, 49 open views, max 3 forms, max polygons 505
 PASS C horizon 128 orbit increments, 1 full wraps, 2 page crossings, 54 split-page views; position/gems/collision preserved
 PASS C horizon settles at original yaw 512, offset 8, pages 1 after wrap
-Lightrec RAM usage: IR 324 KiB, CODE 1560 KiB, MIPS 306 KiB, TOTAL 4896 KiB, avg. IPI 5.089647
+Lightrec RAM usage: IR 323 KiB, CODE 1559 KiB, MIPS 306 KiB, TOTAL 4894 KiB, avg. IPI 5.087840

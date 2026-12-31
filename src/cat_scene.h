@@ -13,6 +13,8 @@ static uint16_t catpage,catground2page,catnestpage,catbarkpage;
 enum {CAT_NEST_LENGTH=510};
 static unsigned cat_gems,cat_pickups,cat_flips;
 static int cat_burst,cat_last_gem,cat_cs,cat_sn,cat_cp,cat_sp;
+/* Render-only origin flag; never consulted by movement or collision. */
+static int cat_raised_pond_air;
 enum {CAT_EARLY_CRYSTALS=17,CAT_CRYSTAL_COUNT=20};
 static const short cat_crystals[CAT_CRYSTAL_COUNT][2]={{-542,889},{-101,1099},{31,1576},{352,1048},{836,889},{40,2700},{370,3540},{150,4100},{260,4800},{130,5260},{0,5750},{-1740,5950},{-2230,5950},{-3090,5950},{-3500,5950},{-3900,5950},{-4250,5950},
  /* C445.5–450.5: three simultaneously visible floating yellow shapes.
@@ -61,7 +63,7 @@ static void cat_init(void){
 }
 static void cat_reset(void){
  cat_gems=cat_pickups=cat_flips=0;cat_nest_tick=cat_nest_seen=cat_nest_returns=0;cat_burst=0;cat_last_gem=0;witch_reset();pond_reset();
- player=(Pos){0,0,-173};vy=0;grounded=1;alice_heading=0;yaw=0;closeup=0;alice_motion=0;jump_age=0;
+ player=(Pos){0,0,-173};vy=0;grounded=1;alice_heading=0;yaw=0;closeup=0;alice_motion=0;jump_age=0;cat_raised_pond_air=0;
 }
 /* The day scene reuses the same VRAM words. Restore all cat materials
  * on every entry, not only once at system boot. */
@@ -234,7 +236,17 @@ static void cat_draw(void){
  // render-only orientation, never changing the held control heading.
  int draw_heading=witch_main_dialog()?(-96+mul(170,isin(g_trace.frames*69))):alice_heading;
  cat_cs=icos(draw_heading);cat_sn=isin(draw_heading);
- int angle=grounded?0:(jump_age*178)&4095;cat_cp=icos(angle);cat_sp=isin(angle);
+ // The later C446.9–447.9 pond leap retains the elongated red/black
+ // silhouette on a raised-platform leap with modest head-up/settling pitch, rather than a whole
+ // revolution at mid-flight. This is a local visual pose calibration,
+ // not a change to physics; ordinary forest/water-origin flips remain exact.
+ int pond_air=!grounded&&cat_raised_pond_air;
+ static const short pond_pitch[32]={
+  0,64,128,192,246,288,310,304,285,256,216,174,128,85,40,0,
+  -40,-80,-120,-155,-180,-200,-185,-155,-120,-80,-40,0,0,0,0,0};
+ int age=clamp(jump_age,0,31);
+ int angle=grounded?0:pond_air?pond_pitch[age]:(jump_age*178)&4095;
+ cat_cp=icos(angle);cat_sp=isin(angle);
  static const short cs[8]={4096,2896,0,-2896,-4096,-2896,0,2896},sn[8]={0,2896,4096,2896,0,-2896,-4096,-2896};
  // Observed deep brush arch and low blunt end (C/J); angles/hidden profile inferred.
  static const short tz[7]={-240,-219,-174,-118,-56,-8,42};
@@ -246,7 +258,8 @@ static void cat_draw(void){
  int idle=mul(45,isin(g_trace.frames*92)),gait=alice_motion?mul(77,isin(steps*190)):idle;
  int lift=cat_startle_timer?mul(780,isin((20-cat_startle_timer)*2048/20)):0;
  int sweep=cat_swipe_timer?mul(730,isin((16-cat_swipe_timer)*4096/16)):gait;
- if(!grounded)lift+=mul(112,isin(jump_age*180));
+ if(pond_air)lift-=mul(148,isin(clamp(age,0,27)*2048/27));
+ else if(!grounded)lift+=mul(112,isin(jump_age*180));
  int cp=icos(lift),sp=isin(lift),cy=icos(sweep),sy=isin(sweep);
  for(int j=0;j<7;j++){
   int flex=mul(gait/2,isin((6-j)*320)),bob=alice_motion?mul(5,isin(steps*230+j*300)):0;

@@ -9,14 +9,15 @@ p.add_argument('baseline',type=Path)
 p.add_argument('--capture-root',type=Path,default=Path('build'))
 p.add_argument('--source-baseline',type=Path,default=Path('release/v072/verify/src'))
 p.add_argument('--source-frames',type=Path)
+p.add_argument('--source-current',type=Path,default=Path('src'))
 p.add_argument('--pre-order',nargs=2,type=Path)
 a=p.parse_args()
 root=Path(__file__).resolve().parents[1]
 def rgb(p):return np.array(Image.open(p).convert('RGB')).astype(np.int32)
 def files(d):return {x.name:hashlib.sha256(x.read_bytes()).hexdigest() for x in d.iterdir() if x.is_file()}
-before,after=files(a.source_baseline),files(root/'src')
+before,after=files(a.source_baseline),files(a.source_current)
 assert set(before)==set(after) and {k for k in before if before[k]!=after[k]}=={'cat_scene.h','cat_pond.h'}
-os=(a.source_baseline/'cat_scene.h').read_text();ns=(root/'src/cat_scene.h').read_text()
+os=(a.source_baseline/'cat_scene.h').read_text();ns=(a.source_current/'cat_scene.h').read_text()
 def sites(s):
  a=re.search(r'static const short cat_crystals\[.*?\]=\{(.*?)\};',s,re.S)
  return [tuple(map(int,m)) for m in re.findall(r'\{(-?\d+),(-?\d+)\}',a[1])]
@@ -27,7 +28,7 @@ for x,z in n[17:]:
 assert os[os.index('static void cat_collect'):os.index('/* Reject a ground block')].replace('i<17','i<CAT_CRYSTAL_COUNT')==ns[ns.index('static void cat_collect'):ns.index('/* Reject a ground block')]
 assert os[os.index('static void cat_crystal_draw'):os.index('static void cat_star')]==ns[ns.index('static void cat_crystal_draw'):ns.index('/* Late floating crystals')]
 assert os[os.index('static void cat_star'):os.index('static void cat_render')]==ns[ns.index('static void cat_star'):ns.index('static void cat_render')]
-oldp=(a.source_baseline/'cat_pond.h').read_text();npd=(root/'src/cat_pond.h').read_text()
+oldp=(a.source_baseline/'cat_pond.h').read_text();npd=(a.source_current/'cat_pond.h').read_text()
 assert npd==oldp.replace(' int dx=camera_eye.x+5410,dz=camera_eye.z-5940;',''' int dx=camera_eye.x+5410,dz=camera_eye.z-5940;
  // An elevated, spatially separated aerial view exposed the underlying
  // leaf in the cap centre. Keep the established normal/standing cap

@@ -1,0 +1,4 @@
+PASS exe: real shore-origin jump crosses X=-4300 at age 11 exactly; all 5 native views and movement states byte-identical (no midair pose-family snap)
+PASS exe: plain raised-pad walk-off at age 1, water contact age 5, no Cross increment; 4 local actor-pose differences and 6 exact native views, all roots/velocities/contact counters exact
+PASS cue: real shore-origin jump crosses X=-4300 at age 11 exactly; all 5 native views and movement states byte-identical (no midair pose-family snap)
+PASS cue: plain raised-pad walk-off at age 1, water contact age 5, no Cross increment; 4 local actor-pose differences and 6 exact native views, all roots/velocities/contact counters exact

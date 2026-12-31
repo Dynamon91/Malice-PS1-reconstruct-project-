@@ -321,4 +321,4 @@ PASS C return to observed area-13 selector, no inferred original cause
 PASS C selector replay restores escort opening and all local state
 PASS C local escort reset restores opening
 PASS C escort study returns to original A forest
-Lightrec RAM usage: IR 536 KiB, CODE 2563 KiB, MIPS 497 KiB, TOTAL 6302 KiB, avg. IPI 5.152950
+Lightrec RAM usage: IR 534 KiB, CODE 2562 KiB, MIPS 497 KiB, TOTAL 6300 KiB, avg. IPI 5.151443

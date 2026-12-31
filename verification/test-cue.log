@@ -28,7 +28,7 @@ non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
 HLE BIOS initialized.
-manual booting 'MALICE.EXE;1' pc=80061ee4
+manual booting 'MALICE.EXE;1' pc=80062090
 note: running with HLE BIOS, expect compatibility problems
 ----------------------------------------------------------
 PASS boot after 33 emu frames, trace 10 initial 0,0,0 polys500 video 320x240
@@ -326,4 +326,4 @@ PASS C return to observed area-13 selector, no inferred original cause
 PASS C selector replay restores escort opening and all local state
 PASS C local escort reset restores opening
 PASS C escort study returns to original A forest
-Lightrec RAM usage: IR 536 KiB, CODE 2563 KiB, MIPS 497 KiB, TOTAL 6302 KiB, avg. IPI 5.152950
+Lightrec RAM usage: IR 534 KiB, CODE 2562 KiB, MIPS 497 KiB, TOTAL 6300 KiB, avg. IPI 5.151443
