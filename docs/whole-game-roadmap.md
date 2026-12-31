@@ -201,3 +201,10 @@ The bright red angular heart and lime-green leafy base visible to the rider’s 
 ### v0.124 warning signs
 
 The two existing warning signs are now independently modeled as irregular tilted lime/yellow planks, narrow leaning tan posts and uneven red bitmap lettering based on the visible C240 “Danger!” motif. The right 64 × 64 atlas tile changes while the tunnel/dust words, placements and all gameplay remain unchanged. Exact original sign layout and texture are unknown. 68 native late-route views; remaining foliage/props and original source details not yet matched.
+
+
+### v0.125 outdoor flame arches
+
+The outdoor arches visible in C232 are now represented by independently authored irregular red/orange flame ribbons with a narrow hot yellow streak. The existing flame atlas, centers, collision and hazard logic remain unchanged; exact original shapes and flame timing are unknown. 68 native late-route views, 31 changed, 56,020 pixels confined to the outdoor arch support; 60 of 67 earlier views exact, with 3,040 changes confined to the seven approach views. Rider support changes from 441,288 to 441,381 pixels, with 712 losses and 805 additions inside the flame mask, including 36 losses in the central screen strip. This is measured physical overlap, not a claim of identical visibility. The same 329 actual moving updates take exactly 1,110 VBlanks; packet peak 42,072→42,360 bytes, zero rejects. Earlier 5,632 stress updates and 39 human/44 witch/409 riddle poses remain exact per format; 240 controller checks per format.
+
+See [evidence notes](wing-outdoor-arch-v125.md).

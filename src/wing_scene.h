@@ -351,16 +351,29 @@ static void wing_tutorial_draw(void){
  }
  DR_TPAGE*m=(DR_TPAGE*)next;setDrawTPage(m,0,1,getTPage(0,0,0,0));addPrim(db[active].ot,m);next+=sizeof(*m);
 }
+/* C232: irregular red/orange flame hoops with a narrow hot yellow
+ * streak and dark opening. Independent native polygon ribbons;
+ * preserve the approximate centers and gameplay hazard state. */
 static void wing_fire_arch(int x,int z){
  if(abs_i(player.z-z)>1300||!coarse_visible(x,z,230))return;
- for(int i=0;i<16;i++){
-  int a=i*2048/16,b=(i+1)*2048/16;
-  int r=143+mul(10,isin(wing_flap*170+i*350));int rr=r+10;
-  Pos p={x+mul(r,icos(a)),-mul(r*2,isin(a)),z},q={x+mul(r,icos(b)),-mul(r*2,isin(b)),z};
-  Pos u={x+mul(rr,icos(a)),-mul(rr*2,isin(a)),z+5},v={x+mul(rr,icos(b)),-mul(rr*2,isin(b)),z+5};
-  quad(p,q,u,v,(i&1)?0xef3b0a:0xffa01b);
-  tri(p,q,(Pos){p.x+mul(21,icos(a)),p.y-25,z-6},0xffed63);
+ Pos in[13],out[13],hot0[13],hot1[13];
+ for(int i=0;i<=12;i++){
+  int a=i*2048/12;
+  int r=143+mul(12,isin(wing_flap*170+i*650))+mul(5,isin(wing_flap*260+i*1240));
+  int inner=r-8-(i&1)*2,outer=r+13+mul(7,isin(wing_flap*250+i*1080));
+  in[i]=(Pos){x+mul(inner,icos(a)),-mul(inner*2,isin(a)),z};
+  out[i]=(Pos){x+mul(outer,icos(a)),-mul(outer*2,isin(a)),z+5};
+  hot0[i]=(Pos){x+mul(r-2,icos(a)),-mul((r-2)*2,isin(a)),z-4};
+  hot1[i]=(Pos){x+mul(r+3,icos(a)),-mul((r+3)*2,isin(a)),z-4};
  }
+ uint16_t old=tpage;tpage=wing_page;int ot=texture_tint;
+ for(int i=0;i<12;i++){
+  int j=i+1;
+  texture_tint=(i&1)?0xb16660:0xc16e68;
+  f_texquad(in[i],in[j],out[i],out[j],64,127,127,64);
+  quad(hot0[i],hot0[j],hot1[i],hot1[j],(i&1)?0xffb521:0xffe643);
+ }
+ texture_tint=ot;tpage=old;
 }
 static void wing_stump(int x,int z){
  if(abs_i(z-player.z)>1300||!coarse_visible(x,z,160))return;

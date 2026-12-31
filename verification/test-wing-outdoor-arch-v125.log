@@ -1,0 +1,30 @@
+PASS only outdoor flame mesh changes; native atlas, centers, hazard logic, collision, controls exact
+PASS exe: 60 of 67 earlier views exact; seven arch-approach views have 3040 changes only arch support, states and pace retained
+PASS exe: 68 late actual views, 31 intentionally changed, 56020 changes solely outdoor arch support; neutral scenes and all actual gameplay states exact
+PASS exe: rider support 441288->441381; 712 lost, 805 added within flame mask; 36 losses in central strip, physical overlap explicitly retained
+PASS exe: 329 actual moving updates, exactly1110 VBlanks, peak 42072->42360, zero rejects; terminal Continue intact
+PASS exe: escortpacket 2816 earlier stress records and captures exact
+PASS exe: escortfirstpacket 256 earlier stress records and captures exact
+PASS exe: sandplant 256 earlier stress records and captures exact
+PASS exe: sandrock 256 earlier stress records and captures exact
+PASS exe: sandlight 256 earlier stress records and captures exact
+PASS exe: firecorridor 512 earlier stress records and captures exact
+PASS exe: fireleaf 256 earlier stress records and captures exact
+PASS exe: fireoverhead 256 earlier stress records and captures exact
+PASS exe: mooncorridor 768 earlier stress records and captures exact
+PASS exe: current human, witch, riddle scene and other side route images unchanged
+PASS cue: 60 of 67 earlier views exact; seven arch-approach views have 3040 changes only arch support, states and pace retained
+PASS cue: 68 late actual views, 31 intentionally changed, 56020 changes solely outdoor arch support; neutral scenes and all actual gameplay states exact
+PASS cue: rider support 441288->441381; 712 lost, 805 added within flame mask; 36 losses in central strip, physical overlap explicitly retained
+PASS cue: 329 actual moving updates, exactly1110 VBlanks, peak 42072->42360, zero rejects; terminal Continue intact
+PASS cue: escortpacket 2816 earlier stress records and captures exact
+PASS cue: escortfirstpacket 256 earlier stress records and captures exact
+PASS cue: sandplant 256 earlier stress records and captures exact
+PASS cue: sandrock 256 earlier stress records and captures exact
+PASS cue: sandlight 256 earlier stress records and captures exact
+PASS cue: firecorridor 512 earlier stress records and captures exact
+PASS cue: fireleaf 256 earlier stress records and captures exact
+PASS cue: fireoverhead 256 earlier stress records and captures exact
+PASS cue: mooncorridor 768 earlier stress records and captures exact
+PASS cue: current human, witch, riddle scene and other side route images unchanged
+PASS 441 matching unrelated full-suite frames identical; 5 intentional outdoor arch-visible changes

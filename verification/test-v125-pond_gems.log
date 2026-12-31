@@ -1,0 +1,16 @@
+PASS C pond 600 VBlanks, updates 300 max polygons 934 overflow 0
+PONDGEMS start frame 10151 root -5423 -108 5954 mask 1ffe6 pickups 14 water 0 contacts 1 landings 3
+PONDGEMS leap frame 10166 root -5566 -234 6097 mask 1ffe6 pickups 14 water 0 contacts 1 landings 3
+PONDGEMS pickup 0 frame 10172 root -5588 -168 6097 mask 3ffe6 pickups 15 water 0 contacts 1 landings 3
+PONDGEMS pickup 1 frame 10258 root -6006 0 6361 mask 7ffe6 pickups 16 water 1 contacts 2 landings 4
+PONDGEMS pickup 2 frame 10336 root -6303 0 6658 mask fffe6 pickups 17 water 1 contacts 2 landings 4
+PONDGEMS revisit frame 10450 root -6303 0 6658 mask fffe6 pickups 17 water 1 contacts 2 landings 4
+PASS C three late pond crystal contacts, no duplicate on revisit, reset all 20 sites
+PASS C pond 600 VBlanks, updates 300 max polygons 934 overflow 0
+PONDGEMS start frame 10151 root -5423 -108 5954 mask 1ffe6 pickups 14 water 0 contacts 1 landings 3
+PONDGEMS leap frame 10166 root -5566 -234 6097 mask 1ffe6 pickups 14 water 0 contacts 1 landings 3
+PONDGEMS pickup 0 frame 10172 root -5588 -168 6097 mask 3ffe6 pickups 15 water 0 contacts 1 landings 3
+PONDGEMS pickup 1 frame 10258 root -6006 0 6361 mask 7ffe6 pickups 16 water 1 contacts 2 landings 4
+PONDGEMS pickup 2 frame 10336 root -6303 0 6658 mask fffe6 pickups 17 water 1 contacts 2 landings 4
+PONDGEMS revisit frame 10450 root -6303 0 6658 mask fffe6 pickups 17 water 1 contacts 2 landings 4
+PASS C three late pond crystal contacts, no duplicate on revisit, reset all 20 sites
