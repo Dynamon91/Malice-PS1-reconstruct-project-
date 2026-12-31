@@ -8,7 +8,8 @@ enum {POND_TREES=sizeof pond_trees/sizeof pond_trees[0]};
 static unsigned pond_lily_landings,pond_water_contacts,pond_seen,pond_wet;
 static void pond_reset(void){pond_lily_landings=pond_water_contacts=pond_seen=pond_wet=0;}
 static void pond_init_lilies(void);
-static void pond_load(void){pond_init_lilies();RECT r={640,224,64,32},s={704,224,64,32};DrawSync(0);LoadImage(&r,(const uint32_t*)cat_water_tex);DrawSync(0);LoadImage(&s,(const uint32_t*)cat_lily_tex);DrawSync(0);}
+static void pond_init_shore(void);
+static void pond_load(void){pond_init_lilies();pond_init_shore();RECT r={640,224,64,32},s={704,224,64,32};DrawSync(0);LoadImage(&r,(const uint32_t*)cat_water_tex);DrawSync(0);LoadImage(&s,(const uint32_t*)cat_lily_tex);DrawSync(0);}
 static int pond_inside(int x,int z){
  // fixed-point elliptical membership with 32-bit intermediates.
  int a=(x-POND_X)*256/POND_RX,b=(z-POND_Z)*256/POND_RZ;
@@ -57,6 +58,37 @@ static void pond_root_arch(void){
   Pos p={x,y,z};tri(p,(Pos){x-38,y-20,z+18},(Pos){x-8,y+30,z+35},(i&1)?0x216c2a:0x123b20);}
 }
 #include "pond_water_mesh.h"
+/* Cache the same existing 40-edge decorative shore outline at load.
+ * It remains separate from the provisional elliptical wet-contact rule. */
+typedef struct{Pos inner,outer;} PondShore;
+static PondShore pond_shore[40];
+static int pond_shore_ready;
+static void pond_init_shore(void){
+ if(pond_shore_ready)return;
+ for(int i=0;i<40;i++){
+  int a=i*4096/40,k=4096+mul(143,isin(a*3))+mul(82,isin(a*5));
+  // Cover the small rounding difference between the offline clipped water mesh
+  // and the SDK fixed-point decorative ring. Only the visible inner rim moves.
+  pond_shore[i].inner=(Pos){POND_X+mul(mul(POND_RX,k-24),icos(a)),-1,POND_Z+mul(mul(POND_RZ,k-24),isin(a))};
+  pond_shore[i].outer=(Pos){POND_X+mul(mul(POND_RX,k+240),icos(a)),0,POND_Z+mul(mul(POND_RZ,k+240),isin(a))};
+ }
+ pond_shore_ready=1;
+}
+static void pond_shore_raw(ClipVert a,ClipVert b,ClipVert c){
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a.p,b.p,c.p,xy,&z))return;
+ if(cull_back&&((xy[2]-xy[0])*(xy[5]-xy[1])-(xy[3]-xy[1])*(xy[4]-xy[0]))<=0)return;
+ if(next+sizeof(POLY_G3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_G3*p=(POLY_G3*)next;setPolyG3(p);
+ setRGB0(p,0,a.u,a.v);setRGB1(p,0,b.u,b.v);setRGB2(p,0,c.u,c.v);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);
+ addPrim(db[active].ot+clamp(z+450,1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
+}
+static void pond_shore_tri(ClipVert a,ClipVert b,ClipVert c){
+ // Reuse existing near clip with green/blue as the two interpolated attributes.
+ if(forest_mode!=1||(depth(a.p)>=104&&depth(b.p)>=104&&depth(c.p)>=104)){pond_shore_raw(a,b,c);return;}
+ ClipVert in[3]={a,b,c},out[4];int n=nearclip(in,out);
+ for(int i=1;i<n-1;i++)pond_shore_raw(out[0],out[i],out[i+1]);
+}
 static void pond_water(void){
  if(player.x>-3100)return;
  uint16_t old=tpage;tpage=getTPage(2,0,640,0);ground_pass=2;
@@ -66,14 +98,13 @@ static void pond_water(void){
   if(abs_i(x-player.x)>3500||abs_i(z-player.z)>2400||!coarse_visible(x,z,192))continue;
   ttri((Pos){p[0],-1,p[1]},(Pos){p[4],-1,p[5]},(Pos){p[8],-1,p[9]},p[2],p[3],p[6],p[7],p[10],p[11]);
  }
- // Soft darker shoreline band; same outline as generated clipped mesh.
- for(int i=0;i<40;i++){int a=i*4096/40,b=(i+1)*4096/40;
-  int k0=4096+mul(143,isin(a*3))+mul(82,isin(a*5)),k1=4096+mul(143,isin(b*3))+mul(82,isin(b*5));
-  Pos p={POND_X+mul(mul(POND_RX,k0),icos(a)),-1,POND_Z+mul(mul(POND_RZ,k0),isin(a))};
-  Pos q={POND_X+mul(mul(POND_RX,k1),icos(b)),-1,POND_Z+mul(mul(POND_RZ,k1),isin(b))};
-  Pos r={POND_X+mul(mul(POND_RX,k0+240),icos(a)),0,POND_Z+mul(mul(POND_RZ,k0+240),isin(a))};
-  Pos t={POND_X+mul(mul(POND_RX,k1+240),icos(b)),0,POND_Z+mul(mul(POND_RZ,k1+240),isin(b))};
-  if(coarse_visible(p.x,p.z,250))quad(p,q,r,t,0x103e36);
+ // Native Gouraud transition inside the previous decorative ring footprint.
+ for(int i=0;i<40;i++){
+  int j=(i+1)%40;const PondShore*a=&pond_shore[i],*b=&pond_shore[j];
+  if(!coarse_visible(a->inner.x,a->inner.z,250))continue;
+  ClipVert p={a->inner,105,101},q={b->inner,105,101};
+  ClipVert r={a->outer,43,38},t={b->outer,43,38};
+  pond_shore_tri(p,q,r);pond_shore_tri(q,t,r);
  }
  ground_pass=0;tpage=old;
 }

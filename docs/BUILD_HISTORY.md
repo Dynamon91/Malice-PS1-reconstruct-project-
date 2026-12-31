@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.70
+# Malice PS1 — native reconstruction study v0.71
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/2 pond lily pads and folded blue flowers
+## Milestone: C 6/1/2 pond water material and shoreline
+
+Independent periodic RGB555 cellular/cloudy water, native Gouraud shoreline gradient and a small decorative overlap to correct the reproduced edge hairline. Actual guest RAM verifies all 40 outer rim points unchanged and all 80 earlier lily-pad rim records exact. Selected source-local water palette distance improves 73 → 34; isolated dark shoreline pixels 48 → 2. A held-out short controller jump validates formerly over-deep notch support. All 240 controls per format and 300/600 pond benchmark unchanged. See docs/pond-water-c-v071.md.
+
+## Previous work: C 6/1/2 pond lily pads and folded blue flowers
 
 Five independently sculpted sixteen-edge pads, radial native material, three folded six-petal blue flowers and once-built fixed-point geometry cache. The old deep notch displayed water inside the existing collision disc; actual guest RAM now validates all 80 support edges without changing collision or movement. Sixteen matched controller views per format isolate the native changes; selected C436/437/438/440 leaf-color distance improves 98 → 37. Initial slowdown corrected, 300/600 pond benchmark and all 240 controls per format retained. See docs/pond-lily-c-v070.md.
 

@@ -509,6 +509,14 @@ int main(int argc,char**argv){
  shot("build/pond-shore.ppm");POND_SHOT("shore");
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<150&&t->x>-4350;i++)retro_run();keys=0;TICKS(3);
  assert(t->pondseen&&t->pondwet&&t->watercontacts>=1);shot("build/pond-water.ppm");POND_SHOT("water");
+ if(argc>4&&!strcmp(argv[4],"pondedge")){
+  int contact=t->watercontacts;
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(7);keys=0;TICKS(33);
+  printf("PONDEDGE x%d y%d z%d wet %u contacts %u landings %u frame %u overflow %u\n",t->x,t->y,t->z,t->pondwet,t->watercontacts,t->lilylandings,t->frames,t->overflow);
+  assert(t->x>-4450&&t->x<=-4424&&t->y==-18&&t->lilylandings==1&&!t->pondwet&&t->watercontacts==contact&&!t->overflow);
+  shot("build/pondedge-land.ppm");
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(20);
  printf("pond first x%d z%d y%d landings %u\n",t->x,t->z,t->y,t->lilylandings);
  assert(t->y==-18&&t->lilylandings==1&&!t->pondwet);shot("build/pond-lily1.ppm");POND_SHOT("lily1");
@@ -550,6 +558,15 @@ int main(int argc,char**argv){
     }
    }
    printf("PASS native cached pond rim: all 80 support edges enclose existing support disc, 80 matching rim side vertices/UVs, 108 flower faces\n");
+  }
+  if(argc>6){
+   unsigned at=strtoul(argv[6],0,16)&0x1fffff;uint8_t*ram=retro_get_memory_data(RETRO_MEMORY_SYSTEM_RAM);
+   assert(ram&&at+40*24<=retro_get_memory_size(RETRO_MEMORY_SYSTEM_RAM));
+   for(int i=0;i<40;i++){
+    int32_t p[6];memcpy(p,ram+at+24*i,24);assert(p[1]==-1&&p[4]==0);
+    printf("PONDSHORE %d %d %d %d %d %d %d\n",i,p[0],p[1],p[2],p[3],p[4],p[5]);
+   }
+   printf("PASS native cached shore: 40 inner/outer pairs read from guest RAM\n");
   }
  }
  // Walk across the overlapping lily cluster, then jump on the blue cap.

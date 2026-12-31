@@ -139,9 +139,8 @@ for i,page in enumerate(pages):
  dia=draw_page(page,i)
  dialogues.append(('cat_witch_dialog'+str(i),dia))
 # Small native textures for pond, independently painted and procedurally synthesized.
-wy,wx=np.mgrid[:32,:64];wave=np.sin(wx*.41+np.sin(wy*.55)*1.5)+np.sin(wy*.62+np.cos(wx*.21)*2)
-n=gaussian_filter(rng.normal(0,1,(32,64)),.65)*13
-water=Image.fromarray(np.uint8(np.clip(np.stack([4+wave*1.1+n*.16,111+wave*5+n*.45,116+wave*6+n*.5],2),0,255)),'RGB')
+from make_pond_water import make_water
+water=make_water()
 from make_pond_lily import make_lily
 leaf=make_lily()
 images=[('cat_water',water),('cat_lily',leaf),('cat_ground',im),('cat_body',body),('cat_face',face),('cat_ground2',im2),('cat_nest',nest),('cat_caption',caption),('cat_flagstone',flag),('cat_house_grass',grass),('cat_house_wall',wall),('cat_house_roof',roof)]+dialogues

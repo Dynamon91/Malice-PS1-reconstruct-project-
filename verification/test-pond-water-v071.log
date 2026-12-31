@@ -1,0 +1,17 @@
+PASS only cat_water_tex changes among 24 arrays; exact 508-triangle water mesh/draw loop, all lily/flower/cap, support, physics and wet-contact rules
+PASS exe: all 40 outer shore points exact, 40 inner only visual overlap 7.62..10.30 units; 80 prior pad rim records exact
+PASS exe: 16 matched controller poses, two zooms, water/pad/cap contacts exact; 606367 changed native pixels within combined water/shore chromatic mask; remaining pixels and 9744 HUD foreground pixels exact
+PASS exe: selected water RGB percentile absolute distance to nine C425–450 views 73->34 (local color measurement)
+PASS exe: selected isolated dark pixels in two shore-side teal strips 48->2 (initial gradient-only candidate 44); small overlap fixes most reproduced seam holes
+PASS exe: short real controller jump lands x-4444,z5954 at y-18 (136 units east of pad center), exact wet/contact and landing state
+PASS exe: all 164 earlier native gameplay, conversations, idle, lateral, camera/flight views pixel-identical
+PASS exe: all 14 native menu/return views exact
+PASS exe: 240 controls, all benchmark thresholds exact, zero overflows
+PASS cue: all 40 outer shore points exact, 40 inner only visual overlap 7.62..10.30 units; 80 prior pad rim records exact
+PASS cue: 16 matched controller poses, two zooms, water/pad/cap contacts exact; 606367 changed native pixels within combined water/shore chromatic mask; remaining pixels and 9744 HUD foreground pixels exact
+PASS cue: selected water RGB percentile absolute distance to nine C425–450 views 73->34 (local color measurement)
+PASS cue: selected isolated dark pixels in two shore-side teal strips 48->2 (initial gradient-only candidate 44); small overlap fixes most reproduced seam holes
+PASS cue: short real controller jump lands x-4444,z5954 at y-18 (136 units east of pad center), exact wet/contact and landing state
+PASS cue: all 164 earlier native gameplay, conversations, idle, lateral, camera/flight views pixel-identical
+PASS cue: all 14 native menu/return views exact
+PASS cue: 240 controls, all benchmark thresholds exact, zero overflows

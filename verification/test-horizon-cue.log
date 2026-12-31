@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1820448 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:10:24
-End 00:12:24 (sector 924)
+Loaded CD Image: <local workspace> (1822800 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:25
+End 00:12:25 (sector 925)
 CheckCdrom: missing lic sector?
 CD-ROM Label: MALICE_CALIBRATION              
 CD-ROM ID: MALICEEXE
@@ -28,7 +28,7 @@ non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
 HLE BIOS initialized.
-manual booting 'MALICE.EXE;1' pc=800608f0
+manual booting 'MALICE.EXE;1' pc=80060da8
 note: running with HLE BIOS, expect compatibility problems
 ----------------------------------------------------------
 PASS boot after 33 emu frames, trace 10 initial 0,0,0 polys500 video 320x240
@@ -124,4 +124,4 @@ FERNS orbit union=1f max=142 far=0
 HAZE orbit 79 shore views, 49 open views, max 3 forms, max polygons 505
 PASS C horizon 128 orbit increments, 1 full wraps, 2 page crossings, 54 split-page views; position/gems/collision preserved
 PASS C horizon settles at original yaw 512, offset 8, pages 1 after wrap
-Lightrec RAM usage: IR 320 KiB, CODE 1528 KiB, MIPS 301 KiB, TOTAL 4854 KiB, avg. IPI 5.074372
+Lightrec RAM usage: IR 318 KiB, CODE 1531 KiB, MIPS 301 KiB, TOTAL 4857 KiB, avg. IPI 5.082268
