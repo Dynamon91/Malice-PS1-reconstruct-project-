@@ -72,3 +72,7 @@ Angular facial UV arc and sixteen-vertex cranial rings restore lateral iris visi
 
 ### v0.47 visual fidelity pass
 Swept red locks rebuilt as seven tangent-oriented eight-point rings; higher angular crowns, compact lower tips and narrow gold binding. 240 controller checks per format, 34 model checks; static end 0x801bf1b8 (~259.6 KiB before heap/stack). All seven area studies remain partial.
+
+### v0.97 early sandy-area ground
+
+Recreated local ochre material and interpolated irregular shadows under the dark flank, rocks and roots using C835–850 as visual evidence. Collision and geometry unchanged; further rock/trunk/later lighting work remains. Seven documented selector studies remain partial.

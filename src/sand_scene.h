@@ -3,6 +3,7 @@
  * Local walkable geometry and mechanics are independent estimates. */
 #include "sand_textures.h"
 #include "sand_late_textures.h"
+#include "sand_early_light.h"
 static uint16_t sand_page,sand_late_page;
 static unsigned sand_late_seen,sand_lamp_seen,sand_pale_seen,sand_shelf_seen,sand_late_lands,sand_foot_count,sand_foot_head,sand_step_tick;
 typedef struct {short x,z;unsigned age;} SandPrint;
@@ -215,16 +216,30 @@ static void sand_late_world(void){
  }
  tpage=old;texture_shade=128;texture_tint=0;ground_pass=0;
 }
+// Local static shadow field, smooth per-vertex where necessary; the
+// unshadowed tile remains a native flat textured primitive.
+static void sand_early_tri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2,unsigned ca,unsigned cb,unsigned cc){
+ if(ca==cb&&cb==cc){texture_tint=ca;ttri(a,b,c,u0,v0,u1,v1,u2,v2);texture_tint=0;return;}
+ if(depth(a)<104||depth(b)<104||depth(c)<104){texture_tint=ca;ttri(a,b,c,u0,v0,u1,v1,u2,v2);texture_tint=0;return;}
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ if(next+sizeof(POLY_GT3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_GT3*p=(POLY_GT3*)next;setPolyGT3(p);
+ setRGB0(p,ca>>16,(ca>>8)&255,ca&255);setRGB1(p,cb>>16,(cb>>8)&255,cb&255);setRGB2(p,cc>>16,(cc>>8)&255,cc&255);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);setUV3(p,u0,v0,u1,v1,u2,v2);p->tpage=tpage;p->clut=0;
+ addPrim(db[active].ot+clamp(z+500,1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
+}
 static void sand_render(void){
  setRGB0(&db[active].draw,19,12,100);tpage=sand_page;ground_pass=1;
  // Grid strips use exact walk surface heights. Violet ramp and brown floor separate.
- for(int z=-220;z<2560;){int zz=clamp(z+160,-220,2560);if(z<400&&zz>400)zz=400;if(z<1520&&zz>1520)zz=1520;
+ for(int z=-220,zi=0;z<2560;zi++){int zz=clamp(z+160,-220,2560);if(z<400&&zz>400)zz=400;if(z<1520&&zz>1520)zz=1520;
   static const short edges[]={-900,-720,-480,-300,-125,0,125,300,480,720,900};
   for(int i=0;i<10;i++){int x=edges[i],xx=edges[i+1];if(z<400&&(x< -480||xx>480))continue;if(z>=1520&&x>=-125&&xx<=125)continue;if(!coarse_visible((x+xx)/2,(z+zz)/2,150))continue;
    int h=z<400?(400-z)/3:0,hh=zz<400?(400-zz)/3:0;
-   int mat=(z>700&&(i==0||i==9||((z/160+i)%11==0)))?1:0;
-   texture_shade=z<400?45:128;
-   sand_quad((Pos){x,h,z},(Pos){xx,h,z},(Pos){x,hh,zz},(Pos){xx,hh,zz},mat);
+   unsigned ca=sand_early_tint[zi][i],cb=sand_early_tint[zi][i+1],cc=sand_early_tint[zi+1][i],cd=sand_early_tint[zi+1][i+1];
+   Pos a={x,h,z},b={xx,h,z},c={x,hh,zz},d={xx,hh,zz};
+   int u=(i&1)?31:0,ur=31-u,v=(zi&1)?63:0,vr=63-v;
+   sand_early_tri(a,b,c,u,v,ur,v,u,vr,ca,cb,cc);
+   sand_early_tri(b,d,c,ur,v,ur,vr,u,vr,cb,cd,cc);
   }z=zz;
  }
  // Solid ramp, same slope as collision, over the ground.

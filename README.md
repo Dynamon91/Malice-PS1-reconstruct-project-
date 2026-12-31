@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.96`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.97`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.96 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.96/malice-calibration.exe) |
-| v0.96 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.96/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.96/malice-calibration.cue) |
+| v0.97 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.97/malice-calibration.exe) |
+| v0.97 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.97/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.97/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.96/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.97/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.96 lossless proof](verification/test-sand-indexed-v096.log) verifies both 8,192-word atlases, actual Area7 captures and 256 orbit updates, three cold/re-entry transitions per format, and prior 3,072 Area13 stress updates, all pixel/counter exact. [Regression log](verification/test-v096-regressions.log) preserves the earlier verified milestones through v0.95. [Clean build comparison](verification/verify-v096-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
+**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.97 material proof](verification/test-sand-ground-v097.log) verifies 23 paired Area7 views, 256 orbit updates and earlier 3,072 Area13 stress updates, with zero rejected GPU submissions. [Regression log](verification/test-v097-regressions.log) preserves the earlier verified milestones through v0.96. [Clean build comparison](verification/verify-v097-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
 
 Real PlayStation hardware validation is still pending.
 
@@ -40,16 +40,16 @@ Real PlayStation hardware validation is still pending.
 | 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation |
 | 6 / 1 / 2 | Feline woods, witch, nest, lily pond | Partial playable native recreation; refined feline head, body, tail and pond |
 | 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight |
-| 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation; sculpted orange-green plant refined; lossless texture memory optimization |
+| 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation; sculpted orange-green plant and early ochre floor/shadows refined; lossless texture memory optimization |
 | 6 / 1 / 9 | Fiery interior | Partial playable native recreation |
 | 6 / 1 / 13 | Dark forest, pillars and escort | Partial playable native recreation; winged forms, pillars, threshold, root, late renderer, slate/masonry, clearing material, luminous form, magenta flowers and blue stalk, violet plant, organic arch and final trunks refined |
 | 6 / 1 / 15 | Eclipse and stone corridors | Partial playable native recreation |
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.96):** lossless native texture dictionary for both sandy-area atlases. It saves 15,632 linked static bytes and increases the reserve before heap and stack from 113,376 to 129,008 bytes. The actual rendered images and controls remain identical. [Evidence notes](docs/sand-indexed-v096.md).
+**Latest milestone (v0.97):** independently recreated warm ochre ground and irregular, smoothly interpolated rock/root shadows. Five selected local reference palette comparisons improved (aggregate distance 1,632 → 784); changes remain confined to early floor surfaces. Geometry, collision, gameplay and the measured update pace remain unchanged. [Evidence notes](docs/sand-ground-c-v097.md).
 
-**Next:** refine the sandy terrain, rocks and other environment materials with the additional memory reserve. Exact original map and quest outcomes remain unknown.
+**Next:** refine the rock silhouettes/materials, trunks and later sandy-area lighting. Exact original map and quest outcomes remain unknown.
 
 The [coverage roadmap](docs/whole-game-roadmap.md) distinguishes recreated features, remaining evidence-guided work and undocumented details. The [full build history](docs/BUILD_HISTORY.md) retains earlier detail and milestone evidence.
 

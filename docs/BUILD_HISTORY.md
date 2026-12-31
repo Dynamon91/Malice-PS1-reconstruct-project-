@@ -487,3 +487,7 @@ still-image sources, exact links, dates and classification (42 unique static
 references, not counting video frames). We do not have
 a verified contemporaneous PS1 print-magazine press screenshot. No exact
 original level, sequence order, character mesh, or timings claimed recovered.
+
+### v0.97 — ochre floor and shadow study
+
+Independently refined early Area 6/1/7 ground from C835–850 reference. Warm ochre tile, irregular vertex-light shadows near rocks/roots; five local palette comparisons improve (aggregate 1632→784), 23 paired native views. Geometry, movement, collision, other atlas words and prior rendering remain unchanged. 240 controller checks per format, 3328 stress updates with zero rejected submissions, 400 sampled HUD masks. [Evidence notes](docs/sand-ground-c-v097.md).

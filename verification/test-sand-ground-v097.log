@@ -1,0 +1,28 @@
+PASS only the early floor material, static vertex colors and UVs change; actual walk geometry, collision and other scene/route statements exact
+PASS exact material words for moss/rock/ramp unchanged; only opaque ochre tile changes
+PASS reproducible native indexed ground atlas and static vertex light field
+PASS independent old/new early floor-off source deltas
+SOURCE later C835/C842 bright ochre and C850 broad rock shadow; selected local aggregate quantiles [[20, 22, 0], [48, 33, 0], [111, 59, 0], [118, 62, 0], [122, 66, 2]] approximate source motif, not overall fidelity
+PASS exe benchmark PASS SANDPLANT 600 VBlanks updates 120 max polygons 2011 overflow 0 => PASS SANDPLANT 600 VBlanks updates 120 max polygons 2011 overflow 0
+PASS exe sandplant-approach: local RGB quantile distance 442 -> 174
+PASS exe sandplant-clearing: local RGB quantile distance 184 -> 110
+PASS exe sandplant-orbit-0-4: local RGB quantile distance 425 -> 142
+PASS exe sandplant-orbit-0-6: local RGB quantile distance 254 -> 204
+PASS exe sandplant-ramp: local RGB quantile distance 327 -> 154
+PASS exe: aggregate selected local palette 1632 -> 784, 5/5 improve
+PASS exe: 23 matched controller views, 23 changed; all 275,854 changes confined to actual early floor support; floor-off backgrounds and gameplay exact
+PASS exe: 256 normal/close Area7 orbit updates, zero rejects, peak 64160 of114688, all16 HUD masks exact
+PASS cue benchmark PASS SANDPLANT 600 VBlanks updates 120 max polygons 2011 overflow 0 => PASS SANDPLANT 600 VBlanks updates 120 max polygons 2011 overflow 0
+PASS cue sandplant-approach: local RGB quantile distance 442 -> 174
+PASS cue sandplant-clearing: local RGB quantile distance 184 -> 110
+PASS cue sandplant-orbit-0-4: local RGB quantile distance 425 -> 142
+PASS cue sandplant-orbit-0-6: local RGB quantile distance 254 -> 204
+PASS cue sandplant-ramp: local RGB quantile distance 327 -> 154
+PASS cue: aggregate selected local palette 1632 -> 784, 5/5 improve
+PASS cue: 23 matched controller views, 23 changed; all 275,854 changes confined to actual early floor support; floor-off backgrounds and gameplay exact
+PASS cue: 256 normal/close Area7 orbit updates, zero rejects, peak 64160 of114688, all16 HUD masks exact
+PASS exe: full 240 controls, all2816 Area13 stress frames exact counters and zero drop, all352 HUD masks exact
+PASS exe: additional256 first bloom stress exact counters/zero drop,32 HUD masks exact
+PASS cue: full 240 controls, all2816 Area13 stress frames exact counters and zero drop, all352 HUD masks exact
+PASS cue: additional256 first bloom stress exact counters/zero drop,32 HUD masks exact
+PASS 431 matching full-suite non-Area7 captures byte-identical across old/new build
