@@ -1,0 +1,32 @@
+ESCORTSTONE arrival frame 1219 root -120 -215 4480 yaw 0 heading 0 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 171
+ESCORTSTONE center frame 1233 root 0 -215 4480 yaw 0 heading 1024 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 178
+ESCORTSTONE center-close frame 1237 root 0 -215 4480 yaw 0 heading 1024 zoom 1 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 119
+ESCORTSTONE right frame 1265 root 220 -215 4480 yaw 0 heading 1024 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 145
+ESCORTSTONE right-close frame 1269 root 220 -215 4480 yaw 0 heading 1024 zoom 1 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 89
+ESCORTSTONE left frame 1319 root -220 -215 4480 yaw 0 heading 3072 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 242
+ESCORTSTONE left-close frame 1323 root -220 -215 4480 yaw 0 heading 3072 zoom 1 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 185
+ESCORTSTONE inner-4600 frame 1365 root 0 -215 4600 yaw 0 heading 0 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 126
+ESCORTSTONE inner-4750 frame 1382 root 0 -215 4750 yaw 0 heading 0 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 98
+ESCORTSTONE inner-4900 frame 1399 root 0 -215 4900 yaw 0 heading 0 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 70
+ESCORTSTONE inner-5040 frame 1415 root 0 -215 5040 yaw 0 heading 0 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 129
+ESCORTSTONE orbit-0 frame 1449 root 0 -215 5040 yaw 1024 heading 0 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 176
+ESCORTSTONE orbit-1 frame 1483 root 0 -215 5040 yaw 2048 heading 0 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 552
+ESCORTSTONE orbit-2 frame 1517 root 0 -215 5040 yaw 3072 heading 0 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 284
+ESCORTSTONE orbit-3 frame 1551 root 0 -215 5040 yaw 0 heading 0 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 129
+PASS ESCORTSTONE 600 VBlanks updates 100 max polygons 1985 overflow 0
+ESCORTSTONE arrival frame 1219 root -120 -215 4480 yaw 0 heading 0 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 171
+ESCORTSTONE center frame 1233 root 0 -215 4480 yaw 0 heading 1024 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 178
+ESCORTSTONE center-close frame 1237 root 0 -215 4480 yaw 0 heading 1024 zoom 1 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 119
+ESCORTSTONE right frame 1265 root 220 -215 4480 yaw 0 heading 1024 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 145
+ESCORTSTONE right-close frame 1269 root 220 -215 4480 yaw 0 heading 1024 zoom 1 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 89
+ESCORTSTONE left frame 1319 root -220 -215 4480 yaw 0 heading 3072 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 242
+ESCORTSTONE left-close frame 1323 root -220 -215 4480 yaw 0 heading 3072 zoom 1 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 185
+ESCORTSTONE inner-4600 frame 1365 root 0 -215 4600 yaw 0 heading 0 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 126
+ESCORTSTONE inner-4750 frame 1382 root 0 -215 4750 yaw 0 heading 0 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 98
+ESCORTSTONE inner-4900 frame 1399 root 0 -215 4900 yaw 0 heading 0 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 70
+ESCORTSTONE inner-5040 frame 1415 root 0 -215 5040 yaw 0 heading 0 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 129
+ESCORTSTONE orbit-0 frame 1449 root 0 -215 5040 yaw 1024 heading 0 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 176
+ESCORTSTONE orbit-1 frame 1483 root 0 -215 5040 yaw 2048 heading 0 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 552
+ESCORTSTONE orbit-2 frame 1517 root 0 -215 5040 yaw 3072 heading 0 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 284
+ESCORTSTONE orbit-3 frame 1551 root 0 -215 5040 yaw 0 heading 0 zoom 0 lands 6 walls 138 hp 4 contacts 2 active 1 overflow 0 polys 129
+PASS ESCORTSTONE 600 VBlanks updates 100 max polygons 1985 overflow 0

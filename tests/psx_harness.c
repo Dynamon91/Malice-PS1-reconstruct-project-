@@ -1909,6 +1909,23 @@ printf("PASS C pink faceted blooms reached beyond dark foliage\n");
   printf("PASS HUMANPHASE eight actual equal-phase orbit angles\n");
   retro_unload_game();retro_deinit();dlclose(h);return 0;
  }
+ if(argc>4&&!strcmp(argv[4],"humanphaseexact")){
+  // Equal visible idle phase, not forced pose memory. Same root & heading.
+  for(int angle=0;angle<8;angle++){
+   if(angle){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(2);}
+   // Absolute frame floor removes distant collectible phase drift between
+   // renders with different GPU submission costs; actual controller orbit.
+   unsigned target=16000+angle*100;
+   assert(t->frames<target);TICKS(target-t->frames);
+   unsigned left=2400;
+   while((t->modelhair!=4||(((t->frames-1)*154)&4095)>1024||t->modelblink||(t->frames+114)%115<5||(t->frames+114)%115>100)&&left--)TICKS(1);
+   assert(left&&t->yaw==angle*512&&t->heading==0&&t->x==mx&&t->z==mz&&t->modelhair==4&&!t->modelblink&&!t->overflow);
+   char file[80];snprintf(file,sizeof file,"build/humanexact-%d.ppm",angle);shot(file);
+   printf("HUMANEXACT %d frame %u yaw %d heading %d root %d %d %d hair %d blink %d hp %u overflow %u polys %u\n",angle,t->frames,t->yaw,t->heading,t->x,t->y,t->z,t->modelhair,t->modelblink,t->dayhp,t->overflow,t->polys);
+  }
+  printf("PASS HUMANEXACT eight actual equal absolute-frame orbit angles\n");
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
  #define POSE(h,b) do {int left=2400;while((t->modelhair/2!=(h)||t->modelblink!=(b)||(!(b)&&((t->frames+114)%115<5||(t->frames+114)%115>100)))&&left--)TICKS(1);assert(left>0&&t->modelhair/2==(h)&&t->modelblink==(b));} while(0)
  POSE(-6,0);
  assert(t->zoom&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-rear.ppm");printf("PASS C revised rear silhouette and Bat in normal zoom\n");

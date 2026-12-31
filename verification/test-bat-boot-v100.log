@@ -1,0 +1,29 @@
+PASS only Bat and shoe mesh, their isolated render calls, and previously unused 16x32 shaft panel change; all other source, original body/face, grip, joint and collision logic and used material words exact
+PASS independently generated atlas exact
+PASS exe angle 0: 2210 pixels only Bat/boot support, cyan lower boot pixels 68 -> 127
+PASS exe angle 1: 1730 pixels only Bat/boot support, cyan lower boot pixels 70 -> 195
+PASS exe angle 2: 1190 pixels only Bat/boot support, cyan lower boot pixels 112 -> 303
+PASS exe angle 3: 825 pixels only Bat/boot support, cyan lower boot pixels 95 -> 346
+PASS exe angle 4: 1769 pixels only Bat/boot support, cyan lower boot pixels 78 -> 300
+PASS exe angle 5: 2549 pixels only Bat/boot support, cyan lower boot pixels 108 -> 351
+PASS exe angle 6: 2455 pixels only Bat/boot support, cyan lower boot pixels 109 -> 289
+PASS exe angle 7: 2310 pixels only Bat/boot support, cyan lower boot pixels 2 -> 78
+PASS exe: all 8 equal-absolute-frame views, 15038 accessory/boot changes, off backgrounds/other model and HUD identical, total cyan accent pixels 642 -> 1989
+PASS exe escortpacket: 2816 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS exe escortfirstpacket: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS exe sandplant: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS exe sandrock: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue angle 0: 2210 pixels only Bat/boot support, cyan lower boot pixels 68 -> 127
+PASS cue angle 1: 1730 pixels only Bat/boot support, cyan lower boot pixels 70 -> 195
+PASS cue angle 2: 1190 pixels only Bat/boot support, cyan lower boot pixels 112 -> 303
+PASS cue angle 3: 825 pixels only Bat/boot support, cyan lower boot pixels 95 -> 346
+PASS cue angle 4: 1769 pixels only Bat/boot support, cyan lower boot pixels 78 -> 300
+PASS cue angle 5: 2549 pixels only Bat/boot support, cyan lower boot pixels 108 -> 351
+PASS cue angle 6: 2455 pixels only Bat/boot support, cyan lower boot pixels 109 -> 289
+PASS cue angle 7: 2310 pixels only Bat/boot support, cyan lower boot pixels 2 -> 78
+PASS cue: all 8 equal-absolute-frame views, 15038 accessory/boot changes, off backgrounds/other model and HUD identical, total cyan accent pixels 642 -> 1989
+PASS cue escortpacket: 2816 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue escortfirstpacket: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue sandplant: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue sandrock: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS 239 matching unrelated full-suite frames identical; 207 intentional armed/unarmed model views changed; wing rider unchanged

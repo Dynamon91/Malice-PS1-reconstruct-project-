@@ -499,3 +499,7 @@ Independently authored native irregular rock rings and dedicated 96×64 indexed 
 ### v0.99 — human Alice model priority
 
 New independent cheek/jaw geometry, broad angular swept locks, narrower curved band, tall green-eye open/blink textures, more flared trouser cuff. Body shared across five documented areas and head also used by wing rider. Eight equal-idle-phase native controller views; 25,315 changes restricted to character support, unchanged background/HUD; native red span rear 91→113 and front 77→95. No source pixels or original mesh recovered. 240 controller checks each; prior verified gameplay and stress pace retained. [Evidence notes](docs/alice-model-priority-v099.md).
+
+### v0.100 — tapered Bat and boots
+
+Refined the shared human Alice Bat into a tapered olive timber body, angular silver collar and faceted end, with retained axial grip/end and attack/ride logic; boots have broader cyan cuff and slight outward orientation retaining ankle/ground contact. One previously unused 16×32 atlas panel is regenerated, all other words exact. Eight actual equal-absolute-frame controller angles; 15,038 changes solely Bat/boot support. 240 controller checks and 3584 stress records per format, no rejected GPU submissions, unchanged pace. [Evidence notes](docs/alice-bat-boot-priority-v100.md).

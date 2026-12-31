@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.99`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.100`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.99 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.99/malice-calibration.exe) |
-| v0.99 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.99/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.99/malice-calibration.cue) |
+| v0.100 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.100/malice-calibration.exe) |
+| v0.100 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.100/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.100/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.99/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.100/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.99 model proof](verification/test-human-model-v099.log) verifies eight equal-idle-phase views, diagnostic character-only pixel differences, unchanged gameplay and measured update pace, and 3,584 stress updates with zero rejected GPU submissions. [Regression log](verification/test-v099-regressions.log) preserves the earlier verified milestones through v0.98. [Clean build comparison](verification/verify-v099-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
+**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.100 Bat/boot proof](verification/test-bat-boot-v100.log) verifies eight controller views at the same absolute world frame and idle pose, diagnostic accessory-only pixel differences, unchanged gameplay and measured update pace, and 3,584 stress updates with zero rejected GPU submissions. [Regression log](verification/test-v100-regressions.log) preserves the earlier verified milestones through v0.99. [Clean build comparison](verification/verify-v100-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
 
 Real PlayStation hardware validation is still pending.
 
@@ -39,7 +39,7 @@ Real PlayStation hardware validation is still pending.
 |---|---|---|
 | 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation |
 | 6 / 1 / 2 | Feline woods, witch, nest, lily pond | Partial playable native recreation; refined feline head, body, tail and pond |
-| 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight; revised human Alice |
+| 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight; revised human Alice, Bat and boots |
 | 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation; sculpted orange-green plant and early ochre floor/shadows and layered rocks refined; lossless texture memory optimization |
 | 6 / 1 / 9 | Fiery interior | Partial playable native recreation |
 | 6 / 1 / 13 | Dark forest, pillars and escort | Partial playable native recreation; winged forms, pillars, threshold, root, late renderer, slate/masonry, clearing material, luminous form, magenta flowers and blue stalk, violet plant, organic arch and final trunks refined |
@@ -47,9 +47,9 @@ Real PlayStation hardware validation is still pending.
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.99):** model-priority pass for Alice: broader swept angular locks, refined sculpted head and narrower tall green eyes, flared trousers. The body is shared across five documented areas and the head also appears in the wing rider. Eight native equal-idle-phase views show changes confined to the character support. Joint positions, movement, collision, Bat and environment remain unchanged. [Evidence notes](docs/alice-model-priority-v099.md).
+**Latest milestone (v0.100):** source-guided Bat/boot refinement for the shared human Alice models. The wooden shaft tapers into an angular silver collar with a wider faceted olive end; the boots retain their white soles and ankle contact while adding a broader cyan upper rim and outward toe angle. Eight exact-world-frame controller views change only within the actual Bat/boot support. Grip, joints, attack, ride, collision, prior model and environments remain unchanged. [Evidence notes](docs/alice-bat-boot-priority-v100.md).
 
-**Next:** continue character proportions, clothing, face, hair, original-style lighting and movement calibration against surviving references. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
+**Next:** local illumination of human Alice and her Bat in darker scenes, further character proportions and animations. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 
 The [coverage roadmap](docs/whole-game-roadmap.md) distinguishes recreated features, remaining evidence-guided work and undocumented details. The [full build history](docs/BUILD_HISTORY.md) retains earlier detail and milestone evidence.
 

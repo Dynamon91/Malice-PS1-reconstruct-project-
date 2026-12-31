@@ -84,3 +84,7 @@ Local layered pale stone and darker moss rock tops refined from later PS1 C842â€
 ### v0.99 shared human model
 
 Refined broad locks, cheek/jaw, face and trousers as independently authored native geometry/materials. Shared five-area human body, six-area head; cat and A/B independent. Eight actual equal-pose angles and controller checks; further character proportions, materials, movement and lighting remain.
+
+### v0.100 Bat and boot study
+
+Source-guided taper, collar, faceted end, and raised cyan boot accents. Shared body across five areas; wing rider independent. Exact global-frame controller comparisons and diagnostic support proof. Further illumination, proportions, poses and other reference-based models pending.

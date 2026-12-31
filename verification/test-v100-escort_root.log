@@ -1,0 +1,36 @@
+ESCORTROOT entry frame 103 root 0 0 0 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 615
+ESCORTROOT approach-1 frame 114 root 0 0 90 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 611
+ESCORTROOT approach-2 frame 125 root 0 0 180 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 594
+ESCORTROOT approach-3 frame 136 root 0 0 270 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 593
+ESCORTROOT approach-4 frame 147 root 0 0 360 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 574
+ESCORTROOT approach-5 frame 158 root 0 0 450 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 555
+ESCORTROOT close frame 162 root 0 0 450 yaw 0 heading 0 zoom 1 lands 0 walls 0 hp 5 overflow 0 polys 461
+ESCORTROOT orbit-0 frame 184 root 0 0 450 yaw 512 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 497
+ESCORTROOT orbit-1 frame 202 root 0 0 450 yaw 1024 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 301
+ESCORTROOT orbit-2 frame 220 root 0 0 450 yaw 1536 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 296
+ESCORTROOT orbit-3 frame 238 root 0 0 450 yaw 2048 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 280
+ESCORTROOT orbit-4 frame 256 root 0 0 450 yaw 2560 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 309
+ESCORTROOT orbit-5 frame 274 root 0 0 450 yaw 3072 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 360
+ESCORTROOT orbit-6 frame 292 root 0 0 450 yaw 3584 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 509
+ESCORTROOT orbit-7 frame 310 root 0 0 450 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 555
+PASS ESCORTROOT ARCH 600 VBlanks updates 120 max polygons 1710 overflow 0
+ESCORTROOT pillar frame 469 root 0 0 810 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 514
+PASS ESCORTROOT 600 VBlanks updates 150 max polygons 1528 overflow 0
+ESCORTROOT entry frame 103 root 0 0 0 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 615
+ESCORTROOT approach-1 frame 114 root 0 0 90 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 611
+ESCORTROOT approach-2 frame 125 root 0 0 180 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 594
+ESCORTROOT approach-3 frame 136 root 0 0 270 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 593
+ESCORTROOT approach-4 frame 147 root 0 0 360 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 574
+ESCORTROOT approach-5 frame 158 root 0 0 450 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 555
+ESCORTROOT close frame 162 root 0 0 450 yaw 0 heading 0 zoom 1 lands 0 walls 0 hp 5 overflow 0 polys 461
+ESCORTROOT orbit-0 frame 184 root 0 0 450 yaw 512 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 497
+ESCORTROOT orbit-1 frame 202 root 0 0 450 yaw 1024 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 301
+ESCORTROOT orbit-2 frame 220 root 0 0 450 yaw 1536 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 296
+ESCORTROOT orbit-3 frame 238 root 0 0 450 yaw 2048 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 280
+ESCORTROOT orbit-4 frame 256 root 0 0 450 yaw 2560 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 309
+ESCORTROOT orbit-5 frame 274 root 0 0 450 yaw 3072 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 360
+ESCORTROOT orbit-6 frame 292 root 0 0 450 yaw 3584 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 509
+ESCORTROOT orbit-7 frame 310 root 0 0 450 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 555
+PASS ESCORTROOT ARCH 600 VBlanks updates 120 max polygons 1710 overflow 0
+ESCORTROOT pillar frame 469 root 0 0 810 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 overflow 0 polys 514
+PASS ESCORTROOT 600 VBlanks updates 150 max polygons 1528 overflow 0

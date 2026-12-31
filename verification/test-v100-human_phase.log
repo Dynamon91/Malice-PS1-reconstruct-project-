@@ -1,0 +1,18 @@
+HUMANPHASE 0 yaw 0 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 495
+HUMANPHASE 1 yaw 512 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 541
+HUMANPHASE 2 yaw 1024 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 413
+HUMANPHASE 3 yaw 1536 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 287
+HUMANPHASE 4 yaw 2048 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 240
+HUMANPHASE 5 yaw 2560 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 194
+HUMANPHASE 6 yaw 3072 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 227
+HUMANPHASE 7 yaw 3584 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 387
+PASS HUMANPHASE eight actual equal-phase orbit angles
+HUMANPHASE 0 yaw 0 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 495
+HUMANPHASE 1 yaw 512 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 541
+HUMANPHASE 2 yaw 1024 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 413
+HUMANPHASE 3 yaw 1536 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 287
+HUMANPHASE 4 yaw 2048 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 240
+HUMANPHASE 5 yaw 2560 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 194
+HUMANPHASE 6 yaw 3072 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 227
+HUMANPHASE 7 yaw 3584 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 387
+PASS HUMANPHASE eight actual equal-phase orbit angles

@@ -153,29 +153,48 @@ static void day_bat_endtri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,
  ttri(alice_local(a.x,a.y,a.z),alice_local(b.x,b.y,b.z),alice_local(c.x,c.y,c.z),u0,192+v0,u1,192+v1,u2,192+v2);
  tpage=old;texture_shade=os;texture_tint=ot;
 }
+static void day_bat_shaft(Pos a,Pos b,Pos c,Pos d,int v0,int v1,int shade){
+ // The reserve atlas tile is independent art, not copied footage.
+ uint16_t old=tpage;int os=texture_shade,ot=texture_tint;
+ tpage=day_alice_clothingpage;texture_shade=shade;texture_tint=0;
+ ttri(alice_local(a.x,a.y,a.z),alice_local(b.x,b.y,b.z),alice_local(c.x,c.y,c.z),48,96+v0,63,96+v0,48,96+v1);
+ ttri(alice_local(b.x,b.y,b.z),alice_local(d.x,d.y,d.z),alice_local(c.x,c.y,c.z),63,96+v0,63,96+v1,48,96+v1);
+ tpage=old;texture_shade=os;texture_tint=ot;
+}
 static void day_a_bat(Pos grip,int angle,int drop){
- // Chamfered square head, stamped silver flanks and yellow-olive end.
- // Source C 728/1308/1332/1348. Dimensions and hidden sides are estimates.
- enum {N=8,R=5};
- const int dist[R]={-12,23,36,79,86},rad[R]={5,7,28,30,26};
- const int px[N]={-22,22,30,30,22,-22,-30,-30},py[N]={-30,-30,-22,22,30,30,22,-22};
+ // Later C1308/1332/1348 plus user-11 side view: tapered olive timber
+ // from the grip, silver embossed head collar and faceted cut end.
+ // The physical extent and grip/attack logic are unchanged.
+ enum {N=8,R=6};
+ const int dist[R]={-12,9,24,54,77,86},rad[R]={5,7,10,26,34,32};
+ const int px[N]={-13,13,28,30,13,-13,-30,-28},py[N]={-30,-30,-14,14,30,30,14,-14};
  Pos r[R][N];
  for(int j=0;j<R;j++)for(int k=0;k<N;k++)
   r[j][k]=day_bat_point(grip,dist[j],px[k]*rad[j]/30,py[k]*rad[j]/30,angle,drop);
  int old=cull_back;cull_back=0;
  for(int j=0;j<R-1;j++)for(int k=0;k<N;k++){
   int n=(k+1)%N,shade=112+mul(18,isin(k*512));
-  if(j==2 && !(k&1))
+  if(j==0){
+   a_quad(r[j][k],r[j][n],r[j+1][k],r[j+1][n],tint(0x92602a,215+mul(38,isin(k*512))));
+  }else if(j<=2){
+   day_bat_shaft(r[j][k],r[j][n],r[j+1][k],r[j+1][n],(j-1)*31/2,j*31/2,shade);
+  }else if(j==3){
    day_bat_texquad(r[j][k],r[j][n],r[j+1][k],r[j+1][n],day_bat_metalpage,shade);
-  else {
-   unsigned col=j==0?0x96602d:j==1?0x8c6b40:j==3?0x73818b:0x9ca9ad;
-   a_quad(r[j][k],r[j][n],r[j+1][k],r[j+1][n],tint(col,215+mul(38,isin(k*512))));
+  }else{
+   a_quad(r[j][k],r[j][n],r[j+1][k],r[j+1][n],tint(0x73818b,215+mul(38,isin(k*512))));
   }
+ }
+ // Small restrained collar lugs from the visible user-11 metal silhouette.
+ // Rear/hidden details are provisional; maintain the axial extent.
+ for(int k=0;k<N;k+=4){
+  int n=(k+1)%N,ax=(px[k]+px[n])/2,ay=(py[k]+py[n])/2;
+  Pos tip=day_bat_point(grip,72,ax*41/30,ay*41/30,angle,drop);
+  a_tri(r[3][k],r[4][k],tip,0x899ca1);a_tri(r[4][k],r[4][n],tip,0xb6c4c6);a_tri(r[4][n],r[3][n],tip,0x687d81);
  }
  Pos end=day_bat_point(grip,86,0,0,angle,drop);
  for(int k=0;k<N;k++){
   int n=(k+1)%N;
-  day_bat_endtri(end,r[4][k],r[4][n],31,31,(px[k]+30)*63/60,(py[k]+30)*63/60,(px[n]+30)*63/60,(py[n]+30)*63/60,116);
+  day_bat_endtri(end,r[R-1][k],r[R-1][n],31,31,(px[k]+30)*63/60,(py[k]+30)*63/60,(px[n]+30)*63/60,(py[n]+30)*63/60,116);
  }
  Pos start=day_bat_point(grip,-12,0,0,angle,drop);
  for(int k=0;k<N;k++)a_tri(start,r[0][k],r[0][(k+1)%N],0x8f6030);
@@ -252,23 +271,25 @@ static void day_a_overalls(int bob){
 }
 // Compact chunky C shoe: pale sole, deep blue toe/body and cyan
 // ankle rim, corroborated by the closer user-10/11 stills.
-static void day_a_shoe(Pos ankle){
+static void day_a_shoe(Pos ankle,int side){
  enum {N=8,R=5};
- const int xx[N]={-12,12,17,17,10,-10,-17,-17};
- const int zz[N]={-13,-13,-5,30,40,40,30,-5};
+ const int xx[N]={-10,10,17,18,11,-11,-18,-17};
+ const int zz[N]={-13,-13,-5,28,40,40,28,-5};
  const int yy[R]={10,5,0,-8,-14};
- const int sx[R]={100,100,100,93,65},sz[R]={100,100,98,90,54};
+ const int sx[R]={100,100,100,96,76},sz[R]={100,100,98,87,56};
+ int turn=side*(day_riding==1?80:150),cs=icos(turn),sn=isin(turn);
  Pos r[R][N];
  for(int j=0;j<R;j++)for(int k=0;k<N;k++){
-  r[j][k]=(Pos){ankle.x+xx[k]*sx[j]/100,ankle.y+yy[j],ankle.z+11+(zz[k]-11)*sz[j]/100};
+  int dx=xx[k]*sx[j]/100,dz=11+(zz[k]-11)*sz[j]/100;
+  r[j][k]=(Pos){ankle.x+mul(dx,cs)+mul(dz,sn),ankle.y+yy[j],ankle.z+mul(dz,cs)-mul(dx,sn)};
  }
  for(int j=0;j<R-1;j++)for(int k=0;k<N;k++){
   int n=(k+1)%N,front=k>=3&&k<=5;
-  int tile=j==0?0:j<=2?1:(front?1:2);
+  int tile=j==0?0:j<=1?1:j==2?(front?1:2):2;
   int u0=tile*16,u1=u0+15,shade=119+mul(13,icos(k*512-1024));
   day_a_cloth_quad(r[j+1][k],r[j+1][n],r[j][k],r[j][n],u0,u1,32,63,shade);
  }
- Pos top={ankle.x,ankle.y-14,ankle.z+11},bottom={ankle.x,ankle.y+10,ankle.z+11};
+ Pos top={ankle.x+mul(11,sn),ankle.y-14,ankle.z+mul(11,cs)},bottom={ankle.x+mul(11,sn),ankle.y+10,ankle.z+mul(11,cs)};
  for(int k=0;k<N;k++){
   int n=(k+1)%N;
   int origin=k>=3&&k<=5?16:32;
@@ -302,7 +323,7 @@ static void day_a_body(int walk,int bob,int hair){
   if(day_riding==1){knee.y=-49;knee.z=41;ankle.y=-27;ankle.z=68+(side>0?6:0);}
   day_a_cloth_limb(hip,knee,12,9);day_a_cloth_limb(knee,ankle,9,15);
   // Broad deep-blue footwear, cyan toe stripe, thick off-white sole.
-  day_a_shoe(ankle);
+  day_a_shoe(ankle,side);
   a_limb((Pos){ankle.x,ankle.y-8,ankle.z},(Pos){ankle.x,ankle.y-5,ankle.z},10,12,0xf0e9ce);
  }
  if(!sand_mode&&!fire_mode)day_a_bat(grip,angle,drop);

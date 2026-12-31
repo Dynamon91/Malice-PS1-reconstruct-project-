@@ -32,6 +32,15 @@ d.line((0,60,15,60),fill='#b9bcad',width=1)
 d.line([(17,34),(20,44),(23,52),(27,58)],fill='#183aa2',width=1)
 d.line((33,34,46,34),fill='#83e5ed',width=1)
 d.line((49,57,62,57),fill='#b3c9c4',width=1)
+# Unused fourth boot/reserve panel: independent tapered Bat shaft.
+# The other five material panels, boot details and random sequence remain exact.
+for y in range(32):
+ for x in range(16):
+  t=y/31
+  fold=.5+.5*sin((x+1.6*sin(y*pi/23))*pi/8)
+  streak=.5+.5*sin((x*3+2*sin(y*pi/19))*pi/12)
+  q=.73+.22*fold+.09*streak
+  im.putpixel((48+x,32+y),(int((133+22*t)*q),int((100+35*t)*q),int((34+11*t)*q)))
 Path('build').mkdir(exist_ok=True)
 im.save('build/day_alice_clothing.png')
 pix=[(r>>3)|((g>>3)<<5)|((b>>3)<<10) for r,g,b in im.getdata()]
