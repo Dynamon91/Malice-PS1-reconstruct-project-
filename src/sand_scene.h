@@ -82,14 +82,61 @@ static void sand_trunk(int x,int z,int r,int height){
  Pos p[3][8];for(int j=0;j<3;j++)for(int i=0;i<8;i++){int a=i*512,rr=r+(j==0?55:j==2?-18:0);p[j][i]=(Pos){x+mul(rr,icos(a))+j*25,-j*height/2,z+mul(rr,isin(a))};}
  for(int j=0;j<2;j++)for(int i=0;i<8;i++){int k=(i+1)&7;texture_shade=46+i*10;sand_quad(p[j][i],p[j][k],p[j+1][i],p[j+1][k],2);}texture_shade=128;
 }
+// Local native Gouraud plant facets; clipped planes retain flat fallback
+// rather than submitting unsafe near-plane coordinates.
+static void sand_plant_gtri(Pos a,Pos b,Pos c,unsigned ca,unsigned cb,unsigned cc){
+ if(depth(a)<104||depth(b)<104||depth(c)<104){tri(a,b,c,ca);return;}
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ if(next+sizeof(POLY_G3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_G3*p=(POLY_G3*)next;setPolyG3(p);
+ setRGB0(p,ca>>16,(ca>>8)&255,ca&255);setRGB1(p,cb>>16,(cb>>8)&255,cb&255);setRGB2(p,cc>>16,(cc>>8)&255,cc&255);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);
+ addPrim(db[active].ot+clamp(z+(ground_pass==2?450:ground_pass?500:0),1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
+}
+// Later C858–861: tall faceted orange upper form, striped green
+// lower bulb and broad folded leaves. Identity/hidden mesh unknown.
 static void sand_plant_draw(void){
- int x=65,z=2250,y=-220; 
- box(x,y,z,11,190,11,0x37862b);
- for(int i=0;i<6;i++){int ang=i*683+mul(44,isin(g_trace.frames*27+i*340));int dx=mul(118,icos(ang)),dz=mul(118,isin(ang));
- Pos a={x,y-80,z},b={x+dx/2,y-160,z+dz/2},c={x+dx,y-60,z+dz},l={b.x+mul(20,isin(ang)),b.y+5,b.z-mul(20,icos(ang))},rr={b.x-mul(20,isin(ang)),b.y+5,b.z+mul(20,icos(ang))};
- tri(a,l,b,0x59bd23);tri(a,b,rr,0x237619);tri(l,c,b,0x24a227);tri(b,c,rr,0x1b5b13);}
- moon_gem_draw(x,y-223,z,65,g_trace.frames*9,0xff9632,0xd96b10,0x8b2f0a);
- for(int i=0;i<8;i++){int a=i*512;Pos p={x+mul(48,icos(a)),y-197,z+mul(48,isin(a))},q={x+mul(56,icos(a)),y-150,z+mul(56,isin(a))};tri((Pos){x,y-190,z},p,q,0x7bbd24);}
+ int x=65,z=2250,y=-220;
+ int mid=y-205,bound=430;
+ int bd=depth((Pos){x,mid,z}),horizontal=((view.m[0][0]*x+view.m[0][1]*mid+view.m[0][2]*z)>>12)+view.t[0];
+ if(bd+bound<=104||(abs_i(horizontal)-bound)*camera_focal>(bd+bound)*160)return;
+ // Broad curved sculpted leaves; retain local sway timing.
+ for(int i=0;i<6;i++){
+  int ang=i*683+mul(44,isin(g_trace.frames*27+i*340));
+  static const short radial[]={10,104,224},rise[]={-151,-157,-45},width[]={9,55,2};
+  Pos l[3],r[3],m[3];int length=(i%3)*12;
+  for(int j=0;j<3;j++){int rr=radial[j]+(j?length:0),cx=x+mul(rr,icos(ang)),cz=z+mul(rr,isin(ang)),yy=y+rise[j]+(i&1?-(j*11):j*5);if(j==2)yy-=i%3==0?90:i%3==1?32:0;
+   l[j]=(Pos){cx+mul(width[j],isin(ang)),yy+11,cz-mul(width[j],icos(ang))};
+   r[j]=(Pos){cx-mul(width[j],isin(ang)),yy+11,cz+mul(width[j],icos(ang))};
+   m[j]=(Pos){cx,yy-9,cz};
+  }
+  static const unsigned edge1[]={0x154b08,0x236e0b,0x2d920b},edge2[]={0x092a05,0x125609,0x206b0a},ridge[]={0x47b91b,0x70d928,0x35a412};
+  for(int j=0;j<2;j++){int k=j+1;
+   sand_plant_gtri(l[j],m[j],l[k],edge1[j],ridge[j],edge1[k]);sand_plant_gtri(m[j],m[k],l[k],ridge[j],ridge[k],edge1[k]);
+   sand_plant_gtri(m[j],r[j],m[k],ridge[j],edge2[j],ridge[k]);sand_plant_gtri(r[j],r[k],m[k],edge2[j],edge2[k],ridge[k]);}
+ }
+ // Thick angular green/yellow lower bulb. Alternate facets and narrow
+ // green grooves, suggest observed stripes without semantic assumptions.
+ static const short by[]={-137,-184,-244,-274},br[]={29,78,72,39};
+ Pos bulb[4][12];for(int j=0;j<4;j++)for(int i=0;i<12;i++){
+  int a=i*4096/12+(j&1?58:0),rr=br[j]+((i%3)-1)*5;
+  bulb[j][i]=(Pos){x+mul(rr,icos(a)),y+by[j],z+mul(rr,isin(a))};
+ }
+ int old=cull_back;cull_back=1;
+ for(int j=0;j<3;j++)for(int i=0;i<12;i++){int k=(i+1)%12;unsigned c=(i&1)?0x2d9311:0xd9bf27;quad(bulb[j][k],bulb[j][i],bulb[j+1][k],bulb[j+1][i],c);}
+ // Orange folded crown with broader bottom, tapered long upper cap.
+ static const short hy[]={-247,-282,-321,-389,-414},hr[]={48,93,78,27,17};
+ Pos head[5][8];for(int j=0;j<5;j++)for(int i=0;i<8;i++){int a=i*512,rr=hr[j]+((i%3)-1)*4;
+ head[j][i]=(Pos){x+mul(rr,icos(a))+j*3,y+hy[j]+(i%3-1)*3,z+mul(rr,isin(a))};
+ }
+ static const unsigned orng[]={0xffa126,0xff8a0d,0xc45c02,0xf0780b,0xffac20,0xff8410,0xffb837,0xf08d0d};
+ for(int j=0;j<4;j++)for(int i=0;i<8;i++){int k=(i+1)&7;quad(head[j][k],head[j][i],head[j+1][k],head[j+1][i],orng[i]);}
+ Pos top={x+16,y-418,z};for(int i=0;i<8;i++)tri(top,head[4][(i+1)&7],head[4][i],0xffb13b);
+ cull_back=old;
+ // Side orange folded petal and small green collar strands.
+ tri((Pos){x-61,y-284,z-17},(Pos){x-86,y-330,z-18},(Pos){x-41,y-352,z-34},0xff9a18);
+ tri((Pos){x-61,y-284,z-17},(Pos){x-41,y-352,z-34},(Pos){x-27,y-296,z-64},0xd56805);
+ for(int i=0;i<6;i++){int a=i*683,dx=mul(53,icos(a)),dz=mul(53,isin(a));tri((Pos){x+dx,y-255,z+dz},(Pos){x+mul(dx,4800),y-209,z+mul(dz,4800)},(Pos){x+dx+mul(6,isin(a)),y-242,z+dz-mul(6,icos(a))},0xb3d929);}
 }
 // Observed ochre clearing, pools of yellow light, pale mottled wall and purple shelf.
 static int sand_light(int x,int z){

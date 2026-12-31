@@ -1,0 +1,19 @@
+PASS only the local orange-green plant draw helper changes; root, gameplay, collision and other models exact
+PASS optional real controller mode only; old 240 and packet route statements exact
+PASS actual independent old/new plant-off source deltas
+SOURCE C858.png local orange head support/count/width/height (3868, 83, 117) ratio 0.709
+SOURCE C861.png local orange head support/count/width/height (8797, 108, 148) ratio 0.73
+SOURCE selected head aspect only; broad folded green leaves and striped bulb observed; different perspective, no identity or global fidelity claim
+PASS exe benchmark PASS SANDPLANT 600 VBlanks updates 120 max polygons 1960 overflow 0 => PASS SANDPLANT 600 VBlanks updates 120 max polygons 2011 overflow 0
+PASS exe ramp orange head aspect 1.05 -> 0.61; selected source crop mean 0.72, perspective differs
+PASS exe: 23 matched controller views, 22 changed; all 329,356 changes confined to actual plant support; plant-off backgrounds and gameplay exact
+PASS exe: 256 normal/close Area7 orbit updates, zero rejects, peak 63784 of114688, all16 HUD masks exact
+PASS cue benchmark PASS SANDPLANT 600 VBlanks updates 120 max polygons 1960 overflow 0 => PASS SANDPLANT 600 VBlanks updates 120 max polygons 2011 overflow 0
+PASS cue ramp orange head aspect 1.05 -> 0.61; selected source crop mean 0.72, perspective differs
+PASS cue: 23 matched controller views, 22 changed; all 329,356 changes confined to actual plant support; plant-off backgrounds and gameplay exact
+PASS cue: 256 normal/close Area7 orbit updates, zero rejects, peak 63784 of114688, all16 HUD masks exact
+PASS exe: full 240 controls, all2816 Area13 stress frames exact counters and zero drop, all352 HUD masks exact
+PASS exe: additional256 first bloom stress exact counters/zero drop,32 HUD masks exact
+PASS cue: full 240 controls, all2816 Area13 stress frames exact counters and zero drop, all352 HUD masks exact
+PASS cue: additional256 first bloom stress exact counters/zero drop,32 HUD masks exact
+PASS 431 matching full-suite non-Area7 captures byte-identical across old/new build

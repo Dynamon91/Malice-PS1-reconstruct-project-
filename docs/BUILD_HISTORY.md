@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.94
+# Malice PS1 — native reconstruction study v0.95
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/13 final green-lit trunks
+## Milestone: C 6/1/7 orange-green plant
+
+Independent broad folded leaves, ribbed green-yellow bulb and orange angular crown from C858–861. Existing root, sway and gameplay unchanged. 23 matched views per format, 22 changed; 329,356 changes confined to plant support. Selected local crown aspect 1.05→0.61 (source 0.72; perspectives differ). Detailed trial pace corrected to 120/600 VBlanks; 240 full controls and 256 new Area7 orbit stress updates, zero rejects and 16 sampled HUDs. All prior 3,072 Area13 stress counts and 384 HUDs unchanged. See docs/sand-plant-c-v095.md.
+
+## Previous work: C 6/1/13 final green-lit trunks
 
 Independent native 64×64 opaque RGB555 bark atlas, irregular creases and local shading based on C1459.5. Only the two final trunks change material, with existing geometry, route and collision unchanged. 17 actual matched views per format, 15 changed; 212,058 altered pixels exclusively within two-trunk support; selected aggregate palette distance 3790→1463, all five selected comparisons improve (not overall fidelity). Full 240 controls, all 3,072 stress updates and 384 sampled HUDs exact, zero rejects. See docs/escort-final-trunk-c-v094.md.
 
