@@ -1,0 +1,137 @@
+{
+  "source": "User-supplied C PS1 footage, C350 s, 640x480; local semantic samples at differing cameras, not image alignment or full fidelity.",
+  "zones": [
+    {
+      "name": "warm upper masonry",
+      "kind": "masonry",
+      "source_box": [
+        280,
+        30,
+        415,
+        130
+      ],
+      "native_box": [
+        100,
+        27,
+        205,
+        83
+      ],
+      "count": 6038,
+      "mean_rgb": [
+        142.35226896323286,
+        64.50745279894005,
+        28.389532957933092
+      ]
+    },
+    {
+      "name": "lower stone",
+      "kind": "lower",
+      "source_box": [
+        293,
+        125,
+        420,
+        245
+      ],
+      "native_box": [
+        130,
+        77,
+        190,
+        126
+      ],
+      "count": 4055,
+      "mean_rgb": [
+        102.45598027127004,
+        44.81504315659679,
+        30.3462392108508
+      ]
+    },
+    {
+      "name": "left root",
+      "kind": "root",
+      "source_box": [
+        90,
+        122,
+        280,
+        245
+      ],
+      "native_box": [
+        58,
+        45,
+        115,
+        128
+      ],
+      "count": 8712,
+      "mean_rgb": [
+        4.368112947658402,
+        18.064738292011018,
+        1.709710743801653
+      ]
+    },
+    {
+      "name": "right root",
+      "kind": "root",
+      "source_box": [
+        432,
+        94,
+        530,
+        244
+      ],
+      "native_box": [
+        223,
+        50,
+        268,
+        129
+      ],
+      "count": 2147,
+      "mean_rgb": [
+        4.7214718211457845,
+        22.06893339543549,
+        4.0670703306939915
+      ]
+    },
+    {
+      "name": "roof",
+      "kind": "roof",
+      "source_box": [
+        205,
+        0,
+        515,
+        67
+      ],
+      "native_box": [
+        68,
+        0,
+        265,
+        24
+      ],
+      "count": 7368,
+      "mean_rgb": [
+        2.6894679695982626,
+        8.9728555917481,
+        48.70602605863192
+      ]
+    },
+    {
+      "name": "left lamp",
+      "kind": "lamp",
+      "source_box": [
+        135,
+        129,
+        205,
+        192
+      ],
+      "native_box": [
+        46,
+        60,
+        90,
+        97
+      ],
+      "count": 1084,
+      "mean_rgb": [
+        204.26568265682656,
+        204.88653136531366,
+        52.481549815498155
+      ]
+    }
+  ]
+}

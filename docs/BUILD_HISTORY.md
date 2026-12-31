@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.64
+# Malice PS1 — native reconstruction study v0.65
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/2 witch path foliage and doorway camera
+## Milestone: C 6/1/2 witch house architecture
+
+Independent rounded warm masonry and dark blue roof, nine-strip upturned eaves, larger skewed panes, pointed lintel, five tapered lanterns and thirteen curved support-root rings. Six local C350 color comparisons improve. A candidate UV error and performance regression were corrected before release; existing collision, controls, dialogue states and prior camera clearance remain intact. See docs/witch-house-c-v065.md.
+
+## Previous work: C 6/1/2 witch path foliage and doorway camera
 
 Low folded tapered teal leaves at 24 path clumps, independently painted periodic slate/moss tiles and local lighting. Separate native no-leaf diagnostics quantify visible foliage; five local reference colors improve. A reproduced doorway camera bug that hid the cat behind the support tree or house is corrected across nine sampled orbit/zoom views, preserving control yaw and root. See docs/witch-path-camera-c-v064.md.
 

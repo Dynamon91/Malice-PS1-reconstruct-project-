@@ -117,6 +117,8 @@ from make_witch_path import make_witch_path
 flag,grass=make_witch_path()
 wall=stone_material(1,64,64,[145,85,36],26,13)
 roof=stone_material(1,64,32,[26,45,103],8,7)
+from make_witch_house import make_witch_house
+wall,roof=make_witch_house()
 # Text was read from the user's C footage, not captured pixels; first seven observed pages.
 pages=[
  ["Hello little kitte... Alice?","Alice!!!"],

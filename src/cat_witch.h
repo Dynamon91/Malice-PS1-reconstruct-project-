@@ -11,11 +11,12 @@ static void witch_reset(void){
  cat_startle_timer=cat_swipe_timer=cat_startles=cat_swipes=mushroom_landings=0;
 }
 static void witch_leaf_init(void);
+static void witch_root_init(void);
 static void witch_load(void){
  RECT a={640,64,64,64},b={768,64,64,64},c={832,64,64,64},d={640,32,64,32};
  DrawSync(0);LoadImage(&a,(const uint32_t*)cat_flagstone_tex);DrawSync(0);
  LoadImage(&b,(const uint32_t*)cat_house_grass_tex);DrawSync(0);LoadImage(&c,(const uint32_t*)cat_house_wall_tex);DrawSync(0);
- LoadImage(&d,(const uint32_t*)cat_house_roof_tex);DrawSync(0);witch_leaf_init();
+ LoadImage(&d,(const uint32_t*)cat_house_roof_tex);DrawSync(0);witch_leaf_init();witch_root_init();
 }
 static void witch_show(unsigned page){
  RECT r={640,168,256,56};dialog_upload(&r,witch_text[page-1]);
@@ -172,7 +173,12 @@ static void witch_ground(void){
  witch_path_leaves();
 }
 static void witch_stonequad(Pos a,Pos b,Pos c,Pos d,int u0,int v0,int u1,int v1){
- uint16_t old=tpage;tpage=getTPage(2,0,832,0);f_texquad(a,b,c,d,u0,64+v0,u1,64+v1);tpage=old;
+ uint16_t old=tpage;tpage=getTPage(2,0,832,0);
+ int x=abs_i((a.x+b.x+c.x+d.x)/4),y=(a.y+b.y+c.y+d.y)/4;
+ int lamp=clamp(4096-abs_i(x-65)*8-abs_i(y+560)*6,0,4096);
+ int rr=54+mul(107,lamp),gg=57+mul(70,lamp),bb=83+mul(22,lamp);
+ texture_tint=(rr<<16)|(gg<<8)|bb;
+ f_texquad(a,b,c,d,u0,64+v0,u1,64+v1);texture_tint=0;tpage=old;
 }
 static void witch_window(int x,int y,int z,int skew,int w,int h){
  // dark frame, glowing cyan, violet and magenta leaded panes
@@ -185,14 +191,81 @@ static void witch_window(int x,int y,int z,int skew,int w,int h){
   quad((Pos){xx,yy,z-3},(Pos){xx+ww,yy,z-3},(Pos){xx+skew/3,yy+hh,z-3},(Pos){xx+ww+skew/3,yy+hh,z-3},cols[j*3+i]);
  }
 }
+/* Closed tapered lantern cages, native flat-shaded brass and yellow glass. */
 static void witch_lantern(int x,int y,int z,int size){
- int w=size/2,h=size*3/4;
- Pos a={x-w,y-h,z},b={x+w,y-h,z},c={x-w*3/4,y+h,z},d={x+w*3/4,y+h,z};
- tri((Pos){x,y-h-23,z},a,b,0x514c13);quad(a,b,c,d,0xf5ed54);
- quad((Pos){x-5,y-h,z-4},(Pos){x+5,y-h,z-4},(Pos){x-4,y+h,z-4},(Pos){x+4,y+h,z-4},0x555219);
- tri(c,d,(Pos){x,y+h+12,z},0x837d1e);
- // Suspension line, visible between branch and lantern.
- quad((Pos){x-3,y-h-130,z},(Pos){x+3,y-h-130,z},(Pos){x-3,y-h-20,z},(Pos){x+3,y-h-20,z},0x565132);
+ int w=size/2,h=size*3/4;Pos top[4],bot[4];
+ static const short xn[]={-1,1,1,-1},zn[]={-1,-1,1,1};
+ for(int i=0;i<4;i++){top[i]=(Pos){x+xn[i]*w,y-h,z+zn[i]*w/2};bot[i]=(Pos){x+xn[i]*w*3/4,y+h,z+zn[i]*w/3};}
+ static const unsigned glass[]={0xdcd63e,0xbfb737,0xaaa12c,0xcac53b};
+ int ex=camera_eye.x-x,ez=camera_eye.z-z;
+ // Submit only camera-facing planes for the tiny cage. One adjacent
+ // side can show depth; hidden glass and pyramid faces cost no packets.
+ for(int i=0;i<4;i++){
+  int j=(i+1)&3;
+  int dx=xn[i]+xn[j],dz=zn[i]+zn[j];
+  if(dx*ex+dz*ez<=0)continue;
+  quad(top[i],top[j],bot[i],bot[j],glass[i]);
+  tri((Pos){x,y-h-23,z},top[j],top[i],0x625a1e);
+  tri(bot[i],bot[j],(Pos){x,y+h+12,z},0x736819);
+ }
+ // Front central spine and suspended chain.
+ quad((Pos){x-3,y-h,z-w/2-3},(Pos){x+3,y-h,z-w/2-3},(Pos){x-2,y+h,z-w/3-3},(Pos){x+2,y+h,z-w/3-3},0x61591f);
+ quad((Pos){x-3,y-h-130,z},(Pos){x+3,y-h-130,z},(Pos){x-3,y-h-20,z},(Pos){x+3,y-h-20,z},0x595435);
+}
+typedef struct {short x,y,z,r;} WitchRootRing;
+static const WitchRootRing witch_root_a[]={
+ {-510,0,-180,244},{-474,-95,-180,222},{-452,-320,-176,173},
+ {-516,-515,-155,160},{-682,-720,-120,146},{-875,-940,-85,123},{-1100,-1230,-50,80}
+};
+static const WitchRootRing witch_root_b[]={
+ {710,0,-50,187},{680,-110,-50,159},{653,-345,-46,128},
+ {706,-530,-33,115},{855,-690,-15,100},{1030,-870,0,85}
+};
+static Pos witch_root_mesh[2][7][8];
+static void witch_root_init(void){
+ for(int n=0;n<2;n++){
+  const WitchRootRing*r=n?witch_root_b:witch_root_a;
+  int rings=n?6:7;
+  for(int j=0;j<rings;j++)for(int i=0;i<8;i++){
+   int a=i*512,rr=r[j].r;
+   // Low flare is widest along the ground, inside previous camera clearance.
+   if(j==0)rr+=((i*3+n*5)%4)*8;
+   witch_root_mesh[n][j][i]=(Pos){r[j].x+mul(rr,icos(a)),r[j].y,WITCH_Z+r[j].z+mul(rr,isin(a))};
+  }
+ }
+}
+static void witch_root_draw(void){
+ uint16_t old=tpage;tpage=catbarkpage;cull_back=1;
+ for(int n=0;n<2;n++){
+  int rings=n?6:7;
+  Pos(*r)[8]=witch_root_mesh[n];
+  for(int j=0;j<rings-1;j++)for(int i=0;i<8;i++){
+   int k=(i+1)&7;
+   int ex=camera_eye.x-(r[j][i].x+r[j][k].x)/2,ez=camera_eye.z-(r[j][i].z+r[j][k].z)/2;
+   if(ex*cat_trunk_nx[i]+ez*cat_trunk_nz[i]<-(abs_i(ex)+abs_i(ez))*700)continue;
+   if(depth(r[j][i])<70&&depth(r[j][k])<70)continue;
+   int light=(i==4||i==5||i==6)?17:0;
+   int rr=22+light+(j==0?3:0),gg=43+light+(j==0?14:0),bb=13+light/4+(j==0?6:0);
+   texture_tint=(rr<<16)|(gg<<8)|bb;
+   f_texquad(r[j+1][i],r[j+1][k],r[j][i],r[j][k],i*8,64,i*8+7,127);
+  }
+  cull_back=0;
+  // Three low tapered root buttresses reach into the ground without moving collision.
+  const WitchRootRing*t=n?witch_root_b:witch_root_a;
+  int cx=t[0].x,cz=WITCH_Z+t[0].z;
+  for(int q=0;q<3;q++){
+   int a=(n?2048:0)+q*760-760;
+   int rr=t[0].r+36;
+   Pos tip={cx+mul(rr,icos(a)),0,cz+mul(rr,isin(a))};
+   Pos l={cx+mul(t[0].r/2,icos(a-360)),0,cz+mul(t[0].r/2,isin(a-360))};
+   Pos b={cx+mul(t[0].r/2,icos(a+360)),0,cz+mul(t[0].r/2,isin(a+360))};
+   Pos peak={cx+mul(t[0].r/2,icos(a)),-105,cz+mul(t[0].r/2,isin(a))};
+   witch_leaf_tri(l,tip,peak,0x071709,0x061b0b,0x243411);
+   witch_leaf_tri(tip,b,peak,0x061b0b,0x061309,0x182b10);
+  }
+  cull_back=1;
+ }
+ cull_back=0;texture_tint=0;tpage=old;
 }
 static void witch_round(int x,int y,int z,int rx,int ry,int rz,unsigned c){
  Pos r[5][8];static const int radii[5]={900,3500,4096,3500,900},ys[5]={-4096,-2300,0,2300,4096};
@@ -224,30 +297,29 @@ static void witch_architecture(void){
  }
  quad((Pos){-130,0,z+8},(Pos){130,0,z+8},(Pos){-137,-305,z+8},(Pos){137,-305,z+8},0x030605);
  // Pointed over-door canopy and slender glowing jamb at left.
- tri((Pos){-165,-305,z-15},(Pos){165,-305,z-15},(Pos){0,-390,z-24},0x473024);
+ // Separate overhanging pitched lintel with two blue-violet shaded edges.
+ tri((Pos){-165,-305,z-22},(Pos){165,-305,z-22},(Pos){0,-405,z-35},0xa15a2d);
+ quad((Pos){-177,-307,z-37},(Pos){0,-421,z-41},(Pos){-165,-289,z-37},(Pos){0,-397,z-41},0x4c3153);
+ quad((Pos){0,-421,z-41},(Pos){177,-307,z-37},(Pos){0,-397,z-41},(Pos){165,-289,z-37},0x382749);
  quad((Pos){-94,-225,z-8},(Pos){-82,-225,z-8},(Pos){-94,0,z-8},(Pos){-82,0,z-8},0xc5c16a);
- witch_window(-205,-620,z-35,-28,91,82);witch_window(245,-630,z-37,-57,100,84);
- witch_lantern(85,-445,z-55,72);
+ witch_window(-205,-620,z-35,-42,102,97);witch_window(245,-630,z-37,-68,112,94);
+ witch_lantern(85,-445,z-65,87);
  // sweeping bent blue roof. Each eave climbs again at the tips.
  uint16_t old=tpage;tpage=getTPage(2,0,640,0);
- static const short rx[]={-710,-550,-340,-120,100,340,560,730},ry[]={-865,-815,-830,-900,-940,-895,-805,-840};
- for(int i=0;i<7;i++){
+ static const short rx[]={-730,-550,-340,-120,100,340,560,730,810,835},ry[]={-930,-880,-855,-862,-880,-871,-838,-836,-865,-901};
+ for(int i=0;i<9;i++){
   Pos a={rx[i],ry[i],z-110},b={rx[i+1],ry[i+1],z-110};
   Pos c={rx[i]*3/5,-1110+abs_i(rx[i])/5,z+230},d={rx[i+1]*3/5,-1110+abs_i(rx[i+1])/5,z+230};
   f_texquad(a,b,c,d,0,32,63,63);
-  Pos e={rx[i],ry[i]+20,z-110},f={rx[i+1],ry[i+1]+20,z-110};quad(a,b,e,f,0x283866);
+  Pos e={rx[i],ry[i]+20,z-110},f={rx[i+1],ry[i+1]+20,z-110};quad(a,b,e,f,0x13245e);
  }
  tpage=old;witch_window(80,-975,z-4,0,53,52);
- // Two framing woodland trunks and curved limbs, drawn as native faceted tubes.
- texture_tint=0x5c7730;
- cat_nest_branch((Pos){-510,0,z-180},(Pos){-440,-430,z-170},245,180,83);
- cat_nest_branch((Pos){-440,-430,z-170},(Pos){-760,-850,z-120},180,150,87);
- cat_nest_branch((Pos){-760,-850,z-120},(Pos){-1100,-1230,z-50},150,80,54);
- cat_nest_branch((Pos){-440,-430,z-170},(Pos){-890,-610,z-40},140,80,66);
- cat_nest_branch((Pos){710,0,z-50},(Pos){650,-460,z-45},170,125,72);
- cat_nest_branch((Pos){650,-460,z-45},(Pos){1030,-870,z},125,85,58);
+ // Native curved rings and low spreading roots, preserving both old collision centers.
+ witch_root_draw();
+ texture_tint=0x46562c;
+ cat_nest_branch((Pos){-516,-515,z-155},(Pos){-890,-610,z-40},140,80,66);
  texture_tint=0;
- witch_lantern(-845,-660,z-195,90);witch_lantern(-590,-355,z-210,85);witch_lantern(-905,-290,z-145,52);witch_lantern(820,-365,z-110,84);
+ witch_lantern(-845,-660,z-195,101);witch_lantern(-590,-355,z-210,96);witch_lantern(-905,-290,z-145,64);witch_lantern(820,-365,z-110,93);
  // Witch silhouette: grey head, purple-blue dress, green shawl, staff.
  int x=475,zz=z-155,osc=mul(8,isin(g_trace.frames*69));
  box(x,0,zz,43,36,35,0x182122);

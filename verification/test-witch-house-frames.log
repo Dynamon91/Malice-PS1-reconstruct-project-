@@ -1,0 +1,18 @@
+PASS warm upper masonry: RGB distance 17.32 -> 11.33, selected pixels 3312 -> 3007
+PASS lower stone: RGB distance 44.87 -> 20.35, selected pixels 1508 -> 1264
+PASS left root: RGB distance 14.87 -> 6.71, selected pixels 1330 -> 2619
+PASS right root: RGB distance 11.57 -> 4.42, selected pixels 1095 -> 2051
+PASS roof: RGB distance 42.64 -> 12.25, selected pixels 1140 -> 1466
+PASS left lamp: RGB distance 40.56 -> 9.29, selected pixels 63 -> 153
+PASS exe: all seven pose/state/phase samples and ten camera rays exact to v0.64; benchmark 300/600, zero overflow
+PASS exe: four complete lower dialogue/ground regions and approach below y58 pixel-identical
+PASS exe: 21984 v0.64 actor marker pixels exact across all nine doorway views
+PASS exe: all 76 earlier native cat/forest captures exact
+PASS cue: all seven pose/state/phase samples and ten camera rays exact to v0.64; benchmark 300/600, zero overflow
+PASS cue: four complete lower dialogue/ground regions and approach below y58 pixel-identical
+PASS cue: 21984 v0.64 actor marker pixels exact across all nine doorway views
+PASS cue: all 76 earlier native cat/forest captures exact
+PASS all 16 current witch-path views EXE/CUE pixel-identical
+PASS exe: all 26 later daylight horizon/flight captures pixel-identical to v0.64
+PASS cue: all 26 later daylight horizon/flight captures pixel-identical to v0.64
+PASS 22 unchanged atlas arrays; only independent house wall/roof arrays differ
