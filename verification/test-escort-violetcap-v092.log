@@ -1,0 +1,19 @@
+PASS only the single final violet plant model changes; all placements, gameplay, collision and other models exact
+PASS optional controller mode only; old 240 and packet route statements exact
+PASS actual independent old/new plant-off source deltas
+SOURCE later C1458 full violet head selected blue support and wide-row bbox: (2396, (np.int64(74), np.int64(48)), np.float64(1.5416666666666667)) not whole-game fidelity
+PASS exe benchmark PASS ESCORTVIOLETCAP 600 VBlanks updates 100 max polygons 1211 overflow 0 => PASS ESCORTVIOLETCAP 600 VBlanks updates 100 max polygons 1205 overflow 0
+PASS exe escortvioletcap-approach: local violet head wide-row aspect 2.50 -> 1.47; selected source crop 1.54, perspective not identical
+PASS exe escortvioletcap-final-flowers: local violet head wide-row aspect 2.50 -> 1.53; selected source crop 1.54, perspective not identical
+PASS exe escortvioletcap-near: local violet head wide-row aspect 2.50 -> 1.48; selected source crop 1.54, perspective not identical
+PASS exe: 17 matched controller views, 17 changed; all 25,265 changed pixels confined to actual final violet plant support; plant-off backgrounds and gameplay exact
+PASS cue benchmark PASS ESCORTVIOLETCAP 600 VBlanks updates 100 max polygons 1211 overflow 0 => PASS ESCORTVIOLETCAP 600 VBlanks updates 100 max polygons 1205 overflow 0
+PASS cue escortvioletcap-approach: local violet head wide-row aspect 2.50 -> 1.47; selected source crop 1.54, perspective not identical
+PASS cue escortvioletcap-final-flowers: local violet head wide-row aspect 2.50 -> 1.53; selected source crop 1.54, perspective not identical
+PASS cue escortvioletcap-near: local violet head wide-row aspect 2.50 -> 1.48; selected source crop 1.54, perspective not identical
+PASS cue: 17 matched controller views, 17 changed; all 25,265 changed pixels confined to actual final violet plant support; plant-off backgrounds and gameplay exact
+PASS exe: full 240 controls, all 2816 camera-stress frames zero drop, peak 100424 of114688 bytes, all 352 HUD masks exact
+PASS exe: additional 256 first-bloom stress updates zero drop, 32 HUD masks exact
+PASS cue: full 240 controls, all 2816 camera-stress frames zero drop, peak 100424 of114688 bytes, all 352 HUD masks exact
+PASS cue: additional 256 first-bloom stress updates zero drop, 32 HUD masks exact
+PASS 409 matching full-suite non-Area13 capture files byte-identical across old/new build

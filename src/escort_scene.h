@@ -488,15 +488,32 @@ static void escort_luminous_form(void){
   }
  }
 }
+// C1457.5–1462: pale crooked stem with bulbous base, rounded
+// violet faceted head. Exact topology/light and hidden rear unknown.
 static void escort_last_cap(void){
- // Crooked pale stalk and round violet form in the last green clearing.
  int x=170,z=8770,base=-290;
- Pos ring[5][6];static const short xo[]={0,-35,17,2,45},yo[]={0,-74,-180,-282,-420};
- for(int j=0;j<5;j++)for(int i=0;i<6;i++){int a=i*683,r=j==0?25:j==1?16:j==4?8:11;ring[j][i]=(Pos){x+xo[j]+mul(r,icos(a)),base+yo[j],z+mul(r,isin(a))};}
- for(int j=0;j<4;j++)for(int i=0;i<6;i++){int k=(i+1)%6;quad(ring[j][i],ring[j][k],ring[j+1][i],ring[j+1][k],i&1?0xc0aac3:0x8669ac);}
- int cy=base-442,cx=x+45,r=62;Pos top={cx,cy-55,z},lo={cx,cy+35,z},mid[10];
- for(int i=0;i<10;i++){int a=i*4096/10;mid[i]=(Pos){cx+mul(r,icos(a)),cy,z+mul(r,isin(a))};}
- for(int i=0;i<10;i++){int j=(i+1)%10;tri(top,mid[i],mid[j],i&1?0x572e9f:0x43247b);tri(mid[i],mid[j],lo,0x241d69);}
+ if(!coarse_visible(x,z,330))return;
+ static const short xo[]={0,-5,-22,-26,5,39,45},yo[]={0,-13,-45,-89,-185,-307,-420},zo[]={0,0,9,13,9,2,0};
+ static const short rr[]={18,36,29,12,10,8,7};
+ static const unsigned cols[6]={0xe3c7b1,0xc3b7d4,0x829edb,0x544d9e,0x6a8cc5,0xc7b7c8};
+ Pos ring[7][6];
+ for(int j=0;j<7;j++)for(int i=0;i<6;i++){int a=i*683,r=rr[j];ring[j][i]=(Pos){x+xo[j]+mul(r,icos(a)),base+yo[j],z+zo[j]+mul(r,isin(a))};}
+ int old=cull_back;cull_back=1;
+ for(int j=0;j<6;j++)for(int i=0;i<6;i++){int k=(i+1)%6;unsigned c=cols[i];if(j<=1)c=((c&0xfefefe)>>1)+((c&0xfcfcfc)>>2);
+  quad(ring[j][k],ring[j][i],ring[j+1][k],ring[j+1][i],c);}
+ // Irregular low-sided rounded violet head (not a pointed umbrella).
+ int cy=base-442,cx=x+45;
+ static const short yy[]={-58,-29,6,40},rad[]={22,51,70,43};
+ static const unsigned violet[8]={0x362092,0x2d1f87,0x4430b4,0x21156b,0x312485,0x412f9d,0x241d74,0x4a38bb};
+ Pos head[4][8];for(int j=0;j<4;j++)for(int i=0;i<8;i++){int a=i*512,r=rad[j]+((i+j)%3-1)*3;head[j][i]=(Pos){cx+mul(r,icos(a)),cy+yy[j]+(i%3-1)*3,z+mul(r,isin(a))};}
+ Pos top={cx-5,cy-65,z},bottom={cx,cy+47,z};
+ // x-axis first ring orientation, y increases for head; preserve
+ // facing triangles and reverse the upper closure winding.
+ for(int i=0;i<8;i++){int k=(i+1)&7;tri(top,head[0][k],head[0][i],violet[i]);tri(bottom,head[3][i],head[3][k],0x49244e);}
+ for(int j=0;j<3;j++)for(int i=0;i<8;i++){int k=(i+1)&7;unsigned c=violet[i];if(j==2)c=((c&0xfefefe)>>1)+((c&0xfcfcfc)>>2);quad(head[j][i],head[j][k],head[j+1][i],head[j+1][k],c);}
+ cull_back=old;
+ // Three restrained cyan highlights, placed on front-facing facets.
+ for(int i=0;i<3;i++){int xx=cx+(i-1)*24,y=cy-8+(i&1)*10,zz=z-62+(i==1?-8:5);tri((Pos){xx-3,y+3,zz},(Pos){xx+3,y-5,zz},(Pos){xx+6,y+2,zz},i==1?0x7288df:0x493aad);}
 }
 static void escort_last_arch(void){
  static const short xx[]={-640,-420,-220,0,240,450,640},yy[]={50,-200,-355,-415,-365,-205,50},zz[]={8910,8900,8915,8930,8940,8945,8950};
