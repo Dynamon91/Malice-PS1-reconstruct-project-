@@ -8,6 +8,7 @@ p.add_argument('baseline',type=Path);p.add_argument('old_font_captures',type=Pat
 p.add_argument('--capture-root',type=Path,default=Path('build'))
 p.add_argument('--source-baseline',type=Path,default=Path('release/v068/verify/src'))
 p.add_argument('--source-frames',type=Path)
+p.add_argument('--source-current',type=Path,default=Path('src'))
 a=p.parse_args()
 root=Path(__file__).resolve().parents[1]
 def rgb(p):return np.array(Image.open(p).convert('RGB'))
@@ -32,16 +33,16 @@ def local_diff(old,new,expected=None):
  assert not m[:155].any() and not m[216:].any() and not m[:,:25].any() and not m[:,281:].any(),(old,bbox(m))
  return n
 old={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in a.source_baseline.iterdir() if f.is_file()}
-new={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in (root/'src').iterdir() if f.is_file()}
+new={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in a.source_current.iterdir() if f.is_file()}
 assert set(old)==set(new) and {k for k in old if old[k]!=new[k]}=={'cat_textures.h','cat_witch.h'}
-o,n=[arrays(b/'cat_textures.h') for b in (a.source_baseline,root/'src')]
+o,n=[arrays(b/'cat_textures.h') for b in (a.source_baseline,a.source_current)]
 names=[f'cat_witch_dialog{i}_tex' for i in range(12)]
 assert set(o)==set(n) and [k for k in o if o[k]!=n[k]]==names
 assert len(o)==24
 w0,w1=[[decoded(a[k]) for k in names] for a in (o,n)]
 print('PASS only 12 caption arrays changed; all 12 non-caption arrays and all other native source files byte-identical except caption quad')
 oldscene=(a.source_baseline/'cat_witch.h').read_text()
-assert (root/'src/cat_witch.h').read_text()==oldscene.replace('opaque bottom band, blue text revealed horizontally','subtitle band, blue text revealed horizontally').replace('25,155,25+width,155,25,211,25+width,211','25,160,25+width,160,25,216,25+width,216')
+assert (a.source_current/'cat_witch.h').read_text()==oldscene.replace('opaque bottom band, blue text revealed horizontally','subtitle band, blue text revealed horizontally').replace('25,155,25+width,155,25,211,25+width,211','25,160,25+width,160,25,216,25+width,216')
 assert all(not w[:2].any() and not w[:,:3].any() and not w[:,-1].any() for w in w1)
 assert all((w&0x8000==0).all() for w in w1)
 print('PASS all 12 native RGB555 pages retain transparent margins and valid high bit; caption Y +5, texture, width/reveal, prompt, panel and gameplay code unchanged')

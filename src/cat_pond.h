@@ -7,7 +7,8 @@ static const Trunk pond_trees[]={{-1630,5580,155,1450},{-1740,6400,190,1540},{-2
 enum {POND_TREES=sizeof pond_trees/sizeof pond_trees[0]};
 static unsigned pond_lily_landings,pond_water_contacts,pond_seen,pond_wet;
 static void pond_reset(void){pond_lily_landings=pond_water_contacts=pond_seen=pond_wet=0;}
-static void pond_load(void){RECT r={640,224,64,32},s={704,224,64,32};DrawSync(0);LoadImage(&r,(const uint32_t*)cat_water_tex);DrawSync(0);LoadImage(&s,(const uint32_t*)cat_lily_tex);DrawSync(0);}
+static void pond_init_lilies(void);
+static void pond_load(void){pond_init_lilies();RECT r={640,224,64,32},s={704,224,64,32};DrawSync(0);LoadImage(&r,(const uint32_t*)cat_water_tex);DrawSync(0);LoadImage(&s,(const uint32_t*)cat_lily_tex);DrawSync(0);}
 static int pond_inside(int x,int z){
  // fixed-point elliptical membership with 32-bit intermediates.
  int a=(x-POND_X)*256/POND_RX,b=(z-POND_Z)*256/POND_RZ;
@@ -76,25 +77,76 @@ static void pond_water(void){
  }
  ground_pass=0;tpage=old;
 }
-static void pond_flower(int x,int y,int z,int big){
- int h=big?80:47,w=big?50:34;
- for(int k=0;k<6;k++){int a=k*683;Pos p={x+mul(w,icos(a)),y-h,z+mul(w,isin(a))};
-  Pos q={x+mul(w/2,icos(a+350)),y-h/2,z+mul(w/2,isin(a+350))};
-  tri((Pos){x,y,z},p,q,(k&1)?0x2669d1:0x112677);
-  tri((Pos){x,y,z},p,(Pos){x+mul(w/2,icos(a-350)),y-h/2,z+mul(w/2,isin(a-350))},0x2142ac);
+/* Textured green pads with broad curved radial lobes. The 16-point
+ * outer ring encloses the same conservative support disc (r-16).
+ * Small relief variations are visual only; all gameplay heights remain. */
+static const signed char lily_rim_offset[16]={-7,-3,6,9,3,-2,7,10,4,-3,6,9,4,-1,7,3};
+static const signed char lily_rim_height[16]={1,-1,-5,-3,0,-2,-5,-3,0,-2,-5,-3,0,-2,-4,-1};
+typedef struct{Pos a,b,c;unsigned color;} PondPetal;
+typedef struct{
+ Pos center,rim[16],lower[16];
+ unsigned char u[16],v[16];
+ PondPetal flower[36];unsigned flowers;
+} PondLeaf;
+static PondLeaf pond_leaf[POND_LILIES];
+static int pond_leaf_ready;
+static void pond_add_petal(PondLeaf*l,Pos a,Pos b,Pos c,unsigned color){
+ l->flower[l->flowers++]=(PondPetal){a,b,c,color};
+}
+static void pond_flower_init(PondLeaf*l,int x,int y,int z,int big){
+ int h=big?105:64,w=big?63:43,stem=big?22:14;
+ for(int i=0;i<6;i++){
+  int a=i*683,b=(i+1)*683;
+  Pos p={x+mul(5,icos(a)),y,z+mul(5,isin(a))},q={x+mul(5,icos(b)),y,z+mul(5,isin(b))};
+  Pos r={x+mul(w/5,icos(a)),y-stem,z+mul(w/5,isin(a))},t={x+mul(w/5,icos(b)),y-stem,z+mul(w/5,isin(b))};
+  unsigned color=(i&1)?0x15511c:0x237a2b;
+  pond_add_petal(l,p,q,r,color);pond_add_petal(l,q,t,r,color);
  }
+ for(int k=0;k<6;k++){
+  int a=k*683+130,hh=h+(k%3-1)*(h/7);
+  Pos base={x+mul(w/6,icos(a)),y-stem,z+mul(w/6,isin(a))};
+  Pos left={x+mul(w,icos(a-250)),y-hh*3/5,z+mul(w,isin(a-250))};
+  Pos right={x+mul(w,icos(a+250)),y-hh*3/5,z+mul(w,isin(a+250))};
+  Pos fold={x+mul(w*4/5,icos(a)),y-hh/2,z+mul(w*4/5,isin(a))};
+  Pos tip={x+mul(w*3/4,icos(a)),y-hh,z+mul(w*3/4,isin(a))};
+  pond_add_petal(l,base,left,fold,0x102875);pond_add_petal(l,base,fold,right,0x17224f);
+  pond_add_petal(l,left,tip,fold,(k&1)?0x397bc5:0x2858a8);pond_add_petal(l,fold,tip,right,(k&1)?0x1e3896:0x253cac);
+ }
+}
+/* Static geometry/UV cache: compute once, not every rendered frame. */
+static void pond_init_lilies(void){
+ if(pond_leaf_ready)return;
+ for(int i=0;i<POND_LILIES;i++){
+  Lily m=pond_lilies[i];PondLeaf*l=&pond_leaf[i];
+  l->center=(Pos){m.x,-m.h,m.z};l->flowers=0;
+  for(int k=0;k<16;k++){
+   int a=k*256+i*331,rr=m.r+lily_rim_offset[k];
+   l->rim[k]=(Pos){m.x+mul(rr,icos(a)),-m.h+lily_rim_height[(k+i)%16],m.z+mul(rr,isin(a))};
+   l->lower[k]=l->rim[k];l->lower[k].y+=10;
+   int b=a+i*733;
+   l->u[k]=31+mul(28,icos(b));l->v[k]=240+mul(14,isin(b));
+  }
+  if(i==0||i==2||i==3)pond_flower_init(l,m.x,-m.h,m.z,i==2);
+ }
+ pond_leaf_ready=1;
 }
 static void pond_lily_draw(void){
  if(player.x>-3300)return;
  uint16_t old=tpage;tpage=getTPage(2,0,704,0);
  for(int i=0;i<POND_LILIES;i++){
-  Lily m=pond_lilies[i];if(!coarse_visible(m.x,m.z,m.r))continue;
-  Pos c={m.x,-m.h,m.z};Pos p[12];int u[12],v[12];
-  for(int k=0;k<12;k++){int a=k*4096/12,rr=m.r+(k%3-1)*12;if(k==0)rr=m.r/4;
-   p[k]=(Pos){m.x+mul(rr,icos(a)),-m.h,m.z+mul(rr,isin(a))};u[k]=31+mul(29,icos(a));v[k]=240+mul(14,isin(a));}
-  for(int k=0;k<12;k++){int l=(k+1)%12;ttri(c,p[k],p[l],31,240,u[k],v[k],u[l],v[l]);
-   quad(p[k],p[l],(Pos){p[k].x,p[k].y+10,p[k].z},(Pos){p[l].x,p[l].y+10,p[l].z},0x12351b);}
-  if(i==0||i==2||i==3)pond_flower(m.x,-m.h,m.z,i==2);
+  Lily m=pond_lilies[i];if(!coarse_visible(m.x,m.z,m.r+10))continue;
+  const PondLeaf*l=&pond_leaf[i];
+  int dx=camera_eye.x-m.x,dz=camera_eye.z-m.z;
+  for(int k=0;k<16;k++){
+   int j=(k+1)%16;Pos p=l->rim[k],q=l->rim[j];
+   ttri(l->center,p,q,31,240,l->u[k],l->v[k],l->u[j],l->v[j]);
+   int nx=p.x+q.x-2*m.x,nz=p.z+q.z-2*m.z;
+   if(nx*dx+nz*dz>0)
+    quad(p,q,l->lower[k],l->lower[j],(k%4==0)?0x18471f:0x10361b);
+  }
+  for(unsigned k=0;k<l->flowers;k++){
+   const PondPetal*f=&l->flower[k];tri(f->a,f->b,f->c,f->color);
+  }
  }
  tpage=old;
  if(witch_mushrooms){

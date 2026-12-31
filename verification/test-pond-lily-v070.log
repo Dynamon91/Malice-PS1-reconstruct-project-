@@ -1,0 +1,13 @@
+PASS only cat_lily_tex differs among 24 arrays; exact pond support, membership, collision, cap, water, tree, arch, splash and movement source
+PASS exe: actual guest RAM, 80/80 fixed-point rim edges cover support disk, minimum excess 6.10; all 80 UV pairs and rim depth, 108 flower faces
+PASS exe: 16 matched controller poses, two zooms, water/pad/cap contacts exact; 344728 changed native pixels within combined green/blue masks; all other pixels exact
+PASS exe: selected green-pixel RGB percentile absolute distance to C436/437/438/440, 98->37 (local not full-scene metric)
+PASS exe: all 164 earlier native gameplay, conversations, idle, lateral, camera/flight views pixel-identical
+PASS exe: all 14 native menu/return views exact
+PASS exe: all 240 controls, pond 300/600, earlier benchmarks exact, zero overflows
+PASS cue: actual guest RAM, 80/80 fixed-point rim edges cover support disk, minimum excess 6.10; all 80 UV pairs and rim depth, 108 flower faces
+PASS cue: 16 matched controller poses, two zooms, water/pad/cap contacts exact; 344728 changed native pixels within combined green/blue masks; all other pixels exact
+PASS cue: selected green-pixel RGB percentile absolute distance to C436/437/438/440, 98->37 (local not full-scene metric)
+PASS cue: all 164 earlier native gameplay, conversations, idle, lateral, camera/flight views pixel-identical
+PASS cue: all 14 native menu/return views exact
+PASS cue: all 240 controls, pond 300/600, earlier benchmarks exact, zero overflows

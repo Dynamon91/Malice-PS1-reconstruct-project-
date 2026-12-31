@@ -62,6 +62,8 @@ int main(int argc,char**argv){
  #define WPATH_SHOT(tag) do{if(argc>4&&(!strcmp(argv[4],"witchpath")||!strcmp(argv[4],"witchpathdiag"))){char file[90];snprintf(file,sizeof file,"build/witchpath-%s.ppm",tag);shot(file);printf("WPATH %s frame %u yaw %d root %d %d %d heading %d page %u demo %u mask %x polys %u\n",tag,t->frames,t->yaw,t->x,t->y,t->z,t->heading,t->witchpage,t->witchdemo,t->catmask,t->polys);}}while(0)
  #define FONT_SHOT(tag) do{if(argc>4&&!strcmp(argv[4],"witchfont")){char file[96];snprintf(file,sizeof file,"build/wfont-%s.ppm",tag);shot(file);printf("WFONT %s frame %u root %d %d %d page %u demo %u mask %x overflow %u\n",tag,t->frames,t->x,t->y,t->z,t->witchpage,t->witchdemo,t->catmask,t->overflow);}}while(0)
  #define FONT_PAGE() do{char tag[16];snprintf(tag,sizeof tag,"page-%02u",t->witchpage);FONT_SHOT(tag);}while(0)
+ #define POND_SHOT(tag) do{if(argc>4&&!strcmp(argv[4],"pondmodel")){char file[96];snprintf(file,sizeof file,"build/pondmodel-%s.ppm",tag);shot(file);printf("PONDMODEL %s frame %u root %d %d %d yaw %d heading %d zoom %u wet %u contacts %u landings %u mask %x overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->pondwet,t->watercontacts,t->lilylandings,t->catmask,t->overflow,t->polys);}}while(0)
+
 
 
  if(argc>4&&!strcmp(argv[4],"menuatlas")){
@@ -504,25 +506,62 @@ int main(int argc,char**argv){
  keys=0;TICKS(4);printf("side route x%d z%d mask%x\n",t->x,t->z,t->catmask);
  assert(t->x<=-4250&&(t->catmask&0x1f800)==0x1f800);printf("PASS C side route, ivy arch and six additional pickups\n");
  // Orbit to look west along the pond (D-pad is camera-relative).
- shot("build/pond-shore.ppm");
+ shot("build/pond-shore.ppm");POND_SHOT("shore");
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<150&&t->x>-4350;i++)retro_run();keys=0;TICKS(3);
- assert(t->pondseen&&t->pondwet&&t->watercontacts>=1);shot("build/pond-water.ppm");
+ assert(t->pondseen&&t->pondwet&&t->watercontacts>=1);shot("build/pond-water.ppm");POND_SHOT("water");
  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(20);
  printf("pond first x%d z%d y%d landings %u\n",t->x,t->z,t->y,t->lilylandings);
- assert(t->y==-18&&t->lilylandings==1&&!t->pondwet);shot("build/pond-lily1.ppm");
+ assert(t->y==-18&&t->lilylandings==1&&!t->pondwet);shot("build/pond-lily1.ppm");POND_SHOT("lily1");
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<150&&t->x>-4690;i++)retro_run();keys=0;TICKS(2);
  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(20);
  printf("pond second x%d z%d y%d landings %u\n",t->x,t->z,t->y,t->lilylandings);
- assert(t->y==-18&&t->lilylandings==2);shot("build/pond-lily2.ppm");
+ assert(t->y==-18&&t->lilylandings==2);shot("build/pond-lily2.ppm");POND_SHOT("lily2");
+ if(argc>4&&!strcmp(argv[4],"pondmodel")){
+  int px=t->x,py=t->y,pz=t->z,yaw=t->yaw;
+  for(int j=0;j<8;j++){
+   char tag[32];snprintf(tag,sizeof tag,"orbit-%d",j);POND_SHOT(tag);
+   assert(t->x==px&&t->y==py&&t->z==pz&&t->yaw==((yaw+512*j)&4095)&&!t->overflow);
+   if(j==2||j==6){
+    keys=1u<<RETRO_DEVICE_ID_JOYPAD_SELECT;TICKS(2);keys=0;TICKS(4);assert(t->zoom);
+    snprintf(tag,sizeof tag,"zoom-%d",j);POND_SHOT(tag);
+    keys=1u<<RETRO_DEVICE_ID_JOYPAD_SELECT;TICKS(2);keys=0;TICKS(4);assert(!t->zoom);
+   }
+   keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(4);
+  }
+  assert(t->x==px&&t->y==py&&t->z==pz&&t->yaw==yaw&&!t->overflow);POND_SHOT("orbit-return");
+  if(argc>5){
+   // Read the actual fixed-point geometry cached by the native game.
+   unsigned at=strtoul(argv[5],0,16)&0x1fffff;uint8_t*ram=retro_get_memory_data(RETRO_MEMORY_SYSTEM_RAM);
+   enum{STRIDE=1872};assert(ram&&at+5*STRIDE<=retro_get_memory_size(RETRO_MEMORY_SYSTEM_RAM));
+   int centers[5][4]={{-4580,5950,172,18},{-5010,5950,208,18},{-5230,5750,220,18},{-5230,6140,210,18},{-5480,5940,212,18}};
+   for(int i=0;i<5;i++){
+    int32_t center[3],rim[16][3],lower[16][3];uint8_t uv[32];uint32_t faces;
+    uint8_t*leaf=ram+at+i*STRIDE;
+    memcpy(center,leaf,12);memcpy(rim,leaf+12,sizeof rim);memcpy(lower,leaf+204,sizeof lower);memcpy(uv,leaf+396,32);memcpy(&faces,leaf+1868,4);
+    assert(center[0]==centers[i][0]&&center[1]==-centers[i][3]&&center[2]==centers[i][1]);
+    assert(faces==(i==0||i==2||i==3?36:0));
+    for(int k=0;k<16;k++){
+     int j=(k+1)%16,ax=rim[k][0]-center[0],az=rim[k][2]-center[2],bx=rim[j][0]-center[0],bz=rim[j][2]-center[2];
+     int64_t cross=(int64_t)ax*bz-(int64_t)az*bx,dx=bx-ax,dz=bz-az,R=centers[i][2]-16;
+     assert(cross>0&&cross*cross>=R*R*(dx*dx+dz*dz)); // edge outside support disc
+     assert(lower[k][0]==rim[k][0]&&lower[k][2]==rim[k][2]&&lower[k][1]==rim[k][1]+10);
+     assert(uv[k]>=3&&uv[k]<=59&&uv[k+16]>=226&&uv[k+16]<=254);
+     printf("PONDRIM %d %d %d %d %d %u %u\n",i,k,rim[k][0],rim[k][1],rim[k][2],uv[k],uv[k+16]);
+    }
+   }
+   printf("PASS native cached pond rim: all 80 support edges enclose existing support disc, 80 matching rim side vertices/UVs, 108 flower faces\n");
+  }
+ }
  // Walk across the overlapping lily cluster, then jump on the blue cap.
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<200&&t->x>-5200;i++)retro_run();keys=0;TICKS(3);
  printf("pond cluster x%d z%d y%d\n",t->x,t->z,t->y);
  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(19);keys=0;TICKS(25);
  printf("pond cap x%d z%d y%d landings %u\n",t->x,t->z,t->y,t->lilylandings);
- assert(t->y==-108&&t->lilylandings>=3);shot("build/pond-cap.ppm");
+ assert(t->y==-108&&t->lilylandings>=3);shot("build/pond-cap.ppm");POND_SHOT("cap");
  printf("PASS C pond edge contact, two lily pads, and raised blue platform\n");
  f0=t->frames;maxpoly=t->polys;for(int i=0;i<600;i++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
  assert(t->frames>=f0+100&&t->overflow==0);printf("PASS C pond 600 VBlanks, updates %u max polygons %u overflow %u\n",t->frames-f0,maxpoly,t->overflow);
+ if(argc>4&&!strcmp(argv[4],"pondmodel")){retro_unload_game();retro_deinit();dlclose(h);return 0;}
 
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);assert(!t->catmask&&!t->nesttick&&!t->nestseen&&!t->nestreturns&&!t->witchpage&&!t->witchseen&&!t->witchdone&&!t->witchdemo&&!t->mushrooms&&!t->mushroomlandings&&!t->witchrepeat&&!t->catstartles&&!t->catswipes&&!t->pondseen&&!t->pondwet&&!t->watercontacts&&!t->lilylandings);
  printf("PASS C reset clears extension gems, nest script and witch pages\n");

@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.69
+# Malice PS1 — native reconstruction study v0.70
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/2 independent storybook dialogue lettering
+## Milestone: C 6/1/2 pond lily pads and folded blue flowers
+
+Five independently sculpted sixteen-edge pads, radial native material, three folded six-petal blue flowers and once-built fixed-point geometry cache. The old deep notch displayed water inside the existing collision disc; actual guest RAM now validates all 80 support edges without changing collision or movement. Sixteen matched controller views per format isolate the native changes; selected C436/437/438/440 leaf-color distance improves 98 → 37. Initial slowdown corrected, 300/600 pond benchmark and all 240 controls per format retained. See docs/pond-lily-c-v070.md.
+
+## Previous work: C 6/1/2 independent storybook dialogue lettering
 
 Twelve native RGB555 caption textures now use independently authored narrow calligraphic glyphs, pale-to-blue shading and circular controller badges instead of the earlier ordinary bold serif. Four local source-line widths move closer to C330/350/370 (combined absolute error 119 → 9 pixels). Real controller captures cover all twelve pages, partial reveal and prompt at identical states; changes remain within the caption bounds. Script, camera, controls, panel and non-dialogue atlas assets are unchanged. See docs/witch-font-c-v069.md.
 
