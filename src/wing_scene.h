@@ -206,8 +206,9 @@ static void wing_appendage_draw(int side,int bob){
  // appendages raised high during airborne-looking poses, then swept
  // laterally. Blend the current native flight pose only with jump
  // height; exact original animation and appendage identity unknown.
+ int rise=0;
  if(!wing_tutorial&&!grounded){
-  int rise=clamp(-player.y*256/140,0,256);
+  rise=clamp(-player.y*256/140,0,256);
   Pos up[4][2]={
    {{side*23,-167-bob,-3},{side*27,-151-bob,-19}},
    {{side*39,-225-bob+f/10,-8},{side*20,-218-bob+f/10,-27}},
@@ -226,13 +227,21 @@ static void wing_appendage_draw(int side,int bob){
  }
  uint16_t old=tpage;int ot=texture_tint;tpage=wing_page;
  static const short uv[]={0,17,42,63};
+ // C240/242.25 show saturated red while raised in the late outdoor
+ // passage. Apply an approximate native red light only to these
+ // already-authored panels, without changing the existing RGB555 atlas.
+ int red=player.z>3300&&player.z<6600?rise:0;
+ unsigned front=((162+red*77/256)<<16)|((162-red*94/256)<<8)|(139-red*106/256);
+ unsigned rear=((139+red*80/256)<<16)|((120-red*84/256)<<8)|(100-red*74/256);
+ unsigned edge0=((116+red*82/256)<<16)|((35-red*26/256)<<8)|(24-red*18/256);
+ unsigned edge1=((182+red*48/256)<<16)|((64-red*49/256)<<8)|(20-red*15/256);
  for(int j=0;j<3;j++){
-  int u=uv[j],v=uv[j+1];texture_tint=0xa2a28b;
+  int u=uv[j],v=uv[j+1];texture_tint=front;
   f_texquad(alice_local(edge[j][0].x,edge[j][0].y,edge[j][0].z),alice_local(edge[j+1][0].x,edge[j+1][0].y,edge[j+1][0].z),alice_local(edge[j][1].x,edge[j][1].y,edge[j][1].z),alice_local(edge[j+1][1].x,edge[j+1][1].y,edge[j+1][1].z),u,64,v,127);
-  texture_tint=0x8b7864;
+  texture_tint=rear;
   f_texquad(alice_local(back[j][0].x,back[j][0].y,back[j][0].z),alice_local(back[j+1][0].x,back[j+1][0].y,back[j+1][0].z),alice_local(back[j][1].x,back[j][1].y,back[j][1].z),alice_local(back[j+1][1].x,back[j+1][1].y,back[j+1][1].z),u,64,v,127);
-  a_quad(edge[j][0],edge[j+1][0],back[j][0],back[j+1][0],0x742318);
-  a_quad(edge[j][1],edge[j+1][1],back[j][1],back[j+1][1],0xb64014);
+  a_quad(edge[j][0],edge[j+1][0],back[j][0],back[j+1][0],edge0);
+  a_quad(edge[j][1],edge[j+1][1],back[j][1],back[j+1][1],edge1);
  }
  tpage=old;texture_tint=ot;
  // Small pale binding at the head and a deeper red inner joint.
