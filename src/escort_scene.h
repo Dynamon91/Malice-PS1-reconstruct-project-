@@ -7,6 +7,7 @@
 #include "escort_root_texture.h"
 #include "escort_stone_texture.h"
 #include "escort_arch_texture.h"
+#include "escort_final_trunk_texture.h"
 static uint16_t escort_page,escort_green_page;
 static unsigned escort_root_seen,escort_pillar_seen,escort_tiers,escort_lands,escort_walls,escort_dialog,escort_dialog_start,escort_seen,escort_active,escort_moves;
 static int escort_npc_x,escort_npc_z;
@@ -50,6 +51,7 @@ static void escort_load(void){
  RECT col={768,320,32,64};dialog_upload(&col,(PackedTexture)PACKED_TEXTURE(escort_pillar_rle));
  RECT root={800,320,96,64};dialog_upload(&root,(PackedTexture)PACKED_TEXTURE(escort_root_rle));
  RECT stone={896,320,64,64};dialog_upload(&stone,(PackedTexture)PACKED_TEXTURE(escort_stone_rle));
+ RECT finaltrunk={768,384,64,64};dialog_upload(&finaltrunk,(PackedTexture)PACKED_TEXTURE(escort_final_trunk_rle));
  RECT arch={896,384,64,64};dialog_upload(&arch,(PackedTexture)PACKED_TEXTURE(escort_arch_rle));
  RECT g={896,256,64,64};dialog_upload(&g,(PackedTexture)PACKED_TEXTURE(escort_green_rle));escort_green_page=getTPage(2,0,896,256);
  RECT p={640,168,256,48};dialog_upload(&p,(PackedTexture)PACKED_TEXTURE(escort_dialog_rle));
@@ -530,10 +532,26 @@ static void escort_last_arch(void){
  tpage=old;
  texture_shade=128;
 }
+// Local final clearing only: same trunk geometry as escort_trunk,
+// with independent green-lit bark from later C1459.5–1461 references.
+static void escort_final_trunk(int x,int z,int h,int r){
+ if(!coarse_visible(x,z,r+120))return;
+ Pos p[3][8];for(int j=0;j<3;j++)for(int i=0;i<8;i++){int a=i*512,rr=r+(j==0?25:j==2?-15:0);
+ p[j][i]=(Pos){x+mul(rr,icos(a))+j*25,-j*h/2,z+mul(rr,isin(a))};}
+ uint16_t old=tpage;tpage=escort_page;
+ static const short shade[]={160,145,100,65,58,70,105,145};
+ for(int j=0;j<2;j++)for(int i=0;i<8;i++){int k=(i+1)&7;
+  Pos a=p[j][i],b=p[j][k],c=p[j+1][i],d=p[j+1][k];
+  if(escort_far(a,b,c,2500)&&depth(d)>2500)continue;
+  int f=x<0?i:(i+4)&7;texture_shade=z<8400?shade[f]*3/4:shade[f];
+  f_texquad(a,b,c,d,(i%2)*32,128+j*32,(i%2)*32+31,159+j*32);
+ }
+ tpage=old;texture_shade=128;
+}
 static void escort_last_world(void){
  escort_glowfloor(280,7800,8000,-230,1);escort_glowfloor(500,8000,ESCORT_END,-290,1);
  if(player.z<7550||camera_eye.z>7480)escort_luminous_form();
- escort_trunk(-635,7410,1280,190);escort_trunk(640,8280,1180,175);escort_trunk(-635,8650,1120,220);
+ escort_trunk(-635,7410,1280,190);escort_final_trunk(640,8280,1180,175);escort_final_trunk(-635,8650,1120,220);
  for(int i=0;i<3;i++){int x=-250+(i-1)*60,z=8280+(i&1)*38,h=-495-(i%2)*52;
   escort_bloom(x,z,-290,h,38+(i&1)*7);}
  escort_column(300,8350,-290,180,73);escort_last_cap();

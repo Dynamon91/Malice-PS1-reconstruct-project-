@@ -1,0 +1,24 @@
+PASS only the final two trunk materials, upload and local UV/shade change; geometry, placement, gameplay, collision and far-depth rejection exact
+PASS existing actual controller route reused exactly, new header dependency present
+PASS independently reproducible 4,096 opaque RGB555 words; isolated 64×64 VRAM at (768,384)
+PASS actual independent old/new two-trunk-off source deltas
+SOURCE later C1459.5 four local final trunk crops, green-lit bark and shaded grooves, aggregate quantiles: [[8, 38, 0], [20, 80, 14], [49, 106, 53], [93, 155, 73], [116, 208, 91]] approximate local palette comparison, not exact perspective or whole-game accuracy
+PASS exe escortvioletcap-approach: local RGB quantile distance 715 -> 262
+PASS exe escortvioletcap-final-flowers: local RGB quantile distance 703 -> 270
+PASS exe escortvioletcap-near: local RGB quantile distance 769 -> 295
+PASS exe escortvioletcap-orbit-0: local RGB quantile distance 785 -> 243
+PASS exe escortvioletcap-orbit-3: local RGB quantile distance 818 -> 393
+PASS exe: 17 matched controller views, 15 changed; all 212,058 changes confined to actual two-trunk support; off backgrounds and gameplay exact; aggregate selected local palette 3790 -> 1463, 5/5 improve
+PASS exe: PASS ESCORTVIOLETCAP 600 VBlanks updates 100 max polygons 1205 overflow 0
+PASS cue escortvioletcap-approach: local RGB quantile distance 715 -> 262
+PASS cue escortvioletcap-final-flowers: local RGB quantile distance 703 -> 270
+PASS cue escortvioletcap-near: local RGB quantile distance 769 -> 295
+PASS cue escortvioletcap-orbit-0: local RGB quantile distance 785 -> 243
+PASS cue escortvioletcap-orbit-3: local RGB quantile distance 818 -> 393
+PASS cue: 17 matched controller views, 15 changed; all 212,058 changes confined to actual two-trunk support; off backgrounds and gameplay exact; aggregate selected local palette 3790 -> 1463, 5/5 improve
+PASS cue: PASS ESCORTVIOLETCAP 600 VBlanks updates 100 max polygons 1205 overflow 0
+PASS exe: full 240 controls, all 2816 camera-stress frames zero drop, packet counts identical, peak 100424 of114688 bytes, all 352 HUD masks exact
+PASS exe: additional 256 first-bloom stress updates zero drop, 32 HUD masks exact
+PASS cue: full 240 controls, all 2816 camera-stress frames zero drop, packet counts identical, peak 100424 of114688 bytes, all 352 HUD masks exact
+PASS cue: additional 256 first-bloom stress updates zero drop, 32 HUD masks exact
+PASS 409 matching full-suite non-Area13 capture files byte-identical across old/new build
