@@ -1,0 +1,72 @@
+day-health.png: 12288 native RGB555 pixels
+escort-caption.png: 12288 native RGB555 pixels
+check_alice_locks_frames PASS
+check_alice_profile_frames PASS
+check_alice_materials_frames PASS
+check_alice_head_frames PASS
+check_alice_face_frames PASS
+check_alice_clothing_frames PASS
+check_bat_frames PASS
+check_day_foliage_frames PASS
+check_day_camera_frames PASS
+check_day_health_frames PASS
+check_moon_health_frames PASS
+check_moon_final_frames PASS
+check_wing_frames PASS
+check_wing_late_frames PASS
+check_sand_frames PASS
+check_fire_frames PASS
+check_escort_frames PASS
+check_asset_rle PASS
+V087_LEGACY_GREEN_PASS
+ALL_PASS
+V062_ALL_PASS
+V063_ALL_PASS
+V064_ALL_PASS
+V065_ALL_PASS
+V066_ALL_PASS
+V067_ALL_PASS
+V068_ALL_PASS
+V068_PRESERVATION_PASS
+V069_ALL_PASS
+V070_ALL_PASS
+V071_ALL_PASS
+V072_ALL_PASS
+V073_ALL_PASS
+V074_ALL_PASS
+V074_HOLDOUT_ALL_PASS
+V075_ALL_PASS
+V076_ALL_PASS
+V077_ALL_PASS
+V078_ALL_PASS
+V079_ALL_PASS
+V080_ALL_PASS
+V081_ALL_PASS
+V082_ALL_PASS
+V083_ALL_PASS
+V084_ALL_PASS
+V085_ALL_PASS
+V086_ALL_PASS
+V087_ALL_PASS
+V088_ALL_PASS
+V089_ALL_PASS
+V090_ALL_PASS
+V091_ALL_PASS
+V092_ALL_PASS
+V093_ALL_PASS
+V094_ALL_PASS
+V095_ALL_PASS
+V096_ALL_PASS
+V097_ALL_PASS
+V098_ALL_PASS
+V099_ALL_PASS
+V100_ALL_PASS
+V101_ALL_PASS
+V102_ALL_PASS
+V103_ALL_PASS
+V104_ALL_PASS
+V105_ALL_PASS
+V106_ALL_PASS
+V107_ALL_PASS
+V108_ALL_PASS
+V109_ALL_PASS

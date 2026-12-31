@@ -1,0 +1,31 @@
+PASS only the two riddle captions and their UI draw path change; other tutorial arrays, environment, character, inputs and timing source exact
+PASS independently generated handwritten native RGB555 captions exactly reproduced
+PASS exe: 455 matched actual updates, exact 1020 VBlank transition and zero rejects; 409 same-tick diagnostic views, 290 changes limited to caption rectangle (6855228 pixels); underlying neutral images exact
+PASS exe page6: measured visible line starts [22, 88, 136], all previous lines complete before next; final widths (254, 145, 148)
+PASS exe page7: measured visible line starts [322, 396, 470], all previous lines complete before next; final widths (236, 220, 106)
+PASS exe: all 5,760 quiet band pixels match native quarter-light blending
+PASS exe: escortpacket 2816 earlier stress records and captures exact
+PASS exe: escortfirstpacket 256 earlier stress records and captures exact
+PASS exe: sandplant 256 earlier stress records and captures exact
+PASS exe: sandrock 256 earlier stress records and captures exact
+PASS exe: sandlight 256 earlier stress records and captures exact
+PASS exe: firecorridor 512 earlier stress records and captures exact
+PASS exe: fireleaf 256 earlier stress records and captures exact
+PASS exe: fireoverhead 256 earlier stress records and captures exact
+PASS exe: mooncorridor 768 earlier stress records and captures exact
+PASS exe: current human, witch, moon load and other side route images unchanged
+PASS cue: 455 matched actual updates, exact 1020 VBlank transition and zero rejects; 409 same-tick diagnostic views, 290 changes limited to caption rectangle (6855228 pixels); underlying neutral images exact
+PASS cue page6: measured visible line starts [22, 88, 136], all previous lines complete before next; final widths (254, 145, 148)
+PASS cue page7: measured visible line starts [322, 396, 470], all previous lines complete before next; final widths (236, 220, 106)
+PASS cue: all 5,760 quiet band pixels match native quarter-light blending
+PASS cue: escortpacket 2816 earlier stress records and captures exact
+PASS cue: escortfirstpacket 256 earlier stress records and captures exact
+PASS cue: sandplant 256 earlier stress records and captures exact
+PASS cue: sandrock 256 earlier stress records and captures exact
+PASS cue: sandlight 256 earlier stress records and captures exact
+PASS cue: firecorridor 512 earlier stress records and captures exact
+PASS cue: fireleaf 256 earlier stress records and captures exact
+PASS cue: fireoverhead 256 earlier stress records and captures exact
+PASS cue: mooncorridor 768 earlier stress records and captures exact
+PASS cue: current human, witch, moon load and other side route images unchanged
+PASS 444 matching unrelated full-suite frames identical; 2 intentional caption-visible changes

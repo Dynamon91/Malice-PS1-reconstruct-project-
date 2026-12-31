@@ -6,6 +6,7 @@
 #include "day_skull_mesh.h"
 #include "day_intro_hut_texture.h"
 #include "day_intro_cone_texture.h"
+#include "day_riddle_font.h"
 static unsigned day_intro_start;
 static unsigned day_page,day_page_start,day_gems,day_hit,day_slashes,day_quakes,day_mushlands,day_falls,day_enemy;
 static int day_burst,day_enemy_timer,day_cap_pulse,day_launch;
@@ -104,7 +105,7 @@ static int day_surface(int x,int z,int y){
 }
 static int day_tree_solid(int x,int z){int dx=x-DAY_TREE_X,dz=z-DAY_TREE_Z;return dx*dx+dz*dz<(DAY_TREE_R+28)*(DAY_TREE_R+28);}
 static void day_dialog_load(void){
- static const PackedTexture pages[]={PACKED_TEXTURE(day_dialog1_tex),PACKED_TEXTURE(day_dialog2_tex),PACKED_TEXTURE(day_dialog3_tex),PACKED_TEXTURE(day_dialog4_tex),PACKED_TEXTURE(day_dialog5_tex),PACKED_TEXTURE(day_dialog6_tex),PACKED_TEXTURE(day_dialog7_tex)};
+ static const PackedTexture pages[]={PACKED_TEXTURE(day_dialog1_tex),PACKED_TEXTURE(day_dialog2_tex),PACKED_TEXTURE(day_dialog3_tex),PACKED_TEXTURE(day_dialog4_tex),PACKED_TEXTURE(day_dialog5_tex),PACKED_TEXTURE(day_riddle_1_tex),PACKED_TEXTURE(day_riddle_2_tex)};
  RECT r={640,168,256,48};dialog_upload(&r,pages[day_page-1]);day_page_start=(unsigned)VSync(-1);
 }
 #include "day_combat.h"
@@ -916,8 +917,30 @@ static void day_keys_hud(void){
  int u=day_keys>=8?33:33+13*(clamp(day_keys,1,7)-1);int v=day_keys>=8?37:5;p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);setXY4(p,55,67,68,67,55,88,68,88);setUV4(p,u,v,u+12,v,u,v+20,u+12,v+20);p->tpage=day_key_page;p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);
 }
 
+/* C542--549: three lines progressively appear in a dark translucent band.
+ * Approximate native reveal rate, not recovered original script timing. */
+static void day_riddle_draw(void){
+ if(next+2*sizeof(TILE)+sizeof(DR_TPAGE)+3*sizeof(POLY_FT4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ unsigned tick=(unsigned)VSync(-1)-day_page_start;
+ int remaining=(int)tick*3,page=day_page-6;
+ for(int row=0;row<3;row++){
+  int width=day_riddle_widths[page][row],w=clamp(remaining,0,width);remaining-=width;
+  if(w<=0)continue;
+  POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);
+  int y=157+row*16,v=168+row*16;
+  setXY4(p,24,y,24+w,y,24,y+16,24+w,y+16);setUV4(p,0,v,w-1,v,0,v+15,w-1,v+15);
+  p->tpage=getTPage(2,0,640,0);p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);
+ }
+ // Two native half-background dark quads yield a quarter-light band;
+ // earlier non-riddle tutorial pages keep their existing presentation.
+ for(int i=0;i<2;i++){
+  TILE*b=(TILE*)next;setTile(b);setRGB0(b,0,0,0);setXY0(b,0,152);setWH(b,320,73);setSemiTrans(b,1);addPrim(db[active].ot,b);next+=sizeof(*b);
+ }
+ DR_TPAGE*m=(DR_TPAGE*)next;setDrawTPage(m,0,1,getTPage(0,0,0,0));addPrim(db[active].ot,m);next+=sizeof(*m);
+}
 static void day_dialog_draw(void){
  if(!day_page)return;
+ if(day_page>=6){day_riddle_draw();return;}
  if(next+sizeof(TILE)+sizeof(POLY_FT4)+2*sizeof(POLY_F4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
  int w=clamp(((int)((unsigned)VSync(-1)-day_page_start))*5,1,256);
  POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);setXY4(p,25,156,25+w,156,25,204,25+w,204);setUV4(p,0,168,w-1,168,0,215,w-1,215);p->tpage=getTPage(2,0,640,0);p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);

@@ -1,0 +1,40 @@
+MATLAS boot 33 VBlanks to trace10
+MATLAS cold title elapsed 127 route 1
+MATLAS title-selector state 4 VBlanks next 1 state 2 scene 1 root 0 0 0
+MATLAS selector-unavailable state 2 VBlanks next 1 state 3 scene 1 root 0 0 0
+MATLAS unavailable-back state 2 VBlanks next 1 state 2 scene 1 root 0 0 0
+MATLAS selector-A state 4 VBlanks next 3 state 0 scene 1 root 0 0 -115
+MATLAS A-title state 7 VBlanks next 3 state 1 scene 1 root 0 0 0
+MATLAS A-title title elapsed 126 route 1
+MATLAS title-selector2 state 4 VBlanks next 1 state 2 scene 1 root 0 0 0
+MATLAS selector-day state 11 VBlanks next 2 state 0 scene 3 root 0 0 -170
+MATLAS day-title state 6 VBlanks next 3 state 1 scene 1 root 0 0 0
+MATLAS day-title title elapsed 126 route 1
+MATLAS title-selector3 state 4 VBlanks next 1 state 2 scene 1 root 0 0 0
+MATLAS selector-cat state 3 VBlanks next 2 state 0 scene 2 root 0 0 -173
+MATLAS cat-title state 6 VBlanks next 3 state 1 scene 1 root 0 0 0
+MATLAS cat-title title elapsed 126 route 1
+MATLAS continue state 4 VBlanks next 1 state 4 scene 1 root 0 0 0
+MATLAS continue-title state 4 VBlanks next 3 state 1 scene 1 root 0 0 0
+MATLAS continue-title title elapsed 126 route 1
+MATLAS A-reentry state 6 VBlanks next 3 state 0 scene 1 root 0 0 -115
+MATLAS boot 33 VBlanks to trace10
+MATLAS cold title elapsed 127 route 1
+MATLAS title-selector state 4 VBlanks next 1 state 2 scene 1 root 0 0 0
+MATLAS selector-unavailable state 2 VBlanks next 1 state 3 scene 1 root 0 0 0
+MATLAS unavailable-back state 2 VBlanks next 1 state 2 scene 1 root 0 0 0
+MATLAS selector-A state 4 VBlanks next 3 state 0 scene 1 root 0 0 -115
+MATLAS A-title state 7 VBlanks next 3 state 1 scene 1 root 0 0 0
+MATLAS A-title title elapsed 126 route 1
+MATLAS title-selector2 state 4 VBlanks next 1 state 2 scene 1 root 0 0 0
+MATLAS selector-day state 11 VBlanks next 2 state 0 scene 3 root 0 0 -170
+MATLAS day-title state 6 VBlanks next 3 state 1 scene 1 root 0 0 0
+MATLAS day-title title elapsed 126 route 1
+MATLAS title-selector3 state 4 VBlanks next 1 state 2 scene 1 root 0 0 0
+MATLAS selector-cat state 3 VBlanks next 2 state 0 scene 2 root 0 0 -173
+MATLAS cat-title state 6 VBlanks next 3 state 1 scene 1 root 0 0 0
+MATLAS cat-title title elapsed 126 route 1
+MATLAS continue state 4 VBlanks next 1 state 4 scene 1 root 0 0 0
+MATLAS continue-title state 4 VBlanks next 3 state 1 scene 1 root 0 0 0
+MATLAS continue-title title elapsed 126 route 1
+MATLAS A-reentry state 6 VBlanks next 3 state 0 scene 1 root 0 0 -115

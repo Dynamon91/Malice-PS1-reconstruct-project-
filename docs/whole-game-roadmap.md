@@ -126,3 +126,8 @@ Independently authored source-guided architecture and indexed textures; precise 
 ### v0.109 Riddle scene tapered forms
 
 The irregular six-sided golden forms flanking the hut now use a more faithful tapered silhouette, muted olive shadows and native 32 × 64 indexed texture. Their observed screen placement is refined; exact identity and original world positions remain unknown. 409 same-tick object-only views. Further source-guided model, environment and UI work remains.
+
+
+### v0.110 Riddle dialogue UI
+
+Two dialogue pages now use independently hand-authored, irregular blue-white PS1-style letterforms, sequential line revelation and a translucent dark band. The original source typography and exact reveal timing are unknown; the visibility and timing study follows the source without copying its pixels. 409 same-tick UI views. Further source-guided model, environment and UI work remains.

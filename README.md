@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.109`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.110`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.109 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.109/malice-calibration.exe) |
-| v0.109 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.109/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.109/malice-calibration.cue) |
+| v0.110 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.110/malice-calibration.exe) |
+| v0.110 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.110/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.110/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.109/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.110/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.109 proof](verification/test-riddle-cones-v109.log) verifies 409 same-tick object-only views; 455 timed intro updates and 1,020 VBlanks remain exact. Earlier human, witch and 5,632 stress updates remain verified per format. [Regression log](verification/test-v109-regressions.log) preserves the earlier verified milestones through v0.108. [Clean build comparison](verification/verify-v109-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
+**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.110 proof](verification/test-riddle-dialog-v110.log) verifies 409 same-tick UI views; 455 timed intro updates and 1,020 VBlanks remain exact. Earlier human, witch and 5,632 stress updates remain verified per format. [Regression log](verification/test-v110-regressions.log) preserves the earlier verified milestones through v0.109. [Clean build comparison](verification/verify-v110-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
 
 Real PlayStation hardware validation is still pending.
 
@@ -47,7 +47,7 @@ Real PlayStation hardware validation is still pending.
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.109, Riddle scene tapered forms):** The irregular six-sided golden forms flanking the hut now use a more faithful tapered silhouette, muted olive shadows and native 32 × 64 indexed texture. Their observed screen placement is refined; exact identity and original world positions remain unknown. [Evidence notes](docs/riddle-cones-v109.md).
+**Latest milestone (v0.110, Riddle dialogue UI):** Two dialogue pages now use independently hand-authored, irregular blue-white PS1-style letterforms, sequential line revelation and a translucent dark band. The original source typography and exact reveal timing are unknown; the visibility and timing study follows the source without copying its pixels. [Evidence notes](docs/riddle-dialog-v110.md).
 
 **Next:** continue refining scene architecture, character designs, models and interface against surviving PS1 evidence. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 
