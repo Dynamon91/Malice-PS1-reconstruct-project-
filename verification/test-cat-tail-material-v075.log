@@ -1,0 +1,35 @@
+4096 RGB555 pixels; 2811 packed words
+PASS diagnostic source differs only by visible tail marker; identical final mesh and game code
+PASS only the tail RGB555 material and eight tip colors changed; meshes, joint poses, all physics, camera, environment, head/paws/body and game logic exact
+PASS source C447.0–447.5 red/pale selected 8157/338 (96.02%; local color ratio, not whole-game fidelity)
+PASS exe catmodel: 8 matched controller views, 8 changed, 4270 changed pixels all inside actual native tail marker, 23872 marked pixels; simulation trace exact
+PASS cue catmodel: 8 matched controller views, 8 changed, 4270 changed pixels all inside actual native tail marker, 23872 marked pixels; simulation trace exact
+PASS exe catframe: 52 matched controller views, 52 changed, 42121 changed pixels all inside actual native tail marker, 187960 marked pixels; simulation trace exact
+PASS cue catframe: 52 matched controller views, 52 changed, 42121 changed pixels all inside actual native tail marker, 187960 marked pixels; simulation trace exact
+PASS exe pondjump: 23 matched controller views, 23 changed, 13613 changed pixels all inside actual native tail marker, 81713 marked pixels; simulation trace exact
+PASS cue pondjump: 23 matched controller views, 23 changed, 13613 changed pixels all inside actual native tail marker, 81713 marked pixels; simulation trace exact
+PASS exe pondjump-side: 23 matched controller views, 23 changed, 13935 changed pixels all inside actual native tail marker, 65787 marked pixels; simulation trace exact
+PASS cue pondjump-side: 23 matched controller views, 23 changed, 13935 changed pixels all inside actual native tail marker, 65787 marked pixels; simulation trace exact
+PASS exe pondgems: 10 matched controller views, 10 changed, 6658 changed pixels all inside actual native tail marker, 37896 marked pixels; simulation trace exact
+PASS cue pondgems: 10 matched controller views, 10 changed, 6658 changed pixels all inside actual native tail marker, 37896 marked pixels; simulation trace exact
+PASS exe pondcross: 5 matched controller views, 5 changed, 892 changed pixels all inside actual native tail marker, 5505 marked pixels; simulation trace exact
+PASS cue pondcross: 5 matched controller views, 5 changed, 892 changed pixels all inside actual native tail marker, 5505 marked pixels; simulation trace exact
+PASS exe pondwalkoff: 10 matched controller views, 10 changed, 3818 changed pixels all inside actual native tail marker, 24864 marked pixels; simulation trace exact
+PASS cue pondwalkoff: 10 matched controller views, 10 changed, 3818 changed pixels all inside actual native tail marker, 24864 marked pixels; simulation trace exact
+PASS exe pondcap: 12 matched controller views, 12 changed, 7272 changed pixels all inside actual native tail marker, 39833 marked pixels; simulation trace exact
+PASS cue pondcap: 12 matched controller views, 12 changed, 7272 changed pixels all inside actual native tail marker, 39833 marked pixels; simulation trace exact
+PASS 143 independent matched poses per format (92579 changed tail pixels)
+PASS exe pondjump: selected mid-flight red/pale (np.int64(15782), np.int64(4116)) -> (np.int64(18684), np.int64(586)), red 79.31% -> 96.96%
+PASS exe pondjump: exposed ventral tail cream on water-origin flip retained (1459 -> 1201, 3421 -> 2937 pixels)
+PASS cue pondjump: selected mid-flight red/pale (np.int64(15782), np.int64(4116)) -> (np.int64(18684), np.int64(586)), red 79.31% -> 96.96%
+PASS cue pondjump: exposed ventral tail cream on water-origin flip retained (1459 -> 1201, 3421 -> 2937 pixels)
+PASS exe pondjump-side: selected mid-flight red/pale (np.int64(14788), np.int64(4593)) -> (np.int64(17748), np.int64(799)), red 76.30% -> 95.69%
+PASS exe pondjump-side: exposed ventral tail cream on water-origin flip retained (2604 -> 2100, 2749 -> 1688 pixels)
+PASS cue pondjump-side: selected mid-flight red/pale (np.int64(14788), np.int64(4593)) -> (np.int64(17748), np.int64(799)), red 76.30% -> 95.69%
+PASS cue pondjump-side: exposed ventral tail cream on water-origin flip retained (2604 -> 2100, 2749 -> 1688 pixels)
+PASS 4096 native decoded RGB555 pixels, SHA256 456882093bd9f734b92076d80b3cc25da6c72bc7c85e6d4aea7527e939693701, five detached dark bands at each of five dorsal columns
+PASS clean deterministic generator reproduces exact authored tail material
+PASS exe menu route cat entry: 819 changed pixels inside marker; state trace exact
+PASS exe: 240 controls, all benchmark thresholds unchanged, 41 non-cat day/menu views exact
+PASS cue menu route cat entry: 819 changed pixels inside marker; state trace exact
+PASS cue: 240 controls, all benchmark thresholds unchanged, 41 non-cat day/menu views exact

@@ -5,6 +5,7 @@ import numpy as np
 from PIL import Image
 p=argparse.ArgumentParser()
 p.add_argument('baseline',type=Path)
+p.add_argument('--source-current',type=Path,default=Path('src'))
 p.add_argument('--capture-root',type=Path,default=Path('build'))
 a=p.parse_args()
 bounds=[(112,164,203,240),(140,156,240,240),(140,132,244,209),
@@ -89,7 +90,7 @@ int main(void){
  for(int i=1;i<=4096;i++){putchar(p[i]&255);putchar(p[i]>>8);}
  return 0;
 }""")
- subprocess.run(['cc','-std=c99','-Wall','-O2','-I'+str(root/'src'),str(path/'tail.c'),'-o',str(path/'tail')],check=True)
+ subprocess.run(['cc','-std=c99','-Wall','-O2','-I'+str(a.source_current),str(path/'tail.c'),'-o',str(path/'tail')],check=True)
  data=subprocess.check_output([str(path/'tail')])
  assert hashlib.sha256(data).hexdigest()=='3a0ae9fc37703d692766fd648002c7a433ea09976f43b02fb060f453a5d1ccdc'
  words=np.frombuffer(data,dtype='<u2').reshape((64,64))

@@ -297,7 +297,9 @@ static void cat_draw(void){
  }
  // Closed tail tip and root. Body and tail overlap at retained root.
  Pos tip=cat_local(cat_tail_joint((Pos){0,-36,-246},cp,sp,cy,sy));
- for(int i=0;i<8;i++){int k=(i+1)&7;tri(tip,tail[0][i],tail[0][k],i<4?0xe5d6e1:0xc2a9c2);}
+ // C447.6 rounded orange-red end above a narrow pale ventral edge.
+ static const unsigned tip_color[8]={0xc94010,0xe5d6e1,0xdac6d5,0xa8320c,0x97270b,0xc13e10,0xe14a13,0xc83a0e};
+ for(int i=0;i<8;i++){int k=(i+1)&7;tri(tip,tail[0][i],tail[0][k],tip_color[i]);}
  #undef CAT_MODEL_TTRI
  cull_back=0;
  // C 375–381/460–470; J 32–39 supplementary: broad cheek mask,

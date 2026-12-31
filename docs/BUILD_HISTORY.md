@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.74
+# Malice PS1 — native reconstruction study v0.75
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/2 feline raised-pond leap animation
+## Milestone: C 6/1/2 feline brush-tail material
+
+Independent native RGB555 64×64 red/black tail with narrowed pale underside, warm orange-red closed tip and five separated dorsal stripes. Actual same-geometry native marker diagnostic confines all 92,579 changed visible pixels across 143 matched poses per format to the tail; the menu route cat entry adds 819 tail-only pixel changes. The selected side red/pale proportion moves from 76.30% to 95.69% (source 96.02%, not a whole-game accuracy score); inverted white underside remains visible. Mesh, rig, camera, physics, state and all 240 controls per format retained. See docs/cat-tail-material-c-v075.md.
+
+## Previous work: C 6/1/2 feline raised-pond leap animation
 
 A render-only origin flag and smooth native pitch/tail curve calibrate the elongated red/black cap departure in C446.9–447.9. Two actual native camera orientations, matched actor-removed diagnostics and preserved separate water-origin flips verify. All physics, textures, models, level geometry and prior controls remain unchanged; exact original animation timing remains unknown. See docs/pond-jump-c-v074.md.
 

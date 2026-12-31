@@ -8,14 +8,18 @@ from pack_texture import write_packed,pack_words
 y,x=np.mgrid[:64,:64]
 u=x*(2*np.pi/64);v=y/63
 b=np.sin(u)
-# Pale lower cheeks/underside with asymmetric tapered scarlet edges.
-border=-.22+.13*np.sin(2*np.pi*v*5+u*2)+.09*np.sin(2*np.pi*v*11-u*3)
-pale=(b>border)|(v<.075+.03*np.cos(3*u)+.015*np.sin(7*u))
+# C447.0–447.9: red/black brush dominates side and rear; C381 and C448.1 expose the pale underside.
+# Restrict cream to the ventral arc; preserve the warm irregular border.
+border=.45+.13*np.sin(2*np.pi*v*5+u*2)+.09*np.sin(2*np.pi*v*11-u*3)
+pale=(b>border)|((b>.22)&(v<.075+.03*np.cos(3*u)+.015*np.sin(7*u)))
 # Five detached tapering black bands, slanted differently around the body.
 band=np.zeros((64,64),bool)
 for j,(center,width,phase) in enumerate([(0.16,.045,.5),(.32,.058,1.8),(.49,.050,-.6),(.66,.043,2.4),(.83,.035,-1.7)]):
  mid=center+.025*np.sin(2*u+phase)+.014*np.cos(5*u-phase)
- taper=np.clip((border-b+.13)/.60,.15,1.0)
+ # Preserve the previous separated dorsal stripe widths; extend the tapered
+ # ends down the enlarged red flanks without joining neighboring bands.
+ taper=np.where(b<0,np.clip((border-.67-b+.13)/.60,.15,1.0),
+                np.clip((border-b+.13)/.95,.15,1.0))
  jagged=.009*np.sin(11*u+phase+v*93)+.006*np.cos(17*u-phase)
  band|=abs(v-mid)<width*(.35+.65*taper)+jagged
 shade=.87+.13*np.cos(u+1.4)

@@ -6,6 +6,7 @@ import numpy as np
 p=argparse.ArgumentParser()
 p.add_argument('baseline',type=Path);p.add_argument('old_jump',type=Path);p.add_argument('diagnostic',type=Path)
 p.add_argument('--capture-root',type=Path,default=Path('build'))
+p.add_argument('--source-current',type=Path,default=Path('src'))
 p.add_argument('--source-baseline',type=Path,default=Path('release/v073/verify/src'))
 p.add_argument('--source-frames',type=Path)
 a=p.parse_args()
@@ -13,11 +14,11 @@ root=Path(__file__).resolve().parents[1]
 def rgb(p,source=False):
  im=Image.open(p).convert('RGB');return np.array(im.resize((320,240),Image.Resampling.LANCZOS) if source else im).astype(np.int32)
 def files(d):return {x.name:hashlib.sha256(x.read_bytes()).hexdigest() for x in d.iterdir() if x.is_file()}
-before,after=files(a.source_baseline),files(root/'src')
+before,after=files(a.source_baseline),files(a.source_current)
 assert set(before)==set(after) and {k for k in before if before[k]!=after[k]}=={'cat_scene.h','calibration.c'}
-old=(a.source_baseline/'calibration.c').read_text();new=(root/'src/calibration.c').read_text()
+old=(a.source_baseline/'calibration.c').read_text();new=(a.source_current/'calibration.c').read_text()
 assert new==old.replace('>player.y){grounded=0;vy=0;jump_age=0;}','>player.y){cat_raised_pond_air=player.x<-4300&&player.y<0;grounded=0;vy=0;jump_age=0;}').replace('if(grounded){vy=-22;grounded=0;if(cat_mode)cat_flips++;','if(grounded){if(cat_mode)cat_raised_pond_air=player.x<-4300&&player.y<0;vy=-22;grounded=0;if(cat_mode)cat_flips++;')
-old=(a.source_baseline/'cat_scene.h').read_text();new=(root/'src/cat_scene.h').read_text()
+old=(a.source_baseline/'cat_scene.h').read_text();new=(a.source_current/'cat_scene.h').read_text()
 pitch=''' // The later C446.9–447.9 pond leap retains the elongated red/black
  // silhouette on a raised-platform leap with modest head-up/settling pitch, rather than a whole
  // revolution at mid-flight. This is a local visual pose calibration,
