@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.92
+# Malice PS1 — native reconstruction study v0.93
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/13 final violet plant
+## Milestone: C 6/1/13 final organic arch
+
+Independent 64×64 native opaque RGB555 olive bark and moss atlas with periodic organic variation and muted per-facet shading based on C1458–1461. Existing geometry, route and collision unchanged. 17 actual matched controller captures per format, 213,229 altered pixels exclusively within arch support; selected aggregate palette distance 1825→684, all six selected comparisons improve (not overall fidelity). Full 240 controls, all 3,072 stress updates and 384 sampled HUDs exact, zero rejects. See docs/escort-arch-c-v093.md.
+
+## Previous work: C 6/1/13 final violet plant
 
 Independent pale crooked stem with widened bulbous base, rounded angular violet head and tiny cyan highlights, based on C1457.5–1462. Existing placement and gameplay unchanged. 17 actual matched controller captures per format, 25,265 changed pixels entirely within plant support. Selected local violet head width/height ratio 2.50→1.53 (source crop 1.54; perspective differs). Full 240 controls, 3,072 stress updates and 384 sampled HUD masks per format; zero rejected submissions. See docs/escort-violetcap-c-v092.md.
 

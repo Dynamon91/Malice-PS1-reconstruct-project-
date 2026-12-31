@@ -6,6 +6,7 @@
 #include "escort_pillar_texture.h"
 #include "escort_root_texture.h"
 #include "escort_stone_texture.h"
+#include "escort_arch_texture.h"
 static uint16_t escort_page,escort_green_page;
 static unsigned escort_root_seen,escort_pillar_seen,escort_tiers,escort_lands,escort_walls,escort_dialog,escort_dialog_start,escort_seen,escort_active,escort_moves;
 static int escort_npc_x,escort_npc_z;
@@ -49,6 +50,7 @@ static void escort_load(void){
  RECT col={768,320,32,64};dialog_upload(&col,(PackedTexture)PACKED_TEXTURE(escort_pillar_rle));
  RECT root={800,320,96,64};dialog_upload(&root,(PackedTexture)PACKED_TEXTURE(escort_root_rle));
  RECT stone={896,320,64,64};dialog_upload(&stone,(PackedTexture)PACKED_TEXTURE(escort_stone_rle));
+ RECT arch={896,384,64,64};dialog_upload(&arch,(PackedTexture)PACKED_TEXTURE(escort_arch_rle));
  RECT g={896,256,64,64};dialog_upload(&g,(PackedTexture)PACKED_TEXTURE(escort_green_rle));escort_green_page=getTPage(2,0,896,256);
  RECT p={640,168,256,48};dialog_upload(&p,(PackedTexture)PACKED_TEXTURE(escort_dialog_rle));
  day_alice_load();day_combat_load();escort_reset();
@@ -518,7 +520,14 @@ static void escort_last_cap(void){
 static void escort_last_arch(void){
  static const short xx[]={-640,-420,-220,0,240,450,640},yy[]={50,-200,-355,-415,-365,-205,50},zz[]={8910,8900,8915,8930,8940,8945,8950};
  Pos r[7][8];for(int j=0;j<7;j++)for(int i=0;i<8;i++){int a=i*512,rad=120+(j==0||j==6?40:0);r[j][i]=(Pos){xx[j],-290+yy[j]+mul(rad,icos(a)),zz[j]+mul(rad,isin(a))};}
- for(int j=0;j<6;j++)for(int i=0;i<8;i++){int k=(i+1)&7;texture_shade=160+i*5;escort_quad(r[j][i],r[j][k],r[j+1][i],r[j+1][k],3);}
+ uint16_t old=tpage;tpage=escort_green_page;
+ for(int j=0;j<6;j++)for(int i=0;i<8;i++){int k=(i+1)&7;
+  Pos a=r[j][i],b=r[j][k],c=r[j+1][i],d=r[j+1][k];
+  if(escort_far(a,b,c,2500)&&depth(d)>2500)continue;
+  static const short shade[]={104,106,116,104,88,74,92,112};
+  texture_shade=shade[i]+(j==1||j==2?10:0);
+  f_texquad(a,b,c,d,(i%2)*32,128+(j%2)*32,(i%2)*32+31,159+(j%2)*32);}
+ tpage=old;
  texture_shade=128;
 }
 static void escort_last_world(void){

@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.92`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.93`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.92 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.92/malice-calibration.exe) |
-| v0.92 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.92/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.92/malice-calibration.cue) |
+| v0.93 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.93/malice-calibration.exe) |
+| v0.93 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.93/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.93/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.92/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.93/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.92 violet plant proof](verification/test-escort-violetcap-v092.log) verifies 17 matched controller views, the 2,816-update late camera route and 256-update early cluster route, zero rejected GPU submissions and 384 complete sampled HUDs. [Regression log](verification/test-v092-regressions.log) preserves the earlier verified milestones through v0.91. [Clean build comparison](verification/verify-v092-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
+**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.93 organic arch proof](verification/test-escort-arch-v093.log) verifies 17 matched controller views, the 2,816-update late camera route and 256-update early cluster route, zero rejected GPU submissions and 384 complete sampled HUDs. [Regression log](verification/test-v093-regressions.log) preserves the earlier verified milestones through v0.92. [Clean build comparison](verification/verify-v093-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
 
 Real PlayStation hardware validation is still pending.
 
@@ -42,14 +42,14 @@ Real PlayStation hardware validation is still pending.
 | 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight |
 | 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation |
 | 6 / 1 / 9 | Fiery interior | Partial playable native recreation |
-| 6 / 1 / 13 | Dark forest, pillars and escort | Partial playable native recreation; winged forms, pillars, threshold, root, late renderer, slate/masonry, clearing material, luminous form, magenta flowers and blue stalk and final violet plant refined; final arch and trunks next |
+| 6 / 1 / 13 | Dark forest, pillars and escort | Partial playable native recreation; winged forms, pillars, threshold, root, late renderer, slate/masonry, clearing material, luminous form, magenta flowers and blue stalk, violet plant and organic arch refined; final trunks next |
 | 6 / 1 / 15 | Eclipse and stone corridors | Partial playable native recreation |
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.92):** independently recreated the final violet plant with a widened pale base, crooked stem and rounded angular head. The selected native head width/height ratio improves from 2.50 to 1.53, compared with 1.54 in a source crop; perspective is not identical. [Evidence notes](docs/escort-violetcap-c-v092.md).
+**Latest milestone (v0.93):** independently recreated the final arch's muted olive bark and moss material, with a native 64×64 RGB555 atlas and local face shading. In six selected native views, aggregate local RGB quantile distance decreases from 1,825 to 684 compared with the source crop. Perspective and lighting differ; this is not a measure of whole-game fidelity. [Evidence notes](docs/escort-arch-c-v093.md).
 
-**Next:** refine the final arch, trunks and clearing materials. Exact original map and quest outcomes remain unknown.
+**Next:** refine the final trunks, then the sandy clearing and later areas. Exact original map and quest outcomes remain unknown.
 
 The [coverage roadmap](docs/whole-game-roadmap.md) distinguishes recreated features, remaining evidence-guided work and undocumented details. The [full build history](docs/BUILD_HISTORY.md) retains earlier detail and milestone evidence.
 

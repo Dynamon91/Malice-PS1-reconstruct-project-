@@ -1,0 +1,26 @@
+PASS only the final arch material, upload and local UV/shade change; geometry, placement, gameplay, collision and far-depth rejection exact
+PASS existing actual controller route reused exactly, new header dependency present
+PASS independently reproducible 4,096 opaque RGB555 words; isolated 64×64 VRAM at (896,384)
+PASS actual independent old/new arch-off source deltas
+SOURCE later C1459.5 four local arch crops, olive bark and moss, aggregate quantiles: [[13, 33, 0], [36, 57, 6], [71, 93, 16], [87, 113, 22], [97, 124, 28]] approximate local palette comparison, not exact perspective or whole-game accuracy
+PASS exe escortvioletcap-approach: local RGB quantile distance 295 -> 91
+PASS exe escortvioletcap-final-flowers: local RGB quantile distance 311 -> 93
+PASS exe escortvioletcap-near-close: local RGB quantile distance 295 -> 115
+PASS exe escortvioletcap-near: local RGB quantile distance 303 -> 91
+PASS exe escortvioletcap-orbit-0: local RGB quantile distance 295 -> 115
+PASS exe escortvioletcap-orbit-3: local RGB quantile distance 326 -> 179
+PASS exe: 17 matched controller views, 17 changed; all 213,229 changes confined to actual arch support; off backgrounds and gameplay exact; aggregate selected local palette 1825 -> 684, 6/6 improve
+PASS exe: PASS ESCORTVIOLETCAP 600 VBlanks updates 100 max polygons 1205 overflow 0
+PASS cue escortvioletcap-approach: local RGB quantile distance 295 -> 91
+PASS cue escortvioletcap-final-flowers: local RGB quantile distance 311 -> 93
+PASS cue escortvioletcap-near-close: local RGB quantile distance 295 -> 115
+PASS cue escortvioletcap-near: local RGB quantile distance 303 -> 91
+PASS cue escortvioletcap-orbit-0: local RGB quantile distance 295 -> 115
+PASS cue escortvioletcap-orbit-3: local RGB quantile distance 326 -> 179
+PASS cue: 17 matched controller views, 17 changed; all 213,229 changes confined to actual arch support; off backgrounds and gameplay exact; aggregate selected local palette 1825 -> 684, 6/6 improve
+PASS cue: PASS ESCORTVIOLETCAP 600 VBlanks updates 100 max polygons 1205 overflow 0
+PASS exe: full 240 controls, all 2816 camera-stress frames zero drop, packet counts identical, peak 100424 of114688 bytes, all 352 HUD masks exact
+PASS exe: additional 256 first-bloom stress updates zero drop, 32 HUD masks exact
+PASS cue: full 240 controls, all 2816 camera-stress frames zero drop, packet counts identical, peak 100424 of114688 bytes, all 352 HUD masks exact
+PASS cue: additional 256 first-bloom stress updates zero drop, 32 HUD masks exact
+PASS 409 matching full-suite non-Area13 capture files byte-identical across old/new build
