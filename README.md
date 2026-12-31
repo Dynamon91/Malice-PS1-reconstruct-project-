@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.110`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.111`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,20 +24,20 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.110 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.110/malice-calibration.exe) |
-| v0.110 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.110/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.110/malice-calibration.cue) |
+| v0.111 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.111/malice-calibration.exe) |
+| v0.111 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.111/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.111/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.110/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.111/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.110 proof](verification/test-riddle-dialog-v110.log) verifies 409 same-tick UI views; 455 timed intro updates and 1,020 VBlanks remain exact. Earlier human, witch and 5,632 stress updates remain verified per format. [Regression log](verification/test-v110-regressions.log) preserves the earlier verified milestones through v0.109. [Clean build comparison](verification/verify-v110-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
+**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.111 proof](verification/test-wing-model-v111.log) verifies 67 fixed-phase rider-only views; 200 updates per 600 VBlanks; 186 sampled moving updates, zero rejects. Earlier human, witch and 5,632 stress updates remain verified per format. [Regression log](verification/test-v111-regressions.log) preserves the earlier verified milestones through v0.110. [Clean build comparison](verification/verify-v111-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
 
-Real PlayStation hardware validation is still pending.
+Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
 ## Project status
 
 | Recorded selector | Location | Reconstruction status |
 |---|---|---|
-| 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation |
+| 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation; refined rider appendages and head |
 | 6 / 1 / 2 | Feline woods, witch, nest, lily pond | Partial playable native recreation; refined feline head, body, tail and pond; witch silhouette and hands refined |
 | 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight; revised human Alice, Bat, boots, riddle speaker and hut |
 | 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation; sculpted orange-green plant and early ochre floor/shadows and layered rocks, bark, late floor lighting and flank refined; lossless texture memory optimization |
@@ -47,7 +47,7 @@ Real PlayStation hardware validation is still pending.
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.110, Riddle dialogue UI):** Two dialogue pages now use independently hand-authored, irregular blue-white PS1-style letterforms, sequential line revelation and a translucent dark band. The original source typography and exact reveal timing are unknown; the visibility and timing study follows the source without copying its pixels. [Evidence notes](docs/riddle-dialog-v110.md).
+**Latest milestone (v0.111, Winged rider visual model):** The rear humanlike silhouette from C174–205 now has asymmetrical, articulated red/gold appendages, a shorter lower head, pale collar and a more subdued facial band. The appendages have independent low-poly geometry and native material. Exact identities and the original animation rig remain unknown. [Evidence notes](docs/wing-model-v111.md).
 
 **Next:** continue refining scene architecture, character designs, models and interface against surviving PS1 evidence. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 

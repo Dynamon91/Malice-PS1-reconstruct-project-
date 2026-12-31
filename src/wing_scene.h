@@ -97,26 +97,82 @@ static void wing_tree_draw(WingTree t){
  for(int i=0;i<5;i++){int a=i*819;Pos tip={t.x+mul(t.r+60,icos(a)),0,t.z+mul(t.r+60,isin(a))};tri(tip,r[0][i],r[1][i],0x293817);}
  for(int i=0;i<8;i++){int a=i*512;Pos top={t.x+mul(t.r*2,icos(a)),-t.h+80,t.z+mul(t.r*2,isin(a))};tri((Pos){t.x,-t.h-100,t.z},top,(Pos){t.x+mul(t.r*3,icos(a+390)),-t.h+150,t.z+mul(t.r*3,isin(a+390))},0x21461b);}
 }
+/* C174--205: broad red-gold swept appendages on the rear silhouette.
+ * Their exact identity and rig are unresolved. Keep the existing root,
+ * human face and tether/controls, and approximate visible articulation. */
+static void wing_appendage_draw(int side,int bob){
+ int f=mul(68,isin(wing_flap*150+side*430));
+ int bend=mul(27,isin(wing_flap*150+side*430-500));
+ int fold=abs_i(f)/3;
+ Pos edge[4][2]={
+  {{side*23,-167-bob,-3},{side*27,-151-bob,-19}},
+  {{side*54,-187-bob+f/3,-27},{side*48,-145-bob+f/5,-65}},
+  {{side*(104-fold/2),-179-bob+f,-54},{side*96,-146-bob+f+bend/3,-88}},
+  {{side*(151-fold),-157-bob+f+bend,-88},{side*(145-fold),-146-bob+f+bend,-105}}
+ };
+ Pos back[4][2];
+ for(int j=0;j<4;j++)for(int k=0;k<2;k++){
+  back[j][k]=edge[j][k];back[j][k].z-=j==0?4:j==3?3:12;
+ }
+ uint16_t old=tpage;int ot=texture_tint;tpage=wing_page;
+ static const short uv[]={0,17,42,63};
+ for(int j=0;j<3;j++){
+  int u=uv[j],v=uv[j+1];texture_tint=0xa2a28b;
+  f_texquad(alice_local(edge[j][0].x,edge[j][0].y,edge[j][0].z),alice_local(edge[j+1][0].x,edge[j+1][0].y,edge[j+1][0].z),alice_local(edge[j][1].x,edge[j][1].y,edge[j][1].z),alice_local(edge[j+1][1].x,edge[j+1][1].y,edge[j+1][1].z),u,64,v,127);
+  texture_tint=0x8b7864;
+  f_texquad(alice_local(back[j][0].x,back[j][0].y,back[j][0].z),alice_local(back[j+1][0].x,back[j+1][0].y,back[j+1][0].z),alice_local(back[j][1].x,back[j][1].y,back[j][1].z),alice_local(back[j+1][1].x,back[j+1][1].y,back[j+1][1].z),u,64,v,127);
+  a_quad(edge[j][0],edge[j+1][0],back[j][0],back[j+1][0],0x742318);
+  a_quad(edge[j][1],edge[j+1][1],back[j][1],back[j+1][1],0xb64014);
+ }
+ tpage=old;texture_tint=ot;
+ // Small pale binding at the head and a deeper red inner joint.
+ a_ell(side*28,-158-bob,-11,7,12,10,0xa9904c);
+}
+/* Narrower lower rear head silhouette from C178/C185. The generic
+ * day human head is left unchanged for all other playable areas. */
+static void wing_head_tex(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2,int shade){
+ uint16_t old=tpage;int os=texture_shade,ot=texture_tint;
+ tpage=alice_blink?day_alice_blinkpage:day_alice_facepage;texture_shade=shade;
+ texture_tint=day_hurt_timer&&(day_hurt_timer&4)?0xff5555:0;
+ ttri(alice_local(a.x,a.y,a.z),alice_local(b.x,b.y,b.z),alice_local(c.x,c.y,c.z),u0,192+v0,u1,192+v1,u2,192+v2);
+ tpage=old;texture_shade=os;texture_tint=ot;
+}
+static void wing_rider_head(int bob){
+ enum{N=12,R=6};const short rx[]={15,25,30,31,26,18},rz[]={15,23,27,29,25,18},ys[]={-172,-166,-156,-141,-124,-113};
+ Pos ring[R][N],top={0,-179-bob,-3},chin={0,-109-bob,8};
+ for(int j=0;j<R;j++)for(int i=0;i<N;i++){int a=i*4096/N;ring[j][i]=(Pos){mul(rx[j],icos(a)),ys[j]-bob,mul(rz[j],isin(a))+3};}
+ for(int i=0;i<N;i++){
+  int n=(i+1)%N,face=i==11||i<7,shade=70+mul(20,icos(i*4096/N-1024));
+  int u0=(i%6)*63/6,u1=(i%6+1)*63/6;
+  int f0=63-clamp((i+1)%N,0,8)*63/8,f1=63-clamp((n+1)%N,0,8)*63/8;
+  day_a_hair_tri(top,ring[0][i],ring[0][n],(u0+u1)/2,0,u0,10,u1,10,shade);
+  for(int j=0;j<R-1;j++){
+   if(j==1){
+    a_quad(ring[j][i],ring[j][n],ring[j+1][i],ring[j+1][n],tint(0x263344,190+mul(28,isin(i*4096/N))));
+   }else if(face&&j>=2){
+    int v0=(j-2)*63/3,v1=(j-1)*63/3;
+    wing_head_tex(ring[j][i],ring[j][n],ring[j+1][i],f0,v0,f1,v0,f0,v1,94);
+    wing_head_tex(ring[j][n],ring[j+1][n],ring[j+1][i],f1,v0,f1,v1,f0,v1,94);
+   }else day_a_hair_quad(ring[j][i],ring[j][n],ring[j+1][i],ring[j+1][n],u0,u1,j*63/(R-1),(j+1)*63/(R-1),shade);
+  }
+  if(face)wing_head_tex(chin,ring[R-1][n],ring[R-1][i],(f0+f1)/2,63,f1,59,f0,59,94);
+  else day_a_hair_tri(chin,ring[R-1][n],ring[R-1][i],(u0+u1)/2,63,u1,61,u0,61,shade);
+ }
+}
 static void wing_rider_draw(void){
  alice_cs=icos(alice_heading);alice_sn=isin(alice_heading);alice_blink=g_trace.frames%115>=109?64:0;
  cull_back=0;
- int bob=wing_tutorial?mul(3,isin(wing_flap*128)):0;
- day_a_head(bob);
- a_ell(0,-90,0,21,30,16,0x93af86);a_ell(0,-53,0,20,19,17,0x163a86);
+ int bob=(wing_tutorial?mul(3,isin(wing_flap*128)):0)-7;
+ wing_rider_head(bob);
+ a_ell(0,-109-bob,2,24,9,23,0xa9a277);
+ a_ell(0,-82,0,21,28,16,0x6f9566);a_ell(0,-53,0,20,19,17,0x163a86);
  for(int side=-1;side<=1;side+=2){
   a_limb((Pos){side*17,-109,0},(Pos){side*41,-88,7},7,5,0xc3b577);
   a_ell(side*44,-86,10,7,7,7,0xf6c84c);
   int k=wing_tutorial?0:mul(11,isin(wing_flap*120+side*1024));
   a_limb((Pos){side*11,-55,0},(Pos){side*20,-15,k},10,7,0x173582);
   a_ell(side*20,-11,k+5,20,11,26,0x962112);
-  // Wide red wing-like appendages observable from behind; exact articulation uncertain.
-  int f=mul(35,isin(wing_flap*150+side*150));
-  Pos u={side*23,-167,-3},a={side*64,-192-f,-32},b={side*130,-179-f*2,-70},c={side*150,-145+f,-96},d={side*54,-140,-82};
-  uint16_t old=tpage;int ot=texture_tint;tpage=wing_page;texture_tint=0x9e7052;
-  ttri(alice_local(u.x,u.y,u.z),alice_local(a.x,a.y,a.z),alice_local(d.x,d.y,d.z),0,64,30,64,0,127);
-  ttri(alice_local(a.x,a.y,a.z),alice_local(b.x,b.y,b.z),alice_local(d.x,d.y,d.z),30,64,63,64,0,127);
-  ttri(alice_local(b.x,b.y,b.z),alice_local(c.x,c.y,c.z),alice_local(d.x,d.y,d.z),63,64,63,127,0,127);
-  tpage=old;texture_tint=ot;
+  wing_appendage_draw(side,bob-14);
  }
  cull_back=0;
 }

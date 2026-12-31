@@ -553,3 +553,10 @@ The irregular six-sided golden forms flanking the hut now use a more faithful ta
 Two dialogue pages now use independently hand-authored, irregular blue-white PS1-style letterforms, sequential line revelation and a translucent dark band. The original source typography and exact reveal timing are unknown; the visibility and timing study follows the source without copying its pixels.
 
 409 matched scene ticks per format, 290 visibly altered frames and 6,855,228 changes confined to the caption region; 5,760 quiet band pixels verify the exact native quarter-darkening method. Line revelation is sequential and complete. Full suite 240 per format. See docs/riddle-dialog-v110.md.
+
+
+## Milestone v0.111: Winged rider visual model
+
+The rear humanlike silhouette from C174–205 now has asymmetrical, articulated red/gold appendages, a shorter lower head, pale collar and a more subdued facial band. The appendages have independent low-poly geometry and native material. Exact identities and the original animation rig remain unknown.
+
+67 actual fixed-phase matched views and 903,266 changes confined to the rider support. The neutral image and tether, orb and existing gameplay states are exact. Selected local palette distance 401 to 113; no overall fidelity claim. Full suite 240 per format. See docs/wing-model-v111.md.

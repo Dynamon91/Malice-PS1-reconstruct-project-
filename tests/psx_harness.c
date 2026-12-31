@@ -69,6 +69,45 @@ int main(int argc,char**argv){
 
 
 
+ if(argc>4&&!strcmp(argv[4],"wingmodel")){
+  #define WI_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  #define WI_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/wingmodel-%s.ppm",tag);shot(file);printf("WINGMODEL %s frame %u root %d %d %d page %u heading %d run %u down %u crouch %u jumps %u recover %u hits %u hp %u packetbytes %u drop %u\n",tag,t->frames,t->x,t->y,t->z,t->wingpage,t->heading,t->wingrun,t->wingdown,t->wingcrouch,t->wingjumps,t->wingrecoveries,t->winghits,t->dayhp,t->packetbytes,t->packetdrops);assert(!t->overflow&&!t->packetdrops);}while(0)
+  WI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  WI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)WI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  WI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);WI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  WI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);WI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  WI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  WI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=20;while(t->menuarea!=1&&eb--){WI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  WI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==1&&t->menusub==6&&t->menulevel==3);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==5&&!t->menustate&&t->wingpage==1&&t->dayhp==5);
+  unsigned start=t->frames,peak=0;for(int v=0;v<600;v++){retro_run();if(t->packetbytes>peak)peak=t->packetbytes;assert(!t->overflow&&!t->packetdrops);}
+  printf("WINGBENCH idle 600 VBlanks updates %u peak %u overflow %u\n",t->frames-start,peak,t->overflow);
+  assert(t->frames<1000&&t->wingpage==1&&!t->x&&!t->z);TICKS(1000-t->frames);
+  for(int j=0;j<32;j++){char tag[32];snprintf(tag,sizeof tag,"idle-%02d",j);WI_SHOT(tag);TICKS(1);}
+  for(int pg=2;pg<=6;pg++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(65);assert(t->wingpage==(unsigned)pg&&!t->x&&!t->z);char tag[32];snprintf(tag,sizeof tag,"page-%d",pg);WI_SHOT(tag);}
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(4);assert(!t->wingpage&&t->wingrun>1&&t->z>0&&t->dayhp==5);
+  WI_SHOT("run");start=t->frames;unsigned st=0;peak=0;
+  #define WI_STEP() do{TICKS(1);st++;if(t->packetbytes>peak)peak=t->packetbytes;assert(!t->overflow&&!t->packetdrops);if(!(st%8)){char tag[32];snprintf(tag,sizeof tag,"advance-%03u",st);WI_SHOT(tag);}}while(0)
+  while(t->z<490)WI_STEP();
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(2);assert(t->wingcrouch>0&&t->y==0&&!t->wingjumps);WI_SHOT("crouch");
+  for(int j=0;j<11;j++)WI_STEP();assert(t->wingjumps==1&&t->y<0);WI_SHOT("jump");
+  while(t->z<1040)WI_STEP();assert(!t->wingdown&&!t->winghits&&!t->wingmask&&t->dayhp==5&&t->y==0);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(14);keys=0;TICKS(2);assert(t->x==182);WI_SHOT("steer");
+  unsigned wl=70;while(!t->wingdown&&wl--)WI_STEP();assert(t->wingdown&&t->winghits==1&&t->dayhp==4&&(t->wingmask&2));TICKS(7);WI_SHOT("down");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(5);assert(t->wingdown&&!t->wingrecoveries);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(4);assert(!t->wingdown&&t->wingrecoveries==1&&t->dayhp==4);WI_SHOT("recover");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(14);keys=0;TICKS(2);assert(t->x==0);
+  while(t->z<3300)WI_STEP();assert(t->z==3300&&t->winglate&&t->dayhp==4&&t->wingmask==2&&!t->overflow);WI_SHOT("limit");
+  printf("WINGSTRESS %u sampled advance updates, peak %u overflow %u\n",st,peak,t->overflow);
+  printf("PASS WINGMODEL real input route and fixed-phase poses\n");retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef WI_STEP
+  #undef WI_SHOT
+  #undef WI_TAP
+ }
+
  if(argc>4&&!strcmp(argv[4],"riddlepose")){
   #define RI_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
   RI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);

@@ -131,3 +131,8 @@ The irregular six-sided golden forms flanking the hut now use a more faithful ta
 ### v0.110 Riddle dialogue UI
 
 Two dialogue pages now use independently hand-authored, irregular blue-white PS1-style letterforms, sequential line revelation and a translucent dark band. The original source typography and exact reveal timing are unknown; the visibility and timing study follows the source without copying its pixels. 409 same-tick UI views. Further source-guided model, environment and UI work remains.
+
+
+### v0.111 Winged rider visual model
+
+The rear humanlike silhouette from C174–205 now has asymmetrical, articulated red/gold appendages, a shorter lower head, pale collar and a more subdued facial band. The appendages have independent low-poly geometry and native material. Exact identities and the original animation rig remain unknown. 67 fixed-phase rider-only views. Further source-guided model, environment and UI work remains.
