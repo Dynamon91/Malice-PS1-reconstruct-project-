@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.61
+# Malice PS1 — native reconstruction study v0.62
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C/J 6/1/2 compact feline body and camera framing
+## Milestone: C 6/1/2 first woodland clearing materials
+
+Repainted independent RGB555 atlas for the first clearing: asymmetric emerald grass lighting, cool dark foreground, worn copper paving and broken green/olive fringe. First contour's paired leaf triangles lean outward without adding clumps. Six local mean RGB distances to the C293.4 sample improve, while model/HUD/collectible markers are exact across 56 matched native views. See docs/cat-clearing-c-v062.md.
+
+## Previous work: C/J 6/1/2 compact feline body and camera framing
 
 A shorter front assembly, broader cheek/head proportions, closed pale-inner ears with partitioned front faces and shorter paws bring the model closer to the observed C/J silhouette. Eight fixed-camera intermediate native orbits preserve all outside-head/body pixels. The old camera visibly clipped 31 of 52 sampled normal/zoom orbit and action frames; a cat-specific pitch and corrected zoom remove every observed edge contact while preserving all controller states. See docs/cat-body-camera-cj-v061.md.
 

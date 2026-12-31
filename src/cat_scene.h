@@ -119,10 +119,22 @@ static const short cat_edge[][2]={{-614,1328},{-471,1615},{-170,1656},{191,1656}
 static const short cat_edge2[][2]={{-470,2640},{-230,2490},{85,2450},{450,2540},{620,2820},{470,3010},{170,3100},{-140,3080},{-420,2930}};
 static const short cat_edge3[][2]={{90,3370},{300,3290},{540,3320},{700,3480},{640,3650},{390,3730},{120,3650},{-80,3510}};
 static void cat_grass_border(const short edge[][2],int count){
- for(int i=0;i<count;i++){int k=(i+1)%count,dx=edge[k][0]-edge[i][0],dz=edge[k][1]-edge[i][1],n=(abs_i(dx)+abs_i(dz))/90+1;
+ for(int i=0;i<count;i++){int k=(i+1)%count,dx=edge[k][0]-edge[i][0],dz=edge[k][1]-edge[i][1],den=abs_i(dx)+abs_i(dz),n=den/90+1;
+  int tx=0,tz=0,nx=0,nz=0;
+  if(edge==cat_edge&&den){tx=dx*15/den;tz=dz*15/den;nx=-dz*31/den;nz=dx*31/den;}
   for(int j=0;j<n;j++){int x=edge[i][0]+dx*j/n,z=edge[i][1]+dz*j/n;if(!coarse_visible(x,z,38)||abs_i(z-player.z)>1600)continue;
-   tri((Pos){x-12,0,z},(Pos){x+12,0,z+4},(Pos){x-22,-34,z-14},0x344505);
-   tri((Pos){x-7,0,z-3},(Pos){x+10,0,z+10},(Pos){x+21,-28,z+18},0x596011);
+   if(edge==cat_edge){
+    // Retain two triangles per clump, lean out of the measured stone
+    // contour with varied leaf heights and light. Later patches unchanged.
+    int variation=(i*17+j*11)&15,lean=(j&1)?1:-1;
+    unsigned dark=(i+j)%3==0?0x204510:0x19370b;
+    unsigned tip=(i+j)%4==0?0x6d7219:0x446813;
+    tri((Pos){x-tx,0,z-tz},(Pos){x+tx,0,z+tz},(Pos){x+nx+lean*tx,-21-variation,z+nz+lean*tz},dark);
+    tri((Pos){x-tx/2,0,z-tz/2},(Pos){x+tx/2+nx/4,0,z+tz/2+nz/4},(Pos){x+nx+tx,-15-variation/2,z+nz+tz},tip);
+   }else{
+    tri((Pos){x-12,0,z},(Pos){x+12,0,z+4},(Pos){x-22,-34,z-14},0x344505);
+    tri((Pos){x-7,0,z-3},(Pos){x+10,0,z+10},(Pos){x+21,-28,z+18},0x596011);
+   }
   }
  }
 }

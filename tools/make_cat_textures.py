@@ -36,6 +36,10 @@ for _ in range(5000):
  if -6<dist[y,x]<.4:
   dx=int(rng.integers(-4,5));dy=int(rng.integers(-5,5));c=float(rng.uniform(.25,1.3))
   d.line([(x,y),(x+dx,y+dy)],fill=(int(68*c),int(76*c),int(8*c)),width=1)
+# v0.62: author the revised first clearing independently; keep the
+# original RNG sequence above so all other generated textures remain the same.
+from make_cat_clearing_ground import make_clearing_ground
+im=make_clearing_ground()
 # Cat body is a striped curled magical form, not a four-legged regular cat.
 U,V=np.meshgrid(np.linspace(0,2*np.pi,64),np.linspace(0,1,64));belly=np.sin(U)
 stripe=(np.sin(V*2*np.pi*3.5 + .90*np.sin(U*4)+.60*np.cos(U*7)+.27*np.sin(V*49+U*3))>.12)

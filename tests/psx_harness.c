@@ -255,7 +255,23 @@ int main(int argc,char**argv){
   }
   retro_unload_game();retro_deinit();dlclose(h);return 0;
  }
- keys=1u<<RETRO_DEVICE_ID_JOYPAD_R2;TICKS(3);shot("build/cat-reference-angle.ppm");keys=0;TICKS(2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_R2;TICKS(3);shot("build/cat-reference-angle.ppm");
+ if(argc>4&&!strcmp(argv[4],"catground")){
+  shot("build/catground-reference.ppm");
+  printf("CATGROUND reference frame %u yaw %d root %d %d %d heading %d polys %u mask %x\n",t->frames,t->yaw,t->x,t->y,t->z,t->heading,t->polys,t->catmask);
+  keys=0;TICKS(6);shot("build/catground-normal.ppm");
+  printf("CATGROUND normal frame %u yaw %d root %d %d %d heading %d polys %u mask %x\n",t->frames,t->yaw,t->x,t->y,t->z,t->heading,t->polys,t->catmask);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(62);keys=0;TICKS(3);
+  assert(t->z>450&&t->z<575&&t->y==0&&!t->overflow);
+  shot("build/catground-approach.ppm");
+  printf("CATGROUND approach frame %u yaw %d root %d %d %d heading %d polys %u mask %x\n",t->frames,t->yaw,t->x,t->y,t->z,t->heading,t->polys,t->catmask);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(32);keys=0;TICKS(3);
+  assert(t->yaw>=1024&&t->yaw<=1088&&t->heading==0&&!t->overflow);
+  shot("build/catground-orbit.ppm");
+  printf("CATGROUND orbit frame %u yaw %d root %d %d %d heading %d polys %u mask %x\n",t->frames,t->yaw,t->x,t->y,t->z,t->heading,t->polys,t->catmask);
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
+ keys=0;TICKS(2);
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(3);keys=0;TICKS(6);assert(t->catflips==1&&t->y<0);shot("build/cat-flip.ppm");TICKS(30);assert(t->y==0);
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(5);keys=0;TICKS(3);shot("build/cat-side.ppm");
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);

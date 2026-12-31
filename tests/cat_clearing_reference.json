@@ -1,0 +1,188 @@
+{
+  "reference": "C293.4, normalized 640x480 to 320x240 box downsample; source private, numeric local sample only",
+  "zones": [
+    {
+      "name": "left-lit",
+      "source_box": [
+        91,
+        101,
+        135,
+        125
+      ],
+      "native_box": [
+        108,
+        116,
+        152,
+        140
+      ],
+      "source_samples": 1056,
+      "mean_rgb": [
+        0.3059,
+        39.7917,
+        11.3759
+      ],
+      "mean_all_rgb": [
+        0.3059,
+        39.7917,
+        11.3759
+      ]
+    },
+    {
+      "name": "below-lit",
+      "source_box": [
+        150,
+        107,
+        208,
+        128
+      ],
+      "native_box": [
+        166,
+        121,
+        224,
+        142
+      ],
+      "source_samples": 1213,
+      "mean_rgb": [
+        0.925,
+        51.8928,
+        12.7692
+      ],
+      "mean_all_rgb": [
+        1.1076,
+        51.9828,
+        12.7808
+      ]
+    },
+    {
+      "name": "right-lit",
+      "source_box": [
+        232,
+        100,
+        277,
+        127
+      ],
+      "native_box": [
+        247,
+        113,
+        292,
+        140
+      ],
+      "source_samples": 1215,
+      "mean_rgb": [
+        0.4115,
+        53.986,
+        13.1984
+      ],
+      "mean_all_rgb": [
+        0.4115,
+        53.986,
+        13.1984
+      ]
+    },
+    {
+      "name": "left-foreground",
+      "source_box": [
+        45,
+        172,
+        111,
+        225
+      ],
+      "native_box": [
+        50,
+        172,
+        115,
+        225
+      ],
+      "source_samples": 1414,
+      "mean_rgb": [
+        0.0919,
+        13.6648,
+        7.6004
+      ],
+      "mean_all_rgb": [
+        0.0852,
+        12.3745,
+        9.0555
+      ]
+    },
+    {
+      "name": "right-foreground",
+      "source_box": [
+        215,
+        175,
+        280,
+        225
+      ],
+      "native_box": [
+        226,
+        175,
+        291,
+        225
+      ],
+      "source_samples": 2474,
+      "mean_rgb": [
+        0.0962,
+        13.9762,
+        7.3513
+      ],
+      "mean_all_rgb": [
+        0.0902,
+        13.4797,
+        7.9077
+      ]
+    },
+    {
+      "name": "stone",
+      "source_box": [
+        120,
+        73,
+        230,
+        92
+      ],
+      "native_box": [
+        137,
+        78,
+        247,
+        101
+      ],
+      "source_samples": 1029,
+      "mean_rgb": [
+        45.5092,
+        27.9504,
+        5.0039
+      ],
+      "mean_all_rgb": [
+        28.3837,
+        30.0144,
+        6.0531
+      ]
+    }
+  ],
+  "v061_atlas_sha256": {
+    "cat_water_tex": "284128b9857d7b83e8d40e0a66cbc95ebea341b9d37267a88c96f00f69b015f6",
+    "cat_lily_tex": "25516f02a3ea158a09cc8467f4fa8d2911526f6e5f15475ae641f22ff31f0abc",
+    "cat_ground_tex": "bb13d9c33d97db6e3e29e959cc01e135b42d190dcaf3fd107d8287f463f15c30",
+    "cat_body_tex": "753a2136a1e115067c4ef68c3137843f0f00f524dcaef2bea76447e43af0e610",
+    "cat_face_tex": "82e432c66a727855045afe251903873c33e4beed278c38708c20b70b9818e8d6",
+    "cat_ground2_tex": "9c450adfec39c65e28d25f6bb320eeeaa8c031921f9c54a5d06d632633811974",
+    "cat_nest_tex": "d5dfe53cf7c4358f37a3aa84297c7d8af88dc047e82f27d3009196e443b2554c",
+    "cat_caption_tex": "cc5a5273f93a822d8af988f315e0ecdff6a3b18183aa322712b6751e2be7a0e7",
+    "cat_flagstone_tex": "1ffd5cfcbc00042bf501d8bcb9dcdc102238f7ed0c007aedd69004c7f13a8b33",
+    "cat_house_grass_tex": "80e5573555093d608999f84e673fa4ee8667b23acd1f8549d8187d4346edb5c2",
+    "cat_house_wall_tex": "a8f9fe8de36b3bbaf18575a127d2ed133ed10992d40377d953f670ed4880c725",
+    "cat_house_roof_tex": "31b8c54f166084d17e2433ae80c810a46df9b83928d405b75cf0bc06fd2cb11e",
+    "cat_witch_dialog0_tex": "84be776241c269d362909b3df702deb30d4967cbef8c621f85142459df3f5ca3",
+    "cat_witch_dialog1_tex": "3b6947c8e39e59c41c22121ac3d598f19912577bb2210a5ae99c527d7cc7e189",
+    "cat_witch_dialog2_tex": "463085ff9d45ab5a75bd2766a5441b78655e4b8fc04e4162cd97d96b7f5f68f8",
+    "cat_witch_dialog3_tex": "3b48ba06e68f0c0cc2c5ce094c85eaf5b817d0a6be7318ecf66761231a1fb04f",
+    "cat_witch_dialog4_tex": "88810b7154b8b92a1c418dc5d198eab8c2e37eabaaaadb802618bd39ea4731d1",
+    "cat_witch_dialog5_tex": "b292b89f8af8695d65b78b26653001116b4cb4ec2fb3840162260c25964a8460",
+    "cat_witch_dialog6_tex": "a32a5363382606b73f9ecdaa073dd2efd5047b40750770b16fa96147276d955d",
+    "cat_witch_dialog7_tex": "8cb596fedcc3317bde681fe94f33942f6fb01c515379db036c76dcebc562c839",
+    "cat_witch_dialog8_tex": "4ff28af4e1eab15ac5004d6e2c7a6cd43c3ff990ef3daf168c627fbe2c7156b6",
+    "cat_witch_dialog9_tex": "2f8b7c72ca14795e6b2d0e2f63c241fe95927f7199024161e5c33294a76078b7",
+    "cat_witch_dialog10_tex": "a9f4bc2cd93245cc718a0b18eba6619b15244f190edb3bd2540fa03249398209",
+    "cat_witch_dialog11_tex": "5d8d6ef0e9abe1cc9041633960d8e84980d5eb238ace09d974b1ccf98775dac9"
+  },
+  "v062_ground_sha256": "f8b375b4090c0f19f71bc4f531759d94c7a4637ccbcc849bfd69f26cf9592057"
+}

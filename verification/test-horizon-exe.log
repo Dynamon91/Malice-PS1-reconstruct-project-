@@ -119,4 +119,4 @@ FERNS orbit union=1f max=142 far=0
 HAZE orbit 79 shore views, 49 open views, max 3 forms, max polygons 507
 PASS C horizon 128 orbit increments, 1 full wraps, 2 page crossings, 54 split-page views; position/gems/collision preserved
 PASS C horizon settles at original yaw 512, offset 8, pages 1 after wrap
-Lightrec RAM usage: IR 283 KiB, CODE 1356 KiB, MIPS 267 KiB, TOTAL 4612 KiB, avg. IPI 5.075049
+Lightrec RAM usage: IR 284 KiB, CODE 1364 KiB, MIPS 268 KiB, TOTAL 4623 KiB, avg. IPI 5.077367

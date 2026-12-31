@@ -1,0 +1,23 @@
+PASS exe: four matched controller poses, roots, headings, yaw, simulation frames and gems; <=20 packet variation
+PASS cue: four matched controller poses, roots, headings, yaw, simulation frames and gems; <=20 packet variation
+PASS reference: 49318 changed background pixels; 2799 actor/HUD/gem marker pixels exact; EXE=CUE
+PASS normal: 69878 changed background pixels; 3509 actor/HUD/gem marker pixels exact; EXE=CUE
+PASS approach: 65066 changed background pixels; 4079 actor/HUD/gem marker pixels exact; EXE=CUE
+PASS orbit: 68657 changed background pixels; 3505 actor/HUD/gem marker pixels exact; EXE=CUE
+PASS R2 comparison: upper 14400 pixels exact
+PASS left-lit: source [ 0.3 39.8 11.4], native [ 0.  26.3  4. ] -> [ 0.  41.4 12.2]; RGB mean distance 15.34 -> 1.85
+PASS below-lit: source [ 0.9 51.9 12.8], native [ 0.  29.8  4.1] -> [ 0.  51.9 12.7]; RGB mean distance 23.76 -> 0.93
+PASS right-lit: source [ 0.4 54.  13.2], native [ 0. 29.  4.] -> [ 0.  55.3 13.1]; RGB mean distance 26.68 -> 1.36
+INFO left-foreground green-only subset (not representative of teal shadows): 5.50 -> 7.68
+PASS left-foreground full tile: source [ 0.1 12.4  9.1], native [ 0.  11.2  1.9] -> [ 0.  11.3 12. ]; RGB mean distance 7.21 -> 3.15
+INFO right-foreground green-only subset (not representative of teal shadows): 4.54 -> 7.67
+PASS right-foreground full tile: source [ 0.1 13.5  7.9], native [ 0.  12.8  2.7] -> [ 0.  13.1 11.9]; RGB mean distance 5.30 -> 4.04
+PASS stone: source [45.5 28.   5. ], native [50.  24.2  3.1] -> [45.7 28.1  3.1]; RGB mean distance 6.16 -> 1.89
+PASS whole stone sample including cracks: 17.93 -> 10.66
+PASS six local mean-color distances summed 84.44->13.22; not a global game similarity score
+PASS 52 matched camera/action views plus four local poses: 200558 colored actor/HUD/gem marker pixels preserved
+PASS exe: entire cat re-entry frame exact at matching idle phase; A scene unaffected
+PASS cue: entire cat re-entry frame exact at matching idle phase; A scene unaffected
+PASS first ground atlas only changed; remaining 23 RGB555 arrays exact
+PASS exe: v0.61 route update-rate benchmarks unchanged, zero overflow
+PASS cue: v0.61 route update-rate benchmarks unchanged, zero overflow
