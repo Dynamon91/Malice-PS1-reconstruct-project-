@@ -13,13 +13,15 @@ def counts(view,box):
     y,x=np.where(mask)
     return int(pale.sum()),int(cyan.sum()),int(blue.sum()),int(np.ptp(x)+1),int(np.ptp(y)+1)
 p,c,b,w,h=counts('front',(138,149,181,183))
-assert p>200 and c>80 and b>420 and w>=38,(p,c,b,w,h)
+# v0.45: close PS1 stills establish blue toes and a pale sole, rather
+# than the older large pale toe panel. Require the corrected colors.
+assert 45<p<160 and c>60 and b>700 and w>=38,(p,c,b,w,h)
 print(f'PASS footwear front: pale={p}, cyan={c}, blue={b}; span={w}x{h}')
 p,c,b,w,h=counts('side',(134,148,170,184))
-assert p>120 and c>25 and b>400 and h>=30,(p,c,b,w,h)
+assert p>60 and c>65 and b>500 and h>=30,(p,c,b,w,h)
 print(f'PASS footwear side: pale={p}, cyan={c}, blue={b}; span={w}x{h}')
 p,c,b,w,h=counts('rear',(134,146,181,177))
-assert p>65 and b>500 and w>=38,(p,c,b,w,h)
+assert p>65 and c>65 and b>500 and w>=38,(p,c,b,w,h)
 print(f'PASS footwear rear: pale={p}, blue={b}; span={w}x{h}')
 p,c,b,w,h=counts('front',(145,116,173,136))
 assert p>145 and b>150,(p,c,b,w,h)

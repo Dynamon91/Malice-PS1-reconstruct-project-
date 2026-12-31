@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.44
+# Malice PS1 — native reconstruction study v0.45
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C normal-form Alice cranial mesh and textured hair
+## Milestone: C normal-form clothing and boot materials
+
+Independent 64x64 RGB555 cloth/boot atlas with mapped blue folds and pale fabric, blue toes, cyan upper rim and pale sole, based on C footage and user-10/11 close PS1 stills. Native 45-degree front/rear three-quarter comparisons, expanded pale short sleeves, 240 controller checks per format and 27 model checks; geometry, materials and lighting still require further fidelity work. See docs/alice-materials-c-v045.md.
+
+## Previous work: C normal-form Alice cranial mesh and textured hair
 
 Eight-ring twelve-sided cranial mesh, integrated curved blue headband, eight-vertex swept lock cross sections and independent opaque 64x64 RGB555 strand atlas. Face, clothing, Bat, gameplay unchanged. 239 controller checks per format; four new hair/head checks and 19 prior model checks. Visual fidelity remains the priority and the model is not a final match. See docs/alice-head-c-v044.md.
 

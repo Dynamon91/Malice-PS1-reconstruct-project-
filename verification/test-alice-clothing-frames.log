@@ -1,4 +1,4 @@
-PASS footwear front: pale=296, cyan=147, blue=516; span=41x31
-PASS footwear side: pale=179, cyan=49, blue=523; span=28x33
-PASS footwear rear: pale=100, blue=684; span=40x25
-PASS pale shirt and blue bib: pale=148, blue=231
+PASS footwear front: pale=88, cyan=88, blue=833; span=41x32
+PASS footwear side: pale=96, cyan=115, blue=608; span=30x33
+PASS footwear rear: pale=98, blue=618; span=40x25
+PASS pale shirt and blue bib: pale=181, blue=216

@@ -4,16 +4,18 @@
  */
 #include "day_alice_textures.h"
 #include "day_alice_hair_texture.h"
-static uint16_t day_alice_facepage,day_alice_blinkpage,day_bat_woodpage,day_bat_metalpage,day_alice_hairpage;
+#include "day_alice_clothing_texture.h"
+static uint16_t day_alice_facepage,day_alice_blinkpage,day_bat_woodpage,day_bat_metalpage,day_alice_hairpage,day_alice_clothingpage;
 static void day_alice_load(void){
- RECT f={832,448,64,64},b={896,448,64,64},w={640,448,64,64},m={704,448,64,64},h={960,448,64,64};
+ RECT f={832,448,64,64},b={896,448,64,64},w={640,448,64,64},m={704,448,64,64},h={960,448,64,64},c={960,320,64,64};
  DrawSync(0);LoadImage(&f,(const uint32_t*)day_alice_face);DrawSync(0);
  LoadImage(&b,(const uint32_t*)day_alice_blink);DrawSync(0);
  LoadImage(&w,(const uint32_t*)day_bat_wood);DrawSync(0);
  LoadImage(&m,(const uint32_t*)day_bat_metal);DrawSync(0);
  LoadImage(&h,(const uint32_t*)day_alice_hair);DrawSync(0);
+ LoadImage(&c,(const uint32_t*)day_alice_clothing);DrawSync(0);
  day_alice_facepage=getTPage(2,0,832,256);day_alice_blinkpage=getTPage(2,0,896,256);
- day_bat_woodpage=getTPage(2,0,640,256);day_bat_metalpage=getTPage(2,0,704,256);day_alice_hairpage=getTPage(2,0,960,256);
+ day_bat_woodpage=getTPage(2,0,640,256);day_bat_metalpage=getTPage(2,0,704,256);day_alice_hairpage=getTPage(2,0,960,256);day_alice_clothingpage=getTPage(2,0,960,256);
 }
 static void day_a_face_tri(Pos a,Pos b,Pos c,int bob){
  uint16_t saved=tpage;int old=texture_tint;tpage=alice_blink?day_alice_blinkpage:day_alice_facepage;if(day_hurt_timer&&(day_hurt_timer&4))texture_tint=0xff5555;
@@ -145,6 +147,51 @@ static void day_a_bat(Pos grip,int angle,int drop){
  for(int k=0;k<N;k++)a_tri(start,r[0][k],r[0][(k+1)%N],0x8f6030);
  cull_back=old;
 }
+// Cloth and boot materials use the same local coordinates and joints as
+// the previous sculpt. Atlas coordinates are clamped to each tile.
+static void day_a_cloth_tri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2,int shade){
+ uint16_t saved=tpage;int os=texture_shade,ot=texture_tint;
+ tpage=day_alice_clothingpage;texture_shade=shade;
+ texture_tint=day_hurt_timer&&(day_hurt_timer&4)?0xff5555:0;
+ ttri(alice_local(a.x,a.y,a.z),alice_local(b.x,b.y,b.z),alice_local(c.x,c.y,c.z),u0,64+v0,u1,64+v1,u2,64+v2);
+ tpage=saved;texture_shade=os;texture_tint=ot;
+}
+static void day_a_cloth_quad(Pos a,Pos b,Pos c,Pos d,int u0,int u1,int v0,int v1,int shade){
+ day_a_cloth_tri(a,b,c,u0,v0,u1,v0,u0,v1,shade);
+ day_a_cloth_tri(b,d,c,u1,v0,u1,v1,u0,v1,shade);
+}
+static void day_a_cloth_limb(Pos p,Pos q,int r0,int r1){
+ enum {N=6};Pos a[N],b[N];
+ for(int i=0;i<N;i++){
+  int ang=i*4096/N;
+  a[i]=(Pos){p.x+mul(r0,icos(ang)),p.y,p.z+mul(r0,isin(ang))};
+  b[i]=(Pos){q.x+mul(r1,icos(ang)),q.y,q.z+mul(r1,isin(ang))};
+ }
+ for(int i=0;i<N;i++){
+  int k=(i+1)%N,shade=112+mul(22,icos(i*683-1024));
+  int u0=(i%3)*31/3,u1=(i%3+1)*31/3;
+  day_a_cloth_quad(a[i],a[k],b[i],b[k],u0,u1,0,31,shade);
+  day_a_cloth_tri(p,a[k],a[i],(u0+u1)/2,15,u1,0,u0,0,shade);
+  day_a_cloth_tri(q,b[i],b[k],(u0+u1)/2,15,u0,31,u1,31,shade);
+ }
+}
+// Pale short sleeve with a flared lower edge, rather than a tiny
+// untextured sphere. The shoulder/arm joint positions are unchanged.
+static void day_a_sleeve(Pos shoulder){
+ enum {N=8,R=3};
+ const int rr[R]={9,13,11},yy[R]={-8,0,10};
+ Pos r[R][N],top={shoulder.x,shoulder.y-15,shoulder.z},end={shoulder.x,shoulder.y+13,shoulder.z};
+ for(int j=0;j<R;j++)for(int k=0;k<N;k++){
+  int ang=k*512;
+  r[j][k]=(Pos){shoulder.x+mul(rr[j],icos(ang)),shoulder.y+yy[j],shoulder.z+mul(rr[j],isin(ang))};
+ }
+ for(int k=0;k<N;k++){
+  int n=(k+1)%N,shade=118+mul(12,isin(k*512)),u0=32+(k%4)*31/4,u1=32+(k%4+1)*31/4;
+  day_a_cloth_tri(top,r[0][k],r[0][n],(u0+u1)/2,0,u0,7,u1,7,shade);
+  for(int j=0;j<R-1;j++)day_a_cloth_quad(r[j][k],r[j][n],r[j+1][k],r[j+1][n],u0,u1,7+j*10,17+j*10,shade);
+  day_a_cloth_tri(end,r[R-1][n],r[R-1][k],(u0+u1)/2,31,u1,27,u0,27,shade);
+ }
+}
 // C 730/715 clothing silhouette: tailored overall bib over pale short
 // upper shirt; original seam layout is unresolved, so keep details simple.
 static void day_a_overalls(int bob){
@@ -157,24 +204,25 @@ static void day_a_overalls(int bob){
   ring[j][k]=(Pos){mul(rx[j],icos(ang)),y[j]-bob,mul(rz[j],isin(ang))};
  }
  for(int j=0;j<R-1;j++)for(int k=0;k<N;k++){
-  int n=(k+1)%N, light=215+mul(37,isin(k*512+256));
-  unsigned col=j==0?0xf0e3c5:j==1?0x1f43c0:j==2?0x153eb5:0x1734a8;
-  a_quad(ring[j][k],ring[j][n],ring[j+1][k],ring[j+1][n],tint(col,light));
+  int n=(k+1)%N,shade=116+mul(15,isin(k*512+256));
+  int u0=(k%4)*31/4,u1=(k%4+1)*31/4,origin=j==0?32:0;
+  int v0=j==0?0:(j-1)*31/3,v1=j==0?31:j*31/3;
+  day_a_cloth_quad(ring[j][k],ring[j][n],ring[j+1][k],ring[j+1][n],origin+u0,origin+u1,v0,v1,shade);
  }
  // Simple front bib and two blue straps. Slightly forward of the base mesh.
- a_quad((Pos){12,-106-bob,12},(Pos){-12,-106-bob,12},(Pos){12,-89-bob,14},(Pos){-12,-89-bob,14},0x2151d0);
+ day_a_cloth_quad((Pos){12,-106-bob,12},(Pos){-12,-106-bob,12},(Pos){12,-89-bob,14},(Pos){-12,-89-bob,14},2,29,1,25,132);
  for(int side=-1;side<=1;side+=2){
   int left=side>0?5:12,right=side>0?12:5;
-  a_quad((Pos){side*right,-115-bob,9},(Pos){side*left,-115-bob,10},(Pos){side*right,-106-bob,13},(Pos){side*left,-106-bob,14},0x214ec8);
+  day_a_cloth_quad((Pos){side*right,-115-bob,9},(Pos){side*left,-115-bob,10},(Pos){side*right,-106-bob,13},(Pos){side*left,-106-bob,14},8,22,0,16,130);
  }
 }
-// Compact chunky C shoe: flat cream sole, deep blue body, cyan toe band
-// and pale toe panel. Eight-point plan, layered bevel; no texture footprint.
+// Compact chunky C shoe: pale sole, deep blue toe/body and cyan
+// ankle rim, corroborated by the closer user-10/11 stills.
 static void day_a_shoe(Pos ankle){
  enum {N=8,R=5};
- const int xx[N]={-12,12,17,17,11,-11,-17,-17};
- const int zz[N]={-13,-13,-5,28,37,37,28,-5};
- const int yy[R]={10,6,0,-8,-14};
+ const int xx[N]={-12,12,17,17,10,-10,-17,-17};
+ const int zz[N]={-13,-13,-5,30,40,40,30,-5};
+ const int yy[R]={10,5,0,-8,-14};
  const int sx[R]={100,100,100,93,65},sz[R]={100,100,98,90,54};
  Pos r[R][N];
  for(int j=0;j<R;j++)for(int k=0;k<N;k++){
@@ -182,13 +230,15 @@ static void day_a_shoe(Pos ankle){
  }
  for(int j=0;j<R-1;j++)for(int k=0;k<N;k++){
   int n=(k+1)%N,front=k>=3&&k<=5;
-  unsigned col=j==0?0xe8e5c7:j==1?0x173da9:j==2?(front?0x38cfe8:0x1b50c6):(front?0xd9e8d1:0x1644c5);
-  a_quad(r[j+1][k],r[j+1][n],r[j][k],r[j][n],tint(col,221+mul(32,icos(k*512-1024))));
+  int tile=j==0?0:j<=2?1:(front?1:2);
+  int u0=tile*16,u1=u0+15,shade=119+mul(13,icos(k*512-1024));
+  day_a_cloth_quad(r[j+1][k],r[j+1][n],r[j][k],r[j][n],u0,u1,32,63,shade);
  }
  Pos top={ankle.x,ankle.y-14,ankle.z+11},bottom={ankle.x,ankle.y+10,ankle.z+11};
  for(int k=0;k<N;k++){
   int n=(k+1)%N;
-  a_tri(top,r[R-1][k],r[R-1][n],k>=3&&k<=5?0x49d5e7:0x2353d0);
+  int origin=k>=3&&k<=5?16:32;
+  day_a_cloth_tri(top,r[R-1][k],r[R-1][n],origin+7,47,origin,32,origin+15,32,132);
   a_tri(bottom,r[0][n],r[0][k],0xd4d8c2);
  }
 }
@@ -208,12 +258,12 @@ static void day_a_body(int walk,int bob,int hair){
   Pos elbow={side*26,-85-bob,-w/2},wrist={side*28,-69-bob,5-w};
   if(side>0&&!sand_mode&&!fire_mode){elbow=(Pos){30,-96-bob,0};wrist=grip;}
   if(day_riding==1){elbow.y=-145;elbow.z=15;wrist.y=-198;wrist.z=15;if(side>0)wrist=grip;}
-  a_ell(shoulder.x,shoulder.y,shoulder.z,10,13,10,0xeee3cc);
+  day_a_sleeve(shoulder);
   a_limb(elbow,wrist,6,5,0xebaa72);a_limb(shoulder,elbow,7,6,0xe2a36d);
   a_ell(wrist.x,wrist.y,wrist.z,8,8,8,0xffd392);
   Pos hip={side*10,-57-bob,0},knee={side*(stance-3),-30-bob,w},ankle={side*stance,-11,w*2};
   if(day_riding==1){knee.y=-40;knee.z=24;ankle.z=48;}
-  a_limb(hip,knee,12,9,0x152ca9);a_limb(knee,ankle,9,10,0x1d44c3);
+  day_a_cloth_limb(hip,knee,12,9);day_a_cloth_limb(knee,ankle,9,10);
   // Broad deep-blue footwear, cyan toe stripe, thick off-white sole.
   day_a_shoe(ankle);
   a_limb((Pos){ankle.x,ankle.y-13,ankle.z},(Pos){ankle.x,ankle.y-6,ankle.z},10,12,0xf0e9ce);

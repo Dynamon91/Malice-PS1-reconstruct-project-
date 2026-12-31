@@ -1,0 +1,4 @@
+PASS native clothing atlas: 4096 opaque RGB555 texels, 80 colors, SHA256 454f75c59b73df04446a0dee89d2b85c534a5393840b3f05b056f6fee225abb5
+PASS corrected boot layout: sole pale=42, blue toe=252, cyan center y=12.5
+PASS mapped blue fabric and pale shirt: 52 blue colors, 181 pale pixels
+PASS three-quarter materials: blue=1167, cyan=99, pale=288, 88 blue colors

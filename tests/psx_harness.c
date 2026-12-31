@@ -514,7 +514,9 @@ int main(int argc,char**argv){
  for(int pg=1;pg<=3;pg++){TICKS(45);keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(2);}
  int mx=t->x,mz=t->z;keys=1u<<RETRO_DEVICE_ID_JOYPAD_SELECT;TICKS(1);keys=0;TICKS(2);
  assert(t->zoom&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-rear.ppm");printf("PASS C revised rear silhouette and Bat in normal zoom\n");
- keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(32);keys=0;TICKS(2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(2);
+ assert(t->yaw==512&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-rear-quarter.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(2);
  assert(t->yaw==1024&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-side.ppm");printf("PASS C side orbit preserves pose and gameplay state\n");
  // Cover one full idle hair sway cycle; retain the normal orbit state.
  for(int i=0;i<28;i++){
@@ -523,8 +525,10 @@ int main(int argc,char**argv){
  }
  printf("PASS C full idle side sway cycle preserves camera and gameplay state\n");
 
- keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(32);keys=0;TICKS(2);
- assert(t->yaw==2048&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-front.ppm");printf("PASS C face UV under front orbit\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(2);
+ assert(t->yaw==1536&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-front-quarter.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(2);
+ assert(t->yaw==2048&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-front.ppm");printf("PASS C face UV under front orbit\n");printf("PASS C rear and front three-quarter views at 45-degree orbit intervals\n");
  // g_trace.frames increments after drawing; capture both existing expression
  // phases by ordinary idle updates, away from phase boundaries.
  int gotopen=0,gotblink=0;
