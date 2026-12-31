@@ -1,0 +1,9 @@
+PASS renderer correction only: 96 ->112 KiB per packet buffer, 12-byte completed-frame counters, conservative wholly-distant (>2500 camera depth) Area13 quad/triangle culling only at z>=4750; near mesh, gameplay, actors, textures and other sources exact
+PASS harness only extends trace tail and adds optional controller stress; normal 240 test route exact
+PASS exe: 22 actual full camera orbits (2816 sampled simulation frames), 401,613 rejected submissions across 431 frames ->0. Completed-frame packet high-water 98,304 (saturated) ->94,572 of114,688; 20,116 bytes measured margin. Controller position, yaw, health, zoom and frame sequence exact.
+PASS exe: all 352 sampled native screenshots preserve the 615 known HUD pixels exactly, versus 297/352 before (55 absent entirely); EXE/CUE captures identical.
+PASS cue: 22 actual full camera orbits (2816 sampled simulation frames), 401,613 rejected submissions across 431 frames ->0. Completed-frame packet high-water 98,304 (saturated) ->94,572 of114,688; 20,116 bytes measured margin. Controller position, yaw, health, zoom and frame sequence exact.
+PASS cue: all 352 sampled native screenshots preserve the 615 known HUD pixels exactly, versus 297/352 before (55 absent entirely); EXE/CUE captures identical.
+PASS exe: 240 controls and prior budgets retained
+PASS cue: 240 controls and prior budgets retained
+PASS 409 matching full-suite non-Area13 capture files byte-identical across old/new build

@@ -39,7 +39,7 @@ static void poll(void){}
 static int16_t input(unsigned port,unsigned device,unsigned index,unsigned id){if(port||device!=RETRO_DEVICE_JOYPAD||index)return 0;if(id==RETRO_DEVICE_ID_JOYPAD_MASK)return keys;return !!(keys&(1u<<id));}
 static void shot(const char*path){FILE*f=fopen(path,"wb");assert(f&&W&&H);fprintf(f,"P6\n%u %u\n255\n",W,H);fwrite(rgb,1,W*H*3,f);fclose(f);}
 #define LOAD(name,ret,args) ret (*name)args=dlsym(h,#name);assert(name)
-typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower,dayexitseen,dayexitentered,dayexitland,dayhp,daydamage,dayinvuln,dayfoehp,dayfoehits,dayfoestate,dayfoephase,moonphase,moontick,moonzone,moonreached,moonwalls,moonlands,moonorbstate,moonorbhits,moonflash,moongold,moongoldflash,moonside,moonplatformmask,moonplatformlands,moonvoidreturns,moonlater,moonfinal,moongemmask,moongemflash,moonpurple,moonpurplejumps,moonsweep,moonend,moonendtick,wingpage,wingpages,wingrun,winghits,wingdown,wingcrouch,wingjumps,wingrecoveries,wingfinish,wingmask,winglate,winggems,winggemflash,wingheart,wingtunnel,wingtunnelexit,wingendtick,sandmask,sandflash,sandramp,sandrocks,sandplant,sandwalls,sandlands,sandlate,sandlamp,sandpale,sandshelf,sandlatelands,sandfeet,firemask,fireflash,firering,fireroom,fireshelf,firelands,firewalls,firedamage,firelate,firelatedamage,firepuff,firezeromoves,firezerojumps,fireleaf,firelateshelf,firelatering,firerecover,firereturnring,fireportal,fireportaltick,firereturns,firereturnhit,firebranch,escortroot,escortpillar,escorttiers,escortlands,escortwalls,escortdialog,escortseen,escortactive,escortmoves,escortnpcx,escortnpcz,escortlate,escortvoids,escortgold,escortgoldflash,escortfoestage,escortfoecontacts,escortfoehits,escortfoeflash,escortfoex,escortfoez,escortflowers,escortstone,escortinner,escortgreen,escortstem,escortlower,escortupper,escortnewlands,escortleafseen,escortlastlower,escortlastupper,escortlaststem,escortreturn,escortreturntick;int camx,camy,camz,camangle,camblocked,modelhair,modelblink;uint32_t dayclip,daylandclip,dayclipemit,dayscreenclip,dayhorizon,dayhorizonpackets,waterfadehash[4],waterfadestrips,islandsidehash,islandsupport,hazelevel,hazecutoff,hazecolumns,hazetiles,columnhash,flyhash,flypolys,flywings;int flyphase,flytip,flyspan,flygrip;uint32_t fernmask,fernpolys,farislets;} Trace;
+typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower,dayexitseen,dayexitentered,dayexitland,dayhp,daydamage,dayinvuln,dayfoehp,dayfoehits,dayfoestate,dayfoephase,moonphase,moontick,moonzone,moonreached,moonwalls,moonlands,moonorbstate,moonorbhits,moonflash,moongold,moongoldflash,moonside,moonplatformmask,moonplatformlands,moonvoidreturns,moonlater,moonfinal,moongemmask,moongemflash,moonpurple,moonpurplejumps,moonsweep,moonend,moonendtick,wingpage,wingpages,wingrun,winghits,wingdown,wingcrouch,wingjumps,wingrecoveries,wingfinish,wingmask,winglate,winggems,winggemflash,wingheart,wingtunnel,wingtunnelexit,wingendtick,sandmask,sandflash,sandramp,sandrocks,sandplant,sandwalls,sandlands,sandlate,sandlamp,sandpale,sandshelf,sandlatelands,sandfeet,firemask,fireflash,firering,fireroom,fireshelf,firelands,firewalls,firedamage,firelate,firelatedamage,firepuff,firezeromoves,firezerojumps,fireleaf,firelateshelf,firelatering,firerecover,firereturnring,fireportal,fireportaltick,firereturns,firereturnhit,firebranch,escortroot,escortpillar,escorttiers,escortlands,escortwalls,escortdialog,escortseen,escortactive,escortmoves,escortnpcx,escortnpcz,escortlate,escortvoids,escortgold,escortgoldflash,escortfoestage,escortfoecontacts,escortfoehits,escortfoeflash,escortfoex,escortfoez,escortflowers,escortstone,escortinner,escortgreen,escortstem,escortlower,escortupper,escortnewlands,escortleafseen,escortlastlower,escortlastupper,escortlaststem,escortreturn,escortreturntick;int camx,camy,camz,camangle,camblocked,modelhair,modelblink;uint32_t dayclip,daylandclip,dayclipemit,dayscreenclip,dayhorizon,dayhorizonpackets,waterfadehash[4],waterfadestrips,islandsidehash,islandsupport,hazelevel,hazecutoff,hazecolumns,hazetiles,columnhash,flyhash,flypolys,flywings;int flyphase,flytip,flyspan,flygrip;uint32_t fernmask,fernpolys,farislets,packetbytes,packetpolys,packetdrops;} Trace;
 static int angdiff(int a,int b){return abs(((a-b+2048)&4095)-2048);}
 static double camera_clearance2(const Trace*t,int nominal){
  double x=t->x+490.0,z=t->z-570.0,dx=t->camx-t->x,dz=t->camz-t->z;
@@ -287,6 +287,90 @@ int main(int argc,char**argv){
   printf("PASS ESCORTROOT 600 VBlanks updates %u max polygons %u overflow %u\n",t->frames-ef,maxpoly,t->overflow);
   retro_unload_game();retro_deinit();dlclose(h);return 0;
   #undef ER_SHOT
+  #undef EA_TAP
+ }
+
+ if(argc>4&&!strcmp(argv[4],"escortpacket")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  unsigned da,na,aa,ds,cap;assert(argc>5&&sscanf(argv[5],"%x,%x,%x,%x,%u",&da,&na,&aa,&ds,&cap)==5);
+  da&=0x1fffff;na&=0x1fffff;aa&=0x1fffff;assert(ds%2==0&&ds/2>cap);
+  #define PACKUSED() (t->packetbytes)
+  #define EP_ORBIT(label) do{unsigned of=t->overflow,max=0,peak=0;int x=t->x,y=t->y,z=t->z;unsigned first=t->frames;for(int j=1;j<=128;j++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;unsigned before=t->overflow;TICKS(1);unsigned used=PACKUSED();if(used>max)max=used;if(t->packetpolys>peak)peak=t->packetpolys;printf("PACKET %s %d frame %u yaw %d bytes %u polys %u drop %u\n",label,j,t->frames,t->yaw,used,t->packetpolys,t->packetdrops);if(j%8==0){char file[96];snprintf(file,sizeof file,"build/escortpacket-%s-%03d.ppm",label,j);shot(file);}}keys=0;TICKS(2);assert(t->x==x&&t->y==y&&t->z==z&&t->yaw==0&&t->dayhp==4&&t->escortactive);printf("PACKETSUMMARY %s root %d %d %d zoom %u hp %u frames %u bytes %u polys %u drop %u cap %u\n",label,x,y,z,t->zoom,t->dayhp,t->frames-first,max,peak,t->overflow-of,cap);}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=20;while(t->menuarea!=13&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==13&&t->menusub==6&&t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==8&&!t->menustate&&t->dayhp==5&&t->z==0);printf("PASS C selector 6/1/13 opens distinct dark foliage area\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert(t->z==450&&t->escortroot&&t->dayhp==5);printf("PASS C traversable curved turquoise root\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(50);keys=0;TICKS(3);assert(t->z==810&&t->escortpillar&&t->escortwalls&&t->y==0);printf("PASS C carved pillar approached, raised step collision\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=960&&t->z<=990&&t->y==-50&&t->escorttiers==1);printf("PASS C first local blue stone tier jump\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(30);keys=0;TICKS(2);assert(t->z==1040);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=1190&&t->y==-100&&t->escorttiers==3);printf("PASS C second local blue stone tier jump\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(25);keys=0;TICKS(2);assert(t->z==1260);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=1410&&t->y==-150&&t->escorttiers==7);printf("PASS C third local blue stone tier jump\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(10);keys=0;TICKS(2);assert(t->z==1440);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=1600&&t->y==-185&&t->escorttiers==15&&t->escortlands==4);printf("PASS C upper mossy ledge reached by normal input\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(30);keys=0;TICKS(3);assert(t->z==1650&&t->escortdialog&&t->escortseen&&!t->escortactive&&t->dayhp==5);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(65);keys=0;TICKS(2);assert(t->escortdialog&&!t->x&&t->z==1650);printf("PASS C observed escort caption, input frozen during reading\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(4);assert(!t->escortdialog&&t->escortactive&&t->escortmoves);printf("PASS C local request acceptance releases normal movement\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(36);keys=0;TICKS(3);assert(t->z==2010&&t->escortmoves>15&&t->escortnpcz>1650&&t->dayhp==5);printf("PASS C pale winged form flutters near Alice during movement\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(65);keys=0;TICKS(3);assert(t->z==2300&&t->escortactive&&t->dayhp==5&&!t->overflow);printf("PASS C ledge brink prevents grounded movement into gap\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(6);keys=0;TICKS(55);assert(t->z==2300&&t->escortvoids==1&&t->dayhp==5);printf("PASS C provisional recovery from gap keeps health and escort state\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(22);keys=0;TICKS(18);assert(t->z==2520&&t->y==-185&&t->escortlate&&t->escortactive);printf("PASS C local gap jump reaches blue-wall clearing\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(14);keys=0;TICKS(3);assert(t->z==2660&&(t->escortgold&1)&&t->escortgoldflash&&t->dayhp==5);printf("PASS C gold contact near blue wall, no invented reward\n");
+ unsigned ew=100;while(!t->escortfoecontacts&&ew--)TICKS(1);assert(t->escortfoecontacts==1&&t->dayhp==5&&t->escortfoestage==2);printf("PASS C first bright winged encounter and red reaction, HUD stays 5/5\n");
+ TICKS(48);assert(t->escortfoestage==3&&t->dayhp==5&&t->escortfoecontacts==1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(49);keys=0;TICKS(2);assert(t->z==3150&&t->escortfoestage==4&&t->dayhp==5);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(15);keys=0;TICKS(2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_Y;TICKS(1);keys=0;TICKS(4);assert(t->escortfoehits>=1);printf("PASS C provisional close Bat reaction on bright faceted form\n");
+ ew=110;while(t->escortfoecontacts<2&&ew--)TICKS(1);assert(t->escortfoecontacts==2&&t->dayhp==4&&t->daydamage==1);TICKS(4);assert(t->dayhp==4);printf("PASS C second encounter produces observed 5/5 to 4/5 change\n");
+ TICKS(55);assert(t->dayhp==4&&t->escortfoecontacts==2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(10);keys=0;TICKS(2);assert(t->x==250);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(9);keys=0;TICKS(2);assert(t->z==3240&&(t->escortgold&2));printf("PASS C second local gold contact, 4/5 retained\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(37);keys=0;TICKS(2);assert(t->x==-120);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(68);keys=0;TICKS(2);assert(t->z==3920&&t->escortflowers&&(t->escortgold&4)&&t->dayhp==4);printf("PASS C pink faceted blooms reached beyond dark foliage\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(60);keys=0;TICKS(2);assert(t->z==4300&&t->y==-185);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>4400&&t->y==-215&&t->escortstone&&t->dayhp==4);printf("PASS C raised stone threshold reached, no inferred nest delivery\n");
+
+
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(90);keys=0;TICKS(3);assert(t->z==5040&&t->escortinner&&t->dayhp==4&&t->y==-215);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(12);keys=0;TICKS(2);assert(t->x==0);
+  EP_ORBIT("interior-center");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);EP_ORBIT("interior-center-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(22);keys=0;TICKS(2);assert(t->x==220);EP_ORBIT("interior-right");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);EP_ORBIT("interior-right-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(44);keys=0;TICKS(2);assert(t->x==-220);EP_ORBIT("interior-left");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);EP_ORBIT("interior-left-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(10);keys=0;TICKS(2);assert(t->x==-120);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=5200&&t->y==-260&&t->escortnewlands==1);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==5270);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=5440&&t->y==-290&&t->escortgreen&&t->escortnewlands==2&&t->dayhp==4);
+  EP_ORBIT("green-entry");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);EP_ORBIT("green-entry-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(30);keys=0;TICKS(2);assert(t->x==180);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(6);keys=0;TICKS(2);assert(t->z>=5500&&(t->escortgold&8));
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert(t->escortstem&&t->z>=5950&&t->dayhp==4);
+  EP_ORBIT("green-stem");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);EP_ORBIT("green-stem-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(40);keys=0;TICKS(2);assert(t->z==6040&&t->y==-290);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(10);keys=0;TICKS(35);assert(t->z==6140&&t->y==-220&&t->escortlower&&t->dayhp==4);
+  EP_ORBIT("lower");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);EP_ORBIT("lower-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==6210);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=6350&&t->y==-290&&t->escortupper&&t->dayhp==4);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(85);keys=0;TICKS(3);assert(t->z==7220&&t->escortleafseen&&t->dayhp==4&&t->escortactive);EP_ORBIT("leaf");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);EP_ORBIT("leaf-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(60);keys=0;TICKS(2);assert(t->z==7790&&t->y==-290);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(12);keys=0;TICKS(35);assert(t->z==7910&&t->y==-230&&t->escortlastlower&&t->dayhp==4);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==7990);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=8140&&t->y==-290&&t->escortlastupper&&t->dayhp==4);EP_ORBIT("last-flowers");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);EP_ORBIT("last-flowers-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(70);keys=0;TICKS(2);assert(t->z>=8840&&t->escortlaststem&&t->dayhp==4);EP_ORBIT("last-stem");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);EP_ORBIT("last-stem-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(31);keys=0;TICKS(2);assert(t->x==490);EP_ORBIT("last-right-edge");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);EP_ORBIT("last-right-edge-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(98);keys=0;TICKS(2);assert(t->x==-490);EP_ORBIT("last-left-edge");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);EP_ORBIT("last-left-edge-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  printf("PACKETTOTAL overflow %u cap %u\n",t->overflow,cap);
+  if(cap>96*1024)assert(!t->overflow);
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef EP_ORBIT
+  #undef PACKUSED
   #undef EA_TAP
  }
 

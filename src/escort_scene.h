@@ -130,7 +130,10 @@ static void escort_step(unsigned keys,unsigned pressed){
   if(dx||dz){escort_npc_x+=dx;escort_npc_z+=dz;escort_moves++;}
  }
 }
-static void escort_quad(Pos a,Pos b,Pos c,Pos d,int mat){f_texquad(a,b,c,d,mat*32,0,mat*32+31,63);}
+/* Local dark corridor draw distance; avoid submitting wholly distant
+ * geometry when the free camera looks back across the complete map. */
+static int escort_far(Pos a,Pos b,Pos c,int limit){return player.z>=4750&&depth(a)>limit&&depth(b)>limit&&depth(c)>limit;}
+static void escort_quad(Pos a,Pos b,Pos c,Pos d,int mat){if(escort_far(a,b,c,2500)&&depth(d)>2500)return;f_texquad(a,b,c,d,mat*32,0,mat*32+31,63);}
 static void escort_floor(int x0,int x1,int z0,int z1,int h,int mat,int side){
  ground_pass=1;
  for(int z=z0;z<z1;z+=120){int zz=clamp(z+120,z0,z1);
@@ -320,6 +323,7 @@ static unsigned escort_glow(int x,int z){
  return (clamp(50+q*3/4,0,255)<<16)|(clamp(65+q,0,255)<<8)|clamp(45+q/2,0,255);
 }
 static void escort_glowtri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2){
+ if(escort_far(a,b,c,2500))return;
  if(depth(a)<104||depth(b)<104||depth(c)<104){texture_tint=escort_glow((a.x+b.x+c.x)/3,(a.z+b.z+c.z)/3);ttri(a,b,c,u0,v0,u1,v1,u2,v2);texture_tint=0;return;}
  short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
  if(next+sizeof(POLY_GT3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}

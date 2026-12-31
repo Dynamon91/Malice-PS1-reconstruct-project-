@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.85
+# Malice PS1 — native reconstruction study v0.86
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/13 curved root and moss material
+## Milestone: C 6/1/13 rendering packet starvation correction
+
+Reproduced prior late-camera packet starvation on actual emulator routes. Larger bounded arena alone failed; conservative wholly distant environmental culling plus 112 KiB buffers now removes all 401,613 rejected submissions across 22 full camera orbits / 2816 updates per format, restoring all 352 sampled 4/5 HUDs. Actual high-water 94,572 of114,688, no collision/route changes. Full 240 controls per format. See docs/escort-packet-v086.md.
+
+## Previous work: C 6/1/13 curved root and moss material
 
 Independent opaque native 96×64 RGB555 bark scales, irregular moss fringe and cap; separate VRAM upload and local UVs preserve all other materials and geometry. Actual 16 paired controller views isolate 421,943 changes exclusively to root support. Local teal color quantile distance 3415→886, brighter close reference 2111→968 aggregate, visible moss 1156→784. Active-root benchmark 120/600 unchanged, 240 controls per format. See docs/escort-root-c-v085.md.
 
