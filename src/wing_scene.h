@@ -211,9 +211,9 @@ static void wing_appendage_draw(int side,int bob){
   rise=clamp(-player.y*256/140,0,256);
   Pos up[4][2]={
    {{side*23,-167-bob,-3},{side*27,-151-bob,-19}},
-   {{side*39,-225-bob+f/10,-8},{side*20,-218-bob+f/10,-27}},
-   {{side*57,-272-bob+f/8,-23},{side*23,-265-bob+f/8,-46}},
-   {{side*49,-335-bob+f/12,-52},{side*43,-324-bob+f/12,-58}}
+   {{side*86,-207-bob+f/10,-12},{side*18,-204-bob+f/10,-32}},
+   {{side*70,-251-bob+f/8,-24},{side*33,-245-bob+f/8,-44}},
+   {{side*51,-295-bob+f/12,-49},{side*46,-286-bob+f/12,-55}}
   };
   for(int j=1;j<4;j++)for(int k=0;k<2;k++){
    edge[j][k].x+=(up[j][k].x-edge[j][k].x)*rise/256;
