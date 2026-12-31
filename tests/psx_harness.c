@@ -260,6 +260,36 @@ int main(int argc,char**argv){
   #undef EA_TAP
  }
 
+ if(argc>4&&!strcmp(argv[4],"escortroot")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  #define ER_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/escortroot-%s.ppm",tag);shot(file);printf("ESCORTROOT %s frame %u root %d %d %d yaw %d heading %d zoom %u lands %u walls %u hp %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->escortlands,t->escortwalls,t->dayhp,t->overflow,t->polys);}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=20;while(t->menuarea!=13&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==13&&t->menusub==6&&t->menulevel==3);
+
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==8&&!t->menustate&&t->z==0);ER_SHOT("entry");
+  for(int i=1;i<=5;i++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(9);keys=0;TICKS(2);char tag[24];snprintf(tag,sizeof tag,"approach-%d",i);ER_SHOT(tag);}
+  assert(t->z==450&&t->escortroot&&t->dayhp==5);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);ER_SHOT("close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  for(int i=0;i<8;i++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(2);char tag[24];snprintf(tag,sizeof tag,"orbit-%d",i);ER_SHOT(tag);}
+  assert(t->yaw==0&&t->z==450);
+  unsigned af=t->frames,archmax=0;for(int v=0;v<600;v++){retro_run();if(t->polys>archmax)archmax=t->polys;}
+  printf("PASS ESCORTROOT ARCH 600 VBlanks updates %u max polygons %u overflow %u\n",t->frames-af,archmax,t->overflow);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(36);keys=0;TICKS(3);assert(t->z==810&&t->escortpillar&&t->dayhp==5&&!t->overflow);ER_SHOT("pillar");
+  unsigned ef=t->frames,maxpoly=0;for(int v=0;v<600;v++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
+  printf("PASS ESCORTROOT 600 VBlanks updates %u max polygons %u overflow %u\n",t->frames-ef,maxpoly,t->overflow);
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef ER_SHOT
+  #undef EA_TAP
+ }
+
  if(argc>4&&!strcmp(argv[4],"menuatlas")){
   // Real input to state submission, plus the next completed frame to
   // account for double buffering. Both counts are measured in VBlanks.

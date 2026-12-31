@@ -4,6 +4,7 @@
 #include "escort_textures.h"
 #include "escort_green_textures.h"
 #include "escort_pillar_texture.h"
+#include "escort_root_texture.h"
 static uint16_t escort_page,escort_green_page;
 static unsigned escort_root_seen,escort_pillar_seen,escort_tiers,escort_lands,escort_walls,escort_dialog,escort_dialog_start,escort_seen,escort_active,escort_moves;
 static int escort_npc_x,escort_npc_z;
@@ -45,6 +46,7 @@ static void escort_reset(void){
 static void escort_load(void){
  RECT r={768,256,128,64};dialog_upload(&r,(PackedTexture)PACKED_TEXTURE(escort_atlas_rle));escort_page=getTPage(2,0,768,256);
  RECT col={768,320,32,64};dialog_upload(&col,(PackedTexture)PACKED_TEXTURE(escort_pillar_rle));
+ RECT root={800,320,96,64};dialog_upload(&root,(PackedTexture)PACKED_TEXTURE(escort_root_rle));
  RECT g={896,256,64,64};dialog_upload(&g,(PackedTexture)PACKED_TEXTURE(escort_green_rle));escort_green_page=getTPage(2,0,896,256);
  RECT p={640,168,256,48};dialog_upload(&p,(PackedTexture)PACKED_TEXTURE(escort_dialog_rle));
  day_alice_load();day_combat_load();escort_reset();
@@ -152,7 +154,7 @@ static void escort_root(void){
  // Broad curved turquoise trunk arches over route, moss on upper visible edge.
  static const short xx[]={-650,-460,-235,0,235,460,650},yy[]={50,-200,-355,-415,-365,-205,50},zz[]={350,380,405,420,430,440,460};
  Pos r[7][10];for(int j=0;j<7;j++)for(int i=0;i<10;i++){int a=i*4096/10,rad=120+(j==0||j==6?40:0);r[j][i]=(Pos){xx[j],yy[j]+mul(rad,icos(a)),zz[j]+mul(rad,isin(a))};}
- for(int j=0;j<6;j++)for(int i=0;i<10;i++){int k=(i+1)%10;texture_shade=95+i*5;escort_quad(r[j][i],r[j][k],r[j+1][i],r[j+1][k],i>=3&&i<=6?3:1);}
+ for(int j=0;j<6;j++)for(int i=0;i<10;i++){int k=(i+1)%10;texture_shade=95+i*5;int u0=i==2?64:i==7?95:(i>=3&&i<=6?96:32),u1=i==7?64:u0+31;f_texquad(r[j][i],r[j][k],r[j+1][i],r[j+1][k],u0,j&1?127:64,u1,j&1?64:127);}
  texture_shade=128;
 }
 static void escort_column(int x,int z,int base,int height,int r){

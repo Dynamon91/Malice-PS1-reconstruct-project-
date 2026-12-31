@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.84
+# Malice PS1 — native reconstruction study v0.85
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/13 threshold occlusion correction
+## Milestone: C 6/1/13 curved root and moss material
+
+Independent opaque native 96×64 RGB555 bark scales, irregular moss fringe and cap; separate VRAM upload and local UVs preserve all other materials and geometry. Actual 16 paired controller views isolate 421,943 changes exclusively to root support. Local teal color quantile distance 3415→886, brighter close reference 2111→968 aggregate, visible moss 1156→784. Active-root benchmark 120/600 unchanged, 240 controls per format. See docs/escort-root-c-v085.md.
+
+## Previous work: C 6/1/13 threshold occlusion correction
 
 Reproduced prior side-route occlusion in v0.82/v0.83, where tall decorative threshold pillars conceal Alice at valid controller roots. Low carved blue ribs outside the traversable ledge reflect C1396–1399 and leave collision/gameplay exact. Independent native threshold/Alice-off proof across 11 views preserves 54,198 of 54,210 reference-visible Alice pixels versus 40,491 before (local visibility only, twelve pixels remain). Full 240 controls per format. See docs/escort-threshold-c-v084.md.
 

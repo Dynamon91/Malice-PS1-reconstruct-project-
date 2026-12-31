@@ -1,0 +1,31 @@
+PASS only isolated opening root atlas upload and UV changes; geometry, all other textures, actors, paths, collision and distinct threshold exact
+PASS explicit new atlas dependency retained in Makefile
+PASS independently reproducible 6,144 opaque RGB555 words; no transparent holes; isolated 96×64 VRAM at (800,320), no overlap with pillar rectangle
+PASS optional controller capture only; former 240 route statements exact
+PASS independent old/new actual root-off diagnostic source deltas
+SOURCE C1308/1311 teal matte bark, irregular fringe; brighter close C1313 and bright upper moss C1324; local comparison only
+PASS exe approach-2: local teal error 477 -> 137, brighter close reference 303 -> 97, moss 164 -> 92
+PASS exe approach-5: local teal error 477 -> 137, brighter close reference 303 -> 97, moss 164 -> 100
+PASS exe close: local teal error 558 -> 161, brighter close reference 384 -> 83, moss 0 -> 0
+PASS exe entry: local teal error 477 -> 137, brighter close reference 303 -> 97, moss 164 -> 92
+PASS exe orbit-0: local teal error 469 -> 121, brighter close reference 295 -> 103, moss 164 -> 100
+PASS exe orbit-3: local teal error 231 -> 38, brighter close reference 101 -> 202, moss 172 -> 150
+PASS exe orbit-4: local teal error 257 -> 34, brighter close reference 127 -> 186, moss 164 -> 150
+PASS exe orbit-6: local teal error 469 -> 121, brighter close reference 295 -> 103, moss 164 -> 100
+PASS exe: 16 matched controller views, 15 changed, pillar after arch pixel-identical; 421,943 changed pixels within actual root support, root-off backgrounds exact; gameplay exact, five views add one packet
+PASS exe: local teal palette error 3415 -> 886; brighter close reference 2111 -> 968 (six improve, two dark orbits worsen); visible moss 1156 -> 784. Not whole-game accuracy.
+PASS exe: arch active 120/600 VBlank updates max1671, later 150/600 max1488; zero overflow exact
+PASS cue approach-2: local teal error 477 -> 137, brighter close reference 303 -> 97, moss 164 -> 92
+PASS cue approach-5: local teal error 477 -> 137, brighter close reference 303 -> 97, moss 164 -> 100
+PASS cue close: local teal error 558 -> 161, brighter close reference 384 -> 83, moss 0 -> 0
+PASS cue entry: local teal error 477 -> 137, brighter close reference 303 -> 97, moss 164 -> 92
+PASS cue orbit-0: local teal error 469 -> 121, brighter close reference 295 -> 103, moss 164 -> 100
+PASS cue orbit-3: local teal error 231 -> 38, brighter close reference 101 -> 202, moss 172 -> 150
+PASS cue orbit-4: local teal error 257 -> 34, brighter close reference 127 -> 186, moss 164 -> 150
+PASS cue orbit-6: local teal error 469 -> 121, brighter close reference 295 -> 103, moss 164 -> 100
+PASS cue: 16 matched controller views, 15 changed, pillar after arch pixel-identical; 421,943 changed pixels within actual root support, root-off backgrounds exact; gameplay exact, five views add one packet
+PASS cue: local teal palette error 3415 -> 886; brighter close reference 2111 -> 968 (six improve, two dark orbits worsen); visible moss 1156 -> 784. Not whole-game accuracy.
+PASS cue: arch active 120/600 VBlank updates max1671, later 150/600 max1488; zero overflow exact
+PASS exe: 240 controls and prior budgets retained
+PASS cue: 240 controls and prior budgets retained
+PASS 409 matching full-suite non-Area13 capture files byte-identical across old/new build

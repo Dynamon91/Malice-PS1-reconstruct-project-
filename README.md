@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.84`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.85`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.84 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.84/malice-calibration.exe) |
-| v0.84 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.84/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.84/malice-calibration.cue) |
+| v0.85 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.85/malice-calibration.exe) |
+| v0.85 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.85/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.85/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.84/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.85/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.84 threshold proof](verification/test-escort-threshold-v084.log) covers 11 matched controller views, independent threshold/Alice-off diagnostic isolation, and preserved native progress and health. [Regression log](verification/test-v084-regressions.log) preserves the earlier verified milestones through v0.83. [Clean build comparison](verification/verify-v084-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
+**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.85 root proof](verification/test-escort-root-v085.log) covers 16 matched controller views, independent root-on/off isolation, and preserved native rendering budgets. [Regression log](verification/test-v085-regressions.log) preserves the earlier verified milestones through v0.84. [Clean build comparison](verification/verify-v085-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
 
 Real PlayStation hardware validation is still pending.
 
@@ -42,14 +42,14 @@ Real PlayStation hardware validation is still pending.
 | 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight |
 | 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation |
 | 6 / 1 / 9 | Fiery interior | Partial playable native recreation |
-| 6 / 1 / 13 | Dark forest, pillars and escort | Partial playable native recreation; winged forms, blue pillars and threshold visibility refined; root and clearings next |
+| 6 / 1 / 13 | Dark forest, pillars and escort | Partial playable native recreation; winged forms, pillars, threshold visibility and root material refined; late rendering and clearings next |
 | 6 / 1 / 15 | Eclipse and stone corridors | Partial playable native recreation |
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.84):** corrected the reproducible side-threshold visual occlusion by replacing only two tall decorative columns with low carved blue borders outside the walkable ledge. Across 11 actual views, diagnostic reference-visible Alice pixels preserved increased 40,491→54,198 of 54,210. State, collision and route are unchanged. [Evidence notes](docs/escort-threshold-c-v084.md).
+**Latest milestone (v0.85):** separate opaque teal bark scales, irregular moss fringe and a moss cap for the curved opening root. All 421,943 changes across 16 matched controller views are isolated to the root; local teal color distance improves 3415→886 and native budgets are unchanged. [Evidence notes](docs/escort-root-c-v085.md).
 
-**Next:** refine the curved teal root, irregular moss and local clearings against later PS1 evidence. The exact original map and quest outcomes remain unknown.
+**Next:** correct packet starvation reproduced by new late corridor camera stress tests, then refine local slate panels and masonry. Exact original map and quest outcomes remain unknown.
 
 The [coverage roadmap](docs/whole-game-roadmap.md) distinguishes recreated features, remaining evidence-guided work and undocumented details. The [full build history](docs/BUILD_HISTORY.md) retains earlier detail and milestone evidence.
 
