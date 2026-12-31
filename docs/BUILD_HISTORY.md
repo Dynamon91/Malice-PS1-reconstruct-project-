@@ -491,3 +491,7 @@ original level, sequence order, character mesh, or timings claimed recovered.
 ### v0.97 — ochre floor and shadow study
 
 Independently refined early Area 6/1/7 ground from C835–850 reference. Warm ochre tile, irregular vertex-light shadows near rocks/roots; five local palette comparisons improve (aggregate 1632→784), 23 paired native views. Geometry, movement, collision, other atlas words and prior rendering remain unchanged. 240 controller checks per format, 3328 stress updates with zero rejected submissions, 400 sampled HUD masks. [Evidence notes](docs/sand-ground-c-v097.md).
+
+### v0.98 — layered early and mossy late rocks
+
+Independently authored native irregular rock rings and dedicated 96×64 indexed RGB555 slate/pale/moss atlas based on C842–850 and C876–905. Exact collision height and footprint retained. 33 paired views per format, 32 changed only on actual rock support. An experimental 120→100 update regression on the former plant route was corrected by conservative visibility and outward face culling; final 120/600 VBlanks restored. 240 controller checks, 3584 stress updates and 424 sampled HUD masks. [Evidence notes](docs/sand-rock-c-v098.md).

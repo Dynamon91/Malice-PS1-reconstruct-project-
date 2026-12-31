@@ -76,3 +76,7 @@ Swept red locks rebuilt as seven tangent-oriented eight-point rings; higher angu
 ### v0.97 early sandy-area ground
 
 Recreated local ochre material and interpolated irregular shadows under the dark flank, rocks and roots using C835–850 as visual evidence. Collision and geometry unchanged; further rock/trunk/later lighting work remains. Seven documented selector studies remain partial.
+
+### v0.98 sandy-area rocks
+
+Local layered pale stone and darker moss rock tops refined from later PS1 C842–905; exact current collision footprint and height preserved. 33 paired controller views and stress proof. Trunks, later ground and lighting remain pending, all seven documented selector studies partial.

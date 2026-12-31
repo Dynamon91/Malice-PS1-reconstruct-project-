@@ -4,6 +4,7 @@
 #include "sand_textures.h"
 #include "sand_late_textures.h"
 #include "sand_early_light.h"
+#include "sand_rock_texture.h"
 static uint16_t sand_page,sand_late_page;
 static unsigned sand_late_seen,sand_lamp_seen,sand_pale_seen,sand_shelf_seen,sand_late_lands,sand_foot_count,sand_foot_head,sand_step_tick;
 typedef struct {short x,z;unsigned age;} SandPrint;
@@ -36,6 +37,7 @@ static void sand_reset(void){
 static void sand_load(void){
  RECT r={768,256,128,64};dialog_upload_indexed(&r,(IndexedTexture)INDEXED_TEXTURE(sand_tex));sand_page=getTPage(2,0,768,256);
  RECT q={896,256,128,64};dialog_upload_indexed(&q,(IndexedTexture)INDEXED_TEXTURE(sand_late_tex));sand_late_page=getTPage(2,0,896,256);
+ RECT rock={768,384,96,64};dialog_upload_indexed(&rock,(IndexedTexture)INDEXED_TEXTURE(sand_rock_tex));
  day_alice_load();day_combat_load();sand_reset();
 }
 static void sand_step(unsigned keys,unsigned pressed){
@@ -72,11 +74,34 @@ static void sand_step(unsigned keys,unsigned pressed){
  }
 }
 static void sand_quad(Pos a,Pos b,Pos c,Pos d,int mat){f_texquad(a,b,c,d,mat*32,0,mat*32+31,63);}
+// Local raised rock geometry, visible pale slate early and dark moss
+// later. Top covers the existing rectangular gameplay footprint.
 static void sand_rock(int x,int z,int h,int r){
- Pos base[8],cap[8];for(int i=0;i<8;i++){int a=i*512;int rr=r+(i%3-1)*12;base[i]=(Pos){x+mul(rr,icos(a)),0,z+mul(rr,isin(a))};cap[i]=(Pos){x+mul(rr*3/4,icos(a)),h,z+mul(rr*3/4,isin(a))};}
- for(int i=0;i<8;i++){int j=(i+1)&7;texture_shade=80+i*7;sand_quad(base[i],base[j],cap[i],cap[j],2);
-  texture_shade=135;ttri((Pos){x,h,z},cap[i],cap[j],48,32,47+mul(15,icos(i*512)),mul(30,isin(i*512))+32,47+mul(15,icos(j*512)),mul(30,isin(j*512))+32);}
- texture_shade=128;
+ if(!coarse_visible(x,z,190))return;
+ static const short cx[]={132,105,4,-105,-140,-105,-7,105};
+ static const short cz[]={1,100,132,100,-6,-100,-126,-100};
+ static const short irregular[]={7,-11,5,14,-3,8,-9,3};
+ Pos base[8],mid[8],cap[8];
+ for(int i=0;i<8;i++){
+  int rr=r+irregular[i],a=i*512;
+  base[i]=(Pos){x+mul(rr,icos(a)),0,z+mul(rr,isin(a))};
+  cap[i]=(Pos){x+cx[i],h,z+cz[i]};
+  mid[i]=(Pos){(base[i].x+cap[i].x)/2+irregular[i]/2,h*2/5,(base[i].z+cap[i].z)/2};
+ }
+ uint16_t old=tpage;tpage=sand_page;int old_cull=cull_back;cull_back=1;
+ for(int i=0;i<8;i++){int j=(i+1)&7;texture_shade=76+i*6;
+  ttri(base[i],mid[i],base[j],0,160,0,191,31,160);
+  ttri(base[j],mid[i],mid[j],31,160,0,191,31,191);
+  texture_shade=91+i*5;ttri(mid[i],cap[i],mid[j],0,128,0,159,31,128);
+  ttri(mid[j],cap[i],cap[j],31,128,0,159,31,159);
+ }
+ int u=z>3220?64:32;
+ for(int i=0;i<8;i++){int j=(i+1)&7;static const short shade[]={106,125,148,136,100,80,91,119};texture_shade=z>3220?shade[i]*3/4:shade[i];
+  int u0=u+clamp(16+cx[i]*15/140,0,31),u1=u+clamp(16+cx[j]*15/140,0,31);
+  int v0=128+clamp(32+cz[i]*30/132,0,63),v1=128+clamp(32+cz[j]*30/132,0,63);
+  ttri((Pos){x,h,z},cap[j],cap[i],u+16,160,u1,v1,u0,v0);
+ }
+ tpage=old;cull_back=old_cull;texture_shade=128;
 }
 static void sand_trunk(int x,int z,int r,int height){
  if(!coarse_visible(x,z,r+160))return;

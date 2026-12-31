@@ -883,6 +883,72 @@ printf("PASS C pink faceted blooms reached beyond dark foliage\n");
   #undef EA_TAP
  }
 
+ if(argc>4&&!strcmp(argv[4],"sandrock")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  #define SP_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/sandrock-%s.ppm",tag);shot(file);printf("SANDROCK %s frame %u root %d %d %d yaw %d heading %d zoom %u lands %u walls %u hp %u mask %u plant %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->sandlands,t->sandwalls,t->dayhp,t->sandmask,t->sandplant,t->overflow,t->polys);}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=20;while(t->menuarea!=7&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==7&&t->menusub==6&&t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==6&&!t->menustate&&t->dayhp==5&&t->y==133);SP_SHOT("entry");printf("PASS C selector 6/1/7 distinct dark sandy area\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(65);keys=0;TICKS(2);assert(t->z==650&&t->y==0&&(t->sandmask&1)&&t->sandflash&&t->dayhp==5);SP_SHOT("clearing");printf("PASS C slope to ochre clearing, golden contact without health change\n");
+ TICKS(30);assert(!t->sandflash&&t->sandmask==1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(50);keys=0;TICKS(2);assert(t->z==1090&&t->sandwalls&&t->y==0);SP_SHOT("edge");printf("PASS C raised mossy rock blocks grounded movement\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(11);keys=0;TICKS(18);assert(t->z==1160&&t->y==-65&&t->sandrocks==1&&(t->sandmask&4));SP_SHOT("top");printf("PASS C jump lands on rock and contacts second route gold object\n");
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);SP_SHOT("top-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  for(int zoom=0;zoom<2;zoom++){
+   unsigned peak=0;for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(t->packetbytes>peak)peak=t->packetbytes;printf("SANDROCKPACKET %d %d frame %u bytes %u drop %u\n",zoom,k,t->frames,t->packetbytes,t->packetdrops);if(k%16==0){char tag[24];snprintf(tag,sizeof tag,"orbit-%d-%d",zoom,k/16);SP_SHOT(tag);}}
+   keys=0;TICKS(2);assert(t->yaw==0&&t->dayhp==5&&t->z==1160);printf("SANDROCKPACKETSUMMARY %d peak %u overflow %u\n",zoom,peak,t->overflow);
+   EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  }
+  unsigned ef=t->frames,maxpoly=0;for(int v=0;v<600;v++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
+  printf("PASS SANDROCK 600 VBlanks updates %u max polygons %u overflow %u\n",t->frames-ef,maxpoly,t->overflow);
+  assert(!t->overflow);
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef SP_SHOT
+  #undef EA_TAP
+ }
+
+ if(argc>4&&!strcmp(argv[4],"sandrocklate")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  #define SP_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/sandrocklate-%s.ppm",tag);shot(file);printf("SANDROCKLATE %s frame %u root %d %d %d yaw %d heading %d zoom %u lands %u walls %u hp %u mask %u plant %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->sandlands,t->sandwalls,t->dayhp,t->sandmask,t->sandplant,t->overflow,t->polys);}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=20;while(t->menuarea!=7&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==7&&t->menusub==6&&t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==6&&!t->menustate&&t->dayhp==5&&t->y==133);printf("PASS C selector 6/1/7 distinct dark sandy area\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(65);keys=0;TICKS(2);assert(t->z==650&&t->y==0&&(t->sandmask&1)&&t->sandflash&&t->dayhp==5);printf("PASS C slope to ochre clearing, golden contact without health change\n");
+ TICKS(30);assert(!t->sandflash&&t->sandmask==1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(50);keys=0;TICKS(2);assert(t->z==1090&&t->sandwalls&&t->y==0);printf("PASS C raised mossy rock blocks grounded movement\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(11);keys=0;TICKS(18);assert(t->z==1160&&t->y==-65&&t->sandrocks==1&&(t->sandmask&4));printf("PASS C jump lands on rock and contacts second route gold object\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(14);keys=0;TICKS(2);assert(t->z==1300&&t->y==-65);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(9);assert(t->z==1540&&t->y==-6);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(62);keys=0;TICKS(2);assert(t->z==2160&&t->sandplant&&t->dayhp==5);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(130);keys=0;TICKS(3);assert(t->z==3460&&t->sandlate);SP_SHOT("clearing");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(60);keys=0;TICKS(2);assert(t->z==3890&&t->y==0);SP_SHOT("edge");
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(14);keys=0;TICKS(18);assert(t->z>=3980&&t->z<=4000&&t->y==-82&&t->sandlatelands==1);SP_SHOT("top");
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);SP_SHOT("top-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  for(int i=0;i<8;i++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(2);char tag[24];snprintf(tag,sizeof tag,"orbit-%d",i);SP_SHOT(tag);}
+  assert(t->yaw==0&&t->dayhp==5&&!t->overflow);
+  unsigned ef=t->frames,maxpoly=0;for(int v=0;v<600;v++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
+  printf("PASS SANDROCKLATE 600 VBlanks updates %u max polygons %u overflow %u\n",t->frames-ef,maxpoly,t->overflow);
+  assert(!t->overflow);retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef SP_SHOT
+  #undef EA_TAP
+ }
+
  if(argc>4&&!strcmp(argv[4],"menuatlas")){
   // Real input to state submission, plus the next completed frame to
   // account for double buffering. Both counts are measured in VBlanks.
