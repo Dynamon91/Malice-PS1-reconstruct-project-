@@ -1,0 +1,16 @@
+PASS only the pale follower draw function changes; distinct bright form, root/path, bob/flap timing, collision, quest, HUD and all other source files retained
+PASS harness changes only add optional real controller capture mode; all existing 240 test route statements retained
+PASS old/new native diagnostics only mark or suppress the pale follower draw, independent actual render outputs
+SOURCE C1350.00 and independent post-design C1351.75 comparison: three separated broad pale fans visible beyond purple core; hidden fourth remains reconstruction inference
+PASS exe: all 24 actual request/accepted/follow/orbit views match exact gameplay/state trace; 26,818 changed pixels only within actual old/new actor support; actor-off backgrounds exact (27 shaded old pixels outside simple color-marker threshold are independently isolated by on/off render)
+PASS exe follow: separate broad pale fan components 2 -> 3 (local rendered silhouette, not whole-game accuracy)
+PASS exe orbit-1: separate broad pale fan components 1 -> 3 (local rendered silhouette, not whole-game accuracy)
+PASS exe orbit-2: separate broad pale fan components 1 -> 4 (local rendered silhouette, not whole-game accuracy)
+PASS exe: 120/600 actual VBlank update budget retained; peak polygon count 1806 ->1844, no overflow
+PASS cue: all 24 actual request/accepted/follow/orbit views match exact gameplay/state trace; 26,818 changed pixels only within actual old/new actor support; actor-off backgrounds exact (27 shaded old pixels outside simple color-marker threshold are independently isolated by on/off render)
+PASS cue follow: separate broad pale fan components 2 -> 3 (local rendered silhouette, not whole-game accuracy)
+PASS cue orbit-1: separate broad pale fan components 1 -> 3 (local rendered silhouette, not whole-game accuracy)
+PASS cue orbit-2: separate broad pale fan components 1 -> 4 (local rendered silhouette, not whole-game accuracy)
+PASS cue: 120/600 actual VBlank update budget retained; peak polygon count 1806 ->1844, no overflow
+PASS exe: 240 controls, all earlier benchmark thresholds, distinct bright form contacts and health sequence retained
+PASS cue: 240 controls, all earlier benchmark thresholds, distinct bright form contacts and health sequence retained

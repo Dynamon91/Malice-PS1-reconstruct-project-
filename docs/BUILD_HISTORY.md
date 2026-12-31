@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.80
+# Malice PS1 — native reconstruction study v0.81
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/2 feline torso material and transparency correction
+## Milestone: C 6/1/13 pale follower model
+
+Independent four-fan native geometry follows the pale radial silhouette, purple cup and pointed teal sepals visible in later PS1 footage. Three fans are visible in source views; the hidden fourth is inferred. Across 24 actual paired controller poses per format, 26,818 changed pixels are isolated to the actor; state and actor-off environments are exact. 120/600 VBlank updates retained, all 240 controls per format. See docs/escort-follower-c-v081.md.
+
+## Previous work: C 6/1/2 feline torso material and transparency correction
 
 Independent native 64×64 RGB555 body material narrows the pale ventral field and tapers the three dark dorsal marks. The selected side red/pale proportion moves 64.09% to 97.81% against source 96.39% (local appearance only, not global accuracy). The previous body atlas contained 66 zero-valued transparent words; actual transparent-body diagnostic proves 48 background-green pixels in 12 pond captures are now corrected. All 32,017 changed visible pixels across 143 matched poses per format are confined to the body mask; all geometry, controls, state and packet counts retained. See docs/cat-body-material-c-v080.md.
 

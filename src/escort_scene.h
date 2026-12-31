@@ -166,16 +166,41 @@ static void escort_trunk(int x,int z,int h,int r){
  p[j][i]=(Pos){x+mul(rr,icos(a))+j*25,-j*h/2,z+mul(rr,isin(a))};}
  for(int j=0;j<2;j++)for(int i=0;i<8;i++){int k=(i+1)&7;texture_shade=43+i*7;escort_quad(p[j][i],p[j][k],p[j+1][i],p[j+1][k],1);}texture_shade=128;
 }
+/* C1339.50/1347.25/1350.00: independent flower-like pale
+ * follower. The purple center and fringed radial fans are observed;
+ * hidden fourth fan and the local mesh are reconstruction estimates.
+ * Preserve the existing follower root, bob and flap timing. */
 static void escort_npc_draw(void){
  if(player.z<1250)return;
- int x=escort_npc_x,z=escort_npc_z,h=escort_height(x,z);if(h==9999)h=player.y;int y=h-95+mul(10,isin(g_trace.frames*92)),flap=mul(22,isin(g_trace.frames*256));
- moon_polyball(x,y,z,20,0xaac7aa,0x53789d);
- for(int side=-1;side<=1;side+=2){
-  Pos a={x+side*8,y,z},b={x+side*40,y-13-flap,z+16},c={x+side*83,y-8-flap*2,z+24},d={x+side*94,y+1-flap*2,z+10},e={x+side*77,y+16-flap*2,z-9},f={x+side*45,y+22-flap,z-27};
-  tri(a,b,c,0xc0adf1);tri(a,c,d,0xb7a3df);tri(a,d,e,0x7768c3);tri(a,e,f,0xa28ad8);
-  for(int i=0;i<5;i++){int dx=side*(43+i*9);Pos q={x+dx,y+9-flap*2,z-10+i*4};tri((Pos){x+dx,y-flap*2,z+4+i*4},q,(Pos){x+dx+side*12,y+15-flap*2,z-1+i*3},0xb4a4e4);}
-
+ int x=escort_npc_x,z=escort_npc_z,h=escort_height(x,z);if(h==9999)h=player.y;
+ int y=h-95+mul(10,isin(g_trace.frames*92)),flap=mul(22,isin(g_trace.frames*256));
+ // Narrow pointed teal sepals between the broad pale fans.
+ for(int i=0;i<4;i++){
+  int sx=(i&1)?-1:1,sz=(i&2)?-1:1;
+  Pos a={x+sx*7,y+7,z+sz*7},b={x+sx*35,y+9-flap/2,z+sz*18},
+      c={x+sx*58,y+10-flap,z+sz*58},d={x+sx*18,y+9-flap/2,z+sz*35};
+  tri(a,b,c,0x327a8c);tri(a,c,d,0x215b72);
  }
+ // Independent faceted fan silhouette with alternating outer tips.
+ static const short rad[11]={38,64,78,87,83,91,83,87,78,64,38};
+ static const short tan[11]={-18,-34,-38,-30,-16,0,16,30,38,34,18};
+ static const unsigned petal_col[10]={0x777dce,0x939be9,0xa0a4ee,0x8e92df,0xa5abef,0x9599e4,0xa2a8ec,0x878ed3,0x9396e6,0x7078c8};
+ for(int i=0;i<4;i++){
+  // Quarter turns use integer coordinate swaps, not repeated trig.
+  Pos o[11],root={x,y+4,z};
+  if(i==0)root.z+=12;else if(i==1)root.x+=12;else if(i==2)root.z-=12;else root.x-=12;
+  for(int j=0;j<11;j++){
+   int u=tan[j],v=rad[j],dx=i==0?u:i==1?v:i==2?-u:-v,dz=i==0?v:i==1?-u:i==2?-v:u;
+   o[j]=(Pos){x+dx,y+9+(j&1?3:0)-flap*2,z+dz};
+  }
+  for(int j=0;j<10;j++)tri(root,o[j],o[j+1],petal_col[j]);
+ }
+ // Small purple cup/center with pale blue rim; hidden underside inferred.
+ static const short ox[6]={20,10,-10,-20,-10,10},oz[6]={0,17,17,0,-17,-17};
+ static const short ix[6]={12,6,-6,-12,-6,6},iz[6]={0,10,10,0,-10,-10};
+ Pos rim[6],inside[6],bottom={x,y+13,z},well={x,y-3,z};
+ for(int i=0;i<6;i++){rim[i]=(Pos){x+ox[i],y-12,z+oz[i]};inside[i]=(Pos){x+ix[i],y-11,z+iz[i]};}
+ for(int i=0;i<6;i++){int k=(i+1)%6;tri(bottom,rim[i],rim[k],i&1?0x75539d:0x5664ad);tri(rim[i],inside[i],rim[k],i&1?0xaac7e3:0x90b4dc);tri(rim[k],inside[i],inside[k],0x819bd0);tri(inside[i],well,inside[k],i&1?0x48336f:0x35265f);}
 }
 static void escort_dialog_draw(void){
  if(!escort_dialog)return;

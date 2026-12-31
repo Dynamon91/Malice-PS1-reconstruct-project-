@@ -68,6 +68,45 @@ int main(int argc,char**argv){
 
 
 
+
+ if(argc>4&&!strcmp(argv[4],"escortactor")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  #define EA_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/escortactor-%s.ppm",tag);shot(file);printf("ESCORTACTOR %s frame %u root %d %d %d yaw %d heading %d npc %d %d dialog %u active %u moves %u hp %u contacts %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,(int)t->escortnpcx,(int)t->escortnpcz,t->escortdialog,t->escortactive,t->escortmoves,t->dayhp,t->escortfoecontacts,t->overflow,t->polys);}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=20;while(t->menuarea!=13&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==13&&t->menusub==6&&t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==8&&!t->menustate&&t->dayhp==5&&t->z==0);shot("build/escort-entry.ppm");printf("PASS C selector 6/1/13 opens distinct dark foliage area\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert(t->z==450&&t->escortroot&&t->dayhp==5);shot("build/escort-root.ppm");printf("PASS C traversable curved turquoise root\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(50);keys=0;TICKS(3);assert(t->z==810&&t->escortpillar&&t->escortwalls&&t->y==0);shot("build/escort-pillar-base.ppm");printf("PASS C carved pillar approached, raised step collision\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=960&&t->z<=990&&t->y==-50&&t->escorttiers==1);shot("build/escort-tier1.ppm");printf("PASS C first local blue stone tier jump\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(30);keys=0;TICKS(2);assert(t->z==1040);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=1190&&t->y==-100&&t->escorttiers==3);shot("build/escort-tier2.ppm");printf("PASS C second local blue stone tier jump\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(25);keys=0;TICKS(2);assert(t->z==1260);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=1410&&t->y==-150&&t->escorttiers==7);shot("build/escort-tier3.ppm");printf("PASS C third local blue stone tier jump\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(10);keys=0;TICKS(2);assert(t->z==1440);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=1600&&t->y==-185&&t->escorttiers==15&&t->escortlands==4);shot("build/escort-ledge.ppm");printf("PASS C upper mossy ledge reached by normal input\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(30);keys=0;TICKS(3);assert(t->z==1650&&t->escortdialog&&t->escortseen&&!t->escortactive&&t->dayhp==5);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(65);keys=0;TICKS(2);assert(t->escortdialog&&!t->x&&t->z==1650);shot("build/escort-dialog.ppm"); EA_SHOT("request"); for(int i=1;i<=5;i++){TICKS(2);char tag[24];snprintf(tag,sizeof tag,"request-%d",i);EA_SHOT(tag);}printf("PASS C observed escort caption, input frozen during reading\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(4);assert(!t->escortdialog&&t->escortactive&&t->escortmoves);shot("build/escort-accepted.ppm"); EA_SHOT("accepted"); for(int i=1;i<=5;i++){TICKS(2);char tag[24];snprintf(tag,sizeof tag,"accepted-%d",i);EA_SHOT(tag);}printf("PASS C local request acceptance releases normal movement\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(36);keys=0;TICKS(3);assert(t->z==2010&&t->escortmoves>15&&t->escortnpcz>1650&&t->dayhp==5);shot("build/escort-follow.ppm"); EA_SHOT("follow"); for(int i=1;i<=7;i++){TICKS(2);char tag[24];snprintf(tag,sizeof tag,"follow-%d",i);EA_SHOT(tag);}printf("PASS C pale winged form flutters near Alice during movement\n");
+
+  // Four actual stationary camera orbits, then measured native budget.
+  for(int i=0;i<4;i++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_L;TICKS(16);keys=0;TICKS(2);char tag[24];snprintf(tag,sizeof tag,"orbit-%d",i);EA_SHOT(tag);}
+  keys=0;unsigned ef=t->frames,maxpoly=0;for(int v=0;v<600;v++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
+  assert(!t->overflow&&t->dayhp==5&&t->escortactive&&t->z==2010);
+  printf("PASS ESCORTACTOR 600 VBlanks updates %u max polygons %u overflow %u\n",t->frames-ef,maxpoly,t->overflow);
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef EA_SHOT
+  #undef EA_TAP
+ }
+
  if(argc>4&&!strcmp(argv[4],"menuatlas")){
   // Real input to state submission, plus the next completed frame to
   // account for double buffering. Both counts are measured in VBlanks.

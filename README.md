@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.80`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.81`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.80 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.80/malice-calibration.exe) |
-| v0.80 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.80/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.80/malice-calibration.cue) |
+| v0.81 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.81/malice-calibration.exe) |
+| v0.81 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.81/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.81/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.80/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.81/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.80 material proof](verification/test-cat-body-material-v080.log) covers 143 paired controller poses, isolated native GPU body masks, and an independently reproduced transparency correction. [Regression log](verification/test-v080-regressions.log) preserves the earlier verified milestones through v0.79. [Clean build comparison](verification/verify-v080-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
+**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.81 follower proof](verification/test-escort-follower-v081.log) covers 24 matched controller views, independent actor-on/off isolation, and preserved escort state and update budget. [Regression log](verification/test-v081-regressions.log) preserves the earlier verified milestones through v0.80. [Clean build comparison](verification/verify-v081-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
 
 Real PlayStation hardware validation is still pending.
 
@@ -42,14 +42,14 @@ Real PlayStation hardware validation is still pending.
 | 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight |
 | 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation |
 | 6 / 1 / 9 | Fiery interior | Partial playable native recreation |
-| 6 / 1 / 13 | Dark forest, pillars and escort | Partial playable native recreation; visual models next |
+| 6 / 1 / 13 | Dark forest, pillars and escort | Partial playable native recreation; pale follower refined, distinct bright form next |
 | 6 / 1 / 15 | Eclipse and stone corridors | Partial playable native recreation |
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.80):** native red feline torso material with a narrower pale underside and tapered dark markings. The previous material's 66 transparent texture words have been replaced, correcting visible background leakage in 12 paired pond captures per format. Head, tail, rig, controls and tested update budgets remain unchanged. [Evidence notes](docs/cat-body-material-c-v080.md).
+**Latest milestone (v0.81):** native pale follower with broad fringed fans, pointed teal sepals and purple central cup. All 26,818 changed pixels across 24 matched controller views per format are isolated to the actor. State, escort path, actor-off backgrounds and 120/600 update budget remain unchanged. [Evidence notes](docs/escort-follower-c-v081.md).
 
-**Next:** refine the two distinct recorded winged forms in Area 13 separately using source footage and isolated native actor comparisons. Their names, complete routes and original quest outcomes are not established.
+**Next:** refine the separately recorded bright angular form in Area 13 using source footage and isolated native actor comparisons. Its identity, complete route and original quest outcomes are not established.
 
 The [coverage roadmap](docs/whole-game-roadmap.md) distinguishes recreated features, remaining evidence-guided work and undocumented details. The [full build history](docs/BUILD_HISTORY.md) retains earlier detail and milestone evidence.
 
