@@ -315,18 +315,27 @@ static void day_terrain(void){
  }
  ground_pass=0;tpage=old;
 }
+/* Continuous flared trunk and buttress roots, based on the visible C
+ * trunk silhouettes. Decoration only: day_tree_solid stays unchanged. */
 static void day_tree(void){
- Pos a[4][8];static const short rs[]={355,275,250,208},ys[]={0,-220,-700,-1500};
+ enum {N=12,RINGS=5};
+ Pos a[RINGS][N];
+ static const short ys[]={0,-86,-235,-700,-1500};
+ static const short base[N]={456,327,424,319,463,334,398,326,470,337,418,328};
+ static const short flare[N]={355,307,340,301,357,304,327,303,361,310,340,303};
  uint16_t old=tpage;tpage=groundpage;cull_back=1;
- for(int j=0;j<4;j++)for(int i=0;i<8;i++){int ang=i*512;a[j][i]=(Pos){DAY_TREE_X+mul(rs[j],icos(ang)),ys[j],DAY_TREE_Z+mul(rs[j],isin(ang))};}
- for(int j=0;j<3;j++)for(int i=0;i<8;i++){
-  int k=(i+1)&7,si=107+mul(30,icos(i*512+730)),sk=107+mul(30,icos(k*512+730));
-  int up=j==0?6:0,down=j==0?16:0;
-  day_lit_quad(a[j+1][i],a[j+1][k],a[j][i],a[j][k],64,64,127,127,si+up,sk+up,si-down,sk-down);
+ for(int j=0;j<RINGS;j++)for(int i=0;i<N;i++){
+  int ang=i*4096/N,rr=j==0?base[i]:j==1?flare[i]:j==2?275:j==3?250:208;
+  int bend=j==4?-26:j==3?-8:0;
+  a[j][i]=(Pos){DAY_TREE_X+bend+mul(rr,icos(ang)),ys[j],DAY_TREE_Z+mul(rr,isin(ang))};
  }
- cull_back=0;
- for(int i=0;i<6;i++){int ang=i*683;Pos root={DAY_TREE_X+mul(470,icos(ang)),0,DAY_TREE_Z+mul(470,isin(ang))};day_lit_tri(root,a[0][i],a[1][i],87,127,64,120,95,64,65,101,121);}
- tpage=old;
+ for(int j=0;j<RINGS-1;j++)for(int i=0;i<N;i++){
+  int k=(i+1)%N,si=107+mul(30,icos(i*4096/N+730)),sk=107+mul(30,icos(k*4096/N+730));
+  int up=j==0?0:j==1?6:0,down=j==0?22:j==1?4:0;
+  int v=j==0?103:64,v2=j==1?103:127;
+  day_lit_quad(a[j+1][i],a[j+1][k],a[j][i],a[j][k],64,v,127,v2,si+up,sk+up,si-down,sk-down);
+ }
+ cull_back=0;tpage=old;
 }
 static void day_mush(void){
  Pos top={DAY_MUSH_X,DAY_MUSH_Y-15,DAY_MUSH_Z},bot={DAY_MUSH_X,DAY_MUSH_Y+28,DAY_MUSH_Z};
@@ -435,16 +444,47 @@ static void day_sky(void){
  setXY4(p,0,0,320,0,0,120,320,120);setUV4(p,0,128,127,128,0,191,127,191);
  p->tpage=groundpage;p->clut=0;addPrim(db[active].ot+OT_LEN-1,p);next+=sizeof(*p);
 }
-static void day_leaf_border(void){
- for(int i=0;i<16;i++){
-  int z=-650+i*125,x=day_edge(z,2)-150;
-  if(!coarse_visible(x,z,120))continue;
-  for(int j=0;j<3;j++){
-   int a=x-17*j,b=z+(j-1)*23;
-   tri((Pos){a-50,-4,b-16},(Pos){a+12,-22,b},(Pos){a-24,-4,b+15},0x164719);
-   tri((Pos){a-38,-4,b-12},(Pos){a+12,-22,b},(Pos){a-19,-4,b+12},0x286d27);
-  }
+/* Low, broad leaf clumps rather than evenly spaced bare triangular blades.
+ * Each frond is folded along a raised midrib; native Gouraud colours preserve
+ * dark undersides and green/cyan highlights. No collision or pickup changes. */
+static void day_leaf_tri(Pos a,Pos b,Pos c,unsigned ca,unsigned cb,unsigned cc){
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ if(next+sizeof(POLY_G3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_G3*p=(POLY_G3*)next;setPolyG3(p);
+ setRGB0(p,ca>>16,(ca>>8)&255,ca&255);setRGB1(p,cb>>16,(cb>>8)&255,cb&255);setRGB2(p,cc>>16,(cc>>8)&255,cc&255);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);
+ addPrim(db[active].ot+z,p);next+=sizeof(*p);g_trace.polys++;
+}
+static void day_frond(int x,int z,int ang,int len,int width,int h,int bright){
+ int cs=icos(ang),sn=isin(ang),mid=len/2;
+ Pos root={x,-4,z},tip={x+mul(len,cs),-9,z+mul(len,sn)};
+ Pos ridge={x+mul(mid,cs),-h,z+mul(mid,sn)};
+ Pos l={ridge.x-mul(width,sn),-6,ridge.z+mul(width,cs)},r={ridge.x+mul(width,sn),-6,ridge.z-mul(width,cs)};
+ unsigned croot=0x082b19,cedge=0x0b3824,ctip=0x1d6541,cmid=bright?0x419a54:0x2d7647;
+ day_leaf_tri(root,l,ridge,croot,cedge,cmid);
+ day_leaf_tri(l,tip,ridge,cedge,ctip,cmid);
+ day_leaf_tri(root,r,ridge,croot,0x092b22,0x164c31);
+ day_leaf_tri(r,tip,ridge,0x092b22,ctip,0x164c31);
+}
+static void day_leaf_clump(int x,int z,int scale,int seed){
+ if(!day_on_land(x,z)||!coarse_visible(x,z,135))return;
+ int n=scale<70?6:abs_i(player.x-x)+abs_i(player.z-z)>1050?5:10;
+ for(int j=0;j<n;j++){
+  int ang=(seed*173+j*4096/n+(j%3)*87)&4095;
+  int len=scale*(66+((seed*19+j*31)%57))/100;
+  day_frond(x,z,ang,len,scale*((scale<70?14:9)+(j%3)*3)/100,scale*(12+(j%3)*4)/100,(seed+j)%3!=0);
  }
+}
+static void day_leaf_border(void){
+ static const short clusters[][3]={{-630,175,84},{-410,245,106},{-210,160,91},{40,250,120},{265,156,98},{430,215,111},{653,165,83},{905,230,110},{1120,165,89},{1390,225,98}};
+ for(int i=0;i<(int)(sizeof clusters/sizeof *clusters);i++){
+  int z=clusters[i][0],x=day_edge(z,2)-clusters[i][1];
+  day_leaf_clump(x,z,clusters[i][2],i+4);
+ }
+ // Small broad plants visible close to the rooted trunk in C 590–595.
+ day_leaf_clump(DAY_TREE_X+330,DAY_TREE_Z-240,48,17);
+ day_leaf_clump(DAY_TREE_X+420,DAY_TREE_Z-94,42,19);
+ day_leaf_clump(DAY_TREE_X-325,DAY_TREE_Z-166,68,23);
 }
 static void day_back_gem(int x,int z,int index){
  int y=day_ground_height(x,z)-75+mul(10,isin(g_trace.frames*90+index*400)),phase=g_trace.frames*36+index*381;

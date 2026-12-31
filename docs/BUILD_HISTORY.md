@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.48
+# Malice PS1 — native reconstruction study v0.49
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/5 terrain, water and tree materials
+## Milestone: C 6/1/5 flared roots and leaf clusters
+
+A continuous five-ring twelve-sided trunk replaces the separate triangular root faces. Thirteen independently placed, low, folded leaf clusters refine the meadow and tree bank, with variable blade length, width and native Gouraud colours. Materials, collision, controls and normal-form model preserved. Four selected native root continuity and foliage pixel checks, not a reconstruction of exact original geometry. See docs/day-foliage-c-v049.md.
+
+## Previous work: C 6/1/5 terrain, water and tree materials
 
 Five independently generated native RGB555 material regions, subtle green ground variation, irregular olive bark, shore gradients, cyan cellular water with distance-dependent blue lighting, and soft cloud clusters. Smooth PS1 Gouraud textured primitives replace flat modulation on the local shore/tree/water; no collision or character changes. Four selected native colour medians move toward C reference samples, five red lock poses match the v0.47 render pixels exactly, and all other generated day assets are byte-identical. See docs/day-environment-c-v048.md.
 

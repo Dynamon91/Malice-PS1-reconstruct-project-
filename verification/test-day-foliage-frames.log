@@ -1,0 +1,4 @@
+PASS day-initial: connected lower bark pixels 4116 -> 4499; 4499/4502 in one component
+PASS day-gem: connected lower bark pixels 11281 -> 13764; 13764/13765 in one component
+PASS day-initial: selected bank teal/green pixels 658 -> 1053
+PASS day-gem: selected bank teal/green pixels 885 -> 1032
