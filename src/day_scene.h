@@ -116,6 +116,7 @@ static void day_reset(void){
 #include "day_horizon_texture.h"
 static uint16_t day_water_fade_page[4],day_island_sidepage,day_column_page;
 static uint32_t day_column_hash;
+static uint16_t day_fly_page;static uint32_t day_fly_hash;
 static uint32_t day_island_sidehash,day_island_support_mask;
 static void day_island_check_support(void);
 static uint32_t day_water_fade_hash[4];
@@ -190,8 +191,30 @@ static void day_column_load(void){
  LoadImage(&r,(const uint32_t*)dialog_pixels);DrawSync(0);
  day_column_page=getTPage(2,0,896,0);day_column_hash=h;
 }
+/* Original independent red/gold RGB555 material swatches. Four
+ * 16x32 strips: scarlet body, burgundy wings, mottled head, striped grip.
+ * Adjacent to the cyan fade in otherwise unused day VRAM. */
+static void day_fly_load(void){
+ RECT r={896,160,64,32};DrawSync(0);uint32_t h=2166136261u;
+ for(int y=0;y<32;y++)for(int x=0;x<64;x++){
+  int u=x&15,t=x>>4,n=((x*213+y*97+x*y*59)^(x*49+y*173))&3;
+  int rr,gg,bb;
+  if(t==0){rr=24+(u<8?4:0)+n;gg=2+(31-y)/11;bb=1+n/2;}
+  else if(t==1){rr=13+u/3+n+(y<9?4:0);gg=2+n/2;bb=1+n/2;}
+  else if(t==2){
+   if(y<5){rr=28+n;gg=3+n;bb=1;}
+   else {rr=25+n+(u>4?2:0);gg=18+n+(u>4?5:0);bb=1+n/2;
+    if(u<4){rr=17+n;gg=18+n;bb=2;}}
+  }else if((u/3)&1){rr=28+n;gg=18+n+(31-y)/10;bb=1;}
+  else {rr=26+n;gg=6+n+(31-y)/12;bb=1;}
+  unsigned w=clamp(rr,1,31)|(clamp(gg,1,31)<<5)|(clamp(bb,1,31)<<10);
+  dialog_pixels[y*64+x]=w;h=(h^(w&255))*16777619u;h=(h^(w>>8))*16777619u;
+ }
+ LoadImage(&r,(const uint32_t*)dialog_pixels);DrawSync(0);
+ day_fly_page=getTPage(2,0,896,0);day_fly_hash=h;
+}
 static void day_load(void){
- RECT r={640,256,128,192};DrawSync(0);LoadImage(&r,(const uint32_t*)day_atlas_tex);DrawSync(0);RECT k={768,256,128,64};dialog_upload(&k,(PackedTexture)PACKED_TEXTURE(day_keyhud_tex_rle));day_key_page=getTPage(2,0,768,256);RECT sk={896,256,64,64};LoadImage(&sk,(const uint32_t*)day_skull_stone_tex);DrawSync(0);day_skull_page=getTPage(2,0,896,256);RECT dc={832,320,64,64};LoadImage(&dc,(const uint32_t*)day_cliff_tex);DrawSync(0);day_cliff_page=getTPage(2,0,832,256);RECT cr={768,320,64,64},cp={896,320,64,64};LoadImage(&cr,(const uint32_t*)day_cliff_red_tex);DrawSync(0);LoadImage(&cp,(const uint32_t*)day_cliff_pulse_tex);DrawSync(0);day_cliff_red_page=getTPage(2,0,768,256);day_cliff_pulse_page=getTPage(2,0,896,256);RECT bb={768,384,64,64},bh={832,384,64,64},bn={896,384,64,64};LoadImage(&bb,(const uint32_t*)day_bird_body_tex);DrawSync(0);LoadImage(&bh,(const uint32_t*)day_bird_head_tex);DrawSync(0);LoadImage(&bn,(const uint32_t*)day_bird_nest_tex);DrawSync(0);day_bird_body_page=getTPage(2,0,768,256);day_bird_head_page=getTPage(2,0,832,256);day_bird_nest_page=getTPage(2,0,896,256);RECT em={768,448,64,64};LoadImage(&em,(const uint32_t*)day_exit_metal_tex);DrawSync(0);day_exit_metal_page=getTPage(2,0,768,256);RECT w={896,192,64,64};LoadImage(&w,(const uint32_t*)cat_nest_tex);DrawSync(0);day_alice_load();day_combat_load();day_horizon_load();day_water_fades_load();day_island_side_load();day_column_load();day_island_check_support();day_reset();day_intro_seen=0;day_intro_tick=1;day_page=6;day_dialog_load();day_intro_start=(unsigned)VSync(-1);
+ RECT r={640,256,128,192};DrawSync(0);LoadImage(&r,(const uint32_t*)day_atlas_tex);DrawSync(0);RECT k={768,256,128,64};dialog_upload(&k,(PackedTexture)PACKED_TEXTURE(day_keyhud_tex_rle));day_key_page=getTPage(2,0,768,256);RECT sk={896,256,64,64};LoadImage(&sk,(const uint32_t*)day_skull_stone_tex);DrawSync(0);day_skull_page=getTPage(2,0,896,256);RECT dc={832,320,64,64};LoadImage(&dc,(const uint32_t*)day_cliff_tex);DrawSync(0);day_cliff_page=getTPage(2,0,832,256);RECT cr={768,320,64,64},cp={896,320,64,64};LoadImage(&cr,(const uint32_t*)day_cliff_red_tex);DrawSync(0);LoadImage(&cp,(const uint32_t*)day_cliff_pulse_tex);DrawSync(0);day_cliff_red_page=getTPage(2,0,768,256);day_cliff_pulse_page=getTPage(2,0,896,256);RECT bb={768,384,64,64},bh={832,384,64,64},bn={896,384,64,64};LoadImage(&bb,(const uint32_t*)day_bird_body_tex);DrawSync(0);LoadImage(&bh,(const uint32_t*)day_bird_head_tex);DrawSync(0);LoadImage(&bn,(const uint32_t*)day_bird_nest_tex);DrawSync(0);day_bird_body_page=getTPage(2,0,768,256);day_bird_head_page=getTPage(2,0,832,256);day_bird_nest_page=getTPage(2,0,896,256);RECT em={768,448,64,64};LoadImage(&em,(const uint32_t*)day_exit_metal_tex);DrawSync(0);day_exit_metal_page=getTPage(2,0,768,256);RECT w={896,192,64,64};LoadImage(&w,(const uint32_t*)cat_nest_tex);DrawSync(0);day_alice_load();day_combat_load();day_horizon_load();day_water_fades_load();day_island_side_load();day_column_load();day_fly_load();day_island_check_support();day_reset();day_intro_seen=0;day_intro_tick=1;day_page=6;day_dialog_load();day_intro_start=(unsigned)VSync(-1);
 }
 static void day_attack(int quake){
  day_combat_attack(quake);
@@ -736,37 +759,128 @@ static void day_float_island(int x,int y,int z,int r,int solid){
  }
  tpage=old;
 }
+/* The C613-623 flyer has a tall gold head and thin neck, pointed
+ * scarlet body, narrow segmented wings, and a red/gold lower grip.
+ * Independent jointed visual approximation; original species/rig unknown. */
 static Pos flypos(Pos c,int x,int y,int z,int cs,int sn){return (Pos){c.x+mul(cs,x)+mul(sn,z),c.y+y,c.z-mul(sn,x)+mul(cs,z)};}
-static void day_flying(void){
- if(!day_invited||day_riding==2|| (day_rides&&!day_riding&&!day_mush_here(player.x,player.z)))return;
- Pos c=day_riding==1?(Pos){player.x,player.y-330,player.z}:(Pos){DAY_MUSH_X+20,-425+mul(18,isin(g_trace.frames*90)),DAY_MUSH_Z+15};
- if(!coarse_visible(c.x,c.z,450))return;
- int q=day_riding?alice_heading:1024,cs=icos(q),sn=isin(q);
- #define FLY(x,y,z) flypos(c,x,y,z,cs,sn)
- Pos a=FLY(0,-62,0),b=FLY(0,66,0),r=FLY(46,8,0),l=FLY(-46,8,0),f=FLY(0,8,30),back=FLY(0,8,-27);
- tri(a,r,f,0xfa321d);tri(a,f,l,0xe52310);tri(a,l,back,0xca1c13);tri(a,back,r,0xf3421b);
- tri(b,f,r,0xd52912);tri(b,l,f,0xf04a0d);tri(b,back,l,0xb91d10);tri(b,r,back,0xae190b);
- // Thin elongated dark neck and yellow angular head with a short red beak.
- Pos neck0=FLY(0,-56,0),neck1=FLY(0,-165,13);
- quad(FLY(-4,-56,0),FLY(4,-56,0),FLY(-4,-165,13),FLY(4,-165,13),0x62492b);
- quad(FLY(0,-56,-4),FLY(0,-56,4),FLY(0,-165,9),FLY(0,-165,17),0x352826);
- Pos h0=FLY(0,-215,8),h1=FLY(0,-155,5),h2=FLY(-33,-180,6),h3=FLY(33,-180,6),h4=FLY(0,-179,48),h5=FLY(0,-176,-21);
- tri(h0,h2,h4,0xeed038);tri(h0,h4,h3,0xffdb3c);tri(h0,h3,h5,0xa9a735);tri(h0,h5,h2,0xd1ae25);
- tri(h1,h4,h2,0xed9e23);tri(h1,h3,h4,0xf7b621);tri(h1,h5,h3,0xc58220);tri(h1,h2,h5,0xcfa82d);
- for(int s=-1;s<=1;s+=2){tri(FLY(s*24,-194,19),FLY(s*29,-176,24),FLY(s*19,-175,34),0x1b1715);}
- tri(FLY(-15,-175,42),FLY(15,-175,42),FLY(0,-167,72),0xf75317);
- // Jointed dark/red wings, fast flap localized to the shoulders.
- int flap=mul(83,isin(g_trace.frames*425));
- for(int s=-1;s<=1;s+=2){
-  Pos w0=FLY(s*30,-24,-4),w1=FLY(s*100,-50-flap,4),w2=FLY(s*145,-40-flap*3/2,-8),w3=FLY(s*182,-2-flap*3/2,-35),w4=FLY(s*102,8-flap,-35);
-  tri(w0,w1,w4,0xca261b);tri(w1,w2,w4,0x781d20);tri(w2,w3,w4,0x962620);
-  tri(w0,FLY(s*44,-16,8),w1,0xf64b24);tri(w1,FLY(s*112,-43-flap,8),w2,0xf03c1a);
+typedef struct {Pos c;int cs,sn;} FlyModel;
+typedef struct {short x,y,z,rx,rz;} FlyRing;
+static int day_fly_phase,day_fly_tip_y,day_fly_span,day_fly_grip_error;
+static unsigned day_fly_polys,day_fly_wings;
+static Pos fly_pt(FlyModel m,Pos p){return flypos(m.c,p.x,p.y,p.z,m.cs,m.sn);}
+static int fly_front(Pos a,Pos b,Pos c){
+ int ax=b.x-a.x,ay=b.y-a.y,az=b.z-a.z,bx=c.x-a.x,by=c.y-a.y,bz=c.z-a.z;
+ int nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;
+ return nx*(a.x-camera_eye.x)+ny*(a.y-camera_eye.y)+nz*(a.z-camera_eye.z)>0;
+}
+static void fly_tex(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2,int shade){
+ if(cull_back&&!fly_front(a,b,c))return;
+ texture_shade=shade;ttri_raw(a,b,c,u0,160+v0,u1,160+v1,u2,160+v2);
+}
+static void fly_shell(FlyModel m,const FlyRing *shape,int n,int tile){
+ // Six-sided asymmetric torso/head/bell lenses. The shoulder height
+ // and long lower taper are independent, unlike the old symmetric diamond.
+ enum {N=6};Pos rim[N];
+ for(int k=0;k<N;k++){
+  int a=k*4096/N;
+  rim[k]=flypos(m.c,shape[1].x+mul(shape[1].rx,icos(a)),shape[1].y,shape[1].z+mul(shape[1].rz,isin(a)),m.cs,m.sn);
  }
- // Golden lower gripping form. Alice hangs underneath, not on the back.
- Pos k0=FLY(0,56,0),k1=FLY(-25,93,4),k2=FLY(25,93,4),k3=FLY(0,104,35);
- tri(k0,k1,k3,0xf6c84a);tri(k0,k3,k2,0xf49823);tri(k0,k2,k1,0xd94319);
- tri(k1,k2,k3,0xf6d04a);
- #undef FLY
+ int u=tile*16;
+ Pos top=flypos(m.c,shape[0].x,shape[0].y,shape[0].z,m.cs,m.sn);
+ Pos bot=flypos(m.c,shape[2].x,shape[2].y,shape[2].z,m.cs,m.sn);
+ for(int k=0;k<N;k++){
+  int q=(k+1)%N,shade=114+mul(20,icos(k*4096/N-768)),u0=u+(k%3)*15/3,u1=u+(k%3+1)*15/3;
+  fly_tex(top,rim[q],rim[k],(u0+u1)/2,0,u1,16,u0,16,shade+8);
+  fly_tex(bot,rim[k],rim[q],(u0+u1)/2,31,u0,16,u1,16,shade-5);
+ }
+}
+static void fly_strut(FlyModel m,Pos a,Pos b,int width,unsigned color){
+ // Tapered view-facing strip; keeps the slender silhouette without two
+ // crossed quads and near clipping each limb in the distant ride view.
+ Pos p=fly_pt(m,a),q=fly_pt(m,b);
+ int dx=mul(view.m[0][0],q.x-p.x)+mul(view.m[0][2],q.z-p.z);
+ int dy=mul(view.m[1][0],q.x-p.x)+mul(view.m[1][1],q.y-p.y)+mul(view.m[1][2],q.z-p.z);
+ int horizontal=abs_i(dx)>=abs_i(dy);
+ Pos off=horizontal?(Pos){mul(view.m[1][0],width),mul(view.m[1][1],width),mul(view.m[1][2],width)}:
+  (Pos){mul(view.m[0][0],width),0,mul(view.m[0][2],width)};
+ Pos r={p.x-off.x,p.y-off.y,p.z-off.z},t={p.x+off.x,p.y+off.y,p.z+off.z};
+ tri_raw(r,t,q,color);
+}
+static void fly_wing(FlyModel m,int side,int phase){
+ // Shoulder, elbow and wrist have phase-lagged hinge angles, with
+ // narrow swept membranes and a forked tip rather than one flat fan.
+ const int len[3]={74,91,105},chord[4]={8,29,25,5},back[3]={-12,-28,-48};
+ int a[3]={mul(810,isin(phase)),mul(810,isin(phase))+mul(440,isin(phase-390))+70,
+  mul(810,isin(phase))+mul(670,isin(phase-770))+145};
+ Pos p[4]={{side*25,-26,-5}},lead[4],trail[4];
+ for(int j=0;j<3;j++){
+  a[j]=clamp(a[j],-1250,1380);
+  p[j+1]=(Pos){p[j].x+side*mul(len[j],icos(a[j])),p[j].y+mul(len[j],isin(a[j])),p[j].z+back[j]};
+ }
+ int old=cull_back;cull_back=0;
+ for(int j=0;j<4;j++){lead[j]=fly_pt(m,p[j]);trail[j]=fly_pt(m,(Pos){p[j].x-side*chord[j]/4,p[j].y+chord[j]/5,p[j].z-chord[j]});}
+ unsigned before=g_trace.polys;
+ for(int j=0;j<3;j++){
+  int shade=132-j*12;
+  fly_tex(lead[j],lead[j+1],trail[j],16,0,31,0,16,31,shade);
+  fly_tex(lead[j+1],trail[j+1],trail[j],31,0,31,31,16,31,shade-8);
+  if(day_riding&&j==1)fly_strut(m,p[j],p[j+1],j==0?6:j==1?4:3,j==0?0xaf2310:0x651c17);
+ }
+ Pos hook=fly_pt(m,(Pos){p[3].x-side*14,p[3].y+9,p[3].z-19});
+ if(day_riding)tri_raw(lead[3],trail[3],hook,0xc83513);
+ cull_back=old;
+ if(g_trace.polys>before)day_fly_wings|=side<0?1:2;
+ if(side>0){day_fly_tip_y=p[3].y;day_fly_span=abs_i(p[3].x)*2;}
+}
+static void day_flying(void){
+ day_fly_polys=day_fly_wings=0;day_fly_phase=day_fly_tip_y=day_fly_span=0;day_fly_grip_error=0;
+ if(!day_invited||day_riding==2||(day_rides&&!day_riding&&!day_mush_here(player.x,player.z)))return;
+ Pos c=day_riding==1?(Pos){player.x,player.y-330,player.z}:(Pos){DAY_MUSH_X+20,-425+mul(18,isin(g_trace.frames*90)),DAY_MUSH_Z+15};
+ if(!coarse_visible(c.x,c.z,510))return;
+ int q=day_riding?alice_heading-768:1024,cs=icos(q),sn=isin(q);
+ FlyModel m={c,cs,sn};unsigned before=g_trace.polys;
+ int oldc=cull_back,olds=texture_shade,oldt=texture_tint;uint16_t old=tpage;
+ tpage=day_fly_page;texture_tint=0;cull_back=1;
+ const FlyRing body[]={{0,-45,0,16,13},{0,-20,0,35,23},{0,72,5,7,6}};
+ fly_shell(m,body,3,0);
+ int phase=(g_trace.frames*425)&4095;day_fly_phase=phase;
+ int bend=mul(13,isin(phase-420));
+ const FlyRing head[]={{0,-241,13+bend,7,8},{0,-196,15+bend,day_riding?34:29,day_riding?29:24},{0,-158,14+bend,13,13}};
+ fly_shell(m,head,3,2);
+ // Long bowed dark-gold stem, two small red crest pieces and thin antenna.
+ cull_back=0;
+ fly_strut(m,(Pos){0,-45,0},(Pos){0,-104,bend/2},5,0x69412a);
+ fly_strut(m,(Pos){0,-104,bend/2},(Pos){0,-158,14+bend},4,0x5b4820);
+ #define FP(x,y,z) flypos(c,x,y,z,cs,sn)
+ tri_raw(FP(-9,-237,13+bend),FP(8,-237,13+bend),FP(0,-264,18+bend),0xe44411);
+ if(day_riding)tri_raw(FP(-7,-235,4+bend),FP(6,-236,4+bend),FP(-4,-250,-1+bend),0xb72d12);
+ fly_strut(m,(Pos){0,-259,18+bend},(Pos){-5,-275,17+bend},3,0x211c12);
+ if(day_riding)fly_strut(m,(Pos){-5,-275,17+bend},(Pos){-15,-285,12+bend},2,0x342c16);
+ if(day_riding)fly_strut(m,(Pos){-5,-275,17+bend},(Pos){2,-283,25+bend},2,0x342c16);
+ // Forward small orange beak, dark eye planes on each side.
+ tri_raw(FP(-12,-201,32+bend),FP(12,-202,32+bend),FP(0,-194,55+bend),0xf44310);
+ for(int side=-1;side<=1;side+=2){
+  if(day_riding)tri_raw(FP(side*24,-215,24+bend),FP(side*27,-199,28+bend),FP(side*24,-202,38+bend),0x241d0e);
+  // Distinct short bent lateral appendages, seen independent of long wings.
+  fly_strut(m,(Pos){side*24,-25,4},(Pos){side*47,-49,12},5,0xc82b12);
+  if(day_riding)fly_strut(m,(Pos){side*47,-49,12},(Pos){side*61,-37,25},4,0xde3611);
+  if(day_riding)tri_raw(FP(side*58,-39,23),FP(side*67,-35,31),FP(side*72,-27,22),0xc83310);
+ }
+ fly_wing(m,-1,phase);fly_wing(m,1,phase);
+ // Lower striped bell-shaped grip; exact native hand contact (the
+ // normal Alice mesh uses 5/4 scale in day mode). The left hand holds
+ // the grip, right hand holds the Bat separately.
+ fly_strut(m,(Pos){0,66,5},(Pos){-22,80,15},5,0xb05313);
+ cull_back=1;
+ const FlyRing grip[]={{-22,77,15,9,9},{-22,100,15,25,18},{-22,109,15,14,13}};
+ fly_shell(m,grip,3,3);
+ if(day_riding==1){
+  Pos a=FP(-22,100,15),b=flypos((Pos){player.x,player.y,player.z},-18*5/4,-184*5/4,12*5/4,cs,sn);
+  day_fly_grip_error=abs_i(a.x-b.x)+abs_i(a.y-b.y)+abs_i(a.z-b.z);
+ }
+ #undef FP
+ tpage=old;texture_shade=olds;texture_tint=oldt;cull_back=oldc;
+ day_fly_polys=g_trace.polys-before;
 }
 static void day_ride_environment(void){
  // The same four caps now share render and collision coordinates.

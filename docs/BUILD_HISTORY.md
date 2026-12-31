@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.56
+# Malice PS1 — native reconstruction study v0.57
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/5 flight haze and isolated cyan forms
+## Milestone: C 6/1/5 articulated flyer and rider
+
+A new independent red/gold flyer silhouette, bowed neck, faceted grip and three-segment phase-lagged wings, with a native generated RGB555 material. Alice's visual riding pose now has a raised left hand and separate downward Bat; exact grip contact and eight native wing phases verify over 74 actual updates. 150/600 cap and 47-step haze benchmarks preserved. See docs/day-flyer-c-v057.md.
+
+## Previous work: C 6/1/5 flight haze and isolated cyan forms
 
 A local fixed-point flight/landing field continuously restricts the old water grid toward the shoreline, translating the skyline up and interpolating the view pitch/height. Three six-ring decorative cellular forms with independent RGB555 lower fades restore the blue space and cyan features observed in C616–628. 47 monotone updates, 79 shore-facing and 49 open orbit views verify the transition; the old shoreline/gameplay remain. See docs/day-flight-haze-c-v056.md.
 

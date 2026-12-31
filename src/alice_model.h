@@ -117,13 +117,21 @@ static void a_tail(int side,int bob,int sway){
 #include "day_alice_model.h"
 static void alice_draw(void){
  alice_blink=(g_trace.frames%115>=109)?64:0;
- alice_cs=icos(alice_heading);alice_sn=isin(alice_heading);
+ int render_heading=day_mode&&day_riding==1?alice_heading-768:alice_heading;
+ alice_cs=icos(render_heading);alice_sn=isin(render_heading);
  cull_back=1;
  int walk=alice_motion?mul(13,isin(steps*140)):0;
  int bob=alice_motion?abs_i(mul(3,isin(steps*140))):0;
  int arm=walk/2, hair=alice_motion?mul(9,isin(steps*140-512)):mul(13,isin(g_trace.frames*154));
  if(!grounded){walk=9;bob=0;hair=9;}
- if(day_mode||moon_mode||sand_mode||fire_mode||escort_mode){day_a_body(walk,bob,hair);cull_back=0;return;}
+ if(day_mode||moon_mode||sand_mode||fire_mode||escort_mode){
+  // The actual ride camera center is >600 units from Alice and the
+  // model envelope is <400. Use the existing raw projection route
+  // locally, retaining the 5/4 model scale and restoring scene mode.
+  int was_forest=forest_mode;
+  if(day_mode&&day_riding==1&&depth(player)>600)forest_mode=2;
+  day_a_body(walk,bob,hair);forest_mode=was_forest;cull_back=0;return;
+ }
  if(day_mode&&day_slash_timer)arm=mul(56,isin(day_slash_timer*2048/16));
  if(day_mode&&day_quake_timer)arm=-mul(43,isin(day_quake_timer*2048/22));
  // Large russet twin tails, blue band, warm pale face, white arms and blue trousers.

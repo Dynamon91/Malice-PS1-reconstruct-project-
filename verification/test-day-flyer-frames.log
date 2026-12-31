@@ -1,0 +1,11 @@
+PASS native 64x32 RGB555 swatches (four independent scarlet/burgundy/gold/striped panels), FNV b85f9dfc
+PASS exe: 74 observed native model updates, 8 distinct rendered wing phases; tips -292..236, span 8..568; exact left-hand grip every sample, max 52 flyer polygons
+PASS exe: 198,000 unaffected left/right backdrop pixels exact in invitation, flight and touchdown captures
+PASS exe day-ride-catch.ppm: gold head component 17x15 -> 16x19 (sample C618.5 23x28); native shades 5 -> 52; palette L1 98 -> 69
+PASS exe day-ride-flight.ppm: gold head component 17x15 -> 16x18 (sample C618.5 23x28); native shades 4 -> 58; palette L1 98 -> 73
+PASS exe day-ride-islands.ppm: gold head component 18x17 -> 17x20 (sample C618.5 23x28); native shades 7 -> 51; palette L1 115 -> 57
+PASS cue: 74 observed native model updates, 8 distinct rendered wing phases; tips -292..236, span 8..568; exact left-hand grip every sample, max 52 flyer polygons
+PASS cue: 198,000 unaffected left/right backdrop pixels exact in invitation, flight and touchdown captures
+PASS cue day-ride-catch.ppm: gold head component 17x15 -> 16x19 (sample C618.5 23x28); native shades 5 -> 52; palette L1 98 -> 69
+PASS cue day-ride-flight.ppm: gold head component 17x15 -> 16x18 (sample C618.5 23x28); native shades 4 -> 58; palette L1 98 -> 73
+PASS cue day-ride-islands.ppm: gold head component 18x17 -> 17x20 (sample C618.5 23x28); native shades 7 -> 51; palette L1 115 -> 57

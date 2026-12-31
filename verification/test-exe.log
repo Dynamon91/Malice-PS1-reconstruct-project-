@@ -17,16 +17,16 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1558528 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:10:35
-End 00:12:35 (sector 935)
+Loaded CD Image: <local workspace> (1562624 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:37
+End 00:12:37 (sector 937)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
 HLE BIOS initialized.
 note: running with HLE BIOS, expect compatibility problems
 ----------------------------------------------------------
-PASS boot after 31 emu frames, trace 10 initial 0,0,0 polys500 video 320x240
+PASS boot after 31 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
 PASS V2 native title route traverses pillar, bridge, ramp, orb and beam
 PASS V2 24-second title phase and blinking upper demo label
 PASS V2 attract loops to New Game with no packet overflow
@@ -94,10 +94,19 @@ PASS C daylight gem and tree collision
 day cap x781 z611 y-68 landings1
 PASS C jump onto red cap from shore
 PASS C ride invitation and input lock on cap
-PASS C daylight 600 VBlanks updates 150 max polygons 1439 overflow 0
+PASS C daylight 600 VBlanks updates 150 max polygons 1437 overflow 0
 PASS C boosted cap jump catches flying creature
 HAZE early tick=108 level=43 cutoff=2620 columns=0 tiles=41
-HAZE transition 47 updates maximum step 127 of 4096, max polygons 1206
+FLY pose 5 phase=3005 tip=-289 span=138 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 6 phase=3430 tip=-287 span=88 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 7 phase=3855 tip=-232 span=358 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 0 phase=184 tip=-6 span=568 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 1 phase=609 tip=210 span=290 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 2 phase=1034 tip=229 span=30 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 3 phase=1884 tip=173 span=304 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 4 phase=2309 tip=-38 span=544 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY 74 distinct update samples, eight phase bins, tip -292..236 span 8..568 max polygons 52, exact grip
+HAZE transition 47 updates maximum step 127 of 4096, max polygons 1215
 HAZE flight tick=400 level=4096 cutoff=720 columns=3 tiles=1
 PASS C attached flight toward islands under normal input
 PASS C release above first island
@@ -308,4 +317,4 @@ PASS C return to observed area-13 selector, no inferred original cause
 PASS C selector replay restores escort opening and all local state
 PASS C local escort reset restores opening
 PASS C escort study returns to original A forest
-Lightrec RAM usage: IR 489 KiB, CODE 2307 KiB, MIPS 447 KiB, TOTAL 5949 KiB, avg. IPI 5.160661
+Lightrec RAM usage: IR 490 KiB, CODE 2327 KiB, MIPS 451 KiB, TOTAL 5974 KiB, avg. IPI 5.158724

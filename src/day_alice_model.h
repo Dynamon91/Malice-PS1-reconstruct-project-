@@ -284,18 +284,21 @@ static void day_a_body(int walk,int bob,int hair){
  Pos grip={27,-104-bob,17};int angle=260,drop=-45;
  if(day_slash_timer){int f=isin(day_slash_timer*2048/16);angle=260+mul(2050,f);grip.y=-89-bob;grip.z=19+mul(23,f);}
  if(day_quake_timer){int f=isin(day_quake_timer*2048/22);drop=mul(890,f);angle=260+mul(750,f);grip.y=-104-bob+mul(25,f);}
- if(day_riding==1){grip=(Pos){24,-190,15};angle=365;drop=1100;}
+ if(day_riding==1){grip=(Pos){24,-66,17};angle=365;drop=1040;}
  for(int side=-1;side<=1;side+=2){
   int stance=alice_motion?14:21,w=walk*side;
   Pos shoulder={side*18,-106-bob,0};
   Pos elbow={side*26,-85-bob,-w/2},wrist={side*28,-69-bob,5-w};
   if(side>0&&!sand_mode&&!fire_mode){elbow=(Pos){30,-96-bob,0};wrist=grip;}
-  if(day_riding==1){elbow.y=-145;elbow.z=15;wrist.y=-198;wrist.z=15;if(side>0)wrist=grip;}
+  if(day_riding==1){
+   if(side<0){elbow=(Pos){-26,-145,8};wrist=(Pos){-18,-184,12};}
+   else {elbow=(Pos){30,-86,4};wrist=grip;}
+  }
   day_a_sleeve(shoulder);
   a_limb(elbow,wrist,6,5,0xebaa72);a_limb(shoulder,elbow,7,6,0xe2a36d);
   a_ell(wrist.x,wrist.y,wrist.z,8,8,8,0xffd392);
   Pos hip={side*10,-57-bob,0},knee={side*(stance-3),-30-bob,w},ankle={side*stance,-11,w*2};
-  if(day_riding==1){knee.y=-40;knee.z=24;ankle.z=48;}
+  if(day_riding==1){knee.y=-49;knee.z=41;ankle.y=-27;ankle.z=68+(side>0?6:0);}
   day_a_cloth_limb(hip,knee,12,9);day_a_cloth_limb(knee,ankle,9,10);
   // Broad deep-blue footwear, cyan toe stripe, thick off-white sole.
   day_a_shoe(ankle);

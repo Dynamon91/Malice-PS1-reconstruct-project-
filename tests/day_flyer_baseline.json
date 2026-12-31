@@ -1,0 +1,120 @@
+{
+  "source_head": {
+    "pixels": 307,
+    "width": 23,
+    "height": 28,
+    "colors": 292,
+    "rgb": [
+      188,
+      100,
+      4
+    ]
+  },
+  "poses": {
+    "0": "32f11513e953f8e09e3611317d2208cf2ca7948a67778651e414cec4a4e8ec78",
+    "1": "0dec6e3da829f06b0db3c69dae12ddcbd3e870d0c72432bae6e6b977f0d69897",
+    "2": "b50c99f60cb2953869bede441afbf46190cd0bfdde407c9d686173898dda7dee",
+    "3": "67e78e1936eb01464ed01c8ce03a335b6b0e7091042a5288e366c1dd946377fb",
+    "4": "400b22a2e314105a93e54c8530aa771997a9f660590c161f9d315bf341181749",
+    "5": "3f2bd6444513a1f160a28627ab7da044bca1001ae83a43ea0a402683291564dd",
+    "6": "d10c62bfa6c3a4e94a798d2f12179852407911b5854292e14476beca5d5d60f7",
+    "7": "a4f86bb86c9bd25a22b8ba19bc71c415009c83c99b62ff06942a530b4b7f8f88"
+  },
+  "backdrop": {
+    "day-ride-invite.ppm": {
+      "sha256": "1ca61653c02a2eab392535705992dcc5a6138a67acf26e4b9e2bd5b4aafae28b"
+    },
+    "day-ride-catch.ppm": {
+      "sha256": "be313e0027359cf1c46b1a4725e82e7b6a7eab2e352025e8bc23de8992baf21d"
+    },
+    "day-ride-flight.ppm": {
+      "sha256": "ba9392842c915335d5f550b145109fc611a895144e0d1254894381d451fafa6e"
+    },
+    "day-ride-islands.ppm": {
+      "sha256": "ec653f2c7b21271f3cd5624757afaa57a9fadb7fc8abd1fe5b557448aea9144b"
+    },
+    "day-island-land.ppm": {
+      "sha256": "e2ad900ca2203433acdd6225210c3bf02cbfe5d764da3f886c07a44397bc2604"
+    }
+  },
+  "head": {
+    "day-ride-catch.ppm": {
+      "old": {
+        "pixels": 142,
+        "width": 17,
+        "height": 15,
+        "colors": 5,
+        "rgb": [
+          197,
+          161,
+          32
+        ]
+      },
+      "new": {
+        "pixels": 170,
+        "width": 16,
+        "height": 19,
+        "colors": 52,
+        "rgb": [
+          160,
+          137,
+          8
+        ]
+      },
+      "old_sha256": "f09981b1749ba49e8771400f61d0b204958b4f5b0c4a39ad9ce7e3d2658780d0",
+      "new_sha256": "eebc114d556ae911277fe72e92df97afcee42e7dd0f54fe4fecd1a229ae29443"
+    },
+    "day-ride-flight.ppm": {
+      "old": {
+        "pixels": 140,
+        "width": 17,
+        "height": 15,
+        "colors": 4,
+        "rgb": [
+          197,
+          161,
+          32
+        ]
+      },
+      "new": {
+        "pixels": 167,
+        "width": 16,
+        "height": 18,
+        "colors": 58,
+        "rgb": [
+          156,
+          137,
+          8
+        ]
+      },
+      "old_sha256": "5fd21c04402479c4d789bcfb77acc3d3c637eaac0c65a12de61d86eb68c53efa",
+      "new_sha256": "3f2bd6444513a1f160a28627ab7da044bca1001ae83a43ea0a402683291564dd"
+    },
+    "day-ride-islands.ppm": {
+      "old": {
+        "pixels": 162,
+        "width": 18,
+        "height": 17,
+        "colors": 7,
+        "rgb": [
+          205,
+          170,
+          32
+        ]
+      },
+      "new": {
+        "pixels": 193,
+        "width": 17,
+        "height": 20,
+        "colors": 51,
+        "rgb": [
+          172,
+          137,
+          8
+        ]
+      },
+      "old_sha256": "524f5b6cf640543283469bbfb50eb7d7b4ab68313533dcd553aeaba0c2bfcd9a",
+      "new_sha256": "0ae2adaebfaf954a70ea40cff5a8f0c5e11e18ef21be898f130ed26a1084e8a8"
+    }
+  }
+}

@@ -9,6 +9,14 @@ from PIL import Image
 from scipy.ndimage import label
 
 root=Path(__file__).resolve().parents[1]
+argv=sys.argv[1:]
+def option(key,default):
+ if key not in argv:return default
+ i=argv.index(key);out=Path(argv[i+1]);del argv[i:i+2];return out
+# A later model silhouette intentionally changes foreground pixels.
+# Retain the exact old acceptance against its verified native archive.
+capture_root=option('--capture-root',root/'build')
+log_root=option('--log-root',root/'build')
 def rgb(p):return np.asarray(Image.open(p).convert('RGB'),dtype=np.uint8)
 def sha(x):return hashlib.sha256(x.tobytes()).hexdigest()
 def measure(a):
@@ -40,7 +48,7 @@ def verify():
  tile_check()
  samples=json.loads((root/'tests/day_haze_baseline.json').read_text())
  for fmt in ('exe','cue'):
-  log=(root/f'build/test-horizon-{fmt}.log').read_text()
+  log=(log_root/f'test-horizon-{fmt}.log').read_text()
   assert 'HAZE level=4096 cutoff=720 columns=3 tiles=0 hash=59312910' in log
   assert 'ISLAND side=ca37217e support=ffffffff' in log
   assert 'PASS C daylight 600 VBlanks updates 150 max polygons 1439 overflow 0' in log
@@ -50,13 +58,13 @@ def verify():
   m=re.search(r'HAZE orbit (\d+) shore views, (\d+) open views, max (\d+) forms, max polygons (\d+)',log)
   assert m and int(m[1])>0 and int(m[2])>0 and int(m[1])+int(m[2])==128 and int(m[3])==3 and int(m[4])<=1439
   print(f'PASS {fmt}: {m[1]} shore-facing views, {m[2]} open views, three visible cyan forms, {m[4]} max polygons')
-  base=root/f'build/horizon-{fmt}'
+  base=capture_root/f'horizon-{fmt}'
   total=0
   for n,v in samples['shore'].items():
    b=rgb(base/n);crop=b[145:240]
    assert sha(crop)==v['rgb_sha256'],(fmt,n)
-   if len(sys.argv)>1:
-    a=rgb(Path(sys.argv[1])/n)
+   if argv:
+    a=rgb(Path(argv[0])/n)
     assert np.array_equal(a[145:240],crop)
    total+=crop.shape[0]*crop.shape[1]
   assert total==152000
@@ -64,9 +72,9 @@ def verify():
   for n,v in samples['haze'].items():
    b=rgb(base/n);s=measure(b);old=v['old'];ref=v['source']
    assert sha(b)==v['new_sha256'] and s==v['new'],(fmt,n,s)
-   if len(sys.argv)>1:
-    path=Path(sys.argv[1])/n
-    if n.startswith('day-horizon-'):path=Path(sys.argv[1])/f'horizon-{fmt}'/n
+   if argv:
+    path=Path(argv[0])/n
+    if n.startswith('day-horizon-'):path=Path(argv[0])/f'horizon-{fmt}'/n
     a=rgb(path);assert sha(a)==v['old_sha256'] and measure(a)==old
    for k in ('fog','cyan'):
     f=s[k]/s['area'];fo=old[k]/old['area'];fr=ref[k]/ref['area']
