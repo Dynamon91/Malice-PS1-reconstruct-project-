@@ -39,7 +39,7 @@ static void poll(void){}
 static int16_t input(unsigned port,unsigned device,unsigned index,unsigned id){if(port||device!=RETRO_DEVICE_JOYPAD||index)return 0;if(id==RETRO_DEVICE_ID_JOYPAD_MASK)return keys;return !!(keys&(1u<<id));}
 static void shot(const char*path){FILE*f=fopen(path,"wb");assert(f&&W&&H);fprintf(f,"P6\n%u %u\n255\n",W,H);fwrite(rgb,1,W*H*3,f);fclose(f);}
 #define LOAD(name,ret,args) ret (*name)args=dlsym(h,#name);assert(name)
-typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower,dayexitseen,dayexitentered,dayexitland,dayhp,daydamage,dayinvuln,dayfoehp,dayfoehits,dayfoestate,dayfoephase,moonphase,moontick,moonzone,moonreached,moonwalls,moonlands,moonorbstate,moonorbhits,moonflash,moongold,moongoldflash,moonside,moonplatformmask,moonplatformlands,moonvoidreturns,moonlater,moonfinal,moongemmask,moongemflash,moonpurple,moonpurplejumps,moonsweep,moonend,moonendtick,wingpage,wingpages,wingrun,winghits,wingdown,wingcrouch,wingjumps,wingrecoveries,wingfinish,wingmask,winglate,winggems,winggemflash,wingheart,wingtunnel,wingtunnelexit,wingendtick,sandmask,sandflash,sandramp,sandrocks,sandplant,sandwalls,sandlands,sandlate,sandlamp,sandpale,sandshelf,sandlatelands,sandfeet,firemask,fireflash,firering,fireroom,fireshelf,firelands,firewalls,firedamage,firelate,firelatedamage,firepuff,firezeromoves,firezerojumps,fireleaf,firelateshelf,firelatering,firerecover,firereturnring,fireportal,fireportaltick,firereturns,firereturnhit,firebranch,escortroot,escortpillar,escorttiers,escortlands,escortwalls,escortdialog,escortseen,escortactive,escortmoves,escortnpcx,escortnpcz,escortlate,escortvoids,escortgold,escortgoldflash,escortfoestage,escortfoecontacts,escortfoehits,escortfoeflash,escortfoex,escortfoez,escortflowers,escortstone,escortinner,escortgreen,escortstem,escortlower,escortupper,escortnewlands,escortleafseen,escortlastlower,escortlastupper,escortlaststem,escortreturn,escortreturntick;int camx,camy,camz,camangle,camblocked,modelhair,modelblink;uint32_t dayclip,daylandclip,dayclipemit,dayscreenclip;} Trace;
+typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower,dayexitseen,dayexitentered,dayexitland,dayhp,daydamage,dayinvuln,dayfoehp,dayfoehits,dayfoestate,dayfoephase,moonphase,moontick,moonzone,moonreached,moonwalls,moonlands,moonorbstate,moonorbhits,moonflash,moongold,moongoldflash,moonside,moonplatformmask,moonplatformlands,moonvoidreturns,moonlater,moonfinal,moongemmask,moongemflash,moonpurple,moonpurplejumps,moonsweep,moonend,moonendtick,wingpage,wingpages,wingrun,winghits,wingdown,wingcrouch,wingjumps,wingrecoveries,wingfinish,wingmask,winglate,winggems,winggemflash,wingheart,wingtunnel,wingtunnelexit,wingendtick,sandmask,sandflash,sandramp,sandrocks,sandplant,sandwalls,sandlands,sandlate,sandlamp,sandpale,sandshelf,sandlatelands,sandfeet,firemask,fireflash,firering,fireroom,fireshelf,firelands,firewalls,firedamage,firelate,firelatedamage,firepuff,firezeromoves,firezerojumps,fireleaf,firelateshelf,firelatering,firerecover,firereturnring,fireportal,fireportaltick,firereturns,firereturnhit,firebranch,escortroot,escortpillar,escorttiers,escortlands,escortwalls,escortdialog,escortseen,escortactive,escortmoves,escortnpcx,escortnpcz,escortlate,escortvoids,escortgold,escortgoldflash,escortfoestage,escortfoecontacts,escortfoehits,escortfoeflash,escortfoex,escortfoez,escortflowers,escortstone,escortinner,escortgreen,escortstem,escortlower,escortupper,escortnewlands,escortleafseen,escortlastlower,escortlastupper,escortlaststem,escortreturn,escortreturntick;int camx,camy,camz,camangle,camblocked,modelhair,modelblink;uint32_t dayclip,daylandclip,dayclipemit,dayscreenclip,dayhorizon,dayhorizonpackets;} Trace;
 static int angdiff(int a,int b){return abs(((a-b+2048)&4095)-2048);}
 static double camera_clearance2(const Trace*t,int nominal){
  double x=t->x+490.0,z=t->z-570.0,dx=t->camx-t->x,dz=t->camz-t->z;
@@ -405,6 +405,40 @@ int main(int argc,char**argv){
  for(int i=0;i<420&&t->dayridetick<400;i++)retro_run();assert(t->dayriding==1&&t->y<-420);shot("build/day-ride-islands.ppm");printf("PASS C attached flight toward islands under normal input\n");
  for(int i=0;i<200&&t->dayridetick<545;i++)retro_run();assert(t->dayriding==2&&t->x==1840&&t->z==1600);shot("build/day-ride-release.ppm");printf("PASS C release above first island\n");
  for(int i=0;i<180&&!t->dayrides;i++)retro_run();TICKS(3);assert(!t->dayriding&&t->dayrides==1&&t->dayislandlands==1&&t->x==1840&&t->z==1600&&t->y==-230&&(t->daygems&8)&&t->dayridetick==600);shot("build/day-island-land.ppm");printf("PASS C first island touchdown and fourth crystal\n");
+ if(argc>4&&!strcmp(argv[4],"horizon")){
+  int px=t->x,py=t->y,pz=t->z,oldyaw=t->yaw,baseyaw=t->yaw,j=0,wraps=0,pagecross=0,twopackets=0;
+  unsigned oldoffset=t->dayhorizon,gems=t->daygems,collisions=t->collisions;
+  assert(oldoffset==(((baseyaw>>3)+512-56)&511));
+  shot("build/day-horizon-orbit-000.ppm");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;
+  for(int budget=0;j<128&&budget<144;budget++){
+   TICKS(1);int delta=(t->yaw-oldyaw)&4095;oldyaw=t->yaw;
+   assert((delta==0||delta==32)&&t->camangle==t->yaw&&t->x==px&&t->y==py&&t->z==pz&&t->daygems==gems&&t->collisions==collisions&&!t->overflow);
+   unsigned offset=((t->yaw>>3)+512-56)&511,packets=(offset%256+112>256)?2:1;
+   assert(t->dayhorizon==offset&&t->dayhorizonpackets==packets);
+   if(!delta)continue;
+   if(offset<oldoffset)wraps++;
+   if((offset>>8)!=(oldoffset>>8))pagecross++;
+   if(packets==2)twopackets++;
+   assert(offset==((oldoffset+4)&511));oldoffset=offset;j++;
+   if(j%16==0){char file[64];snprintf(file,sizeof file,"build/day-horizon-orbit-%03d.ppm",j);shot(file);}
+  }
+  assert(j==128&&t->yaw==baseyaw&&t->dayhorizon==(((baseyaw>>3)+512-56)&511)&&wraps==1&&pagecross==2&&twopackets>0);
+  printf("PASS C horizon 128 orbit increments, %d full wraps, %d page crossings, %d split-page views; position/gems/collision preserved\n",wraps,pagecross,twopackets);
+  keys=0;TICKS(4);
+  // Release may leave one normal pad-latch increment. A brief opposite
+  // controller pulse brings the requested angle back without editing RAM.
+  for(int tries=0;t->yaw!=baseyaw&&tries<8;tries++){
+   int diff=((t->yaw-baseyaw+2048)&4095)-2048;keys=1u<<(diff>0?RETRO_DEVICE_ID_JOYPAD_L:RETRO_DEVICE_ID_JOYPAD_R);
+   TICKS(1);keys=0;TICKS(4);
+  }
+  assert(t->yaw==baseyaw&&t->dayhorizon==(((baseyaw>>3)+512-56)&511)&&t->x==px&&t->y==py&&t->z==pz&&!t->overflow);
+  TICKS(4);shot("build/day-horizon-orbit-settled.ppm");
+  printf("PASS C horizon settles at original yaw %d, offset %u, pages %u after wrap\n",t->yaw,t->dayhorizon,t->dayhorizonpackets);
+
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
+
  // Native adjacent-island traversal: align the camera, then jump the gap.
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_L;TICKS(16);keys=0;TICKS(2);assert(t->yaw==0&&t->dayisland==1);
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(12);keys=0;TICKS(2);assert(t->y==-230&&t->dayisland==1&&!t->daykeys);shot("build/day-key-launch.ppm");

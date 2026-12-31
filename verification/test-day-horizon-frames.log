@@ -1,0 +1,9 @@
+PASS indexed panorama decodes exactly: 512x64, 256 nontransparent RGB555 colours, 12022 packed words instead of 16384; bottom clear colour retained
+PASS exe: 15,200 selected sky/skyline RGB pixels exactly restore after full camera orbit
+PASS exe: warm silhouette pixels 0 -> 1355, native RGB median (74, 32, 16), reference-palette L1 18
+PASS exe: pale cloud pixels 1532, native RGB median (139, 234, 246), C730 palette L1 49
+PASS exe: both page-crossing selected sky seam windows have no blank/dark pixels
+PASS cue: 15,200 selected sky/skyline RGB pixels exactly restore after full camera orbit
+PASS cue: warm silhouette pixels 0 -> 1355, native RGB median (74, 32, 16), reference-palette L1 18
+PASS cue: pale cloud pixels 1532, native RGB median (139, 234, 246), C730 palette L1 49
+PASS cue: both page-crossing selected sky seam windows have no blank/dark pixels

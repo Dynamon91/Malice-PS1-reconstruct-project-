@@ -3,26 +3,29 @@ from pathlib import Path
 from collections import deque
 from PIL import Image
 import numpy as np
-import sys
+import sys,hashlib
 root=Path(__file__).resolve().parents[1]
 # Preserve the exact old v0.49 tests for the archived comparison. New
 # native captures have a deliberately different root grade and camera.
-historical=len(sys.argv)>1
-frames=Path(sys.argv[1]) if historical else root/'build'
+historical=len(sys.argv)>1 and sys.argv[1]!='--v051'
+prior051=len(sys.argv)>2 and sys.argv[1]=='--v051'
+frames=Path(sys.argv[2]) if prior051 else Path(sys.argv[1]) if historical else root/'build'
 def patch(name,box):
     return np.asarray(Image.open(frames/f'{name}.ppm').convert('RGB').crop(box),dtype=np.int16)
 def largest(mask):
-    seen=np.zeros(mask.shape,dtype=bool);big=0
+    seen=np.zeros(mask.shape,dtype=bool);big=[]
     for y,x in np.argwhere(mask):
         if seen[y,x]:continue
-        queue=deque([(int(y),int(x))]);seen[y,x]=True;n=0
+        queue=deque([(int(y),int(x))]);seen[y,x]=True;pts=[]
         while queue:
-            yy,xx=queue.popleft();n+=1
+            yy,xx=queue.popleft();pts.append((yy,xx))
             for y2,x2 in ((yy-1,xx),(yy+1,xx),(yy,xx-1),(yy,xx+1)):
                 if 0<=y2<mask.shape[0] and 0<=x2<mask.shape[1] and mask[y2,x2] and not seen[y2,x2]:
                     seen[y2,x2]=True;queue.append((y2,x2))
-        big=max(big,n)
-    return big
+        if len(pts)>len(big):big=pts
+    selected=np.zeros(mask.shape,dtype=np.uint8)
+    for yy,xx in big:selected[yy,xx]=1
+    return len(big),selected
 # Fixed lower-trunk regions. Olive bark threshold excludes the grass.
 old_roots=[
  ('day-initial',(0,65,125,120),4116,4400),
@@ -38,9 +41,19 @@ new_roots=[
 for name,box,baseline,minimum in (old_roots if historical else new_roots):
     r,g,b=patch(name,box).transpose(2,0,1)
     mask=(r>32)&(g>30)&(r>2*b)&(g>2*b)&(r<150)
-    total=int(mask.sum());connected=largest(mask)
-    assert (baseline is None or connected>baseline) and connected>=minimum and connected*1000>=total*(995 if historical else 999),(name,total,connected)
-    print(f'PASS {name}: connected lower bark pixels {str(baseline)+" -> " if baseline is not None else "(new viewpoint) "}{connected}; {connected}/{total} in one component')
+    total=int(mask.sum());connected,component=largest(mask)
+    assert (baseline is None or connected>baseline) and connected>=minimum,(name,total,connected)
+    if historical or prior051:
+        assert connected*1000>=total*(995 if historical else 999),(name,total,connected)
+    else:
+        # The v0.52 painted background adds five disconnected warm
+        # pixels in the gem rectangle; they are not trunk bark. Prove
+        # actual connected trunk coverage EXACTLY equal to the v0.51
+        # foreground component, a stronger invariant than the ratio.
+        expected={'day-initial':'b1066f7929abb05ce411da3f18be79740a21271d4ae90ae5571dd06d86e3165d',
+                  'day-gem':'cf8e91e104bfaa4090a5eb51179b329d6033eea47047e6ec8c7f272d0fd619c6'}
+        assert hashlib.sha256(component.tobytes()).hexdigest()==expected[name],(name,total,connected)
+    print(f'PASS {name}: connected lower bark pixels {str(baseline)+" -> " if baseline is not None else "(new viewpoint) "}{connected}; {connected}/{total} in one component'+('' if historical or prior051 else '; exact v0.51 foreground mask'))
 # Teal blade colour presence in two fixed bank sections, avoiding Alice and HUD.
 old_leaves=[
  ('day-initial',(226,100,286,145),658,950),

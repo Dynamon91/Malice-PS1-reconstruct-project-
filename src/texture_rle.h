@@ -2,7 +2,7 @@
 #define TEXTURE_RLE_H
 #include <stdint.h>
 #include <stddef.h>
-/* Raw RGB555 words, not indexed colors. Lossless and bounded. */
+/* Raw 16-bit VRAM words (RGB555 or packed indices). Lossless and bounded. */
 typedef struct { const uint16_t *words; size_t length; } PackedTexture;
 #define PACKED_TEXTURE(x) {x,sizeof(x)/sizeof((x)[0])}
 static int texture_unpack(uint16_t *dst,size_t pixels,PackedTexture src){

@@ -113,8 +113,21 @@ static void day_reset(void){
  day_gems=day_hit=day_slashes=day_quakes=day_mushlands=day_falls=day_enemy=0;
  day_slash_timer=day_quake_timer=day_enemy_timer=day_burst=0;day_invited=day_riding=day_ride_tick=day_rides=day_island_lands=day_boosts=0;day_cap_pulse=day_launch=day_flycam=0;day_keys=day_keypickups=day_keyflash=0;day_keymask=day_bone_lands=day_skull_seen=0;day_nest_state=day_nest_tick=day_nest_lands=day_nest_clears=day_hill_seen=0;day_page=1;day_dialog_load();
 }
+#include "day_horizon_texture.h"
+static uint16_t day_horizon_pages[2],day_horizon_palette;
+static unsigned day_horizon_offset,day_horizon_packets;
+static void day_horizon_load(void){
+ // Two 256-texel 8bpp pages in inactive upper day VRAM; CLUT below
+ // them, all clear of the dialogue area (starts at y=168).
+ RECT r0={640,0,128,64},r1={768,0,128,64},cl={640,128,256,1};
+ dialog_upload(&r0,(PackedTexture)PACKED_TEXTURE(day_horizon_page0_rle));
+ dialog_upload(&r1,(PackedTexture)PACKED_TEXTURE(day_horizon_page1_rle));
+ LoadImage(&cl,(const uint32_t*)day_horizon_clut);DrawSync(0);
+ day_horizon_pages[0]=getTPage(1,0,640,0);day_horizon_pages[1]=getTPage(1,0,768,0);
+ day_horizon_palette=getClut(640,128);
+}
 static void day_load(void){
- RECT r={640,256,128,192};DrawSync(0);LoadImage(&r,(const uint32_t*)day_atlas_tex);DrawSync(0);RECT k={768,256,128,64};dialog_upload(&k,(PackedTexture)PACKED_TEXTURE(day_keyhud_tex_rle));day_key_page=getTPage(2,0,768,256);RECT sk={896,256,64,64};LoadImage(&sk,(const uint32_t*)day_skull_stone_tex);DrawSync(0);day_skull_page=getTPage(2,0,896,256);RECT dc={832,320,64,64};LoadImage(&dc,(const uint32_t*)day_cliff_tex);DrawSync(0);day_cliff_page=getTPage(2,0,832,256);RECT cr={768,320,64,64},cp={896,320,64,64};LoadImage(&cr,(const uint32_t*)day_cliff_red_tex);DrawSync(0);LoadImage(&cp,(const uint32_t*)day_cliff_pulse_tex);DrawSync(0);day_cliff_red_page=getTPage(2,0,768,256);day_cliff_pulse_page=getTPage(2,0,896,256);RECT bb={768,384,64,64},bh={832,384,64,64},bn={896,384,64,64};LoadImage(&bb,(const uint32_t*)day_bird_body_tex);DrawSync(0);LoadImage(&bh,(const uint32_t*)day_bird_head_tex);DrawSync(0);LoadImage(&bn,(const uint32_t*)day_bird_nest_tex);DrawSync(0);day_bird_body_page=getTPage(2,0,768,256);day_bird_head_page=getTPage(2,0,832,256);day_bird_nest_page=getTPage(2,0,896,256);RECT em={768,448,64,64};LoadImage(&em,(const uint32_t*)day_exit_metal_tex);DrawSync(0);day_exit_metal_page=getTPage(2,0,768,256);RECT w={896,192,64,64};LoadImage(&w,(const uint32_t*)cat_nest_tex);DrawSync(0);day_alice_load();day_combat_load();day_reset();day_intro_seen=0;day_intro_tick=1;day_page=6;day_dialog_load();day_intro_start=(unsigned)VSync(-1);
+ RECT r={640,256,128,192};DrawSync(0);LoadImage(&r,(const uint32_t*)day_atlas_tex);DrawSync(0);RECT k={768,256,128,64};dialog_upload(&k,(PackedTexture)PACKED_TEXTURE(day_keyhud_tex_rle));day_key_page=getTPage(2,0,768,256);RECT sk={896,256,64,64};LoadImage(&sk,(const uint32_t*)day_skull_stone_tex);DrawSync(0);day_skull_page=getTPage(2,0,896,256);RECT dc={832,320,64,64};LoadImage(&dc,(const uint32_t*)day_cliff_tex);DrawSync(0);day_cliff_page=getTPage(2,0,832,256);RECT cr={768,320,64,64},cp={896,320,64,64};LoadImage(&cr,(const uint32_t*)day_cliff_red_tex);DrawSync(0);LoadImage(&cp,(const uint32_t*)day_cliff_pulse_tex);DrawSync(0);day_cliff_red_page=getTPage(2,0,768,256);day_cliff_pulse_page=getTPage(2,0,896,256);RECT bb={768,384,64,64},bh={832,384,64,64},bn={896,384,64,64};LoadImage(&bb,(const uint32_t*)day_bird_body_tex);DrawSync(0);LoadImage(&bh,(const uint32_t*)day_bird_head_tex);DrawSync(0);LoadImage(&bn,(const uint32_t*)day_bird_nest_tex);DrawSync(0);day_bird_body_page=getTPage(2,0,768,256);day_bird_head_page=getTPage(2,0,832,256);day_bird_nest_page=getTPage(2,0,896,256);RECT em={768,448,64,64};LoadImage(&em,(const uint32_t*)day_exit_metal_tex);DrawSync(0);day_exit_metal_page=getTPage(2,0,768,256);RECT w={896,192,64,64};LoadImage(&w,(const uint32_t*)cat_nest_tex);DrawSync(0);day_alice_load();day_combat_load();day_horizon_load();day_reset();day_intro_seen=0;day_intro_tick=1;day_page=6;day_dialog_load();day_intro_start=(unsigned)VSync(-1);
 }
 static void day_attack(int quake){
  day_combat_attack(quake);
@@ -554,11 +567,23 @@ static void day_dialog_draw(void){
  }
  TILE*b=(TILE*)next;setTile(b);setRGB0(b,0,0,0);setXY0(b,0,150);setWH(b,320,75);addPrim(db[active].ot,b);next+=sizeof(*b);
 }
+/* Distant, visual-only horizon: 512-texel periodic panorama, about
+ * 79 degrees visible (112 texels). Native 8-bit pages wrap with the actual
+ * visual camera orbit, not the player heading. No inferred map topology. */
 static void day_sky(void){
- if(next+sizeof(POLY_FT4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
- POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);
- setXY4(p,0,0,320,0,0,120,320,120);setUV4(p,0,128,127,128,0,191,127,191);
- p->tpage=groundpage;p->clut=0;addPrim(db[active].ot+OT_LEN-1,p);next+=sizeof(*p);
+ int angle=day_camera_live?day_camera_angle:yaw;
+ int u=((angle>>3)+512-56)&511,done=0;
+ day_horizon_offset=u;day_horizon_packets=0;
+ while(done<112){
+  int page=u>>8,local=u&255,span=256-local;
+  if(span>112-done)span=112-done;
+  int x0=done*320/112,x1=(done+span)*320/112;
+  if(next+sizeof(POLY_FT4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+  POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);
+  setXY4(p,x0,0,x1,0,x0,120,x1,120);setUV4(p,local,0,local+span-1,0,local,63,local+span-1,63);
+  p->tpage=day_horizon_pages[page];p->clut=day_horizon_palette;addPrim(db[active].ot+OT_LEN-1,p);next+=sizeof(*p);
+  day_horizon_packets++;done+=span;u=(u+span)&511;
+ }
 }
 /* Low, broad leaf clumps rather than evenly spaced bare triangular blades.
  * Each frond is folded along a raised midrib; native Gouraud colours preserve
@@ -725,7 +750,7 @@ static void day_skull_render(void){
 #include "day_birds.h"
 #include "day_exit.h"
 static void day_render(void){
- day_clip_count=day_clip_ground=day_clip_emit=day_screen_clip=0;
+ day_clip_count=day_clip_ground=day_clip_emit=day_screen_clip=day_horizon_packets=0;
  if(day_intro_tick&&day_intro_tick<840){day_intro_render();return;}
  day_sky();day_terrain();day_leaf_border();day_tree();day_mush();day_nest_render();day_mound();day_skull_ground();day_bone_render();day_skull_render();day_cliff_decor();for(int i=0;i<3;i++)day_cliff_cap(i);day_cliff_marker();day_bird_draw();day_exit_draw();
  // Distant visual elements only, no traversable floating island topology yet.
