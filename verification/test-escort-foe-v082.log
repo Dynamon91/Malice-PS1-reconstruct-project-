@@ -1,0 +1,14 @@
+PASS only the distinct bright form draw changes; pale follower, paths, contact, flash timing, bob/flap and all other source retained
+PASS only optional controller capture mode added; original 240 route statements exact
+PASS four independent marker/off binaries change only the requested draw
+SOURCE C1357.25 frontal plate and pale panels; C1370.00/1370.50 flaring gold shell; independent C1379.75 side view; original hidden topology unknown
+PASS exe: 12 matched real-controller views; 11 changed and one pre-encounter exact; all 22,504 changes confined to actual marker and actor-on/off support; actor-off backgrounds exact
+PASS exe first-72: local largest slate region 14×10 -> 26×45, teal-class pixels 0 -> 563 (not global fidelity)
+PASS exe second-approach: local largest slate region 11×7 -> 21×37, teal-class pixels 0 -> 384 (not global fidelity)
+PASS exe: dedicated 100/600 VBlank updates retained; peak polygons 2056 -> 2101, zero overflow, same contact/Bat/5-to-4 health trace
+PASS cue: 12 matched real-controller views; 11 changed and one pre-encounter exact; all 22,504 changes confined to actual marker and actor-on/off support; actor-off backgrounds exact
+PASS cue first-72: local largest slate region 14×10 -> 26×45, teal-class pixels 0 -> 563 (not global fidelity)
+PASS cue second-approach: local largest slate region 11×7 -> 21×37, teal-class pixels 0 -> 384 (not global fidelity)
+PASS cue: dedicated 100/600 VBlank updates retained; peak polygons 2056 -> 2101, zero overflow, same contact/Bat/5-to-4 health trace
+PASS exe: 240 controls and prior budgets retained
+PASS cue: 240 controls and prior budgets retained

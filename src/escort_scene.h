@@ -210,19 +210,56 @@ static void escort_dialog_draw(void){
  setXY4(p,25,156,25+w,156,25,204,25+w,204);setUV4(p,0,168,w-1,168,0,215,w-1,215);p->tpage=getTPage(2,0,640,0);p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);
  TILE*b=(TILE*)next;setTile(b);setRGB0(b,0,0,0);setXY0(b,0,150);setWH(b,320,75);addPrim(db[active].ot,b);next+=sizeof(*b);
 }
+/* C1357.25/1370.00/1370.50: distinct bright angular
+ * form. Faceted flaring shell, indigo/teal foreplate, pale panels
+ * and small green-blue lower accents are observed; topology inferred.
+ * Preserve the existing simulation root, flash, bob/flap and contacts. */
 static void escort_foe_draw(void){
  if(player.z<2440||!escort_foe_stage)return;
  int x=escort_foe_x,z=escort_foe_z,y=-325+mul(22,isin(g_trace.frames*109)),f=mul(34,isin(g_trace.frames*390));
- unsigned body=escort_foe_flash?0xe42d24:0xe9a530;
- moon_polyball(x,y,z,42,body,0x876142);
- moon_polyball(x,y-38,z+10,25,0x585ab0,0x282e67);
+ unsigned hot=escort_foe_flash;
+ // Four angular pale panels; asymmetrical-looking facets on either side.
  for(int side=-1;side<=1;side+=2){
-  Pos a={x+side*13,y-12,z},b={x+side*65,y-55-f,z+12},c={x+side*136,y-64-f*2,z+20},d={x+side*110,y+8-f,z-34};
-  tri(a,b,c,0xffedb5);tri(a,c,d,0xf5c871);
-  tri(a,d,(Pos){x+side*52,y-5-f,z-57},0xc5c4db);
-  tri((Pos){x+side*15,y+25,z},(Pos){x+side*45,y+45,z-15},(Pos){x+side*72,y+4,z+18},0xb95024);
+  Pos a={x+side*12,y-49,z+10},b={x+side*62,y-108-f,z+14},c={x+side*135,y-125-f*2,z+20},
+      d={x+side*104,y-29-f,z+37},e={x+side*59,y-24,z+23};
+  tri(a,b,c,0xfff0bc);tri(a,c,d,0xd7cf9f);tri(a,d,e,0xffe6aa);
+  Pos q={x+side*53,y-54-f,z-19},r={x+side*113,y-65-f,z-35},t={x+side*80,y-9-f,z-50};
+  tri(a,q,r,0xe4d8b5);tri(a,r,t,0xfef5ce);
  }
+ // Broad orange/cream lower shell with six-sided tapered shoulder,
+ // flaring skirt, narrow dark ochre ridge and bright lower edge.
+ Pos r[4][8];static const short ht[4]={-57,-22,27,59},rx[4]={20,47,78,87},rz[4]={16,27,43,51};
+ static const short cx[8]={0,2896,4096,2896,0,-2896,-4096,-2896};
+ static const short cz[8]={-4096,-2896,0,2896,4096,2896,0,-2896};
+ for(int j=0;j<4;j++)for(int i=0;i<8;i++)r[j][i]=(Pos){x+mul(rx[j],cx[i]),y+ht[j],z+mul(rz[j],cz[i])};
+ static const unsigned shell[3][2]={{0xab421b,0xf59436},{0xe28b3c,0xffc26a},{0xffdf8d,0xfff2d2}};
+ static const unsigned red[3][2]={{0x82181b,0xe42d24},{0xe42d24,0xff5842},{0xec3f28,0xff9980}};
+ for(int j=0;j<3;j++)for(int i=0;i<8;i++){
+  int k=(i+1)&7;const unsigned *c=hot?red[j]:shell[j];
+  Pos a=r[j][i],b=r[j][k],d=r[j+1][i],e=r[j+1][k];
+  tri(a,b,d,c[(i+j)&1]);tri(b,e,d,c[(i+j+1)&1]);
+ }
+ Pos under={x,y+49,z};for(int i=0;i<8;i++)tri(r[3][i],r[3][(i+1)&7],under,hot?0x9e2620:0xc9a05f);
+ // Slender deep blue/teal shield plate down the foreground face.
+ Pos top={x,y-112,z-24},l={x-43,y-86,z-31},r0={x+43,y-86,z-31},
+      ml={x-30,y-12,z-56},mr={x+30,y-12,z-56},tip={x,y+46,z-58},mid={x,y-54,z-56};
+ tri(top,l,mid,0x334c77);tri(top,mid,r0,0x587ca0);
+ tri(l,ml,mid,0x273b62);tri(mid,mr,r0,0x456080);
+ tri(ml,tip,mid,0x354c70);tri(mid,tip,mr,0x2d3f60);
+ // Narrow folded indigo raised ribs and small lower emerald plates.
+ for(int side=-1;side<=1;side+=2){
+  Pos a={x+side*24,y-82,z-40},b={x+side*15,y-42,z-58},c={x+side*8,y+30,z-61},
+      d={x+side*4,y-42,z-61};
+  tri(a,b,c,0x627f94);tri(a,c,d,0x234769);
+  Pos e={x+side*17,y+40,z-58},g={x+side*49,y+43,z-50},h={x+side*39,y+63,z-55},k={x+side*14,y+60,z-66};
+  tri(e,g,h,0x187b58);tri(e,h,k,0x135597);
+  tri(e,k,(Pos){x+side*8,y+53,z-72},0x3889a9);
+ }
+ // Very small lower reddish central crest and slate triangular tips.
+ tri((Pos){x-12,y+39,z-57},(Pos){x+12,y+39,z-57},(Pos){x,y+69,z-68},hot?0xff5842:0x9b2b21);
+ for(int side=-1;side<=1;side+=2)tri((Pos){x+side*12,y+50,z-5},(Pos){x+side*46,y+74,z-30},(Pos){x+side*59,y+28,z-22},0x475a81);
 }
+
 static void escort_pink(int x,int z,int h,int r){
  // Faceted polygonal bloom, two crossed planes with a central bevel.
  Pos top={x,h-r*3/2,z},lo={x,h+r*3/2,z},l={x-r,h-r/3,z},rr={x+r,h-r/3,z},l2={x-r*3/4,h+r*2/3,z},r2={x+r*3/4,h+r*2/3,z};

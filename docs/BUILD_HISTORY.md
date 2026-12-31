@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.81
+# Malice PS1 — native reconstruction study v0.82
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/13 pale follower model
+## Milestone: C 6/1/13 bright angular form
+
+Independent flaring orange/cream shell rings, long slate-blue plate, pale angular panels and emerald lower facets reflect the later PS1 footage. Actual 12 controller views per format isolate 22,504 changed pixels exclusively to the creature; one pre-encounter view is exact. Contact/Bat/health trace and 100/600 VBlank updates retained, all 240 controls per format. See docs/escort-foe-c-v082.md.
+
+## Previous work: C 6/1/13 pale follower model
 
 Independent four-fan native geometry follows the pale radial silhouette, purple cup and pointed teal sepals visible in later PS1 footage. Three fans are visible in source views; the hidden fourth is inferred. Across 24 actual paired controller poses per format, 26,818 changed pixels are isolated to the actor; state and actor-off environments are exact. 120/600 VBlank updates retained, all 240 controls per format. See docs/escort-follower-c-v081.md.
 
