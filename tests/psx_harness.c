@@ -374,6 +374,70 @@ int main(int argc,char**argv){
   #undef EA_TAP
  }
 
+ if(argc>4&&!strcmp(argv[4],"escortstone")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  #define ES_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/escortstone-%s.ppm",tag);shot(file);printf("ESCORTSTONE %s frame %u root %d %d %d yaw %d heading %d zoom %u lands %u walls %u hp %u contacts %u active %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->escortlands,t->escortwalls,t->dayhp,t->escortfoecontacts,t->escortactive,t->overflow,t->polys);}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=20;while(t->menuarea!=13&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==13&&t->menusub==6&&t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==8&&!t->menustate&&t->dayhp==5&&t->z==0);printf("PASS C selector 6/1/13 opens distinct dark foliage area\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert(t->z==450&&t->escortroot&&t->dayhp==5);printf("PASS C traversable curved turquoise root\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(50);keys=0;TICKS(3);assert(t->z==810&&t->escortpillar&&t->escortwalls&&t->y==0);printf("PASS C carved pillar approached, raised step collision\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=960&&t->z<=990&&t->y==-50&&t->escorttiers==1);printf("PASS C first local blue stone tier jump\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(30);keys=0;TICKS(2);assert(t->z==1040);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=1190&&t->y==-100&&t->escorttiers==3);printf("PASS C second local blue stone tier jump\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(25);keys=0;TICKS(2);assert(t->z==1260);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=1410&&t->y==-150&&t->escorttiers==7);printf("PASS C third local blue stone tier jump\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(10);keys=0;TICKS(2);assert(t->z==1440);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=1600&&t->y==-185&&t->escorttiers==15&&t->escortlands==4);printf("PASS C upper mossy ledge reached by normal input\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(30);keys=0;TICKS(3);assert(t->z==1650&&t->escortdialog&&t->escortseen&&!t->escortactive&&t->dayhp==5);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(65);keys=0;TICKS(2);assert(t->escortdialog&&!t->x&&t->z==1650);printf("PASS C observed escort caption, input frozen during reading\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(4);assert(!t->escortdialog&&t->escortactive&&t->escortmoves);printf("PASS C local request acceptance releases normal movement\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(36);keys=0;TICKS(3);assert(t->z==2010&&t->escortmoves>15&&t->escortnpcz>1650&&t->dayhp==5);printf("PASS C pale winged form flutters near Alice during movement\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(65);keys=0;TICKS(3);assert(t->z==2300&&t->escortactive&&t->dayhp==5&&!t->overflow);printf("PASS C ledge brink prevents grounded movement into gap\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(6);keys=0;TICKS(55);assert(t->z==2300&&t->escortvoids==1&&t->dayhp==5);printf("PASS C provisional recovery from gap keeps health and escort state\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(22);keys=0;TICKS(18);assert(t->z==2520&&t->y==-185&&t->escortlate&&t->escortactive);printf("PASS C local gap jump reaches blue-wall clearing\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(14);keys=0;TICKS(3);assert(t->z==2660&&(t->escortgold&1)&&t->escortgoldflash&&t->dayhp==5);printf("PASS C gold contact near blue wall, no invented reward\n");
+ unsigned ew=100;while(!t->escortfoecontacts&&ew--)TICKS(1);assert(t->escortfoecontacts==1&&t->dayhp==5&&t->escortfoestage==2);printf("PASS C first bright winged encounter and red reaction, HUD stays 5/5\n");
+ TICKS(48);assert(t->escortfoestage==3&&t->dayhp==5&&t->escortfoecontacts==1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(49);keys=0;TICKS(2);assert(t->z==3150&&t->escortfoestage==4&&t->dayhp==5);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(15);keys=0;TICKS(2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_Y;TICKS(1);keys=0;TICKS(4);assert(t->escortfoehits>=1);printf("PASS C provisional close Bat reaction on bright faceted form\n");
+ ew=110;while(t->escortfoecontacts<2&&ew--)TICKS(1);assert(t->escortfoecontacts==2&&t->dayhp==4&&t->daydamage==1);TICKS(4);assert(t->dayhp==4);printf("PASS C second encounter produces observed 5/5 to 4/5 change\n");
+ TICKS(55);assert(t->dayhp==4&&t->escortfoecontacts==2);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(10);keys=0;TICKS(2);assert(t->x==250);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(9);keys=0;TICKS(2);assert(t->z==3240&&(t->escortgold&2));printf("PASS C second local gold contact, 4/5 retained\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(37);keys=0;TICKS(2);assert(t->x==-120);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(68);keys=0;TICKS(2);assert(t->z==3920&&t->escortflowers&&(t->escortgold&4)&&t->dayhp==4);printf("PASS C pink faceted blooms reached beyond dark foliage\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(60);keys=0;TICKS(2);assert(t->z==4300&&t->y==-185);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>4400&&t->y==-215&&t->escortstone&&t->dayhp==4);printf("PASS C raised stone threshold reached, no inferred nest delivery\n");
+
+
+  ES_SHOT("arrival");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(12);keys=0;TICKS(2);assert(t->x==0);ES_SHOT("center");
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);ES_SHOT("center-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(22);keys=0;TICKS(2);assert(t->x==220);ES_SHOT("right");
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);ES_SHOT("right-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(44);keys=0;TICKS(2);assert(t->x==-220);ES_SHOT("left");
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);ES_SHOT("left-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(22);keys=0;TICKS(2);assert(t->x==0);
+  unsigned target[]={4600,4750,4900,5040};for(int i=0;i<4;i++){assert(t->z<target[i]);keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS((target[i]-t->z)/10);keys=0;TICKS(2);assert(t->z==target[i]);char tag[24];snprintf(tag,sizeof tag,"inner-%u",target[i]);ES_SHOT(tag);}
+  for(int i=0;i<4;i++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(32);keys=0;TICKS(2);char tag[24];snprintf(tag,sizeof tag,"orbit-%d",i);ES_SHOT(tag);}
+  assert(t->yaw==0&&t->z==5040&&t->dayhp==4&&t->escortinner&&t->escortactive&&!t->overflow);
+  unsigned ef=t->frames,maxpoly=0;for(int v=0;v<600;v++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
+  printf("PASS ESCORTSTONE 600 VBlanks updates %u max polygons %u overflow %u\n",t->frames-ef,maxpoly,t->overflow);
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef ES_SHOT
+  #undef EA_TAP
+ }
+
  if(argc>4&&!strcmp(argv[4],"menuatlas")){
   // Real input to state submission, plus the next completed frame to
   // account for double buffering. Both counts are measured in VBlanks.

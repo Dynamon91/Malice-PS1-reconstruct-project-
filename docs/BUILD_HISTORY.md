@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.86
+# Malice PS1 — native reconstruction study v0.87
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/13 rendering packet starvation correction
+## Milestone: C 6/1/13 slate and blue masonry
+
+Independent opaque RGB555 slate/masonry atlas, local UV and depth shading based on C1399–1404; exact route, collision and unrelated draw code retained. 15 actual views per format isolate 591,486 changed pixels to the stone support; all seven local palette comparisons improve (entrance 723→571, interior 384→307). No overall fidelity percentage. 240 controller checks, 2,816 stress updates with zero rejected packets, 352 sampled HUD masks exact, and independent rebuild. See docs/escort-stone-c-v087.md.
+
+## Previous work: C 6/1/13 rendering packet starvation correction
 
 Reproduced prior late-camera packet starvation on actual emulator routes. Larger bounded arena alone failed; conservative wholly distant environmental culling plus 112 KiB buffers now removes all 401,613 rejected submissions across 22 full camera orbits / 2816 updates per format, restoring all 352 sampled 4/5 HUDs. Actual high-water 94,572 of114,688, no collision/route changes. Full 240 controls per format. See docs/escort-packet-v086.md.
 

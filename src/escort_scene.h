@@ -5,6 +5,7 @@
 #include "escort_green_textures.h"
 #include "escort_pillar_texture.h"
 #include "escort_root_texture.h"
+#include "escort_stone_texture.h"
 static uint16_t escort_page,escort_green_page;
 static unsigned escort_root_seen,escort_pillar_seen,escort_tiers,escort_lands,escort_walls,escort_dialog,escort_dialog_start,escort_seen,escort_active,escort_moves;
 static int escort_npc_x,escort_npc_z;
@@ -47,6 +48,7 @@ static void escort_load(void){
  RECT r={768,256,128,64};dialog_upload(&r,(PackedTexture)PACKED_TEXTURE(escort_atlas_rle));escort_page=getTPage(2,0,768,256);
  RECT col={768,320,32,64};dialog_upload(&col,(PackedTexture)PACKED_TEXTURE(escort_pillar_rle));
  RECT root={800,320,96,64};dialog_upload(&root,(PackedTexture)PACKED_TEXTURE(escort_root_rle));
+ RECT stone={896,320,64,64};dialog_upload(&stone,(PackedTexture)PACKED_TEXTURE(escort_stone_rle));
  RECT g={896,256,64,64};dialog_upload(&g,(PackedTexture)PACKED_TEXTURE(escort_green_rle));escort_green_page=getTPage(2,0,896,256);
  RECT p={640,168,256,48};dialog_upload(&p,(PackedTexture)PACKED_TEXTURE(escort_dialog_rle));
  day_alice_load();day_combat_load();escort_reset();
@@ -133,23 +135,27 @@ static void escort_step(unsigned keys,unsigned pressed){
 /* Local dark corridor draw distance; avoid submitting wholly distant
  * geometry when the free camera looks back across the complete map. */
 static int escort_far(Pos a,Pos b,Pos c,int limit){return player.z>=4750&&depth(a)>limit&&depth(b)>limit&&depth(c)>limit;}
-static void escort_quad(Pos a,Pos b,Pos c,Pos d,int mat){if(escort_far(a,b,c,2500)&&depth(d)>2500)return;f_texquad(a,b,c,d,mat*32,0,mat*32+31,63);}
+static void escort_quad(Pos a,Pos b,Pos c,Pos d,int mat){if(escort_far(a,b,c,2500)&&depth(d)>2500)return;
+ if(mat>=4){int u=128+(mat-4)*32;f_texquad(a,b,c,d,u,64,u+31,127);}
+ else f_texquad(a,b,c,d,mat*32,0,mat*32+31,63);
+}
 static void escort_floor(int x0,int x1,int z0,int z1,int h,int mat,int side){
  ground_pass=1;
  for(int z=z0;z<z1;z+=120){int zz=clamp(z+120,z0,z1);
   for(int x=x0;x<x1;x+=120){int xx=clamp(x+120,x0,x1);if(!coarse_visible((x+xx)/2,(z+zz)/2,150))continue;
-   texture_shade=mat==2?112:95+(int)((x*x+z*13)&31);
-   escort_quad((Pos){x,h,z},(Pos){xx,h,z},(Pos){x,h,zz},(Pos){xx,h,zz},mat);
+   texture_shade=mat==2?112:mat==4?(z<4490?150:z<4870?150-(z-4490)*80/380:z<5050?70:84+(z-5050)*28/230):95+(int)((x*x+z*13)&31);
+   if(mat==4){int flip=((x/120)^(z/120))&1;f_texquad((Pos){x,h,z},(Pos){xx,h,z},(Pos){x,h,zz},(Pos){xx,h,zz},flip?159:128,64,flip?128:159,127);}
+   else escort_quad((Pos){x,h,z},(Pos){xx,h,z},(Pos){x,h,zz},(Pos){xx,h,zz},mat);
   }
  }
  ground_pass=0;
  if(side){
   texture_shade=84;
   for(int z=z0;z<z1;z+=120){int zz=clamp(z+120,z0,z1);
-   escort_quad((Pos){x0,h,z},(Pos){x0,h,zz},(Pos){x0,h+140,z},(Pos){x0,h+140,zz},2);
-   escort_quad((Pos){x1,h,z},(Pos){x1,h,zz},(Pos){x1,h+140,z},(Pos){x1,h+140,zz},2);}
+   escort_quad((Pos){x0,h,z},(Pos){x0,h,zz},(Pos){x0,h+140,z},(Pos){x0,h+140,zz},mat==4?5:2);
+   escort_quad((Pos){x1,h,z},(Pos){x1,h,zz},(Pos){x1,h+140,z},(Pos){x1,h+140,zz},mat==4?5:2);}
   if(side==1)for(int x=x0;x<x1;x+=120){int xx=clamp(x+120,x0,x1);
-   escort_quad((Pos){x,h,z0},(Pos){xx,h,z0},(Pos){x,h+140,z0},(Pos){xx,h+140,z0},2);}
+   escort_quad((Pos){x,h,z0},(Pos){xx,h,z0},(Pos){x,h+140,z0},(Pos){xx,h+140,z0},mat==4?5:2);}
  }
  texture_shade=128;
 }
@@ -290,16 +296,16 @@ static void escort_threshold_rib(int side){
   r[j][3]=(Pos){side*outer[j],-75,zz[j]};
  }
  for(int j=0;j<4;j++){
-  texture_shade=91;escort_quad(r[j][0],r[j+1][0],r[j][1],r[j+1][1],2);
-  texture_shade=132;escort_quad(r[j][1],r[j+1][1],r[j][2],r[j+1][2],2);
-  texture_shade=76;escort_quad(r[j][2],r[j+1][2],r[j][3],r[j+1][3],2);
+  texture_shade=91;escort_quad(r[j][0],r[j+1][0],r[j][1],r[j+1][1],5);
+  texture_shade=132;escort_quad(r[j][1],r[j+1][1],r[j][2],r[j+1][2],4);
+  texture_shade=76;escort_quad(r[j][2],r[j+1][2],r[j][3],r[j+1][3],5);
  }
- texture_shade=88;escort_quad(r[0][0],r[0][1],r[0][3],r[0][2],2);escort_quad(r[4][0],r[4][1],r[4][3],r[4][2],2);
+ texture_shade=88;escort_quad(r[0][0],r[0][1],r[0][3],r[0][2],5);escort_quad(r[4][0],r[4][1],r[4][3],r[4][2],5);
  texture_shade=128;
 }
 static void escort_late_world(void){
  escort_floor(-560,560,2440,3290,-185,3,1);escort_floor(-420,420,3290,3750,-185,0,2);escort_floor(-470,470,3750,4310,-185,3,2);
- escort_floor(-260,260,4310,5050,-215,2,1);
+ escort_floor(-260,260,4310,5050,-215,4,1);
  // Blue stone wall along first clearing; broken relief panels and nearby trees.
  for(int z=2480;z<3280;z+=160){int zz=clamp(z+160,2480,3280);texture_shade=100;
   for(int y=-185;y>-720;y-=180)escort_quad((Pos){560,y,z},(Pos){560,y,zz},(Pos){590,y-180,z},(Pos){590,y-180,zz},2);}
@@ -353,14 +359,14 @@ static void escort_blue_stem(int x,int z,int base){
  for(int j=0;j<3;j++)for(int i=0;i<6;i++){int k=(i+1)%6;quad(ring[j][i],ring[j][k],ring[j+1][i],ring[j+1][k],i&1?0x4c79c4:0x314d93);}
 }
 static void escort_final_green(void){
- escort_floor(-240,240,5050,5280,-260,2,1);
+ escort_floor(-240,240,5050,5280,-260,4,1);
  escort_glowfloor(570,5280,6050,-290,1);
  escort_glowfloor(280,6050,6220,-220,1);
  escort_glowfloor(510,6220,7800,-290,1);
  // Blue carved side walls through opening; dark cavity beyond relief.
  for(int z=4340;z<5050;z+=135){int zz=clamp(z+135,4340,5050);for(int side=-1;side<=1;side+=2){
   if(abs_i(camera_eye.x)>190&&side*camera_eye.x>0&&z<camera_eye.z+250)continue;
-  for(int y=-215;y>-690;y-=155){texture_shade=65+(y>-400?30:0);escort_quad((Pos){side*260,y,z},(Pos){side*260,y,zz},(Pos){side*285,y-155,z},(Pos){side*285,y-155,zz},2);}
+  for(int y=-215;y>-690;y-=155){texture_shade=65+(y>-400?30:0);escort_quad((Pos){side*260,y,z},(Pos){side*260,y,zz},(Pos){side*285,y-155,z},(Pos){side*285,y-155,zz},5);}
  }}
  texture_shade=128;
  escort_trunk(-680,5440,1200,205);escort_trunk(680,5760,1270,180);escort_trunk(-620,6600,1200,175);escort_trunk(620,6900,1130,190);
