@@ -39,7 +39,15 @@ static void poll(void){}
 static int16_t input(unsigned port,unsigned device,unsigned index,unsigned id){if(port||device!=RETRO_DEVICE_JOYPAD||index)return 0;if(id==RETRO_DEVICE_ID_JOYPAD_MASK)return keys;return !!(keys&(1u<<id));}
 static void shot(const char*path){FILE*f=fopen(path,"wb");assert(f&&W&&H);fprintf(f,"P6\n%u %u\n255\n",W,H);fwrite(rgb,1,W*H*3,f);fclose(f);}
 #define LOAD(name,ret,args) ret (*name)args=dlsym(h,#name);assert(name)
-typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower,dayexitseen,dayexitentered,dayexitland,dayhp,daydamage,dayinvuln,dayfoehp,dayfoehits,dayfoestate,dayfoephase,moonphase,moontick,moonzone,moonreached,moonwalls,moonlands,moonorbstate,moonorbhits,moonflash,moongold,moongoldflash,moonside,moonplatformmask,moonplatformlands,moonvoidreturns,moonlater,moonfinal,moongemmask,moongemflash,moonpurple,moonpurplejumps,moonsweep,moonend,moonendtick,wingpage,wingpages,wingrun,winghits,wingdown,wingcrouch,wingjumps,wingrecoveries,wingfinish,wingmask,winglate,winggems,winggemflash,wingheart,wingtunnel,wingtunnelexit,wingendtick,sandmask,sandflash,sandramp,sandrocks,sandplant,sandwalls,sandlands,sandlate,sandlamp,sandpale,sandshelf,sandlatelands,sandfeet,firemask,fireflash,firering,fireroom,fireshelf,firelands,firewalls,firedamage,firelate,firelatedamage,firepuff,firezeromoves,firezerojumps,fireleaf,firelateshelf,firelatering,firerecover,firereturnring,fireportal,fireportaltick,firereturns,firereturnhit,firebranch,escortroot,escortpillar,escorttiers,escortlands,escortwalls,escortdialog,escortseen,escortactive,escortmoves,escortnpcx,escortnpcz,escortlate,escortvoids,escortgold,escortgoldflash,escortfoestage,escortfoecontacts,escortfoehits,escortfoeflash,escortfoex,escortfoez,escortflowers,escortstone,escortinner,escortgreen,escortstem,escortlower,escortupper,escortnewlands,escortleafseen,escortlastlower,escortlastupper,escortlaststem,escortreturn,escortreturntick;} Trace;
+typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower,dayexitseen,dayexitentered,dayexitland,dayhp,daydamage,dayinvuln,dayfoehp,dayfoehits,dayfoestate,dayfoephase,moonphase,moontick,moonzone,moonreached,moonwalls,moonlands,moonorbstate,moonorbhits,moonflash,moongold,moongoldflash,moonside,moonplatformmask,moonplatformlands,moonvoidreturns,moonlater,moonfinal,moongemmask,moongemflash,moonpurple,moonpurplejumps,moonsweep,moonend,moonendtick,wingpage,wingpages,wingrun,winghits,wingdown,wingcrouch,wingjumps,wingrecoveries,wingfinish,wingmask,winglate,winggems,winggemflash,wingheart,wingtunnel,wingtunnelexit,wingendtick,sandmask,sandflash,sandramp,sandrocks,sandplant,sandwalls,sandlands,sandlate,sandlamp,sandpale,sandshelf,sandlatelands,sandfeet,firemask,fireflash,firering,fireroom,fireshelf,firelands,firewalls,firedamage,firelate,firelatedamage,firepuff,firezeromoves,firezerojumps,fireleaf,firelateshelf,firelatering,firerecover,firereturnring,fireportal,fireportaltick,firereturns,firereturnhit,firebranch,escortroot,escortpillar,escorttiers,escortlands,escortwalls,escortdialog,escortseen,escortactive,escortmoves,escortnpcx,escortnpcz,escortlate,escortvoids,escortgold,escortgoldflash,escortfoestage,escortfoecontacts,escortfoehits,escortfoeflash,escortfoex,escortfoez,escortflowers,escortstone,escortinner,escortgreen,escortstem,escortlower,escortupper,escortnewlands,escortleafseen,escortlastlower,escortlastupper,escortlaststem,escortreturn,escortreturntick;int camx,camy,camz,camangle,camblocked,modelhair,modelblink;} Trace;
+static int angdiff(int a,int b){return abs(((a-b+2048)&4095)-2048);}
+static double camera_clearance2(const Trace*t,int nominal){
+ double x=t->x+490.0,z=t->z-570.0,dx=t->camx-t->x,dz=t->camz-t->z;
+ double den=dx*dx+dz*dz;
+ assert(den>(nominal-5.0)*(nominal-5.0)&&den<(nominal+5.0)*(nominal+5.0));
+ double q=-(x*dx+z*dz)/den,lo=135.0/nominal;if(q<lo)q=lo;if(q>1)q=1;
+ x+=q*dx;z+=q*dz;return x*x+z*z;
+}
 int main(int argc,char**argv){
  assert(argc>=4);void*h=dlopen(argv[1],RTLD_NOW);if(!h){fprintf(stderr,"%s\n",dlerror());return 2;}
  LOAD(retro_set_environment,void,(retro_environment_t));LOAD(retro_set_video_refresh,void,(retro_video_refresh_t));LOAD(retro_set_audio_sample,void,(retro_audio_sample_t));LOAD(retro_set_audio_sample_batch,void,(retro_audio_sample_batch_t));LOAD(retro_set_input_poll,void,(retro_input_poll_t));LOAD(retro_set_input_state,void,(retro_input_state_t));LOAD(retro_init,void,(void));LOAD(retro_deinit,void,(void));LOAD(retro_load_game,bool,(const struct retro_game_info*));LOAD(retro_unload_game,void,(void));LOAD(retro_run,void,(void));LOAD(retro_get_memory_data,void*,(unsigned));LOAD(retro_get_memory_size,size_t,(unsigned));LOAD(retro_get_system_info,void,(struct retro_system_info*));
@@ -346,7 +354,42 @@ int main(int argc,char**argv){
  // Normal input: yellow pickup, trunk collision, then shore red cap.
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(15);keys=0;TICKS(2);
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<400&&t->z<590;i++)retro_run();keys=0;TICKS(2);
- printf("day gem x%d z%d mask%x\n",t->x,t->z,t->daygems);assert(t->daygems&1);shot("build/day-gem.ppm");
+ printf("day gem x%d z%d mask%x\n",t->x,t->z,t->daygems);assert(t->daygems&1);shot("build/day-gem.ppm");printf("CAM gem yaw=%d angle=%d eye=%d,%d,%d blocked=%d\n",t->yaw,t->camangle,t->camx,t->camy,t->camz,t->camblocked);
+ if(argc>4&&!strcmp(argv[4],"camera")){
+  int px=t->x,pz=t->z,py=t->y,oldangle=t->camangle,initialyaw=t->yaw,corrected=0,maxstep=0;
+  assert(t->camblocked&&t->camangle!=t->yaw&&camera_clearance2(t,530)>=427.0*427.0&&!t->overflow);
+  shot("build/day-camera-approach.ppm");
+  printf("PASS near trunk camera finds clear sight ray while requested yaw stays %d\n",initialyaw);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;
+  int j=0,oldyaw=initialyaw;
+  for(int budget=0;j<128&&budget<144;budget++){
+   TICKS(1);int delta=(t->yaw-oldyaw)&4095,step=angdiff(t->camangle,oldangle);
+   if(step>maxstep)maxstep=step;oldangle=t->camangle;oldyaw=t->yaw;
+   if((delta!=0&&delta!=32)||t->x!=px||t->z!=pz||t->y!=py||t->overflow)printf("CAM orbit state j=%d delta=%d position=%d,%d,%d expected=%d,%d,%d overflow=%u\n",j,delta,t->x,t->y,t->z,px,py,pz,t->overflow);
+   assert((delta==0||delta==32)&&t->x==px&&t->z==pz&&t->y==py&&!t->overflow);
+   double c=camera_clearance2(t,530);if(c<427.0*427.0||step>96)printf("CAM orbit clearance j=%d step=%d d2=%.0f requested=%d actual=%d\n",j,step,c,t->yaw,t->camangle);
+   assert(c>=427.0*427.0&&step<=96);
+   if(!delta)continue;
+   j++;if(t->camangle!=t->yaw)corrected++;
+   if(j%16==0){char file[64];snprintf(file,sizeof file,"build/day-camera-orbit-%03d.ppm",j);shot(file);}
+  }
+  assert(j==128);
+  keys=0;TICKS(48);int settledyaw=t->yaw;
+  printf("CAM after release yaw=%d angle=%d pos=%d,%d,%d corrected=%d maxstep=%d\n",settledyaw,t->camangle,t->x,t->y,t->z,corrected,maxstep);
+  assert(angdiff(settledyaw,initialyaw)<=64&&t->x==px&&t->z==pz&&corrected>0&&camera_clearance2(t,530)>=427.0*427.0);
+  printf("PASS near-trunk 128-step orbit: %d corrected angles, max step %d, no player movement or overflow\n",corrected,maxstep);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_SELECT;TICKS(2);keys=0;TICKS(12);
+  assert(t->zoom&&t->x==px&&t->z==pz&&camera_clearance2(t,380)>=427.0*427.0&&!t->overflow);shot("build/day-camera-zoom.ppm");
+  printf("PASS near-trunk zoom preserves clear ray and position\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_SELECT;TICKS(2);keys=0;TICKS(12);assert(!t->zoom);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(70);keys=0;TICKS(12);
+  printf("CAM departing pos=%d,%d,%d yaw=%d angle=%d blocked=%d\n",t->x,t->y,t->z,t->yaw,t->camangle,t->camblocked);
+  assert(t->x>px+600&&abs(t->z-pz)<150&&t->yaw==settledyaw&&t->camangle==t->yaw&&!t->camblocked&&!t->overflow);
+  shot("build/day-camera-recovered.ppm");
+  printf("PASS departing trunk restores requested camera and normal rightward movement\n");
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
+
  col0=t->collisions;keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(25);keys=0;TICKS(2);assert(t->collisions>col0);printf("PASS C daylight gem and tree collision\n");
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;for(int i=0;i<500&&t->x<610;i++)retro_run();keys=0;TICKS(2);assert(t->x>=610&&t->y==0);shot("build/day-shore.ppm");
  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(14);keys=0;TICKS(20);
@@ -513,11 +556,13 @@ int main(int argc,char**argv){
  // Model inspection via ordinary controller inputs; no change to position/keys.
  for(int pg=1;pg<=3;pg++){TICKS(45);keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(2);}
  int mx=t->x,mz=t->z;keys=1u<<RETRO_DEVICE_ID_JOYPAD_SELECT;TICKS(1);keys=0;TICKS(2);
+ #define POSE(h,b) do {int left=2400;while((t->modelhair/2!=(h)||t->modelblink!=(b))&&left--)TICKS(1);assert(left>0&&t->modelhair/2==(h)&&t->modelblink==(b));} while(0)
+ POSE(-6,0);
  assert(t->zoom&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-rear.ppm");printf("PASS C revised rear silhouette and Bat in normal zoom\n");
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(2);
- assert(t->yaw==512&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-rear-quarter.ppm");
+ assert(t->yaw==512&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);POSE(5,0);shot("build/day-model-rear-quarter.ppm");
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(2);
- assert(t->yaw==1024&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-side.ppm");printf("PASS C side orbit preserves pose and gameplay state\n");
+ assert(t->yaw==1024&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);POSE(0,0);shot("build/day-model-side.ppm");printf("PASS C side orbit preserves pose and gameplay state\n");
  // Cover one full idle hair sway cycle; retain the normal orbit state.
  for(int i=0;i<28;i++){
   char path[80];TICKS(1);assert(t->yaw==1024&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);
@@ -526,19 +571,18 @@ int main(int argc,char**argv){
  printf("PASS C full idle side sway cycle preserves camera and gameplay state\n");
 
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(2);
- assert(t->yaw==1536&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-front-quarter.ppm");
+ assert(t->yaw==1536&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);POSE(-6,0);shot("build/day-model-front-quarter.ppm");
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(2);
- assert(t->yaw==2048&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-front.ppm");printf("PASS C face UV under front orbit\n");printf("PASS C rear and front three-quarter views at 45-degree orbit intervals\n");
+ assert(t->yaw==2048&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);POSE(2,0);shot("build/day-model-front.ppm");printf("PASS C face UV under front orbit\n");printf("PASS C rear and front three-quarter views at 45-degree orbit intervals\n");
  // g_trace.frames increments after drawing; capture both existing expression
  // phases by ordinary idle updates, away from phase boundaries.
- int gotopen=0,gotblink=0;
- for(int i=0;i<120&&(!gotopen||!gotblink);i++){
-  TICKS(1);assert(t->yaw==2048&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);
-  unsigned phase=(t->frames+114)%115;
-  if(!gotopen&&phase>=20&&phase<=80){shot("build/day-model-face-open.ppm");gotopen=1;}
-  if(!gotblink&&phase>=111&&phase<=113){shot("build/day-model-face-blink.ppm");gotblink=1;}
- }
- assert(gotopen&&gotblink);printf("PASS C open and closed face phases captured at fixed zoom and position\n");
+ POSE(1,0);shot("build/day-model-face-open.ppm");
+ int blink_budget=2400;
+ while((t->modelhair/2!=6||!t->modelblink||(t->frames+114)%115<111||(t->frames+114)%115>113)&&blink_budget--)TICKS(1);
+ assert(blink_budget>0);shot("build/day-model-face-blink.ppm");
+ assert(t->yaw==2048&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);
+ printf("PASS C open and closed face phases captured at fixed zoom and position\n");
+ #undef POSE
 
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_Y;TICKS(6);keys=0;TICKS(2);shot("build/day-model-swing.ppm");
  assert(t->dayslashes==1&&t->daykeys==0&&t->x==mx&&t->z==mz&&!t->overflow);printf("PASS C Bat swing preserves logical attack and position\n");

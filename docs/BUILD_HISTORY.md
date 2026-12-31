@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.49
+# Malice PS1 — native reconstruction study v0.50
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/5 flared roots and leaf clusters
+## Milestone: C 6/1/5 near-trunk camera correction
+
+Corrects an observed native reconstruction defect: the close tree approach hid the body and Bat. The camera checks a fixed-point horizontal sight segment against the tree and smoothly adjusts its visual orbit while preserving input yaw. The shallow decorative root shell now stays near ground level outside the established collision radius. Cinematic/ride cameras, player movement, collision and character assets are unchanged. See docs/day-camera-c-v050.md.
+
+## Previous work: C 6/1/5 flared roots and leaf clusters
 
 A continuous five-ring twelve-sided trunk replaces the separate triangular root faces. Thirteen independently placed, low, folded leaf clusters refine the meadow and tree bank, with variable blade length, width and native Gouraud colours. Materials, collision, controls and normal-form model preserved. Four selected native root continuity and foliage pixel checks, not a reconstruction of exact original geometry. See docs/day-foliage-c-v049.md.
 

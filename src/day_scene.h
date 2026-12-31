@@ -52,7 +52,7 @@ static const short day_rows[][3]={{-900,-1080,540},{-550,-1160,640},{-150,-1100,
 enum {DAY_NROWS=sizeof day_rows/sizeof day_rows[0]};
 static const short day_back_gems[3][2]={{120,2100},{300,2270},{420,2440}};
 static const short day_gemsites[3][2]={{-180,600},{-690,850},{-260,1000}};
-enum {DAY_MUSH_X=770,DAY_MUSH_Z=620,DAY_MUSH_Y=-68,DAY_MUSH_R=145,DAY_TREE_X=-490,DAY_TREE_Z=570,DAY_TREE_R=280,DAY_ENEMY_X=0,DAY_ENEMY_Z=370};
+enum {DAY_MUSH_X=770,DAY_MUSH_Z=620,DAY_MUSH_Y=-68,DAY_MUSH_R=145,DAY_TREE_R=280,DAY_ENEMY_X=0,DAY_ENEMY_Z=370};
 static int day_edge(int z,int side){
  for(int i=0;i<DAY_NROWS-1;i++)if(z<=day_rows[i+1][0])return day_rows[i][side]+(day_rows[i+1][side]-day_rows[i][side])*(z-day_rows[i][0])/(day_rows[i+1][0]-day_rows[i][0]);
  return day_rows[DAY_NROWS-1][side];
@@ -109,7 +109,7 @@ static void day_dialog_load(void){
 static void day_reset(void){
  day_combat_reset();
  day_intro_tick=0;day_cliff_lands=day_cliff_mask=day_cliff_seen=0;for(int i=0;i<3;i++)day_cliff_flash[i]=day_bird_lower[i]=0;day_bird_lands=day_bird_seen=0;day_exit_seen=day_exit_entered=day_exit_land=0;
- player=(Pos){0,0,-170};grounded=1;vy=0;yaw=0;alice_heading=0;alice_motion=0;closeup=0;steps=0;jump_age=0;peak=0;
+ day_camera_live=day_camera_blocked=0;player=(Pos){0,0,-170};grounded=1;vy=0;yaw=0;alice_heading=0;alice_motion=0;closeup=0;steps=0;jump_age=0;peak=0;
  day_gems=day_hit=day_slashes=day_quakes=day_mushlands=day_falls=day_enemy=0;
  day_slash_timer=day_quake_timer=day_enemy_timer=day_burst=0;day_invited=day_riding=day_ride_tick=day_rides=day_island_lands=day_boosts=0;day_cap_pulse=day_launch=day_flycam=0;day_keys=day_keypickups=day_keyflash=0;day_keymask=day_bone_lands=day_skull_seen=0;day_nest_state=day_nest_tick=day_nest_lands=day_nest_clears=day_hill_seen=0;day_page=1;day_dialog_load();
 }
@@ -318,21 +318,21 @@ static void day_terrain(void){
 /* Continuous flared trunk and buttress roots, based on the visible C
  * trunk silhouettes. Decoration only: day_tree_solid stays unchanged. */
 static void day_tree(void){
- enum {N=12,RINGS=5};
+ enum {N=12,RINGS=6};
  Pos a[RINGS][N];
- static const short ys[]={0,-86,-235,-700,-1500};
+ static const short ys[]={0,-10,-86,-235,-700,-1500};
  static const short base[N]={456,327,424,319,463,334,398,326,470,337,418,328};
- static const short flare[N]={355,307,340,301,357,304,327,303,361,310,340,303};
+ static const short flare[N]={292,284,290,280,294,283,290,282,296,285,290,282};
  uint16_t old=tpage;tpage=groundpage;cull_back=1;
  for(int j=0;j<RINGS;j++)for(int i=0;i<N;i++){
-  int ang=i*4096/N,rr=j==0?base[i]:j==1?flare[i]:j==2?275:j==3?250:208;
-  int bend=j==4?-26:j==3?-8:0;
+  int ang=i*4096/N,rr=j==0?base[i]:j==1?310:j==2?flare[i]:j==3?275:j==4?250:208;
+  int bend=j==5?-26:j==4?-8:0;
   a[j][i]=(Pos){DAY_TREE_X+bend+mul(rr,icos(ang)),ys[j],DAY_TREE_Z+mul(rr,isin(ang))};
  }
  for(int j=0;j<RINGS-1;j++)for(int i=0;i<N;i++){
   int k=(i+1)%N,si=107+mul(30,icos(i*4096/N+730)),sk=107+mul(30,icos(k*4096/N+730));
-  int up=j==0?0:j==1?6:0,down=j==0?22:j==1?4:0;
-  int v=j==0?103:64,v2=j==1?103:127;
+  int up=j==0?0:j==1?8:j==2?6:0,down=j==0?22:j==1?6:j==2?4:0;
+  int v=j==0?114:j==1?103:64,v2=j==1?114:j==2?103:127;
   day_lit_quad(a[j+1][i],a[j+1][k],a[j][i],a[j][k],64,v,127,v2,si+up,sk+up,si-down,sk-down);
  }
  cull_back=0;tpage=old;

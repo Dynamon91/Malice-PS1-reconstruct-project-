@@ -1,4 +1,5 @@
-PASS day-initial: connected lower bark pixels 4116 -> 4499; 4499/4502 in one component
-PASS day-gem: connected lower bark pixels 11281 -> 13764; 13764/13765 in one component
+PASS day-initial: connected lower bark pixels 4116 -> 4363; 4363/4364 in one component
+PASS day-gem: connected lower bark pixels (new viewpoint) 3957; 3957/3959 in one component
 PASS day-initial: selected bank teal/green pixels 658 -> 1053
-PASS day-gem: selected bank teal/green pixels 885 -> 1032
+PASS day-gem: selected bank teal/green pixels (new viewpoint) 359
+PASS root grade: only shallow 0..10-unit decorative outer shell; elevated flare within collision radius
