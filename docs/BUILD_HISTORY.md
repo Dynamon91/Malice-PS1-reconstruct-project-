@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.50
+# Malice PS1 — native reconstruction study v0.51
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/5 near-trunk camera correction
+## Milestone: C 6/1/5 foreground terrain clipping
+
+Fixes a reproduced foreground ground gap using native near-plane and oversized viewport polygon clipping for the grassy bank, with affine UV and RGB interpolation and preserved ordering-table depth. Ordinary water, side banks, roots and other rendering routes retain the previous packet path. The native camera and collision are unchanged; in two format-specific zoom captures the false blue interior pixels fall from 2,502 to zero and the real water crop is byte-identical. See docs/day-clipping-c-v051.md.
+
+## Previous work: C 6/1/5 near-trunk camera correction
 
 Corrects an observed native reconstruction defect: the close tree approach hid the body and Bat. The camera checks a fixed-point horizontal sight segment against the tree and smoothly adjusts its visual orbit while preserving input yaw. The shallow decorative root shell now stays near ground level outside the established collision radius. Cinematic/ride cameras, player movement, collision and character assets are unchanged. See docs/day-camera-c-v050.md.
 

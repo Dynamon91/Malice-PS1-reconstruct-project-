@@ -260,7 +260,123 @@ static void day_step(unsigned keys,unsigned pressed){
 }
 /* Smooth native PS1 vertex lighting; leave collision coordinates unchanged.
  * The same world-space vertex always receives the same modulation. */
+typedef struct {int x,y,u,v,r,g,b;} DayScreenVert;
+static unsigned day_screen_clip;
+static int day_lerp(int a,int b,int t){return (a*(4096-t)+b*t+2048)>>12;}
+static DayScreenVert day_screen_vert(int x,int y,int u,int v,int shade){
+ if(shade<=255)shade*=0x010101;
+ return (DayScreenVert){x,y,u,v,(shade>>16)&255,(shade>>8)&255,shade&255};
+}
+static int day_emit_gt3(DayScreenVert a,DayScreenVert b,DayScreenVert c,int z){
+ if(next+sizeof(POLY_GT3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return 0;}
+ POLY_GT3*p=(POLY_GT3*)next;setPolyGT3(p);
+ setRGB0(p,a.r,a.g,a.b);setRGB1(p,b.r,b.g,b.b);setRGB2(p,c.r,c.g,c.b);
+ setXY3(p,a.x,a.y,b.x,b.y,c.x,c.y);setUV3(p,a.u,a.v,b.u,b.v,c.u,c.v);
+ p->tpage=tpage;p->clut=0;addPrim(db[active].ot+clamp(z+(ground_pass==2?450:ground_pass?500:0),1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;return 1;
+}
+static int day_screen_dist(DayScreenVert v,int edge){
+ return edge==0?v.x:edge==1?320-v.x:edge==2?v.y:240-v.y;
+}
+static DayScreenVert day_screen_cross(DayScreenVert o,DayScreenVert i,int od,int id,int edge){
+ int t=clamp(-od*4096/(id-od),0,4096);
+ DayScreenVert v={day_lerp(o.x,i.x,t),day_lerp(o.y,i.y,t),day_lerp(o.u,i.u,t),day_lerp(o.v,i.v,t),
+  day_lerp(o.r,i.r,t),day_lerp(o.g,i.g,t),day_lerp(o.b,i.b,t)};
+ if(edge==0)v.x=0;else if(edge==1)v.x=320;else if(edge==2)v.y=0;else v.y=240;
+ return v;
+}
+/* GPU-sized primitives cannot cover a huge projected triangle. Clip the
+ * oversized screen triangle to the visible draw rectangle, interpolating
+ * the affine texture and RGB attributes and retaining its depth bucket. */
+static int day_screen_emit(DayScreenVert a,DayScreenVert b,DayScreenVert c,int z){
+ DayScreenVert v[8]={a,b,c},w[8];int n=3;
+ for(int edge=0;edge<4&&n;edge++){
+  int m=0;
+  for(int i=0;i<n;i++){
+   int j=(i+1)%n,da=day_screen_dist(v[i],edge),db=day_screen_dist(v[j],edge);
+   if(da>=0)w[m++]=v[i];
+   if((da<0)!=(db<0))w[m++]=da<0?day_screen_cross(v[i],v[j],da,db,edge):day_screen_cross(v[j],v[i],db,da,edge);
+  }
+  n=m;for(int i=0;i<n;i++)v[i]=w[i];
+ }
+ // Integer PS1 screen intersections can round a shared clipped
+ // edge inward by a fraction of a pixel. A one-pixel conservative
+ // guard only on viewport-clipped land polygons prevents hairline
+ // water leaks; the regular neighbouring mesh stays at exact GTE
+ // coordinates. The guard never goes outside the draw rectangle.
+ if(n>=3){
+  int cx=0,cy=0;for(int i=0;i<n;i++){cx+=v[i].x;cy+=v[i].y;}
+  for(int i=0;i<n;i++){
+   int sx=v[i].x*n-cx,sy=v[i].y*n-cy;
+   v[i].x=clamp(v[i].x+(sx>0)-(sx<0),0,320);
+   v[i].y=clamp(v[i].y+(sy>0)-(sy<0),0,240);
+  }
+ }
+ int emitted=0;
+ for(int i=1;i<n-1;i++)emitted+=day_emit_gt3(v[0],v[i],v[i+1],z);
+ return emitted;
+}
+static int day_lit_tri_raw(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2,int s0,int s1,int s2){
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return 0;
+ if(cull_back&&((xy[2]-xy[0])*(xy[5]-xy[1])-(xy[3]-xy[1])*(xy[4]-xy[0]))<=0)return 0;
+ DayScreenVert v[3]={day_screen_vert(xy[0],xy[1],u0,v0,s0),day_screen_vert(xy[2],xy[3],u1,v1,s1),day_screen_vert(xy[4],xy[5],u2,v2,s2)};
+ int minx=xy[0],maxx=xy[0],miny=xy[1],maxy=xy[1];
+ for(int i=1;i<3;i++){if(v[i].x<minx)minx=v[i].x;if(v[i].x>maxx)maxx=v[i].x;if(v[i].y<miny)miny=v[i].y;if(v[i].y>maxy)maxy=v[i].y;}
+ if(maxx-minx>=1024||maxy-miny>=512){
+  // On saturated GTE coordinates recompute the full projection to avoid
+  // distorting the clipped edges. This does not affect the normal path.
+  Pos p[3]={a,b,c};
+  for(int i=0;i<3;i++){
+   int dz=depth(p[i]);
+   int tx=((view.m[0][0]*p[i].x+view.m[0][1]*p[i].y+view.m[0][2]*p[i].z)>>12)+view.t[0];
+   int ty=((view.m[1][0]*p[i].x+view.m[1][1]*p[i].y+view.m[1][2]*p[i].z)>>12)+view.t[1];
+   // Keep exact GTE coordinates on every unsaturated shared vertex.
+   // Reproject only the clamped coordinate, avoiding one-pixel seams
+   // along an edge adjacent to an ordinary (unclipped) triangle.
+   if(v[i].x==-1024||v[i].x==1023)v[i].x=160+tx*210/dz;
+   if(v[i].y==-1024||v[i].y==1023)v[i].y=120+ty*210/dz;
+  }
+  day_screen_clip++;return day_screen_emit(v[0],v[1],v[2],z);
+ }
+ return day_emit_gt3(v[0],v[1],v[2],z);
+}
+/* Native near-plane clipping for Gouraud-textured day terrain. A whole
+ * triangle must not disappear just because one vertex passes the camera.
+ * Canonical outside->inside interpolation yields identical shared-edge
+ * vertices, UVs and vertex colours in neighbouring triangles. */
+typedef struct {Pos p;int u,v,r,g,b;} DayClipVert;
+enum {DAY_NEAR=112};
+static unsigned day_clip_count,day_clip_ground,day_clip_emit;
+static DayClipVert day_clip_vert(Pos p,int u,int v,int shade){
+ if(shade<=255)shade*=0x010101;
+ return (DayClipVert){p,u,v,(shade>>16)&255,(shade>>8)&255,shade&255};
+}
+static DayClipVert day_clip_cross(DayClipVert o,DayClipVert i,int od,int id){
+ int t=clamp((DAY_NEAR-od)*4096/(id-od),0,4096);
+ return (DayClipVert){{day_lerp(o.p.x,i.p.x,t),day_lerp(o.p.y,i.p.y,t),day_lerp(o.p.z,i.p.z,t)},
+  day_lerp(o.u,i.u,t),day_lerp(o.v,i.v,t),day_lerp(o.r,i.r,t),day_lerp(o.g,i.g,t),day_lerp(o.b,i.b,t)};
+}
+static int day_clip_color(DayClipVert v){return (v.r<<16)|(v.g<<8)|v.b;}
+static __attribute__((noinline)) void day_lit_land(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2,int s0,int s1,int s2){
+ int d[3]={depth(a),depth(b),depth(c)};
+ if(d[0]>=DAY_NEAR&&d[1]>=DAY_NEAR&&d[2]>=DAY_NEAR){
+  day_lit_tri_raw(a,b,c,u0,v0,u1,v1,u2,v2,s0,s1,s2);return;
+ }
+ if(d[0]<DAY_NEAR&&d[1]<DAY_NEAR&&d[2]<DAY_NEAR)return;
+ DayClipVert in[3]={day_clip_vert(a,u0,v0,s0),day_clip_vert(b,u1,v1,s1),day_clip_vert(c,u2,v2,s2)},out[4];
+ int n=0;
+ for(int i=0;i<3;i++){
+  int j=(i+1)%3,ai=d[i]>=DAY_NEAR,aj=d[j]>=DAY_NEAR;
+  if(ai)out[n++]=in[i];
+  if(ai!=aj)out[n++]=ai?day_clip_cross(in[j],in[i],d[j],d[i]):day_clip_cross(in[i],in[j],d[i],d[j]);
+ }
+ day_clip_count++;if(ground_pass==2)day_clip_ground++;
+ for(int i=1;i<n-1;i++){
+  DayClipVert a=out[0],b=out[i],c=out[i+1];
+  day_clip_emit+=day_lit_tri_raw(a.p,b.p,c.p,a.u,a.v,b.u,b.v,c.u,c.v,day_clip_color(a),day_clip_color(b),day_clip_color(c));
+ }
+}
 static void day_lit_tri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2,int s0,int s1,int s2){
+ if(ground_pass==2){day_lit_land(a,b,c,u0,v0,u1,v1,u2,v2,s0,s1,s2);return;}
  short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
  if(cull_back&&((xy[2]-xy[0])*(xy[5]-xy[1])-(xy[3]-xy[1])*(xy[4]-xy[0]))<=0)return;
  if(next+sizeof(POLY_GT3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
@@ -609,6 +725,7 @@ static void day_skull_render(void){
 #include "day_birds.h"
 #include "day_exit.h"
 static void day_render(void){
+ day_clip_count=day_clip_ground=day_clip_emit=day_screen_clip=0;
  if(day_intro_tick&&day_intro_tick<840){day_intro_render();return;}
  day_sky();day_terrain();day_leaf_border();day_tree();day_mush();day_nest_render();day_mound();day_skull_ground();day_bone_render();day_skull_render();day_cliff_decor();for(int i=0;i<3;i++)day_cliff_cap(i);day_cliff_marker();day_bird_draw();day_exit_draw();
  // Distant visual elements only, no traversable floating island topology yet.
