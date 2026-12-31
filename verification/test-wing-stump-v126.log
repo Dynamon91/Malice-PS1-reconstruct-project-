@@ -1,0 +1,31 @@
+PASS only stump mesh/new native 64x64 atlas region changes; prior materials, collision, centers, controls exact
+PASS exe: 64 of 67 earlier views exact; three approach views have 660 changes only stump support, states and pace retained
+PASS exe: 68 late actual views, 41 intentionally changed, 80968 changes solely stump support; neutral scenes and all actual gameplay states exact
+PASS exe: rider support 441381->441345; 44 mask losses (43 exact rendered color, one changed stump-overlap pixel), 8 additions
+PASS exe: 329 actual moving updates, exactly1110 VBlanks, peak 42360->42328, zero rejects; terminal Continue intact
+PASS exe: escortpacket 2816 earlier stress records and captures exact
+PASS exe: escortfirstpacket 256 earlier stress records and captures exact
+PASS exe: sandplant 256 earlier stress records and captures exact
+PASS exe: sandrock 256 earlier stress records and captures exact
+PASS exe: sandlight 256 earlier stress records and captures exact
+PASS exe: firecorridor 512 earlier stress records and captures exact
+PASS exe: fireleaf 256 earlier stress records and captures exact
+PASS exe: fireoverhead 256 earlier stress records and captures exact
+PASS exe: mooncorridor 768 earlier stress records and captures exact
+PASS exe: current human, witch, riddle scene and other side route images unchanged
+PASS cue: 64 of 67 earlier views exact; three approach views have 660 changes only stump support, states and pace retained
+PASS cue: 68 late actual views, 41 intentionally changed, 80968 changes solely stump support; neutral scenes and all actual gameplay states exact
+PASS cue: rider support 441381->441345; 44 mask losses (43 exact rendered color, one changed stump-overlap pixel), 8 additions
+PASS cue: 329 actual moving updates, exactly1110 VBlanks, peak 42360->42328, zero rejects; terminal Continue intact
+PASS cue: escortpacket 2816 earlier stress records and captures exact
+PASS cue: escortfirstpacket 256 earlier stress records and captures exact
+PASS cue: sandplant 256 earlier stress records and captures exact
+PASS cue: sandrock 256 earlier stress records and captures exact
+PASS cue: sandlight 256 earlier stress records and captures exact
+PASS cue: firecorridor 512 earlier stress records and captures exact
+PASS cue: fireleaf 256 earlier stress records and captures exact
+PASS cue: fireoverhead 256 earlier stress records and captures exact
+PASS cue: mooncorridor 768 earlier stress records and captures exact
+PASS cue: current human, witch, riddle scene and other side route images unchanged
+PASS selected source local RGB distances warm bark 277->133, cut top 1004->89; not overall fidelity
+PASS 441 matching unrelated full-suite frames identical; 5 intentional stump-visible changes

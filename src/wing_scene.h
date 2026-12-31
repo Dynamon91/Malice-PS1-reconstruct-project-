@@ -5,6 +5,7 @@
 #include "wing_dialog_font.h"
 #include "wing_late_textures.h"
 #include "wing_gold_floor.h"
+#include "wing_stump_texture.h"
 static uint16_t wing_page,wing_late_page,wing_dust_page,wing_gold_floor_page;
 static unsigned wing_late_seen,wing_gems,wing_gem_flash,wing_gem_last,wing_heart_seen,wing_tunnel_seen,wing_tunnel_exit,wing_end_tick;
 enum {WING_END_Z=7900,WING_GEMS=6,WING_HAZARDS=7};
@@ -35,6 +36,7 @@ static void wing_reset(void){
 static void wing_load(void){
  RECT r={640,256,128,128};DrawSync(0);LoadImage(&r,(const uint32_t*)wing_atlas_tex);DrawSync(0);wing_page=getTPage(2,0,640,256);RECT q={768,256,128,64};dialog_upload(&q,(PackedTexture)PACKED_TEXTURE(wing_late_tex_rle));wing_late_page=getTPage(2,0,768,256);RECT dust={896,256,64,64};dialog_upload(&dust,(PackedTexture)PACKED_TEXTURE(wing_dust_tex_rle));wing_dust_page=getTPage(2,0,896,256);
  RECT gold={960,256,64,64};dialog_upload(&gold,(PackedTexture)PACKED_TEXTURE(wing_gold_floor_tex));wing_gold_floor_page=getTPage(2,0,960,256);
+ RECT stump={768,320,64,64};dialog_upload(&stump,(PackedTexture)PACKED_TEXTURE(wing_stump_tex));
  day_alice_load();day_combat_load();wing_reset();
 }
 static void wing_step(unsigned keys,unsigned pressed){
@@ -375,13 +377,27 @@ static void wing_fire_arch(int x,int z){
  }
  texture_tint=ot;tpage=old;
 }
+/* C242: irregular warm bark and dark olive cut surface; hidden
+ * geometry and original stump positions remain estimates. */
 static void wing_stump(int x,int z){
  if(abs_i(z-player.z)>1300||!coarse_visible(x,z,160))return;
- Pos r[8],b[8];uint16_t old=tpage;tpage=wing_page;texture_tint=0x8c7c40;
- for(int i=0;i<8;i++){int a=i*512;r[i]=(Pos){x+mul(96,icos(a)),-92,z+mul(96,isin(a))};b[i]=(Pos){x+mul(125,icos(a)),0,z+mul(125,isin(a))};}
- for(int i=0;i<8;i++){int j=(i+1)&7;f_texquad(r[i],r[j],b[i],b[j],64,0,127,63);tri((Pos){x,-92,z},r[i],r[j],(i&1)?0x927c2d:0xc2a243);}
- for(int k=0;k<2;k++)for(int i=0;i<8;i++){int a=i*512,b=(i+1)*512,rr=30+k*29;quad((Pos){x+mul(rr,icos(a)),-93,z+mul(rr,isin(a))},(Pos){x+mul(rr,icos(b)),-93,z+mul(rr,isin(b))},(Pos){x+mul(rr+3,icos(a)),-93,z+mul(rr+3,isin(a))},(Pos){x+mul(rr+3,icos(b)),-93,z+mul(rr+3,isin(b))},0x68551c);}
- texture_tint=0;tpage=old;
+ Pos r[8],b[8],m[8];uint16_t old=tpage;tpage=wing_late_page;int ot=texture_tint;
+ static const short radial[]={101,92,107,96,109,91,104,97};
+ static const short height[]={92,91,89,95,96,90,94,92};
+ static const unsigned upper[]={0x6b5146,0x44332b,0x332820,0x534135,0x4d3023,0x704d36,0x965e3b,0x8c6b50};
+ static const unsigned lower[]={0x4c3b30,0x32271f,0x241d18,0x3c2b21,0x32231b,0x4e3527,0x63442e,0x68513b};
+ for(int i=0;i<8;i++){int a=i*512;r[i]=(Pos){x+mul(96*radial[i]/100,icos(a)),-height[i],z+mul(96*radial[i]/100,isin(a))};b[i]=(Pos){x+mul(125*radial[(i+2)&7]/100,icos(a)),0,z+mul(125*radial[(i+2)&7]/100,isin(a))};m[i]=(Pos){x+mul(105*radial[(i+1)&7]/100,icos(a)),-31,z+mul(105*radial[(i+1)&7]/100,isin(a))};}
+ for(int i=0;i<8;i++){
+  int j=(i+1)&7;
+  texture_tint=upper[i];
+  f_texquad(r[i],r[j],m[i],m[j],0,64,31,101);
+  texture_tint=lower[i];
+  f_texquad(m[i],m[j],b[i],b[j],0,101,31,127);
+  // UVs sample a native overhead cut surface rather than a flat tan ring.
+  int a=i*512,c=j*512;texture_tint=(i&1)?0x82826c:0x9a9677;
+  wing_lit_tri((Pos){x,-92,z},r[i],r[j],47,95,47+mul(15,icos(a)),95+mul(30,isin(a)),47+mul(15,icos(c)),95+mul(30,isin(c)),texture_tint,texture_tint,texture_tint);
+ }
+ texture_tint=ot;tpage=old;
 }
 /* C240: irregular lime-yellow warning plank, red uneven letters
  * and narrow leaning tan post. Existing placements are estimates. */
