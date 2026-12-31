@@ -377,28 +377,75 @@ static void escort_final_green(void){
  escort_blue_stem(205,5900,-290);
  texture_shade=128;
 }
-// C1445–1447: large angular luminous green form with open spaces in ribs.
-// Its identity is not established; no attack, pickup, or HP effect assigned.
-static void escort_leaf_rib(int x,int y,int z,int side,int n){
- int yy=y-65*n,span=95+n*9;Pos a={x,yy+22,z},b={x+side*span,yy-2,z+mul(18,isin(n*550))},c={x+side*(span-15),yy-38,z-8},d={x+side*17,yy-14,z+12};
- tri(a,b,d,0x3de95e);tri(b,c,d,0x1bac55);
- // A forked tip, with gaps between the lateral ribs.
- tri(b,(Pos){x+side*(span+16),yy-47,z+5},c,0x63f68e);
+// C1445–1447: hanging faceted leaf-like shield, forked green
+// upper frame and cyan/blue braces. Identity and hidden topology
+// unknown. This is a scenic silhouette/material reconstruction only.
+static void escort_luminous_lobe(int x,int y,int z,int side,int n){
+ // Three irregular paired lobes with real open gaps. The bevelled
+ // front ridge follows the tapered central leaf rather than stacked
+ // concentric rings; the outer tip bends upward.
+ static const short yy[]={-58,-132,-204},span[]={100,142,154},rise[]={48,49,41};
+ int by=y+yy[n],w=span[n],up=rise[n];
+ Pos a={x+side*13,by+24,z+4},b={x+side*(w-23),by+1,z+4},
+     c={x+side*w,by-up,z+14},d={x+side*(w-24),by-up+13,z-2},
+     e={x+side*(w-50),by-28,z-11},f={x+side*20,by-38,z+4},
+     ridge={x+side*(w/2),by-16,z-19};
+ // Bright rounded profile with a darker lower facet and cyan edge.
+ tri(a,b,ridge,0x24b74d);tri(b,c,ridge,0x42eb70);
+ tri(c,d,ridge,0x89ff9a);tri(d,e,ridge,0x5df68c);
+ tri(e,f,ridge,0x26d967);tri(f,a,ridge,0x16a747);
+ tri(a,b,e,0x117d3f);tri(b,c,e,0x1aaa51);tri(c,d,e,0x24dd69);
+}
+// A broad beveled forked prong on the upper green/cyan assembly.
+static void escort_luminous_prong(Pos a,Pos b,Pos c,Pos d,unsigned light,unsigned shade){
+ Pos ridge={(a.x+b.x+c.x+d.x)/4,(a.y+b.y+c.y+d.y)/4,(a.z+b.z+c.z+d.z)/4-10};
+ tri(a,b,ridge,shade);tri(b,c,ridge,light);tri(c,d,ridge,light);tri(d,a,ridge,shade);
 }
 static void escort_luminous_form(void){
  int x=160,z=7350,base=-290,y=base-30;
  if(!coarse_visible(x,z,330))return;
- Pos a={x,y,z},b={x-23,y-260,z+15},c={x+20,y-260,z+15},d={x,y-292,z+22};
- tri(a,b,d,0x44f16f);tri(a,d,c,0x14b852);
- for(int n=0;n<4;n++)for(int side=-1;side<=1;side+=2)escort_leaf_rib(x,y-38,z,side,n);
- // The upper fingers and bluish angular braces are scenic, not an asserted creature.
- int top=y-300;
+ // Tapered, subtly angled leaf midrib, thick central bevel. Front
+ // and back facets use independent geometry; no captured pixels.
+ static const short yy[]={0,-53,-115,-180,-247},xx[]={22,15,4,-7,-13},ww[]={3,29,43,39,24};
+ Pos l[5],r[5],m[5],back[5];
+ for(int i=0;i<5;i++){
+  l[i]=(Pos){x+xx[i]-ww[i],y+yy[i],z};r[i]=(Pos){x+xx[i]+ww[i],y+yy[i],z};
+  m[i]=(Pos){x+xx[i],y+yy[i],z-25};back[i]=(Pos){x+xx[i],y+yy[i],z+15};
+ }
+ for(int i=0;i<4;i++){quad(l[i],m[i],l[i+1],m[i+1],i&1?0x5df47c:0x45ed73);quad(m[i],r[i],m[i+1],r[i+1],0x178d43);quad(l[i],back[i],l[i+1],back[i+1],0x1aba55);quad(back[i],r[i],back[i+1],r[i+1],0x138045);}
+ for(int n=0;n<3;n++)for(int side=-1;side<=1;side+=2)
+  escort_luminous_lobe(x+xx[n+1],y,z,side,n);
+ // Thin dark green suspension struts separate shield from top.
+ int top=y-320;
+ quad((Pos){x-30,y-245,z},(Pos){x-22,y-245,z},(Pos){x-55,top+22,z+12},(Pos){x-46,top+22,z+12},0x19b14b);
+ quad((Pos){x+28,y-245,z+8},(Pos){x+36,y-245,z+8},(Pos){x+68,top+15,z+12},(Pos){x+77,top+15,z+12},0x22db57);
+ // Asymmetrical upper angular green ribbon, left triangular frame
+ // with open center and right narrow finger-like projections.
+ Pos a={x-150,top+1,z+9},b={x-94,top+54,z+4},c={x+4,top-34,z-8};
+ Pos aa={x-124,top+12,z+9},bb={x-93,top+26,z+4},cc={x-17,top-20,z-8};
+ quad(a,aa,b,bb,0x51f897);quad(b,bb,c,cc,0x22c35c);quad(c,cc,a,aa,0x5aff85);
+ escort_luminous_prong((Pos){x-38,top-15,z-6},(Pos){x+126,top+2,z+20},(Pos){x+152,top+28,z+18},(Pos){x-8,top+31,z-6},0x6fff98,0x1dad54);
+ for(int i=0;i<4;i++){
+  int xx=x+38+i*30,dy=12+(i&1)*10;
+  escort_luminous_prong((Pos){xx-13,top+12,z+11},(Pos){xx+7,top+12,z+11},
+   (Pos){xx-dy,top-32-(i&1)*12,z+31},(Pos){xx-dy-12,top-37-(i&1)*12,z+31},0x7dffb0,0x25cf66);
+ }
+ // Longer diagonal green fingers above the left central spine.
+ for(int i=0;i<3;i++){
+  int xx=x-25+i*18,tip=xx-62+(i*4);
+  escort_luminous_prong((Pos){xx-9,top-19,z-5},(Pos){xx+4,top-13,z-5},
+   (Pos){tip+10,top-93+i*4,z+12},(Pos){tip,top-99+i*4,z+12},0x70ffae,0x21d45c);
+ }
+ // Angled cyan/blue braces with forked narrow tips, seen close in C1447.
  for(int side=-1;side<=1;side+=2){
-  Pos p={x,top,z},q={x+side*115,top-12,z+38},r={x+side*90,top+18,z-36};
-  tri(p,q,r,0x3ae971);
-  for(int n=0;n<4;n++){int xx=x+side*(28+n*24);
-   tri((Pos){xx,top,z+15},(Pos){xx+side*25,top-53,z+35},(Pos){xx+side*8,top-8,z-26},n&1?0x64ff83:0x2fca66);}
-  tri((Pos){x+side*75,top+5,z+15},(Pos){x+side*142,top+65,z+25},(Pos){x+side*85,top+80,z+2},0x16458b);
+  Pos a={x+side*78,top+4,z+30},b={x+side*103,top+3,z+32},
+      c={x+side*148,top+108,z+17},d={x+side*135,top+98,z+4};
+  escort_luminous_prong(a,b,c,d,0x368fc7,0x16458b);
+  for(int i=0;i<2;i++){
+   int u=84+i*12;
+   escort_luminous_prong((Pos){x+side*u,top+8,z+29},(Pos){x+side*(u+8),top+9,z+29},
+    (Pos){x+side*(u+20),top-24,z+47},(Pos){x+side*(u+12),top-27,z+47},0x65d6e5,0x2587a8);
+  }
  }
 }
 static void escort_last_cap(void){

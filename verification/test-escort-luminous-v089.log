@@ -1,0 +1,17 @@
+PASS only the luminous form draw and helper geometry change; root and culling exact, all gameplay, materials, other actors, collision and path unchanged
+PASS optional controller mode only; old 240 and packet route statements exact
+PASS actual independent old/new form-off diagnostic source deltas
+SOURCE later C1445–1446.25: visible bright green lower leaf-like shield dominates roughly 56–60% of selected green support below normalized 45% height, long upper forked prongs and blue braces observed; masks differ from native on/off support and are not an accuracy percent or evidence of species/identity
+PASS exe: 16 matched controller views, 15 changed; all 43,439 changed image pixels confined to actual luminous form support; form-off backgrounds exact and gameplay exact
+PASS exe approach-2: local lower visible actor support 525/1184 -> 921/1484 pixels, broad lower leaf silhouette; not overall fidelity
+PASS exe orbit-0: local lower visible actor support 886/1674 -> 1115/1826 pixels, broad lower leaf silhouette; not overall fidelity
+PASS exe orbit-3: local lower visible actor support 1519/2668 -> 2464/3681 pixels, broad lower leaf silhouette; not overall fidelity
+PASS exe: actual 100/600 VBlank update budget retained, maximum1805->1919 polygons, zero overflow
+PASS cue: 16 matched controller views, 15 changed; all 43,439 changed image pixels confined to actual luminous form support; form-off backgrounds exact and gameplay exact
+PASS cue approach-2: local lower visible actor support 525/1184 -> 921/1484 pixels, broad lower leaf silhouette; not overall fidelity
+PASS cue orbit-0: local lower visible actor support 886/1674 -> 1115/1826 pixels, broad lower leaf silhouette; not overall fidelity
+PASS cue orbit-3: local lower visible actor support 1519/2668 -> 2464/3681 pixels, broad lower leaf silhouette; not overall fidelity
+PASS cue: actual 100/600 VBlank update budget retained, maximum1805->1919 polygons, zero overflow
+PASS exe: full 240 controls, all 2816 camera-stress frames zero drop, peak 98948 of114688 bytes, all 352 HUD masks exact
+PASS cue: full 240 controls, all 2816 camera-stress frames zero drop, peak 98948 of114688 bytes, all 352 HUD masks exact
+PASS 409 matching full-suite non-Area13 capture files byte-identical across old/new build

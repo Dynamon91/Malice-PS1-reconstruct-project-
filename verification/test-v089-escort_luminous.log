@@ -1,0 +1,34 @@
+ESCORTLUMINOUS approach-0 frame 1689 root 180 -290 6720 yaw 0 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 0 overflow 0 polys 62
+ESCORTLUMINOUS approach-1 frame 1709 root 180 -290 6900 yaw 0 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 0 overflow 0 polys 50
+ESCORTLUMINOUS approach-2 frame 1725 root 180 -290 7040 yaw 0 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 0 overflow 0 polys 58
+ESCORTLUMINOUS approach-3 frame 1745 root 180 -290 7220 yaw 0 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 54
+ESCORTLUMINOUS close frame 1749 root 180 -290 7220 yaw 0 heading 0 zoom 1 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 72
+ESCORTLUMINOUS orbit-0 frame 1771 root 180 -290 7220 yaw 512 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 79
+ESCORTLUMINOUS orbit-1 frame 1789 root 180 -290 7220 yaw 1024 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 138
+ESCORTLUMINOUS orbit-2 frame 1807 root 180 -290 7220 yaw 1536 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 396
+ESCORTLUMINOUS orbit-3 frame 1825 root 180 -290 7220 yaw 2048 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 517
+ESCORTLUMINOUS orbit-4 frame 1843 root 180 -290 7220 yaw 2560 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 299
+ESCORTLUMINOUS orbit-5 frame 1861 root 180 -290 7220 yaw 3072 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 160
+ESCORTLUMINOUS orbit-6 frame 1879 root 180 -290 7220 yaw 3584 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 104
+ESCORTLUMINOUS orbit-7 frame 1897 root 180 -290 7220 yaw 0 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 54
+PASS ESCORTLUMINOUS 600 VBlanks updates 100 max polygons 1919 overflow 0
+ESCORTLUMINOUS pass-0 frame 2009 root 180 -290 7320 yaw 0 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 58
+ESCORTLUMINOUS pass-1 frame 2021 root 180 -290 7420 yaw 0 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 56
+ESCORTLUMINOUS pass-2 frame 2033 root 180 -290 7520 yaw 0 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 54
+ESCORTLUMINOUS approach-0 frame 1689 root 180 -290 6720 yaw 0 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 0 overflow 0 polys 62
+ESCORTLUMINOUS approach-1 frame 1709 root 180 -290 6900 yaw 0 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 0 overflow 0 polys 50
+ESCORTLUMINOUS approach-2 frame 1725 root 180 -290 7040 yaw 0 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 0 overflow 0 polys 58
+ESCORTLUMINOUS approach-3 frame 1745 root 180 -290 7220 yaw 0 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 54
+ESCORTLUMINOUS close frame 1749 root 180 -290 7220 yaw 0 heading 0 zoom 1 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 72
+ESCORTLUMINOUS orbit-0 frame 1771 root 180 -290 7220 yaw 512 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 79
+ESCORTLUMINOUS orbit-1 frame 1789 root 180 -290 7220 yaw 1024 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 138
+ESCORTLUMINOUS orbit-2 frame 1807 root 180 -290 7220 yaw 1536 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 396
+ESCORTLUMINOUS orbit-3 frame 1825 root 180 -290 7220 yaw 2048 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 517
+ESCORTLUMINOUS orbit-4 frame 1843 root 180 -290 7220 yaw 2560 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 299
+ESCORTLUMINOUS orbit-5 frame 1861 root 180 -290 7220 yaw 3072 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 160
+ESCORTLUMINOUS orbit-6 frame 1879 root 180 -290 7220 yaw 3584 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 104
+ESCORTLUMINOUS orbit-7 frame 1897 root 180 -290 7220 yaw 0 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 54
+PASS ESCORTLUMINOUS 600 VBlanks updates 100 max polygons 1919 overflow 0
+ESCORTLUMINOUS pass-0 frame 2009 root 180 -290 7320 yaw 0 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 58
+ESCORTLUMINOUS pass-1 frame 2021 root 180 -290 7420 yaw 0 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 56
+ESCORTLUMINOUS pass-2 frame 2033 root 180 -290 7520 yaw 0 heading 0 zoom 0 lands 10 walls 240 hp 4 contacts 2 active 1 seen 1 overflow 0 polys 54

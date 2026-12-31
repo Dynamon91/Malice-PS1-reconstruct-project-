@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.88
+# Malice PS1 — native reconstruction study v0.89
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/13 broad-leaf green material
+## Milestone: C 6/1/13 luminous angular green form
+
+Independent faceted tapered leaf-like shield, three paired hooked lobes with genuine gaps, irregular upper triangular frame, diagonal green prongs and blue/cyan braces, based on later C1445–1447. 16 actual matched controller views per format, 43,439 changes confined to the form, state and unrelated pixels unchanged. The broad lower silhouette is locally closer to the observed motif; exact original shape/identity unknown. 240 controller checks per format, 2,816 stress updates zero rejected GPU submissions, all 352 sampled HUDs intact. See docs/escort-luminous-c-v089.md.
+
+## Previous work: C 6/1/13 broad-leaf green material
 
 Independently generated 64×64 opaque RGB555 foliage atlas with 72 layered periodic broad leaves and subtle shading; only existing atlas contents change. Actual 20 paired views per format isolate 390,878 changed pixels to green floor support. Aggregate local source palette distance 480→68, selected native pixels with green channel ≥240 drop from 37,718 to zero; ten of eleven approximate motif comparisons improve (bright upper scene remains darker). Actual gameplay, geometry and packet counts unchanged. Legacy saturated-green test retained for archived v0.87; current vegetation coverage and highlight assertions verify intentionally reduced saturation. 240 controller checks per format; all 2,816 stress updates zero rejected GPU submissions, 352 complete sampled HUDs. See docs/escort-green-c-v088.md.
 
