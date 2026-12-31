@@ -384,6 +384,23 @@ static void wing_heart_draw(void){
 /* C249--251: deep red longitudinal ridges and changing orange/gold
  * cast near the fire opening. The phase and original lighting are
  * estimates; preserve all existing tunnel geometry and gameplay. */
+/* Native FT4 for a planar interior floor segment, falling back to
+ * the established clipped triangles at the near plane. */
+static void wing_tunnel_floor_quad(Pos a,Pos b,Pos c,Pos d,int u0,int u1){
+ int z0=depth(a),z1=depth(b),z2=depth(c),z3=depth(d);
+ if(z0<104||z1<104||z2<104||z3<104){f_texquad(a,b,c,d,u0,0,u1,63);return;}
+ short xy[8] __attribute__((aligned(4)));
+ SVECTOR aa={a.x,a.y,a.z,0},bb={b.x,b.y,b.z,0},cc={c.x,c.y,c.z,0},dd={d.x,d.y,d.z,0};
+ gte_ldv3(&aa,&bb,&cc);gte_rtpt();
+ gte_stsxy0((uint32_t*)(xy+0));gte_stsxy1((uint32_t*)(xy+2));gte_stsxy2((uint32_t*)(xy+4));
+ gte_ldv0(&dd);gte_rtps();gte_stsxy((uint32_t*)(xy+6));
+ if((xy[0]<0&&xy[2]<0&&xy[4]<0&&xy[6]<0)||(xy[0]>=320&&xy[2]>=320&&xy[4]>=320&&xy[6]>=320)||(xy[1]<0&&xy[3]<0&&xy[5]<0&&xy[7]<0)||(xy[1]>=240&&xy[3]>=240&&xy[5]>=240&&xy[7]>=240))return;
+ int z=(z0+z1+z2+z3)/32;if(z<=0||z>=OT_LEN)return;
+ if(next+sizeof(POLY_FT4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,texture_tint>>16,(texture_tint>>8)&255,texture_tint&255);
+ setXY4(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5],xy[6],xy[7]);setUV4(p,u0,0,u1,0,u0,63,u1,63);
+ p->tpage=tpage;p->clut=0;addPrim(db[active].ot+clamp(z+500,1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
+}
 static void wing_tunnel_draw(void){
  if(player.z<6100||player.z>7850)return;
  uint16_t old=tpage;tpage=wing_late_page;
@@ -398,18 +415,30 @@ static void wing_tunnel_draw(void){
   unsigned low=(rr<<16)|(gg<<8)|bb;
   unsigned top=(rr<<16)|(clamp(gg+28,1,185)<<8)|bb;
   unsigned right=(((rr*3)>>2)<<16)|(((gg*3)>>2)<<8)|bb;
+  // C249--251: enclosed irregular trunk-like cross section. Adjacent
+  // strips/facets share identical vertices (no gaps between radii).
+  // Lowered roof and tessellated floor are visual approximations only.
+  static const short rx[]={440,386,220,0,-224,-384,-448,-390,-230,-7,223,389};
+  static const short ry[]={-239,-115,-12,12,-10,-109,-235,-322,-366,-399,-374,-320};
+  // Wing camera always uses zero yaw and default focal length.
+  // Compute the exact old coarse_visible depth and bound once per strip.
+  int dd=depth((Pos){0,0,z+70}),bound=(dd+260)*3/4+260;
   for(int i=0;i<12;i++){
-   // Open cylindrical trunk-like interior, radial red-brown ridges and dark center.
-   int a=i*4096/12,b=(i+1)*4096/12,r=450+mul(18,isin(i*900));
-   Pos p={mul(r,icos(a)),-360+mul(r,isin(a)),z},q={mul(r,icos(b)),-360+mul(r,isin(b)),z};
+   int j=(i+1)%12;
+   Pos p={rx[i],ry[i],z},q={rx[j],ry[j],z};
    Pos u={p.x,p.y,z+140},v={q.x,q.y,z+140};
-   if((p.y>4&&q.y>4)||(!coarse_visible((p.x+q.x)/2,z+70,260)))continue;
+   // Dedicated floor already covers the two bottom facets. Avoid
+   // drawing non-ground surface triangles over the rider boots.
+   if((p.y>-20&&q.y>-20)||dd+260<=104||abs_i((p.x+q.x)/2+view.t[0])>=bound)continue;
    texture_tint=(i>=6)?top:(i<3?right:low);
    f_texquad(p,q,u,v,0,0,63,63);
   }
   {ground_pass=1;
    texture_tint=low;
-   f_texquad((Pos){-440,-1,z},(Pos){440,-1,z},(Pos){-440,-1,z+140},(Pos){440,-1,z+140},0,0,63,63);
+   for(int c=0;c<2;c++){
+    int x=-440+c*440,u=c*32;
+    wing_tunnel_floor_quad((Pos){x,-1,z},(Pos){x+440,-1,z},(Pos){x,-1,z+140},(Pos){x+440,-1,z+140},u,u+31);
+   }
    ground_pass=0;}
  }
  texture_tint=0;tpage=old;

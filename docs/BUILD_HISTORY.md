@@ -609,3 +609,10 @@ All six forest tutorial pages now use independently hand-authored blue-white irr
 The late forest tunnel now uses an independently authored opaque 64 × 64 RGB555 material with rough longitudinal red/amber ridges, deep contrast and a changing warm cast near the fire opening, based on C249–251. The sign and dust textures are exactly retained; tunnel geometry, camera and gameplay remain unchanged. Two initial trial variants were rejected for slower actual native updates. The final cached strip tint restores the exact former pace.
 
 68 fixed-phase late-route views, 29 visibly altered, 570,419 changed pixels constrained to tunnel surface support. Surface-off neutral renders and all actual gameplay states exact. The standalone controller route preserves 329 updates in exactly 1,133 VBlanks, peak packet usage 42,152 bytes with zero rejects and the terminal Continue menu. All 67 preceding wing rider/UI captures remain exact. Full suite 240 per format. See docs/wing-tunnel-material-v118.md.
+
+
+## Milestone v0.119: late tunnel geometry
+
+The late forest tunnel now has an irregular shared 12-vertex cross section, a lower visible roof and two floor columns using native FT4 polygons with near-plane clipped FT3 fallback. This reduces the previous discontinuities and pronounced affine zigzags without changing gameplay or collision. An initial candidate obscured the rider boots; redundant near-ground wall facets were removed and independent visibility tests now pass. The original source geometry remains unknown.
+
+68 fixed-phase late-route views, 29 visibly altered, 522,720 changes constrained to tunnel surfaces. All 435,140 formerly visible rider-support pixels remain visible in actual RGB; the 339 mask-only differences are identical rendered colors, not lost visibility. The same 329 gameplay updates now use 1,128 instead of 1,133 VBlanks, with unchanged peak packet usage 42,152 bytes and zero rejects; terminal Continue intact. All 67 preceding rider/UI captures remain exact. Full suite 240 per format. See docs/wing-tunnel-shape-v119.md.

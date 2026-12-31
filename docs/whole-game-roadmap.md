@@ -171,3 +171,8 @@ All six forest tutorial pages now use independently hand-authored blue-white irr
 ### v0.118 late tunnel material
 
 The late forest tunnel now uses an independently authored opaque 64 × 64 RGB555 material with rough longitudinal red/amber ridges, deep contrast and a changing warm cast near the fire opening, based on C249–251. The sign and dust textures are exactly retained; tunnel geometry, camera and gameplay remain unchanged. Two initial trial variants were rejected for slower actual native updates. The final cached strip tint restores the exact former pace. 68 native late-route views; roof structure and affine floor geometry need further refinement. Other original details remain unknown.
+
+
+### v0.119 late tunnel geometry
+
+The late forest tunnel now has an irregular shared 12-vertex cross section, a lower visible roof and two floor columns using native FT4 polygons with near-plane clipped FT3 fallback. This reduces the previous discontinuities and pronounced affine zigzags without changing gameplay or collision. An initial candidate obscured the rider boots; redundant near-ground wall facets were removed and independent visibility tests now pass. The original source geometry remains unknown. 68 native late-route views; remaining flame opening, illumination and other visual details not yet matched.
