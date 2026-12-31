@@ -8,6 +8,15 @@ import re, json, hashlib, sys
 import numpy as np
 from PIL import Image
 root=Path(__file__).resolve().parents[1]
+# Later verified visual revisions may intentionally overlap these old
+# captures. Run the exact historical assertions against the retained
+# native archive rather than silently relaxing their thresholds.
+capture_root=root/'build'
+argv=sys.argv[1:]
+if '--capture-root' in argv:
+    idx=argv.index('--capture-root')
+    capture_root=Path(argv[idx+1])
+    del argv[idx:idx+2]
 src=(root/'src/day_textures.h').read_text()
 m=re.search(r'day_atlas_tex\[\d+\].*?\{(.*?)\};',src,re.S)
 a=np.array([int(v,16) for v in re.findall(r'0x[0-9a-f]{4}',m.group(1))],dtype=np.uint16).reshape(192,128)
@@ -30,8 +39,8 @@ for source,alpha,inner,outer,edge in [
     hashes.append(f'{h:08x}')
 print('PASS four native RGB555 64x64 transition masks have exact old inner edges and clear-blue outer edges')
 baseline=json.loads((root/'tests/day_water_edge_baseline.json').read_text())
-if len(sys.argv)>1:
-    d=Path(sys.argv[1])
+if argv:
+    d=Path(argv[0])
     for n,v in baseline.items():
         p=d/'horizon-cue'/f'day-horizon-orbit-{n}.ppm'
         assert hashlib.sha256(p.read_bytes()).hexdigest()==v['frame_sha256']
@@ -45,7 +54,7 @@ for fmt in ('exe','cue'):
     m=re.search(r'WATER fades ([0-9a-f]{8}) ([0-9a-f]{8}) ([0-9a-f]{8}) ([0-9a-f]{8}) strips=(\d+)',log)
     assert m and list(m.groups()[:4])==hashes and int(m.group(5))>0,fmt
     print(f'PASS {fmt}: all four runtime-generated tile hashes match; {m.group(5)} visible fade strips at first island')
-    base=root/f'build/horizon-{fmt}'
+    base=capture_root/f'horizon-{fmt}'
     frame=lambda n:np.asarray(Image.open(base/f'day-horizon-orbit-{n}.ppm').convert('RGB'),dtype=np.int16)
     for n,v in baseline.items():
         a=frame(n)[120:240]

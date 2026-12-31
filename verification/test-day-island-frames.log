@@ -1,0 +1,16 @@
+PASS island 1: independent top-edge support min margin 6.85, same center/elevation/radius, blunt base height 221
+PASS island 2: independent top-edge support min margin 7.25, same center/elevation/radius, blunt base height 198
+PASS island 3: independent top-edge support min margin 9.78, same center/elevation/radius, blunt base height 193
+PASS island 4: independent top-edge support min margin 8.17, same center/elevation/radius, blunt base height 220
+PASS exe: actual native side texture hash, all 32 support edges, full orbit, and 150/600 benchmark
+PASS exe: 399,601 independently masked unaffected scene pixels exact across 10 views; 283/445 old water-edge samples still outside island/actor footprints and pass original max jump
+PASS exe: 15,198/15,200 old skyline sample pixels restore; only two rotating gold key pixels differ
+PASS exe rock underside: RGB median (32, 56, 16) -> (0, 0, 0), C625 target (0, 0, 0), palette L1 104 -> 0
+PASS exe grass interior: RGB median (0, 72, 8) -> (0, 72, 8), C625 target (0, 75, 6), palette L1 5 -> 5
+PASS exe grass edge: RGB median (0, 80, 8) -> (0, 56, 0), C625 target (0, 49, 13), palette L1 36 -> 20
+PASS cue: actual native side texture hash, all 32 support edges, full orbit, and 150/600 benchmark
+PASS cue: 399,601 independently masked unaffected scene pixels exact across 10 views; 283/445 old water-edge samples still outside island/actor footprints and pass original max jump
+PASS cue: 15,198/15,200 old skyline sample pixels restore; only two rotating gold key pixels differ
+PASS cue rock underside: RGB median (32, 56, 16) -> (0, 0, 0), C625 target (0, 0, 0), palette L1 104 -> 0
+PASS cue grass interior: RGB median (0, 72, 8) -> (0, 72, 8), C625 target (0, 75, 6), palette L1 5 -> 5
+PASS cue grass edge: RGB median (0, 80, 8) -> (0, 56, 0), C625 target (0, 49, 13), palette L1 36 -> 20

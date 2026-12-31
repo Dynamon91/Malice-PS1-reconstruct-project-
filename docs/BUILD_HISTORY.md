@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.54
+# Malice PS1 — native reconstruction study v0.55
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/5 water / skyline render priority
+## Milestone: C 6/1/5 four local floating islands
+
+Four irregular eight-point caps now have distinct shoulder and truncated base profiles, radial grass light, and a 64×64 runtime-generated shaded grass/earth material. All 32 native fixed-point top edges enclose the unchanged conservative circular support. Distant LOD and backface rejection retain 150 updates per 600 VBlanks. The local C625 underside and rim palette improve; 399,601 masked unaffected pixels remain exact across ten orbit views per format. See docs/day-islands-c-v055.md.
+
+## Previous work: C 6/1/5 water / skyline render priority
 
 Corrects a reproduced native ordering defect: the finite water grid projected above and hid the distant landscape when orbiting the first island. The native background bucket now draws both base water and its fade strips behind the opaque panorama. Ten controller-driven views verify 62,734 corrected upper pixels, 7,721 warm silhouette pixels restored, and all 384,000 lower pixels unchanged per format. The previous edge transitions and physics remain intact. See docs/day-water-occlusion-c-v054.md.
 

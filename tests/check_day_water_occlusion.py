@@ -8,6 +8,15 @@ import hashlib,json,sys
 import numpy as np
 from PIL import Image
 root=Path(__file__).resolve().parents[1]
+# Later verified visual revisions may intentionally overlap these old
+# captures. Run the exact historical assertions against the retained
+# native archive rather than silently relaxing their thresholds.
+capture_root=root/'build'
+argv=sys.argv[1:]
+if '--capture-root' in argv:
+    idx=argv.index('--capture-root')
+    capture_root=Path(argv[idx+1])
+    del argv[idx:idx+2]
 samples=json.loads((root/'tests/day_water_occlusion_baseline.json').read_text())
 def rgb(p):
     return np.asarray(Image.open(p).convert('RGB'),dtype=np.uint8)
@@ -20,14 +29,14 @@ for fmt in ('exe','cue'):
     changed=restored=0
     for n,v in samples.items():
         name=f'day-horizon-orbit-{n}.ppm'
-        b=rgb(root/f'build/horizon-{fmt}'/name)
+        b=rgb(capture_root/f'horizon-{fmt}'/name)
         assert b.shape==(240,320,3)
         assert sha(b[120:])==v['lower_rgb_sha'],(fmt,n,'near-water or foreground changed')
         assert sha(b)==v['new_rgb_sha'],(fmt,n,'native orbit changed')
         nw=int(warm(b[:120]).sum())
         assert nw==v['new_warm']
-        if len(sys.argv)>1:
-            a=rgb(Path(sys.argv[1])/f'horizon-{fmt}'/name)
+        if argv:
+            a=rgb(Path(argv[0])/f'horizon-{fmt}'/name)
             assert sha(a)==v['old_rgb_sha']
             diff=(a!=b).any(2)
             assert not diff[120:].any()

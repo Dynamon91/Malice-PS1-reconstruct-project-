@@ -60,7 +60,7 @@ static int day_edge(int z,int side){
 static int day_mush_here(int x,int z){int dx=x-DAY_MUSH_X,dz=z-DAY_MUSH_Z;return dx*dx+dz*dz<DAY_MUSH_R*DAY_MUSH_R;}
 static int day_on_land(int x,int z){return z>=day_rows[0][0]&&z<=day_rows[DAY_NROWS-1][0]&&x>=day_edge(z,1)&&x<=day_edge(z,2);}
 static int day_island_at(int x,int z){
- // 7-sided caps: conservative circular support radius inside the visible mesh.
+ // Conservative circular support radius inside the independently modeled caps.
  for(int i=0;i<DAY_NISLANDS;i++){
   const DayIsland *a=&day_islands[i];int dx=x-a->x,dz=z-a->z,r=a->r-18;
   if(dx*dx+dz*dz<r*r)return i;
@@ -114,7 +114,9 @@ static void day_reset(void){
  day_slash_timer=day_quake_timer=day_enemy_timer=day_burst=0;day_invited=day_riding=day_ride_tick=day_rides=day_island_lands=day_boosts=0;day_cap_pulse=day_launch=day_flycam=0;day_keys=day_keypickups=day_keyflash=0;day_keymask=day_bone_lands=day_skull_seen=0;day_nest_state=day_nest_tick=day_nest_lands=day_nest_clears=day_hill_seen=0;day_page=1;day_dialog_load();
 }
 #include "day_horizon_texture.h"
-static uint16_t day_water_fade_page[4];
+static uint16_t day_water_fade_page[4],day_island_sidepage;
+static uint32_t day_island_sidehash,day_island_support_mask;
+static void day_island_check_support(void);
 static uint32_t day_water_fade_hash[4];
 static uint16_t day_horizon_pages[2],day_horizon_palette;
 static unsigned day_horizon_offset,day_horizon_packets;
@@ -149,8 +151,30 @@ static void day_water_fades_load(void){
   day_water_fade_page[side]=getTPage(2,0,640+side*64,0);
  }
 }
+/* Independent dark grass/earth material derived from our own atlas.
+ * A grassy fringe gives way to irregular almost-black rock. No video
+ * pixels or additional static texture allocation. Native VRAM 896,64. */
+static void day_island_side_load(void){
+ RECT r={896,64,64,64};DrawSync(0);uint32_t h=2166136261u;
+ for(int y=0;y<64;y++)for(int x=0;x<64;x++){
+  unsigned g=day_atlas_tex[((y*2+x/5)&63)*128+((x*2)&63)];
+  unsigned b=day_atlas_tex[(64+((y+3*x/8)&63))*128+64+x];
+  int edge=17+mul(4,isin(x*455))+mul(3,icos(x*937));
+  int f=clamp((edge-y)*4096/12,0,4096);
+  int rr=1+((b&31)>>3),gg=1+((b>>5)&31)/8,bb=1;
+  rr=(rr*(4096-f)+((g&31)/2)*f+2048)>>12;
+  gg=(gg*(4096-f)+(((g>>5)&31)*3/4)*f+2048)>>12;
+  bb=(bb*(4096-f)+(((g>>10)&31)/2)*f+2048)>>12;
+  int dark=clamp(y-20,0,44);
+  rr=rr*(64-dark)/64;gg=gg*(64-dark)/64;bb=bb*(64-dark)/64;
+  unsigned w=rr|(gg<<5)|(bb<<10);if(!w)w=0x8000; // opaque black, not zero texel
+  dialog_pixels[y*64+x]=w;h=(h^(w&255))*16777619u;h=(h^(w>>8))*16777619u;
+ }
+ LoadImage(&r,(const uint32_t*)dialog_pixels);DrawSync(0);
+ day_island_sidepage=getTPage(2,0,896,0);day_island_sidehash=h;
+}
 static void day_load(void){
- RECT r={640,256,128,192};DrawSync(0);LoadImage(&r,(const uint32_t*)day_atlas_tex);DrawSync(0);RECT k={768,256,128,64};dialog_upload(&k,(PackedTexture)PACKED_TEXTURE(day_keyhud_tex_rle));day_key_page=getTPage(2,0,768,256);RECT sk={896,256,64,64};LoadImage(&sk,(const uint32_t*)day_skull_stone_tex);DrawSync(0);day_skull_page=getTPage(2,0,896,256);RECT dc={832,320,64,64};LoadImage(&dc,(const uint32_t*)day_cliff_tex);DrawSync(0);day_cliff_page=getTPage(2,0,832,256);RECT cr={768,320,64,64},cp={896,320,64,64};LoadImage(&cr,(const uint32_t*)day_cliff_red_tex);DrawSync(0);LoadImage(&cp,(const uint32_t*)day_cliff_pulse_tex);DrawSync(0);day_cliff_red_page=getTPage(2,0,768,256);day_cliff_pulse_page=getTPage(2,0,896,256);RECT bb={768,384,64,64},bh={832,384,64,64},bn={896,384,64,64};LoadImage(&bb,(const uint32_t*)day_bird_body_tex);DrawSync(0);LoadImage(&bh,(const uint32_t*)day_bird_head_tex);DrawSync(0);LoadImage(&bn,(const uint32_t*)day_bird_nest_tex);DrawSync(0);day_bird_body_page=getTPage(2,0,768,256);day_bird_head_page=getTPage(2,0,832,256);day_bird_nest_page=getTPage(2,0,896,256);RECT em={768,448,64,64};LoadImage(&em,(const uint32_t*)day_exit_metal_tex);DrawSync(0);day_exit_metal_page=getTPage(2,0,768,256);RECT w={896,192,64,64};LoadImage(&w,(const uint32_t*)cat_nest_tex);DrawSync(0);day_alice_load();day_combat_load();day_horizon_load();day_water_fades_load();day_reset();day_intro_seen=0;day_intro_tick=1;day_page=6;day_dialog_load();day_intro_start=(unsigned)VSync(-1);
+ RECT r={640,256,128,192};DrawSync(0);LoadImage(&r,(const uint32_t*)day_atlas_tex);DrawSync(0);RECT k={768,256,128,64};dialog_upload(&k,(PackedTexture)PACKED_TEXTURE(day_keyhud_tex_rle));day_key_page=getTPage(2,0,768,256);RECT sk={896,256,64,64};LoadImage(&sk,(const uint32_t*)day_skull_stone_tex);DrawSync(0);day_skull_page=getTPage(2,0,896,256);RECT dc={832,320,64,64};LoadImage(&dc,(const uint32_t*)day_cliff_tex);DrawSync(0);day_cliff_page=getTPage(2,0,832,256);RECT cr={768,320,64,64},cp={896,320,64,64};LoadImage(&cr,(const uint32_t*)day_cliff_red_tex);DrawSync(0);LoadImage(&cp,(const uint32_t*)day_cliff_pulse_tex);DrawSync(0);day_cliff_red_page=getTPage(2,0,768,256);day_cliff_pulse_page=getTPage(2,0,896,256);RECT bb={768,384,64,64},bh={832,384,64,64},bn={896,384,64,64};LoadImage(&bb,(const uint32_t*)day_bird_body_tex);DrawSync(0);LoadImage(&bh,(const uint32_t*)day_bird_head_tex);DrawSync(0);LoadImage(&bn,(const uint32_t*)day_bird_nest_tex);DrawSync(0);day_bird_body_page=getTPage(2,0,768,256);day_bird_head_page=getTPage(2,0,832,256);day_bird_nest_page=getTPage(2,0,896,256);RECT em={768,448,64,64};LoadImage(&em,(const uint32_t*)day_exit_metal_tex);DrawSync(0);day_exit_metal_page=getTPage(2,0,768,256);RECT w={896,192,64,64};LoadImage(&w,(const uint32_t*)cat_nest_tex);DrawSync(0);day_alice_load();day_combat_load();day_horizon_load();day_water_fades_load();day_island_side_load();day_island_check_support();day_reset();day_intro_seen=0;day_intro_tick=1;day_page=6;day_dialog_load();day_intro_start=(unsigned)VSync(-1);
 }
 static void day_attack(int quake){
  day_combat_attack(quake);
@@ -553,6 +577,70 @@ static void day_creature(void){
  for(int i=0;i<6;i++){int k=(i+1)%6;tri((Pos){x,y-87,z},a[i],a[k],(i&1)?0x8429ad:0x9b48cc);quad(a[i],a[k],b[i],b[k],0x68368c);tri((Pos){x,y-5,z},b[i],b[k],0x438eaa);}
  for(int s=-1;s<=1;s+=2)box(x+22*s,y,z,10,18,14,0x18272c);
 }
+/* Four distinct silhouettes. Radii, top y and conservative gameplay
+ * support are independent: all eight top edges enclose the old support.
+ * C620-626 shows a dark tapered, blunt underside and green tufts at the
+ * shoulders, not a regular point-ended prism. Hidden profiles estimated. */
+typedef struct {short rotation;uint8_t rim[8],shoulder[8],base[8];short height,shiftx,shiftz;} DayIslandSkin;
+static const DayIslandSkin day_island_skin[DAY_NISLANDS]={
+ {  64,{104,102,112,104,101,108,106,102},{91,98,90,88,93,89,95,90},{30,49,42,37,35,48,42,35},108,-12,7},
+ { 192,{101,112,103,109,102,106,112,101},{88,95,93,90,89,94,90,87},{39,43,30,46,42,35,48,36},132,10,-8},
+ { 320,{107,102,104,113,102,108,103,110},{93,89,97,90,87,97,88,93},{44,37,47,38,34,40,47,35},125,-9,-10},
+ { 448,{101,106,111,103,108,102,105,109},{89,96,92,91,97,89,93,90},{40,49,36,37,43,35,45,33},116,8,11}
+};
+// Verify actual integer SDK trigonometry and all 32 top edges at load.
+static void day_island_check_support(void){
+ day_island_support_mask=0;
+ for(int id=0;id<DAY_NISLANDS;id++){
+  const DayIsland*a=&day_islands[id];const DayIslandSkin*m=&day_island_skin[id];
+  int x[8],z[8],support=a->r-18;
+  for(int i=0;i<8;i++){int ang=i*512+m->rotation,rt=a->r*m->rim[i]/100;x[i]=mul(rt,icos(ang));z[i]=mul(rt,isin(ang));}
+  for(int i=0;i<8;i++){
+   int k=(i+1)&7,dx=x[k]-x[i],dz=z[k]-z[i],cross=x[i]*z[k]-z[i]*x[k];
+   if(cross>0&&(uint64_t)cross*cross>=(uint64_t)support*support*(dx*dx+dz*dz))day_island_support_mask|=1u<<(id*8+i);
+  }
+ }
+}
+static void day_local_island(int id){
+ const DayIsland*a=&day_islands[id];const DayIslandSkin*m=&day_island_skin[id];
+ int x=a->x,y=a->y,z=a->z,r=a->r;
+ if(!coarse_visible(x,z,r+100))return;
+ int detail=abs_i(x-player.x)+abs_i(z-player.z)<1450;
+ Pos top[8],shoulder[8],base[8];int u[8],v[8],light[8];
+ uint16_t old=tpage;tpage=groundpage;int oldcull=cull_back;cull_back=1;
+ for(int i=0;i<8;i++){
+  int ang=i*512+m->rotation,cs=icos(ang),sn=isin(ang);
+  int rt=r*m->rim[i]/100,rs=r*m->shoulder[i]/100,rb=r*m->base[i]/100;
+  top[i]=(Pos){x+mul(rt,cs),y,z+mul(rt,sn)};
+  if(detail)shoulder[i]=(Pos){x+mul(rs,cs),y+r*(22+(i*7+id*3)%11)/100,z+mul(rs,sn)};
+  int bottom=y+r*m->height/100;
+  base[i]=(Pos){x+m->shiftx+mul(rb,cs),bottom,z+m->shiftz+mul(rb,sn)};
+  u[i]=31+mul(30,cs);v[i]=31+mul(30,sn);
+  if(detail)light[i]=clamp(96+mul(18,icos(ang-768)),76,116);
+ }
+ for(int i=0;i<8;i++){
+  int k=(i+1)&7;
+  day_lit_tri((Pos){x,y,z},top[k],top[i],31,31,u[k],v[k],u[i],v[i],164,light[i],light[k]);
+ }
+ tpage=day_island_sidepage;
+ for(int i=0;i<8;i++){
+  int k=(i+1)&7;
+  if(!detail){
+   ttri_raw(top[i],top[k],base[i],0,64,63,64,0,127);
+   ttri_raw(top[k],base[k],base[i],63,64,63,127,0,127);
+   continue;
+  }
+  int shade=105+mul(24,icos(i*512+m->rotation-768));
+  day_lit_quad(top[i],top[k],shoulder[i],shoulder[k],0,64,63,82,shade,shade,101,101);
+  day_lit_quad(shoulder[i],shoulder[k],base[i],base[k],0,82,63,127,101,101,90,90);
+  tri((Pos){x+m->shiftx,y+r*m->height/100,z+m->shiftz},base[i],base[k],0x080b06);
+ }
+ // The distant LOD has the same closed base. Its underside is only
+ // visible to a camera below that plane (e.g. a falling player).
+ if(!detail&&camera_eye.y>y+r*m->height/100)
+  for(int i=0;i<8;i++)tri((Pos){x+m->shiftx,y+r*m->height/100,z+m->shiftz},base[i],base[(i+1)&7],0x080b06);
+ cull_back=oldcull;tpage=old;
+}
 static void day_float_island(int x,int y,int z,int r,int solid){
  if(!coarse_visible(x,z,r+100))return;
  Pos top[7],low[7],tip={x,y+290,z};uint16_t old=tpage;tpage=groundpage;
@@ -597,7 +685,7 @@ static void day_flying(void){
 }
 static void day_ride_environment(void){
  // The same four caps now share render and collision coordinates.
- for(int i=0;i<DAY_NISLANDS;i++)day_float_island(day_islands[i].x,day_islands[i].y,day_islands[i].z,day_islands[i].r,1);
+ for(int i=0;i<DAY_NISLANDS;i++)day_local_island(i);
  if(!(day_gems&8)){
   int x=DAY_ISLAND_X,z=DAY_ISLAND_Z,y=DAY_ISLAND_Y-75;Pos top={x,y-49,z},bt={x,y+30,z};
   for(int i=0;i<6;i++){int a=i*683,b=(i+1)*683;Pos p={x+mul(32,icos(a)),y,z+mul(32,isin(a))},q={x+mul(32,icos(b)),y,z+mul(32,isin(b))};tri(top,p,q,0xffdb29);tri(bt,q,p,0xe8a923);}

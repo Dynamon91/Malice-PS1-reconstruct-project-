@@ -3,11 +3,13 @@
 The palette and silhouette checks compare documented visual motifs, not
 an aggregate original-game similarity score or recovered original map.
 """
-import hashlib,re
+import hashlib,re,sys
 from pathlib import Path
 from PIL import Image
 import numpy as np
 root=Path(__file__).resolve().parents[1]
+# Exact prior native capture acceptance remains runnable after later foreground edits.
+capture_root=Path(sys.argv[sys.argv.index('--capture-root')+1]) if '--capture-root' in sys.argv else root/'build'
 src=(root/'src/day_horizon_texture.h').read_text()
 def arr(name):
     m=re.search(rf'{name}\[(\d+)\].*?\{{(.*?)\}};',src,re.S)
@@ -34,7 +36,7 @@ assert hashlib.sha256(im.tobytes()).hexdigest()=='a84eebe22d1b4f6d1d62a90801d0ab
 assert np.all(im[-1]==[8,65,180])
 print(f'PASS indexed panorama decodes exactly: 512x64, 256 nontransparent RGB555 colours, {len(p0)+len(p1)} packed words instead of 16384; bottom clear colour retained')
 for fmt in ('exe','cue'):
-    base=root/f'build/horizon-{fmt}'
+    base=capture_root/f'horizon-{fmt}'
     def frame(n):return np.asarray(Image.open(base/f'day-horizon-orbit-{n}.ppm').convert('RGB'),dtype=np.int16)
     log=(root/f'build/test-horizon-{fmt}.log').read_text()
     assert '128 orbit increments, 1 full wraps, 2 page crossings, 54 split-page views' in log
