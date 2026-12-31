@@ -91,7 +91,13 @@ static int day_haze_level(void);
 static void camera(void){
  int cs=icos(yaw),sn=isin(yaw),cp=forest_mode?3473:3790,sp=forest_mode?2171:1550;
  if(forest_mode&&b_controls){cp=icos(364+look_pitch);sp=isin(364+look_pitch);}
- int rad=cat_mode?(closeup?330:447):forest_mode?(closeup?350:505):(closeup?400:760),high=forest_mode?(closeup?405:570):(closeup?270:360);Pos e={player.x-mul(sn,rad),player.y-high,player.z-mul(cs,rad)};
+ int rad=forest_mode?(closeup?350:505):(closeup?400:760),high=forest_mode?(closeup?405:570):(closeup?270:360);
+ // The long brush-tail is taller and closer to the lens than the
+ // humanoid. The old shallow pitch cropped both ends during orbit.
+ // Keep the requested yaw (and therefore control basis) untouched.
+ // Scripted C comparison, nest and witch cameras below still override.
+ if(cat_mode){rad=closeup?405:447;high=closeup?515:570;cp=2720;sp=3062;}
+ Pos e={player.x-mul(sn,rad),player.y-high,player.z-mul(cs,rad)};
  if(day_mode){
   cp=3513;sp=2105;int d=closeup?380:530;
   if(!day_intro_tick&&!day_riding&&!day_flycam&&player.z<2000&&player.y<120){

@@ -1,0 +1,4 @@
+PASS exe: 64 native optimized model/camera/replay captures pixel-identical to unoptimized candidate
+PASS exe: VBlank route rates cat 300->600, pond 200->300; witch/day unchanged, no overflow
+PASS cue: 64 native optimized model/camera/replay captures pixel-identical to unoptimized candidate
+PASS cue: VBlank route rates cat 300->600, pond 200->300; witch/day unchanged, no overflow

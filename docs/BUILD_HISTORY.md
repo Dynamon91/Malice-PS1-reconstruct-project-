@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.60
+# Malice PS1 — native reconstruction study v0.61
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C/J 6/1/2 brush tail and shared VRAM restoration
+## Milestone: C/J 6/1/2 compact feline body and camera framing
+
+A shorter front assembly, broader cheek/head proportions, closed pale-inner ears with partitioned front faces and shorter paws bring the model closer to the observed C/J silhouette. Eight fixed-camera intermediate native orbits preserve all outside-head/body pixels. The old camera visibly clipped 31 of 52 sampled normal/zoom orbit and action frames; a cat-specific pitch and corrected zoom remove every observed edge contact while preserving all controller states. See docs/cat-body-camera-cj-v061.md.
+
+## Previous work: C/J 6/1/2 brush tail and shared VRAM restoration
 
 The seven-ring tail now has a broader low blunt end, elevated arch, independent losslessly packed five-band RGB555 material and pale jagged underside. Eight matched native controller orbits preserve all outside-tail pixels and earlier head/control state. A reproduced return-from-daylight VRAM contamination is fixed: cat replay changes from 5,280 mismatched pixels to zero; returning to A restores the trunk and pod textures, with only 921 legitimate animation pixels differing. See docs/cat-tail-cj-v060.md.
 

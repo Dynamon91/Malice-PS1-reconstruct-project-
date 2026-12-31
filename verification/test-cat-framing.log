@@ -1,0 +1,71 @@
+PASS fixed-camera orbit 0: 932 changed head/body pixels, outside exact; EXE=CUE
+PASS fixed-camera orbit 1: 1165 changed head/body pixels, outside exact; EXE=CUE
+PASS fixed-camera orbit 2: 1567 changed head/body pixels, outside exact; EXE=CUE
+PASS fixed-camera orbit 3: 1937 changed head/body pixels, outside exact; EXE=CUE
+PASS fixed-camera orbit 4: 1632 changed head/body pixels, outside exact; EXE=CUE
+PASS fixed-camera orbit 5: 1931 changed head/body pixels, outside exact; EXE=CUE
+PASS fixed-camera orbit 6: 1512 changed head/body pixels, outside exact; EXE=CUE
+PASS fixed-camera orbit 7: 1099 changed head/body pixels, outside exact; EXE=CUE
+PASS exe: eight fixed-camera roots, headings, simulation ticks and yaw identical; packet variation <=24
+PASS cue: eight fixed-camera roots, headings, simulation ticks and yaw identical; packet variation <=24
+PASS side 2: apparent total length 150 -> 130 px; tail endpoint unchanged
+PASS side 6: apparent total length 148 -> 130 px; tail endpoint unchanged
+PASS frontal inner ears: (8, 2) -> (58, 59) visible pale pixels; subdivided front, no decal overlay
+PASS 11775 changed pixels confined to eight head/body regions; outside, including tail brush, exact
+PASS exe: 52 camera poses retain exact roots, headings, yaw, simulation phase and action counts
+PASS cue: 52 camera poses retain exact roots, headings, yaw, simulation phase and action counts
+PASS framing 0-orbit-0: old (118, 125, 193, 239), new (122, 71, 190, 200); EXE=CUE
+PASS framing 0-orbit-1: old (114, 127, 233, 239), new (123, 70, 227, 177); EXE=CUE
+PASS framing 0-orbit-2: old (88, 141, 237, 201), new (109, 80, 233, 136); EXE=CUE
+PASS framing 0-orbit-3: old (100, 126, 216, 228), new (121, 65, 216, 149); EXE=CUE
+PASS framing 0-orbit-4: old (132, 120, 181, 239), new (132, 59, 180, 153); EXE=CUE
+PASS framing 0-orbit-5: old (104, 124, 224, 225), new (104, 63, 202, 148); EXE=CUE
+PASS framing 0-orbit-6: old (81, 142, 227, 199), new (85, 79, 209, 135); EXE=CUE
+PASS framing 0-orbit-7: old (87, 126, 200, 239), new (93, 69, 193, 180); EXE=CUE
+PASS framing 1-orbit-0: old (101, 95, 225, 239), new (122, 63, 200, 209); EXE=CUE
+PASS framing 1-orbit-1: old (97, 97, 269, 239), new (119, 62, 237, 179); EXE=CUE
+PASS framing 1-orbit-2: old (56, 112, 269, 199), new (103, 72, 242, 136); EXE=CUE
+PASS framing 1-orbit-3: old (63, 97, 236, 239), new (114, 57, 221, 151); EXE=CUE
+PASS framing 1-orbit-4: old (128, 90, 197, 239), new (132, 50, 185, 155); EXE=CUE
+PASS framing 1-orbit-5: old (75, 99, 262, 234), new (93, 58, 208, 150); EXE=CUE
+PASS framing 1-orbit-6: old (50, 114, 258, 198), new (74, 72, 213, 137); EXE=CUE
+PASS framing 1-orbit-7: old (50, 97, 216, 239), new (84, 61, 197, 182); EXE=CUE
+PASS framing 0-act0-0: old (124, 112, 187, 239), new (127, 69, 185, 192); EXE=CUE
+PASS framing 0-act0-1: old (129, 132, 182, 239), new (132, 85, 180, 178); EXE=CUE
+PASS framing 0-act0-2: old (135, 161, 179, 239), new (136, 100, 178, 164); EXE=CUE
+PASS framing 0-act0-3: old (137, 115, 180, 239), new (136, 53, 180, 169); EXE=CUE
+PASS framing 0-act0-4: old (133, 99, 185, 239), new (132, 34, 186, 158); EXE=CUE
+PASS framing 0-act0-5: old (126, 121, 193, 220), new (126, 59, 194, 148); EXE=CUE
+PASS framing 0-act1-0: old (118, 125, 193, 239), new (120, 71, 191, 181); EXE=CUE
+PASS framing 0-act1-1: old (122, 126, 191, 192), new (122, 64, 191, 130); EXE=CUE
+PASS framing 0-act1-2: old (127, 111, 191, 184), new (126, 48, 192, 122); EXE=CUE
+PASS framing 0-act1-3: old (131, 109, 193, 185), new (130, 47, 195, 123); EXE=CUE
+PASS framing 0-act1-4: old (131, 118, 198, 184), new (130, 56, 198, 122); EXE=CUE
+PASS framing 0-act1-5: old (127, 125, 200, 235), new (128, 71, 199, 166); EXE=CUE
+PASS framing 0-act2-0: old (78, 125, 171, 239), new (84, 71, 174, 175); EXE=CUE
+PASS framing 0-act2-1: old (71, 125, 171, 229), new (78, 71, 174, 161); EXE=CUE
+PASS framing 0-act2-2: old (128, 125, 203, 239), new (131, 71, 199, 200); EXE=CUE
+PASS framing 0-act2-3: old (148, 125, 247, 226), new (144, 71, 240, 159); EXE=CUE
+PASS framing 0-act2-4: old (148, 125, 242, 239), new (144, 71, 236, 173); EXE=CUE
+PASS framing 0-act2-5: old (124, 125, 198, 239), new (127, 71, 194, 200); EXE=CUE
+PASS framing 1-act0-0: old (112, 72, 207, 239), new (126, 60, 191, 199); EXE=CUE
+PASS framing 1-act0-1: old (120, 93, 194, 239), new (132, 78, 184, 184); EXE=CUE
+PASS framing 1-act0-2: old (127, 135, 187, 239), new (134, 95, 180, 168); EXE=CUE
+PASS framing 1-act0-3: old (128, 86, 185, 239), new (133, 45, 181, 174); EXE=CUE
+PASS framing 1-act0-4: old (120, 46, 192, 239), new (126, 20, 187, 160); EXE=CUE
+PASS framing 1-act0-5: old (101, 74, 206, 226), new (116, 47, 194, 149); EXE=CUE
+PASS framing 1-act1-0: old (90, 95, 215, 239), new (114, 63, 196, 189); EXE=CUE
+PASS framing 1-act1-1: old (94, 80, 203, 180), new (111, 53, 192, 128); EXE=CUE
+PASS framing 1-act1-2: old (98, 64, 195, 176), new (112, 36, 187, 121); EXE=CUE
+PASS framing 1-act1-3: old (100, 63, 194, 177), new (112, 34, 187, 121); EXE=CUE
+PASS framing 1-act1-4: old (97, 71, 201, 176), new (113, 44, 191, 120); EXE=CUE
+PASS framing 1-act1-5: old (94, 95, 214, 239), new (114, 63, 197, 171); EXE=CUE
+PASS framing 1-act2-0: old (50, 95, 176, 239), new (70, 63, 176, 178); EXE=CUE
+PASS framing 1-act2-1: old (50, 95, 176, 228), new (67, 63, 176, 160); EXE=CUE
+PASS framing 1-act2-2: old (84, 95, 209, 239), new (112, 63, 190, 209); EXE=CUE
+PASS framing 1-act2-3: old (143, 95, 269, 239), new (142, 63, 249, 165); EXE=CUE
+PASS framing 1-act2-4: old (143, 95, 269, 239), new (142, 63, 242, 180); EXE=CUE
+PASS framing 1-act2-5: old (98, 95, 222, 239), new (120, 63, 199, 209); EXE=CUE
+PASS 31 -> 0 edge-touching frames of 52; new marker extents x67..249 y20..209
+PASS exe daylight/cat replay at fixed idle phase: all 76800 pixels exact
+PASS cue daylight/cat replay at fixed idle phase: all 76800 pixels exact

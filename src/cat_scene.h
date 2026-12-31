@@ -61,11 +61,25 @@ static void cat_collect(void){
   }
  }
 }
+/* Reject a ground block only when its whole camera-space square is
+ * beyond a vertical viewport plane. Margin accounts for integer GTE
+ * rounding; visible triangle order and tessellation are unchanged. */
+static int cat_ground_top_bound,cat_ground_bottom_bound;
+static int cat_ground_visible(int x,int z){
+ int d=depth((Pos){x,0,z});
+ int v=((view.m[1][0]*x+view.m[1][2]*z)>>12)+view.t[1];
+ if(210*v+120*d+cat_ground_top_bound < -1024)return 0;
+ if(210*v-120*d-cat_ground_bottom_bound > 1024)return 0;
+ return 1;
+}
 static void cat_ground_draw(void){
+ // Axis-aligned 384x384 blocks: exact maximum plane variation at corners.
+ cat_ground_top_bound=((abs_i(210*view.m[1][0]+120*view.m[2][0])+abs_i(210*view.m[1][2]+120*view.m[2][2]))*192)>>12;
+ cat_ground_bottom_bound=((abs_i(210*view.m[1][0]-120*view.m[2][0])+abs_i(210*view.m[1][2]-120*view.m[2][2]))*192)>>12;
  uint16_t old=tpage;tpage=groundpage;ground_pass=1;
  for(int iz=0;iz<16;iz+=2)for(int ix=0;ix<16;ix+=2){
   int x=-1536+ix*192,z=-768+iz*192,w=384;
-  if(abs_i(z+192-player.z)>1850||abs_i(x+192-player.x)>1850||!coarse_visible(x+192,z+192,384))continue;
+  if(abs_i(z+192-player.z)>1850||abs_i(x+192-player.x)>1850||!coarse_visible(x+192,z+192,384)||!cat_ground_visible(x+192,z+192))continue;
   if(abs_i(x+192-player.x)<760&&abs_i(z+192-player.z)<920){
    for(int a=0;a<2;a++)for(int b=0;b<2;b++){int xx=x+a*192,zz=z+b*192;
     f_texquad((Pos){xx,0,zz},(Pos){xx+192,0,zz},(Pos){xx,0,zz+192},(Pos){xx+192,0,zz+192},(ix+a)*16,(iz+b)*16,(ix+a+1)*16-1,(iz+b+1)*16-1);
@@ -76,7 +90,7 @@ static void cat_ground_draw(void){
  tpage=catground2page;
  if(player.z>1300)for(int iz=0;iz<16;iz+=2)for(int ix=0;ix<16;ix+=2){
   int x=-1536+ix*192,z=2304+iz*192,w=384;
-  if(abs_i(z+192-player.z)>1850||abs_i(x+192-player.x)>1850||!coarse_visible(x+192,z+192,384))continue;
+  if(abs_i(z+192-player.z)>1850||abs_i(x+192-player.x)>1850||!coarse_visible(x+192,z+192,384)||!cat_ground_visible(x+192,z+192))continue;
   if(abs_i(x+192-player.x)<760&&abs_i(z+192-player.z)<920){
    for(int a=0;a<2;a++)for(int b=0;b<2;b++){int xx=x+a*192,zz=z+b*192;
     f_texquad((Pos){xx,0,zz},(Pos){xx+192,0,zz},(Pos){xx,0,zz+192},(Pos){xx+192,0,zz+192},(ix+a)*8,(iz+b)*16,(ix+a+1)*8-1,(iz+b+1)*16-1);
@@ -113,14 +127,31 @@ static void cat_grass_border(const short edge[][2],int count){
  }
 }
 static void cat_grass(void){cat_grass_border(cat_edge,13);if(player.z>1300){cat_grass_border(cat_edge2,9);cat_grass_border(cat_edge3,8);}}
+static int cat_model_fast;
 static Pos cat_local(Pos p){
  int dy=p.y+72,z=p.z;
  int yy=mul(cat_cp,dy)-mul(cat_sp,z)-72,zz=mul(cat_sp,dy)+mul(cat_cp,z);
  return (Pos){player.x+mul(cat_cs,p.x)+mul(cat_sn,zz),player.y+yy,player.z-mul(cat_sn,p.x)+mul(cat_cs,zz)};
 }
-static void cat_tri(Pos a,Pos b,Pos c,unsigned rgb){tri(cat_local(a),cat_local(b),cat_local(c),rgb);}
+static void cat_tri(Pos a,Pos b,Pos c,unsigned rgb){
+ a=cat_local(a);b=cat_local(b);c=cat_local(c);
+ if(cat_model_fast)tri_raw(a,b,c,rgb);else tri(a,b,c,rgb);
+}
 static void cat_ttri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2){
- ttri(cat_local(a),cat_local(b),cat_local(c),u0,v0,u1,v1,u2,v2);
+ a=cat_local(a);b=cat_local(b);c=cat_local(c);
+ if(cat_model_fast)ttri_raw(a,b,c,u0,v0,u1,v1,u2,v2);else ttri(a,b,c,u0,v0,u1,v1,u2,v2);
+}
+/* Compact C/J cranial assembly, wider cheeks over a shorter torso.
+ * Keep its established relative eye, muzzle and UV geometry intact. */
+static Pos cat_head_pos(Pos p){p.x=p.x*9/8;p.z-=55;return p;}
+static void cat_head_tri(Pos a,Pos b,Pos c,unsigned rgb){
+ cat_tri(cat_head_pos(a),cat_head_pos(b),cat_head_pos(c),rgb);
+}
+static void cat_head_ttri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2){
+ cat_ttri(cat_head_pos(a),cat_head_pos(b),cat_head_pos(c),u0,v0,u1,v1,u2,v2);
+}
+static void cat_ear_tri(int side,Pos a,Pos b,Pos c,unsigned rgb){
+ if(side>0)cat_head_tri(a,b,c,rgb);else cat_head_tri(a,c,b,rgb);
 }
 static void cat_tquad(Pos a,Pos b,Pos c,Pos d,int u0,int v0,int u1,int v1){
  cat_ttri(a,b,c,u0,v0,u1,v0,u0,v1);cat_ttri(b,d,c,u1,v0,u1,v1,u0,v1);
@@ -135,6 +166,9 @@ static Pos cat_tail_joint(Pos p,int cp,int sp,int cy,int sy){
  return (Pos){mul(cy,p.x)+mul(sy,zz),yy-43,mul(cy,zz)-mul(sy,p.x)+30};
 }
 static void cat_draw(void){
+ // All transformed model points are within a conservative 345 units
+ // of the flip center; only bypass near clipping well outside that bound.
+ cat_model_fast=depth((Pos){player.x,player.y-72,player.z})>=470;
  cat_cs=icos(alice_heading);cat_sn=isin(alice_heading);
  int angle=grounded?0:(jump_age*178)&4095;cat_cp=icos(angle);cat_sp=isin(angle);
  static const short cs[8]={4096,2896,0,-2896,-4096,-2896,0,2896},sn[8]={0,2896,4096,2896,0,-2896,-4096,-2896};
@@ -143,7 +177,7 @@ static void cat_draw(void){
  static const short tx[7]={20,53,85,79,51,29,17};
  static const short ty[7]={24,42,66,61,35,27,18};
  static const short tc[7]={-36,-63,-119,-137,-110,-59,-43};
- static const short bz[4]={26,61,103,143},bx[4]={23,36,30,17},by[4]={23,37,29,18},bc[4]={-40,-52,-70,-99};
+ static const short bz[4]={26,48,70,91},bx[4]={23,32,28,17},by[4]={23,31,25,18},bc[4]={-40,-50,-67,-99};
  Pos tail[7][8],body[4][8];
  int idle=mul(45,isin(g_trace.frames*92)),gait=alice_motion?mul(77,isin(steps*190)):idle;
  int lift=cat_startle_timer?mul(780,isin((20-cat_startle_timer)*2048/20)):0;
@@ -160,21 +194,23 @@ static void cat_draw(void){
  for(int j=0;j<4;j++)for(int i=0;i<8;i++){
   body[j][i]=cat_local((Pos){mul(bx[j],cs[i]),bc[j]+mul(by[j],sn[i]),bz[j]});
  }
+ #define CAT_MODEL_TTRI(...) do{if(cat_model_fast)ttri_raw(__VA_ARGS__);else ttri(__VA_ARGS__);}while(0)
  uint16_t old=tpage;tpage=catpage;cull_back=1;
  static const short tv[7]={192,198,210,226,240,249,255};
  for(int j=0;j<6;j++)for(int i=0;i<8;i++){
   int k=(i+1)&7,u=64+i*8,v=tv[j],uu=64+(i+1)*8-1,vv=tv[j+1];
-  ttri(tail[j][i],tail[j+1][i],tail[j][k],u,v,u,vv,uu,v);
-  ttri(tail[j][k],tail[j+1][i],tail[j+1][k],uu,v,u,vv,uu,vv);
+  CAT_MODEL_TTRI(tail[j][i],tail[j+1][i],tail[j][k],u,v,u,vv,uu,v);
+  CAT_MODEL_TTRI(tail[j][k],tail[j+1][i],tail[j+1][k],uu,v,u,vv,uu,vv);
  }
  for(int j=0;j<3;j++)for(int i=0;i<8;i++){
   int k=(i+1)&7,u=i*8,v=64+j*20,uu=(i+1)*8-1,vv=64+(j+1)*20-1;
-  ttri(body[j][i],body[j+1][i],body[j][k],u,v,u,vv,uu,v);
-  ttri(body[j][k],body[j+1][i],body[j+1][k],uu,v,u,vv,uu,vv);
+  CAT_MODEL_TTRI(body[j][i],body[j+1][i],body[j][k],u,v,u,vv,uu,v);
+  CAT_MODEL_TTRI(body[j][k],body[j+1][i],body[j+1][k],uu,v,u,vv,uu,vv);
  }
  // Closed tail tip and root. Body and tail overlap at retained root.
  Pos tip=cat_local(cat_tail_joint((Pos){0,-36,-246},cp,sp,cy,sy));
  for(int i=0;i<8;i++){int k=(i+1)&7;tri(tip,tail[0][i],tail[0][k],i<4?0xe5d6e1:0xc2a9c2);}
+ #undef CAT_MODEL_TTRI
  cull_back=0;
  // C 375–381/460–470; J 32–39 supplementary: broad cheek mask,
  // narrowed red crown, green eyes and projecting small tapered muzzle.
@@ -191,43 +227,56 @@ static void cat_draw(void){
   int k=(i+1)&7;
   if(i<4){
    int u=63-i*16,uu=i==3?0:63-(i+1)*16,v=128+j*32,vv=j?191:160;
-   cat_ttri(head[j][i],head[j][k],head[j+1][i],u,v,uu,v,u,vv);
-   cat_ttri(head[j][k],head[j+1][k],head[j+1][i],uu,v,uu,vv,u,vv);
+   cat_head_ttri(head[j][i],head[j][k],head[j+1][i],u,v,uu,v,u,vv);
+   cat_head_ttri(head[j][k],head[j+1][k],head[j+1][i],uu,v,uu,vv,u,vv);
   }else{
    unsigned shade=rear[i-4];
-   cat_tri(head[j][i],head[j][k],head[j+1][i],shade);
-   cat_tri(head[j][k],head[j+1][k],head[j+1][i],(j==1&&i==7)?0xac786b:shade);
+   cat_head_tri(head[j][i],head[j][k],head[j+1][i],shade);
+   cat_head_tri(head[j][k],head[j+1][k],head[j+1][i],(j==1&&i==7)?0xac786b:shade);
   }
  }
  for(int i=0;i<8;i++){
   int k=(i+1)&7;
-  cat_tri((Pos){0,-156,157},head[0][k],head[0][i],i&1?0xbf3210:0xe24316);
-  cat_tri((Pos){0,-101,166},head[2][i],head[2][k],i<4?0xdbe0d5:0x9a3016);
+  cat_head_tri((Pos){0,-156,157},head[0][k],head[0][i],i&1?0xbf3210:0xe24316);
+  cat_head_tri((Pos){0,-101,166},head[2][i],head[2][k],i<4?0xdbe0d5:0x9a3016);
  }
  cull_back=0;
- // Distinct tapered ears with dark inset and thickness. Side/back views
- // show orange outer planes; pale muzzle projects beyond the face.
+ // The source shows a broad pale triangular inner ear in frontal
+ // views, red outer folds from the rear. Give each a closed folded rim,
+ // not an edge-on dark triangle.
  for(int side=-1;side<=1;side+=2){
-  Pos a={side*15,-149,165},b={side*31,-144,143},c={side*43,-184,142},
-      d={side*29,-152,155},e={side*19,-153,164};
-  cat_tri(a,b,c,0xb33210);cat_tri(a,c,d,0xf14b17);cat_tri(b,d,c,0x9d280b);
-  cat_tri(e,(Pos){side*39,-176,145},(Pos){side*26,-149,154},0x39211a);
+  Pos a={side*12,-150,176},b={side*36,-143,167},c={side*43,-187,154};
+  Pos d={side*13,-148,143},e={side*34,-143,143},f={side*43,-187,146};
+  cull_back=1;
+  // Partition the front into a red rim and a pale interior. A
+  // separate overlapping decal can disappear in the PS1 ordering table.
+  Pos i={side*17,-152,173},j={side*35,-148,167},k={side*40,-182,156};
+  Pos m={side*26,-150,170};
+  cat_ear_tri(side,a,b,j,0xd94714);cat_ear_tri(side,a,j,i,0xdc4415);
+  cat_ear_tri(side,b,c,k,0xed4e17);cat_ear_tri(side,b,k,j,0xd63c12);
+  cat_ear_tri(side,c,a,i,0xc8350f);cat_ear_tri(side,c,i,k,0xe74115);
+  cat_ear_tri(side,i,m,k,0xe9efe2);cat_ear_tri(side,m,j,k,0xbec5db);
+  cat_ear_tri(side,d,f,e,0xad2e0d);
+  cat_ear_tri(side,a,c,f,0xb32c10);cat_ear_tri(side,a,f,d,0xcb370e);
+  cat_ear_tri(side,b,e,f,0x97270e);cat_ear_tri(side,b,f,c,0xe04414);
+  cat_ear_tri(side,a,d,e,0xac2d0d);cat_ear_tri(side,a,e,b,0xc43914);
+  cull_back=0;
   Pos cheek={side*27,-116,183},tip={side*8,-114,207},low={side*9,-103,198};
-  cat_tri(cheek,tip,low,side<0?0xebf3e8:0xcddedc);
-  cat_tri(cheek,low,(Pos){side*24,-105,183},0xb9c2ce);
-  cat_tri(tip,(Pos){0,-110,211},low,0xf4f3e2);
+  cat_head_tri(cheek,tip,low,side<0?0xebf3e8:0xcddedc);
+  cat_head_tri(cheek,low,(Pos){side*24,-105,183},0xb9c2ce);
+  cat_head_tri(tip,(Pos){0,-110,211},low,0xf4f3e2);
  }
- cat_tri((Pos){-8,-116,206},(Pos){8,-116,206},(Pos){0,-109,212},0x251916);
- cat_tri((Pos){-8,-116,206},(Pos){0,-119,202},(Pos){8,-116,206},0x483323);
+ cat_head_tri((Pos){-8,-116,206},(Pos){8,-116,206},(Pos){0,-109,212},0x251916);
+ cat_head_tri((Pos){-8,-116,206},(Pos){0,-119,202},(Pos){8,-116,206},0x483323);
  for(int side=-1;side<=1;side+=2){
   // Short, independently animated forelegs and hind paws.
   for(int j=0;j<2;j++){
-   int x=side*(j?23:20),z=j?51:118;
+   int x=side*(j?18:20),z=j?40:76;
    int stride=alice_motion?mul(10,isin(steps*190+(j^(side>0))*2048)):0;
-   Pos a={x-8,-42,z},b={x+8,-42,z},c={x-7,-11,z+stride},d={x+7,-11,z+stride};
+   Pos a={x-8,-39,z},b={x+8,-39,z},c={x-7,-15,z+stride},d={x+7,-15,z+stride};
    cat_tri(a,b,c,0xc5330c);cat_tri(b,d,c,0xa72708);
-   cat_tri(c,d,(Pos){x,-5,z+stride+23},0xe85a1b);
-   cat_tri(a,(Pos){x,-41,z-10},c,0x99280c);cat_tri(b,d,(Pos){x,-41,z-10},0xbd2a09);
+   cat_tri(c,d,(Pos){x,-7,z+stride+15},0xe85a1b);
+   cat_tri(a,(Pos){x,-38,z-8},c,0x99280c);cat_tri(b,d,(Pos){x,-38,z-8},0xbd2a09);
   }
  }
  tpage=old;

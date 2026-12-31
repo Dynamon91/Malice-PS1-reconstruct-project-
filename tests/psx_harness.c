@@ -219,6 +219,32 @@ int main(int argc,char**argv){
   }
   retro_unload_game();retro_deinit();dlclose(h);return 0;
  }
+ if(argc>4&&!strcmp(argv[4],"catframe")){
+  for(int zoom=0;zoom<2;zoom++){
+   keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);
+   if(zoom){keys=1u<<RETRO_DEVICE_ID_JOYPAD_SELECT;TICKS(2);keys=0;TICKS(3);}
+   assert(t->zoom==zoom&&t->yaw==0&&t->x==0&&t->z==-173);
+   for(int n=0;n<8;n++){
+    if(n){int goal=n*512;keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;for(int a=0;a<100&&t->yaw!=goal;a++)retro_run();keys=0;assert(t->yaw==goal);}
+    TICKS(2);assert(t->x==0&&t->z==-173&&t->y==0&&t->heading==0&&!t->overflow);
+    char file[90];snprintf(file,sizeof file,"build/catframe-%d-orbit-%d.ppm",zoom,n);shot(file);
+    printf("CATFRAME %d orbit %d frame %u yaw %d root %d %d %d heading %d age %d flips %u startles %u swipes %u polys %u\n",zoom,n,t->frames,t->yaw,t->x,t->y,t->z,t->heading,t->first_age,t->catflips,t->catstartles,t->catswipes,t->polys);
+   }
+   keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);
+   if(zoom){keys=1u<<RETRO_DEVICE_ID_JOYPAD_SELECT;TICKS(2);keys=0;TICKS(3);}
+   for(int action=0;action<3;action++){
+    keys=1u<<(action==0?RETRO_DEVICE_ID_JOYPAD_B:action==1?RETRO_DEVICE_ID_JOYPAD_A:RETRO_DEVICE_ID_JOYPAD_Y);
+    TICKS(2);keys=0;
+    for(int n=0;n<6;n++){
+     TICKS(3);assert(t->x==0&&t->z==-173&&t->heading==0&&!t->overflow);
+     char file[90];snprintf(file,sizeof file,"build/catframe-%d-act%d-%d.ppm",zoom,action,n);shot(file);
+     printf("CATFRAME %d act%d %d frame %u yaw %d root %d %d %d heading %d age %d flips %u startles %u swipes %u polys %u\n",zoom,action,n,t->frames,t->yaw,t->x,t->y,t->z,t->heading,t->first_age,t->catflips,t->catstartles,t->catswipes,t->polys);
+    }
+    TICKS(30);assert(t->y==0);
+   }
+  }
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
  if(argc>4&&!strcmp(argv[4],"catmodel")){
   int x=t->x,y=t->y,z=t->z,heading=t->heading,yaw=t->yaw;
   for(int n=0;n<8;n++){
@@ -669,7 +695,7 @@ int main(int argc,char**argv){
  // Model inspection via ordinary controller inputs; no change to position/keys.
  for(int pg=1;pg<=3;pg++){TICKS(45);keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(2);}
  int mx=t->x,mz=t->z;keys=1u<<RETRO_DEVICE_ID_JOYPAD_SELECT;TICKS(1);keys=0;TICKS(2);
- #define POSE(h,b) do {int left=2400;while((t->modelhair/2!=(h)||t->modelblink!=(b))&&left--)TICKS(1);assert(left>0&&t->modelhair/2==(h)&&t->modelblink==(b));} while(0)
+ #define POSE(h,b) do {int left=2400;while((t->modelhair/2!=(h)||t->modelblink!=(b)||(!(b)&&((t->frames+114)%115<5||(t->frames+114)%115>100)))&&left--)TICKS(1);assert(left>0&&t->modelhair/2==(h)&&t->modelblink==(b));} while(0)
  POSE(-6,0);
  assert(t->zoom&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-rear.ppm");printf("PASS C revised rear silhouette and Bat in normal zoom\n");
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(2);
