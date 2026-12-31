@@ -261,14 +261,60 @@ static void wing_glow_orb(int x,int y,int z){
   wa_gtri(c,inner[i],inner[j],0xffffff,0xffffc9,0xffffcf);
  }
 }
+/* C174/C205/C215/C230: dark, elongated leading silhouette with
+ * irregular warm segmented volumes and a few small cream highlights.
+ * Independent approximate mesh, anatomy/identity not established.
+ * The existing lead root, orb and tether attachment remain unchanged. */
+static void wing_lead_loft(int x,int y,int z,int count,const short *xs,const short *ys,const short *zs,const short *rx,const short *ry,const unsigned *cols){
+ Pos ring[8][8];
+ for(int j=0;j<count;j++)for(int i=0;i<8;i++){
+  int a=i*512;ring[j][i]=(Pos){x+xs[j]+mul(rx[j],icos(a)),y+ys[j]+mul(ry[j],isin(a)),z+zs[j]};
+ }
+ for(int j=0;j<count-1;j++)for(int i=0;i<8;i++){
+  int n=(i+1)&7,l=100+mul(42,isin(i*512-1024)),ln=100+mul(42,isin(n*512-1024));
+  wa_gtri(ring[j][i],ring[j][n],ring[j+1][i],tint(cols[j],l),tint(cols[j],ln),tint(cols[j+1],l));
+  wa_gtri(ring[j][n],ring[j+1][n],ring[j+1][i],tint(cols[j],ln),tint(cols[j+1],ln),tint(cols[j+1],l));
+ }
+}
+static void wing_leading_form(int x,int z){
+ // Irregular tapered, low torso and raised warm head/neck.
+ static const short bx[]={0,0,-3,-9,-8,-2,9,13},by[]={-57,-32,-3,3,7,9,6,3},bz[]={-57,-40,-16,11,37,62,93,110},brx[]={0,26,50,53,45,38,21,0},bry[]={0,29,44,41,38,33,22,0};
+ static const unsigned bc[]={0x2a1812,0x382012,0x9b601d,0x6a3712,0x8b5018,0x57301a,0x442018,0x21100a};
+ wing_lead_loft(x-30,-86,z,8,bx,by,bz,brx,bry,bc);
+ static const short hx[]={0,-1,-2,0,1,1},hy[]={-9,-6,-2,6,7,13},hz[]={-38,-31,-15,3,17,28},hrx[]={0,17,26,28,21,0},hry[]={0,18,31,33,25,0};
+ static const unsigned hc[]={0x25101a,0x81511b,0x7a4116,0x48250d,0x542619,0x2a1110};
+ wing_lead_loft(x-26,-151,z-11,6,hx,hy,hz,hrx,hry,hc);
+ // Elevated segmented warm crest, visible above the rear rider in C174.
+ // Use native 8-sided horizontal rings; taper and shade each segment.
+ {
+  static const short yy[]={-143,-168,-183,-204,-222,-247,-272};
+  static const short rx[]={21,27,17,29,17,20,0},rz[]={24,28,18,26,17,18,0};
+  static const unsigned col[]={0x382012,0x704013,0x9b6b22,0x825219,0x442510,0x8c3216,0x3a1510};
+  Pos r[7][6];
+  for(int j=0;j<7;j++)for(int i=0;i<6;i++){int a=i*4096/6;r[j][i]=(Pos){x-26+mul(rx[j],icos(a))+(j>3?5:0),yy[j],z-20+mul(rz[j],isin(a))-j};}
+  for(int j=0;j<6;j++)for(int i=0;i<6;i++){int n=(i+1)%6,l=100+mul(37,isin(i*4096/6-1024));
+   quad(r[j][i],r[j][n],r[j+1][i],r[j+1][n],tint(col[j],l));
+  }
+ }
+ // Small pale angular surface highlights, not an asserted eye/claw identity.
+ for(int side=-1;side<=1;side+=2){
+  int phase=mul(9,isin(wing_flap*133+side*1024));
+  for(int j=0;j<2;j++){
+   int xx=x-30+side*(j?36:43),zz=z+(j?48:-15),yy=-72+phase*(j?1:-1);
+   Pos a={xx,yy,zz},b={xx+side*10,-41,zz-8},c={xx+side*14,-28,zz-15},q={xx+side*7,-31,zz+3};
+   tri(a,b,q,0x281a11);tri(b,c,q,0x5b3820);
+   tri(c,(Pos){c.x+side*2,c.y+11,c.z-7},q,0xcac299);
+  }
+  Pos eye={x-26+side*16,-158,z-41};
+  tri(eye,(Pos){eye.x+side*6,eye.y+6,eye.z+3},(Pos){eye.x-side*3,eye.y+9,eye.z+2},0xe2d6aa);
+ }
+}
 static void wing_lead_draw(void){
  int x=wing_lead_x,z=player.z+(wing_tutorial?340:480),y=-117+mul(10,isin(wing_flap*166));
  int ox=x-(wing_tutorial?180:125);
  // Bright white/yellow orb with warm shaded edge and adjacent dark silhouette.
  wing_glow_orb(ox,y,z);
- moon_polyball(x-30,-86,z,63,0x242421,0x171610);
- moon_polyball(x-26,-151,z-11,37,0x2d241d,0x101212);
- moon_polyball(x-43,-158,z-41,9,0xffffc8,0xffffff);moon_polyball(x-14,-158,z-41,9,0xffffc8,0xffffff);
+ wing_leading_form(x,z);
  // Luminous yellow tether from hand towards the leading shape.
  Pos a=alice_local(-44,-86,10),b={x-29,-148,z-32};
  quad(a,(Pos){a.x+5,a.y,a.z},b,(Pos){b.x+5,b.y,b.z},0xe0c138);

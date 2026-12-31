@@ -156,3 +156,8 @@ The early forest trees feature more irregular four-ring flared trunks, taper and
 ### v0.115 Luminous round orb
 
 The bright white/gold form from C174–218 now uses independent native camera-facing faceted geometry, an uneven amber rim, warm shading and a pale luminous core with a subtle pulse. Existing orb coordinates, distinct leading shape, tether anchor and local light center remain unchanged. The source object identity and original effect implementation are unknown. 67 fixed-phase orb-only views. Further source-guided model, environment and UI work remains.
+
+
+### v0.116 leading form
+
+The distinct dark leading form now uses independently authored elongated brown segmented volumes, a warm raised taper and selected pale angular highlights from C174/C205/C215/C230. The original form identity and anatomy remain unresolved. Existing orb, tether anchor, illumination and gameplay are preserved. An initial higher-polygon crest caused an update-rate regression; the final optimized six-sided seven-ring crest restores the earlier pace. 67 fixed-phase matched native views per format. Other models, UI and unknown details remain.
