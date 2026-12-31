@@ -104,3 +104,7 @@ Twelve independently verified native visual studies integrated in 6/1/7, 6/1/9 a
 ### v0.104 lunar masonry
 
 Independent broad wall blocks, irregular floor and carved lower trim from source C. Real controller-driven 56 paired corridor views and 768 normal/close orbit updates verify the local material support, existing gameplay and performance. More illumination and visible models remain.
+
+### v0.105 lunar illumination
+
+Independent local warm/cool reflection and shadow fields for walls, floor and character, preserving geometry, gameplay and pace. Verified with 56 paired native corridor views and 768 normal/close orbit updates. Further model likeness, unrecorded connections and UI/effects remain.

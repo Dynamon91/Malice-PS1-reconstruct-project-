@@ -519,3 +519,7 @@ Twelve independent native studies of the sandy clearing, fiery interior and luna
 ### v0.104 — carved lunar masonry and floor materials
 
 Source-guided broad uneven native wall blocks, deep seams, asymmetric relief and irregular ochre floor slabs; geometry, collision, original lighting field, actor models and eclipse state unchanged. 56 paired actual native corridor views each, 3,297,023 differences restricted to stone support; 768 orbit updates plus earlier 4,864 stress records, zero rejected GPU submissions, 39 preserved human model poses. Selected local color crops 2,981 → 2,680, 4/5 improve; floor still requires illumination calibration. [Evidence notes](docs/moon-masonry-v104.md).
+
+### v0.105 — lunar local light field
+
+Native independent wall/floor color grids, interpolated light on stone surfaces, wall attenuation and existing actor bilinear light. Unchanged geometry/materials and controls. 56 paired corridor views each; 3,747,864 changes restricted to lighting support, neutral images and HUD exact. 768 orbit records plus prior 4,864 stress updates, 39 human model poses and 240 controller checks per format. A performance regression was corrected; entry 120/600 and room/side 150/600 restored. Selected color distance 2,680 → 1,611, 4/5 crops improve. [Evidence notes](docs/moon-lightfield-v105.md).

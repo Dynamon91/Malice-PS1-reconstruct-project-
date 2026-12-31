@@ -188,26 +188,60 @@ static void moon_celestial(void){
  }
  day_health_hud();
 }
+#include "moon_light_field.h"
+static unsigned moon_lerp_light(unsigned a,unsigned b,int t){
+ int r=(((a>>16)&255)*(MOON_LSTEP-t)+((b>>16)&255)*t)/MOON_LSTEP;
+ int g=(((a>>8)&255)*(MOON_LSTEP-t)+((b>>8)&255)*t)/MOON_LSTEP;
+ int c=((a&255)*(MOON_LSTEP-t)+(b&255)*t)/MOON_LSTEP;
+ return (r<<16)|(g<<8)|c;
+}
 static unsigned moon_lighting(int x,int z){
- static const short lx[]={0,-280,-1300,-1270,705,1150,1590},lz[]={30,750,740,2270,2240,2220,2250};
- static const unsigned cols[]={0xd9d05d,0x68bf75,0xffd96a,0x86e576,0x4a9d48,0x639c59,0x7d8040};
- int cr=19,cg=36,cb=28;
- for(int i=0;i<7;i++){
-  int dist=abs_i(x-lx[i])+abs_i(z-lz[i]);
-  int v=clamp(550-dist,0,550);
-  unsigned q=cols[i];int r=19+((q>>16)&255)*v/550,g=36+((q>>8)&255)*v/550,b=28+(q&255)*v/550;
-  if(r>cr)cr=r;if(g>cg)cg=g;if(b>cb)cb=b;
+ x=clamp(x-MOON_LX0,0,(MOON_LNX-1)*MOON_LSTEP-1);
+ z=clamp(z-MOON_LZ0,0,(MOON_LNZ-1)*MOON_LSTEP-1);
+ int ix=x/MOON_LSTEP,iz=z/MOON_LSTEP,fx=x%MOON_LSTEP,fz=z%MOON_LSTEP;
+ const unsigned int *a=&moon_local_light[iz*MOON_LNX+ix];
+ return moon_lerp_light(moon_lerp_light(a[0],a[1],fx),moon_lerp_light(a[MOON_LNX],a[MOON_LNX+1],fx),fz);
+}
+// World-polygon corners sample a nearby stored light node; native Gouraud
+// interpolation blends across the polygon. Only the moving actor needs
+// full bilinear world sampling. Vertical wall pairs share one node.
+static unsigned moon_light_node_kind(int x,int z,int wall){
+ int ix=clamp((x-MOON_LX0+MOON_LSTEP/2)/MOON_LSTEP,0,MOON_LNX-1);
+ int iz=clamp((z-MOON_LZ0+MOON_LSTEP/2)/MOON_LSTEP,0,MOON_LNZ-1);
+ return (wall?moon_local_wall_light:moon_local_light)[iz*MOON_LNX+ix];
+}
+static unsigned moon_light_node(int x,int z){return moon_light_node_kind(x,z,0);}
+static unsigned moon_wall_color(unsigned c,int y,int h){
+ int warm=clamp((((c>>16)&255)-((c>>8)&255))/2+((c>>16)&255)/5,0,44);
+ return tint(c,256-clamp((h-y-105)/3,0,66-warm));
+}
+static void moon_gouraud_tri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2,unsigned ca,unsigned cb,unsigned cc){
+ if((ca==cb&&cb==cc)||(forest_mode==1&&(depth(a)<104||depth(b)<104||depth(c)<104))){
+  unsigned old=texture_tint;texture_tint=ca==cb&&cb==cc?ca:moon_light_node((a.x+b.x+c.x)/3,(a.z+b.z+c.z)/3);
+  ttri(a,b,c,u0,v0,u1,v1,u2,v2);texture_tint=old;return;
  }
- if(x>1040){cr=cr*3/5;cg=cg*3/5;cb=cb*3/5;}
- return (clamp(cr,0,255)<<16)|(clamp(cg,0,255)<<8)|clamp(cb,0,255);
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ if(cull_back&&((xy[2]-xy[0])*(xy[5]-xy[1])-(xy[3]-xy[1])*(xy[4]-xy[0]))<=0)return;
+ if(next+sizeof(POLY_GT3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_GT3*p=(POLY_GT3*)next;setPolyGT3(p);
+ setRGB0(p,ca>>16,(ca>>8)&255,ca&255);setRGB1(p,cb>>16,(cb>>8)&255,cb&255);setRGB2(p,cc>>16,(cc>>8)&255,cc&255);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);setUV3(p,u0,v0,u1,v1,u2,v2);p->tpage=tpage;p->clut=0;
+ addPrim(db[active].ot+clamp(z+(ground_pass==2?450:ground_pass?500:0),1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
+}
+static void moon_litquad(Pos a,Pos b,Pos c,Pos d,int u0,int v0,int u1,int v1,int wall,int h){
+ unsigned ca=moon_light_node_kind(a.x,a.z,wall),cb=moon_light_node_kind(b.x,b.z,wall),cc,cd;
+ if(wall){cc=moon_wall_color(ca,c.y,h);cd=moon_wall_color(cb,d.y,h);ca=moon_wall_color(ca,a.y,h);cb=moon_wall_color(cb,b.y,h);}
+ else{cc=moon_light_node(c.x,c.z);cd=moon_light_node(d.x,d.z);}
+ moon_gouraud_tri(a,b,c,u0,v0,u1,v0,u0,v1,ca,cb,cc);
+ moon_gouraud_tri(b,d,c,u1,v0,u1,v1,u0,v1,cb,cd,cc);
 }
 static void moon_floor_y(int x0,int z0,int x1,int z1,int h){
  ground_pass=1;
  for(int z=z0;z<z1;z+=160)for(int x=x0;x<x1;x+=160){
   int xx=clamp(x+160,x0,x1),zz=clamp(z+160,z0,z1);
   if(!coarse_visible((x+xx)/2,(z+zz)/2,130))continue;
-  texture_tint=moon_lighting((x+xx)/2,(z+zz)/2);
-  int flip=((x/160)^(z/160))&1;f_texquad((Pos){x,h,z},(Pos){xx,h,z},(Pos){x,h,zz},(Pos){xx,h,zz},flip?63:0,64,flip?0:63,127);
+  texture_tint=moon_light_node((x+xx)/2,(z+zz)/2);
+  int flip=((x/160)^(z/160))&1;moon_litquad((Pos){x,h,z},(Pos){xx,h,z},(Pos){x,h,zz},(Pos){xx,h,zz},flip?63:0,64,flip?0:63,127,0,h);
  }
  ground_pass=0;
 }
@@ -217,9 +251,9 @@ static void moon_wall_y(int x0,int z0,int x1,int z1,int h){
  for(int k=0;k<len;k+=160){
   int b=clamp(k+160,0,len),x=x0+(x1-x0)*k/len,z=z0+(z1-z0)*k/len,xx=x0+(x1-x0)*b/len,zz=z0+(z1-z0)*b/len;
   if(!coarse_visible((x+xx)/2,(z+zz)/2,200))continue;
-  texture_tint=moon_lighting((x+xx)/2,(z+zz)/2);
-  int panel=((k/160)^(x0/160)^(z0/160))&1;int tu=64+panel*32;f_texquad((Pos){x,h-104,z},(Pos){xx,h-104,zz},(Pos){x,h,z},(Pos){xx,h,zz},tu,0,tu+31,63);
-  f_texquad((Pos){x,h-385,z},(Pos){xx,h-385,zz},(Pos){x,h-104,z},(Pos){xx,h-104,zz},panel?63:0,0,panel?0:63,63);
+  texture_tint=moon_light_node_kind((x+xx)/2,(z+zz)/2,1);
+  int panel=((k/160)^(x0/160)^(z0/160))&1;int tu=64+panel*32;moon_litquad((Pos){x,h-104,z},(Pos){xx,h-104,zz},(Pos){x,h,z},(Pos){xx,h,zz},tu,0,tu+31,63,1,h);
+  moon_litquad((Pos){x,h-385,z},(Pos){xx,h-385,zz},(Pos){x,h-104,z},(Pos){xx,h-104,zz},panel?63:0,0,panel?0:63,63,1,h);
   // A thin carved band bead, slightly inset from the wall face.
   quad((Pos){x,h-108,z},(Pos){xx,h-108,zz},(Pos){x,h-115,z},(Pos){xx,h-115,zz},tint(texture_tint,150));
  }
@@ -395,8 +429,8 @@ static void moon_final_room(void){
  for(int x=1100;x<1760;x+=132)for(int z=1910;z<2600;z+=138){
   int xx=clamp(x+132,1100,1760),zz=clamp(z+138,1910,2600);
   if(!coarse_visible((x+xx)/2,(z+zz)/2,150))continue;
-  texture_tint=moon_lighting((x+xx)/2,(z+zz)/2);
-  f_texquad((Pos){x,-55,z},(Pos){xx,-55,z},(Pos){x,-55,zz},(Pos){xx,-55,zz},0,0,63,63);
+  texture_tint=moon_light_node((x+xx)/2,(z+zz)/2);
+  moon_litquad((Pos){x,-55,z},(Pos){xx,-55,z},(Pos){x,-55,zz},(Pos){xx,-55,zz},0,0,63,63,0,-55);
  }
  ground_pass=0;texture_tint=0;tpage=old;
  moon_twisted_pillar(1370,2240,71);moon_twisted_pillar(1550,2490,59);

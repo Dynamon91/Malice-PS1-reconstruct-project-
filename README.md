@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.104`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.105`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.104 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.104/malice-calibration.exe) |
-| v0.104 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.104/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.104/malice-calibration.cue) |
+| v0.105 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.105/malice-calibration.exe) |
+| v0.105 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.105/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.105/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.104/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.105/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.104 masonry proof](verification/test-moon-masonry-v104.log) verifies 56 paired native corridor views with changed stone-only support, preserved model poses and earlier 4,864 stress records, plus 768 matched lunar orbit updates with zero rejected GPU submissions. [Regression log](verification/test-v104-regressions.log) preserves the earlier verified milestones through v0.103. [Clean build comparison](verification/verify-v104-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
+**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.105 local light proof](verification/test-moon-lightfield-v105.log) verifies 56 paired native views with lighting-only changes, 39 preserved current model poses, 4,864 prior stress records and 768 matched lunar orbit updates with no rejected GPU submissions. [Regression log](verification/test-v105-regressions.log) preserves the earlier verified milestones through v0.104. [Clean build comparison](verification/verify-v105-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
 
 Real PlayStation hardware validation is still pending.
 
@@ -43,13 +43,13 @@ Real PlayStation hardware validation is still pending.
 | 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation; sculpted orange-green plant and early ochre floor/shadows and layered rocks, bark, late floor lighting and flank refined; lossless texture memory optimization |
 | 6 / 1 / 9 | Fiery interior | Partial playable native recreation; corridor materials, boundary, rings, wedge, scenic forms and lighting refined |
 | 6 / 1 / 13 | Dark forest, pillars and escort | Partial playable native recreation; winged forms, pillars, threshold, root, late renderer, slate/masonry, clearing material, luminous form, magenta flowers and blue stalk, violet plant, organic arch and final trunks refined |
-| 6 / 1 / 15 | Eclipse and stone corridors | Partial playable native recreation; celestial relief/corona, cloud forms, broad masonry and carved relief; lossless texture memory optimized |
+| 6 / 1 / 15 | Eclipse and stone corridors | Partial playable native recreation; celestial relief/corona, cloud forms, broad masonry, carved relief and local illumination; lossless texture memory optimized |
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.104):** independently authored native broad, weathered lunar masonry and floor slabs, darker seams and alternating carved relief panels. Existing geometry, controls, actor models and eclipse state are preserved. [Evidence notes](docs/moon-masonry-v104.md).
+**Latest milestone (v0.105):** separate independent warm and cool illumination fields for lunar walls, floor and character, using native PS1 Gouraud interpolation. Existing masonry, actor designs, geometry, controls and transition state are preserved. [Evidence notes](docs/moon-lightfield-v105.md).
 
-**Next:** refine the corridor and room illumination, character designs and models against surviving PS1 evidence. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
+**Next:** continue refining character designs, models, scene layouts and interface against surviving PS1 evidence. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 
 The [coverage roadmap](docs/whole-game-roadmap.md) distinguishes recreated features, remaining evidence-guided work and undocumented details. The [full build history](docs/BUILD_HISTORY.md) retains earlier detail and milestone evidence.
 

@@ -1,0 +1,31 @@
+PASS only lunar light field and surface light emission change; geometry, collision, original materials, all other scene code and harness exact
+PASS independent floor and wall local light arrays regenerate exactly
+PASS exe: 56 matched native views, 3747864 differences restricted to light-only support; fixed-update neutral render diagnostics and HUD exact, 768 orbit records zero drops and three pace benchmarks exact
+PASS exe: all lunar phase/transition ticks and actor-free frames exact
+PASS exe: escortpacket 2816 earlier stress records and captures exact
+PASS exe: escortfirstpacket 256 earlier stress records and captures exact
+PASS exe: sandplant 256 earlier stress records and captures exact
+PASS exe: sandrock 256 earlier stress records and captures exact
+PASS exe: sandlight 256 earlier stress records and captures exact
+PASS exe: firecorridor 512 earlier stress records and captures exact
+PASS exe: fireleaf 256 earlier stress records and captures exact
+PASS exe: fireoverhead 256 earlier stress records and captures exact
+PASS exe: 39 current model idle/stride/jump views exact
+PASS cue: 56 matched native views, 3747864 differences restricted to light-only support; fixed-update neutral render diagnostics and HUD exact, 768 orbit records zero drops and three pace benchmarks exact
+PASS cue: all lunar phase/transition ticks and actor-free frames exact
+PASS cue: escortpacket 2816 earlier stress records and captures exact
+PASS cue: escortfirstpacket 256 earlier stress records and captures exact
+PASS cue: sandplant 256 earlier stress records and captures exact
+PASS cue: sandrock 256 earlier stress records and captures exact
+PASS cue: sandlight 256 earlier stress records and captures exact
+PASS cue: firecorridor 512 earlier stress records and captures exact
+PASS cue: fireleaf 256 earlier stress records and captures exact
+PASS cue: fireoverhead 256 earlier stress records and captures exact
+PASS cue: 39 current model idle/stride/jump views exact
+PASS moon-corridor local reference palette 367->139
+PASS moon-corridor local reference palette 318->210
+PASS moon-corridor local reference palette 1411->798
+PASS moon-room local reference palette 291->150
+PASS moon-side-corridor local reference palette 293->314
+PASS selected local palette 2680->1611, 4/5 improve, right edge remains a local target; not global fidelity
+PASS 418 matching unrelated full-suite frames identical; 28 intentional lunar light views changed
