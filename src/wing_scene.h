@@ -446,14 +446,18 @@ static void wing_tunnel_draw(void){
  uint16_t old=tpage;tpage=wing_late_page;
  // Cache three local tints per longitudinal strip. The baked texture
  // carries most of the fine shading; no per-facet light calculation.
- int warm=clamp(player.z-7080,0,320),warm_add=(warm*95)/320;
- static const unsigned char glowR[]={68,91,110,94,77},glowG[]={29,49,66,54,38},glowB[]={31,38,47,39,33};
+ // Source C249 is very dark, C250 red, and C251 has a broad
+ // amber/gold cast from the visible flame. Approximate a local native
+ // light transition while keeping the route and geometry unchanged.
+ int entry=clamp(player.z-6860,0,230),warm=clamp(player.z-7150,0,180);
+ int warm_add=clamp(player.z-7080,0,70)*13/70+warm*115/180;
+ static const unsigned char glowR[]={68,91,110,94,77},glowG[]={13,22,29,25,17},glowB[]={31,38,47,39,33};
  for(int z=6750,strip=0;z<7450;z+=140,strip++){
   int near=clamp(380-abs_i(player.z-z-70),0,380);
-  int rr=glowR[strip]+((near*94)>>9);
-  int gg=clamp(glowG[strip]+warm_add,1,160),bb=glowB[strip];
+  int rr=clamp(((glowR[strip]+((near*94)>>9))*(48+entry*76/230))/128-warm/10,1,230);
+  int gg=clamp(glowG[strip]+warm_add,1,225),bb=glowB[strip];
   unsigned low=(rr<<16)|(gg<<8)|bb;
-  unsigned top=(rr<<16)|(clamp(gg+28,1,185)<<8)|bb;
+  unsigned top=(rr<<16)|(clamp(gg+22,1,250)<<8)|bb;
   unsigned right=(((rr*3)>>2)<<16)|(((gg*3)>>2)<<8)|bb;
   // C249--251: enclosed irregular trunk-like cross section. Adjacent
   // strips/facets share identical vertices (no gaps between radii).
@@ -474,8 +478,12 @@ static void wing_tunnel_draw(void){
    f_texquad(p,q,u,v,0,0,63,63);
   }
   {ground_pass=1;
-   texture_tint=low;
+   // The later source has an uneven warm pool across the floor.
+   // Preserve the earlier red phase and tint only the two existing halves.
+   unsigned fl=(clamp(rr*(256-warm/2)/256,1,255)<<16)|(clamp(gg*(256-warm/2)/256,1,255)<<8)|bb;
+   unsigned fr=(clamp(rr*(256+warm/2)/256,1,255)<<16)|(clamp(gg*(256+warm)/256,1,255)<<8)|bb;
    for(int c=0;c<2;c++){
+    texture_tint=c?fr:fl;
     int x=-440+c*440,u=c*32;
     wing_tunnel_floor_quad((Pos){x,-1,z},(Pos){x+440,-1,z},(Pos){x,-1,z+140},(Pos){x+440,-1,z+140},u,u+31);
    }

@@ -181,3 +181,8 @@ The late forest tunnel now has an irregular shared 12-vertex cross section, a lo
 ### v0.120 late tunnel flame opening
 
 The late tunnel opening now uses independently authored transparent native flame ribbons with irregular vertical red/orange edges, bright yellow cores and a curved upper opening, inferred from C249–251. The former unused lower-right 64 × 64 atlas tile is used without changing other atlas words. Ground-level flame light no longer incorrectly obscures boots; the effect tapers near the exit as a visual estimate from the observed cut, not an original trigger. Outdoor arches, camera and gameplay remain unchanged. 68 native late-route views; remaining illumination and other visual details not yet matched.
+
+
+### v0.121 late tunnel illumination
+
+The tunnel surfaces now use an independently authored darker entrance, red interior phase and asymmetric amber/gold cast near the fire opening, based on C249–251. The sign and dust texture words, tunnel geometry, flame, camera and gameplay are all unchanged. The source light phase is an approximation, not a recovered original animation. 68 native late-route views; remaining rider, exterior and original source details not yet matched.
