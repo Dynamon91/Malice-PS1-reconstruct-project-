@@ -49,14 +49,14 @@ static void day_a_head(int bob){
  // muzzle/nose plane; angular face UVs extend one facet behind each temple.
  // Band remains integrated. The head is a closed native low-poly shell.
  enum {R=8,N=16};
- const int rx[R]={14,22,25,27,30,31,27,18},rz[R]={16,22,25,27,30,32,28,18};
- const int yy[R]={-199,-194,-188,-180,-165,-148,-132,-122},zc[R]={-2,-2,-1,-1,3,6,9,10};
- Pos ring[R][N],top={0,-207-bob,-3},chin={0,-116-bob,12};
+ const int rx[R]={14,22,26,28,32,32,30,22},rz[R]={16,22,25,27,29,30,27,20};
+ const int yy[R]={-199,-194,-190,-184,-165,-148,-132,-122},zc[R]={-2,-2,-1,-1,3,6,10,10};
+ Pos ring[R][N],top={0,-207-bob,-3},chin={0,-119-bob,12};
  for(int j=0;j<R;j++)for(int i=0;i<N;i++){
   int ang=i*4096/N,front=isin(ang),zp=mul(rz[j],front)+zc[j];
   // Small nose ridge and fuller forward cheek, not a separate billboard.
-  if(j==5&&i==4)zp+=4;
-  if(j==6&&(i==3||i==4||i==5))zp+=2;
+  if(j==5&&i==4)zp+=7;
+  if(j==6&&(i==3||i==4||i==5))zp+=4;
   ring[j][i]=(Pos){mul(rx[j],icos(ang)),yy[j]-bob,zp};
  }
  for(int i=0;i<N;i++){
@@ -101,13 +101,13 @@ static void day_a_tail(int side,int bob,int sway){
  enum {R=7,N=8};
  Pos c[R]={
   {side*23,-186-bob,-5},
-  {side*32,-199-bob+sway,-9},
-  {side*40,-211-bob+sway,-16},
-  {side*44,-203-bob+sway*2,-24-sway/2},
-  {side*45,-187-bob+sway*2,-31-sway},
-  {side*40,-171-bob+sway*3,-36-sway},
-  {side*36,-160-bob+sway*3,-39-sway}};
- int w[R]={5,8,14,16,17,13,5},dep[R]={6,9,14,16,16,12,5};Pos r[R][N];
+  {side*32,-198-bob+sway,-9},
+  {side*44,-214-bob+sway,-17},
+  {side*53,-206-bob+sway*2,-25-sway/2},
+  {side*56,-194-bob+sway*2,-32-sway},
+  {side*55,-178-bob+sway*3,-37-sway},
+  {side*52,-168-bob+sway*3,-39-sway}};
+ int w[R]={5,8,15,19,19,15,10},dep[R]={6,9,16,19,20,19,13};Pos r[R][N];
  for(int j=0;j<R;j++){
   int a=j?j-1:j,b=j==R-1?j:j+1,tx=c[b].x-c[a].x,ty=c[b].y-c[a].y,tz=c[b].z-c[a].z;
   int p=day_hair_sqrt(tx*tx+ty*ty),l=day_hair_sqrt(tx*tx+ty*ty+tz*tz);
@@ -116,6 +116,7 @@ static void day_a_tail(int side,int bob,int sway){
   int vx=-tz*tx*4096/(l*p),vy=-tz*ty*4096/(l*p),vz=p*4096/l;
   for(int k=0;k<N;k++){
    int ang=k*4096/N,m=mul(w[j],icos(ang)),n=mul(dep[j],isin(ang));
+   if(k&1){m=m*117/100;n=n*117/100;}
    r[j][k]=(Pos){c[j].x+mul(m,ux)+mul(n,vx),c[j].y+mul(m,uy)+mul(n,vy),c[j].z+mul(n,vz)};
   }
  }
@@ -299,10 +300,10 @@ static void day_a_body(int walk,int bob,int hair){
   a_ell(wrist.x,wrist.y,wrist.z,8,8,8,0xffd392);
   Pos hip={side*10,-57-bob,0},knee={side*(stance-3),-30-bob,w},ankle={side*stance,-11,w*2};
   if(day_riding==1){knee.y=-49;knee.z=41;ankle.y=-27;ankle.z=68+(side>0?6:0);}
-  day_a_cloth_limb(hip,knee,12,9);day_a_cloth_limb(knee,ankle,9,10);
+  day_a_cloth_limb(hip,knee,12,9);day_a_cloth_limb(knee,ankle,9,15);
   // Broad deep-blue footwear, cyan toe stripe, thick off-white sole.
   day_a_shoe(ankle);
-  a_limb((Pos){ankle.x,ankle.y-13,ankle.z},(Pos){ankle.x,ankle.y-6,ankle.z},10,12,0xf0e9ce);
+  a_limb((Pos){ankle.x,ankle.y-8,ankle.z},(Pos){ankle.x,ankle.y-5,ankle.z},10,12,0xf0e9ce);
  }
  if(!sand_mode&&!fire_mode)day_a_bat(grip,angle,drop);
 }

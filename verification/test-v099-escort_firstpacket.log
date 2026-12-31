@@ -1,0 +1,4 @@
+PACKETSUMMARY first-bloom root -120 -185 3920 zoom 0 hp 4 frames 130 bytes 89064 polys 2983 drop 0 cap 114688
+PACKETSUMMARY first-bloom-close root -120 -185 3920 zoom 1 hp 4 frames 130 bytes 74996 polys 2516 drop 0 cap 114688
+PACKETSUMMARY first-bloom root -120 -185 3920 zoom 0 hp 4 frames 130 bytes 89064 polys 2983 drop 0 cap 114688
+PACKETSUMMARY first-bloom-close root -120 -185 3920 zoom 1 hp 4 frames 130 bytes 74996 polys 2516 drop 0 cap 114688

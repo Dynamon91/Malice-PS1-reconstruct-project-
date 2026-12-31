@@ -495,3 +495,7 @@ Independently refined early Area 6/1/7 ground from C835–850 reference. Warm oc
 ### v0.98 — layered early and mossy late rocks
 
 Independently authored native irregular rock rings and dedicated 96×64 indexed RGB555 slate/pale/moss atlas based on C842–850 and C876–905. Exact collision height and footprint retained. 33 paired views per format, 32 changed only on actual rock support. An experimental 120→100 update regression on the former plant route was corrected by conservative visibility and outward face culling; final 120/600 VBlanks restored. 240 controller checks, 3584 stress updates and 424 sampled HUD masks. [Evidence notes](docs/sand-rock-c-v098.md).
+
+### v0.99 — human Alice model priority
+
+New independent cheek/jaw geometry, broad angular swept locks, narrower curved band, tall green-eye open/blink textures, more flared trouser cuff. Body shared across five documented areas and head also used by wing rider. Eight equal-idle-phase native controller views; 25,315 changes restricted to character support, unchanged background/HUD; native red span rear 91→113 and front 77→95. No source pixels or original mesh recovered. 240 controller checks each; prior verified gameplay and stress pace retained. [Evidence notes](docs/alice-model-priority-v099.md).

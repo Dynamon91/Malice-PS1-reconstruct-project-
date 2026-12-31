@@ -1,0 +1,36 @@
+ESCORTVIOLETCAP final-flowers frame 2069 root 180 -290 8150 yaw 0 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 35
+ESCORTVIOLETCAP side-far frame 2088 root 350 -290 8150 yaw 0 heading 1024 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 31
+ESCORTVIOLETCAP approach frame 2120 root 350 -290 8450 yaw 0 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 1
+ESCORTVIOLETCAP approach-close frame 2124 root 350 -290 8450 yaw 0 heading 0 zoom 1 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 22
+ESCORTVIOLETCAP near frame 2150 root 350 -290 8650 yaw 0 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 1
+ESCORTVIOLETCAP near-close frame 2154 root 350 -290 8650 yaw 0 heading 0 zoom 1 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 18
+ESCORTVIOLETCAP passed frame 2180 root 350 -290 8850 yaw 0 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 0
+ESCORTVIOLETCAP passed-close frame 2184 root 350 -290 8850 yaw 0 heading 0 zoom 1 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 17
+ESCORTVIOLETCAP orbit-0 frame 2206 root 350 -290 8850 yaw 512 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 15
+ESCORTVIOLETCAP orbit-1 frame 2224 root 350 -290 8850 yaw 1024 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 78
+ESCORTVIOLETCAP orbit-2 frame 2242 root 350 -290 8850 yaw 1536 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 185
+ESCORTVIOLETCAP orbit-3 frame 2260 root 350 -290 8850 yaw 2048 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 386
+ESCORTVIOLETCAP orbit-4 frame 2278 root 350 -290 8850 yaw 2560 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 218
+ESCORTVIOLETCAP orbit-5 frame 2296 root 350 -290 8850 yaw 3072 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 111
+ESCORTVIOLETCAP orbit-6 frame 2314 root 350 -290 8850 yaw 3584 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 46
+ESCORTVIOLETCAP orbit-7 frame 2332 root 350 -290 8850 yaw 0 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 0
+ESCORTVIOLETCAP root-passed frame 2351 root 180 -290 8850 yaw 0 heading 3072 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 0
+PASS ESCORTVIOLETCAP 600 VBlanks updates 100 max polygons 1210 overflow 0
+ESCORTVIOLETCAP final-flowers frame 2069 root 180 -290 8150 yaw 0 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 35
+ESCORTVIOLETCAP side-far frame 2088 root 350 -290 8150 yaw 0 heading 1024 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 31
+ESCORTVIOLETCAP approach frame 2120 root 350 -290 8450 yaw 0 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 1
+ESCORTVIOLETCAP approach-close frame 2124 root 350 -290 8450 yaw 0 heading 0 zoom 1 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 22
+ESCORTVIOLETCAP near frame 2150 root 350 -290 8650 yaw 0 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 1
+ESCORTVIOLETCAP near-close frame 2154 root 350 -290 8650 yaw 0 heading 0 zoom 1 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 18
+ESCORTVIOLETCAP passed frame 2180 root 350 -290 8850 yaw 0 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 0
+ESCORTVIOLETCAP passed-close frame 2184 root 350 -290 8850 yaw 0 heading 0 zoom 1 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 17
+ESCORTVIOLETCAP orbit-0 frame 2206 root 350 -290 8850 yaw 512 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 15
+ESCORTVIOLETCAP orbit-1 frame 2224 root 350 -290 8850 yaw 1024 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 78
+ESCORTVIOLETCAP orbit-2 frame 2242 root 350 -290 8850 yaw 1536 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 185
+ESCORTVIOLETCAP orbit-3 frame 2260 root 350 -290 8850 yaw 2048 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 386
+ESCORTVIOLETCAP orbit-4 frame 2278 root 350 -290 8850 yaw 2560 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 218
+ESCORTVIOLETCAP orbit-5 frame 2296 root 350 -290 8850 yaw 3072 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 111
+ESCORTVIOLETCAP orbit-6 frame 2314 root 350 -290 8850 yaw 3584 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 46
+ESCORTVIOLETCAP orbit-7 frame 2332 root 350 -290 8850 yaw 0 heading 0 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 0
+ESCORTVIOLETCAP root-passed frame 2351 root 180 -290 8850 yaw 0 heading 3072 zoom 0 lands 12 walls 259 hp 4 contacts 2 active 1 overflow 0 polys 0
+PASS ESCORTVIOLETCAP 600 VBlanks updates 100 max polygons 1210 overflow 0

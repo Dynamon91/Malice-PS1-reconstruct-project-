@@ -80,3 +80,7 @@ Recreated local ochre material and interpolated irregular shadows under the dark
 ### v0.98 sandy-area rocks
 
 Local layered pale stone and darker moss rock tops refined from later PS1 C842–905; exact current collision footprint and height preserved. 33 paired controller views and stress proof. Trunks, later ground and lighting remain pending, all seven documented selector studies partial.
+
+### v0.99 shared human model
+
+Refined broad locks, cheek/jaw, face and trousers as independently authored native geometry/materials. Shared five-area human body, six-area head; cat and A/B independent. Eight actual equal-pose angles and controller checks; further character proportions, materials, movement and lighting remain.

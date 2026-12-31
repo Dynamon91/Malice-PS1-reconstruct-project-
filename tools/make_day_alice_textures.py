@@ -21,21 +21,21 @@ d.arc((112,195,146,209),9,171,fill='#94563c',width=4)
 face=base.copy();blink=base.copy()
 fd=ImageDraw.Draw(face);bd=ImageDraw.Draw(blink)
 for x in [82,174]:
- # Wide tapered oval: bright green lower iris and near-black pupil.
- edge=[(x-34,110),(x-28,97),(x-11,90),(x+18,94),(x+32,107),(x+31,148),(x+20,166),(x-16,168),(x-31,150)]
- fd.polygon(edge,fill='#262b20')
- fd.polygon([(x-26,112),(x-22,102),(x-7,97),(x+16,100),(x+25,110),(x+23,147),(x+14,160),(x-13,160),(x-23,147)],fill='#f4edcb')
- fd.ellipse((x-22,100,x+22,163),fill='#358d38')
- fd.ellipse((x-18,109,x+18,160),fill='#65b74d')
- fd.ellipse((x-13,104,x+13,151),fill='#132b20')
- fd.ellipse((x-14,103,x-2,121),fill='#fff5d5')
- fd.ellipse((x+5,144,x+13,153),fill='#b5e283')
- fd.line([(x-31,110),(x-26,98),(x-7,91),(x+17,95),(x+30,106)],fill='#241f1a',width=5)
- # Closed lid follows the same eye footprint; preserves the brow and cheeks.
+ # Tall tapered eyes with a dark upper lash, cream sclera and green
+ # lower rim. The PS1 source is a tall angular oval, not a round pupil.
+ edge=[(x-28,108),(x-22,97),(x-9,90),(x+15,94),(x+27,105),(x+26,148),(x+15,168),(x-15,168),(x-26,150)]
+ fd.polygon(edge,fill='#232b20')
+ fd.polygon([(x-20,110),(x-17,102),(x-5,97),(x+12,100),(x+20,110),(x+19,148),(x+11,160),(x-11,160),(x-19,148)],fill='#fff5d5')
+ fd.ellipse((x-18,99,x+18,163),fill='#2c8134')
+ fd.ellipse((x-15,112,x+15,161),fill='#67bd4d')
+ fd.ellipse((x-10,104,x+10,151),fill='#131e17')
+ fd.ellipse((x-12,101,x-2,118),fill='#fff7dd')
+ fd.ellipse((x+4,142,x+12,153),fill='#c0ef82')
+ fd.line([(x-27,108),(x-21,97),(x-7,91),(x+15,95),(x+26,105)],fill='#241f1a',width=5)
  bd.polygon(edge,fill='#e8af78')
- bd.arc((x-31,113,x+31,151),8,172,fill='#543325',width=6)
+ bd.arc((x-26,113,x+26,151),8,172,fill='#543325',width=6)
  for draw in (fd,bd):
-  draw.line([(x-31,85),(x-11,77),(x+14,78),(x+27,83)],fill='#a33b18',width=7)
+  draw.line([(x-27,85),(x-9,78),(x+12,79),(x+24,84)],fill='#a33b18',width=6)
 # Broad individually shaded locks in both expressions, not parallel pinstripes.
 for draw in (fd,bd):
  draw.polygon([(0,0),(255,0),(255,122),(239,103),(224,80),(211,99),(197,65),(178,93),(165,70),(155,99),(136,76),(122,89),(109,64),(95,104),(80,76),(68,95),(48,69),(35,103),(16,86),(0,128)],fill='#c93a10')

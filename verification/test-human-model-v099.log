@@ -1,0 +1,31 @@
+/tmp/tmprh12vqy0/make_day_alice_textures.py:88: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pix=[(r>>3)|((g>>3)<<5)|((b>>3)<<10) for r,g,b in img.getdata()]
+PASS only shared C head/locks, independent open/blink face art, trouser flare/cuff and optional equal-phase harness change. Bat textures/geometry, joints, root, collision and all other source exact.
+PASS independent regenerated face/blink exact, all Bat words preserved
+PASS exe angle 0: native red-lock span (91, 65, 3474) -> (113, 69, 4092), 4060 pixels only model support; equal idle pose
+PASS exe angle 1: native red-lock span (71, 70, 2532) -> (89, 74, 3441), 3498 pixels only model support; equal idle pose
+PASS exe angle 2: native red-lock span (57, 75, 2086) -> (64, 79, 2694), 2590 pixels only model support; equal idle pose
+PASS exe angle 3: native red-lock span (69, 64, 1966) -> (84, 67, 2636), 3110 pixels only model support; equal idle pose
+PASS exe angle 4: native red-lock span (77, 52, 2012) -> (95, 54, 2572), 3247 pixels only model support; equal idle pose
+PASS exe angle 5: native red-lock span (70, 62, 1944) -> (85, 66, 2641), 2972 pixels only model support; equal idle pose
+PASS exe angle 6: native red-lock span (57, 74, 2069) -> (64, 78, 2663), 2577 pixels only model support; equal idle pose
+PASS exe angle 7: native red-lock span (70, 70, 2546) -> (88, 74, 3456), 3261 pixels only model support; equal idle pose
+PASS exe: all 8 equal-phase views, 25315 model-only changes, off backgrounds and HUD identical
+PASS exe escortpacket: 2816 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS exe escortfirstpacket: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS exe sandplant: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS exe sandrock: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue angle 0: native red-lock span (91, 65, 3474) -> (113, 69, 4092), 4060 pixels only model support; equal idle pose
+PASS cue angle 1: native red-lock span (71, 70, 2532) -> (89, 74, 3441), 3498 pixels only model support; equal idle pose
+PASS cue angle 2: native red-lock span (57, 75, 2086) -> (64, 79, 2694), 2590 pixels only model support; equal idle pose
+PASS cue angle 3: native red-lock span (69, 64, 1966) -> (84, 67, 2636), 3110 pixels only model support; equal idle pose
+PASS cue angle 4: native red-lock span (77, 52, 2012) -> (95, 54, 2572), 3247 pixels only model support; equal idle pose
+PASS cue angle 5: native red-lock span (70, 62, 1944) -> (85, 66, 2641), 2972 pixels only model support; equal idle pose
+PASS cue angle 6: native red-lock span (57, 74, 2069) -> (64, 78, 2663), 2577 pixels only model support; equal idle pose
+PASS cue angle 7: native red-lock span (70, 70, 2546) -> (88, 74, 3456), 3261 pixels only model support; equal idle pose
+PASS cue: all 8 equal-phase views, 25315 model-only changes, off backgrounds and HUD identical
+PASS cue escortpacket: 2816 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue escortfirstpacket: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue sandplant: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue sandrock: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS 222 matching unrelated full-suite frames identical; 224 intentional shared-human area views changed, including wing rider head

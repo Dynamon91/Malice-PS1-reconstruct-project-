@@ -1,0 +1,26 @@
+SANDROCKLATE clearing frame 503 root 0 0 3460 yaw 0 heading 0 zoom 0 lands 2 walls 10 hp 5 mask 157 plant 1 overflow 0 polys 144
+SANDROCKLATE edge frame 565 root 0 0 3890 yaw 0 heading 0 zoom 0 lands 2 walls 27 hp 5 mask 157 plant 1 overflow 0 polys 276
+SANDROCKLATE top frame 597 root 0 -82 3980 yaw 0 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 269
+SANDROCKLATE top-close frame 601 root 0 -82 3980 yaw 0 heading 0 zoom 1 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 289
+SANDROCKLATE orbit-0 frame 623 root 0 -82 3980 yaw 512 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 301
+SANDROCKLATE orbit-1 frame 641 root 0 -82 3980 yaw 1024 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 332
+SANDROCKLATE orbit-2 frame 659 root 0 -82 3980 yaw 1536 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 600
+SANDROCKLATE orbit-3 frame 677 root 0 -82 3980 yaw 2048 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 645
+SANDROCKLATE orbit-4 frame 695 root 0 -82 3980 yaw 2560 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 590
+SANDROCKLATE orbit-5 frame 713 root 0 -82 3980 yaw 3072 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 351
+SANDROCKLATE orbit-6 frame 731 root 0 -82 3980 yaw 3584 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 301
+SANDROCKLATE orbit-7 frame 749 root 0 -82 3980 yaw 0 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 269
+PASS SANDROCKLATE 600 VBlanks updates 120 max polygons 1381 overflow 0
+SANDROCKLATE clearing frame 503 root 0 0 3460 yaw 0 heading 0 zoom 0 lands 2 walls 10 hp 5 mask 157 plant 1 overflow 0 polys 144
+SANDROCKLATE edge frame 565 root 0 0 3890 yaw 0 heading 0 zoom 0 lands 2 walls 27 hp 5 mask 157 plant 1 overflow 0 polys 276
+SANDROCKLATE top frame 597 root 0 -82 3980 yaw 0 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 269
+SANDROCKLATE top-close frame 601 root 0 -82 3980 yaw 0 heading 0 zoom 1 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 289
+SANDROCKLATE orbit-0 frame 623 root 0 -82 3980 yaw 512 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 301
+SANDROCKLATE orbit-1 frame 641 root 0 -82 3980 yaw 1024 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 332
+SANDROCKLATE orbit-2 frame 659 root 0 -82 3980 yaw 1536 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 600
+SANDROCKLATE orbit-3 frame 677 root 0 -82 3980 yaw 2048 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 645
+SANDROCKLATE orbit-4 frame 695 root 0 -82 3980 yaw 2560 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 590
+SANDROCKLATE orbit-5 frame 713 root 0 -82 3980 yaw 3072 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 351
+SANDROCKLATE orbit-6 frame 731 root 0 -82 3980 yaw 3584 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 301
+SANDROCKLATE orbit-7 frame 749 root 0 -82 3980 yaw 0 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 269
+PASS SANDROCKLATE 600 VBlanks updates 120 max polygons 1381 overflow 0

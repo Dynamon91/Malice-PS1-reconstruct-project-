@@ -1896,6 +1896,19 @@ printf("PASS C pink faceted blooms reached beyond dark foliage\n");
  // Model inspection via ordinary controller inputs; no change to position/keys.
  for(int pg=1;pg<=3;pg++){TICKS(45);keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(2);}
  int mx=t->x,mz=t->z;keys=1u<<RETRO_DEVICE_ID_JOYPAD_SELECT;TICKS(1);keys=0;TICKS(2);
+ if(argc>4&&!strcmp(argv[4],"humanphase")){
+  // Equal visible idle phase, not forced pose memory. Same root & heading.
+  for(int angle=0;angle<8;angle++){
+   if(angle){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(2);}
+   unsigned left=2400;
+   while((t->modelhair!=4||(((t->frames-1)*154)&4095)>1024||t->modelblink||(t->frames+114)%115<5||(t->frames+114)%115>100)&&left--)TICKS(1);
+   assert(left&&t->yaw==angle*512&&t->heading==0&&t->x==mx&&t->z==mz&&t->modelhair==4&&!t->modelblink&&!t->overflow);
+   char file[80];snprintf(file,sizeof file,"build/humanphase-%d.ppm",angle);shot(file);
+   printf("HUMANPHASE %d yaw %d heading %d root %d %d %d hair %d blink %d hp %u overflow %u polys %u\n",angle,t->yaw,t->heading,t->x,t->y,t->z,t->modelhair,t->modelblink,t->dayhp,t->overflow,t->polys);
+  }
+  printf("PASS HUMANPHASE eight actual equal-phase orbit angles\n");
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
  #define POSE(h,b) do {int left=2400;while((t->modelhair/2!=(h)||t->modelblink!=(b)||(!(b)&&((t->frames+114)%115<5||(t->frames+114)%115>100)))&&left--)TICKS(1);assert(left>0&&t->modelhair/2==(h)&&t->modelblink==(b));} while(0)
  POSE(-6,0);
  assert(t->zoom&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-rear.ppm");printf("PASS C revised rear silhouette and Bat in normal zoom\n");
