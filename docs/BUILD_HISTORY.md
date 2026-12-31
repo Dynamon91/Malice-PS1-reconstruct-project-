@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.76
+# Malice PS1 — native reconstruction study v0.77
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/2 feline cheek silhouette and native head vertex cache
+## Milestone: C 6/1/2 feline swept-back ear silhouette
+
+Three symmetric ear-tip vertices now sweep rearward and sit lower in local space, with slightly wider outer points. The existing folded topology, inner pale and outer red materials, eye/cheek visibility, head vertex cache and all gameplay remain unchanged. Actual independent ear-only GPU diagnostics isolate 24,756 changed pixels in 143 matched controller poses per format. The selected native side tip-to-eye rearward/rise ratio moves 0.345 to 0.717 toward the source-observed direction; this is a local perspective-dependent metric, not global accuracy. See docs/cat-ears-c-v077.md.
+
+## Previous work: C 6/1/2 feline cheek silhouette and native head vertex cache
 
 Independently modeled pale faceted cheek lobes reaching back toward the ear root, plus two subdivided lateral head facets. Eyes, UVs, nose, ears and body/tail remain unchanged. The visual candidate initially reduced the pond benchmark from 300 to 200 simulation updates per 600 VBlanks; exact shared head vertex transforms are now cached once per pose, restoring 300 without dropping any geometry. 143 actual paired poses per format show 7,552 visible changes exclusively in actual old/new head masks; native frontal selected pale fraction improves 28.72% to 37.35% compared to source 52.85%, with green-eye pixels unchanged. See docs/cat-cheek-c-v076.md.
 

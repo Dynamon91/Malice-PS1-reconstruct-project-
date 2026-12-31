@@ -1,0 +1,47 @@
+PASS only three symmetric ear-tip vertices changed; ear roots, triangle topology, palettes, head vertex cache, eyes, cheeks, UVs, snout, body/tail, gameplay and all other source files exact
+PASS old and new diagnostics mark only ear triangles, not face atlas or any other model geometry/material
+SOURCE C460.75.png: approximate rearward / rise 52/30 = 1.73 (perspective-dependent; local landmark)
+SOURCE C462.00.png: approximate rearward / rise 33/32 = 1.03 (perspective-dependent; local landmark)
+PASS exe catmodel: 8 matched controller views, 8 changed, 1712 changed pixels all in union of old/new native ear masks, simulation trace exact, max packet delta 6
+PASS cue catmodel: 8 matched controller views, 8 changed, 1712 changed pixels all in union of old/new native ear masks, simulation trace exact, max packet delta 6
+PASS exe catframe: 52 matched controller views, 44 changed, 7969 changed pixels all in union of old/new native ear masks, simulation trace exact, max packet delta 7
+PASS cue catframe: 52 matched controller views, 44 changed, 7969 changed pixels all in union of old/new native ear masks, simulation trace exact, max packet delta 7
+PASS exe pondjump: 23 matched controller views, 22 changed, 3721 changed pixels all in union of old/new native ear masks, simulation trace exact, max packet delta 0
+PASS cue pondjump: 23 matched controller views, 22 changed, 3721 changed pixels all in union of old/new native ear masks, simulation trace exact, max packet delta 0
+PASS exe pondjump-side: 23 matched controller views, 23 changed, 4516 changed pixels all in union of old/new native ear masks, simulation trace exact, max packet delta 0
+PASS cue pondjump-side: 23 matched controller views, 23 changed, 4516 changed pixels all in union of old/new native ear masks, simulation trace exact, max packet delta 0
+PASS exe pondgems: 10 matched controller views, 10 changed, 1773 changed pixels all in union of old/new native ear masks, simulation trace exact, max packet delta 0
+PASS cue pondgems: 10 matched controller views, 10 changed, 1773 changed pixels all in union of old/new native ear masks, simulation trace exact, max packet delta 0
+PASS exe pondcross: 5 matched controller views, 5 changed, 606 changed pixels all in union of old/new native ear masks, simulation trace exact, max packet delta 0
+PASS cue pondcross: 5 matched controller views, 5 changed, 606 changed pixels all in union of old/new native ear masks, simulation trace exact, max packet delta 0
+PASS exe pondwalkoff: 10 matched controller views, 10 changed, 1842 changed pixels all in union of old/new native ear masks, simulation trace exact, max packet delta 0
+PASS cue pondwalkoff: 10 matched controller views, 10 changed, 1842 changed pixels all in union of old/new native ear masks, simulation trace exact, max packet delta 0
+PASS exe pondcap: 12 matched controller views, 12 changed, 2617 changed pixels all in union of old/new native ear masks, simulation trace exact, max packet delta 0
+PASS cue pondcap: 12 matched controller views, 12 changed, 2617 changed pixels all in union of old/new native ear masks, simulation trace exact, max packet delta 0
+PASS 143 matched poses per format (134 changed views, 24756 visible changed pixels)
+CATEAR exe orbit 0: visible pale (0, 0), red (164, 108), green eye pixels 0 unchanged
+CATEAR exe orbit 1: visible pale (0, 18), red (195, 127), green eye pixels 0 unchanged
+CATEAR exe orbit 2: visible pale (16, 55), red (164, 148), green eye pixels 7 unchanged
+PASS exe side 2: projected ear tip rearward/rise 0.292 -> 0.642; eye centroid (117.57142857142857, 113.28571428571429); tip (127, 81) -> (137, 83)
+CATEAR exe orbit 3: visible pale (61, 89), red (174, 161), green eye pixels 24 unchanged
+CATEAR exe orbit 4: visible pale (79, 86), red (193, 156), green eye pixels 33 unchanged
+CATEAR exe orbit 5: visible pale (53, 97), red (181, 151), green eye pixels 17 unchanged
+CATEAR exe orbit 6: visible pale (6, 38), red (185, 146), green eye pixels 7 unchanged
+PASS exe side 6: projected ear tip rearward/rise 0.397 -> 0.793; eye centroid (201.42857142857142, 110.28571428571429); tip (189, 79) -> (179, 82)
+CATEAR exe orbit 7: visible pale (0, 14), red (165, 118), green eye pixels 0 unchanged
+PASS exe: mean native side ear-tip sweep ratio 0.345 -> 0.717; all green-eye pixels exact
+CATEAR cue orbit 0: visible pale (0, 0), red (164, 108), green eye pixels 0 unchanged
+CATEAR cue orbit 1: visible pale (0, 18), red (195, 127), green eye pixels 0 unchanged
+CATEAR cue orbit 2: visible pale (16, 55), red (164, 148), green eye pixels 7 unchanged
+PASS cue side 2: projected ear tip rearward/rise 0.292 -> 0.642; eye centroid (117.57142857142857, 113.28571428571429); tip (127, 81) -> (137, 83)
+CATEAR cue orbit 3: visible pale (61, 89), red (174, 161), green eye pixels 24 unchanged
+CATEAR cue orbit 4: visible pale (79, 86), red (193, 156), green eye pixels 33 unchanged
+CATEAR cue orbit 5: visible pale (53, 97), red (181, 151), green eye pixels 17 unchanged
+CATEAR cue orbit 6: visible pale (6, 38), red (185, 146), green eye pixels 7 unchanged
+PASS cue side 6: projected ear tip rearward/rise 0.397 -> 0.793; eye centroid (201.42857142857142, 110.28571428571429); tip (189, 79) -> (179, 82)
+CATEAR cue orbit 7: visible pale (0, 14), red (165, 118), green eye pixels 0 unchanged
+PASS cue: mean native side ear-tip sweep ratio 0.345 -> 0.717; all green-eye pixels exact
+PASS exe menu route cat entry 159 changed ear-only pixels
+PASS exe: 240 controls, all benchmark update thresholds unchanged, 41 non-cat day/menu views exact
+PASS cue menu route cat entry 159 changed ear-only pixels
+PASS cue: 240 controls, all benchmark update thresholds unchanged, 41 non-cat day/menu views exact

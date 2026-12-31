@@ -351,16 +351,16 @@ static void cat_draw(void){
   cat_head_tri(bottomw,headw[2][i],headw[2][k],i<4?0xdbe0d5:0x9a3016);
  }
  cull_back=0;
- // The source shows a broad pale triangular inner ear in frontal
- // views, red outer folds from the rear. Give each a closed folded rim,
- // not an edge-on dark triangle.
+ // C460.75/462.00: the red ear points sweep back in profile;
+ // J32/37 still show pale triangular inner ears from the front.
+ // Keep the folded rim and bases, lower and sweep only the tips.
  for(int side=-1;side<=1;side+=2){
-  Pos a={side*12,-150,176},b={side*36,-143,167},c={side*43,-187,154};
-  Pos d={side*13,-148,143},e={side*34,-143,143},f={side*43,-187,146};
+  Pos a={side*12,-150,176},b={side*36,-143,167},c={side*47,-174,126};
+  Pos d={side*13,-148,143},e={side*34,-143,143},f={side*47,-174,118};
   cull_back=1;
   // Partition the front into a red rim and a pale interior. A
   // separate overlapping decal can disappear in the PS1 ordering table.
-  Pos i={side*17,-152,173},j={side*35,-148,167},k={side*40,-182,156};
+  Pos i={side*17,-152,173},j={side*35,-148,167},k={side*43,-170,130};
   Pos m={side*26,-150,170};
   a=cat_head_world(a);b=cat_head_world(b);c=cat_head_world(c);
   d=cat_head_world(d);e=cat_head_world(e);f=cat_head_world(f);
