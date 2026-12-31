@@ -7,7 +7,7 @@ early-build content by default or invent unseen material as recovered fact.
 Give credit to the original Argonaut PS1 team. Only the available recorded
 excerpts can be used to establish factual fidelity. No original ROM/source.
 
-## Current coverage — documented later PS1 source C (v0.89)
+## Current coverage — documented later PS1 source C (v0.90)
 
 These are the seven selector codes confirmed from the recorded PS1 excerpts.
 Each is a **partial, playable native reconstruction**, not a recovered
@@ -20,7 +20,7 @@ original map or a measure of whole-game completion.
 | 5 — Bright cliffs / Bat / islands | Alice and Bat model studies, shore, ride, islands and local key route, nest effect, mound, bone/skull, hut/riddle approximation, red cap ascent, tall nests, seven observed keys; island, shore, camera and flight haze refined. | Source-local terrain, creature and interaction details. | Destination of orange entrance and exact creature triggers, original map and physics. |
 | 7 — Sandy clearing | Slope, ochre clearing, rock platforms, gold effects, violet ramp, growth, later mossy rocks, footprints, bulb/light, pale wall and purple shelf; local collision. | Geometry, materials, vegetation and observed route refinement. | Exact original topology, placements and object semantics. |
 | 9 — Fiery interior | Warm sloping walls, ring/growth, sparks, red chamber/shelf, staged HUD reactions, later dark chamber, leaf form, triangular shelf, red pad, passage, aperture, observed return/replay. | Match recorded surfaces, silhouettes, lighting and transitions. | Exact health/interaction triggers and intervening exterior connection. |
-| 13 — Dark forest / escort | Local pillars/tiers, escort request/follow, gap recovery, gold contacts, bright angular encounters and staged HUD reactions, blooms, threshold, passages and terraces, luminous angular form, return. | Both distinct winged forms, pillars, threshold, opening root and late-camera packet starvation corrected through v0.86; slate floor and blue masonry refined in v0.87. Green leaf material refined in v0.88; angular luminous form refined in v0.89; distinct plants next. | Original enemy names, AI, complete route, nest delivery or reward. |
+| 13 — Dark forest / escort | Local pillars/tiers, escort request/follow, gap recovery, gold contacts, bright angular encounters and staged HUD reactions, blooms, threshold, passages and terraces, luminous angular form, return. | Both distinct winged forms, pillars, threshold, opening root and late-camera packet starvation corrected through v0.86; slate floor and blue masonry refined in v0.87. Green leaf material refined in v0.88; angular luminous form refined in v0.89; magenta flowers and renderer safeguards refined in v0.90; distinct stalks next. | Original enemy names, AI, complete route, nest delivery or reward. |
 | 15 — Moonlike corridors | Eclipse, stone passage, illuminated chamber, provisional hazard, mossy ledges/gaps, torch-lit ruins, return corridor, gold/purple chamber and staged fade/HUD. | Source-local model, environment and lighting fidelity. | Exact original map, enemy/object semantics and triggers. |
 
 ## Cross-area work

@@ -1,0 +1,4 @@
+PASS exe: front-face correction changes 793 sampled pixels, only 6 lose former support and 45 gain support; closed silhouette retained, local off backgrounds exact
+PASS cue: front-face correction changes 793 sampled pixels, only 6 lose former support and 45 gain support; closed silhouette retained, local off backgrounds exact
+PASS exe: rejected trial overflow 135 -> corrected zero, peak 100864/114688, 13824 bytes margin
+PASS cue: rejected trial overflow 135 -> corrected zero, peak 100864/114688, 13824 bytes margin

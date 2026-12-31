@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.89
+# Malice PS1 — native reconstruction study v0.90
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/13 luminous angular green form
+## Milestone: C 6/1/13 magenta flowers and rendering safeguards
+
+Independent six-sided tapered magenta heads, segmented brown/pink stems, blue collars and small warm flecks from C1391–1395/C1415/C1430. Existing placements and gameplay unchanged; 22 actual controller views per format, 26,392 changes only in bloom support. The high-detail trial caused real late-camera packet starvation (135 rejects); conservative complete-bloom visibility and corrected closed-mesh face winding restore 100/600 VBlank fidelity-test pace and zero rejects across 2,816 stress updates. Added separate 256-update first-cluster camera route, zero rejects and all 384 sampled HUD masks consistent per format. See docs/escort-bloom-c-v090.md.
+
+## Previous work: C 6/1/13 luminous angular green form
 
 Independent faceted tapered leaf-like shield, three paired hooked lobes with genuine gaps, irregular upper triangular frame, diagonal green prongs and blue/cyan braces, based on later C1445–1447. 16 actual matched controller views per format, 43,439 changes confined to the form, state and unrelated pixels unchanged. The broad lower silhouette is locally closer to the observed motif; exact original shape/identity unknown. 240 controller checks per format, 2,816 stress updates zero rejected GPU submissions, all 352 sampled HUDs intact. See docs/escort-luminous-c-v089.md.
 

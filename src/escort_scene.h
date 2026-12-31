@@ -273,12 +273,42 @@ static void escort_foe_draw(void){
  for(int side=-1;side<=1;side+=2)tri((Pos){x+side*12,y+50,z-5},(Pos){x+side*46,y+74,z-30},(Pos){x+side*59,y+28,z-22},0x475a81);
 }
 
-static void escort_pink(int x,int z,int h,int r){
- // Faceted polygonal bloom, two crossed planes with a central bevel.
- Pos top={x,h-r*3/2,z},lo={x,h+r*3/2,z},l={x-r,h-r/3,z},rr={x+r,h-r/3,z},l2={x-r*3/4,h+r*2/3,z},r2={x+r*3/4,h+r*2/3,z};
- Pos c={x,h,z-16};tri(top,l,c,0xff51d0);tri(top,c,rr,0xff2eb8);tri(l,l2,c,0xe0128c);tri(c,r2,rr,0xc70972);tri(l2,lo,c,0xea279c);tri(c,lo,r2,0xa3086a);
- Pos n={x,h-r/3,z-r},s={x,h-r/3,z+r},n2={x,h+r*2/3,z-r*3/4},s2={x,h+r*2/3,z+r*3/4},d={x+16,h,z};
- tri(top,n,d,0xf831b4);tri(top,d,s,0xd9138c);tri(n,n2,d,0xf01b9c);tri(d,s2,s,0xcc087c);tri(n2,lo,d,0xb90a79);tri(d,lo,s2,0xe52bac);
+// C1391–1395/C1415/C1430: elongated faceted magenta bulb on
+// tapered segmented brown stalk with pale blue collars.
+static void escort_bloom(int x,int z,int base,int h,int r){
+ // Conservative bounding sphere encloses the complete stem and flower.
+ // Reject only wholly behind the near plane or outside the horizontal
+ // frustum. The previous renderer attempted every distant flower.
+ int ymin=h-r*164/100,mid=(base+ymin)/2,bound=(base-ymin)/2+r+24;
+ int bd=depth((Pos){x,mid,z});
+ int horizontal=((view.m[0][0]*x+view.m[0][1]*mid+view.m[0][2]*z)>>12)+view.t[0];
+ if(bd+bound<=104||(abs_i(horizontal)-bound)*camera_focal>(bd+bound)*160)return;
+
+ // The head and stem are closed meshes; do not emit their back faces.
+ int old_cull=cull_back;cull_back=1;
+ // Four-sided angled stem: blue collars, muted brown lower shaft,
+ // narrowing warm pink upper stalk. Keep the existing root and head.
+ int top=h+r*6/5,span=base-top;
+ int yy[6]={base,base-10,base-20,top+span/3,top+span/3-13,top};
+ static const short wr[6]={7,8,7,9,10,3},dx[4]={-1,1,1,-1},dz[4]={-1,-1,1,1};
+ Pos stem[6][4];
+ for(int j=0;j<6;j++)for(int i=0;i<4;i++){int q=(5-j)*2;stem[j][i]=(Pos){x+q+dx[i]*wr[j],yy[j],z+dz[i]*wr[j]};}
+ static const unsigned sc[5][4]={{0x6381ad,0x355d90,0x2a4268,0x507298},{0x8597a8,0x586d8d,0x3e527b,0x7087a9},{0x7d7143,0x5d5037,0x453e2c,0x8a6e53},{0x789bc7,0x507ba9,0x36557e,0x6385b1},{0xcf626e,0xa74856,0x773744,0xe57572}};
+ for(int j=0;j<5;j++)for(int i=0;i<4;i++){int k=(i+1)&3;unsigned c=sc[j][i];if(z<4300||z>=8000)c=((c&0xfefefe)>>1)+((c&0xf8f8f8)>>3);quad(stem[j][k],stem[j][i],stem[j+1][k],stem[j+1][i],c);}
+ // Broad faceted capsule with tapered end rings, not crossed planes.
+ static const short cx[6]={0,3547,3547,0,-3547,-3547},cz[6]={-4096,-2048,2048,4096,2048,-2048};
+ static const short hy[4]={-160,-105,86,139},width[4]={30,69,79,33};
+ Pos ring[4][6];
+ for(int j=0;j<4;j++)for(int i=0;i<6;i++){int v=r*width[j]/100;ring[j][i]=(Pos){x+(j<2?r/10:0)+mul(v,cx[i]),h+r*hy[j]/100,z+mul(v,cz[i])};}
+ static const unsigned col[6]={0xff20ad,0xf00694,0xb90374,0x9e075a,0xd80984,0xff38b5};
+ Pos cap={x,h-r*164/100,z},bottom={x,h+r*141/100,z};
+ for(int i=0;i<6;i++){int k=(i+1)%6;tri(cap,ring[0][k],ring[0][i],col[i]);tri(bottom,ring[3][i],ring[3][k],0xc40a7c);}
+ for(int j=0;j<3;j++)for(int i=0;i<6;i++){int k=(i+1)%6;unsigned c=col[i],shade=(j==1)?c:((c&0xfefefe)>>1)+((c&0xfcfcfc)>>2);quad(ring[j][i],ring[j][k],ring[j+1][i],ring[j+1][k],shade);}
+ cull_back=old_cull;
+ // Tiny warm flecks on near upper faces, visible in the close footage.
+ for(int i=0;i<3;i++){int xx=x+(i-1)*r/4,yy=h-r*(80-i*10)/100,zz=z-r*71/100-4;
+  tri((Pos){xx-2,yy,zz},(Pos){xx+3,yy-3,zz},(Pos){xx+2,yy+4,zz},i==1?0xffdc55:0xff9a34);
+ }
 }
 /* C1396-1399: low carved blue border alongside the raised
  * threshold. Independent geometry, kept outside the traversable
@@ -313,7 +343,7 @@ static void escort_late_world(void){
  escort_column(385,3390,-60,690,115);escort_column(-440,4130,-45,730,115);
  // Three bright pink faceted blooms on reddish tapered stems (C1391–1395).
  for(int i=0;i<3;i++){int x=260+(i-1)*63,z=3950+(i&1)*38,h=-390-(i%2)*55;
-  box(x,-185,z,7,-185-h-24,7,0xb65a6a);escort_pink(x,z,h,38+(i&1)*7);}
+  escort_bloom(x,z,-185,h,38+(i&1)*7);}
  // Low carved blue threshold borders, distinct from opening fluted columns.
  escort_threshold_rib(-1);escort_threshold_rib(1);
  for(int i=0;i<ESCORT_GEMS;i++)if(!(escort_gold_mask&(1u<<i)))moon_gem_draw(escort_gx[i],i==3?-360:-255,escort_gz[i],24,g_trace.frames*22,0xfff883,0xffd322,0xe6a004);
@@ -373,7 +403,7 @@ static void escort_final_green(void){
  escort_column(-450,5680,-170,650,95);
  // Repeated visible pink clusters; local placement only, not a counted original map.
  for(int k=0;k<2;k++)for(int i=0;i<3;i++){int x=(k?245:-310)+(i-1)*60,z=(k?6600:5630)+(i&1)*38,h=-495-(i%2)*52;
-  box(x,-290,z,7,-290-h-24,7,0xb65a6a);escort_pink(x,z,h,38+(i&1)*7);}
+  escort_bloom(x,z,-290,h,38+(i&1)*7);}
  escort_blue_stem(205,5900,-290);
  texture_shade=128;
 }
@@ -469,7 +499,7 @@ static void escort_last_world(void){
  if(player.z<7550||camera_eye.z>7480)escort_luminous_form();
  escort_trunk(-635,7410,1280,190);escort_trunk(640,8280,1180,175);escort_trunk(-635,8650,1120,220);
  for(int i=0;i<3;i++){int x=-250+(i-1)*60,z=8280+(i&1)*38,h=-495-(i%2)*52;
-  box(x,-290,z,7,-290-h-24,7,0xb65a6a);escort_pink(x,z,h,38+(i&1)*7);}
+  escort_bloom(x,z,-290,h,38+(i&1)*7);}
  escort_column(300,8350,-290,180,73);escort_last_cap();
  if(player.z<8950||camera_eye.z>9050)escort_last_arch();
  texture_shade=128;

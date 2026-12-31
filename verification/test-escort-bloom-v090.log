@@ -1,0 +1,27 @@
+PASS only the local stem/head geometry and three original call sites change; positions, radius arguments, gameplay, other actors, collision and path unchanged
+PASS optional controller mode only; old 240 and packet route statements exact
+PASS independent old/new bloom-only suppression
+SOURCE C1391 pink components (area, bbox, aspect): [(311, (328, 10, 346, 37), 1.5), (167, (349, 22, 362, 42), 1.54)]
+SOURCE C1392 pink components (area, bbox, aspect): [(607, (380, 13, 407, 51), 1.41), (533, (406, 29, 434, 62), 1.18), (287, (384, 50, 404, 75), 1.25)]
+SOURCE C1394 pink components (area, bbox, aspect): [(512, (259, 0, 300, 20), 0.49), (2080, (310, 0, 364, 57), 1.06), (401, (336, 0, 376, 59), 1.48), (1393, (259, 28, 290, 91), 2.03), (285, (280, 47, 300, 93), 2.3)]
+SOURCE C1415 pink components (area, bbox, aspect): [(812, (350, 0, 384, 53), 1.56), (1802, (376, 0, 424, 52), 1.08), (335, (438, 0, 468, 17), 0.57), (1978, (456, 21, 498, 103), 1.95), (1322, (430, 22, 464, 96), 2.18)]
+SOURCE C1435 pink components (area, bbox, aspect): [(102, (267, 0, 274, 23), 3.29), (334, (276, 0, 290, 28), 2.0), (702, (240, 11, 266, 59), 1.85)]
+SOURCE C1455 pink components (area, bbox, aspect): [(3713, (470, 0, 556, 65), 0.76), (126, (454, 48, 496, 68), 0.48)]
+SOURCE separate first C1391–1395, terrace C1415/C1430/C1435 and final C1455; latter clipped, motif/color only, no exact shared shape or placement asserted.
+PASS exe escortbloom-entry-close: old pink shapes [(1697, (59, 0, 110, 76), 1.49), (315, (202, 1, 224, 31), 1.36), (145, (221, 12, 233, 31), 1.58), (710, (40, 29, 66, 76), 1.81)] -> [(1886, (61, 0, 112, 75), 1.47), (345, (202, 0, 223, 30), 1.43), (143, (221, 11, 232, 30), 1.73), (912, (36, 23, 67, 75), 1.68)]
+PASS exe escortbloom-entry: old pink shapes [(154, (189, 44, 205, 64), 1.25), (60, (203, 52, 211, 64), 1.5), (262, (112, 77, 130, 101), 1.33), (128, (106, 92, 117, 112), 1.82), (182, (126, 92, 141, 112), 1.33)] -> [(170, (190, 43, 204, 64), 1.5), (64, (203, 51, 210, 64), 1.86), (495, (116, 75, 139, 112), 1.61), (183, (104, 90, 116, 112), 1.83)]
+PASS exe escortbloom-final-flowers: old pink shapes [(472, (60, 80, 89, 116), 1.24), (196, (48, 96, 64, 116), 1.25)] -> [(566, (62, 78, 89, 117), 1.44), (253, (49, 94, 65, 117), 1.44)]
+PASS exe escortbloom-first: old pink shapes [(79, (178, 14, 190, 27), 1.08), (102, (140, 18, 151, 35), 1.55), (846, (237, 74, 276, 123), 1.26), (348, (271, 95, 292, 123), 1.33)] -> [(65, (179, 13, 187, 26), 1.62), (46, (140, 16, 144, 30), 3.5), (14, (187, 18, 191, 26), 2.0), (51, (145, 23, 150, 35), 2.4), (1024, (236, 71, 276, 123), 1.3), (447, (270, 93, 293, 123), 1.3)]
+PASS exe escortbloom-stem: old pink shapes [(252, (155, 57, 175, 82), 1.25), (84, (172, 67, 182, 82), 1.5), (586, (0, 145, 21, 189), 2.1)] -> [(260, (156, 55, 174, 82), 1.5), (85, (174, 66, 182, 82), 2.0), (719, (0, 140, 24, 190), 2.08)]
+PASS exe: 22 matched controller views, 21 changed; all 26,392 changed pixels confined to actual bloom support; bloom-off backgrounds and gameplay exact, actual 100/600 VBlank retained
+PASS exe: additional 256 first-bloom camera updates, zero rejects, maximum 88956 of114688 bytes, all 32 HUD masks exact
+PASS cue escortbloom-entry-close: old pink shapes [(1697, (59, 0, 110, 76), 1.49), (315, (202, 1, 224, 31), 1.36), (145, (221, 12, 233, 31), 1.58), (710, (40, 29, 66, 76), 1.81)] -> [(1886, (61, 0, 112, 75), 1.47), (345, (202, 0, 223, 30), 1.43), (143, (221, 11, 232, 30), 1.73), (912, (36, 23, 67, 75), 1.68)]
+PASS cue escortbloom-entry: old pink shapes [(154, (189, 44, 205, 64), 1.25), (60, (203, 52, 211, 64), 1.5), (262, (112, 77, 130, 101), 1.33), (128, (106, 92, 117, 112), 1.82), (182, (126, 92, 141, 112), 1.33)] -> [(170, (190, 43, 204, 64), 1.5), (64, (203, 51, 210, 64), 1.86), (495, (116, 75, 139, 112), 1.61), (183, (104, 90, 116, 112), 1.83)]
+PASS cue escortbloom-final-flowers: old pink shapes [(472, (60, 80, 89, 116), 1.24), (196, (48, 96, 64, 116), 1.25)] -> [(566, (62, 78, 89, 117), 1.44), (253, (49, 94, 65, 117), 1.44)]
+PASS cue escortbloom-first: old pink shapes [(79, (178, 14, 190, 27), 1.08), (102, (140, 18, 151, 35), 1.55), (846, (237, 74, 276, 123), 1.26), (348, (271, 95, 292, 123), 1.33)] -> [(65, (179, 13, 187, 26), 1.62), (46, (140, 16, 144, 30), 3.5), (14, (187, 18, 191, 26), 2.0), (51, (145, 23, 150, 35), 2.4), (1024, (236, 71, 276, 123), 1.3), (447, (270, 93, 293, 123), 1.3)]
+PASS cue escortbloom-stem: old pink shapes [(252, (155, 57, 175, 82), 1.25), (84, (172, 67, 182, 82), 1.5), (586, (0, 145, 21, 189), 2.1)] -> [(260, (156, 55, 174, 82), 1.5), (85, (174, 66, 182, 82), 2.0), (719, (0, 140, 24, 190), 2.08)]
+PASS cue: 22 matched controller views, 21 changed; all 26,392 changed pixels confined to actual bloom support; bloom-off backgrounds and gameplay exact, actual 100/600 VBlank retained
+PASS cue: additional 256 first-bloom camera updates, zero rejects, maximum 88956 of114688 bytes, all 32 HUD masks exact
+PASS exe: full 240 controls, all 2816 camera-stress frames zero drop, peak 100864 of114688 bytes, all 352 HUD masks exact
+PASS cue: full 240 controls, all 2816 camera-stress frames zero drop, peak 100864 of114688 bytes, all 352 HUD masks exact
+PASS 409 matching full-suite non-Area13 capture files byte-identical across old/new build
