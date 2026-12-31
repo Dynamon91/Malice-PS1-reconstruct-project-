@@ -1,0 +1,14 @@
+PASS only the existing late green RGB555 material changes; all native code, geometry, collision, light modulation, actors and other materials exact
+PASS independently reproducible 4,096 opaque RGB555 words; no transparent holes; unchanged 64×64 VRAM at (896,256)
+PASS optional controller capture only; former 240 and packet route statements exact
+PASS actual independent old/new diagnostics suppress only green top surface
+SOURCE later C1407/C1420/C1440/C1450/C1410/C1425/C1460 broad leaf patterns and variable light; aggregate and approximate motif comparisons only, not exact original positions
+PASS exe: 20 matched views, all 390,878 changed pixels within actual green floor support; old/new-off backgrounds exact, state and sampled packet counts exact
+PASS exe: aggregate source-local green palette distance 480 ->68; green-channel saturated selected pixels 37,718 ->0 (threshold >=240). Not overall accuracy.
+PASS exe: approximate motif color comparisons 5554 ->1908 aggregate, ten of eleven improve; bright upper comparison worsens 207 ->300. 100/600 VBlank max1228 unchanged.
+PASS cue: 20 matched views, all 390,878 changed pixels within actual green floor support; old/new-off backgrounds exact, state and sampled packet counts exact
+PASS cue: aggregate source-local green palette distance 480 ->68; green-channel saturated selected pixels 37,718 ->0 (threshold >=240). Not overall accuracy.
+PASS cue: approximate motif color comparisons 5554 ->1908 aggregate, ten of eleven improve; bright upper comparison worsens 207 ->300. 100/600 VBlank max1228 unchanged.
+PASS exe: full 240 controls, all 2816 camera-stress frames zero drop, peak 97324 of114688 bytes, all 352 HUD masks exact
+PASS cue: full 240 controls, all 2816 camera-stress frames zero drop, peak 97324 of114688 bytes, all 352 HUD masks exact
+PASS 409 matching full-suite non-Area13 capture files byte-identical across old/new build

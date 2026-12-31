@@ -34,9 +34,9 @@ escort-limit.ppm best 4 [42, 21, 41, 37, 13, 37]
 PASS 33 native escort-area HUD captures confirm 5/5 and 4/5
 caption glyphs 2643 reference 2553 within one pixel precision/recall 0.9920544835414302 0.9929494712103408
 PASS visible native caption matches generated three-line glyph image within one pixel
-visible magenta bloom pixels 933
+visible magenta bloom pixels 988
 PASS visible magenta blooms
-visible bright green foliage pixels 7374
-PASS visible bright green clearing
+visible green foliage pixels 6871 lower image 5202 highlights 2653
+PASS visible green clearing
 PASS explicit return black frame
 PASS rendered selector title and Return glyphs

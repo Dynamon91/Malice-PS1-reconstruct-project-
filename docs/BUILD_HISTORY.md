@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.87
+# Malice PS1 — native reconstruction study v0.88
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/13 slate and blue masonry
+## Milestone: C 6/1/13 broad-leaf green material
+
+Independently generated 64×64 opaque RGB555 foliage atlas with 72 layered periodic broad leaves and subtle shading; only existing atlas contents change. Actual 20 paired views per format isolate 390,878 changed pixels to green floor support. Aggregate local source palette distance 480→68, selected native pixels with green channel ≥240 drop from 37,718 to zero; ten of eleven approximate motif comparisons improve (bright upper scene remains darker). Actual gameplay, geometry and packet counts unchanged. Legacy saturated-green test retained for archived v0.87; current vegetation coverage and highlight assertions verify intentionally reduced saturation. 240 controller checks per format; all 2,816 stress updates zero rejected GPU submissions, 352 complete sampled HUDs. See docs/escort-green-c-v088.md.
+
+## Previous work: C 6/1/13 slate and blue masonry
 
 Independent opaque RGB555 slate/masonry atlas, local UV and depth shading based on C1399–1404; exact route, collision and unrelated draw code retained. 15 actual views per format isolate 591,486 changed pixels to the stone support; all seven local palette comparisons improve (entrance 723→571, interior 384→307). No overall fidelity percentage. 240 controller checks, 2,816 stress updates with zero rejected packets, 352 sampled HUD masks exact, and independent rebuild. See docs/escort-stone-c-v087.md.
 

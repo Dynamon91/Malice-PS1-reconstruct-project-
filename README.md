@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.87`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.88`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.87 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.87/malice-calibration.exe) |
-| v0.87 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.87/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.87/malice-calibration.cue) |
+| v0.88 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.88/malice-calibration.exe) |
+| v0.88 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.88/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.88/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.87/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.88/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.87 local stone proof](verification/test-escort-stone-v087.log) verifies 15 matched controller views, all seven local palette comparisons improved, 22 actual full camera orbits with 2,816 sampled simulation frames, zero rejected GPU submissions, and 352 complete sampled HUDs. [Regression log](verification/test-v087-regressions.log) preserves the earlier verified milestones through v0.86. [Clean build comparison](verification/verify-v087-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
+**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.88 green material proof](verification/test-escort-green-v088.log) verifies 20 matched controller views and 22 full camera orbits (2,816 sampled simulation frames), zero rejected GPU submissions and 352 complete sampled HUDs. [Regression log](verification/test-v088-regressions.log) preserves the earlier verified milestones through v0.87. [Clean build comparison](verification/verify-v088-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
 
 Real PlayStation hardware validation is still pending.
 
@@ -42,14 +42,14 @@ Real PlayStation hardware validation is still pending.
 | 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight |
 | 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation |
 | 6 / 1 / 9 | Fiery interior | Partial playable native recreation |
-| 6 / 1 / 13 | Dark forest, pillars and escort | Partial playable native recreation; winged forms, pillars, threshold, root, late renderer and slate/masonry refined; clearings next |
+| 6 / 1 / 13 | Dark forest, pillars and escort | Partial playable native recreation; winged forms, pillars, threshold, root, late renderer, slate/masonry and clearing material refined; luminous form next |
 | 6 / 1 / 15 | Eclipse and stone corridors | Partial playable native recreation |
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.87):** independently recreated local slate floor and blue masonry with a native RGB555 material. All seven local palette comparisons improve, with entrance distance 723→571 and inner passage 384→307. The previously corrected renderer remains stable, while geometry and gameplay are unchanged. [Evidence notes](docs/escort-stone-c-v087.md).
+**Latest milestone (v0.88):** independently recreated broad-leaf green ground material. Aggregate selected local palette distance improves from 480 to 68; ten of eleven approximate motif comparisons improve, with a bright-scene holdout still darker than the source. Geometry, gameplay and packet counts are unchanged. [Evidence notes](docs/escort-green-c-v088.md).
 
-**Next:** refine vegetation of the green clearings and the luminous angular form. Exact original map and quest outcomes remain unknown.
+**Next:** refine the luminous angular green form and distinct plant models. Exact original map and quest outcomes remain unknown.
 
 The [coverage roadmap](docs/whole-game-roadmap.md) distinguishes recreated features, remaining evidence-guided work and undocumented details. The [full build history](docs/BUILD_HISTORY.md) retains earlier detail and milestone evidence.
 
