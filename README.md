@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.101`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.102`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.101 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.101/malice-calibration.exe) |
-| v0.101 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.101/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.101/malice-calibration.cue) |
+| v0.102 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.102/malice-calibration.exe) |
+| v0.102 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.102/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.102/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.101/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.102/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.101 local model-light proof](verification/test-actor-light-v101.log) verifies 82 changed lit actor views, independently rendered model/light-disabled diagnostics, unchanged gameplay and measured update pace, and 3,584 stress updates with zero rejected GPU submissions. [Regression log](verification/test-v101-regressions.log) preserves the earlier verified milestones through v0.100. [Clean build comparison](verification/verify-v101-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
+**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.102 gait and pose proof](verification/test-actor-gait-v102.log) verifies 31 matched motion views, 24 intentional model-only changes, identical game logic and 3,584 stress updates with zero rejected GPU submissions. [Regression log](verification/test-v102-regressions.log) preserves the earlier verified milestones through v0.101. [Clean build comparison](verification/verify-v102-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
 
 Real PlayStation hardware validation is still pending.
 
@@ -47,9 +47,9 @@ Real PlayStation hardware validation is still pending.
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.101):** local reflected light on Alice, clothing and Bat in the dark pillar, lunar corridor and fiery areas. The native model-only RGB packet pass preserves silhouette, geometry, controls, collision, HUD and original damage flash. An experimental unlit-route slowdown was corrected, and 82 changed model views were verified. [Evidence notes](docs/alice-local-light-priority-v101.md).
+**Latest milestone (v0.102):** Alice's shared human model now steps more broadly, with alternating lifted feet, bent knees, a subtle free-arm swing, forward torso inclination and airborne tuck. Existing controls, collision, jump, landing and idle poses are preserved. [Evidence notes](docs/alice-gait-priority-v102.md).
 
-**Next:** refine posture, stepping and airborne model poses; continue source-guided scene materials, models and lighting. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
+**Next:** continue refining scene materials, illumination, character designs and models against surviving PS1 evidence. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 
 The [coverage roadmap](docs/whole-game-roadmap.md) distinguishes recreated features, remaining evidence-guided work and undocumented details. The [full build history](docs/BUILD_HISTORY.md) retains earlier detail and milestone evidence.
 

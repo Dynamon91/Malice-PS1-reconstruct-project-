@@ -92,3 +92,7 @@ Source-guided taper, collar, faceted end, and raised cyan boot accents. Shared b
 ### v0.101 actor lighting
 
 Three local actor-only light fields from the existing environments, source-guided ambient colors, guarded PS1 packet RGB postprocessing. Rest of the world remains exact; update-rate regression in an experimental path was fixed. Further original-style environmental lighting/materials, dynamic poses and models pending.
+
+### v0.102 shared human movement poses
+
+Refined native visual stepping and airborne stance against later PS1 evidence without changing physics or original-style controls. 31 paired fixed-frame controller views per format; remaining work includes model design, environment materials, character-specific poses and scene illumination.

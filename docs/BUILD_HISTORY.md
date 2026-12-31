@@ -507,3 +507,7 @@ Refined the shared human Alice Bat into a tapered olive timber body, angular sil
 ### v0.101 — local reflected actor light
 
 Cool shadow in Area13, warm/dark lunar pools, warm/carmine fire cast, independently applied only to actual emitted F3/FT3 human model RGB. Damage flash, geometry, gameplay and environment unaffected. Earlier per-triangle trial slowed unlit sandy route120→100; final bounded packet path retains120/600 VBlanks. 82 native changed views, 322334 pixels on actor support, all other matched views and HUD exact. 240 controller checks and3584 stress records each. [Evidence notes](docs/alice-local-light-priority-v101.md).
+
+### v0.102 — shared human movement poses
+
+Source-guided wider stepping motion, alternating foot lift and bent knees, subtle free-arm swing, connected forward upper-body lean and airborne tuck, preserving root movement, jump/landing and controls. 31 controller-driven matched motion views per format, 24 changing exclusively on visible model support; 274 unrelated full-suite screens exact, 3,584 stress updates each without rejected GPU submissions. [Evidence notes](docs/alice-gait-priority-v102.md).

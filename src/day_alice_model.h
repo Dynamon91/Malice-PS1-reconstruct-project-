@@ -44,20 +44,20 @@ static void day_a_hair_quad(Pos a,Pos b,Pos c,Pos d,int u0,int u1,int v0,int v1,
  day_a_hair_tri(a,b,c,u0,v0,u1,v0,u0,v1,shade);
  day_a_hair_tri(b,d,c,u1,v0,u1,v1,u0,v1,shade);
 }
-static void day_a_head(int bob){
+static void day_a_head_pose(int bob,int lean){
  // Profile study C730 + user-10/11: wider cheek arc and a small forward
  // muzzle/nose plane; angular face UVs extend one facet behind each temple.
  // Band remains integrated. The head is a closed native low-poly shell.
  enum {R=8,N=16};
  const int rx[R]={14,22,26,28,32,32,30,22},rz[R]={16,22,25,27,29,30,27,20};
  const int yy[R]={-199,-194,-190,-184,-165,-148,-132,-122},zc[R]={-2,-2,-1,-1,3,6,10,10};
- Pos ring[R][N],top={0,-207-bob,-3},chin={0,-119-bob,12};
+ Pos ring[R][N],top={0,-207-bob,-3+lean},chin={0,-119-bob,12+lean};
  for(int j=0;j<R;j++)for(int i=0;i<N;i++){
   int ang=i*4096/N,front=isin(ang),zp=mul(rz[j],front)+zc[j];
   // Small nose ridge and fuller forward cheek, not a separate billboard.
   if(j==5&&i==4)zp+=7;
   if(j==6&&(i==3||i==4||i==5))zp+=4;
-  ring[j][i]=(Pos){mul(rx[j],icos(ang)),yy[j]-bob,zp};
+  ring[j][i]=(Pos){mul(rx[j],icos(ang)),yy[j]-bob,zp+lean};
  }
  for(int i=0;i<N;i++){
   int n=(i+1)%N,face=i==15||i<9,shade=100+mul(24,icos(i*256-1024));
@@ -80,21 +80,22 @@ static void day_a_head(int bob){
  }
  // Narrow swept locks sit behind the projected eye surface.
  for(int side=-1;side<=1;side+=2){
-  Pos a={side*24,-181-bob,8},b={side*31,-171-bob,1},
-      c={side*29,-153-bob,10},d={side*30,-144-bob,2},e={side*34,-158-bob,1};
+  Pos a={side*24,-181-bob,8+lean},b={side*31,-171-bob,1+lean},
+      c={side*29,-153-bob,10+lean},d={side*30,-144-bob,2+lean},e={side*34,-158-bob,1+lean};
   int old=cull_back;cull_back=0;
   day_a_hair_tri(a,b,c,8,2,49,10,14,43,127);
   day_a_hair_tri(b,e,c,49,10,58,39,14,43,108);
   day_a_hair_tri(c,e,d,14,43,58,39,30,63,103);cull_back=old;
  }
 }
+static void day_a_head(int bob){day_a_head_pose(bob,0);}
 // Small exact integer square root for a local fixed-point tangent frame.
 static int day_hair_sqrt(int n){
  unsigned x=(unsigned)n,b=1u<<30,r=0;
  while(b>x)b>>=2;
  while(b){if(x>=r+b){x-=r+b;r=(r>>1)+b;}else r>>=1;b>>=2;}return (int)r;
 }
-static void day_a_tail(int side,int bob,int sway){
+static void day_a_tail(int side,int bob,int sway,int lean){
  // C and user-10/11: a narrow tied root, high broad angular crown,
  // then a compact thick lobe swept behind the head. Cross sections
  // are normal to the 3D tangent, not planes slanted only in XY.
@@ -108,6 +109,7 @@ static void day_a_tail(int side,int bob,int sway){
   {side*55,-178-bob+sway*3,-37-sway},
   {side*52,-168-bob+sway*3,-39-sway}};
  int w[R]={5,8,15,19,19,15,10},dep[R]={6,9,16,19,20,19,13};Pos r[R][N];
+ for(int j=0;j<R;j++)c[j].z+=lean;
  for(int j=0;j<R;j++){
   int a=j?j-1:j,b=j==R-1?j:j+1,tx=c[b].x-c[a].x,ty=c[b].y-c[a].y,tz=c[b].z-c[a].z;
   int p=day_hair_sqrt(tx*tx+ty*ty),l=day_hair_sqrt(tx*tx+ty*ty+tz*tz);
@@ -247,14 +249,14 @@ static void day_a_sleeve(Pos shoulder){
 }
 // C 730/715 clothing silhouette: tailored overall bib over pale short
 // upper shirt; original seam layout is unresolved, so keep details simple.
-static void day_a_overalls(int bob){
+static void day_a_overalls(int bob,int lean){
  enum {N=8,R=5};
  const int y[R]={-116,-106,-91,-77,-54};
  const int rx[R]={16,20,16,15,22},rz[R]={11,14,13,13,16};
  Pos ring[R][N];
  for(int j=0;j<R;j++)for(int k=0;k<N;k++){
   int ang=k*512;
-  ring[j][k]=(Pos){mul(rx[j],icos(ang)),y[j]-bob,mul(rz[j],isin(ang))};
+  ring[j][k]=(Pos){mul(rx[j],icos(ang)),y[j]-bob,mul(rz[j],isin(ang))+lean*(R-1-j)/(R-1)};
  }
  for(int j=0;j<R-1;j++)for(int k=0;k<N;k++){
   int n=(k+1)%N,shade=116+mul(15,isin(k*512+256));
@@ -263,10 +265,10 @@ static void day_a_overalls(int bob){
   day_a_cloth_quad(ring[j][k],ring[j][n],ring[j+1][k],ring[j+1][n],origin+u0,origin+u1,v0,v1,shade);
  }
  // Simple front bib and two blue straps. Slightly forward of the base mesh.
- day_a_cloth_quad((Pos){12,-106-bob,12},(Pos){-12,-106-bob,12},(Pos){12,-89-bob,14},(Pos){-12,-89-bob,14},2,29,1,25,132);
+ day_a_cloth_quad((Pos){12,-106-bob,12+lean*3/4},(Pos){-12,-106-bob,12+lean*3/4},(Pos){12,-89-bob,14+lean/2},(Pos){-12,-89-bob,14+lean/2},2,29,1,25,132);
  for(int side=-1;side<=1;side+=2){
   int left=side>0?5:12,right=side>0?12:5;
-  day_a_cloth_quad((Pos){side*right,-115-bob,9},(Pos){side*left,-115-bob,10},(Pos){side*right,-106-bob,13},(Pos){side*left,-106-bob,14},8,22,0,16,130);
+  day_a_cloth_quad((Pos){side*right,-115-bob,9+lean},(Pos){side*left,-115-bob,10+lean},(Pos){side*right,-106-bob,13+lean*3/4},(Pos){side*left,-106-bob,14+lean*3/4},8,22,0,16,130);
  }
 }
 // Compact chunky C shoe: pale sole, deep blue toe/body and cyan
@@ -298,20 +300,29 @@ static void day_a_shoe(Pos ankle,int side){
  }
 }
 static void day_a_body(int walk,int bob,int hair){
- day_a_head(bob);
- for(int side=-1;side<=1;side+=2)day_a_tail(side,bob,hair*side/2);
+ // Source C724--731 and C1307--1313 show a wider moving stride,
+ // alternating lifted foot and bent airborne legs. This is a local
+ // visual cycle on existing steps/player state, not recovered timing.
+ int active_walk=grounded&&alice_motion&&day_riding!=1;
+ int phase=steps*140;
+ int stride=active_walk?mul(20,isin(phase)):walk;
+ int swing=active_walk?mul(13,icos(phase)):0;
+ int lean=active_walk?12:(!grounded&&day_riding!=1?8:0);
+ day_a_head_pose(bob,lean);
+ for(int side=-1;side<=1;side+=2)day_a_tail(side,bob,hair*side/2,lean);
  // A blue fitted overall tunic with ivory collar and short sleeves, not a solid cylinder.
- a_limb((Pos){0,-124-bob,0},(Pos){0,-110-bob,0},8,10,0xe9a46c);
- day_a_overalls(bob);
+ a_limb((Pos){0,-124-bob,lean},(Pos){0,-110-bob,lean*3/4},8,10,0xe9a46c);
+ day_a_overalls(bob,lean);
  Pos grip={27,-104-bob,17};int angle=260,drop=-45;
  if(day_slash_timer){int f=isin(day_slash_timer*2048/16);angle=260+mul(2050,f);grip.y=-89-bob;grip.z=19+mul(23,f);}
  if(day_quake_timer){int f=isin(day_quake_timer*2048/22);drop=mul(890,f);angle=260+mul(750,f);grip.y=-104-bob+mul(25,f);}
  if(day_riding==1){grip=(Pos){24,-66,17};angle=365;drop=1040;}
+ else grip.z+=lean*3/4;
  for(int side=-1;side<=1;side+=2){
-  int stance=alice_motion?14:21,w=walk*side;
-  Pos shoulder={side*18,-106-bob,0};
-  Pos elbow={side*26,-85-bob,-w/2},wrist={side*28,-69-bob,5-w};
-  if(side>0&&!sand_mode&&!fire_mode){elbow=(Pos){30,-96-bob,0};wrist=grip;}
+  int stance=alice_motion?14:21,w=stride*side,lift=active_walk?clamp(swing*side,0,13):0;
+  Pos shoulder={side*18,-106-bob,lean*3/4};
+  Pos elbow={side*26,-85-bob-(active_walk?abs_i(w)/5:0),-w/2+lean*3/4},wrist={side*28,-69-bob-(active_walk?abs_i(w)/3:0),5-w+lean*3/4};
+  if(side>0&&!sand_mode&&!fire_mode){elbow=(Pos){30,-96-bob,lean*3/4};wrist=grip;}
   if(day_riding==1){
    if(side<0){elbow=(Pos){-26,-145,8};wrist=(Pos){-18,-184,12};}
    else {elbow=(Pos){30,-86,4};wrist=grip;}
@@ -319,7 +330,11 @@ static void day_a_body(int walk,int bob,int hair){
   day_a_sleeve(shoulder);
   a_limb(elbow,wrist,6,5,0xebaa72);a_limb(shoulder,elbow,7,6,0xe2a36d);
   a_ell(wrist.x,wrist.y,wrist.z,8,8,8,0xffd392);
-  Pos hip={side*10,-57-bob,0},knee={side*(stance-3),-30-bob,w},ankle={side*stance,-11,w*2};
+  Pos hip={side*10,-57-bob,0},knee={side*(stance-3),-30-bob-lift/2,w},ankle={side*stance,-11-lift,w*2};
+  if(!grounded&&day_riding!=1){
+   int tuck=clamp(12-abs_i(vy)/2,4,12);
+   knee.y-=tuck/2;ankle.y-=tuck;knee.z+=side*5;ankle.z+=side*8;
+  }
   if(day_riding==1){knee.y=-49;knee.z=41;ankle.y=-27;ankle.z=68+(side>0?6:0);}
   day_a_cloth_limb(hip,knee,12,9);day_a_cloth_limb(knee,ankle,9,15);
   // Broad deep-blue footwear, cyan toe stripe, thick off-white sole.

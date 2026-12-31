@@ -1926,6 +1926,21 @@ printf("PASS C pink faceted blooms reached beyond dark foliage\n");
   printf("PASS HUMANEXACT eight actual equal absolute-frame orbit angles\n");
   retro_unload_game();retro_deinit();dlclose(h);return 0;
  }
+ if(argc>4&&!strcmp(argv[4],"humanwalk")){
+  assert(t->frames<16000);TICKS(16000-t->frames);
+  #define HW_SHOT(tag,k) do{char file[80];snprintf(file,sizeof file,"build/humanwalk-%s-%02d.ppm",tag,k);shot(file);printf("HUMANWALK %s %d frame %u root %d %d %d yaw %d heading %d jump %u land %u hp %u overflow %u polys %u\n",tag,k,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->jumps,t->landings,t->dayhp,t->overflow,t->polys);}while(0)
+  HW_SHOT("idle",0);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;
+  for(int j=1;j<=16;j++){TICKS(1);HW_SHOT("stride",j);}
+  keys=0;TICKS(10);HW_SHOT("stop",0);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);
+  for(int j=1;j<=12;j++){TICKS(1);HW_SHOT("jump",j);}
+  keys=0;TICKS(45);HW_SHOT("land",0);
+  assert(!t->overflow&&t->dayhp==5&&t->y==0);
+  printf("PASS HUMANWALK actual stride and jump local path\n");
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef HW_SHOT
+ }
  #define POSE(h,b) do {int left=2400;while((t->modelhair/2!=(h)||t->modelblink!=(b)||(!(b)&&((t->frames+114)%115<5||(t->frames+114)%115>100)))&&left--)TICKS(1);assert(left>0&&t->modelhair/2==(h)&&t->modelblink==(b));} while(0)
  POSE(-6,0);
  assert(t->zoom&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);shot("build/day-model-rear.ppm");printf("PASS C revised rear silhouette and Bat in normal zoom\n");
