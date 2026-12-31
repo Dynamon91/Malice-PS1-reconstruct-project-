@@ -179,6 +179,46 @@ int main(int argc,char**argv){
  while(t->menuarea!=2){keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(1);keys=0;TICKS(1);}
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(1);keys=0;TICKS(2);assert(t->menurow==3);shot("build/cat-selector.ppm");
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(4);assert(!t->menustate&&t->scene==2&&t->catmask==0);shot("build/cat-initial.ppm");printf("PASS C selector 6/1/2 loads partial cat forest\n");
+ if(argc>4&&!strcmp(argv[4],"forestreplay")){
+  for(int n=0;n<2;n++){
+   keys=(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT)|(1u<<RETRO_DEVICE_ID_JOYPAD_START);TICKS(2);keys=0;TICKS(3);assert(t->menustate==1);
+   keys=1u<<RETRO_DEVICE_ID_JOYPAD_X;TICKS(2);keys=0;TICKS(3);assert(t->scene==1&&!t->menustate&&t->x==0&&t->z==-115);
+   keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(64);keys=0;TICKS(4);
+   shot(n?"build/forestreplay-after.ppm":"build/forestreplay-before.ppm");
+   printf("FORESTREPLAY %d frames %u yaw %d root %d %d %d polys %u\n",n,t->frames,t->yaw,t->x,t->y,t->z,t->polys);
+   if(n==1)break;
+   keys=(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT)|(1u<<RETRO_DEVICE_ID_JOYPAD_START);TICKS(2);keys=0;TICKS(3);assert(t->menustate==1);
+   keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(2);assert(t->menustate==2&&t->menusub==6&&t->menulevel==3);
+   keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(1);keys=0;TICKS(1);assert(t->menurow==2);
+   for(int k=0;k<16&&t->menuarea!=5;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(1);keys=0;TICKS(1);}
+   assert(t->menuarea==5);keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(1);keys=0;TICKS(1);
+   keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(6);assert(!t->menustate&&t->scene==3);
+   printf("FORESTREPLAY scene %u after selector 5\n",t->scene);
+  }
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
+ if(argc>4&&!strcmp(argv[4],"catreplay")){
+  for(int n=0;n<2;n++){
+   keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;for(int a=0;a<100&&t->yaw!=1536;a++)retro_run();keys=0;TICKS(2);
+   assert(t->yaw==1568&&t->x==0&&t->z==-173&&!t->catmask);
+   for(int a=0;a<2048&&t->frames%1024!=700;a++)retro_run();
+   assert(t->frames%1024==700&&t->scene==2&&!t->overflow);
+   shot(n?"build/catreplay-after.ppm":"build/catreplay-before.ppm");
+   printf("CATREPLAY %d frames %u yaw %d root %d %d %d polys %u\n",n,t->frames,t->yaw,t->x,t->y,t->z,t->polys);
+   if(n==1)break;
+   for(int a=0;a<2;a++){
+    keys=(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT)|(1u<<RETRO_DEVICE_ID_JOYPAD_START);TICKS(2);keys=0;TICKS(3);assert(t->menustate==1);
+    keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(2);assert(t->menustate==2&&t->menusub==6&&t->menulevel==3);
+    keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(1);keys=0;TICKS(1);assert(t->menurow==2);
+    int target=a?2:5;
+    for(int k=0;k<16&&t->menuarea!=target;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(1);keys=0;TICKS(1);}
+    assert(t->menuarea==target);keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(1);keys=0;TICKS(1);
+    keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(6);assert(!t->menustate&&t->scene==(a?2:3));
+    printf("CATREPLAY scene %u after selector %d\n",t->scene,target);
+   }
+  }
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
  if(argc>4&&!strcmp(argv[4],"catmodel")){
   int x=t->x,y=t->y,z=t->z,heading=t->heading,yaw=t->yaw;
   for(int n=0;n<8;n++){

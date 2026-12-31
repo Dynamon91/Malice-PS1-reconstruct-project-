@@ -5,6 +5,7 @@
  * A bounded local recreation, not full area.
  */
 #include "cat_textures.h"
+#include "cat_tail_texture.h"
 static void pond_reset(void);static void pond_load(void);static int pond_solid(int x,int z);
 static void witch_reset(void);static void witch_load(void);static int witch_solid(int x,int z);
 static uint16_t catpage,catground2page,catnestpage;
@@ -16,9 +17,6 @@ static const Trunk cat_trunks[]={{-700,848,96,1420},{1161,1361,220,1480},{-1060,
 enum {CAT_NTRUNKS=sizeof cat_trunks/sizeof cat_trunks[0]};
 static Pos cat_trunk_mesh[CAT_NTRUNKS][5][8];
 static void cat_init(void){
- RECT r={896,64,64,64},q={896,128,64,64};
- LoadImage(&r,(const uint32_t*)cat_body_tex);DrawSync(0);
- LoadImage(&q,(const uint32_t*)cat_face_tex);DrawSync(0);
  catpage=getTPage(2,0,896,0);catground2page=getTPage(2,0,896,256);catnestpage=getTPage(2,0,896,0);
  static const short cs[8]={4096,2896,0,-2896,-4096,-2896,0,2896},sn[8]={0,2896,4096,2896,0,-2896,-4096,-2896};
  for(int n=0;n<CAT_NTRUNKS;n++){Trunk t=cat_trunks[n];
@@ -32,7 +30,16 @@ static void cat_reset(void){
  cat_gems=cat_pickups=cat_flips=0;cat_nest_tick=cat_nest_seen=cat_nest_returns=0;cat_burst=0;cat_last_gem=0;witch_reset();pond_reset();
  player=(Pos){0,0,-173};vy=0;grounded=1;alice_heading=0;yaw=0;closeup=0;alice_motion=0;jump_age=0;
 }
+/* The day scene reuses the same VRAM words. Restore all cat materials
+ * on every entry, not only once at system boot. */
+static void cat_load_model(void){
+ RECT r={896,64,64,64},q={896,128,64,64},t={960,192,64,64};
+ DrawSync(0);LoadImage(&r,(const uint32_t*)cat_body_tex);DrawSync(0);
+ LoadImage(&q,(const uint32_t*)cat_face_tex);DrawSync(0);
+ dialog_upload(&t,(PackedTexture)PACKED_TEXTURE(cat_tail_tex_rle));
+}
 static void cat_load_ground(void){
+ cat_load_model();forest_reload_shared();
  RECT r={640,256,256,256},s={896,256,128,256},n={896,192,64,64},c={640,128,256,40};DrawSync(0);LoadImage(&r,(const uint32_t*)cat_ground_tex);DrawSync(0);LoadImage(&s,(const uint32_t*)cat_ground2_tex);DrawSync(0);LoadImage(&n,(const uint32_t*)cat_nest_tex);DrawSync(0);LoadImage(&c,(const uint32_t*)cat_caption_tex);DrawSync(0);witch_load();pond_load();
 }
 static int cat_solid(int x,int z){
@@ -131,10 +138,11 @@ static void cat_draw(void){
  cat_cs=icos(alice_heading);cat_sn=isin(alice_heading);
  int angle=grounded?0:(jump_age*178)&4095;cat_cp=icos(angle);cat_sp=isin(angle);
  static const short cs[8]={4096,2896,0,-2896,-4096,-2896,0,2896},sn[8]={0,2896,4096,2896,0,-2896,-4096,-2896};
- static const short tz[7]={-223,-201,-160,-103,-46,-6,42};
- static const short tx[7]={5,60,94,89,63,42,17};
- static const short ty[7]={8,58,71,68,51,39,18};
- static const short tc[7]={-52,-76,-88,-85,-70,-57,-43};
+ // Observed deep brush arch and low blunt end (C/J); angles/hidden profile inferred.
+ static const short tz[7]={-240,-219,-174,-118,-56,-8,42};
+ static const short tx[7]={20,53,85,79,51,29,17};
+ static const short ty[7]={24,42,66,61,35,27,18};
+ static const short tc[7]={-36,-63,-119,-137,-110,-59,-43};
  static const short bz[4]={26,61,103,143},bx[4]={23,36,30,17},by[4]={23,37,29,18},bc[4]={-40,-52,-70,-99};
  Pos tail[7][8],body[4][8];
  int idle=mul(45,isin(g_trace.frames*92)),gait=alice_motion?mul(77,isin(steps*190)):idle;
@@ -153,8 +161,9 @@ static void cat_draw(void){
   body[j][i]=cat_local((Pos){mul(bx[j],cs[i]),bc[j]+mul(by[j],sn[i]),bz[j]});
  }
  uint16_t old=tpage;tpage=catpage;cull_back=1;
+ static const short tv[7]={192,198,210,226,240,249,255};
  for(int j=0;j<6;j++)for(int i=0;i<8;i++){
-  int k=(i+1)&7,u=i*8,v=64+j*64/6,uu=(i+1)*8-1,vv=64+(j+1)*64/6-1;
+  int k=(i+1)&7,u=64+i*8,v=tv[j],uu=64+(i+1)*8-1,vv=tv[j+1];
   ttri(tail[j][i],tail[j+1][i],tail[j][k],u,v,u,vv,uu,v);
   ttri(tail[j][k],tail[j+1][i],tail[j+1][k],uu,v,u,vv,uu,vv);
  }
@@ -164,8 +173,8 @@ static void cat_draw(void){
   ttri(body[j][k],body[j+1][i],body[j+1][k],uu,v,u,vv,uu,vv);
  }
  // Closed tail tip and root. Body and tail overlap at retained root.
- Pos tip=cat_local(cat_tail_joint((Pos){0,-52,-229},cp,sp,cy,sy));
- for(int i=0;i<8;i++){int k=(i+1)&7;tri(tip,tail[0][i],tail[0][k],i<4?0xd4b9d1:0x9c250b);}
+ Pos tip=cat_local(cat_tail_joint((Pos){0,-36,-246},cp,sp,cy,sy));
+ for(int i=0;i<8;i++){int k=(i+1)&7;tri(tip,tail[0][i],tail[0][k],i<4?0xe5d6e1:0xc2a9c2);}
  cull_back=0;
  // C 375–381/460–470; J 32–39 supplementary: broad cheek mask,
  // narrowed red crown, green eyes and projecting small tapered muzzle.

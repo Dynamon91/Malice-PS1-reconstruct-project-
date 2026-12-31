@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1855728 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:10:39
-End 00:12:39 (sector 939)
+Loaded CD Image: <local workspace> (1862784 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:42
+End 00:12:42 (sector 942)
 CheckCdrom: missing lic sector?
 CD-ROM Label: MALICE_CALIBRATION              
 CD-ROM ID: MALICEEXE
@@ -28,7 +28,7 @@ non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
 HLE BIOS initialized.
-manual booting 'MALICE.EXE;1' pc=8005a96c
+manual booting 'MALICE.EXE;1' pc=8005aa24
 note: running with HLE BIOS, expect compatibility problems
 ----------------------------------------------------------
 PASS boot after 31 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
@@ -57,13 +57,13 @@ PASS B mode returns to separate A controls
 PASS A sandbox returns to C UI preview
 PASS C selector 6/1/2 loads partial cat forest
 PASS C cat flip lands; 5/5 distinct crystals collected mask 1f x-528 z883
-PASS C cat 600 VBlanks 600 ticks max 415 polys overflow 0
+PASS C cat 600 VBlanks 600 ticks max 411 polys overflow 0
 PASS C cat reset restores five crystals
 PASS C cutaway duration 510 emulated VBlanks
-PASS C nest camera, caption, bird silhouette, freeze and return x0 z2500 mask 26, max 567 polys
+PASS C nest camera, caption, bird silhouette, freeze and return x0 z2500 mask 26, max 558 polys
 PASS C later clearing crystal collected, x176 z3501 mask 66, one nest visit
 witch path x176 z5415 mask 3e6
-PASS C witch 600 VBlanks, updates 300 max polygons 1073 overflow 0
+PASS C witch 600 VBlanks, updates 300 max polygons 1075 overflow 0
 PASS C spore and mushroom cutaway 540 VBlanks, page9 auto return, player frozen
 PASS C eleven observed main dialogue pages, input freeze, return x0 z6108 mask 7e6
 PASS C circle startle and square swipe distinct edge-triggered actions
@@ -81,7 +81,7 @@ pond second x-4972 z5954 y-18 landings 2
 pond cluster x-5214 z5954 y-18
 pond cap x-5423 z5954 y-108 landings 3
 PASS C pond edge contact, two lily pads, and raised blue platform
-PASS C pond 600 VBlanks, updates 300 max polygons 834 overflow 0
+PASS C pond 600 VBlanks, updates 300 max polygons 825 overflow 0
 PASS C reset clears extension gems, nest script and witch pages
 PASS C trunk collision and camera turn x-561 z850
 PASS C return to title then A restores terrain atlas
@@ -103,4 +103,4 @@ PASS near-trunk ground intersects near plane and oversized screen geometry is cl
 PASS near-trunk zoom preserves clear ray and position
 CAM departing pos=535,0,611 yaw=32 angle=32 blocked=0
 PASS departing trunk restores requested camera and normal rightward movement
-Lightrec RAM usage: IR 258 KiB, CODE 1203 KiB, MIPS 235 KiB, TOTAL 4403 KiB, avg. IPI 5.103217
+Lightrec RAM usage: IR 259 KiB, CODE 1204 KiB, MIPS 235 KiB, TOTAL 4405 KiB, avg. IPI 5.103217

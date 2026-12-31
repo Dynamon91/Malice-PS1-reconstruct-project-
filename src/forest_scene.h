@@ -39,6 +39,14 @@ static void forest_ground(void){
 }
 enum{TRUNK_RINGS=7,TRUNK_COUNT=sizeof trunks/sizeof trunks[0]};
 static Pos trunk_mesh[TRUNK_COUNT][TRUNK_RINGS][8];
+/* The day horizon reuses the upper VRAM pages occupied by the
+ * forest bark and pod. Re-upload on scene entry. */
+static void forest_reload_shared(void){
+ RECT b={768,0,64,64},p={832,0,64,64},h={896,0,64,32};
+ DrawSync(0);LoadImage(&b,(const uint32_t*)forest_bark_tex);DrawSync(0);
+ LoadImage(&p,(const uint32_t*)forest_pod_tex);DrawSync(0);
+ LoadImage(&h,(const uint32_t*)forest_hud_tex);DrawSync(0);
+}
 static void forest_mesh_init(void){
  static const short cs[8]={4096,2896,0,-2896,-4096,-2896,0,2896},sn[8]={0,2896,4096,2896,0,-2896,-4096,-2896};
  for(int k=0;k<TRUNK_COUNT;k++){

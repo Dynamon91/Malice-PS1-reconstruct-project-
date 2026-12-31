@@ -168,7 +168,7 @@ static void menu_render(void){
  }
 }
 static void menu_play_a(unsigned keys){
- menu_state=MENU_PLAY;escort_mode=0;fire_mode=0;sand_mode=0;wing_mode=0;moon_mode=day_mode=cat_mode=cat_compare=0;menu_atlas_load(0);forest_mode=1;player=(Pos){0,0,-115};
+ menu_state=MENU_PLAY;escort_mode=0;fire_mode=0;sand_mode=0;wing_mode=0;moon_mode=day_mode=cat_mode=cat_compare=0;menu_atlas_load(0);forest_reload_shared();forest_mode=1;player=(Pos){0,0,-115};
  vy=0;grounded=1;closeup=0;yaw=0;alice_heading=1024;b_controls=b_unarmed=0;
  lookaround=look_pitch=kick_timer=jump_age=double_used=peak=0;forest_compare=forest_sign=0;
  game_last=keys;

@@ -1,0 +1,18 @@
+PASS orbit 0: 3107 changed tail pixels, outside exact; EXE=CUE
+PASS orbit 1: 4272 changed tail pixels, outside exact; EXE=CUE
+PASS orbit 2: 3494 changed tail pixels, outside exact; EXE=CUE
+PASS orbit 3: 2784 changed tail pixels, outside exact; EXE=CUE
+PASS orbit 4: 2505 changed tail pixels, outside exact; EXE=CUE
+PASS orbit 5: 2672 changed tail pixels, outside exact; EXE=CUE
+PASS orbit 6: 3495 changed tail pixels, outside exact; EXE=CUE
+PASS orbit 7: 4150 changed tail pixels, outside exact; EXE=CUE
+PASS exe: all eight player roots, headings, simulation ticks and camera yaw identical; packet variation <=20
+PASS cue: all eight player roots, headings, simulation ticks and camera yaw identical; packet variation <=20
+PASS side 2: tip-minus-middle underside -4 -> 8 native pixels; lowered blunt end, elevated arch
+PASS side 6: tip-minus-middle underside -18 -> 6 native pixels; lowered blunt end, elevated arch
+PASS 26479 changed pixels confined to eight tail regions; head and environment outside exact
+PASS exe catreplay: 5280 old mismatch pixels -> 0 final; all pixels exact
+PASS exe forestreplay: 18353 old mismatch pixels -> 921 final; animation-only inside two windows
+PASS cue catreplay: 5280 old mismatch pixels -> 0 final; all pixels exact
+PASS cue forestreplay: 18353 old mismatch pixels -> 921 final; animation-only inside two windows
+PASS 4096 native RGB555 words decoded exactly; five detached dark bands at five dorsal columns
