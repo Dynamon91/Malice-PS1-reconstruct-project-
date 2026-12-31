@@ -573,5 +573,11 @@ static void escort_render(void){
  texture_shade=128;
  int sy=escort_height(player.x,player.z)-2;Pos q={player.x,sy,player.z};
  for(int i=0;i<8;i++){int a=i*512,b=a+512;tri(q,(Pos){q.x+mul(35,icos(a)),sy,q.z+mul(23,isin(a))},(Pos){q.x+mul(35,icos(b)),sy,q.z+mul(23,isin(b))},0x09120b);}
- escort_npc_draw();alice_draw();day_health_hud();escort_dialog_draw();
+ escort_npc_draw();
+ // Cool reflected light visible on Alice/Bat in later C1308/1332/1348.
+ // Reuse the local green light field; early pillars contribute cool ambient.
+ unsigned al=escort_glow(player.x,player.z);
+ int ar=clamp(44+((al>>16)&255)/3,0,132),ag=clamp(49+((al>>8)&255)/2,0,145),ab=clamp(108+(al&255)/4,0,151);
+ alice_draw_lit((ar<<16)|(ag<<8)|ab);
+ day_health_hud();escort_dialog_draw();
 }

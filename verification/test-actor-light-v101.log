@@ -1,0 +1,18 @@
+PASS only three local light wrappers and bounded model-packet RGB postprocessor change; same geometry, gameplay, materials, other draw paths and hit-flash guard
+PASS 320 matching full-suite CUE native views: disabled-light frames exact to prior, guarded vs v2 exact; 82 lit model views change, 322334 pixels restricted to model support plus 32 one-pixel colour-coincident boundary pixels. HUD exact.
+PASS escort-root red-class local source median [28, 1, 0], native [131, 40, 0] -> [57, 24, 0], distance 142 -> 52
+PASS escort-tier2 red-class local source median [32, 3, 0], native [131, 40, 0] -> [57, 24, 0], distance 136 -> 46
+PASS escort-inner red-class local source median [30, 1, 0], native [131, 40, 0] -> [74, 32, 0], distance 140 -> 75
+PASS 3 selected red-class local source comparisons 418 -> 173; different pose and lighting, not a global fidelity score
+PASS exe escortpacket: 2816 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS exe escortfirstpacket: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS exe sandplant: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS exe sandrock: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS exe: sandrocklate unlit native captures and benchmark exact
+PASS exe: sandload unlit native captures and benchmark exact
+PASS cue escortpacket: 2816 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue escortfirstpacket: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue sandplant: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue sandrock: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue: sandrocklate unlit native captures and benchmark exact
+PASS cue: sandload unlit native captures and benchmark exact

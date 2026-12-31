@@ -164,3 +164,25 @@ static void alice_draw(void){
  cull_back=0;
  if(!b_controls||!b_unarmed)a_hammer(37,-48-bob,arm+8);
 }
+
+
+// Apply scene lighting only to the actual emitted human-model packet range.
+// F3/FT3 each place RGB at bytes 4..6 and the GPU command at byte 7.
+// DMA length (byte 3) is validated against the packet struct and bounded
+// to the range; no OT pointer, UV, geometry, command or other packet changes.
+// Unlit routes keep their exact previous rendering path and CPU cost.
+static void alice_draw_lit(unsigned light){
+ unsigned char *start=next;
+ alice_draw();
+ if(day_hurt_timer&&(day_hurt_timer&4))return; // preserve the red hit flash
+ int rr=(light>>16)&255,gg=(light>>8)&255,bb=light&255;
+ for(unsigned char *p=start;(unsigned)(next-p)>=8u;){
+  unsigned len=(p[3]+1u)*4u;
+  if(len<8||len>(unsigned)(next-p))break;
+  unsigned code=p[7]&0xfc;
+  if((code==0x20&&len==sizeof(POLY_F3))||(code==0x24&&len==sizeof(POLY_FT3))){
+   p[4]=clamp((p[4]*rr)>>7,0,255);p[5]=clamp((p[5]*gg)>>7,0,255);p[6]=clamp((p[6]*bb)>>7,0,255);
+  }
+  p+=len;
+ }
+}

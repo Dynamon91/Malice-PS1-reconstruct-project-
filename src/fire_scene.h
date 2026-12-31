@@ -263,5 +263,8 @@ static void fire_render(void){
  if(fire_flash)moon_sparks(fire_gx[fire_last],fire_gy[fire_last],fire_gz[fire_last],fire_flash);
  int sy=fire_height(player.x,player.z)-2;Pos q={player.x,sy,player.z};
  for(int i=0;i<8;i++){int a=i*512,b=a+512;tri(q,(Pos){q.x+mul(35,icos(a)),sy,q.z+mul(23,isin(a))},(Pos){q.x+mul(35,icos(b)),sy,q.z+mul(23,isin(b))},0x291709);}
- alice_draw();day_health_hud();
+ // Warm/carmine local cast on the body; not a new game mechanic.
+ unsigned al=fire_light(player.x,player.z,player.y-110,0);
+ int ar=clamp(55+((al>>16)&255)/2,0,160),ag=clamp(50+((al>>8)&255)/2,0,150),ab=clamp(52+(al&255)/2,0,140);
+ alice_draw_lit((ar<<16)|(ag<<8)|ab);day_health_hud();
 }

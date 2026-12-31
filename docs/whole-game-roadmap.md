@@ -88,3 +88,7 @@ Refined broad locks, cheek/jaw, face and trousers as independently authored nati
 ### v0.100 Bat and boot study
 
 Source-guided taper, collar, faceted end, and raised cyan boot accents. Shared body across five areas; wing rider independent. Exact global-frame controller comparisons and diagnostic support proof. Further illumination, proportions, poses and other reference-based models pending.
+
+### v0.101 actor lighting
+
+Three local actor-only light fields from the existing environments, source-guided ambient colors, guarded PS1 packet RGB postprocessing. Rest of the world remains exact; update-rate regression in an experimental path was fixed. Further original-style environmental lighting/materials, dynamic poses and models pending.

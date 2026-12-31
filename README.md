@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.100`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.101`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.100 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.100/malice-calibration.exe) |
-| v0.100 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.100/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.100/malice-calibration.cue) |
+| v0.101 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.101/malice-calibration.exe) |
+| v0.101 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.101/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.101/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.100/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.101/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.100 Bat/boot proof](verification/test-bat-boot-v100.log) verifies eight controller views at the same absolute world frame and idle pose, diagnostic accessory-only pixel differences, unchanged gameplay and measured update pace, and 3,584 stress updates with zero rejected GPU submissions. [Regression log](verification/test-v100-regressions.log) preserves the earlier verified milestones through v0.99. [Clean build comparison](verification/verify-v100-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
+**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.101 local model-light proof](verification/test-actor-light-v101.log) verifies 82 changed lit actor views, independently rendered model/light-disabled diagnostics, unchanged gameplay and measured update pace, and 3,584 stress updates with zero rejected GPU submissions. [Regression log](verification/test-v101-regressions.log) preserves the earlier verified milestones through v0.100. [Clean build comparison](verification/verify-v101-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
 
 Real PlayStation hardware validation is still pending.
 
@@ -47,9 +47,9 @@ Real PlayStation hardware validation is still pending.
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.100):** source-guided Bat/boot refinement for the shared human Alice models. The wooden shaft tapers into an angular silver collar with a wider faceted olive end; the boots retain their white soles and ankle contact while adding a broader cyan upper rim and outward toe angle. Eight exact-world-frame controller views change only within the actual Bat/boot support. Grip, joints, attack, ride, collision, prior model and environments remain unchanged. [Evidence notes](docs/alice-bat-boot-priority-v100.md).
+**Latest milestone (v0.101):** local reflected light on Alice, clothing and Bat in the dark pillar, lunar corridor and fiery areas. The native model-only RGB packet pass preserves silhouette, geometry, controls, collision, HUD and original damage flash. An experimental unlit-route slowdown was corrected, and 82 changed model views were verified. [Evidence notes](docs/alice-local-light-priority-v101.md).
 
-**Next:** local illumination of human Alice and her Bat in darker scenes, further character proportions and animations. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
+**Next:** refine posture, stepping and airborne model poses; continue source-guided scene materials, models and lighting. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 
 The [coverage roadmap](docs/whole-game-roadmap.md) distinguishes recreated features, remaining evidence-guided work and undocumented details. The [full build history](docs/BUILD_HISTORY.md) retains earlier detail and milestone evidence.
 

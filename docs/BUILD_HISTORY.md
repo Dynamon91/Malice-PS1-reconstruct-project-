@@ -503,3 +503,7 @@ New independent cheek/jaw geometry, broad angular swept locks, narrower curved b
 ### v0.100 — tapered Bat and boots
 
 Refined the shared human Alice Bat into a tapered olive timber body, angular silver collar and faceted end, with retained axial grip/end and attack/ride logic; boots have broader cyan cuff and slight outward orientation retaining ankle/ground contact. One previously unused 16×32 atlas panel is regenerated, all other words exact. Eight actual equal-absolute-frame controller angles; 15,038 changes solely Bat/boot support. 240 controller checks and 3584 stress records per format, no rejected GPU submissions, unchanged pace. [Evidence notes](docs/alice-bat-boot-priority-v100.md).
+
+### v0.101 — local reflected actor light
+
+Cool shadow in Area13, warm/dark lunar pools, warm/carmine fire cast, independently applied only to actual emitted F3/FT3 human model RGB. Damage flash, geometry, gameplay and environment unaffected. Earlier per-triangle trial slowed unlit sandy route120→100; final bounded packet path retains120/600 VBlanks. 82 native changed views, 322334 pixels on actor support, all other matched views and HUD exact. 240 controller checks and3584 stress records each. [Evidence notes](docs/alice-local-light-priority-v101.md).
