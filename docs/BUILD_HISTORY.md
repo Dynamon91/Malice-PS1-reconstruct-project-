@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.47
+# Malice PS1 — native reconstruction study v0.48
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C normal-form swept hair volume and golden bindings
+## Milestone: C 6/1/5 terrain, water and tree materials
+
+Five independently generated native RGB555 material regions, subtle green ground variation, irregular olive bark, shore gradients, cyan cellular water with distance-dependent blue lighting, and soft cloud clusters. Smooth PS1 Gouraud textured primitives replace flat modulation on the local shore/tree/water; no collision or character changes. Four selected native colour medians move toward C reference samples, five red lock poses match the v0.47 render pixels exactly, and all other generated day assets are byte-identical. See docs/day-environment-c-v048.md.
+
+## Previous work: C normal-form swept hair volume and golden bindings
 
 Seven eight-point rings per lock in a fixed-point 3D tangent frame, higher broad crowns, shorter thicker swept tips and narrow encircling golden bindings, with the original local strand atlas and sway retained. Head, facial UV, clothing, Bat and local gameplay unchanged. 240 controller checks per format; four new hair shape/binding and 30 prior model checks. See docs/alice-locks-c-v047.md.
 

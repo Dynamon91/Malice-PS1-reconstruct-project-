@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1789872 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:10:11
-End 00:12:11 (sector 911)
+Loaded CD Image: <local workspace> (1792224 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:12
+End 00:12:12 (sector 912)
 CheckCdrom: missing lic sector?
 CD-ROM Label: MALICE_CALIBRATION              
 CD-ROM ID: MALICEEXE
@@ -28,7 +28,7 @@ non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
 HLE BIOS initialized.
-manual booting 'MALICE.EXE;1' pc=80052ce4
+manual booting 'MALICE.EXE;1' pc=800537c8
 note: running with HLE BIOS, expect compatibility problems
 ----------------------------------------------------------
 PASS boot after 31 emu frames, trace 10 initial 0,0,0 polys501 video 320x240
@@ -309,4 +309,4 @@ PASS C return to observed area-13 selector, no inferred original cause
 PASS C selector replay restores escort opening and all local state
 PASS C local escort reset restores opening
 PASS C escort study returns to original A forest
-Lightrec RAM usage: IR 444 KiB, CODE 2077 KiB, MIPS 399 KiB, TOTAL 5626 KiB, avg. IPI 5.197932
+Lightrec RAM usage: IR 447 KiB, CODE 2100 KiB, MIPS 405 KiB, TOTAL 5658 KiB, avg. IPI 5.185696

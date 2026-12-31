@@ -28,6 +28,41 @@ belt=np.exp(-((yy-36)/11)**2)
 alpha=np.clip((cloud-.43)*3.1,0,1)*belt
 sky=rgb(8+199*alpha,69+yy*.45+157*alpha,192+62*alpha)
 atlas.paste(sky,(0,128))
+# v0.48: hand-calibrated palette and periodic material details against C
+# 580–600 (radura/tree/shore), 605–615 (water/clouds), 715–730 (later bank).
+# Independent random stream preserves all non-atlas textures byte-for-byte.
+arng=np.random.default_rng(480615)
+def field(sigma,amp,shape=(64,64)):
+    f=gaussian_filter(arng.normal(size=shape),sigma,mode='wrap')
+    return f*amp/max(f.std(),1e-6)
+fine=field(.55,4); broad=field(3.0,9); patches=field(7,6)
+grass=rgb(5+fine*.22+broad*.31,76+broad+patches+fine,10+fine*.37+broad*.49)
+d=ImageDraw.Draw(grass)
+# Short tapered grass strokes, seam-safe periodic placement.
+for j in range(110):
+    px,py=arng.integers(0,64,2);length=int(arng.integers(1,4));lean=int(arng.integers(-2,3))
+    c=int(arng.integers(47,103))
+    for ox in (-64,0,64):
+        for oy in (-64,0,64):
+            d.line((px+ox,py+oy,px+lean+ox,py-length+oy),fill=(int(c*.075),c,int(c*.13)))
+shore=rgb(27+fine*.7+broad*.9,93+broad+patches*2+fine,28+fine*.4+broad*.7)
+# Water: irregular cellular ripples, pale bright seams and dark blue centres.
+points=np.array([(i*8+arng.uniform(1,7),j*8+arng.uniform(1,7)) for j in range(8) for i in range(8)])
+dx=np.abs(x[:,:,None]-points[:,0]);dy=np.abs(y[:,:,None]-points[:,1])
+ds=np.minimum(dx,64-dx)**2+np.minimum(dy,64-dy)**2
+near=np.sort(ds,axis=2)[:,:,:2]**.5
+rim=gaussian_filter(np.exp(-((near[:,:,1]-near[:,:,0])/1.65)**2),.48,mode='wrap')
+water=rgb(2+rim*12+fine*.2,169+rim*67+broad*.45,229+rim*23+broad*.25)
+# Bark: broad intertwined uneven ridges, no black pinstripes.
+bend=2*np.sin(y*np.pi/32)+1.4*np.sin(y*np.pi/16+.6)
+ridge=np.cos((x+bend)*np.pi/8)+.39*np.cos((x-bend*.6)*np.pi/4+.75)
+bark=rgb(76+ridge*23+broad*.85+fine,74+ridge*18+broad*.52+fine*.8,10+ridge*4+fine*.45)
+# Blue sky with soft rounded, clustered white clouds rather than a thin horizon stripe.
+small=field(2.2,1,(64,128));large=field(6,1,(64,128))
+ca=np.clip((small*.57+large*.70-.15)*.64,0,1)*np.exp(-((yy-27)/20)**2)
+sky=rgb(5+210*ca,77+148*ca+yy*.30,182+69*ca)
+for pos,t in zip([(0,0),(64,0),(0,64),(64,64),(0,128)],[grass,shore,water,bark,sky]):atlas.paste(t,pos)
+
 font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf',14)
 def dialog(lines):
  o=Image.new('RGB',(256,48),'black');d=ImageDraw.Draw(o)

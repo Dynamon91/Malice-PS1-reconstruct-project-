@@ -258,15 +258,41 @@ static void day_step(unsigned keys,unsigned pressed){
  }
 
 }
+/* Smooth native PS1 vertex lighting; leave collision coordinates unchanged.
+ * The same world-space vertex always receives the same modulation. */
+static void day_lit_tri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2,int s0,int s1,int s2){
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ if(cull_back&&((xy[2]-xy[0])*(xy[5]-xy[1])-(xy[3]-xy[1])*(xy[4]-xy[0]))<=0)return;
+ if(next+sizeof(POLY_GT3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_GT3*p=(POLY_GT3*)next;setPolyGT3(p);
+ if(s0<=255)s0*=0x010101;if(s1<=255)s1*=0x010101;if(s2<=255)s2*=0x010101;
+ setRGB0(p,s0>>16,(s0>>8)&255,s0&255);setRGB1(p,s1>>16,(s1>>8)&255,s1&255);setRGB2(p,s2>>16,(s2>>8)&255,s2&255);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);setUV3(p,u0,v0,u1,v1,u2,v2);
+ p->tpage=tpage;p->clut=0;addPrim(db[active].ot+clamp(z+(ground_pass==2?450:ground_pass?500:0),1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
+}
+static void day_lit_quad(Pos a,Pos b,Pos c,Pos d,int u,int v,int u2,int v2,int s0,int s1,int s2,int s3){
+ day_lit_tri(a,b,c,u,v,u2,v,u,v2,s0,s1,s2);
+ day_lit_tri(b,d,c,u2,v,u2,v2,u,v2,s1,s3,s2);
+}
+static int day_grass_light(int x,int z){
+ int dx=x-DAY_TREE_X,dz=z-DAY_TREE_Z;
+ int shade=clamp(660-abs_i(dx)-abs_i(dz),0,600)*41/600;
+ return clamp(120-shade+mul(12,isin(x*3+z))+mul(9,icos(z*5-x)),72,145);
+}
+static int day_water_light(int x,int z){
+ int dist=abs_i(x-player.x)+abs_i(z-player.z);
+ int fade=clamp(dist-520,0,1800);
+ int green=142-fade*94/1800,blue=136-fade*25/1800;
+ return (128<<16)|(green<<8)|blue;
+}
 static void day_terrain(void){
  uint16_t old=tpage;tpage=groundpage;
  // Tiled native water lower than the grassy bank, independent world-space mesh.
  ground_pass=1;
  for(int z=-2200;z<6400;z+=480)for(int x=-2160;x<2640;x+=480){
   if(abs_i(x+240-player.x)>2600||abs_i(z+240-player.z)>3200||!coarse_visible(x+240,z+240,480))continue;
-  int dist=abs_i(x+240-player.x)+abs_i(z+240-player.z);
-  texture_tint=dist>2200?0x2858a0:dist>1400?0x487099:0;
-  f_texquad((Pos){x,150,z},(Pos){x+480,150,z},(Pos){x,150,z+480},(Pos){x+480,150,z+480},0,64,63,127);
+  day_lit_quad((Pos){x,150,z},(Pos){x+480,150,z},(Pos){x,150,z+480},(Pos){x+480,150,z+480},0,64,63,127,
+   day_water_light(x,z),day_water_light(x+480,z),day_water_light(x,z+480),day_water_light(x+480,z+480));
  }
  texture_tint=0;
  // Grass across each longitudinal row; narrow pale green banks match C.
@@ -274,16 +300,17 @@ static void day_terrain(void){
  for(int i=0;i<DAY_NROWS-1;i++){
   int z=day_rows[i][0],z2=day_rows[i+1][0],l=day_rows[i][1],r=day_rows[i][2],l2=day_rows[i+1][1],r2=day_rows[i+1][2];
   if(abs_i((z+z2)/2-player.z)>2000)continue;
-  f_texquad((Pos){l,0,z},(Pos){l+90,0,z},(Pos){l2,0,z2},(Pos){l2+90,0,z2},64,0,127,63);
-  f_texquad((Pos){r-135,0,z},(Pos){r,0,z},(Pos){r2-135,0,z2},(Pos){r2,0,z2},64,0,127,63);
+  day_lit_quad((Pos){l,0,z},(Pos){l+90,0,z},(Pos){l2,0,z2},(Pos){l2+90,0,z2},64,0,127,63,139,day_grass_light(l+90,z)*3/4,139,day_grass_light(l2+90,z2)*3/4);
+  day_lit_quad((Pos){r-135,0,z},(Pos){r,0,z},(Pos){r2-135,0,z2},(Pos){r2,0,z2},64,0,127,63,day_grass_light(r-135,z)*3/4,139,day_grass_light(r2-135,z2)*3/4,139);
   int divs=(i>=7&&abs_i((z+z2)/2-player.z)>1150)?2:5;
   for(int j=0;j<divs;j++){
    int a=l+90+(r-l-225)*j/divs,b=l+90+(r-l-225)*(j+1)/divs,c=l2+90+(r2-l2-225)*j/divs,d=l2+90+(r2-l2-225)*(j+1)/divs;
-   f_texquad((Pos){a,0,z},(Pos){b,0,z},(Pos){c,0,z2},(Pos){d,0,z2},0,0,63,63);
+   day_lit_quad((Pos){a,0,z},(Pos){b,0,z},(Pos){c,0,z2},(Pos){d,0,z2},0,0,63,63,
+    day_grass_light(a,z),day_grass_light(b,z),day_grass_light(c,z2),day_grass_light(d,z2));
   }
-  ground_pass=0;texture_tint=0x508044;
-  f_texquad((Pos){l,0,z},(Pos){l2,0,z2},(Pos){l+40,170,z},(Pos){l2+40,170,z2},64,64,127,127);
-  f_texquad((Pos){r,0,z},(Pos){r2,0,z2},(Pos){r-45,170,z},(Pos){r2-45,170,z2},64,64,127,127);
+  ground_pass=0;
+  day_lit_quad((Pos){l,0,z},(Pos){l2,0,z2},(Pos){l+40,170,z},(Pos){l2+40,170,z2},64,0,127,63,139,139,60,60);
+  day_lit_quad((Pos){r,0,z},(Pos){r2,0,z2},(Pos){r-45,170,z},(Pos){r2-45,170,z2},64,0,127,63,139,139,60,60);
   ground_pass=2;texture_tint=0;
  }
  ground_pass=0;tpage=old;
@@ -292,9 +319,13 @@ static void day_tree(void){
  Pos a[4][8];static const short rs[]={355,275,250,208},ys[]={0,-220,-700,-1500};
  uint16_t old=tpage;tpage=groundpage;cull_back=1;
  for(int j=0;j<4;j++)for(int i=0;i<8;i++){int ang=i*512;a[j][i]=(Pos){DAY_TREE_X+mul(rs[j],icos(ang)),ys[j],DAY_TREE_Z+mul(rs[j],isin(ang))};}
- for(int j=0;j<3;j++)for(int i=0;i<8;i++){int k=(i+1)&7;f_texquad(a[j+1][i],a[j+1][k],a[j][i],a[j][k],64,64,127,127);}
+ for(int j=0;j<3;j++)for(int i=0;i<8;i++){
+  int k=(i+1)&7,si=107+mul(30,icos(i*512+730)),sk=107+mul(30,icos(k*512+730));
+  int up=j==0?6:0,down=j==0?16:0;
+  day_lit_quad(a[j+1][i],a[j+1][k],a[j][i],a[j][k],64,64,127,127,si+up,sk+up,si-down,sk-down);
+ }
  cull_back=0;
- for(int i=0;i<6;i++){int ang=i*683;Pos root={DAY_TREE_X+mul(470,icos(ang)),0,DAY_TREE_Z+mul(470,isin(ang))};tri(root,a[0][i],a[1][i],0x775313);}
+ for(int i=0;i<6;i++){int ang=i*683;Pos root={DAY_TREE_X+mul(470,icos(ang)),0,DAY_TREE_Z+mul(470,isin(ang))};day_lit_tri(root,a[0][i],a[1][i],87,127,64,120,95,64,65,101,121);}
  tpage=old;
 }
 static void day_mush(void){
@@ -401,7 +432,7 @@ static void day_dialog_draw(void){
 static void day_sky(void){
  if(next+sizeof(POLY_FT4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
  POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);
- setXY4(p,0,0,320,0,0,104,320,104);setUV4(p,0,128,127,128,0,191,127,191);
+ setXY4(p,0,0,320,0,0,120,320,120);setUV4(p,0,128,127,128,0,191,127,191);
  p->tpage=groundpage;p->clut=0;addPrim(db[active].ot+OT_LEN-1,p);next+=sizeof(*p);
 }
 static void day_leaf_border(void){
