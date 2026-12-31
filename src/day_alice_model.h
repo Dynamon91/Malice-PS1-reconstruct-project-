@@ -3,15 +3,17 @@
  * Build-specific: older A/B forest study retains its original model.
  */
 #include "day_alice_textures.h"
-static uint16_t day_alice_facepage,day_alice_blinkpage,day_bat_woodpage,day_bat_metalpage;
+#include "day_alice_hair_texture.h"
+static uint16_t day_alice_facepage,day_alice_blinkpage,day_bat_woodpage,day_bat_metalpage,day_alice_hairpage;
 static void day_alice_load(void){
- RECT f={832,448,64,64},b={896,448,64,64},w={640,448,64,64},m={704,448,64,64};
+ RECT f={832,448,64,64},b={896,448,64,64},w={640,448,64,64},m={704,448,64,64},h={960,448,64,64};
  DrawSync(0);LoadImage(&f,(const uint32_t*)day_alice_face);DrawSync(0);
  LoadImage(&b,(const uint32_t*)day_alice_blink);DrawSync(0);
  LoadImage(&w,(const uint32_t*)day_bat_wood);DrawSync(0);
  LoadImage(&m,(const uint32_t*)day_bat_metal);DrawSync(0);
+ LoadImage(&h,(const uint32_t*)day_alice_hair);DrawSync(0);
  day_alice_facepage=getTPage(2,0,832,256);day_alice_blinkpage=getTPage(2,0,896,256);
- day_bat_woodpage=getTPage(2,0,640,256);day_bat_metalpage=getTPage(2,0,704,256);
+ day_bat_woodpage=getTPage(2,0,640,256);day_bat_metalpage=getTPage(2,0,704,256);day_alice_hairpage=getTPage(2,0,960,256);
 }
 static void day_a_face_tri(Pos a,Pos b,Pos c,int bob){
  uint16_t saved=tpage;int old=texture_tint;tpage=alice_blink?day_alice_blinkpage:day_alice_facepage;if(day_hurt_timer&&(day_hurt_timer&4))texture_tint=0xff5555;
@@ -21,33 +23,58 @@ static void day_a_face_tri(Pos a,Pos b,Pos c,int bob){
  clamp((c.x+30)*63/60,0,63),192+clamp((c.y+194+bob)*63/78,0,63));
  tpage=saved;texture_tint=old;
 }
+static void day_a_hair_tri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2,int shade){
+ uint16_t saved=tpage;int os=texture_shade,ot=texture_tint;
+ tpage=day_alice_hairpage;texture_shade=shade;
+ texture_tint=day_hurt_timer&&(day_hurt_timer&4)?0xff5555:0;
+ ttri(alice_local(a.x,a.y,a.z),alice_local(b.x,b.y,b.z),alice_local(c.x,c.y,c.z),u0,192+v0,u1,192+v1,u2,192+v2);
+ tpage=saved;texture_shade=os;texture_tint=ot;
+}
+static void day_a_hair_quad(Pos a,Pos b,Pos c,Pos d,int u0,int u1,int v0,int v1,int shade){
+ day_a_hair_tri(a,b,c,u0,v0,u1,v0,u0,v1,shade);
+ day_a_hair_tri(b,d,c,u1,v0,u1,v1,u0,v1,shade);
+}
 static void day_a_head(int bob){
- // Cheek line tapering toward a small chin; deeper red scalp rear.
- const int rx[4]={23,30,27,19},rz[4]={20,27,25,18},yy[4]={-187,-165,-143,-125};
- Pos ring[4][8],top={0,-197-bob,-3},chin={0,-116-bob,6};
- for(int j=0;j<4;j++)for(int i=0;i<8;i++){
-  int ang=i*512;ring[j][i]=(Pos){mul(rx[j],icos(ang)),yy[j]-bob,mul(rz[j],isin(ang))+2};
+ // Unified cranial shell: band is an integral strip, not a second
+ // intersecting mesh. Round crown and fuller cheeks follow C and stills.
+ enum {R=8,N=12};
+ const int rx[R]={14,22,25,27,30,30,26,17},rz[R]={16,22,25,27,29,30,27,17};
+ const int yy[R]={-199,-194,-188,-180,-165,-148,-132,-122},zc[R]={-2,-2,-1,-1,2,4,7,8};
+ Pos ring[R][N],top={0,-207-bob,-3},chin={0,-116-bob,9};
+ for(int j=0;j<R;j++)for(int i=0;i<N;i++){
+  int ang=i*4096/N;ring[j][i]=(Pos){mul(rx[j],icos(ang)),yy[j]-bob,mul(rz[j],isin(ang))+zc[j]};
  }
- for(int i=0;i<8;i++){
-  int n=(i+1)&7,face=i<4;unsigned col=tint(0xd93510,201+mul(48,icos(i*512-1024)));
-  if(face)day_a_face_tri(top,ring[0][i],ring[0][n],bob);else a_tri(top,ring[0][i],ring[0][n],col);
-  for(int j=0;j<3;j++){
-   if(face){day_a_face_tri(ring[j][i],ring[j][n],ring[j+1][i],bob);day_a_face_tri(ring[j][n],ring[j+1][n],ring[j+1][i],bob);}
-   else a_quad(ring[j][i],ring[j][n],ring[j+1][i],ring[j+1][n],col);
+ for(int i=0;i<N;i++){
+  int n=(i+1)%N,face=i<N/2,shade=100+mul(24,icos(i*4096/N-1024));
+  int u0=(i%6)*63/6,u1=(i%6+1)*63/6;
+  // Closed crown even when the camera exposes upper/back facets.
+  int old=cull_back;cull_back=0;
+  day_a_hair_tri(top,ring[0][i],ring[0][n],(u0+u1)/2,0,u0,11,u1,11,shade);
+  cull_back=old;
+  for(int j=0;j<R-1;j++){
+   if(j==2){
+    unsigned col=tint(0x3976d8,213+mul(36,isin(i*4096/N)));
+    a_quad(ring[j][i],ring[j][n],ring[j+1][i],ring[j+1][n],col);
+   }else if(face&&j>=3){
+    day_a_face_tri(ring[j][i],ring[j][n],ring[j+1][i],bob);day_a_face_tri(ring[j][n],ring[j+1][n],ring[j+1][i],bob);
+   }else day_a_hair_quad(ring[j][i],ring[j][n],ring[j+1][i],ring[j+1][n],u0,u1,j*63/(R-1),(j+1)*63/(R-1),shade);
   }
-  if(face)day_a_face_tri(chin,ring[3][n],ring[3][i],bob);else a_tri(chin,ring[3][n],ring[3][i],0xb63210);
+  if(face)day_a_face_tri(chin,ring[R-1][n],ring[R-1][i],bob);
+  else day_a_hair_tri(chin,ring[R-1][n],ring[R-1][i],(u0+u1)/2,63,u1,61,u0,61,shade);
  }
- // Blue band mostly visible across forehead; red bangs above and side locks.
- a_ell(0,-184-bob,1,29,4,26,0x174bc4);
- a_ell(0,-193-bob,-4,28,12,25,0xe04412);
- for(int side=-1;side<=1;side+=2)
-  a_ell(side*28,-158-bob,8,6,18,9,0xc83a10);
+ // Two short, narrow textured temple locks blending into the scalp.
+ for(int side=-1;side<=1;side+=2){
+  Pos a={side*23,-181-bob,11},b={side*31,-171-bob,8},
+      c={side*26,-153-bob,17},d={side*30,-144-bob,9},e={side*33,-158-bob,9};
+  int old=cull_back;cull_back=0;
+  day_a_hair_tri(a,b,c,8,2,49,10,14,43,127);
+  day_a_hair_tri(b,e,c,49,10,58,39,14,43,108);
+  day_a_hair_tri(c,e,d,14,43,58,39,30,63,103);cull_back=old;
+ }
 }
 static void day_a_tail(int side,int bob,int sway){
- // C 730, 1308, 1332: thick compact swept locks, not lateral ribbon shapes.
- // Narrow root, raised rounded crown and broader downward/backward lobe.
- // Six articulated rings, preserving the existing sway and head attachment.
- enum {R=6,N=6};
+ // Thick swept red locks, with curved 3D cross-section and strand atlas.
+ enum {R=6,N=8};
  Pos c[R]={
   {side*23,-186-bob,-5},
   {side*32,-200-bob+sway,-10},
@@ -58,16 +85,19 @@ static void day_a_tail(int side,int bob,int sway){
  int w[R]={5,13,16,16,12,2},dep[R]={6,13,16,17,13,2};Pos r[R][N];
  a_ell(c[0].x,c[0].y,c[0].z,8,6,8,0xdfb12d);
  for(int j=0;j<R;j++){
-  int a=j?j-1:j,b=j==R-1?j:j+1;
-  tail_ring(r[j],c[j],c[b].x-c[a].x,c[b].y-c[a].y,w[j],dep[j]);
+  int a=j?j-1:j,b=j==R-1?j:j+1,tx=c[b].x-c[a].x,ty=c[b].y-c[a].y;
+  int den=abs_i(tx)+abs_i(ty);if(!den)den=1;
+  for(int k=0;k<N;k++){
+   int ang=k*4096/N,m=mul(w[j],icos(ang));
+   r[j][k]=(Pos){c[j].x-m*ty/den,c[j].y+m*tx/den,c[j].z+mul(dep[j],isin(ang))};
+  }
  }
  int old=cull_back;cull_back=0;
- const unsigned base[R-1]={0xd93e14,0xe62b0d,0xe0340e,0xd7310c,0xc5270a};
  for(int j=0;j<R-1;j++)for(int k=0;k<N;k++){
-  int n=(k+1)%N;unsigned col=tint(base[j],203+mul(52,icos(k*683-1024)));
-  a_quad(r[j][k],r[j][n],r[j+1][k],r[j+1][n],col);
+  int n=(k+1)%N,shade=106+mul(26,icos(k*4096/N-1024));
+  day_a_hair_quad(r[j][k],r[j][n],r[j+1][k],r[j+1][n],k*63/N,(k+1)*63/N,j*63/(R-1),(j+1)*63/(R-1),shade);
  }
- for(int k=0;k<N;k++)a_tri(c[R-1],r[R-1][(k+1)%N],r[R-1][k],0xb82c0d);
+ for(int k=0;k<N;k++)day_a_hair_tri(c[R-1],r[R-1][(k+1)%N],r[R-1][k],(k*2+1)*63/(N*2),63,(k+1)*63/N,61,k*63/N,61,100);
  cull_back=old;
 }
 static Pos day_bat_point(Pos grip,int len,int x,int y,int ang,int drop){

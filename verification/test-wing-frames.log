@@ -4,8 +4,8 @@ page 3 visible light glyph pixels 2196
 page 4 visible light glyph pixels 2105
 page 5 visible light glyph pixels 2544
 page 6 visible light glyph pixels 1895
-wing-page1.ppm expected 5 best 5 [36, 43, 46, 28, 41, 13]
-wing-jump.ppm expected 5 best 5 [36, 43, 46, 28, 41, 13]
-wing-down.ppm expected 4 best 4 [42, 21, 40, 36, 13, 37]
-wing-recover.ppm expected 4 best 4 [42, 21, 40, 36, 13, 37]
+wing-page1.ppm expected 5 best 5 [36, 43, 45, 29, 41, 13]
+wing-jump.ppm expected 5 best 5 [36, 43, 45, 29, 41, 13]
+wing-down.ppm expected 4 best 4 [42, 21, 41, 37, 13, 37]
+wing-recover.ppm expected 4 best 4 [42, 21, 41, 37, 13, 37]
 PASS six distinct visible tutorial pages and four rendered health states
