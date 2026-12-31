@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.71
+# Malice PS1 — native reconstruction study v0.72
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/2 pond water material and shoreline
+## Milestone: C 6/1/2 raised blue mushroom cap
+
+Rounded sixteen-point indigo/violet cap, curved dark bevel, three-ring cyan stalk and cached native geometry. All sixteen actual fixed-point top edges cover the unchanged 120-unit support disc. A reproduced side-over-top drawing artifact is corrected with local ordering; sampled dark approach and bright close-top source colors move closer. Twenty-eight matched native pond/cap views plus the held-out short jump, all controls and previous scenes verify. See docs/pond-cap-c-v072.md.
+
+## Previous work: C 6/1/2 pond water material and shoreline
 
 Independent periodic RGB555 cellular/cloudy water, native Gouraud shoreline gradient and a small decorative overlap to correct the reproduced edge hairline. Actual guest RAM verifies all 40 outer rim points unchanged and all 80 earlier lily-pad rim records exact. Selected source-local water palette distance improves 73 → 34; isolated dark shoreline pixels 48 → 2. A held-out short controller jump validates formerly over-deep notch support. All 240 controls per format and 300/600 pond benchmark unchanged. See docs/pond-water-c-v071.md.
 

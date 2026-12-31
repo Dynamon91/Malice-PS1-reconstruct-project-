@@ -9,6 +9,7 @@ p.add_argument('baseline',type=Path);p.add_argument('old_edge',type=Path)
 p.add_argument('--capture-root',type=Path,default=Path('build'))
 p.add_argument('--source-baseline',type=Path,default=Path('release/v070/verify/src'))
 p.add_argument('--source-frames',type=Path)
+p.add_argument('--source-current',type=Path,default=Path('src'))
 p.add_argument('--initial-shore',type=Path)
 a=p.parse_args()
 root=Path(__file__).resolve().parents[1]
@@ -16,11 +17,11 @@ def rgb(p):return np.array(Image.open(p).convert('RGB')).astype(np.int32)
 def files(d):return {x.name:hashlib.sha256(x.read_bytes()).hexdigest() for x in d.iterdir() if x.is_file()}
 def arrays(p):
  return {m[0]:m[1] for m in re.findall(r'static const uint16_t (\w+)\[\d+\].*?=\{(.*?)\};',p.read_text(),re.S)}
-before,after=files(a.source_baseline),files(root/'src')
+before,after=files(a.source_baseline),files(a.source_current)
 assert set(before)==set(after) and {k for k in before if before[k]!=after[k]}=={'cat_textures.h','cat_pond.h'}
-o,n=[arrays(b/'cat_textures.h') for b in (a.source_baseline,root/'src')]
+o,n=[arrays(b/'cat_textures.h') for b in (a.source_baseline,a.source_current)]
 assert set(o)==set(n) and len(n)==24 and [k for k in o if o[k]!=n[k]]==['cat_water_tex']
-old=(a.source_baseline/'cat_pond.h').read_text();new=(root/'src/cat_pond.h').read_text()
+old=(a.source_baseline/'cat_pond.h').read_text();new=(a.source_current/'cat_pond.h').read_text()
 m='#include "pond_water_mesh.h"'
 op,nprefix=old[:old.index(m)+len(m)],new[:new.index(m)+len(m)]
 assert nprefix==op.replace('static void pond_init_lilies(void);','static void pond_init_lilies(void);\nstatic void pond_init_shore(void);').replace('static void pond_load(void){pond_init_lilies();','static void pond_load(void){pond_init_lilies();pond_init_shore();')

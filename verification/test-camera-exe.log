@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1538048 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:10:25
-End 00:12:25 (sector 925)
+Loaded CD Image: <local workspace> (1540096 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:26
+End 00:12:26 (sector 926)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
@@ -76,7 +76,7 @@ pond second x-4972 z5954 y-18 landings 2
 pond cluster x-5214 z5954 y-18
 pond cap x-5423 z5954 y-108 landings 3
 PASS C pond edge contact, two lily pads, and raised blue platform
-PASS C pond 600 VBlanks, updates 300 max polygons 862 overflow 0
+PASS C pond 600 VBlanks, updates 300 max polygons 886 overflow 0
 PASS C reset clears extension gems, nest script and witch pages
 PASS C trunk collision and camera turn x-561 z850
 PASS C return to title then A restores terrain atlas
@@ -98,4 +98,4 @@ PASS near-trunk ground intersects near plane and oversized screen geometry is cl
 PASS near-trunk zoom preserves clear ray and position
 CAM departing pos=535,0,611 yaw=32 angle=32 blocked=0
 PASS departing trunk restores requested camera and normal rightward movement
-Lightrec RAM usage: IR 296 KiB, CODE 1389 KiB, MIPS 272 KiB, TOTAL 4663 KiB, avg. IPI 5.097111
+Lightrec RAM usage: IR 300 KiB, CODE 1411 KiB, MIPS 276 KiB, TOTAL 4693 KiB, avg. IPI 5.103818

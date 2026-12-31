@@ -9,7 +9,8 @@ static unsigned pond_lily_landings,pond_water_contacts,pond_seen,pond_wet;
 static void pond_reset(void){pond_lily_landings=pond_water_contacts=pond_seen=pond_wet=0;}
 static void pond_init_lilies(void);
 static void pond_init_shore(void);
-static void pond_load(void){pond_init_lilies();pond_init_shore();RECT r={640,224,64,32},s={704,224,64,32};DrawSync(0);LoadImage(&r,(const uint32_t*)cat_water_tex);DrawSync(0);LoadImage(&s,(const uint32_t*)cat_lily_tex);DrawSync(0);}
+static void pond_init_cap(void);
+static void pond_load(void){pond_init_lilies();pond_init_shore();pond_init_cap();RECT r={640,224,64,32},s={704,224,64,32};DrawSync(0);LoadImage(&r,(const uint32_t*)cat_water_tex);DrawSync(0);LoadImage(&s,(const uint32_t*)cat_lily_tex);DrawSync(0);}
 static int pond_inside(int x,int z){
  // fixed-point elliptical membership with 32-bit intermediates.
  int a=(x-POND_X)*256/POND_RX,b=(z-POND_Z)*256/POND_RZ;
@@ -161,6 +162,82 @@ static void pond_init_lilies(void){
  }
  pond_leaf_ready=1;
 }
+/* Raised blue mushroom, independently sculpted from C426/438/440/444/446.
+ * The visual cap is elongated with a lowered rim and cyan tapered stalk.
+ * Existing support centre/radius/height in pond_floor remain unchanged. */
+typedef struct{Pos center,rim[16],side[16],lower[16],under,stem[3][8];} PondCap;
+static PondCap pond_cap;
+static int pond_cap_ready;
+static const signed char cap_radius_offset[16]={2,6,3,-2,-4,2,6,4,-3,-5,1,7,3,-3,-2,4};
+static const signed char cap_y_offset[16]={0,1,2,3,2,1,0,1,2,3,2,0,1,2,1,0};
+static void pond_init_cap(void){
+ if(pond_cap_ready)return;
+ int x=-5410,z=5940;
+ pond_cap.center=(Pos){x,-108,z};pond_cap.under=(Pos){x,-84,z};
+ for(int k=0;k<16;k++){
+  int a=k*256+96,rx=157+cap_radius_offset[k],rz=143+cap_radius_offset[(k+5)%16];
+  int dx=mul(rx,icos(a)),dz=mul(rz,isin(a)),y=-106+cap_y_offset[k];
+  pond_cap.rim[k]=(Pos){x+dx,y,z+dz};
+  pond_cap.side[k]=(Pos){x+dx,-93+cap_y_offset[k],z+dz};
+  pond_cap.lower[k]=(Pos){x+dx*3/4,-86+cap_y_offset[k]/2,z+dz*3/4};
+ }
+ const int radius[3]={12,9,22},height[3]={-18,-53,-85},offset[3]={8,3,0};
+ for(int r=0;r<3;r++)for(int k=0;k<8;k++){
+  int a=k*512;pond_cap.stem[r][k]=(Pos){x+offset[r]+mul(radius[r],icos(a)),height[r],z+mul(radius[r],isin(a))};
+ }
+ pond_cap_ready=1;
+}
+static unsigned cap_mix(unsigned a,unsigned b,int t){
+ unsigned r=(((a>>16)&255)*(256-t)+((b>>16)&255)*t)>>8;
+ unsigned g=(((a>>8)&255)*(256-t)+((b>>8)&255)*t)>>8;
+ unsigned blue=((a&255)*(256-t)+(b&255)*t)>>8;
+ return (r<<16)|(g<<8)|blue;
+}
+static int pond_cap_bias;
+static void pond_cap_tri(Pos a,Pos b,Pos c,unsigned ca,unsigned cb,unsigned cc){
+ // Match the native object ordering/near plane; no water ground bias.
+ if(depth(a)<104||depth(b)<104||depth(c)<104){tri(a,b,c,cap_mix(cap_mix(ca,cb,128),cc,85));return;}
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ if(next+sizeof(POLY_G3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_G3*p=(POLY_G3*)next;setPolyG3(p);
+ setRGB0(p,ca>>16,(ca>>8)&255,ca&255);setRGB1(p,cb>>16,(cb>>8)&255,cb&255);setRGB2(p,cc>>16,(cc>>8)&255,cc&255);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);
+ addPrim(db[active].ot+clamp(z+pond_cap_bias,1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
+}
+static void pond_cap_quad(Pos a,Pos b,Pos c,Pos d,unsigned ca,unsigned cb,unsigned cc,unsigned cd){
+ pond_cap_tri(a,b,c,ca,cb,cc);pond_cap_tri(b,d,c,cb,cd,cc);
+}
+static void pond_cap_draw(void){
+ if(!coarse_visible(-5410,5940,170))return;
+ const PondCap*p=&pond_cap;
+ int dx=camera_eye.x+5410,dz=camera_eye.z-5940;
+ // Dark indigo rim and violet centre, cool lower bevel.
+ // C438/440/444 show deep indigo from the approach; C446 is a close
+ // saturated violet top. A continuous view-scale color interpolation is
+ // a provisional visual calibration, not an inferred gameplay light trigger.
+ int shade=clamp(950-depth(p->center),0,320)*256/320;
+ unsigned top=cap_mix(0x10005a,0x6003ed,shade),edge=cap_mix(0x02002c,0x20009c,shade);
+ unsigned side=0x08004d,lower=camera_eye.y>p->under.y?0x034e9e:0x09184f,under=0x0b9ed2;
+ for(int k=0;k<16;k++){
+  int j=(k+1)%16;
+  unsigned ca=edge+(k%4==0?8:0),cb=edge+(j%4==0?8:0);
+  pond_cap_bias=0;pond_cap_tri(p->center,p->rim[k],p->rim[j],top,ca,cb);
+  int nx=p->rim[k].x+p->rim[j].x+10820,nz=p->rim[k].z+p->rim[j].z-11880;
+  if(nx*dx+nz*dz>0){
+   // The elevated top occludes its own curved side. Bias only the
+   // local side faces back by three OT buckets to avoid triangular bleed.
+   pond_cap_bias=3;pond_cap_quad(p->rim[k],p->rim[j],p->side[k],p->side[j],ca,cb,side,side);
+   pond_cap_quad(p->side[k],p->side[j],p->lower[k],p->lower[j],side,side,lower,lower);
+  }
+  pond_cap_bias=3;if(camera_eye.y>p->under.y)pond_cap_tri(p->under,p->lower[j],p->lower[k],under,lower,lower);
+ }
+ pond_cap_bias=0;
+ const unsigned stemcol[3]={0x115e84,0x24b1d5,0x0e83bd};
+ for(int k=0;k<8;k++){
+  int j=(k+1)%8,nx=p->stem[1][k].x+p->stem[1][j].x+10814,nz=p->stem[1][k].z+p->stem[1][j].z-11880;
+  if(nx*dx+nz*dz>0)for(int r=0;r<2;r++)pond_cap_quad(p->stem[r][k],p->stem[r][j],p->stem[r+1][k],p->stem[r+1][j],stemcol[r],stemcol[r],stemcol[r+1],stemcol[r+1]);
+ }
+}
 static void pond_lily_draw(void){
  if(player.x>-3300)return;
  uint16_t old=tpage;tpage=getTPage(2,0,704,0);
@@ -180,16 +257,7 @@ static void pond_lily_draw(void){
   }
  }
  tpage=old;
- if(witch_mushrooms){
-  int x=-5410,z=5940,h=-108,r=139;
-  Pos c={x,h,z};
-  for(int i=0;i<10;i++){int a=i*4096/10,b=(i+1)*4096/10;
-   Pos p={x+mul(r,icos(a)),h+6,z+mul(r,isin(a))},q={x+mul(r,icos(b)),h+6,z+mul(r,isin(b))};
-   tri(c,p,q,(i&1)?0x21137e:0x25158c);
-   quad(p,q,(Pos){p.x,p.y+18,p.z},(Pos){q.x,q.y+18,q.z},0x16104f);
-  }
-  box(x,-17,z,13,91,13,0x236b89);
- }
+ if(witch_mushrooms)pond_cap_draw();
 }
 static void pond_green_shape(void){
  if(player.x>-3800)return;

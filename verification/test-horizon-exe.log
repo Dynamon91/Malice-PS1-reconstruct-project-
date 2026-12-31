@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1538048 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:10:25
-End 00:12:25 (sector 925)
+Loaded CD Image: <local workspace> (1540096 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:26
+End 00:12:26 (sector 926)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
@@ -76,7 +76,7 @@ pond second x-4972 z5954 y-18 landings 2
 pond cluster x-5214 z5954 y-18
 pond cap x-5423 z5954 y-108 landings 3
 PASS C pond edge contact, two lily pads, and raised blue platform
-PASS C pond 600 VBlanks, updates 300 max polygons 862 overflow 0
+PASS C pond 600 VBlanks, updates 300 max polygons 886 overflow 0
 PASS C reset clears extension gems, nest script and witch pages
 PASS C trunk collision and camera turn x-561 z850
 PASS C return to title then A restores terrain atlas
@@ -119,4 +119,4 @@ FERNS orbit union=1f max=142 far=0
 HAZE orbit 79 shore views, 49 open views, max 3 forms, max polygons 505
 PASS C horizon 128 orbit increments, 1 full wraps, 2 page crossings, 54 split-page views; position/gems/collision preserved
 PASS C horizon settles at original yaw 512, offset 8, pages 1 after wrap
-Lightrec RAM usage: IR 318 KiB, CODE 1531 KiB, MIPS 301 KiB, TOTAL 4857 KiB, avg. IPI 5.082268
+Lightrec RAM usage: IR 322 KiB, CODE 1553 KiB, MIPS 305 KiB, TOTAL 4886 KiB, avg. IPI 5.088110

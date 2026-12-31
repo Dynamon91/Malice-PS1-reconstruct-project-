@@ -63,6 +63,8 @@ int main(int argc,char**argv){
  #define FONT_SHOT(tag) do{if(argc>4&&!strcmp(argv[4],"witchfont")){char file[96];snprintf(file,sizeof file,"build/wfont-%s.ppm",tag);shot(file);printf("WFONT %s frame %u root %d %d %d page %u demo %u mask %x overflow %u\n",tag,t->frames,t->x,t->y,t->z,t->witchpage,t->witchdemo,t->catmask,t->overflow);}}while(0)
  #define FONT_PAGE() do{char tag[16];snprintf(tag,sizeof tag,"page-%02u",t->witchpage);FONT_SHOT(tag);}while(0)
  #define POND_SHOT(tag) do{if(argc>4&&!strcmp(argv[4],"pondmodel")){char file[96];snprintf(file,sizeof file,"build/pondmodel-%s.ppm",tag);shot(file);printf("PONDMODEL %s frame %u root %d %d %d yaw %d heading %d zoom %u wet %u contacts %u landings %u mask %x overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->pondwet,t->watercontacts,t->lilylandings,t->catmask,t->overflow,t->polys);}}while(0)
+ #define CAP_SHOT(tag) do{if(argc>4&&!strcmp(argv[4],"pondcap")){char file[96];snprintf(file,sizeof file,"build/pondcap-%s.ppm",tag);shot(file);printf("PONDCAP %s frame %u root %d %d %d yaw %d heading %d zoom %u wet %u contacts %u landings %u mask %x overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->pondwet,t->watercontacts,t->lilylandings,t->catmask,t->overflow,t->polys);}}while(0)
+
 
 
 
@@ -574,10 +576,42 @@ int main(int argc,char**argv){
  printf("pond cluster x%d z%d y%d\n",t->x,t->z,t->y);
  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(19);keys=0;TICKS(25);
  printf("pond cap x%d z%d y%d landings %u\n",t->x,t->z,t->y,t->lilylandings);
- assert(t->y==-108&&t->lilylandings>=3);shot("build/pond-cap.ppm");POND_SHOT("cap");
+ assert(t->y==-108&&t->lilylandings>=3);shot("build/pond-cap.ppm");POND_SHOT("cap");CAP_SHOT("landing");
  printf("PASS C pond edge contact, two lily pads, and raised blue platform\n");
  f0=t->frames;maxpoly=t->polys;for(int i=0;i<600;i++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
  assert(t->frames>=f0+100&&t->overflow==0);printf("PASS C pond 600 VBlanks, updates %u max polygons %u overflow %u\n",t->frames-f0,maxpoly,t->overflow);
+ if(argc>4&&!strcmp(argv[4],"pondcap")){
+  int px=t->x,py=t->y,pz=t->z,yaw=t->yaw;
+  for(int j=0;j<8;j++){
+   char tag[32];snprintf(tag,sizeof tag,"orbit-%d",j);CAP_SHOT(tag);
+   assert(t->x==px&&t->y==py&&t->z==pz&&t->yaw==((yaw+512*j)&4095)&&!t->overflow);
+   if(j==1||j==5){
+    keys=1u<<RETRO_DEVICE_ID_JOYPAD_SELECT;TICKS(2);keys=0;TICKS(4);assert(t->zoom);
+    snprintf(tag,sizeof tag,"zoom-%d",j);CAP_SHOT(tag);
+    keys=1u<<RETRO_DEVICE_ID_JOYPAD_SELECT;TICKS(2);keys=0;TICKS(4);assert(!t->zoom);
+   }
+   keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(4);
+  }
+  assert(t->x==px&&t->y==py&&t->z==pz&&t->yaw==yaw&&!t->overflow);CAP_SHOT("return");
+  if(argc>5){
+   // Native fixed-point cap mesh layout. Read actual guest RAM.
+   unsigned at=strtoul(argv[5],0,16)&0x1fffff;uint8_t*ram=retro_get_memory_data(RETRO_MEMORY_SYSTEM_RAM);
+   assert(ram&&at+888<=retro_get_memory_size(RETRO_MEMORY_SYSTEM_RAM));
+   int32_t c[3],rim[16][3],side[16][3],lower[16][3],under[3],stem[3][8][3];
+   memcpy(c,ram+at,12);memcpy(rim,ram+at+12,192);memcpy(side,ram+at+204,192);memcpy(lower,ram+at+396,192);memcpy(under,ram+at+588,12);memcpy(stem,ram+at+600,288);
+   assert(c[0]==-5410&&c[1]==-108&&c[2]==5940&&under[1]>c[1]);
+   for(int k=0;k<16;k++){
+    int j=(k+1)%16,ax=rim[k][0]-c[0],az=rim[k][2]-c[2],bx=rim[j][0]-c[0],bz=rim[j][2]-c[2];
+    int64_t cross=(int64_t)ax*bz-(int64_t)az*bx,dx=bx-ax,dz=bz-az,R=120;
+    assert(cross>0&&cross*cross>=R*R*(dx*dx+dz*dz));
+    assert(rim[k][1]<=-102&&rim[k][1]>=-108&&side[k][1]>rim[k][1]&&lower[k][1]>side[k][1]);
+    printf("CAPRIM %d %d %d %d %d %d %d %d %d %d\n",k,rim[k][0],rim[k][1],rim[k][2],side[k][0],side[k][1],side[k][2],lower[k][0],lower[k][1],lower[k][2]);
+   }
+   for(int r=0;r<3;r++)for(int k=0;k<8;k++)printf("CAPSTEM %d %d %d %d %d\n",r,k,stem[r][k][0],stem[r][k][1],stem[r][k][2]);
+   printf("PASS native cached blue cap: all 16 top edges enclose unchanged 120-unit support, 48 cap rim and 24 stem vertices\n");
+  }
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
  if(argc>4&&!strcmp(argv[4],"pondmodel")){retro_unload_game();retro_deinit();dlclose(h);return 0;}
 
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);assert(!t->catmask&&!t->nesttick&&!t->nestseen&&!t->nestreturns&&!t->witchpage&&!t->witchseen&&!t->witchdone&&!t->witchdemo&&!t->mushrooms&&!t->mushroomlandings&&!t->witchrepeat&&!t->catstartles&&!t->catswipes&&!t->pondseen&&!t->pondwet&&!t->watercontacts&&!t->lilylandings);

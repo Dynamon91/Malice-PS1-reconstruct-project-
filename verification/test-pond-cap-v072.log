@@ -1,0 +1,18 @@
+PASS only local visual cap code changes; exact all native texture arrays, water/shore/lily geometry, cap support, collisions and wet rules
+PASS matched intermediate cap candidate: local dark-overlap mask 569->50 after cap-side-only ordering correction
+PASS exe: pondmodel 16 matched controller views, 44624 changed native pixels within combined blue/cyan cap masks; other pixels exact
+PASS exe: actual native cache 16 top edges (minimum support clearance 15.60), 48 rim points and 24 stem points
+PASS exe: pondcap 12 matched controller views, 35717 changed native pixels within combined blue/cyan cap masks; other pixels exact
+PASS exe: selected dark cap palette distance 526->42; selected bright close top palette distance 518->144 (local source measures)
+PASS exe: held-out short jump exact; 533 distant-cap pixels differ, all other pixels exact
+PASS exe: all 164 earlier native gameplay, conversations, idle, lateral, camera/flight views pixel-identical
+PASS exe: all 14 native menu/return views exact
+PASS exe: 240 controls, all benchmark update thresholds unchanged, zero overflows
+PASS cue: pondmodel 16 matched controller views, 44624 changed native pixels within combined blue/cyan cap masks; other pixels exact
+PASS cue: actual native cache 16 top edges (minimum support clearance 15.60), 48 rim points and 24 stem points
+PASS cue: pondcap 12 matched controller views, 35717 changed native pixels within combined blue/cyan cap masks; other pixels exact
+PASS cue: selected dark cap palette distance 526->42; selected bright close top palette distance 518->144 (local source measures)
+PASS cue: held-out short jump exact; 533 distant-cap pixels differ, all other pixels exact
+PASS cue: all 164 earlier native gameplay, conversations, idle, lateral, camera/flight views pixel-identical
+PASS cue: all 14 native menu/return views exact
+PASS cue: 240 controls, all benchmark update thresholds unchanged, zero overflows
