@@ -612,6 +612,38 @@ int main(int argc,char**argv){
   }
   retro_unload_game();retro_deinit();dlclose(h);return 0;
  }
+ if(argc>4&&!strcmp(argv[4],"pondgems")){
+  unsigned mask=t->catmask,pickups=t->catpickups;
+  assert(mask==0x1ffe6&&pickups==14&&t->yaw==3072&&t->y==-108&&t->lilylandings==3);
+  shot("build/pondgems-start.ppm");printf("PONDGEMS start frame %u root %d %d %d mask %x pickups %u water %u contacts %u landings %u\n",t->frames,t->x,t->y,t->z,t->catmask,t->catpickups,t->pondwet,t->watercontacts,t->lilylandings);
+  // All movement is normal D-pad from the cap, not RAM injection.
+  int zs[3]={6100,6350,6650},xs[3]={-5780,-6200,-6500};
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(13);keys=0;TICKS(2);
+  assert(t->y<-108&&t->catmask==mask);shot("build/pondgems-leap.ppm");
+  printf("PONDGEMS leap frame %u root %d %d %d mask %x pickups %u water %u contacts %u landings %u\n",t->frames,t->x,t->y,t->z,t->catmask,t->catpickups,t->pondwet,t->watercontacts,t->lilylandings);
+  for(unsigned j=0;j<3;j++){
+   unsigned target=1u<<(17+j);int bound=600;keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;
+   while(t->z<zs[j]-5&&bound--)retro_run();
+   keys=0;TICKS(2);assert(bound>0&&!(t->catmask&target)&&t->x>xs[j]-100);
+   char file[96];snprintf(file,sizeof file,"build/pondgems-before-%u.ppm",j);shot(file);
+   keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;bound=600;
+   while(!(t->catmask&target)&&t->x>xs[j]-100&&bound--)retro_run();
+   keys=0;TICKS(2);assert(bound>0&&t->catmask==(mask|((target<<1)-0x20000))&&t->catpickups==pickups+j+1&&!t->overflow);
+   printf("PONDGEMS pickup %u frame %u root %d %d %d mask %x pickups %u water %u contacts %u landings %u\n",j,t->frames,t->x,t->y,t->z,t->catmask,t->catpickups,t->pondwet,t->watercontacts,t->lilylandings);
+   snprintf(file,sizeof file,"build/pondgems-pickup-%u.ppm",j);shot(file);
+   TICKS(20);assert(t->catpickups==pickups+j+1);
+  }
+  assert((t->catmask&0xe0000)==0xe0000&&t->catpickups==pickups+3&&t->pondwet);
+  // Pass back through the completed pickup corridor and back to the last site.
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(45);keys=0;TICKS(2);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);
+  assert(t->catmask==(mask|0xe0000)&&t->catpickups==pickups+3&&!t->overflow);
+  shot("build/pondgems-return.ppm");printf("PONDGEMS revisit frame %u root %d %d %d mask %x pickups %u water %u contacts %u landings %u\n",t->frames,t->x,t->y,t->z,t->catmask,t->catpickups,t->pondwet,t->watercontacts,t->lilylandings);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);
+  assert(!t->catmask&&!t->catpickups&&!t->pondseen&&!t->pondwet&&!t->watercontacts&&!t->lilylandings&&t->z==-173);
+  shot("build/pondgems-reset.ppm");printf("PASS C three late pond crystal contacts, no duplicate on revisit, reset all 20 sites\n");
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
  if(argc>4&&!strcmp(argv[4],"pondmodel")){retro_unload_game();retro_deinit();dlclose(h);return 0;}
 
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_START;TICKS(2);keys=0;TICKS(3);assert(!t->catmask&&!t->nesttick&&!t->nestseen&&!t->nestreturns&&!t->witchpage&&!t->witchseen&&!t->witchdone&&!t->witchdemo&&!t->mushrooms&&!t->mushroomlandings&&!t->witchrepeat&&!t->catstartles&&!t->catswipes&&!t->pondseen&&!t->pondwet&&!t->watercontacts&&!t->lilylandings);

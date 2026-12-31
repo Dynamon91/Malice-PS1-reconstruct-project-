@@ -8,14 +8,15 @@ p.add_argument('baseline',type=Path);p.add_argument('old_cap',type=Path)
 p.add_argument('--capture-root',type=Path,default=Path('build'))
 p.add_argument('--source-baseline',type=Path,default=Path('release/v071/verify/src'))
 p.add_argument('--source-frames',type=Path)
+p.add_argument('--source-current',type=Path,default=Path('src'))
 p.add_argument('--order-candidates',nargs=2,type=Path)
 a=p.parse_args()
 root=Path(__file__).resolve().parents[1]
 def rgb(p):return np.array(Image.open(p).convert('RGB')).astype(np.int32)
 def files(d):return {x.name:hashlib.sha256(x.read_bytes()).hexdigest() for x in d.iterdir() if x.is_file()}
-before,after=files(a.source_baseline),files(root/'src')
+before,after=files(a.source_baseline),files(a.source_current)
 assert set(before)==set(after) and {k for k in before if before[k]!=after[k]}=={'cat_pond.h'}
-old=(a.source_baseline/'cat_pond.h').read_text();new=(root/'src/cat_pond.h').read_text()
+old=(a.source_baseline/'cat_pond.h').read_text();new=(a.source_current/'cat_pond.h').read_text()
 m='static void pond_lily_draw(void)'
 assert old[:old.index(m)].replace('static void pond_init_shore(void);','static void pond_init_shore(void);\nstatic void pond_init_cap(void);').replace('pond_init_lilies();pond_init_shore();RECT','pond_init_lilies();pond_init_shore();pond_init_cap();RECT')==new[:new.index('/* Raised blue mushroom')]
 assert old[old.index(m):old.index(' if(witch_mushrooms){\n  int x=-5410',old.index(m))]==new[new.index(m):new.index(' if(witch_mushrooms)pond_cap_draw();',new.index(m))]

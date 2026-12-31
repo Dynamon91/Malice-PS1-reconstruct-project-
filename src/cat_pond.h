@@ -211,6 +211,11 @@ static void pond_cap_draw(void){
  if(!coarse_visible(-5410,5940,170))return;
  const PondCap*p=&pond_cap;
  int dx=camera_eye.x+5410,dz=camera_eye.z-5940;
+ // An elevated, spatially separated aerial view exposed the underlying
+ // leaf in the cap centre. Keep the established normal/standing cap
+ // ordering; use a local nearer bucket only in the separated aerial view.
+ int px=player.x+5410,pz=player.z-5940;
+ int top_bias=(!grounded&&player.y<-108&&px*px+pz*pz>200*200)?-7:0;
  // Dark indigo rim and violet centre, cool lower bevel.
  // C438/440/444 show deep indigo from the approach; C446 is a close
  // saturated violet top. A continuous view-scale color interpolation is
@@ -221,7 +226,7 @@ static void pond_cap_draw(void){
  for(int k=0;k<16;k++){
   int j=(k+1)%16;
   unsigned ca=edge+(k%4==0?8:0),cb=edge+(j%4==0?8:0);
-  pond_cap_bias=0;pond_cap_tri(p->center,p->rim[k],p->rim[j],top,ca,cb);
+  pond_cap_bias=top_bias;pond_cap_tri(p->center,p->rim[k],p->rim[j],top,ca,cb);
   int nx=p->rim[k].x+p->rim[j].x+10820,nz=p->rim[k].z+p->rim[j].z-11880;
   if(nx*dx+nz*dz>0){
    // The elevated top occludes its own curved side. Bias only the

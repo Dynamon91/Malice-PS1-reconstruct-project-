@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.72
+# Malice PS1 — native reconstruction study v0.73
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/2 raised blue mushroom cap
+## Milestone: C 6/1/2 late pond crystal contacts
+
+Three provisional locally positioned yellow crystals based on the simultaneous visible objects in C445.5–448. Existing 17 sites and pickup/reset logic remain; optimized visible-face rendering retains the pond benchmark. Real diagonal cap leap, airborne/wet pickups and non-duplicate revisit verified, including a reproduced aerial cap/leaf bleed correction. Exact original positions, pickup order and black interval remain unknown. See docs/pond-gems-c-v073.md.
+
+## Previous work: C 6/1/2 raised blue mushroom cap
 
 Rounded sixteen-point indigo/violet cap, curved dark bevel, three-ring cyan stalk and cached native geometry. All sixteen actual fixed-point top edges cover the unchanged 120-unit support disc. A reproduced side-over-top drawing artifact is corrected with local ordering; sampled dark approach and bright close-top source colors move closer. Twenty-eight matched native pond/cap views plus the held-out short jump, all controls and previous scenes verify. See docs/pond-cap-c-v072.md.
 

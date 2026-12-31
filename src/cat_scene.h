@@ -13,7 +13,11 @@ static uint16_t catpage,catground2page,catnestpage,catbarkpage;
 enum {CAT_NEST_LENGTH=510};
 static unsigned cat_gems,cat_pickups,cat_flips;
 static int cat_burst,cat_last_gem,cat_cs,cat_sn,cat_cp,cat_sp;
-static const short cat_crystals[17][2]={{-542,889},{-101,1099},{31,1576},{352,1048},{836,889},{40,2700},{370,3540},{150,4100},{260,4800},{130,5260},{0,5750},{-1740,5950},{-2230,5950},{-3090,5950},{-3500,5950},{-3900,5950},{-4250,5950}};
+enum {CAT_EARLY_CRYSTALS=17,CAT_CRYSTAL_COUNT=20};
+static const short cat_crystals[CAT_CRYSTAL_COUNT][2]={{-542,889},{-101,1099},{31,1576},{352,1048},{836,889},{40,2700},{370,3540},{150,4100},{260,4800},{130,5260},{0,5750},{-1740,5950},{-2230,5950},{-3090,5950},{-3500,5950},{-3900,5950},{-4250,5950},
+ /* C445.5–450.5: three simultaneously visible floating yellow shapes.
+  * Local estimated sites, not recovered coordinates or pickup script. */
+ {-5780,6100},{-6200,6350},{-6500,6650}};
 static const Trunk cat_trunks[]={{-700,848,96,1420},{1161,1361,220,1480},{-1060,380,195,1470},{1270,-20,230,1570},{-900,1570,135,1450},{-320,2050,180,1560},{500,2140,190,1520},{1330,2020,140,1510},{-1390,1700,170,1490},{-1060,2720,160,1560},{810,2760,135,1500},{-750,3470,210,1650},{1000,3750,200,1650},{-190,4170,180,1580},{740,4430,195,1600}};
 enum {CAT_NTRUNKS=sizeof cat_trunks/sizeof cat_trunks[0]};
 static Pos cat_trunk_mesh[CAT_NTRUNKS][5][8];
@@ -81,7 +85,7 @@ static int cat_solid(int x,int z){
 static void cat_collect(void){
  if(cat_burst>0)cat_burst--;
  int hx=player.x+mul(70,isin(alice_heading)),hz=player.z+mul(70,icos(alice_heading));
- for(int i=0;i<17;i++){if(cat_gems&(1u<<i))continue;
+ for(int i=0;i<CAT_CRYSTAL_COUNT;i++){if(cat_gems&(1u<<i))continue;
   int dx=hx-cat_crystals[i][0],dz=hz-cat_crystals[i][1];
   if(dx*dx+dz*dz<145*145&&player.y>-260){
    cat_gems|=1u<<i;cat_pickups++;cat_burst=18;cat_last_gem=i;
@@ -359,6 +363,27 @@ static void cat_crystal_draw(int x,int z,int idx){
   a[n]=(Pos){x+mul(34,cs),y-23,z+mul(34,sn)};b[n]=(Pos){x+mul(32,cs),y+22,z+mul(32,sn)};}
  for(int n=0;n<6;n++){int k=(n+1)%6;unsigned col=(n&1)?0xf1bd04:0xffe144;tri(top,a[n],a[k],col);quad(a[n],a[k],b[n],b[k],col);tri(bot,b[n],b[k],(n&1)?0xbf8e02:0xeac029);}
 }
+/* Late floating crystals use the same local six-sided profile but submit
+ * only the convex viewer-facing facets. One phase sin/cos replaces six
+ * repeated pairs; this keeps the existing native pond update budget. */
+static void pond_crystal_draw(int x,int z,int idx){
+ int y=-75+mul(12,isin(g_trace.frames*95+idx*500));
+ int phase=(g_trace.frames*36+idx*381)&4095,cs=icos(phase),sn=isin(phase);
+ static const short basecs[6]={4096,2048,-2048,-4096,-2048,2048},basesn[6]={0,3547,3547,0,-3547,-3547};
+ Pos a[6],b[6],top={x,y-52,z},bot={x,y+45,z};
+ int dx=camera_eye.x-x,dz=camera_eye.z-z;
+ for(int n=0;n<6;n++){
+  int cx=mul(cs,basecs[n])-mul(sn,basesn[n]),sz=mul(sn,basecs[n])+mul(cs,basesn[n]);
+  a[n]=(Pos){x+mul(34,cx),y-23,z+mul(34,sz)};b[n]=(Pos){x+mul(32,cx),y+22,z+mul(32,sz)};
+ }
+ for(int n=0;n<6;n++){
+  int k=(n+1)%6;unsigned col=(n&1)?0xf1bd04:0xffe144;
+  int nx=a[n].x+a[k].x-2*x,nz=a[n].z+a[k].z-2*z;
+  if(camera_eye.y<y)tri(top,a[n],a[k],col);
+  if(nx*dx+nz*dz>0)quad(a[n],a[k],b[n],b[k],col);
+  if(camera_eye.y>=y)tri(bot,b[n],b[k],(n&1)?0xbf8e02:0xeac029);
+ }
+}
 static void cat_star(Pos center,int size,unsigned c){
  // camera-facing star in world coordinates
  Pos p[8];for(int i=0;i<8;i++){int r=(i&1)?size/3:size,a=i*512;
@@ -434,5 +459,12 @@ static void cat_render(void){
  cat_ground_draw();cat_grass();witch_ground();witch_mushroom_draw();if(witch_demo_tick>=240){forest_hud();witch_dialog_draw();return;}witch_architecture();pond_render();
  if(!witch_main_dialog())for(int i=0;i<(player.z>1300?CAT_NTRUNKS:9);i++)cat_wood(i);
  for(int i=0;i<(player.x<-900?17:player.z>3000?11:player.z>1300?7:5);i++)if(!(cat_gems&(1u<<i))&&abs_i(cat_crystals[i][1]-player.z)<1900&&abs_i(cat_crystals[i][0]-player.x)<1900)cat_crystal_draw(cat_crystals[i][0],cat_crystals[i][1],i);
+ // Three recorded distant pond crystals, using the existing native model
+ // and pickup/burst rules. Keep the existing 17 render paths untouched.
+ if(player.x<-3300)for(int i=CAT_EARLY_CRYSTALS;i<CAT_CRYSTAL_COUNT;i++){
+  int x=cat_crystals[i][0],z=cat_crystals[i][1];
+  if(!(cat_gems&(1u<<i))&&abs_i(x-player.x)<1900&&abs_i(z-player.z)<1900&&coarse_visible(x,z,96))pond_crystal_draw(x,z,i);
+ }
+
  if(grounded&&player.y<0){for(int i=0;i<8;i++){int a=i*512,b=(i+1)*512;tri((Pos){player.x,player.y-2,player.z},(Pos){player.x+mul(37,icos(a)),player.y-2,player.z+mul(25,isin(a))},(Pos){player.x+mul(37,icos(b)),player.y-2,player.z+mul(25,isin(b))},0x100b23);}}else forest_shadow();cat_draw();cat_particles();forest_hud();witch_dialog_draw();
 }

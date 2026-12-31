@@ -1,0 +1,18 @@
+PASS all prior 17 sites, physical pickup threshold, crystal/spark draw, all terrain/water/pad/cap support and textures unchanged; three estimated late sites only, isolated aerial ordering correction
+PASS six source frames 445.5–448 show three persistent large yellow components (not proof of exact pickup order/world transform)
+PASS exe: pondmodel 16 matched established views and controls, 1211 changed pixels confined to added yellow crystals; old actor/terrain/geometry exact otherwise
+PASS exe: pondcap 12 matched established views and controls, 3543 changed pixels confined to added yellow crystals; old actor/terrain/geometry exact otherwise
+PASS exe: pondedge 1 matched established views and controls, 0 changed pixels confined to added yellow crystals; old actor/terrain/geometry exact otherwise
+PASS exe: three visible gems then actual diagonal leap, one airborne and two wet pickups, exact increment +3 (14->17), revisit no duplicate, reset; all 10 new native captures identical across formats
+PASS exe: reproduced airborne cap green bleed 76->0 selected pixels; prior aerial actor foreground untouched; standing cap geometry/pose exact
+PASS exe: all 164 earlier native gameplay, conversations, idle, lateral, camera/flight views pixel-identical
+PASS exe: all 14 native menu/return views exact
+PASS exe: 240 controls, all benchmark update thresholds unchanged, zero overflows
+PASS cue: pondmodel 16 matched established views and controls, 1211 changed pixels confined to added yellow crystals; old actor/terrain/geometry exact otherwise
+PASS cue: pondcap 12 matched established views and controls, 3543 changed pixels confined to added yellow crystals; old actor/terrain/geometry exact otherwise
+PASS cue: pondedge 1 matched established views and controls, 0 changed pixels confined to added yellow crystals; old actor/terrain/geometry exact otherwise
+PASS cue: three visible gems then actual diagonal leap, one airborne and two wet pickups, exact increment +3 (14->17), revisit no duplicate, reset; all 10 new native captures identical across formats
+PASS cue: reproduced airborne cap green bleed 76->0 selected pixels; prior aerial actor foreground untouched; standing cap geometry/pose exact
+PASS cue: all 164 earlier native gameplay, conversations, idle, lateral, camera/flight views pixel-identical
+PASS cue: all 14 native menu/return views exact
+PASS cue: 240 controls, all benchmark update thresholds unchanged, zero overflows

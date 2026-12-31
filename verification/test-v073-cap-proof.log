@@ -1,0 +1,108 @@
+PONDCAP landing frame 9851 root -5423 -108 5954 yaw 3072 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 468
+PASS C pond 600 VBlanks, updates 300 max polygons 922 overflow 0
+PONDCAP orbit-0 frame 10151 root -5423 -108 5954 yaw 3072 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 468
+PONDCAP orbit-1 frame 10171 root -5423 -108 5954 yaw 3584 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 439
+PONDCAP zoom-1 frame 10177 root -5423 -108 5954 yaw 3584 heading 3072 zoom 1 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 375
+PONDCAP orbit-2 frame 10203 root -5423 -108 5954 yaw 0 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 421
+PONDCAP orbit-3 frame 10223 root -5423 -108 5954 yaw 512 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 418
+PONDCAP orbit-4 frame 10243 root -5423 -108 5954 yaw 1024 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 387
+PONDCAP orbit-5 frame 10263 root -5423 -108 5954 yaw 1536 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 405
+PONDCAP zoom-5 frame 10269 root -5423 -108 5954 yaw 1536 heading 3072 zoom 1 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 423
+PONDCAP orbit-6 frame 10295 root -5423 -108 5954 yaw 2048 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 423
+PONDCAP orbit-7 frame 10315 root -5423 -108 5954 yaw 2560 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 433
+PONDCAP return frame 10335 root -5423 -108 5954 yaw 3072 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 468
+CAPRIM 0 -5253 -106 5961 -5253 -93 5961 -5293 -86 5955
+CAPRIM 1 -5270 -105 6017 -5270 -92 6017 -5305 -86 5997
+CAPRIM 2 -5315 -104 6058 -5315 -91 6058 -5339 -85 6028
+CAPRIM 3 -5373 -103 6075 -5373 -90 6075 -5383 -85 6041
+CAPRIM 4 -5433 -104 6076 -5433 -91 6076 -5427 -85 6042
+CAPRIM 5 -5493 -105 6063 -5493 -92 6063 -5472 -86 6032
+CAPRIM 6 -5542 -106 6029 -5542 -93 6029 -5509 -86 6006
+CAPRIM 7 -5567 -105 5975 -5567 -92 5975 -5527 -86 5966
+CAPRIM 8 -5563 -104 5919 -5563 -91 5919 -5524 -85 5925
+CAPRIM 9 -5541 -103 5867 -5541 -90 5867 -5508 -85 5886
+CAPRIM 10 -5505 -104 5821 -5505 -91 5821 -5481 -85 5851
+CAPRIM 11 -5451 -106 5799 -5451 -93 5799 -5440 -86 5835
+CAPRIM 12 -5387 -105 5792 -5387 -92 5792 -5393 -86 5829
+CAPRIM 13 -5331 -104 5814 -5331 -91 5814 -5351 -85 5846
+CAPRIM 14 -5286 -105 5855 -5286 -92 5855 -5317 -86 5877
+CAPRIM 15 -5254 -106 5906 -5254 -93 5906 -5293 -86 5915
+CAPSTEM 0 0 -5390 -18 5940
+CAPSTEM 0 1 -5394 -18 5948
+CAPSTEM 0 2 -5402 -18 5952
+CAPSTEM 0 3 -5411 -18 5948
+CAPSTEM 0 4 -5414 -18 5940
+CAPSTEM 0 5 -5411 -18 5931
+CAPSTEM 0 6 -5402 -18 5928
+CAPSTEM 0 7 -5394 -18 5931
+CAPSTEM 1 0 -5398 -53 5940
+CAPSTEM 1 1 -5401 -53 5946
+CAPSTEM 1 2 -5407 -53 5949
+CAPSTEM 1 3 -5414 -53 5946
+CAPSTEM 1 4 -5416 -53 5940
+CAPSTEM 1 5 -5414 -53 5933
+CAPSTEM 1 6 -5407 -53 5931
+CAPSTEM 1 7 -5401 -53 5933
+CAPSTEM 2 0 -5388 -85 5940
+CAPSTEM 2 1 -5395 -85 5955
+CAPSTEM 2 2 -5410 -85 5962
+CAPSTEM 2 3 -5426 -85 5955
+CAPSTEM 2 4 -5432 -85 5940
+CAPSTEM 2 5 -5426 -85 5924
+CAPSTEM 2 6 -5410 -85 5918
+CAPSTEM 2 7 -5395 -85 5924
+PASS native cached blue cap: all 16 top edges enclose unchanged 120-unit support, 48 cap rim and 24 stem vertices
+PONDCAP landing frame 9851 root -5423 -108 5954 yaw 3072 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 468
+PASS C pond 600 VBlanks, updates 300 max polygons 922 overflow 0
+PONDCAP orbit-0 frame 10151 root -5423 -108 5954 yaw 3072 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 468
+PONDCAP orbit-1 frame 10171 root -5423 -108 5954 yaw 3584 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 439
+PONDCAP zoom-1 frame 10177 root -5423 -108 5954 yaw 3584 heading 3072 zoom 1 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 375
+PONDCAP orbit-2 frame 10203 root -5423 -108 5954 yaw 0 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 421
+PONDCAP orbit-3 frame 10223 root -5423 -108 5954 yaw 512 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 418
+PONDCAP orbit-4 frame 10243 root -5423 -108 5954 yaw 1024 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 387
+PONDCAP orbit-5 frame 10263 root -5423 -108 5954 yaw 1536 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 405
+PONDCAP zoom-5 frame 10269 root -5423 -108 5954 yaw 1536 heading 3072 zoom 1 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 423
+PONDCAP orbit-6 frame 10295 root -5423 -108 5954 yaw 2048 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 423
+PONDCAP orbit-7 frame 10315 root -5423 -108 5954 yaw 2560 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 433
+PONDCAP return frame 10335 root -5423 -108 5954 yaw 3072 heading 3072 zoom 0 wet 0 contacts 1 landings 3 mask 1ffe6 overflow 0 polys 468
+CAPRIM 0 -5253 -106 5961 -5253 -93 5961 -5293 -86 5955
+CAPRIM 1 -5270 -105 6017 -5270 -92 6017 -5305 -86 5997
+CAPRIM 2 -5315 -104 6058 -5315 -91 6058 -5339 -85 6028
+CAPRIM 3 -5373 -103 6075 -5373 -90 6075 -5383 -85 6041
+CAPRIM 4 -5433 -104 6076 -5433 -91 6076 -5427 -85 6042
+CAPRIM 5 -5493 -105 6063 -5493 -92 6063 -5472 -86 6032
+CAPRIM 6 -5542 -106 6029 -5542 -93 6029 -5509 -86 6006
+CAPRIM 7 -5567 -105 5975 -5567 -92 5975 -5527 -86 5966
+CAPRIM 8 -5563 -104 5919 -5563 -91 5919 -5524 -85 5925
+CAPRIM 9 -5541 -103 5867 -5541 -90 5867 -5508 -85 5886
+CAPRIM 10 -5505 -104 5821 -5505 -91 5821 -5481 -85 5851
+CAPRIM 11 -5451 -106 5799 -5451 -93 5799 -5440 -86 5835
+CAPRIM 12 -5387 -105 5792 -5387 -92 5792 -5393 -86 5829
+CAPRIM 13 -5331 -104 5814 -5331 -91 5814 -5351 -85 5846
+CAPRIM 14 -5286 -105 5855 -5286 -92 5855 -5317 -86 5877
+CAPRIM 15 -5254 -106 5906 -5254 -93 5906 -5293 -86 5915
+CAPSTEM 0 0 -5390 -18 5940
+CAPSTEM 0 1 -5394 -18 5948
+CAPSTEM 0 2 -5402 -18 5952
+CAPSTEM 0 3 -5411 -18 5948
+CAPSTEM 0 4 -5414 -18 5940
+CAPSTEM 0 5 -5411 -18 5931
+CAPSTEM 0 6 -5402 -18 5928
+CAPSTEM 0 7 -5394 -18 5931
+CAPSTEM 1 0 -5398 -53 5940
+CAPSTEM 1 1 -5401 -53 5946
+CAPSTEM 1 2 -5407 -53 5949
+CAPSTEM 1 3 -5414 -53 5946
+CAPSTEM 1 4 -5416 -53 5940
+CAPSTEM 1 5 -5414 -53 5933
+CAPSTEM 1 6 -5407 -53 5931
+CAPSTEM 1 7 -5401 -53 5933
+CAPSTEM 2 0 -5388 -85 5940
+CAPSTEM 2 1 -5395 -85 5955
+CAPSTEM 2 2 -5410 -85 5962
+CAPSTEM 2 3 -5426 -85 5955
+CAPSTEM 2 4 -5432 -85 5940
+CAPSTEM 2 5 -5426 -85 5924
+CAPSTEM 2 6 -5410 -85 5918
+CAPSTEM 2 7 -5395 -85 5924
+PASS native cached blue cap: all 16 top edges enclose unchanged 120-unit support, 48 cap rim and 24 stem vertices
