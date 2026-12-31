@@ -92,50 +92,83 @@ static void fire_step(unsigned keys,unsigned pressed){
 }
 static void fire_quad(Pos a,Pos b,Pos c,Pos d,int mat){f_texquad(a,b,c,d,mat*32,0,mat*32+31,63);}
 static unsigned fire_light(int x,int z,int y,int wall){
- // Yellow entrance/left opening and crimson chamber gradients, no dynamic damage inference.
- int r=clamp(230-z/5,36,224),g=clamp(190-z/6,24,185),b=clamp(95-z/14,26,100);
- int dx=x+310,dz=z-800,q=clamp(165-(dx*dx+dz*dz)/1350,0,165);
+ // Source C1165/1169: wide yellow lower sides and dark maroon central
+ // track; upper bark fades into darkness. C1181/1210 red pool is local.
+ int r=clamp(235-z/5,24,235),g=clamp(220-z/5,13,220),b=clamp(80-z/18,9,80);
+ int dx=x+310,dz=z-800,q=clamp(170-(dx*dx+dz*dz)/1350,0,170);
  r+=q;g+=q*4/5;b+=q/4;
- dx=x+150;dz=z-1450;q=clamp(170-(dx*dx+dz*dz)/1500,0,170);
- r+=q;g-=q/6;b+=q*3/4;
+ dx=x+150;dz=z-1450;q=clamp(197-(dx*dx+dz*dz)/1450,0,197);
+ r+=q;g-=q/3;b+=q/2;
  if(z>=2080){
-  int u=x+220,v=z-2850,red=clamp(170-(u*u+v*v)/1600,0,170);
-  u=x-320;v=z-3440;int gold=clamp(175-(u*u+v*v)/1150,0,175);
-  r=clamp(88+red+gold,0,255);g=clamp(68-red/3+gold,0,255);b=clamp(46+red*2/3+gold/4,0,255);
-  if(z>=3880){int a=x+300,v=z-4210,q=clamp(190-(a*a+v*v)/1250,0,190);r=clamp(75+q,0,255);g=clamp(57+q,0,255);b=clamp(34+q/4,0,255);}
-  if(x>520&&z>=FIRE_BRANCH_MIN&&z<=FIRE_BRANCH_MAX){int q=clamp((x-500)/3,0,220);r=clamp(100+q,0,255);g=clamp(86+q,0,255);b=clamp(35+q/4,0,255);}
-  if(!wall){int a=x+110,v=z-2450,d=clamp(70-(a*a+v*v)/1250,0,70);
-   a=x-210;v=z-2920;d+=clamp(62-(a*a+v*v)/1100,0,62);
-   r=clamp(r-d,18,255);g=clamp(g-d,10,255);b=clamp(b-d/2,10,255);}
-
+  int u=x+220,v=z-2850,red=clamp(190-(u*u+v*v)/1600,0,190);
+  u=x-320;v=z-3440;int gold=clamp(180-(u*u+v*v)/1150,0,180);
+  r=clamp(70+red+gold,0,255);g=clamp(48-red/4+gold,0,255);b=clamp(26+red/2+gold/4,0,255);
+  if(z>=3880){int a=x+300,v=z-4210,q=clamp(195-(a*a+v*v)/1250,0,195);r=clamp(64+q,0,255);g=clamp(43+q,0,255);b=clamp(20+q/4,0,255);}
+  if(x>520&&z>=FIRE_BRANCH_MIN&&z<=FIRE_BRANCH_MAX){int q=clamp((x-500)/3,0,220);r=clamp(95+q,0,255);g=clamp(80+q,0,255);b=clamp(25+q/4,0,255);}
  }
+ // Local broad shade on the right of first opening and between scarlet pools.
+ int a=x-250,v=z-1050,d=clamp(78-(a*a+v*v)/1500,0,78);
+ a=x+110;v=z-2450;d+=clamp(52-(a*a+v*v)/1250,0,52);
+ a=x-210;v=z-2920;d+=clamp(52-(a*a+v*v)/1100,0,52);
+ r-=d;g-=d;b-=d/2;
  if(fire_portal==1&&x>520&&z>=FIRE_BRANCH_MIN&&z<=FIRE_BRANCH_MAX)return 0xffffb0;
- if(wall){r+=16;g+=10;int a=clamp(190+y/3,32,190);r=r*a/160;g=g*a/160;b=b*a/160;}
+ if(wall){
+  int fade=clamp(164+y/3,5,164);r=r*fade/160;g=g*fade/160;b=b*fade/160;
+ }
  return (clamp(r,0,255)<<16)|(clamp(g,0,255)<<8)|clamp(b,0,255);
 }
-static void fire_gttri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2,int wall){
+static void fire_gttri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2,int wall,unsigned *ca,unsigned *cb,unsigned *cc){
  if(depth(a)<104||depth(b)<104||depth(c)<104){
   texture_tint=fire_light((a.x+b.x+c.x)/3,(a.z+b.z+c.z)/3,(a.y+b.y+c.y)/3,wall);ttri(a,b,c,u0,v0,u1,v1,u2,v2);texture_tint=0;return;}
  short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
  if(next+sizeof(POLY_GT3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
  POLY_GT3*p=(POLY_GT3*)next;setPolyGT3(p);
- unsigned ca=fire_light(a.x,a.z,a.y,wall),cb=fire_light(b.x,b.z,b.y,wall),cc=fire_light(c.x,c.z,c.y,wall);
- setRGB0(p,ca>>16,(ca>>8)&255,ca&255);setRGB1(p,cb>>16,(cb>>8)&255,cb&255);setRGB2(p,cc>>16,(cc>>8)&255,cc&255);
+ if(*ca==0xffffffffu)*ca=fire_light(a.x,a.z,a.y,wall);
+ if(*cb==0xffffffffu)*cb=fire_light(b.x,b.z,b.y,wall);
+ if(*cc==0xffffffffu)*cc=fire_light(c.x,c.z,c.y,wall);
+ unsigned aa=*ca,bb=*cb,dd=*cc;
+ setRGB0(p,aa>>16,(aa>>8)&255,aa&255);setRGB1(p,bb>>16,(bb>>8)&255,bb&255);setRGB2(p,dd>>16,(dd>>8)&255,dd&255);
  setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);setUV3(p,u0,v0,u1,v1,u2,v2);p->tpage=tpage;p->clut=0;
  addPrim(db[active].ot+clamp(z+(ground_pass?500:0),1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
 }
 static void fire_litquad(Pos a,Pos b,Pos c,Pos d,int mat,int wall){
- int u=mat*32;fire_gttri(a,b,c,u,0,u+31,0,u,63,wall);fire_gttri(b,d,c,u+31,0,u+31,63,u,63,wall);
+ int u=mat*32,ul=u,ur=u+31,v=0,vr=63;
+ if(wall){
+  int segment=(a.z==b.z?a.x:a.z+240)/140,phase=segment&3;
+  ul=u+phase*8;ur=ul+7;v=clamp(-a.y*63/730,0,63);vr=clamp(-c.y*63/730,0,63);
+ }else{
+  int phase=((a.z+240)/110)&3;v=phase*16;vr=v+15;
+  if((a.x<0)^(phase&1)){ul=u+31;ur=u;}
+ }
+ unsigned ca=0xffffffffu,cb=0xffffffffu,cc=0xffffffffu,cd=0xffffffffu;
+ fire_gttri(a,b,c,ul,v,ur,v,ul,vr,wall,&ca,&cb,&cc);fire_gttri(b,d,c,ur,v,ur,vr,ul,vr,wall,&cb,&cd,&cc);
 }
+// Local violet rounded growth, dark blue underside and purple cap.
+// For the three existing raised collision rectangles, the top includes
+// all four support corners. Scenic growths have no new collision.
 static void fire_growth(int x,int z,int h,int rx,int rz){
- Pos base[8],rim[8],top[8];for(int i=0;i<8;i++){int a=i*512,j=(i%3-1)*7;
-  base[i]=(Pos){x+mul(rx*2/3,icos(a)),0,z+mul(rz*2/3,isin(a))};
-  rim[i]=(Pos){x+mul(rx+j,icos(a)),h/2,z+mul(rz+j,isin(a))};
-  top[i]=(Pos){x+mul(rx*4/5,icos(a)),h,z+mul(rz*4/5,isin(a))};}
- for(int i=0;i<8;i++){int j=(i+1)&7;texture_shade=55+i*5;fire_quad(base[i],base[j],rim[i],rim[j],2);
-  texture_shade=108+i*7;fire_quad(rim[i],rim[j],top[i],top[j],2);
-  texture_shade=141;ttri((Pos){x,h,z},top[i],top[j],80,32,80+mul(15,icos(i*512)),32+mul(30,isin(i*512)),80+mul(15,icos(j*512)),32+mul(30,isin(j*512)));}
- texture_shade=128;
+ if(!coarse_visible(x,z,(rx>rz?rx:rz)+60))return;
+ int sx=rx*4/5,sz=rz*4/5,supported=0;
+ if(x==-190&&z==330){sx=95;sz=80;supported=1;}
+ if(x==165&&z==1650){sx=105;sz=140;supported=1;}
+ if(x==-300&&z==2500){sx=120;sz=120;supported=1;}
+ Pos base[8],rim[8],top[8];static const short irregular[]={-5,8,2,-9,4,10,-4,1};
+ for(int i=0;i<8;i++){
+  int a=i*512,j=irregular[i];base[i]=(Pos){x+mul(rx*2/3+j,icos(a)),0,z+mul(rz*2/3+j,isin(a))};
+  rim[i]=(Pos){x+mul(rx+j,icos(a)),h*2/3,z+mul(rz+j,isin(a))};
+  if(supported){
+   static const short dx[]={115,100,0,-100,-115,-100,0,100},dz[]={0,100,115,100,0,-100,-115,-100};
+   top[i]=(Pos){x+sx*dx[i]/100,h,z+sz*dz[i]/100};
+  }else top[i]=(Pos){x+mul(sx+j,icos(a)),h+(i%3-1)*4,z+mul(sz+j,isin(a))};
+ }
+ int old=cull_back;cull_back=1;
+ for(int i=0;i<8;i++){int j=(i+1)&7;
+  texture_shade=70+i*5;f_texquad(base[j],base[i],rim[j],rim[i],95,63,64,33);
+  texture_shade=108+i*5;f_texquad(rim[j],rim[i],top[j],top[i],95,32,64,0);
+  texture_shade=136;
+  ttri((Pos){x,supported?h:h-8,z},top[j],top[i],80,14,80+mul(15,icos(j*512)),14+mul(14,isin(j*512)),80+mul(15,icos(i*512)),14+mul(14,isin(i*512)));
+ }
+ cull_back=old;texture_shade=128;
 }
 static void fire_hanging(int x,int z){
  // Irregular dark hanging silhouette visible in corridor.
@@ -143,17 +176,50 @@ static void fire_hanging(int x,int z){
   if(i<7)box(xx,y,z,5,75,5,0x171811);}
 }
 static void fire_ring_draw(int x,int z,int rx,int rz){
- uint16_t old=tpage;tpage=fire_ring_page;texture_tint=0xf6a88a;texture_shade=128;
+ // Source C1228/1255/1287: wide irregular wood-ring motif, not a neon disc.
+ // Visual only; ring contact region remains the existing local estimate.
+ uint16_t old=tpage;tpage=fire_ring_page;texture_tint=0xb08e80;texture_shade=128;
+ rx+=rx<200?60:75;rz+=rz<160?50:55;
+ static const short scale[]={100,104,97,96,102,108,103,96,98,105,101,95,96,104,107,99};
  Pos ct={x,-3,z};
- for(int i=0;i<16;i++){int a=i*256,b=(i+1)*256;Pos p={x+mul(rx,icos(a)),-3,z+mul(rz,isin(a))},q={x+mul(rx,icos(b)),-3,z+mul(rz,isin(b))};ttri(ct,p,q,32,32,32+mul(31,icos(a)),32+mul(31,isin(a)),32+mul(31,icos(b)),32+mul(31,isin(b)));}
+ for(int i=0;i<16;i++){
+  int j=(i+1)&15,a=i*256,b=j*256;
+  Pos p={x+mul(rx*scale[i]/100,icos(a)),-3,z+mul(rz*scale[i]/100,isin(a))};
+  Pos q={x+mul(rx*scale[j]/100,icos(b)),-3,z+mul(rz*scale[j]/100,isin(b))};
+  ttri(ct,p,q,32,32,32+mul(31,icos(a)),32+mul(31,isin(a)),32+mul(31,icos(b)),32+mul(31,isin(b)));
+ }
  texture_tint=0;tpage=old;
 }
 static void fire_leaf_draw(void){
- // C1202–1204 green faceted leaf-like form; identity/behavior unknown.
+ // C1202–1204 broad folded green shell-like form with dark interior
+ // and smaller pale basal leaflets. Identity and behavior unverified.
  int x=335,z=2810,y=-22;
- for(int i=0;i<6;i++){int a=i*683+mul(45,isin(g_trace.frames*27+i*340)),dx=mul(125,icos(a)),dz=mul(125,isin(a));
- Pos p={x,y-35,z},mid={x+dx/2,y-117-(i%2)*35,z+dz/2},tip={x+dx,y-58,z+dz},l={mid.x+mul(29,isin(a)),mid.y+3,mid.z-mul(29,icos(a))},rr={mid.x-mul(29,isin(a)),mid.y+3,mid.z+mul(29,icos(a))};
- tri(p,l,mid,0x54d91f);tri(p,mid,rr,0x176c13);tri(l,tip,mid,0x1ca20c);tri(mid,tip,rr,0x123e0b);
+ if(!coarse_visible(x,z,245))return;
+ for(int i=0;i<3;i++){
+  int a=i*1365+mul(24,isin(g_trace.frames*27+i*340));
+  static const short radial[]={12,84,108,56},raise[]={-22,-92,-154,-205},width[]={16,64,59,27};
+  Pos l[4],r[4],m[4];
+  for(int j=0;j<4;j++){
+   int cx=x+mul(radial[j],icos(a)),cz=z+mul(radial[j],isin(a)),yy=y+raise[j]+(i==1?j*5:0);
+   l[j]=(Pos){cx+mul(width[j],isin(a)),yy,cz-mul(width[j],icos(a))};
+   r[j]=(Pos){cx-mul(width[j],isin(a)),yy+7,cz+mul(width[j],icos(a))};
+   m[j]=(Pos){cx+mul(j?18:0,icos(a)),yy-9,cz+mul(j?18:0,isin(a))};
+  }
+  // Folded panels with dark center and highlighted green edges.
+  static const unsigned edge[]={0x39ae0f,0x198f08,0x4ab717};
+  for(int j=0;j<3;j++){int k=j+1;
+   sand_plant_gtri(l[j],l[k],m[j],edge[i],edge[i],0x041c06);sand_plant_gtri(m[j],l[k],m[k],0x041c06,edge[i],0x063207);
+   sand_plant_gtri(m[j],m[k],r[j],0x063207,0x082607,0x247810);sand_plant_gtri(r[j],m[k],r[k],0x247810,0x082607,edge[i]);
+  }
+  Pos tip=m[3];tip.y+=5;tip.x-=mul(16,icos(a));tip.z-=mul(16,isin(a));
+  tri(l[3],tip,m[3],0x52bd17);tri(tip,r[3],m[3],0x257d0d);
+ }
+ // Small lighter basal leaflets, preserve restrained observed-like sway.
+ for(int i=0;i<5;i++){
+  int a=i*819+mul(42,isin(g_trace.frames*27+i*340)),dx=mul(118,icos(a)),dz=mul(118,isin(a));
+  Pos p={x,y-28,z},mid={x+dx/2,y-69,z+dz/2},tip={x+dx,y-30,z+dz};
+  Pos l={mid.x+mul(32,isin(a)),mid.y+5,mid.z-mul(32,icos(a))},r={mid.x-mul(32,isin(a)),mid.y+5,mid.z+mul(32,icos(a))};
+  tri(p,l,mid,0x60b619);tri(p,mid,r,0x285e0b);tri(l,tip,mid,0x79cb20);tri(mid,tip,r,0x2e870a);
  }
 }
 static void fire_puff_draw(void){
@@ -183,23 +249,35 @@ static void fire_late_shapes(void){
  fire_puff_draw();
 }
 static void fire_overhead(int x,int y,int z,int r){
- // Rounded lobed violet silhouette, darker blue underside.
- Pos ring[3][8];
- for(int j=0;j<3;j++)for(int i=0;i<8;i++){int a=i*512,rr=(j==1?r:r*3/4)+(i%3-1)*7;
- ring[j][i]=(Pos){x+mul(rr,icos(a)),y+(j-1)*r*3/5,z+mul(rr*4/5,isin(a))};}
- Pos top={x,y-r,z},bottom={x,y+r,z};
- for(int i=0;i<8;i++){int k=(i+1)&7;unsigned c=(i&1)?0x68328d:0x542476,d=(i&1)?0x34336b:0x202252;
-  tri(top,ring[0][i],ring[0][k],c);quad(ring[0][i],ring[0][k],ring[1][i],ring[1][k],c);
-  quad(ring[1][i],ring[1][k],ring[2][i],ring[2][k],d);tri(ring[2][i],ring[2][k],bottom,d);}
+ // C1243: broad flattened violet lobes, dark blue ribbed underside.
+ // Scenic only; exact hidden geometry and original placements unknown.
+ Pos ring[4][8];static const short rad[]={63,94,100,72},yy[]={-70,-25,30,62};
+ static const short irregular[]={-5,8,2,-9,4,10,-4,1};
+ for(int j=0;j<4;j++)for(int i=0;i<8;i++){
+  int a=i*512,r0=r*rad[j]/100+irregular[(i+(x<0?2:0))&7];
+  ring[j][i]=(Pos){x+mul(r0*5/4,icos(a)),y+r*yy[j]/100,z+mul(r0,isin(a))};
+ }
+ Pos top={x-8,y-r*4/5,z},bottom={x,y+r*3/4,z};
+ int old=cull_back;cull_back=1;
+ for(int i=0;i<8;i++){int j=(i+1)&7;
+  texture_shade=121+i*3;
+  ttri(top,ring[0][j],ring[0][i],80,14,80+mul(15,icos(j*512)),14+mul(14,isin(j*512)),80+mul(15,icos(i*512)),14+mul(14,isin(i*512)));
+  for(int k=0;k<3;k++){
+   texture_shade=k==0?112+i*3:k==1?91+i*3:76+i*2;
+   static const short uv[]={0,22,54,63};
+   f_texquad(ring[k][i],ring[k][j],ring[k+1][i],ring[k+1][j],64,uv[k],95,uv[k+1]);
+  }
+  Pos a=ring[3][i],b=ring[3][j],m={(a.x*3+b.x)/4,(a.y*3+b.y)/4,(a.z*3+b.z)/4};
+  tri(bottom,a,m,0x151d59);tri(bottom,m,b,i&1?0x0b1242:0x070b32);
+ }
+ cull_back=old;texture_shade=128;
 }
 static void fire_final_shapes(void){
  uint16_t old=tpage;tpage=fire_page;
  // Narrow upper passage and irregular overhead violet shapes observed C1236–1245.
  if(coarse_visible(0,4450,350)){
-  for(int i=0;i<5;i++){
-   int x=-210+i*105,z=4440+(i&1)*60,y=-340-(i%3)*45;
-   fire_overhead(x,y,z,94);fire_overhead(x+22,y-45,z+25,68);
-  }
+  fire_overhead(-166,-380,4445,114);fire_overhead(-15,-392,4430,128);fire_overhead(145,-395,4470,114);
+  fire_overhead(-86,-488,4500,116);fire_overhead(86,-510,4510,118);
   Pos a={-360,-45,4040},b={-360,-45,4370},c={-490,-275,4070},d={-490,-290,4350};
   quad(a,b,c,d,0xffcf22);tri(c,d,(Pos){-390,-435,4210},0xffed65);
  }
@@ -225,14 +303,20 @@ static void fire_final_shapes(void){
  }
  tpage=old;texture_shade=128;texture_tint=0;ground_pass=0;
 }
+// Independent uneven dark-track edge, continuous between strips. This
+// is a visual material boundary on the same flat walkable surface.
+static int fire_strip(int z,int side){
+ int base=z<2080?180:200,amp=z<2080?43:91;
+ int edge=base+mul(amp,isin(z*(z<2080?7:6)+side*180))+mul(17,isin(z*3+side*820));
+ return clamp(edge,75,fire_halfwidth(z)-70);
+}
 static void fire_render(void){
  if(fire_portal==2){setRGB0(&db[active].draw,0,0,0);return;}
  setRGB0(&db[active].draw,fire_portal==1?255:3,fire_portal==1?224:1,fire_portal==1?0:6);tpage=fire_page;ground_pass=1;
  for(int z=-240;z<FIRE_END;){int zz=clamp(z+110,-240,FIRE_END);if(z<620&&zz>620)zz=620;if(z<1100&&zz>1100)zz=1100;if(z<2080&&zz>2080)zz=2080;if(z<2900&&zz>2900)zz=2900;if(z<3880&&zz>3880)zz=3880;if(z<FIRE_BRANCH_MIN&&zz>FIRE_BRANCH_MIN)zz=FIRE_BRANCH_MIN;if(z<FIRE_BRANCH_MAX&&zz>FIRE_BRANCH_MAX)zz=FIRE_BRANCH_MAX;
-  int w=fire_halfwidth(z),ww=fire_halfwidth(zz);
+  int w=fire_halfwidth(z),ww=fire_halfwidth(zz-1);
   // Irregular burnt-red strip, warm surrounding bark.
-  int edge=125+mul(34,isin(z*8)),ee=125+mul(34,isin(zz*8));if(z>=2080){edge=200+mul(105,isin(z*6));ee=200+mul(105,isin(zz*6));}
-  int x[5]={-w,-edge,0,edge,w},xx[5]={-ww,-ee,0,ee,ww};
+  int x[5]={-w,-fire_strip(z,-1),0,fire_strip(z,1),w},xx[5]={-ww,-fire_strip(zz,-1),0,fire_strip(zz,1),ww};
   for(int i=0;i<4;i++){if(!coarse_visible((x[i]+x[i+1]+xx[i]+xx[i+1])/4,(z+zz)/2,260))continue;
    fire_litquad((Pos){x[i],0,z},(Pos){x[i+1],0,z},(Pos){xx[i],0,zz},(Pos){xx[i+1],0,zz},i==1||i==2?((z>=1200&&z<1600)||(z>=2670&&z<3100)?3:1):0,0);}
   z=zz;
@@ -241,7 +325,7 @@ static void fire_render(void){
  ground_pass=0;fire_ring_draw(0,480,180,145);tpage=fire_page;
  // Rounded sloping inner walls, dark upper ceiling. Omit near camera wall section only.
  for(int z=-240;z<FIRE_END;){int zz=clamp(z+140,-240,FIRE_END);if(z<620&&zz>620)zz=620;if(z<1100&&zz>1100)zz=1100;if(z<2080&&zz>2080)zz=2080;if(z<2900&&zz>2900)zz=2900;if(z<3880&&zz>3880)zz=3880;if(z<FIRE_BRANCH_MIN&&zz>FIRE_BRANCH_MIN)zz=FIRE_BRANCH_MIN;if(z<FIRE_BRANCH_MAX&&zz>FIRE_BRANCH_MAX)zz=FIRE_BRANCH_MAX;
-  int w=fire_halfwidth(z),ww=fire_halfwidth(zz);
+  int w=fire_halfwidth(z),ww=fire_halfwidth(zz-1);
   for(int side=-1;side<=1;side+=2){
    if(side>0&&z>=FIRE_BRANCH_MIN&&zz<=FIRE_BRANCH_MAX)continue;
    if(!coarse_visible(side*w,(z+zz)/2,280)|| (abs_i(camera_eye.x)>w-50&&side*camera_eye.x>0&&z<camera_eye.z+250))continue;
@@ -250,6 +334,20 @@ static void fire_render(void){
    Pos e={side*(w+100),-470,z},f={side*(ww+100),-470,zz};fire_litquad(c,d,e,f,mat,1);
    Pos g={side*(w-100),-730,z},h={side*(ww-100),-730,zz};fire_litquad(e,f,g,h,mat,1);
   }z=zz;
+ }
+ // Close the vertical side returns at the five existing collision-width
+ // steps. Render-only: the walk boundary and center route are unchanged.
+ static const short steps_z[]={620,1100,2080,2900,3880};
+ for(int k=0;k<5;k++){
+  int z=steps_z[k],w=fire_halfwidth(z-1),ww=fire_halfwidth(z);
+  for(int side=-1;side<=1;side+=2){
+   if(!coarse_visible(side*(w+ww)/2,z,260))continue;
+   if(abs_i(camera_eye.x)>((w<ww?w:ww)-50)&&side*camera_eye.x>0&&z<camera_eye.z+250)continue;
+   Pos a={side*w,0,z},b={side*ww,0,z},c={side*(w+150),-155,z},d={side*(ww+150),-155,z};
+   int mat=((z>=1150&&z<2080)||(z>=2580&&z<3150))&&side<0?3:0;fire_litquad(a,b,c,d,mat,1);
+   Pos e={side*(w+100),-470,z},f={side*(ww+100),-470,z};fire_litquad(c,d,e,f,mat,1);
+   Pos g={side*(w-100),-730,z},h={side*(ww-100),-730,z};fire_litquad(e,f,g,h,mat,1);
+  }
  }
  // Distinct yellow faceted side opening and red lit chamber wall (scenic only).
  if(player.z>=390&&coarse_visible(-330,800,230)){

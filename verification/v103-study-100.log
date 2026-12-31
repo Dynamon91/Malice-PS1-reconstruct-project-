@@ -1,0 +1,29 @@
+PASS only late floor UV/material/light interpolation, dependency and optional controller route change; geometry, collision and all other scene code exact
+PASS only opaque late ochre tile words differ, moss/pale wall/purple cap exact
+PASS reproducible independent RGB555 late atlas and static vertex light field
+PASS independent old/new late floor-off source deltas
+PASS exe PASS SANDLIGHT 600 VBlanks updates 150 max polygons 844 overflow 0 => PASS SANDLIGHT 600 VBlanks updates 150 max polygons 844 overflow 0
+PASS exe sandlight-lamp-close: matched native bright warm floor pixels 5331 -> 7619 (not comparable source pixel count)
+PASS exe sandlight-lamp: matched native bright warm floor pixels 1170 -> 1643 (not comparable source pixel count)
+PASS exe sandlight-orbit-0-3: matched native bright warm floor pixels 1957 -> 2780 (not comparable source pixel count)
+PASS exe sandlight-orbit-0-6: matched native bright warm floor pixels 727 -> 973 (not comparable source pixel count)
+PASS exe: 25 actual matched views, 25 changed, all 824,305 changes confined to late floor support, floor-off backgrounds and gameplay exact
+PASS exe: 256 normal/close lamp orbit updates, zero rejects, peak 70324 of114688 and all16 HUDs exact
+PASS exe sandrock: PASS SANDROCK 600 VBlanks updates 150 max polygons 1493 overflow 0 => PASS SANDROCK 600 VBlanks updates 150 max polygons 1493 overflow 0
+PASS exe sandrocklate: PASS SANDROCKLATE 600 VBlanks updates 120 max polygons 1327 overflow 0 => PASS SANDROCKLATE 600 VBlanks updates 150 max polygons 1327 overflow 0
+PASS exe sandplant: PASS SANDPLANT 600 VBlanks updates 120 max polygons 1937 overflow 0 => PASS SANDPLANT 600 VBlanks updates 120 max polygons 1937 overflow 0
+PASS exe: escortpacket 2816 exact counter updates, zero rejects, 352 HUD masks
+PASS exe: escortfirstpacket 256 exact counter updates, zero rejects, 32 HUD masks
+PASS cue PASS SANDLIGHT 600 VBlanks updates 150 max polygons 844 overflow 0 => PASS SANDLIGHT 600 VBlanks updates 150 max polygons 844 overflow 0
+PASS cue sandlight-lamp-close: matched native bright warm floor pixels 5331 -> 7619 (not comparable source pixel count)
+PASS cue sandlight-lamp: matched native bright warm floor pixels 1170 -> 1643 (not comparable source pixel count)
+PASS cue sandlight-orbit-0-3: matched native bright warm floor pixels 1957 -> 2780 (not comparable source pixel count)
+PASS cue sandlight-orbit-0-6: matched native bright warm floor pixels 727 -> 973 (not comparable source pixel count)
+PASS cue: 25 actual matched views, 25 changed, all 824,305 changes confined to late floor support, floor-off backgrounds and gameplay exact
+PASS cue: 256 normal/close lamp orbit updates, zero rejects, peak 70324 of114688 and all16 HUDs exact
+PASS cue sandrock: PASS SANDROCK 600 VBlanks updates 150 max polygons 1493 overflow 0 => PASS SANDROCK 600 VBlanks updates 150 max polygons 1493 overflow 0
+PASS cue sandrocklate: PASS SANDROCKLATE 600 VBlanks updates 120 max polygons 1327 overflow 0 => PASS SANDROCKLATE 600 VBlanks updates 150 max polygons 1327 overflow 0
+PASS cue sandplant: PASS SANDPLANT 600 VBlanks updates 120 max polygons 1937 overflow 0 => PASS SANDPLANT 600 VBlanks updates 120 max polygons 1937 overflow 0
+PASS cue: escortpacket 2816 exact counter updates, zero rejects, 352 HUD masks
+PASS cue: escortfirstpacket 256 exact counter updates, zero rejects, 32 HUD masks
+PASS 305 matching full-suite non-Area7 captures byte-identical across old/new build

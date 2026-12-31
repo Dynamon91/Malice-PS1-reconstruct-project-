@@ -28,7 +28,10 @@ static void moon_reset(void){
  moon_epoch=(unsigned)VSync(-1);moon_tick=0;moon_phase=1;moon_reached=moon_walls=moon_lands=0;
 }
 static void moon_load(void){
- RECT r={640,256,128,192};DrawSync(0);LoadImage(&r,(const uint32_t*)moon_atlas_tex);DrawSync(0);
+ RECT r0={640,256,128,64},r1={640,320,128,64},r2={640,384,128,64};
+ dialog_upload_indexed(&r0,(IndexedTexture)INDEXED_TEXTURE(moon_atlas_stone));
+ dialog_upload_indexed(&r1,(IndexedTexture)INDEXED_TEXTURE(moon_atlas_cloud));
+ dialog_upload(&r2,(PackedTexture)PACKED_TEXTURE(moon_atlas_celestial_rle));
  moon_page=getTPage(2,0,640,256);RECT p={768,256,128,64};LoadImage(&p,(const uint32_t*)moon_platform_tex);DrawSync(0);moon_platform_page=getTPage(2,0,768,256);RECT q={896,256,64,64};LoadImage(&q,(const uint32_t*)moon_chamber_tex);DrawSync(0);moon_chamber_page=getTPage(2,0,896,256);day_alice_load();day_combat_load();moon_reset();
 }
 static int moon_old_floor(int x,int z){
@@ -154,26 +157,33 @@ static void moon_celestial(void){
  unsigned t=moon_tick;if(moon_phase==5)return;
  int fade=t>740?clamp((860-(int)t)*128/120,0,128):128;
  // Native cloud panels move past the orbital disks; approximate time calibration.
- int cloudshade=t<120?50+t*78/120:clamp(128-((int)t-360)/5,45,128);
+ int cloudshade=t<280?clamp(52+(int)t/6,52,94):t<540?145:clamp(125-((int)t-540)/3,72,125);
  if(t<740){
-  int d=(int)t/12;
-  moon_sprite(-50+d/2, -68+d/3,200,125,64,64,cloudshade,cloudshade,cloudshade,960);
-  moon_sprite(126+d/3, -96+d/2,200,145,64,64,cloudshade,cloudshade,cloudshade,959);
-  moon_sprite(-75+d/2, 135-d/5,218,122,64,64,cloudshade,cloudshade,cloudshade,958);
-  moon_sprite(115-d/3, 145-d/7,230,123,64,64,cloudshade,cloudshade,cloudshade,957);
+  int d=(int)t;
+  int top=clamp(128-((int)t-180)*128/210,0,128);
+  int bottom=clamp(128-((int)t-440)*40/210,72,128);
+  if(top>2){
+   int top_light=cloudshade*top/128;
+   moon_sprite(-50+d/15,-62-d/8,206,132,64,64,top_light,top_light*3/2,top_light*3/2,960);
+   moon_sprite(188+d/12,-45-d/12,152,112,64,64,top_light,top_light*3/2,top_light*3/2,959);
+  }
+  int low_light=cloudshade*bottom/128;
+  int right_light=low_light*clamp(128-(d-500),25,128)/128;
+  moon_sprite(-83+d/9,133-d/19-clamp((d-230)/12,0,18)+clamp((d-440)/3,0,70),205,154,64,64,low_light,low_light,low_light,958);
+  moon_sprite(190+d/16,157+d/20,181,125,64,64,right_light,right_light,right_light,957);
  }
  if(t>=280&&t<860){
   int p=clamp(((int)t-280)*4096/340,0,4096);
   int mx=252-mul(92,p),my=55+mul(45,p);
   int sm=clamp(26+((int)t-330)*30/300,26,56),mm=clamp(42+((int)t-380)*29/300,42,71);
   if(t>=360&&t<740){
-   int sx=160,sy=55+mul(45,p),r=sm*2;
+   int sx=150,sy=55+mul(45,p),r=sm*2;
    if(t>600)r=clamp(112+((int)t-600)/2,112,150);
    moon_sprite(sx-r/2,sy-r/2,r,r,0,128,fade,fade,fade,300);
   }
-  if(t>=540&&t<740){mx=160+clamp(620-(int)t,0,80)/4;my=100;}
+  if(t>=540&&t<740){mx=166+clamp(620-(int)t,0,80)/4;my=102;}
   if(t>=740){mx=160;my=100;mm=clamp(71-((int)t-740)/3,22,71);}
-  int r=t>=540&&t<740?fade*108/128:fade,g=t>=540&&t<740?fade*170/128:fade,b=t>=540&&t<740?fade*52/128:fade;
+  int r=t>=540&&t<740?fade*190/128:fade,g=t>=540&&t<740?fade*170/128:fade,b=t>=540&&t<740?fade*50/128:fade;
   moon_sprite(mx-mm/2,my-mm/2,mm,mm,64,128,r,g,b,200);
  }
  day_health_hud();

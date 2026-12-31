@@ -1,0 +1,24 @@
+PASS only render floor/wall ends and side returns change; native shared vertex tint cache, optional route; all movement, collision, HUD logic and texture words exact
+PASS all 4,900 integer Z slices in both floor and wall mesh align to existing collision (outer support); old z610 visible 401.11 vs collision330, old z3860 floor445 vs collision520; corrected widths330 and520
+PASS independent old/new lit-surface-off diagnostics
+PASS exe fireboundary: 24 matched actual views, 24 changed, all 80,243 changes confined to lit surface support; off backgrounds, game state and optimized/unoptimized closed images exact
+PASS exe: seven held-out side/narrowing positions, exact 5/5 or 0/5 HUD, original input/collision states
+PASS exe firecorridor: 58 matched actual views, 48 changed, all 112,561 changes confined to lit surface support; off backgrounds, game state and optimized/unoptimized closed images exact
+PASS exe: restored all three actual 100/600 VBlank benchmarks [['FIREBENCH', 'entry', '600', 'VBlanks', 'updates', '100', 'max', 'polygons', '2148', 'overflow', '0'], ['FIREBENCH', 'red', '600', 'VBlanks', 'updates', '100', 'max', 'polygons', '1583', 'overflow', '0'], ['FIREBENCH', 'late', '600', 'VBlanks', 'updates', '100', 'max', 'polygons', '1818', 'overflow', '0']]
+PASS exe: 512 entry/red normal/close orbit updates, zero rejects peak 69432 of114688 and all32 HUD masks exact
+PASS exe: sandrock 256 exact counter updates, zero rejects, all 21 actual images byte-identical
+PASS exe: sandplant 256 exact counter updates, zero rejects, all 23 actual images byte-identical
+PASS exe: sandlight 256 exact counter updates, zero rejects, all 25 actual images byte-identical
+PASS exe: escortpacket 2816 exact counter updates, zero rejects, all 352 actual images byte-identical
+PASS exe: escortfirstpacket 256 exact counter updates, zero rejects, all 32 actual images byte-identical
+PASS cue fireboundary: 24 matched actual views, 24 changed, all 80,243 changes confined to lit surface support; off backgrounds, game state and optimized/unoptimized closed images exact
+PASS cue: seven held-out side/narrowing positions, exact 5/5 or 0/5 HUD, original input/collision states
+PASS cue firecorridor: 58 matched actual views, 48 changed, all 112,561 changes confined to lit surface support; off backgrounds, game state and optimized/unoptimized closed images exact
+PASS cue: restored all three actual 100/600 VBlank benchmarks [['FIREBENCH', 'entry', '600', 'VBlanks', 'updates', '100', 'max', 'polygons', '2148', 'overflow', '0'], ['FIREBENCH', 'red', '600', 'VBlanks', 'updates', '100', 'max', 'polygons', '1583', 'overflow', '0'], ['FIREBENCH', 'late', '600', 'VBlanks', 'updates', '100', 'max', 'polygons', '1818', 'overflow', '0']]
+PASS cue: 512 entry/red normal/close orbit updates, zero rejects peak 69432 of114688 and all32 HUD masks exact
+PASS cue: sandrock 256 exact counter updates, zero rejects, all 21 actual images byte-identical
+PASS cue: sandplant 256 exact counter updates, zero rejects, all 23 actual images byte-identical
+PASS cue: sandlight 256 exact counter updates, zero rejects, all 25 actual images byte-identical
+PASS cue: escortpacket 2816 exact counter updates, zero rejects, all 352 actual images byte-identical
+PASS cue: escortfirstpacket 256 exact counter updates, zero rejects, all 32 actual images byte-identical
+PASS 292 matching full-suite non-Area9 captures byte-identical across old/new build

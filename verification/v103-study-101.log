@@ -1,0 +1,21 @@
+PASS only pale flank visual geometry, UV and material change; actual walk boundary and other scene code exact, same harness and dependencies
+PASS only opaque pale flank tile differs; ochre, moss and purple cap words exact
+PASS reproducible independent RGB555 late atlas
+PASS independent old/new pale flank-off source deltas
+PASS exe PASS SANDLIGHT 600 VBlanks updates 150 max polygons 844 overflow 0 => PASS SANDLIGHT 600 VBlanks updates 150 max polygons 844 overflow 0
+PASS exe: 25 actual matched views, 13 changed, all 103,195 changes confined to pale flank support, off backgrounds and gameplay exact
+PASS exe: 256 normal/close lamp orbit updates, zero rejects, peak 70228 of114688 and all16 HUDs exact
+PASS exe sandrock: PASS SANDROCK 600 VBlanks updates 150 max polygons 1493 overflow 0 => PASS SANDROCK 600 VBlanks updates 150 max polygons 1493 overflow 0
+PASS exe sandrocklate: PASS SANDROCKLATE 600 VBlanks updates 150 max polygons 1327 overflow 0 => PASS SANDROCKLATE 600 VBlanks updates 150 max polygons 1321 overflow 0
+PASS exe sandplant: PASS SANDPLANT 600 VBlanks updates 120 max polygons 1937 overflow 0 => PASS SANDPLANT 600 VBlanks updates 120 max polygons 1937 overflow 0
+PASS exe: escortpacket 2816 exact counter updates, zero rejects, 352 HUD masks
+PASS exe: escortfirstpacket 256 exact counter updates, zero rejects, 32 HUD masks
+PASS cue PASS SANDLIGHT 600 VBlanks updates 150 max polygons 844 overflow 0 => PASS SANDLIGHT 600 VBlanks updates 150 max polygons 844 overflow 0
+PASS cue: 25 actual matched views, 13 changed, all 103,195 changes confined to pale flank support, off backgrounds and gameplay exact
+PASS cue: 256 normal/close lamp orbit updates, zero rejects, peak 70228 of114688 and all16 HUDs exact
+PASS cue sandrock: PASS SANDROCK 600 VBlanks updates 150 max polygons 1493 overflow 0 => PASS SANDROCK 600 VBlanks updates 150 max polygons 1493 overflow 0
+PASS cue sandrocklate: PASS SANDROCKLATE 600 VBlanks updates 150 max polygons 1327 overflow 0 => PASS SANDROCKLATE 600 VBlanks updates 150 max polygons 1321 overflow 0
+PASS cue sandplant: PASS SANDPLANT 600 VBlanks updates 120 max polygons 1937 overflow 0 => PASS SANDPLANT 600 VBlanks updates 120 max polygons 1937 overflow 0
+PASS cue: escortpacket 2816 exact counter updates, zero rejects, 352 HUD masks
+PASS cue: escortfirstpacket 256 exact counter updates, zero rejects, 32 HUD masks
+PASS 305 matching full-suite non-Area7 captures byte-identical across old/new build

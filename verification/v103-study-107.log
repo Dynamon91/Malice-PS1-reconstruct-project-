@@ -1,0 +1,36 @@
+PASS only overhead cluster shape, scenic lobe placements and optional controller route change; gameplay, collision and textures exact
+PASS independent old/new overhead-cluster-off sources
+SOURCE selected C1243 violet/blue cluster, local palette only, different perspective [[0, 0, 18], [0, 0, 27], [2, 0, 44], [30, 0, 62], [61, 0, 67]]
+PASS exe: 100/600 VBlank actual overhead benchmark retained [['FIREOVERHEADBENCH', 'cluster', '600', 'VBlanks', 'updates', '100', 'max', 'polygons', '1296', 'overflow', '0']] [['FIREOVERHEADBENCH', 'cluster', '600', 'VBlanks', 'updates', '100', 'max', 'polygons', '947', 'overflow', '0']]
+PASS exe fireoverhead-center-entry: source-local violet palette distance 853 -> 269
+PASS exe fireoverhead-cluster-limit: source-local violet palette distance 853 -> 285
+PASS exe fireoverhead-cluster-near: source-local violet palette distance 853 -> 269
+PASS exe fireoverhead-cluster-orbit-0-1: source-local violet palette distance 837 -> 293
+PASS exe fireoverhead-cluster-orbit-0-3: source-local violet palette distance 837 -> 145
+PASS exe: 38 actual matched views, 23 changed, all 300,522 changes confined to cluster support; off backgrounds and states exact; selected aggregate palette 4233 -> 1261, all5 improve
+PASS exe: 256 normal/close cluster orbit updates, zero rejects peak 92924 of114688 and all16 HUD masks exact
+PASS exe: prior 256 leaf orbit updates, zero rejects and16 HUDs exact
+PASS exe: 24 earlier side-route states exact
+PASS exe: earlier 512 fiery corridor orbit updates zero rejects and32 HUDs exact, same benchmarks
+PASS exe: sandrock 256 exact counter updates, zero rejects, all 21 actual images byte-identical
+PASS exe: sandplant 256 exact counter updates, zero rejects, all 23 actual images byte-identical
+PASS exe: sandlight 256 exact counter updates, zero rejects, all 25 actual images byte-identical
+PASS exe: escortpacket 2816 exact counter updates, zero rejects, all 352 actual images byte-identical
+PASS exe: escortfirstpacket 256 exact counter updates, zero rejects, all 32 actual images byte-identical
+PASS cue: 100/600 VBlank actual overhead benchmark retained [['FIREOVERHEADBENCH', 'cluster', '600', 'VBlanks', 'updates', '100', 'max', 'polygons', '1296', 'overflow', '0']] [['FIREOVERHEADBENCH', 'cluster', '600', 'VBlanks', 'updates', '100', 'max', 'polygons', '947', 'overflow', '0']]
+PASS cue fireoverhead-center-entry: source-local violet palette distance 853 -> 269
+PASS cue fireoverhead-cluster-limit: source-local violet palette distance 853 -> 285
+PASS cue fireoverhead-cluster-near: source-local violet palette distance 853 -> 269
+PASS cue fireoverhead-cluster-orbit-0-1: source-local violet palette distance 837 -> 293
+PASS cue fireoverhead-cluster-orbit-0-3: source-local violet palette distance 837 -> 145
+PASS cue: 38 actual matched views, 23 changed, all 300,522 changes confined to cluster support; off backgrounds and states exact; selected aggregate palette 4233 -> 1261, all5 improve
+PASS cue: 256 normal/close cluster orbit updates, zero rejects peak 92924 of114688 and all16 HUD masks exact
+PASS cue: prior 256 leaf orbit updates, zero rejects and16 HUDs exact
+PASS cue: 24 earlier side-route states exact
+PASS cue: earlier 512 fiery corridor orbit updates zero rejects and32 HUDs exact, same benchmarks
+PASS cue: sandrock 256 exact counter updates, zero rejects, all 21 actual images byte-identical
+PASS cue: sandplant 256 exact counter updates, zero rejects, all 23 actual images byte-identical
+PASS cue: sandlight 256 exact counter updates, zero rejects, all 25 actual images byte-identical
+PASS cue: escortpacket 2816 exact counter updates, zero rejects, all 352 actual images byte-identical
+PASS cue: escortfirstpacket 256 exact counter updates, zero rejects, all 32 actual images byte-identical
+PASS 292 matching full-suite non-Area9 captures byte-identical across old/new build

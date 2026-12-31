@@ -96,3 +96,7 @@ Three local actor-only light fields from the existing environments, source-guide
 ### v0.102 shared human movement poses
 
 Refined native visual stepping and airborne stance against later PS1 evidence without changing physics or original-style controls. 31 paired fixed-frame controller views per format; remaining work includes model design, environment materials, character-specific poses and scene illumination.
+
+### v0.103 coherent environment integration
+
+Twelve independently verified native visual studies integrated in 6/1/7, 6/1/9 and 6/1/15. All current model poses, game state, earlier input pace and the eleven previous model/lighting refinements are preserved. Further work on original-style masonry, illumination, character models, UI and unknown scene connections remains.

@@ -1,0 +1,35 @@
+PASS only the independent celestial strip, three exact sprite placement/tint edits; cloud/stone atlas, timing, controls, geometry and harness unchanged
+PASS independently reproducible atlas generator
+PASS exe: 9 actual transition/phase views, 3 changed, all 12674 changes confined to celestial sprite support; off backgrounds, HUD and phase ticks exact
+PASS exe separated local motif palette 557 -> 522
+PASS exe separated local motif palette 468 -> 126
+PASS exe aligned local motif palette 1214 -> 379
+PASS exe aligned local motif palette 213 -> 167
+PASS exe: aggregate selected local palette 2452 -> 1194, 4/4 improve (not overall fidelity)
+PASS exe: prior escortpacket 352 captures, 2816 exact trace records
+PASS exe: prior escortfirstpacket 32 captures, 256 exact trace records
+PASS exe: prior sandplant 23 captures, 256 exact trace records
+PASS exe: prior sandrock 21 captures, 256 exact trace records
+PASS exe: prior sandrocklate 12 captures, 12 exact trace records
+PASS exe: prior sandlight 25 captures, 256 exact trace records
+PASS exe: prior firecorridor 58 captures, 512 exact trace records
+PASS exe: prior fireboundary 24 captures, 24 exact trace records
+PASS exe: prior fireleaf 31 captures, 256 exact trace records
+PASS exe: prior fireoverhead 38 captures, 256 exact trace records
+PASS cue: 9 actual transition/phase views, 3 changed, all 12674 changes confined to celestial sprite support; off backgrounds, HUD and phase ticks exact
+PASS cue separated local motif palette 557 -> 522
+PASS cue separated local motif palette 468 -> 126
+PASS cue aligned local motif palette 1214 -> 379
+PASS cue aligned local motif palette 213 -> 167
+PASS cue: aggregate selected local palette 2452 -> 1194, 4/4 improve (not overall fidelity)
+PASS cue: prior escortpacket 352 captures, 2816 exact trace records
+PASS cue: prior escortfirstpacket 32 captures, 256 exact trace records
+PASS cue: prior sandplant 23 captures, 256 exact trace records
+PASS cue: prior sandrock 21 captures, 256 exact trace records
+PASS cue: prior sandrocklate 12 captures, 12 exact trace records
+PASS cue: prior sandlight 25 captures, 256 exact trace records
+PASS cue: prior firecorridor 58 captures, 512 exact trace records
+PASS cue: prior fireboundary 24 captures, 24 exact trace records
+PASS cue: prior fireleaf 31 captures, 256 exact trace records
+PASS cue: prior fireoverhead 38 captures, 256 exact trace records
+PASS 317 matching unrelated full-suite captures byte-identical; only 3 eclipse views change

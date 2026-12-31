@@ -1,0 +1,30 @@
+PASS only exact atlas storage/upload and optional actual load harness change; gameplay/geometry/VRAM destinations unchanged
+PASS indexed strip 0: 226 unique, exact 8192 words
+PASS indexed strip 1: 130 unique, exact 8192 words
+PASS celestial RLE exact 8192 words; total saved 24300 bytes; SHA256 3ec120a0bd2684bd2f71276d53839d4ac00274abf2b157a03e7b83ccea96ef59
+PASS independent generator exact
+PASS exe cold transition 2 -> 3 VBlanks, next 1 -> 1
+PASS exe reload-1 transition 2 -> 3 VBlanks, next 1 -> 1
+PASS exe reload-2 transition 2 -> 3 VBlanks, next 1 -> 1
+PASS exe: all nine actual transition/phase captures and six phase ticks identical
+PASS exe: prior escortpacket 352 captures, 2816 matched counters
+PASS exe: prior escortfirstpacket 32 captures, 256 matched counters
+PASS exe: prior sandplant 23 captures, 256 matched counters
+PASS exe: prior sandrock 21 captures, 256 matched counters
+PASS exe: prior sandlight 25 captures, 256 matched counters
+PASS exe: prior firecorridor 58 captures, 512 matched counters
+PASS exe: prior fireleaf 31 captures, 256 matched counters
+PASS exe: prior fireoverhead 38 captures, 256 matched counters
+PASS cue cold transition 2 -> 3 VBlanks, next 1 -> 1
+PASS cue reload-1 transition 2 -> 3 VBlanks, next 1 -> 1
+PASS cue reload-2 transition 2 -> 3 VBlanks, next 1 -> 1
+PASS cue: all nine actual transition/phase captures and six phase ticks identical
+PASS cue: prior escortpacket 352 captures, 2816 matched counters
+PASS cue: prior escortfirstpacket 32 captures, 256 matched counters
+PASS cue: prior sandplant 23 captures, 256 matched counters
+PASS cue: prior sandrock 21 captures, 256 matched counters
+PASS cue: prior sandlight 25 captures, 256 matched counters
+PASS cue: prior firecorridor 58 captures, 512 matched counters
+PASS cue: prior fireleaf 31 captures, 256 matched counters
+PASS cue: prior fireoverhead 38 captures, 256 matched counters
+PASS 320 matching full-suite native captures byte-identical across all areas

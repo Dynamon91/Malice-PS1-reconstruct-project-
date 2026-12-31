@@ -949,6 +949,613 @@ printf("PASS C pink faceted blooms reached beyond dark foliage\n");
   #undef EA_TAP
  }
 
+ if(argc>4&&!strcmp(argv[4],"sandlight")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  #define SP_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/sandlight-%s.ppm",tag);shot(file);printf("SANDLIGHT %s frame %u root %d %d %d yaw %d heading %d zoom %u lands %u walls %u hp %u mask %u plant %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->sandlands,t->sandwalls,t->dayhp,t->sandmask,t->sandplant,t->overflow,t->polys);}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=20;while(t->menuarea!=7&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==7&&t->menusub==6&&t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==6&&!t->menustate&&t->dayhp==5&&t->y==133);printf("PASS C selector 6/1/7 distinct dark sandy area\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(65);keys=0;TICKS(2);assert(t->z==650&&t->y==0&&(t->sandmask&1)&&t->sandflash&&t->dayhp==5);printf("PASS C slope to ochre clearing, golden contact without health change\n");
+ TICKS(30);assert(!t->sandflash&&t->sandmask==1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(50);keys=0;TICKS(2);assert(t->z==1090&&t->sandwalls&&t->y==0);printf("PASS C raised mossy rock blocks grounded movement\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(11);keys=0;TICKS(18);assert(t->z==1160&&t->y==-65&&t->sandrocks==1&&(t->sandmask&4));printf("PASS C jump lands on rock and contacts second route gold object\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(14);keys=0;TICKS(2);assert(t->z==1300&&t->y==-65);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(9);assert(t->z==1540&&t->y==-6);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(62);keys=0;TICKS(2);assert(t->z==2160&&t->sandplant&&t->dayhp==5);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(130);keys=0;TICKS(3);assert(t->z==3460&&t->sandlate);SP_SHOT("clearing");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(60);keys=0;TICKS(2);assert(t->z==3890&&t->y==0);SP_SHOT("edge");
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(14);keys=0;TICKS(18);assert(t->z>=3980&&t->z<=4000&&t->y==-82&&t->sandlatelands==1);SP_SHOT("top");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==4100);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z==4300&&t->y==0);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(34);keys=0;TICKS(2);assert(t->x==340&&t->sandlamp&&t->dayhp==5);SP_SHOT("lamp");
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);SP_SHOT("lamp-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  for(int zoom=0;zoom<2;zoom++){
+   unsigned peak=0;for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(t->packetbytes>peak)peak=t->packetbytes;printf("SANDLIGHTPACKET %d %d frame %u bytes %u drop %u\n",zoom,k,t->frames,t->packetbytes,t->packetdrops);if(k%16==0){char tag[24];snprintf(tag,sizeof tag,"orbit-%d-%d",zoom,k/16);SP_SHOT(tag);}}
+   keys=0;TICKS(2);assert(t->yaw==0&&t->dayhp==5&&t->z==4300&&t->x==340);printf("SANDLIGHTPACKETSUMMARY %d peak %u overflow %u\n",zoom,peak,t->overflow);
+   EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  }
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(120);keys=0;TICKS(3);assert(t->x==-690&&t->sandpale&&t->sandfeet>10);SP_SHOT("wall");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(69);keys=0;TICKS(2);assert(t->x==0);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(70);keys=0;TICKS(2);assert(t->z==4950&&t->y==0);SP_SHOT("shelf-approach");
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(15);keys=0;TICKS(18);assert(t->z>=5050&&t->y==-75&&t->sandshelf&&t->sandlatelands>=2);SP_SHOT("shelf");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(50);keys=0;TICKS(3);assert(t->z==5200&&t->scene==6&&!t->overflow&&t->dayhp==5);SP_SHOT("limit");
+  unsigned ef=t->frames,maxpoly=0;for(int v=0;v<600;v++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
+  printf("PASS SANDLIGHT 600 VBlanks updates %u max polygons %u overflow %u\n",t->frames-ef,maxpoly,t->overflow);
+  assert(!t->overflow);retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef SP_SHOT
+  #undef EA_TAP
+ }
+
+ if(argc>4&&!strcmp(argv[4],"firecorridor")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  #define FL_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/firecorridor-%s.ppm",tag);shot(file);printf("FIRECORRIDOR %s frame %u root %d %d %d yaw %d heading %d zoom %u lands %u walls %u hp %u mask %u portal %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->firelands,t->firewalls,t->dayhp,t->firemask,t->fireportal,t->overflow,t->polys);}while(0)
+  #define FL_BENCH(tag) do{unsigned ef=t->frames,maxpoly=0;for(int v=0;v<600;v++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}printf("FIREBENCH %s 600 VBlanks updates %u max polygons %u overflow %u\n",tag,t->frames-ef,maxpoly,t->overflow);assert(!t->overflow);unsigned elapsed=t->frames-ef;assert(elapsed<=180);if(elapsed<180)TICKS(180-elapsed);}while(0)
+  #define FL_ORBIT(label) do{for(int zm=0;zm<2;zm++){unsigned peak=0;for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(t->packetbytes>peak)peak=t->packetbytes;printf("FIREPACKET %s %d %d frame %u bytes %u drop %u\n",label,zm,k,t->frames,t->packetbytes,t->packetdrops);if(k%16==0){char tag[48];snprintf(tag,sizeof tag,"%s-orbit-%d-%d",label,zm,k/16);FL_SHOT(tag);}}keys=0;TICKS(2);assert(t->yaw==0&&!t->overflow);printf("FIREPACKETSUMMARY %s %d peak %u overflow %u\n",label,zm,peak,t->overflow);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);}}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=20;while(t->menuarea!=9&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==9&&t->menusub==6&&t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==7&&!t->menustate&&t->dayhp==5&&t->z==0);FL_SHOT("entry");FL_BENCH("entry");FL_ORBIT("entry");printf("PASS C selector 6/1/9 opens distinct warm inner corridor\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(48);keys=0;TICKS(2);assert(t->z==480&&t->firering&&t->dayhp==5);FL_SHOT("rings");printf("PASS C red concentric pad reached from opening\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(18);keys=0;TICKS(2);assert(t->x==-180);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==680&&(t->firemask&1)&&t->fireflash&&t->dayhp==5);FL_SHOT("gold");printf("PASS C first local gold object and spark, HP retained\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(18);keys=0;TICKS(2);assert(t->x==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(22);keys=0;TICKS(2);assert(t->z==900&&(t->firemask&2));FL_SHOT("yellow");printf("PASS C yellow side opening and second local gold contact\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(37);keys=0;TICKS(2);assert(t->z==1270&&t->fireroom&&t->dayhp==5);FL_SHOT("room");printf("PASS C red chamber approached through dark inner route\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(4);keys=0;TICKS(3);assert(t->z==1310&&t->dayhp==4&&t->firedamage&&t->daydamage==1);FL_SHOT("damage");printf("PASS C observed 5/5 to 4/5 sequence with provisional local trigger\n");
+ TICKS(65);assert(t->dayhp==4&&t->daydamage==1&&!t->dayinvuln);FL_SHOT("health4");FL_BENCH("red");FL_ORBIT("red");printf("PASS C no repeated damage after provisional one-time contact\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(16);keys=0;TICKS(2);assert(t->x==160);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(30);keys=0;TICKS(2);assert(t->z==1500&&t->y==0&&t->firewalls);FL_SHOT("shelf-edge");printf("PASS C purple raised shelf blocks grounded walk\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=1640&&t->y==-85&&t->fireshelf&&t->firelands==1&&(t->firemask&8)&&t->dayhp==4);FL_SHOT("shelf");printf("PASS C jump lands on violet shelf and gold sparkle\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(40);keys=0;TICKS(2);assert(t->z==1790&&t->y==-85);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(29);keys=0;TICKS(5);assert(t->z==2080&&t->y==0&&t->dayhp==4&&!t->overflow);FL_SHOT("old-limit");printf("PASS C previous boundary reaches later dark interior\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(17);keys=0;TICKS(2);assert(t->z==2250&&t->firelate&&t->dayhp==3&&t->firelatedamage==1&&t->firepuff&&t->daydamage==2);FL_SHOT("late-puff");printf("PASS C pale puff and observed 4/5 to 3/5 sequence\n");
+ TICKS(44);assert(t->dayhp==3&&!t->firepuff&&!t->dayinvuln);FL_SHOT("late-health3");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(16);keys=0;TICKS(2);assert(t->x==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(25);keys=0;TICKS(2);assert(t->z==2500&&t->dayhp==0&&t->firelatedamage==3&&t->daydamage==5);FL_SHOT("late-zero");printf("PASS C observed 3/5 to 0/5 remains in playable scene\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(28);keys=0;TICKS(2);assert(t->z==2780&&t->dayhp==0&&t->firezeromoves>=28&&(t->firemask&32));FL_SHOT("late-move-zero");printf("PASS C continued movement and gold contact at zero HUD, no inferred end\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(2);assert(t->x==250&&t->fireleaf&&t->dayhp==0);FL_SHOT("late-leaf");printf("PASS C green leaf form approached without invented reward or attack\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(45);keys=0;TICKS(2);assert(t->x==-200);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert(t->z==3080&&t->y==0);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16);keys=0;TICKS(18);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==3310&&t->y==-80);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");FL_BENCH("late");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==3880&&t->dayhp==0&&!t->overflow);FL_SHOT("old-late-limit");printf("PASS C narrow continuation from previous local boundary\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==4210&&t->dayhp==1&&t->firerecover&&t->daydamage==5);FL_SHOT("final-health1");printf("PASS C observed zero to one HUD recovery with provisional trigger\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(55);keys=0;TICKS(3);assert(t->z==4660&&t->dayhp==1);FL_SHOT("final-cluster");printf("PASS C overhead violet cluster and local narrow passage boundary\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(111);keys=0;TICKS(2);assert(t->z==3550&&t->firereturnring&&t->firepuff&&t->dayhp==1);FL_SHOT("final-ring-return");printf("PASS C return to concentric pad and pale puff, HP retained\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(115);keys=0;TICKS(3);assert(t->x==950&&t->firebranch&&!t->fireportal&&t->dayhp==1);FL_SHOT("final-yellow");printf("PASS C lateral route to bright yellow polygon\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(15);keys=0;TICKS(2);assert(t->x==1100&&t->fireportal==1&&t->dayhp==1);FL_SHOT("final-enter");printf("PASS C bright opening reached; no original destination asserted\n");
+ TICKS(20);assert(t->fireportal==2&&!t->polys&&t->dayhp==1);FL_SHOT("final-black");printf("PASS C black transition consistent with recording\n");
+ TICKS(90);assert(t->fireportal==3&&t->firereturns==1&&!t->x&&!t->z&&t->dayhp==1&&t->scene==7);FL_SHOT("final-return");printf("PASS C local replay of observed interior return retaining 1/5; skipped unverified exterior\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(48);keys=0;TICKS(3);assert(t->z==480&&t->dayhp==0&&t->firereturnhit&&t->daydamage==6&&t->scene==7&&!t->overflow);FL_SHOT("limit");printf("PASS C observed 1/5 to 0/5 reaction after return, no invented ending\n");
+ assert(!t->overflow);printf("PASS FIRECORRIDOR actual area route and two orbit groups\n");retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef FL_ORBIT
+  #undef FL_BENCH
+  #undef FL_SHOT
+  #undef EA_TAP
+ }
+
+ if(argc>4&&!strcmp(argv[4],"fireboundary")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  #define FL_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/fireboundary-%s.ppm",tag);shot(file);printf("FIREBOUNDARY %s frame %u root %d %d %d yaw %d heading %d zoom %u lands %u walls %u hp %u mask %u portal %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->firelands,t->firewalls,t->dayhp,t->firemask,t->fireportal,t->overflow,t->polys);}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=20;while(t->menuarea!=9&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==9&&t->menusub==6&&t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==7&&!t->menustate&&t->dayhp==5&&t->z==0);FL_SHOT("entry");printf("PASS C selector 6/1/9 opens distinct warm inner corridor\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(48);keys=0;TICKS(2);assert(t->z==480&&t->firering&&t->dayhp==5);FL_SHOT("rings");printf("PASS C red concentric pad reached from opening\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(13);keys=0;TICKS(2);assert(t->z==610);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(45);keys=0;TICKS(2);assert(t->x==330&&t->z==610&&t->y==0&&t->dayhp==5);FL_SHOT("early-edge");
+ EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);FL_SHOT("early-edge-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(33);keys=0;TICKS(2);assert(t->x==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(13);keys=0;TICKS(2);assert(t->z==480);
+
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(18);keys=0;TICKS(2);assert(t->x==-180);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==680&&(t->firemask&1)&&t->fireflash&&t->dayhp==5);FL_SHOT("gold");printf("PASS C first local gold object and spark, HP retained\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(18);keys=0;TICKS(2);assert(t->x==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(22);keys=0;TICKS(2);assert(t->z==900&&(t->firemask&2));FL_SHOT("yellow");printf("PASS C yellow side opening and second local gold contact\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(37);keys=0;TICKS(2);assert(t->z==1270&&t->fireroom&&t->dayhp==5);FL_SHOT("room");printf("PASS C red chamber approached through dark inner route\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(4);keys=0;TICKS(3);assert(t->z==1310&&t->dayhp==4&&t->firedamage&&t->daydamage==1);FL_SHOT("damage");printf("PASS C observed 5/5 to 4/5 sequence with provisional local trigger\n");
+ TICKS(65);assert(t->dayhp==4&&t->daydamage==1&&!t->dayinvuln);FL_SHOT("health4");printf("PASS C no repeated damage after provisional one-time contact\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(16);keys=0;TICKS(2);assert(t->x==160);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(30);keys=0;TICKS(2);assert(t->z==1500&&t->y==0&&t->firewalls);FL_SHOT("shelf-edge");printf("PASS C purple raised shelf blocks grounded walk\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=1640&&t->y==-85&&t->fireshelf&&t->firelands==1&&(t->firemask&8)&&t->dayhp==4);FL_SHOT("shelf");printf("PASS C jump lands on violet shelf and gold sparkle\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(40);keys=0;TICKS(2);assert(t->z==1790&&t->y==-85);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(29);keys=0;TICKS(5);assert(t->z==2080&&t->y==0&&t->dayhp==4&&!t->overflow);FL_SHOT("old-limit");printf("PASS C previous boundary reaches later dark interior\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(17);keys=0;TICKS(2);assert(t->z==2250&&t->firelate&&t->dayhp==3&&t->firelatedamage==1&&t->firepuff&&t->daydamage==2);FL_SHOT("late-puff");printf("PASS C pale puff and observed 4/5 to 3/5 sequence\n");
+ TICKS(44);assert(t->dayhp==3&&!t->firepuff&&!t->dayinvuln);FL_SHOT("late-health3");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(16);keys=0;TICKS(2);assert(t->x==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(25);keys=0;TICKS(2);assert(t->z==2500&&t->dayhp==0&&t->firelatedamage==3&&t->daydamage==5);FL_SHOT("late-zero");printf("PASS C observed 3/5 to 0/5 remains in playable scene\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(28);keys=0;TICKS(2);assert(t->z==2780&&t->dayhp==0&&t->firezeromoves>=28&&(t->firemask&32));FL_SHOT("late-move-zero");printf("PASS C continued movement and gold contact at zero HUD, no inferred end\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(2);assert(t->x==250&&t->fireleaf&&t->dayhp==0);FL_SHOT("late-leaf");printf("PASS C green leaf form approached without invented reward or attack\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(45);keys=0;TICKS(2);assert(t->x==-200);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert(t->z==3080&&t->y==0);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16);keys=0;TICKS(18);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==3310&&t->y==-80);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
+
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(31);keys=0;TICKS(2);assert(t->z==3860&&t->x==-200);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(70);keys=0;TICKS(2);assert(t->x==500&&t->z==3860&&t->y==0&&t->dayhp==0);FL_SHOT("late-support");
+ EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);FL_SHOT("late-support-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(10);keys=0;TICKS(2);assert(t->x==520&&t->z==3860);FL_SHOT("late-edge");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(5);keys=0;TICKS(2);assert(t->z==3870&&t->x==520&&t->y==0);FL_SHOT("narrow-block");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(15);keys=0;TICKS(2);assert(t->x==370);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(1);keys=0;TICKS(2);assert(t->z==3880&&t->x==370&&t->y==0);FL_SHOT("narrow-enter");
+ assert(!t->overflow);printf("PASS FIREBOUNDARY two actual side routes and unchanged collisions\n");retro_unload_game();retro_deinit();dlclose(h);return 0;
+ #undef FL_SHOT
+ #undef EA_TAP
+ }
+
+ if(argc>4&&!strcmp(argv[4],"fireleaf")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  #define FL_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/fireleaf-%s.ppm",tag);shot(file);printf("FIRELEAF %s frame %u root %d %d %d yaw %d heading %d zoom %u lands %u walls %u hp %u mask %u portal %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->firelands,t->firewalls,t->dayhp,t->firemask,t->fireportal,t->overflow,t->polys);}while(0)
+  #define FL_BENCH(tag) do{unsigned ef=t->frames,maxpoly=0;for(int v=0;v<600;v++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}printf("FIRELEAFBENCH %s 600 VBlanks updates %u max polygons %u overflow %u\n",tag,t->frames-ef,maxpoly,t->overflow);assert(!t->overflow);unsigned elapsed=t->frames-ef;assert(elapsed<=180);if(elapsed<180)TICKS(180-elapsed);}while(0)
+  #define FL_ORBIT(label) do{for(int zm=0;zm<2;zm++){unsigned peak=0;for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(t->packetbytes>peak)peak=t->packetbytes;printf("FIRELEAFPACKET %s %d %d frame %u bytes %u drop %u\n",label,zm,k,t->frames,t->packetbytes,t->packetdrops);if(k%16==0){char tag[48];snprintf(tag,sizeof tag,"%s-orbit-%d-%d",label,zm,k/16);FL_SHOT(tag);}}keys=0;TICKS(2);assert(t->yaw==0&&!t->overflow);printf("FIRELEAFPACKETSUMMARY %s %d peak %u overflow %u\n",label,zm,peak,t->overflow);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);}}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=20;while(t->menuarea!=9&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==9&&t->menusub==6&&t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==7&&!t->menustate&&t->dayhp==5&&t->z==0);FL_SHOT("entry");printf("PASS C selector 6/1/9 opens distinct warm inner corridor\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(48);keys=0;TICKS(2);assert(t->z==480&&t->firering&&t->dayhp==5);FL_SHOT("rings");printf("PASS C red concentric pad reached from opening\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(18);keys=0;TICKS(2);assert(t->x==-180);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==680&&(t->firemask&1)&&t->fireflash&&t->dayhp==5);FL_SHOT("gold");printf("PASS C first local gold object and spark, HP retained\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(18);keys=0;TICKS(2);assert(t->x==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(22);keys=0;TICKS(2);assert(t->z==900&&(t->firemask&2));FL_SHOT("yellow");printf("PASS C yellow side opening and second local gold contact\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(37);keys=0;TICKS(2);assert(t->z==1270&&t->fireroom&&t->dayhp==5);FL_SHOT("room");printf("PASS C red chamber approached through dark inner route\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(4);keys=0;TICKS(3);assert(t->z==1310&&t->dayhp==4&&t->firedamage&&t->daydamage==1);FL_SHOT("damage");printf("PASS C observed 5/5 to 4/5 sequence with provisional local trigger\n");
+ TICKS(65);assert(t->dayhp==4&&t->daydamage==1&&!t->dayinvuln);FL_SHOT("health4");printf("PASS C no repeated damage after provisional one-time contact\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(16);keys=0;TICKS(2);assert(t->x==160);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(30);keys=0;TICKS(2);assert(t->z==1500&&t->y==0&&t->firewalls);FL_SHOT("shelf-edge");printf("PASS C purple raised shelf blocks grounded walk\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=1640&&t->y==-85&&t->fireshelf&&t->firelands==1&&(t->firemask&8)&&t->dayhp==4);FL_SHOT("shelf");printf("PASS C jump lands on violet shelf and gold sparkle\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(40);keys=0;TICKS(2);assert(t->z==1790&&t->y==-85);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(29);keys=0;TICKS(5);assert(t->z==2080&&t->y==0&&t->dayhp==4&&!t->overflow);FL_SHOT("old-limit");printf("PASS C previous boundary reaches later dark interior\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(17);keys=0;TICKS(2);assert(t->z==2250&&t->firelate&&t->dayhp==3&&t->firelatedamage==1&&t->firepuff&&t->daydamage==2);FL_SHOT("late-puff");printf("PASS C pale puff and observed 4/5 to 3/5 sequence\n");
+ TICKS(44);assert(t->dayhp==3&&!t->firepuff&&!t->dayinvuln);FL_SHOT("late-health3");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(16);keys=0;TICKS(2);assert(t->x==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(25);keys=0;TICKS(2);assert(t->z==2500&&t->dayhp==0&&t->firelatedamage==3&&t->daydamage==5);FL_SHOT("late-zero");printf("PASS C observed 3/5 to 0/5 remains in playable scene\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(28);keys=0;TICKS(2);assert(t->z==2780&&t->dayhp==0&&t->firezeromoves>=28&&(t->firemask&32));FL_SHOT("late-move-zero");printf("PASS C continued movement and gold contact at zero HUD, no inferred end\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(2);assert(t->x==250&&t->fireleaf&&t->dayhp==0);FL_SHOT("late-leaf");printf("PASS C green leaf form approached without invented reward or attack\n");
+ FL_BENCH("leaf");FL_ORBIT("leaf");
+ assert(t->x==250&&t->z==2780&&t->dayhp==0&&!t->overflow);
+ printf("PASS FIRELEAF actual approach and normal/close orbit\n");retro_unload_game();retro_deinit();dlclose(h);return 0;
+ #undef FL_ORBIT
+ #undef FL_BENCH
+ #undef FL_SHOT
+ #undef EA_TAP
+ }
+
+ if(argc>4&&!strcmp(argv[4],"fireoverhead")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  #define FL_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/fireoverhead-%s.ppm",tag);shot(file);printf("FIREOVERHEAD %s frame %u root %d %d %d yaw %d heading %d zoom %u lands %u walls %u hp %u mask %u portal %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->firelands,t->firewalls,t->dayhp,t->firemask,t->fireportal,t->overflow,t->polys);}while(0)
+  #define FL_BENCH(tag) do{unsigned ef=t->frames,maxpoly=0;for(int v=0;v<600;v++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}printf("FIREOVERHEADBENCH %s 600 VBlanks updates %u max polygons %u overflow %u\n",tag,t->frames-ef,maxpoly,t->overflow);assert(!t->overflow);unsigned elapsed=t->frames-ef;assert(elapsed<=180);if(elapsed<180)TICKS(180-elapsed);}while(0)
+  #define FL_ORBIT(label) do{for(int zm=0;zm<2;zm++){unsigned peak=0;for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(t->packetbytes>peak)peak=t->packetbytes;printf("FIREOVERHEADPACKET %s %d %d frame %u bytes %u drop %u\n",label,zm,k,t->frames,t->packetbytes,t->packetdrops);if(k%16==0){char tag[48];snprintf(tag,sizeof tag,"%s-orbit-%d-%d",label,zm,k/16);FL_SHOT(tag);}}keys=0;TICKS(2);assert(t->yaw==0&&!t->overflow);printf("FIREOVERHEADPACKETSUMMARY %s %d peak %u overflow %u\n",label,zm,peak,t->overflow);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);}}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=20;while(t->menuarea!=9&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==9&&t->menusub==6&&t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==7&&!t->menustate&&t->dayhp==5&&t->z==0);FL_SHOT("entry");printf("PASS C selector 6/1/9 opens distinct warm inner corridor\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(48);keys=0;TICKS(2);assert(t->z==480&&t->firering&&t->dayhp==5);FL_SHOT("rings");printf("PASS C red concentric pad reached from opening\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(18);keys=0;TICKS(2);assert(t->x==-180);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==680&&(t->firemask&1)&&t->fireflash&&t->dayhp==5);FL_SHOT("gold");printf("PASS C first local gold object and spark, HP retained\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(18);keys=0;TICKS(2);assert(t->x==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(22);keys=0;TICKS(2);assert(t->z==900&&(t->firemask&2));FL_SHOT("yellow");printf("PASS C yellow side opening and second local gold contact\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(37);keys=0;TICKS(2);assert(t->z==1270&&t->fireroom&&t->dayhp==5);FL_SHOT("room");printf("PASS C red chamber approached through dark inner route\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(4);keys=0;TICKS(3);assert(t->z==1310&&t->dayhp==4&&t->firedamage&&t->daydamage==1);FL_SHOT("damage");printf("PASS C observed 5/5 to 4/5 sequence with provisional local trigger\n");
+ TICKS(65);assert(t->dayhp==4&&t->daydamage==1&&!t->dayinvuln);FL_SHOT("health4");printf("PASS C no repeated damage after provisional one-time contact\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(16);keys=0;TICKS(2);assert(t->x==160);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(30);keys=0;TICKS(2);assert(t->z==1500&&t->y==0&&t->firewalls);FL_SHOT("shelf-edge");printf("PASS C purple raised shelf blocks grounded walk\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=1640&&t->y==-85&&t->fireshelf&&t->firelands==1&&(t->firemask&8)&&t->dayhp==4);FL_SHOT("shelf");printf("PASS C jump lands on violet shelf and gold sparkle\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(40);keys=0;TICKS(2);assert(t->z==1790&&t->y==-85);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(29);keys=0;TICKS(5);assert(t->z==2080&&t->y==0&&t->dayhp==4&&!t->overflow);FL_SHOT("old-limit");printf("PASS C previous boundary reaches later dark interior\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(17);keys=0;TICKS(2);assert(t->z==2250&&t->firelate&&t->dayhp==3&&t->firelatedamage==1&&t->firepuff&&t->daydamage==2);FL_SHOT("late-puff");printf("PASS C pale puff and observed 4/5 to 3/5 sequence\n");
+ TICKS(44);assert(t->dayhp==3&&!t->firepuff&&!t->dayinvuln);FL_SHOT("late-health3");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(16);keys=0;TICKS(2);assert(t->x==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(25);keys=0;TICKS(2);assert(t->z==2500&&t->dayhp==0&&t->firelatedamage==3&&t->daydamage==5);FL_SHOT("late-zero");printf("PASS C observed 3/5 to 0/5 remains in playable scene\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(28);keys=0;TICKS(2);assert(t->z==2780&&t->dayhp==0&&t->firezeromoves>=28&&(t->firemask&32));FL_SHOT("late-move-zero");printf("PASS C continued movement and gold contact at zero HUD, no inferred end\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(2);assert(t->x==250&&t->fireleaf&&t->dayhp==0);FL_SHOT("late-leaf");printf("PASS C green leaf form approached without invented reward or attack\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(45);keys=0;TICKS(2);assert(t->x==-200);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert(t->z==3080&&t->y==0);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16);keys=0;TICKS(18);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==3310&&t->y==-80);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==3880&&t->dayhp==0&&!t->overflow);FL_SHOT("old-late-limit");printf("PASS C narrow continuation from previous local boundary\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==4210&&t->dayhp==1&&t->firerecover&&t->daydamage==5);FL_SHOT("final-health1");printf("PASS C observed zero to one HUD recovery with provisional trigger\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(20);keys=0;TICKS(2);assert(t->x==0&&t->z==4210&&t->dayhp==1);FL_SHOT("center-entry");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==4410&&t->x==0&&t->dayhp==1);FL_SHOT("cluster-near");
+ FL_BENCH("cluster");FL_ORBIT("cluster");
+ assert(t->x==0&&t->z==4410&&t->dayhp==1&&!t->overflow);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(25);keys=0;TICKS(3);assert(t->z==4660&&t->dayhp==1);FL_SHOT("cluster-limit");
+ printf("PASS FIREOVERHEAD actual approach and normal/close orbit\n");retro_unload_game();retro_deinit();dlclose(h);return 0;
+ #undef FL_ORBIT
+ #undef FL_BENCH
+ #undef FL_SHOT
+ #undef EA_TAP
+ }
+
+ if(argc>4&&!strcmp(argv[4],"moonload")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=40;while(t->menuarea!=15&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==15&&t->menusub==6&&t->menulevel==3);
+  #define ML_LOAD(tag) do{unsigned b=0,v=0;keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;while((t->menustate||t->scene!=4)&&b<600){retro_run();b++;}assert(!t->menustate&&t->scene==4&&t->dayhp==5&&t->y==0&&t->moonphase==1);keys=0;unsigned goal=t->frames+1;while(t->frames<goal&&v<60){retro_run();v++;}assert(t->frames==goal&&!t->overflow);printf("MOONLOAD %s state %u VBlanks next %u frame %u root %d %d %d tick %u\n",tag,b,v,t->frames,t->x,t->y,t->z,t->moontick);shot("build/moonload-"tag".ppm");}while(0)
+  ML_LOAD("cold");
+  #define ML_WAIT(n,tag) do{unsigned left=8000;while(t->moontick<(n)&&left--)retro_run();assert(t->moontick>=(n));TICKS(2);printf("MOONPHASE %s tick %u phase %u root %d %d %d hp %u overflow %u\n",tag,t->moontick,t->moonphase,t->x,t->y,t->z,t->dayhp,t->overflow);shot("build/moonload-"tag".ppm");}while(0)
+  ML_WAIT(170,"clouds");ML_WAIT(425,"separated");ML_WAIT(645,"aligned");ML_WAIT(780,"fade");ML_WAIT(950,"black");ML_WAIT(1320,"corridor");
+  assert(t->moonphase==0&&t->dayhp==5&&t->x==0&&t->z==0&&!t->overflow);
+  #undef ML_WAIT
+  for(int n=0;n<2;n++){
+   EA_TAP((1u<<RETRO_DEVICE_ID_JOYPAD_SELECT)|(1u<<RETRO_DEVICE_ID_JOYPAD_START));assert(t->menustate==1);
+   EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2&&t->menuarea==15);
+   if(n==0){ML_LOAD("reload-1");}else{ML_LOAD("reload-2");}
+  }
+  printf("PASS MOONLOAD three actual area transitions\n");
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef ML_LOAD
+  #undef EA_TAP
+ }
+
+ if(argc>4&&!strcmp(argv[4],"sandrock")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  #define SP_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/sandrock-%s.ppm",tag);shot(file);printf("SANDROCK %s frame %u root %d %d %d yaw %d heading %d zoom %u lands %u walls %u hp %u mask %u plant %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->sandlands,t->sandwalls,t->dayhp,t->sandmask,t->sandplant,t->overflow,t->polys);}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=40;while(t->menuarea!=15&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==15&&t->menusub==6&&t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==4&&!t->menustate&&t->dayhp==5&&t->y==0&&t->moonphase==1);SP_SHOT("entry");printf("PASS C selector 6/1/7 distinct dark sandy area\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(65);keys=0;TICKS(2);assert(t->z==650&&t->y==0&&(t->sandmask&1)&&t->sandflash&&t->dayhp==5);SP_SHOT("clearing");printf("PASS C slope to ochre clearing, golden contact without health change\n");
+ TICKS(30);assert(!t->sandflash&&t->sandmask==1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(50);keys=0;TICKS(2);assert(t->z==1090&&t->sandwalls&&t->y==0);SP_SHOT("edge");printf("PASS C raised mossy rock blocks grounded movement\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(11);keys=0;TICKS(18);assert(t->z==1160&&t->y==-65&&t->sandrocks==1&&(t->sandmask&4));SP_SHOT("top");printf("PASS C jump lands on rock and contacts second route gold object\n");
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);SP_SHOT("top-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  for(int zoom=0;zoom<2;zoom++){
+   unsigned peak=0;for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(t->packetbytes>peak)peak=t->packetbytes;printf("SANDROCKPACKET %d %d frame %u bytes %u drop %u\n",zoom,k,t->frames,t->packetbytes,t->packetdrops);if(k%16==0){char tag[24];snprintf(tag,sizeof tag,"orbit-%d-%d",zoom,k/16);SP_SHOT(tag);}}
+   keys=0;TICKS(2);assert(t->yaw==0&&t->dayhp==5&&t->z==1160);printf("SANDROCKPACKETSUMMARY %d peak %u overflow %u\n",zoom,peak,t->overflow);
+   EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  }
+  unsigned ef=t->frames,maxpoly=0;for(int v=0;v<600;v++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
+  printf("PASS SANDROCK 600 VBlanks updates %u max polygons %u overflow %u\n",t->frames-ef,maxpoly,t->overflow);
+  assert(!t->overflow);
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef SP_SHOT
+  #undef EA_TAP
+ }
+
+ if(argc>4&&!strcmp(argv[4],"sandrocklate")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  #define SP_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/sandrocklate-%s.ppm",tag);shot(file);printf("SANDROCKLATE %s frame %u root %d %d %d yaw %d heading %d zoom %u lands %u walls %u hp %u mask %u plant %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->sandlands,t->sandwalls,t->dayhp,t->sandmask,t->sandplant,t->overflow,t->polys);}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=40;while(t->menuarea!=15&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==15&&t->menusub==6&&t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==4&&!t->menustate&&t->dayhp==5&&t->y==0&&t->moonphase==1);printf("PASS C selector 6/1/7 distinct dark sandy area\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(65);keys=0;TICKS(2);assert(t->z==650&&t->y==0&&(t->sandmask&1)&&t->sandflash&&t->dayhp==5);printf("PASS C slope to ochre clearing, golden contact without health change\n");
+ TICKS(30);assert(!t->sandflash&&t->sandmask==1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(50);keys=0;TICKS(2);assert(t->z==1090&&t->sandwalls&&t->y==0);printf("PASS C raised mossy rock blocks grounded movement\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(11);keys=0;TICKS(18);assert(t->z==1160&&t->y==-65&&t->sandrocks==1&&(t->sandmask&4));printf("PASS C jump lands on rock and contacts second route gold object\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(14);keys=0;TICKS(2);assert(t->z==1300&&t->y==-65);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(9);assert(t->z==1540&&t->y==-6);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(62);keys=0;TICKS(2);assert(t->z==2160&&t->sandplant&&t->dayhp==5);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(130);keys=0;TICKS(3);assert(t->z==3460&&t->sandlate);SP_SHOT("clearing");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(60);keys=0;TICKS(2);assert(t->z==3890&&t->y==0);SP_SHOT("edge");
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(14);keys=0;TICKS(18);assert(t->z>=3980&&t->z<=4000&&t->y==-82&&t->sandlatelands==1);SP_SHOT("top");
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);SP_SHOT("top-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  for(int i=0;i<8;i++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(2);char tag[24];snprintf(tag,sizeof tag,"orbit-%d",i);SP_SHOT(tag);}
+  assert(t->yaw==0&&t->dayhp==5&&!t->overflow);
+  unsigned ef=t->frames,maxpoly=0;for(int v=0;v<600;v++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
+  printf("PASS SANDROCKLATE 600 VBlanks updates %u max polygons %u overflow %u\n",t->frames-ef,maxpoly,t->overflow);
+  assert(!t->overflow);retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef SP_SHOT
+  #undef EA_TAP
+ }
+
+ if(argc>4&&!strcmp(argv[4],"sandlight")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  #define SP_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/sandlight-%s.ppm",tag);shot(file);printf("SANDLIGHT %s frame %u root %d %d %d yaw %d heading %d zoom %u lands %u walls %u hp %u mask %u plant %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->sandlands,t->sandwalls,t->dayhp,t->sandmask,t->sandplant,t->overflow,t->polys);}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=40;while(t->menuarea!=15&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==15&&t->menusub==6&&t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==4&&!t->menustate&&t->dayhp==5&&t->y==0&&t->moonphase==1);printf("PASS C selector 6/1/7 distinct dark sandy area\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(65);keys=0;TICKS(2);assert(t->z==650&&t->y==0&&(t->sandmask&1)&&t->sandflash&&t->dayhp==5);printf("PASS C slope to ochre clearing, golden contact without health change\n");
+ TICKS(30);assert(!t->sandflash&&t->sandmask==1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(50);keys=0;TICKS(2);assert(t->z==1090&&t->sandwalls&&t->y==0);printf("PASS C raised mossy rock blocks grounded movement\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(11);keys=0;TICKS(18);assert(t->z==1160&&t->y==-65&&t->sandrocks==1&&(t->sandmask&4));printf("PASS C jump lands on rock and contacts second route gold object\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(14);keys=0;TICKS(2);assert(t->z==1300&&t->y==-65);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(9);assert(t->z==1540&&t->y==-6);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(62);keys=0;TICKS(2);assert(t->z==2160&&t->sandplant&&t->dayhp==5);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(130);keys=0;TICKS(3);assert(t->z==3460&&t->sandlate);SP_SHOT("clearing");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(60);keys=0;TICKS(2);assert(t->z==3890&&t->y==0);SP_SHOT("edge");
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(14);keys=0;TICKS(18);assert(t->z>=3980&&t->z<=4000&&t->y==-82&&t->sandlatelands==1);SP_SHOT("top");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==4100);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z==4300&&t->y==0);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(34);keys=0;TICKS(2);assert(t->x==340&&t->sandlamp&&t->dayhp==5);SP_SHOT("lamp");
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);SP_SHOT("lamp-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  for(int zoom=0;zoom<2;zoom++){
+   unsigned peak=0;for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(t->packetbytes>peak)peak=t->packetbytes;printf("SANDLIGHTPACKET %d %d frame %u bytes %u drop %u\n",zoom,k,t->frames,t->packetbytes,t->packetdrops);if(k%16==0){char tag[24];snprintf(tag,sizeof tag,"orbit-%d-%d",zoom,k/16);SP_SHOT(tag);}}
+   keys=0;TICKS(2);assert(t->yaw==0&&t->dayhp==5&&t->z==4300&&t->x==340);printf("SANDLIGHTPACKETSUMMARY %d peak %u overflow %u\n",zoom,peak,t->overflow);
+   EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  }
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(120);keys=0;TICKS(3);assert(t->x==-690&&t->sandpale&&t->sandfeet>10);SP_SHOT("wall");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(69);keys=0;TICKS(2);assert(t->x==0);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(70);keys=0;TICKS(2);assert(t->z==4950&&t->y==0);SP_SHOT("shelf-approach");
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(15);keys=0;TICKS(18);assert(t->z>=5050&&t->y==-75&&t->sandshelf&&t->sandlatelands>=2);SP_SHOT("shelf");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(50);keys=0;TICKS(3);assert(t->z==5200&&t->scene==4&&!t->overflow&&t->dayhp==5);SP_SHOT("limit");
+  unsigned ef=t->frames,maxpoly=0;for(int v=0;v<600;v++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
+  printf("PASS SANDLIGHT 600 VBlanks updates %u max polygons %u overflow %u\n",t->frames-ef,maxpoly,t->overflow);
+  assert(!t->overflow);retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef SP_SHOT
+  #undef EA_TAP
+ }
+
+ if(argc>4&&!strcmp(argv[4],"firecorridor")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  #define FL_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/firecorridor-%s.ppm",tag);shot(file);printf("FIRECORRIDOR %s frame %u root %d %d %d yaw %d heading %d zoom %u lands %u walls %u hp %u mask %u portal %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->firelands,t->firewalls,t->dayhp,t->firemask,t->fireportal,t->overflow,t->polys);}while(0)
+  #define FL_BENCH(tag) do{unsigned ef=t->frames,maxpoly=0;for(int v=0;v<600;v++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}printf("FIREBENCH %s 600 VBlanks updates %u max polygons %u overflow %u\n",tag,t->frames-ef,maxpoly,t->overflow);assert(!t->overflow);unsigned elapsed=t->frames-ef;assert(elapsed<=180);if(elapsed<180)TICKS(180-elapsed);}while(0)
+  #define FL_ORBIT(label) do{for(int zm=0;zm<2;zm++){unsigned peak=0;for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(t->packetbytes>peak)peak=t->packetbytes;printf("FIREPACKET %s %d %d frame %u bytes %u drop %u\n",label,zm,k,t->frames,t->packetbytes,t->packetdrops);if(k%16==0){char tag[48];snprintf(tag,sizeof tag,"%s-orbit-%d-%d",label,zm,k/16);FL_SHOT(tag);}}keys=0;TICKS(2);assert(t->yaw==0&&!t->overflow);printf("FIREPACKETSUMMARY %s %d peak %u overflow %u\n",label,zm,peak,t->overflow);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);}}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=40;while(t->menuarea!=9&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==9&&t->menusub==6&&t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==7&&!t->menustate&&t->dayhp==5&&t->z==0);FL_SHOT("entry");FL_BENCH("entry");FL_ORBIT("entry");printf("PASS C selector 6/1/9 opens distinct warm inner corridor\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(48);keys=0;TICKS(2);assert(t->z==480&&t->firering&&t->dayhp==5);FL_SHOT("rings");printf("PASS C red concentric pad reached from opening\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(18);keys=0;TICKS(2);assert(t->x==-180);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==680&&(t->firemask&1)&&t->fireflash&&t->dayhp==5);FL_SHOT("gold");printf("PASS C first local gold object and spark, HP retained\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(18);keys=0;TICKS(2);assert(t->x==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(22);keys=0;TICKS(2);assert(t->z==900&&(t->firemask&2));FL_SHOT("yellow");printf("PASS C yellow side opening and second local gold contact\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(37);keys=0;TICKS(2);assert(t->z==1270&&t->fireroom&&t->dayhp==5);FL_SHOT("room");printf("PASS C red chamber approached through dark inner route\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(4);keys=0;TICKS(3);assert(t->z==1310&&t->dayhp==4&&t->firedamage&&t->daydamage==1);FL_SHOT("damage");printf("PASS C observed 5/5 to 4/5 sequence with provisional local trigger\n");
+ TICKS(65);assert(t->dayhp==4&&t->daydamage==1&&!t->dayinvuln);FL_SHOT("health4");FL_BENCH("red");FL_ORBIT("red");printf("PASS C no repeated damage after provisional one-time contact\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(16);keys=0;TICKS(2);assert(t->x==160);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(30);keys=0;TICKS(2);assert(t->z==1500&&t->y==0&&t->firewalls);FL_SHOT("shelf-edge");printf("PASS C purple raised shelf blocks grounded walk\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=1640&&t->y==-85&&t->fireshelf&&t->firelands==1&&(t->firemask&8)&&t->dayhp==4);FL_SHOT("shelf");printf("PASS C jump lands on violet shelf and gold sparkle\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(40);keys=0;TICKS(2);assert(t->z==1790&&t->y==-85);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(29);keys=0;TICKS(5);assert(t->z==2080&&t->y==0&&t->dayhp==4&&!t->overflow);FL_SHOT("old-limit");printf("PASS C previous boundary reaches later dark interior\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(17);keys=0;TICKS(2);assert(t->z==2250&&t->firelate&&t->dayhp==3&&t->firelatedamage==1&&t->firepuff&&t->daydamage==2);FL_SHOT("late-puff");printf("PASS C pale puff and observed 4/5 to 3/5 sequence\n");
+ TICKS(44);assert(t->dayhp==3&&!t->firepuff&&!t->dayinvuln);FL_SHOT("late-health3");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(16);keys=0;TICKS(2);assert(t->x==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(25);keys=0;TICKS(2);assert(t->z==2500&&t->dayhp==0&&t->firelatedamage==3&&t->daydamage==5);FL_SHOT("late-zero");printf("PASS C observed 3/5 to 0/5 remains in playable scene\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(28);keys=0;TICKS(2);assert(t->z==2780&&t->dayhp==0&&t->firezeromoves>=28&&(t->firemask&32));FL_SHOT("late-move-zero");printf("PASS C continued movement and gold contact at zero HUD, no inferred end\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(2);assert(t->x==250&&t->fireleaf&&t->dayhp==0);FL_SHOT("late-leaf");printf("PASS C green leaf form approached without invented reward or attack\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(45);keys=0;TICKS(2);assert(t->x==-200);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert(t->z==3080&&t->y==0);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16);keys=0;TICKS(18);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==3310&&t->y==-80);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");FL_BENCH("late");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==3880&&t->dayhp==0&&!t->overflow);FL_SHOT("old-late-limit");printf("PASS C narrow continuation from previous local boundary\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==4210&&t->dayhp==1&&t->firerecover&&t->daydamage==5);FL_SHOT("final-health1");printf("PASS C observed zero to one HUD recovery with provisional trigger\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(55);keys=0;TICKS(3);assert(t->z==4660&&t->dayhp==1);FL_SHOT("final-cluster");printf("PASS C overhead violet cluster and local narrow passage boundary\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(111);keys=0;TICKS(2);assert(t->z==3550&&t->firereturnring&&t->firepuff&&t->dayhp==1);FL_SHOT("final-ring-return");printf("PASS C return to concentric pad and pale puff, HP retained\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(115);keys=0;TICKS(3);assert(t->x==950&&t->firebranch&&!t->fireportal&&t->dayhp==1);FL_SHOT("final-yellow");printf("PASS C lateral route to bright yellow polygon\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(15);keys=0;TICKS(2);assert(t->x==1100&&t->fireportal==1&&t->dayhp==1);FL_SHOT("final-enter");printf("PASS C bright opening reached; no original destination asserted\n");
+ TICKS(20);assert(t->fireportal==2&&!t->polys&&t->dayhp==1);FL_SHOT("final-black");printf("PASS C black transition consistent with recording\n");
+ TICKS(90);assert(t->fireportal==3&&t->firereturns==1&&!t->x&&!t->z&&t->dayhp==1&&t->scene==7);FL_SHOT("final-return");printf("PASS C local replay of observed interior return retaining 1/5; skipped unverified exterior\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(48);keys=0;TICKS(3);assert(t->z==480&&t->dayhp==0&&t->firereturnhit&&t->daydamage==6&&t->scene==7&&!t->overflow);FL_SHOT("limit");printf("PASS C observed 1/5 to 0/5 reaction after return, no invented ending\n");
+ assert(!t->overflow);printf("PASS FIRECORRIDOR actual area route and two orbit groups\n");retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef FL_ORBIT
+  #undef FL_BENCH
+  #undef FL_SHOT
+  #undef EA_TAP
+ }
+
+ if(argc>4&&!strcmp(argv[4],"fireboundary")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  #define FL_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/fireboundary-%s.ppm",tag);shot(file);printf("FIREBOUNDARY %s frame %u root %d %d %d yaw %d heading %d zoom %u lands %u walls %u hp %u mask %u portal %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->firelands,t->firewalls,t->dayhp,t->firemask,t->fireportal,t->overflow,t->polys);}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=40;while(t->menuarea!=9&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==9&&t->menusub==6&&t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==7&&!t->menustate&&t->dayhp==5&&t->z==0);FL_SHOT("entry");printf("PASS C selector 6/1/9 opens distinct warm inner corridor\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(48);keys=0;TICKS(2);assert(t->z==480&&t->firering&&t->dayhp==5);FL_SHOT("rings");printf("PASS C red concentric pad reached from opening\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(13);keys=0;TICKS(2);assert(t->z==610);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(45);keys=0;TICKS(2);assert(t->x==330&&t->z==610&&t->y==0&&t->dayhp==5);FL_SHOT("early-edge");
+ EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);FL_SHOT("early-edge-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(33);keys=0;TICKS(2);assert(t->x==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(13);keys=0;TICKS(2);assert(t->z==480);
+
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(18);keys=0;TICKS(2);assert(t->x==-180);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==680&&(t->firemask&1)&&t->fireflash&&t->dayhp==5);FL_SHOT("gold");printf("PASS C first local gold object and spark, HP retained\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(18);keys=0;TICKS(2);assert(t->x==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(22);keys=0;TICKS(2);assert(t->z==900&&(t->firemask&2));FL_SHOT("yellow");printf("PASS C yellow side opening and second local gold contact\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(37);keys=0;TICKS(2);assert(t->z==1270&&t->fireroom&&t->dayhp==5);FL_SHOT("room");printf("PASS C red chamber approached through dark inner route\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(4);keys=0;TICKS(3);assert(t->z==1310&&t->dayhp==4&&t->firedamage&&t->daydamage==1);FL_SHOT("damage");printf("PASS C observed 5/5 to 4/5 sequence with provisional local trigger\n");
+ TICKS(65);assert(t->dayhp==4&&t->daydamage==1&&!t->dayinvuln);FL_SHOT("health4");printf("PASS C no repeated damage after provisional one-time contact\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(16);keys=0;TICKS(2);assert(t->x==160);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(30);keys=0;TICKS(2);assert(t->z==1500&&t->y==0&&t->firewalls);FL_SHOT("shelf-edge");printf("PASS C purple raised shelf blocks grounded walk\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=1640&&t->y==-85&&t->fireshelf&&t->firelands==1&&(t->firemask&8)&&t->dayhp==4);FL_SHOT("shelf");printf("PASS C jump lands on violet shelf and gold sparkle\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(40);keys=0;TICKS(2);assert(t->z==1790&&t->y==-85);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(29);keys=0;TICKS(5);assert(t->z==2080&&t->y==0&&t->dayhp==4&&!t->overflow);FL_SHOT("old-limit");printf("PASS C previous boundary reaches later dark interior\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(17);keys=0;TICKS(2);assert(t->z==2250&&t->firelate&&t->dayhp==3&&t->firelatedamage==1&&t->firepuff&&t->daydamage==2);FL_SHOT("late-puff");printf("PASS C pale puff and observed 4/5 to 3/5 sequence\n");
+ TICKS(44);assert(t->dayhp==3&&!t->firepuff&&!t->dayinvuln);FL_SHOT("late-health3");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(16);keys=0;TICKS(2);assert(t->x==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(25);keys=0;TICKS(2);assert(t->z==2500&&t->dayhp==0&&t->firelatedamage==3&&t->daydamage==5);FL_SHOT("late-zero");printf("PASS C observed 3/5 to 0/5 remains in playable scene\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(28);keys=0;TICKS(2);assert(t->z==2780&&t->dayhp==0&&t->firezeromoves>=28&&(t->firemask&32));FL_SHOT("late-move-zero");printf("PASS C continued movement and gold contact at zero HUD, no inferred end\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(2);assert(t->x==250&&t->fireleaf&&t->dayhp==0);FL_SHOT("late-leaf");printf("PASS C green leaf form approached without invented reward or attack\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(45);keys=0;TICKS(2);assert(t->x==-200);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert(t->z==3080&&t->y==0);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16);keys=0;TICKS(18);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==3310&&t->y==-80);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
+
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(31);keys=0;TICKS(2);assert(t->z==3860&&t->x==-200);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(70);keys=0;TICKS(2);assert(t->x==500&&t->z==3860&&t->y==0&&t->dayhp==0);FL_SHOT("late-support");
+ EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);FL_SHOT("late-support-close");EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(10);keys=0;TICKS(2);assert(t->x==520&&t->z==3860);FL_SHOT("late-edge");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(5);keys=0;TICKS(2);assert(t->z==3870&&t->x==520&&t->y==0);FL_SHOT("narrow-block");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(15);keys=0;TICKS(2);assert(t->x==370);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(1);keys=0;TICKS(2);assert(t->z==3880&&t->x==370&&t->y==0);FL_SHOT("narrow-enter");
+ assert(!t->overflow);printf("PASS FIREBOUNDARY two actual side routes and unchanged collisions\n");retro_unload_game();retro_deinit();dlclose(h);return 0;
+ #undef FL_SHOT
+ #undef EA_TAP
+ }
+
+ if(argc>4&&!strcmp(argv[4],"fireleaf")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  #define FL_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/fireleaf-%s.ppm",tag);shot(file);printf("FIRELEAF %s frame %u root %d %d %d yaw %d heading %d zoom %u lands %u walls %u hp %u mask %u portal %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->firelands,t->firewalls,t->dayhp,t->firemask,t->fireportal,t->overflow,t->polys);}while(0)
+  #define FL_BENCH(tag) do{unsigned ef=t->frames,maxpoly=0;for(int v=0;v<600;v++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}printf("FIRELEAFBENCH %s 600 VBlanks updates %u max polygons %u overflow %u\n",tag,t->frames-ef,maxpoly,t->overflow);assert(!t->overflow);unsigned elapsed=t->frames-ef;assert(elapsed<=180);if(elapsed<180)TICKS(180-elapsed);}while(0)
+  #define FL_ORBIT(label) do{for(int zm=0;zm<2;zm++){unsigned peak=0;for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(t->packetbytes>peak)peak=t->packetbytes;printf("FIRELEAFPACKET %s %d %d frame %u bytes %u drop %u\n",label,zm,k,t->frames,t->packetbytes,t->packetdrops);if(k%16==0){char tag[48];snprintf(tag,sizeof tag,"%s-orbit-%d-%d",label,zm,k/16);FL_SHOT(tag);}}keys=0;TICKS(2);assert(t->yaw==0&&!t->overflow);printf("FIRELEAFPACKETSUMMARY %s %d peak %u overflow %u\n",label,zm,peak,t->overflow);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);}}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=40;while(t->menuarea!=9&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==9&&t->menusub==6&&t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==7&&!t->menustate&&t->dayhp==5&&t->z==0);FL_SHOT("entry");printf("PASS C selector 6/1/9 opens distinct warm inner corridor\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(48);keys=0;TICKS(2);assert(t->z==480&&t->firering&&t->dayhp==5);FL_SHOT("rings");printf("PASS C red concentric pad reached from opening\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(18);keys=0;TICKS(2);assert(t->x==-180);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==680&&(t->firemask&1)&&t->fireflash&&t->dayhp==5);FL_SHOT("gold");printf("PASS C first local gold object and spark, HP retained\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(18);keys=0;TICKS(2);assert(t->x==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(22);keys=0;TICKS(2);assert(t->z==900&&(t->firemask&2));FL_SHOT("yellow");printf("PASS C yellow side opening and second local gold contact\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(37);keys=0;TICKS(2);assert(t->z==1270&&t->fireroom&&t->dayhp==5);FL_SHOT("room");printf("PASS C red chamber approached through dark inner route\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(4);keys=0;TICKS(3);assert(t->z==1310&&t->dayhp==4&&t->firedamage&&t->daydamage==1);FL_SHOT("damage");printf("PASS C observed 5/5 to 4/5 sequence with provisional local trigger\n");
+ TICKS(65);assert(t->dayhp==4&&t->daydamage==1&&!t->dayinvuln);FL_SHOT("health4");printf("PASS C no repeated damage after provisional one-time contact\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(16);keys=0;TICKS(2);assert(t->x==160);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(30);keys=0;TICKS(2);assert(t->z==1500&&t->y==0&&t->firewalls);FL_SHOT("shelf-edge");printf("PASS C purple raised shelf blocks grounded walk\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=1640&&t->y==-85&&t->fireshelf&&t->firelands==1&&(t->firemask&8)&&t->dayhp==4);FL_SHOT("shelf");printf("PASS C jump lands on violet shelf and gold sparkle\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(40);keys=0;TICKS(2);assert(t->z==1790&&t->y==-85);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(29);keys=0;TICKS(5);assert(t->z==2080&&t->y==0&&t->dayhp==4&&!t->overflow);FL_SHOT("old-limit");printf("PASS C previous boundary reaches later dark interior\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(17);keys=0;TICKS(2);assert(t->z==2250&&t->firelate&&t->dayhp==3&&t->firelatedamage==1&&t->firepuff&&t->daydamage==2);FL_SHOT("late-puff");printf("PASS C pale puff and observed 4/5 to 3/5 sequence\n");
+ TICKS(44);assert(t->dayhp==3&&!t->firepuff&&!t->dayinvuln);FL_SHOT("late-health3");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(16);keys=0;TICKS(2);assert(t->x==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(25);keys=0;TICKS(2);assert(t->z==2500&&t->dayhp==0&&t->firelatedamage==3&&t->daydamage==5);FL_SHOT("late-zero");printf("PASS C observed 3/5 to 0/5 remains in playable scene\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(28);keys=0;TICKS(2);assert(t->z==2780&&t->dayhp==0&&t->firezeromoves>=28&&(t->firemask&32));FL_SHOT("late-move-zero");printf("PASS C continued movement and gold contact at zero HUD, no inferred end\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(2);assert(t->x==250&&t->fireleaf&&t->dayhp==0);FL_SHOT("late-leaf");printf("PASS C green leaf form approached without invented reward or attack\n");
+ FL_BENCH("leaf");FL_ORBIT("leaf");
+ assert(t->x==250&&t->z==2780&&t->dayhp==0&&!t->overflow);
+ printf("PASS FIRELEAF actual approach and normal/close orbit\n");retro_unload_game();retro_deinit();dlclose(h);return 0;
+ #undef FL_ORBIT
+ #undef FL_BENCH
+ #undef FL_SHOT
+ #undef EA_TAP
+ }
+
+ if(argc>4&&!strcmp(argv[4],"fireoverhead")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  #define FL_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/fireoverhead-%s.ppm",tag);shot(file);printf("FIREOVERHEAD %s frame %u root %d %d %d yaw %d heading %d zoom %u lands %u walls %u hp %u mask %u portal %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->firelands,t->firewalls,t->dayhp,t->firemask,t->fireportal,t->overflow,t->polys);}while(0)
+  #define FL_BENCH(tag) do{unsigned ef=t->frames,maxpoly=0;for(int v=0;v<600;v++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}printf("FIREOVERHEADBENCH %s 600 VBlanks updates %u max polygons %u overflow %u\n",tag,t->frames-ef,maxpoly,t->overflow);assert(!t->overflow);unsigned elapsed=t->frames-ef;assert(elapsed<=180);if(elapsed<180)TICKS(180-elapsed);}while(0)
+  #define FL_ORBIT(label) do{for(int zm=0;zm<2;zm++){unsigned peak=0;for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(t->packetbytes>peak)peak=t->packetbytes;printf("FIREOVERHEADPACKET %s %d %d frame %u bytes %u drop %u\n",label,zm,k,t->frames,t->packetbytes,t->packetdrops);if(k%16==0){char tag[48];snprintf(tag,sizeof tag,"%s-orbit-%d-%d",label,zm,k/16);FL_SHOT(tag);}}keys=0;TICKS(2);assert(t->yaw==0&&!t->overflow);printf("FIREOVERHEADPACKETSUMMARY %s %d peak %u overflow %u\n",label,zm,peak,t->overflow);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);}}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=40;while(t->menuarea!=9&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==9&&t->menusub==6&&t->menulevel==3);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==7&&!t->menustate&&t->dayhp==5&&t->z==0);FL_SHOT("entry");printf("PASS C selector 6/1/9 opens distinct warm inner corridor\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(48);keys=0;TICKS(2);assert(t->z==480&&t->firering&&t->dayhp==5);FL_SHOT("rings");printf("PASS C red concentric pad reached from opening\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(18);keys=0;TICKS(2);assert(t->x==-180);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==680&&(t->firemask&1)&&t->fireflash&&t->dayhp==5);FL_SHOT("gold");printf("PASS C first local gold object and spark, HP retained\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(18);keys=0;TICKS(2);assert(t->x==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(22);keys=0;TICKS(2);assert(t->z==900&&(t->firemask&2));FL_SHOT("yellow");printf("PASS C yellow side opening and second local gold contact\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(37);keys=0;TICKS(2);assert(t->z==1270&&t->fireroom&&t->dayhp==5);FL_SHOT("room");printf("PASS C red chamber approached through dark inner route\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(4);keys=0;TICKS(3);assert(t->z==1310&&t->dayhp==4&&t->firedamage&&t->daydamage==1);FL_SHOT("damage");printf("PASS C observed 5/5 to 4/5 sequence with provisional local trigger\n");
+ TICKS(65);assert(t->dayhp==4&&t->daydamage==1&&!t->dayinvuln);FL_SHOT("health4");printf("PASS C no repeated damage after provisional one-time contact\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(16);keys=0;TICKS(2);assert(t->x==160);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(30);keys=0;TICKS(2);assert(t->z==1500&&t->y==0&&t->firewalls);FL_SHOT("shelf-edge");printf("PASS C purple raised shelf blocks grounded walk\n");
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(18);assert(t->z>=1640&&t->y==-85&&t->fireshelf&&t->firelands==1&&(t->firemask&8)&&t->dayhp==4);FL_SHOT("shelf");printf("PASS C jump lands on violet shelf and gold sparkle\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(40);keys=0;TICKS(2);assert(t->z==1790&&t->y==-85);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(29);keys=0;TICKS(5);assert(t->z==2080&&t->y==0&&t->dayhp==4&&!t->overflow);FL_SHOT("old-limit");printf("PASS C previous boundary reaches later dark interior\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(17);keys=0;TICKS(2);assert(t->z==2250&&t->firelate&&t->dayhp==3&&t->firelatedamage==1&&t->firepuff&&t->daydamage==2);FL_SHOT("late-puff");printf("PASS C pale puff and observed 4/5 to 3/5 sequence\n");
+ TICKS(44);assert(t->dayhp==3&&!t->firepuff&&!t->dayinvuln);FL_SHOT("late-health3");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(16);keys=0;TICKS(2);assert(t->x==0);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(25);keys=0;TICKS(2);assert(t->z==2500&&t->dayhp==0&&t->firelatedamage==3&&t->daydamage==5);FL_SHOT("late-zero");printf("PASS C observed 3/5 to 0/5 remains in playable scene\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(28);keys=0;TICKS(2);assert(t->z==2780&&t->dayhp==0&&t->firezeromoves>=28&&(t->firemask&32));FL_SHOT("late-move-zero");printf("PASS C continued movement and gold contact at zero HUD, no inferred end\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(2);assert(t->x==250&&t->fireleaf&&t->dayhp==0);FL_SHOT("late-leaf");printf("PASS C green leaf form approached without invented reward or attack\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(45);keys=0;TICKS(2);assert(t->x==-200);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert(t->z==3080&&t->y==0);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16);keys=0;TICKS(18);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==3310&&t->y==-80);
+ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==3880&&t->dayhp==0&&!t->overflow);FL_SHOT("old-late-limit");printf("PASS C narrow continuation from previous local boundary\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==4210&&t->dayhp==1&&t->firerecover&&t->daydamage==5);FL_SHOT("final-health1");printf("PASS C observed zero to one HUD recovery with provisional trigger\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(20);keys=0;TICKS(2);assert(t->x==0&&t->z==4210&&t->dayhp==1);FL_SHOT("center-entry");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==4410&&t->x==0&&t->dayhp==1);FL_SHOT("cluster-near");
+ FL_BENCH("cluster");FL_ORBIT("cluster");
+ assert(t->x==0&&t->z==4410&&t->dayhp==1&&!t->overflow);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(25);keys=0;TICKS(3);assert(t->z==4660&&t->dayhp==1);FL_SHOT("cluster-limit");
+ printf("PASS FIREOVERHEAD actual approach and normal/close orbit\n");retro_unload_game();retro_deinit();dlclose(h);return 0;
+ #undef FL_ORBIT
+ #undef FL_BENCH
+ #undef FL_SHOT
+ #undef EA_TAP
+ }
+
  if(argc>4&&!strcmp(argv[4],"menuatlas")){
   // Real input to state submission, plus the next completed frame to
   // account for double buffering. Both counts are measured in VBlanks.

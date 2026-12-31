@@ -1,0 +1,24 @@
+PASS only native trunk geometry, supplementary atlas upload and dependency change; collision and all routes exact
+PASS reproducible independent RGB555 indexed cool bark atlas
+PASS independent old/new trunk-off source deltas
+PASS exe sandrock PASS SANDROCK 600 VBlanks updates 150 max polygons 1538 overflow 0 => PASS SANDROCK 600 VBlanks updates 150 max polygons 1493 overflow 0
+PASS exe sandrock: 21 matched native views, 21 changed, all 269,849 changes confined to actual trunk support, trunk-off backgrounds and gameplay exact
+PASS exe sandrock: 16 sampled orbit HUD masks exact
+PASS exe: 256 normal/close Area7 orbit updates, zero rejects, peak 43004 of114688
+PASS exe sandrocklate PASS SANDROCKLATE 600 VBlanks updates 120 max polygons 1377 overflow 0 => PASS SANDROCKLATE 600 VBlanks updates 120 max polygons 1327 overflow 0
+PASS exe sandrocklate: 12 matched native views, 12 changed, all 169,271 changes confined to actual trunk support, trunk-off backgrounds and gameplay exact
+PASS exe sandrocklate: 8 sampled orbit HUD masks exact
+PASS exe: previous plant 256 orbit updates, zero drops and 16 HUD masks
+PASS exe: escortpacket 2816 exact counter updates, zero rejects, 352 HUD masks
+PASS exe: escortfirstpacket 256 exact counter updates, zero rejects, 32 HUD masks
+PASS cue sandrock PASS SANDROCK 600 VBlanks updates 150 max polygons 1538 overflow 0 => PASS SANDROCK 600 VBlanks updates 150 max polygons 1493 overflow 0
+PASS cue sandrock: 21 matched native views, 21 changed, all 269,849 changes confined to actual trunk support, trunk-off backgrounds and gameplay exact
+PASS cue sandrock: 16 sampled orbit HUD masks exact
+PASS cue: 256 normal/close Area7 orbit updates, zero rejects, peak 43004 of114688
+PASS cue sandrocklate PASS SANDROCKLATE 600 VBlanks updates 120 max polygons 1377 overflow 0 => PASS SANDROCKLATE 600 VBlanks updates 120 max polygons 1327 overflow 0
+PASS cue sandrocklate: 12 matched native views, 12 changed, all 169,271 changes confined to actual trunk support, trunk-off backgrounds and gameplay exact
+PASS cue sandrocklate: 8 sampled orbit HUD masks exact
+PASS cue: previous plant 256 orbit updates, zero drops and 16 HUD masks
+PASS cue: escortpacket 2816 exact counter updates, zero rejects, 352 HUD masks
+PASS cue: escortfirstpacket 256 exact counter updates, zero rejects, 32 HUD masks
+PASS 305 matching full-suite non-Area7 captures byte-identical across old/new build

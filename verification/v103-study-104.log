@@ -1,0 +1,34 @@
+PASS only the ring visual model changes, original placements/contact regions/health/route and test harness exact
+PASS all 8,192 corridor/growth words exact, new 4,096 opaque ring words
+PASS reproducible independent RGB555 ring RLE atlas
+PASS independent old/new ring-off source deltas
+SOURCE selected C1228/C1287 wood-ring crops; local palette only, different perspective [[100, 3, 0], [127, 18, 0], [160, 33, 3], [190, 51, 12], [219, 65, 23]]
+PASS exe: all three 100/600 VBlank benchmarks and maximum polygons exact
+PASS exe firecorridor-final-ring-return: source-local palette distance 735 -> 157
+PASS exe firecorridor-gold: source-local palette distance 735 -> 129
+PASS exe firecorridor-late-rings: source-local palette distance 735 -> 157
+PASS exe firecorridor-limit: source-local palette distance 711 -> 137
+PASS exe firecorridor-rings: source-local palette distance 711 -> 137
+PASS exe: 58 actual matched views, 34 changed, all 127,554 changes confined to ring support; off backgrounds and states exact; selected aggregate palette 3627 -> 717, all5 improve
+PASS exe: 512 entry/red normal/close orbit updates, zero rejects peak 69432 of114688 and all32 HUD masks exact
+PASS exe: prior 24 side-route states and seven held-out HUDs exact
+PASS exe: sandrock 256 exact counter updates, zero rejects, all 21 actual images byte-identical
+PASS exe: sandplant 256 exact counter updates, zero rejects, all 23 actual images byte-identical
+PASS exe: sandlight 256 exact counter updates, zero rejects, all 25 actual images byte-identical
+PASS exe: escortpacket 2816 exact counter updates, zero rejects, all 352 actual images byte-identical
+PASS exe: escortfirstpacket 256 exact counter updates, zero rejects, all 32 actual images byte-identical
+PASS cue: all three 100/600 VBlank benchmarks and maximum polygons exact
+PASS cue firecorridor-final-ring-return: source-local palette distance 735 -> 157
+PASS cue firecorridor-gold: source-local palette distance 735 -> 129
+PASS cue firecorridor-late-rings: source-local palette distance 735 -> 157
+PASS cue firecorridor-limit: source-local palette distance 711 -> 137
+PASS cue firecorridor-rings: source-local palette distance 711 -> 137
+PASS cue: 58 actual matched views, 34 changed, all 127,554 changes confined to ring support; off backgrounds and states exact; selected aggregate palette 3627 -> 717, all5 improve
+PASS cue: 512 entry/red normal/close orbit updates, zero rejects peak 69432 of114688 and all32 HUD masks exact
+PASS cue: prior 24 side-route states and seven held-out HUDs exact
+PASS cue: sandrock 256 exact counter updates, zero rejects, all 21 actual images byte-identical
+PASS cue: sandplant 256 exact counter updates, zero rejects, all 23 actual images byte-identical
+PASS cue: sandlight 256 exact counter updates, zero rejects, all 25 actual images byte-identical
+PASS cue: escortpacket 2816 exact counter updates, zero rejects, all 352 actual images byte-identical
+PASS cue: escortfirstpacket 256 exact counter updates, zero rejects, all 32 actual images byte-identical
+PASS 292 matching full-suite non-Area9 captures byte-identical across old/new build

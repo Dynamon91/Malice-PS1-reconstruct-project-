@@ -511,3 +511,7 @@ Cool shadow in Area13, warm/dark lunar pools, warm/carmine fire cast, independen
 ### v0.102 — shared human movement poses
 
 Source-guided wider stepping motion, alternating foot lift and bent knees, subtle free-arm swing, connected forward upper-body lean and airborne tuck, preserving root movement, jump/landing and controls. 31 controller-driven matched motion views per format, 24 changing exclusively on visible model support; 274 unrelated full-suite screens exact, 3,584 stress updates each without rejected GPU submissions. [Evidence notes](docs/alice-gait-priority-v102.md).
+
+### v0.103 — coherent environment and illumination integration
+
+Twelve independent native studies of the sandy clearing, fiery interior and lunar eclipse are integrated with the current human Alice model. Irregular bark, later ochre floor lighting and pale flank, smoky fire materials, corrected visible side boundary, forms and eclipse relief/clouds, with lossless lunar atlas compression. 240 controller verifications per format, 39 preserved fixed-phase human model images and 4,864 matched stress updates per format, zero rejected GPU submissions. [Evidence notes](docs/environment-integration-v103.md).

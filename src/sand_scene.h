@@ -5,6 +5,8 @@
 #include "sand_late_textures.h"
 #include "sand_early_light.h"
 #include "sand_rock_texture.h"
+#include "sand_trunk_texture.h"
+#include "sand_late_light.h"
 static uint16_t sand_page,sand_late_page;
 static unsigned sand_late_seen,sand_lamp_seen,sand_pale_seen,sand_shelf_seen,sand_late_lands,sand_foot_count,sand_foot_head,sand_step_tick;
 typedef struct {short x,z;unsigned age;} SandPrint;
@@ -38,6 +40,7 @@ static void sand_load(void){
  RECT r={768,256,128,64};dialog_upload_indexed(&r,(IndexedTexture)INDEXED_TEXTURE(sand_tex));sand_page=getTPage(2,0,768,256);
  RECT q={896,256,128,64};dialog_upload_indexed(&q,(IndexedTexture)INDEXED_TEXTURE(sand_late_tex));sand_late_page=getTPage(2,0,896,256);
  RECT rock={768,384,96,64};dialog_upload_indexed(&rock,(IndexedTexture)INDEXED_TEXTURE(sand_rock_tex));
+ RECT bark={864,384,64,64};dialog_upload_indexed(&bark,(IndexedTexture)INDEXED_TEXTURE(sand_trunk_tex));
  day_alice_load();day_combat_load();sand_reset();
 }
 static void sand_step(unsigned keys,unsigned pressed){
@@ -103,10 +106,24 @@ static void sand_rock(int x,int z,int h,int r){
  }
  tpage=old;cull_back=old_cull;texture_shade=128;
 }
+// C835: flared angular blue base, crooked broad bark; C898/C905 dark
+// green silhouettes later. Exact original tree identity/topology unknown.
 static void sand_trunk(int x,int z,int r,int height){
  if(!coarse_visible(x,z,r+160))return;
- Pos p[3][8];for(int j=0;j<3;j++)for(int i=0;i<8;i++){int a=i*512,rr=r+(j==0?55:j==2?-18:0);p[j][i]=(Pos){x+mul(rr,icos(a))+j*25,-j*height/2,z+mul(rr,isin(a))};}
- for(int j=0;j<2;j++)for(int i=0;i<8;i++){int k=(i+1)&7;texture_shade=46+i*10;sand_quad(p[j][i],p[j][k],p[j+1][i],p[j+1][k],2);}texture_shade=128;
+ static const short shape[]={0,-18,-27,-12,-30,-7,-22,-9};
+ Pos p[3][8];for(int j=0;j<3;j++)for(int i=0;i<8;i++){
+  int a=i*512,rr=r+(j==0?55:j==2?-18:0)+(shape[(i+(x<0?2:0))&7]>>(j!=0));
+  p[j][i]=(Pos){x+mul(rr,icos(a))+j*25,-j*height/2,z+mul(rr,isin(a))};
+ }
+ uint16_t old=tpage;tpage=sand_page;int old_cull=cull_back;cull_back=1;
+ int u=z>3220?128:96;static const short shading[]={91,111,139,145,116,76,61,83};
+ for(int j=0;j<2;j++)for(int i=0;i<8;i++){int k=(i+1)&7;
+  int u0=u+(i&1?31:0),u1=u+(i&1?0:31),v0=191-j*31,v1=v0-31;
+  texture_shade=shading[i]-(j==0?12:0);
+  ttri(p[j][i],p[j+1][i],p[j][k],u0,v0,u0,v1,u1,v0);
+  ttri(p[j][k],p[j+1][i],p[j+1][k],u1,v0,u0,v1,u1,v1);
+ }
+ cull_back=old_cull;tpage=old;texture_shade=128;
 }
 // Local native Gouraud plant facets; clipped planes retain flat fallback
 // rather than submitting unsafe near-plane coordinates.
@@ -165,28 +182,11 @@ static void sand_plant_draw(void){
  for(int i=0;i<6;i++){int a=i*683,dx=mul(53,icos(a)),dz=mul(53,isin(a));tri((Pos){x+dx,y-255,z+dz},(Pos){x+mul(dx,4800),y-209,z+mul(dz,4800)},(Pos){x+dx+mul(6,isin(a)),y-242,z+dz-mul(6,icos(a))},0xb3d929);}
 }
 // Observed ochre clearing, pools of yellow light, pale mottled wall and purple shelf.
-static int sand_light(int x,int z){
- int dx=x-SAND_LAMP_X,dz=z-SAND_LAMP_Z;
- int q=clamp(150-(dx*dx+dz*dz)/620,0,150);
- // Broad shadow patches close to roots and rocks, continuous vertex tint.
- int d1=(x+630)*(x+630)+(z-4220)*(z-4220),d2=(x-660)*(x-660)+(z-3460)*(z-3460);
- int moss=clamp(72-d1/3200,0,72)+clamp(60-d2/3000,0,60);
- return (clamp(125+q-moss,0,255)<<16)|(clamp(116+q-moss/2,0,255)<<8)|clamp(100+q/2-moss/2,0,255);
-}
-static void sand_gttri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2){
- if(depth(a)<104||depth(b)<104||depth(c)<104){
-  texture_tint=sand_light((a.x+b.x+c.x)/3,(a.z+b.z+c.z)/3);ttri(a,b,c,u0,v0,u1,v1,u2,v2);texture_tint=0;return;}
- short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
- if(next+sizeof(POLY_GT3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
- POLY_GT3*p=(POLY_GT3*)next;setPolyGT3(p);
- unsigned ca=sand_light(a.x,a.z),cb=sand_light(b.x,b.z),cc=sand_light(c.x,c.z);
- setRGB0(p,ca>>16,(ca>>8)&255,ca&255);setRGB1(p,cb>>16,(cb>>8)&255,cb&255);setRGB2(p,cc>>16,(cc>>8)&255,cc&255);
- setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);setUV3(p,u0,v0,u1,v1,u2,v2);p->tpage=tpage;p->clut=0;
- addPrim(db[active].ot+clamp(z+500,1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
-}
+// Use the same native flat/Gouraud textured primitive as the early floor.
+static void sand_early_tri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2,unsigned ca,unsigned cb,unsigned cc);
 static void sand_late_world(void){
  uint16_t old=tpage;tpage=sand_late_page;ground_pass=1;
- for(int z=2560;z<SAND_END;){int zz=clamp(z+110,2560,SAND_END);
+ for(int z=2560,zi=0;z<SAND_END;zi++){int zz=clamp(z+110,2560,SAND_END);
   if(z<3220&&zz>3220)zz=3220;if(z<3800&&zz>3800)zz=3800;if(z<4850&&zz>4850)zz=4850;if(z<4960&&zz>4960)zz=4960;if(z<5000&&zz>5000)zz=5000;
   static const short e[]={-940,-690,-500,-300,-145,-125,0,125,145,300,500,680,940};
   for(int i=0;i<12;i++){
@@ -195,9 +195,10 @@ static void sand_late_world(void){
    if(z>=5000&&(x< -145||xx>145))continue;
    if(z>=4960&&x>=-145&&xx<=145)continue;
    if(!coarse_visible((x+xx)/2,(z+zz)/2,150))continue;
-   int mat=(x< -500&&z>3900&&z<4550)||(x>500&&z<3700)?1:0;int u=mat*32;
+   unsigned ca=sand_late_tint[zi][i],cb=sand_late_tint[zi][i+1],cc=sand_late_tint[zi+1][i],cd=sand_late_tint[zi+1][i+1];
    Pos a={x,0,z},b={xx,0,z},c={x,0,zz},d={xx,0,zz};
-   sand_gttri(a,b,c,u,0,u+31,0,u,63);sand_gttri(b,d,c,u+31,0,u+31,63,u,63);
+   int u=(i&1)?31:0,ur=31-u,v=(zi&1)?63:0,vr=63-v;
+   sand_early_tri(a,b,c,u,v,ur,v,u,vr,ca,cb,cc);sand_early_tri(b,d,c,ur,v,ur,vr,u,vr,cb,cd,cc);
   }z=zz;
  }
  texture_tint=0;texture_shade=128;
@@ -215,13 +216,21 @@ static void sand_late_world(void){
   for(int i=0;i<10;i++){int a=i*4096/10;p[i]=(Pos){mul(245,icos(a)),-380+mul(275,isin(a)),5430};outer[i]=(Pos){mul(425,icos(a)),-380+mul(390,isin(a)),5450};}
   for(int i=0;i<10;i++){int j=(i+1)%10;tri(center,p[i],p[j],0x08070b);texture_shade=44+i*3;sand_quad(p[i],p[j],outer[i],outer[j],3);}
  }
- // Pale irregular wall along left of clearing. Ground collision uses same inner edge.
- for(int z=3800;z<4850;z+=150){int zz=clamp(z+150,3800,4850);
-  if(!coarse_visible(-690,(z+zz)/2,260))continue;texture_shade=110;
-  for(int y=0;y>-680;y-=170){
-   int b=-690-mul(clamp(-y/4,0,42),isin(z*3+y*2)),c=-690-mul(clamp(-y/4,0,42),isin(zz*3+y*2));
-   int d=-690-mul(clamp((170-y)/4,0,42),isin(z*3+(y-170)*2)),e=-690-mul(clamp((170-y)/4,0,42),isin(zz*3+(y-170)*2));
-   f_texquad((Pos){b,y,z},(Pos){c,y,zz},(Pos){d,y-170,z},(Pos){e,y-170,zz},64,clamp(63+y*63/680,0,63),95,clamp(63+(y-170)*63/680,0,63));
+ // C876/C880: pale cool mottled flank and dark moss at base.
+ // Wall placement is a local scenic estimate; visual base matches
+ // the existing inner walk boundary and never protrudes into it.
+ static const short pale_shift[5][8]={
+  {0,0,0,0,0,0,0,0},{16,7,24,39,12,18,31,9},
+  {38,21,49,66,34,43,59,25},{74,42,84,108,58,77,99,51},
+  {110,65,112,132,90,116,124,72}};
+ for(int zi=0,z=3800;z<4850;zi++,z+=150){int zz=clamp(z+150,3800,4850);
+  if(!coarse_visible(-690,(z+zz)/2,300))continue;
+  int u0=64+(zi%4)*8,u1=u0+7;
+  for(int yi=0,y=0;y>-680;yi++,y-=170){
+   int b=-690-pale_shift[yi][zi],c=-690-pale_shift[yi][zi+1];
+   int d=-690-pale_shift[yi+1][zi],e=-690-pale_shift[yi+1][zi+1];
+   static const short shade[]={106,119,132,145};texture_shade=shade[yi];
+   f_texquad((Pos){b,y,z},(Pos){c,y,zz},(Pos){d,y-170,z},(Pos){e,y-170,zz},u0,63-yi*16,u1,clamp(47-yi*16,0,63));
   }
  }
  texture_shade=128;tpage=sand_page;

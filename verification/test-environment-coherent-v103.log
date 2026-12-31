@@ -1,0 +1,22 @@
+PASS exact final isolated environment source and latest shared model/texture source combined; existing actor-light wrappers and optional test modes preserved; gameplay harness unchanged
+PASS exe: all8 exact idle angle and31 current moving Alice captures byte-identical, states identical
+PASS exe escortpacket: 2816 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS exe escortfirstpacket: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS exe sandplant: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS exe sandrock: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS exe sandlight: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS exe firecorridor: 512 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS exe fireleaf: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS exe fireoverhead: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS exe: special late side routes and all celestial phase/transition state exact, actor-free eclipse frames identical
+PASS cue: all8 exact idle angle and31 current moving Alice captures byte-identical, states identical
+PASS cue escortpacket: 2816 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue escortfirstpacket: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue sandplant: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue sandrock: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue sandlight: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue firecorridor: 512 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue fireleaf: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue fireoverhead: 256 matched logic/stress records, zero rejected GPU submissions, benchmark update counts retained
+PASS cue: special late side routes and all celestial phase/transition state exact, actor-free eclipse frames identical
+PASS 404 matching unrelated full-suite frames identical; 42 intentional integrated Area7/9/15 environment views changed; no regression to current model, cat, wing, day or escort

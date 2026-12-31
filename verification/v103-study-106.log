@@ -1,0 +1,34 @@
+PASS only folded green visual model and optional controller route change; root, all gameplay, collision and textures exact
+PASS independent old/new folded-form-off sources
+SOURCE selected C1202 green form mask width/height 1.18, local palette only, different perspective [[0, 31, 0], [0, 47, 0], [10, 81, 0], [34, 116, 5], [55, 148, 13]]
+PASS exe: 100/600 VBlank actual leaf benchmark retained [['FIRELEAFBENCH', 'leaf', '600', 'VBlanks', 'updates', '100', 'max', 'polygons', '1567', 'overflow', '0']] [['FIRELEAFBENCH', 'leaf', '600', 'VBlanks', 'updates', '100', 'max', 'polygons', '1605', 'overflow', '0']]
+PASS exe fireleaf-late-leaf: source-local green palette distance 358 -> 180
+PASS exe fireleaf-leaf-orbit-0-1: source-local green palette distance 358 -> 131
+PASS exe fireleaf-leaf-orbit-0-3: source-local green palette distance 415 -> 154
+PASS exe fireleaf-leaf-orbit-1-4: source-local green palette distance 358 -> 110
+PASS exe fireleaf-leaf-orbit-1-6: source-local green palette distance 358 -> 112
+PASS exe: 31 actual matched views, 23 changed, all 132,768 changes confined to form support; off backgrounds and states exact; selected aggregate palette 1847 -> 687, all5 improve
+PASS exe: 256 normal/close leaf orbit updates, zero rejects peak 58568 of114688 and all16 HUD masks exact
+PASS exe: 24 earlier side-route states exact
+PASS exe: earlier 512 fiery corridor orbit updates zero rejects and32 HUDs exact, same benchmarks
+PASS exe: sandrock 256 exact counter updates, zero rejects, all 21 actual images byte-identical
+PASS exe: sandplant 256 exact counter updates, zero rejects, all 23 actual images byte-identical
+PASS exe: sandlight 256 exact counter updates, zero rejects, all 25 actual images byte-identical
+PASS exe: escortpacket 2816 exact counter updates, zero rejects, all 352 actual images byte-identical
+PASS exe: escortfirstpacket 256 exact counter updates, zero rejects, all 32 actual images byte-identical
+PASS cue: 100/600 VBlank actual leaf benchmark retained [['FIRELEAFBENCH', 'leaf', '600', 'VBlanks', 'updates', '100', 'max', 'polygons', '1567', 'overflow', '0']] [['FIRELEAFBENCH', 'leaf', '600', 'VBlanks', 'updates', '100', 'max', 'polygons', '1605', 'overflow', '0']]
+PASS cue fireleaf-late-leaf: source-local green palette distance 358 -> 180
+PASS cue fireleaf-leaf-orbit-0-1: source-local green palette distance 358 -> 131
+PASS cue fireleaf-leaf-orbit-0-3: source-local green palette distance 415 -> 154
+PASS cue fireleaf-leaf-orbit-1-4: source-local green palette distance 358 -> 110
+PASS cue fireleaf-leaf-orbit-1-6: source-local green palette distance 358 -> 112
+PASS cue: 31 actual matched views, 23 changed, all 132,768 changes confined to form support; off backgrounds and states exact; selected aggregate palette 1847 -> 687, all5 improve
+PASS cue: 256 normal/close leaf orbit updates, zero rejects peak 58568 of114688 and all16 HUD masks exact
+PASS cue: 24 earlier side-route states exact
+PASS cue: earlier 512 fiery corridor orbit updates zero rejects and32 HUDs exact, same benchmarks
+PASS cue: sandrock 256 exact counter updates, zero rejects, all 21 actual images byte-identical
+PASS cue: sandplant 256 exact counter updates, zero rejects, all 23 actual images byte-identical
+PASS cue: sandlight 256 exact counter updates, zero rejects, all 25 actual images byte-identical
+PASS cue: escortpacket 2816 exact counter updates, zero rejects, all 352 actual images byte-identical
+PASS cue: escortfirstpacket 256 exact counter updates, zero rejects, all 32 actual images byte-identical
+PASS 292 matching full-suite non-Area9 captures byte-identical across old/new build
