@@ -80,6 +80,27 @@ static void intro_pyramid(int x,int z,int radius,int h){
  Pos top={x,-h,z},a={x-radius,0,z-radius},b={x+radius,0,z-radius},c={x+radius,0,z+radius},d={x-radius,0,z+radius};
  tri(top,a,b,0xc0c955);tri(top,b,c,0x9b9e36);tri(top,c,d,0x757532);tri(top,d,a,0xdae079);
 }
+/* The four foreground forms in C are irregular tapered gold/olive
+ * shapes, not exact equilateral pyramids. Their identity is unknown. */
+static void intro_cone(int x,int z,int radius,int h,int lean){
+ Pos ring[3][6];const int rx[]={100,lean<0?76:86,lean<0?38:45},ys[]={0,29,69};
+ static const int fac[]={96,106,94,105,98,90};
+ for(int k=0;k<3;k++)for(int i=0;i<6;i++){
+  int a=i*4096/6,r=radius*rx[k]*fac[i]/10000;
+  ring[k][i]=(Pos){x+lean*ys[k]/100+mul(r,icos(a)),-h*ys[k]/100,z+mul(r*83/100,isin(a))};
+ }
+ Pos tip={x+lean,-h,z+4};
+ unsigned old=tpage;tpage=getTPage(2,0,960,256);
+ static const unsigned tintside[]={0x8e8952,0x646e50,0x596a43,0x92996e,0xbfb580,0xa19a79};
+ for(int i=0;i<6;i++){
+  int j=(i+1)%6;texture_tint=tintside[i];
+  if(lean<0){unsigned c=texture_tint;texture_tint=(((c>>16)*92/100)<<16)|(((((c>>8)&255)*91/100)&255)<<8)|clamp((c&255)*122/100,0,255);}
+  f_texquad(ring[0][i],ring[0][j],ring[1][i],ring[1][j],0,191,31,171);
+  f_texquad(ring[1][i],ring[1][j],ring[2][i],ring[2][j],0,171,31,147);
+  ttri(ring[2][i],ring[2][j],tip,0,147,31,147,15,128);
+ }
+ texture_tint=0;tpage=old;
+}
 static void intro_link(Pos a,Pos b,int r,unsigned color){
  // Polygonal bone segment with defined elbow/end joints.
  Pos m[4]={{a.x-r,a.y,a.z-r},{a.x+r,a.y,a.z-r},{a.x+r,a.y,a.z+r},{a.x-r,a.y,a.z+r}};
@@ -183,8 +204,8 @@ static void day_intro_render(void){
  day_islet(-860,1300,290,150);day_islet(850,1590,325,230);
  day_float_island(-520,-35,2300,210,0);day_float_island(1280,-70,2400,300,0);
  day_float_island(720,10,300,190,0);day_float_island(1100,-40,-150,175,0);
- intro_hut(0,220);intro_pyramid(-112,-125,45,104);intro_pyramid(112,-125,45,104);
- intro_pyramid(-160,-305,34,68);intro_pyramid(154,-310,34,68);
+ intro_hut(0,220);intro_cone(-68,-125,34,90,9);intro_cone(105,-125,34,94,-7);
+ intro_cone(-145,-305,27,64,5);intro_cone(145,-310,27,65,-5);
  intro_torch(-240,70);intro_pirate();
  // Small distant spires and a bone-like yellow bridge visible in pullback.
  for(int i=0;i<7;i++)intro_pyramid(-1050+i*330,1900+(i%3)*230,80+(i%3)*20,200+(i%4)*72);

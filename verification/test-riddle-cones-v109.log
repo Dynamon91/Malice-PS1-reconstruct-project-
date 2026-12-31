@@ -1,0 +1,27 @@
+PASS only four close foreground cone geometry/material and a dedicated texture slot; distant spires, camera, cutscene timing, gameplay and actor source exact
+PASS independently generated native RGB555 cone material exact
+PASS exe: 455 matched actual updates, exact 1020 VBlank transition and zero rejects; 409 same-tick diagnostic/model views with 1395781 changes solely on cone support; actor, subtitles, background exact
+PASS exe: escortpacket 2816 earlier stress records and captures exact
+PASS exe: escortfirstpacket 256 earlier stress records and captures exact
+PASS exe: sandplant 256 earlier stress records and captures exact
+PASS exe: sandrock 256 earlier stress records and captures exact
+PASS exe: sandlight 256 earlier stress records and captures exact
+PASS exe: firecorridor 512 earlier stress records and captures exact
+PASS exe: fireleaf 256 earlier stress records and captures exact
+PASS exe: fireoverhead 256 earlier stress records and captures exact
+PASS exe: mooncorridor 768 earlier stress records and captures exact
+PASS exe: current human, witch, moon load and other side route images unchanged
+PASS cue: 455 matched actual updates, exact 1020 VBlank transition and zero rejects; 409 same-tick diagnostic/model views with 1395781 changes solely on cone support; actor, subtitles, background exact
+PASS cue: escortpacket 2816 earlier stress records and captures exact
+PASS cue: escortfirstpacket 256 earlier stress records and captures exact
+PASS cue: sandplant 256 earlier stress records and captures exact
+PASS cue: sandrock 256 earlier stress records and captures exact
+PASS cue: sandlight 256 earlier stress records and captures exact
+PASS cue: firecorridor 512 earlier stress records and captures exact
+PASS cue: fireleaf 256 earlier stress records and captures exact
+PASS cue: fireoverhead 256 earlier stress records and captures exact
+PASS cue: mooncorridor 768 earlier stress records and captures exact
+PASS cue: current human, witch, moon load and other side route images unchanged
+PASS local cone1 selected source area 1648, native 2979->1625; source center x 109.52, native 72.26->108.26; selected RGB quantile distance 350->195; not global fidelity
+PASS local cone2 selected source area 1527, native 2875->1463; source center x 235.54, native 248.26->236.74; selected RGB quantile distance 279->199; not global fidelity
+PASS 443 matching unrelated full-suite frames identical; 3 intentional cone-visible changes

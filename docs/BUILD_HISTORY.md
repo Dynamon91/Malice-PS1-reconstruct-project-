@@ -539,3 +539,10 @@ Later PS1 reference C542–548 shows a dark broad eave, mottled horizontal warm 
 
 
 409 real paired same-tick views per format; 2,490,841 changes confined to hut support, 455 updates and 1,020 VBlanks preserved. All 240 controller checks and the previous 5,632 stress updates remain exact. See docs/riddle-hut-v108.md.
+
+
+## Milestone v0.109: Riddle scene tapered forms
+
+The irregular six-sided golden forms flanking the hut now use a more faithful tapered silhouette, muted olive shadows and native 32 × 64 indexed texture. Their observed screen placement is refined; exact identity and original world positions remain unknown.
+
+409 same-tick scene views; 1,395,781 changes confined to the two model-support regions. The left visible mask area changes 2,979 to 1,625 pixels (source 1,648), and right 2,875 to 1,463 (source 1,527) in the selected framing. These are local silhouette measures, not global fidelity. Full suite 240 per format. See docs/riddle-cones-v109.md.

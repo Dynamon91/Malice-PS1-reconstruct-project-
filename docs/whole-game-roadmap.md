@@ -121,3 +121,8 @@ Independent source-guided visual model of the skeletal speaker, preserving all t
 ### v0.108 riddle hut
 
 Independently authored source-guided architecture and indexed textures; precise native dialogue pace retained in 409 matched actual views per format. Further surrounding terrain, character models, UI and unknown details remain.
+
+
+### v0.109 Riddle scene tapered forms
+
+The irregular six-sided golden forms flanking the hut now use a more faithful tapered silhouette, muted olive shadows and native 32 × 64 indexed texture. Their observed screen placement is refined; exact identity and original world positions remain unknown. 409 same-tick object-only views. Further source-guided model, environment and UI work remains.

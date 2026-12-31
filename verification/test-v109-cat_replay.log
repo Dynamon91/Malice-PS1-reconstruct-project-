@@ -1,0 +1,14 @@
+CATREPLAY 0 frames 4796 yaw 1568 root 0 0 -173 polys 240
+CATREPLAY scene 3 after selector 5
+CATREPLAY scene 2 after selector 2
+CATREPLAY 1 frames 5820 yaw 1568 root 0 0 -173 polys 240
+CATREPLAY 0 frames 4796 yaw 1568 root 0 0 -173 polys 240
+CATREPLAY scene 3 after selector 5
+CATREPLAY scene 2 after selector 2
+CATREPLAY 1 frames 5820 yaw 1568 root 0 0 -173 polys 240
+FORESTREPLAY 0 frames 4600 yaw 0 root 0 0 589 polys 440
+FORESTREPLAY scene 3 after selector 5
+FORESTREPLAY 1 frames 4705 yaw 0 root 0 0 589 polys 440
+FORESTREPLAY 0 frames 4600 yaw 0 root 0 0 589 polys 440
+FORESTREPLAY scene 3 after selector 5
+FORESTREPLAY 1 frames 4705 yaw 0 root 0 0 589 polys 440
