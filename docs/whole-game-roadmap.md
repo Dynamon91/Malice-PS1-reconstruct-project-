@@ -191,3 +191,8 @@ The tunnel surfaces now use an independently authored darker entrance, red inter
 ### v0.122 golden ground motif
 
 The broad golden ground motif visible in C248 is now represented by an independently authored rough radial 64 × 64 RGB555 texture, an irregular cutout and four native flat ground quadrants. Its exact source identity, elevation and lighting are unknown, so the existing collision height and all gameplay remain unchanged. The earlier more costly fan was rejected; the final quadrants preserve the previous update pace. 68 native late-route views; remaining heart/foliage/props and original source details not yet matched.
+
+
+### v0.123 red heart and leafy base
+
+The bright red angular heart and lime-green leafy base visible to the rider’s right in C247 are now represented by an independently authored low-poly two-lobed silhouette, beveled visible side and five leaf lobes. Placement and visual culling after passage are estimates from the footage; the original function, reward and full geometry remain unknown. The existing seen state, HP, controls and route are unchanged. 68 native late-route views; remaining foliage/props and original source details not yet matched.

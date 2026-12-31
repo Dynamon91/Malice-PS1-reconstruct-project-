@@ -637,3 +637,10 @@ The tunnel surfaces now use an independently authored darker entrance, red inter
 The broad golden ground motif visible in C248 is now represented by an independently authored rough radial 64 × 64 RGB555 texture, an irregular cutout and four native flat ground quadrants. Its exact source identity, elevation and lighting are unknown, so the existing collision height and all gameplay remain unchanged. The earlier more costly fan was rejected; the final quadrants preserve the previous update pace.
 
 68 fixed-phase late-route views, seven visibly altered, 141,064 pixel changes confined to golden floor support. All 440,025 previously visible rider-support pixels remain visible, and the same 329 gameplay updates remain exactly 1,110 VBlanks, peak packet usage 42,152 bytes with zero rejects. Three selected local C248 RGB quantile distances change 1,795→73, 1,834→114, 1,856→151; viewpoint differs, not a global fidelity score. All 67 preceding rider/UI captures remain exact. Full suite 240 per format. See docs/wing-gold-floor-v122.md.
+
+
+## Milestone v0.123: red heart and leafy base
+
+The bright red angular heart and lime-green leafy base visible to the rider’s right in C247 are now represented by an independently authored low-poly two-lobed silhouette, beveled visible side and five leaf lobes. Placement and visual culling after passage are estimates from the footage; the original function, reward and full geometry remain unknown. The existing seen state, HP, controls and route are unchanged.
+
+68 fixed-phase late-route views, 17 visibly altered, 14,370 changes constrained to heart/leaf support. All 440,025 previously visible rider-support pixels remain visible, with 1,263 additional pixels. The same 329 gameplay updates remain exactly 1,110 VBlanks, peak packet usage 42,152 bytes with zero rejects. All 67 preceding rider/UI captures remain exact. Full suite 240 per format. See docs/wing-heart-v123.md.

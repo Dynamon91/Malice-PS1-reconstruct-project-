@@ -377,11 +377,37 @@ static void wing_danger(int x,int z){
  f_texquad((Pos){x-88,-205,z-8},(Pos){x+88,-198,z-8},(Pos){x-88,-137,z-8},(Pos){x+88,-130,z-8},64,0,127,63);
  texture_tint=0;tpage=old;
 }
+/* C247: bright angular red heart above a small lime-green leafy
+ * base to the rider's right. Position and hidden thickness are
+ * estimates from footage, not recovered map or pickup semantics. */
 static void wing_heart_draw(void){
- int z=6510,y=-100+mul(8,isin(wing_flap*120));if(abs_i(player.z-z)>1000||!coarse_visible(0,z,100))return;
- moon_polyball(-24,y-12,z,27,0xdf1014,0xff4630);moon_polyball(24,y-12,z,27,0xdf1014,0xff4630);
- tri((Pos){-45,y,z},(Pos){45,y,z},(Pos){0,y+54,z},0xe71a12);
- for(int i=0;i<4;i++){int a=i*1024;tri((Pos){0,-5,z},(Pos){mul(48,icos(a)),0,z+mul(48,isin(a))},(Pos){mul(20,icos(a+1024)),-13,z+mul(20,isin(a+1024))},0x7ab73b);}
+ int x=294,z=6510,y=-100+mul(5,isin(wing_flap*120));
+ // Source C248 no longer shows the heart after the passing shot;
+ // suppress the visual after passing, without changing seen state or HP.
+ if(player.z>z+120||player.z<z-920||!coarse_visible(x,z,110))return;
+ static const short xx[]={0,-12,-30,-49,-55,-44,-23,0,24,46,54,46,27,10};
+ static const short yy[]={-13,-34,-36,-24,-4,17,38,57,40,18,0,-22,-27,-20};
+ Pos front[14],back[14];
+ for(int i=0;i<14;i++){
+  front[i]=(Pos){x+xx[i],y+yy[i],z-12};
+  back[i]=(Pos){x+xx[i]*9/10,y+yy[i]*9/10,z+16};
+ }
+ for(int i=0;i<14;i++){
+  int j=(i+1)%14;
+  unsigned col=yy[i]<-10?0xff241c:0xed1010;
+  tri((Pos){x,y+8,z-25},front[i],front[j],col);
+  // The recorded chase view sees the front and left bevel, not
+  // hidden back polygons. Retain the bevel only on the visible half.
+  if(i<7)quad(front[i],front[j],back[i],back[j],0xc30e10);
+ }
+ // Independent low-poly bright green leaves below the red form.
+ for(int i=0;i<5;i++){
+  int a=i*819+160,b=a+380,c=a-380,r=62+(i&1)*10;
+  Pos root={x,-5,z},left={x+mul(29,icos(b)),-13,z+mul(29,isin(b))};
+  Pos right={x+mul(30,icos(c)),-11,z+mul(30,isin(c))},tip={x+mul(r,icos(a)),-5,z+mul(r,isin(a))};
+  wa_gtri(root,left,tip,0x597c0e,0x99cc23,0xb7d831);
+  wa_gtri(root,tip,right,0x6a8e14,0xa9d02b,0x6e9a1b);
+ }
 }
 /* C249--251: deep red longitudinal ridges and changing orange/gold
  * cast near the fire opening. The phase and original lighting are
