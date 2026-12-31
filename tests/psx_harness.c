@@ -1205,6 +1205,44 @@ printf("PASS C pink faceted blooms reached beyond dark foliage\n");
  #undef EA_TAP
  }
 
+ if(argc>4&&!strcmp(argv[4],"mooncorridor")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=40;while(t->menuarea!=15&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==15&&t->menusub==6&&t->menulevel==3);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==4&&!t->menustate&&t->moonphase==1);
+  unsigned left=9000;while(t->moontick<1320&&left--)retro_run();assert(left);TICKS(3);
+  assert(!t->moonphase&&t->x==0&&t->z==0&&t->dayhp==5);
+  #define MC_SHOT(tag) do{char file[100];snprintf(file,sizeof file,"build/mooncorridor-%s.ppm",tag);shot(file);printf("MOONCORRIDOR %s frame %u root %d %d %d yaw %d heading %d zoom %u hp %u walls %u lands %u zone %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->dayhp,t->moonwalls,t->moonlands,t->moonzone,t->overflow,t->polys);}while(0)
+  #define MC_ORBIT(tag) do{int ox=t->x,oy=t->y,oz=t->z,oa=t->yaw,oh=t->dayhp;assert(!t->zoom);for(int zoom=0;zoom<2;zoom++){unsigned peak=0;for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(t->packetbytes>peak)peak=t->packetbytes;printf("MOONPACKET %s %d %d frame %u bytes %u drop %u\n",tag,zoom,k,t->frames,t->packetbytes,t->packetdrops);if(k%16==0){char name[44];snprintf(name,sizeof name,"%s-orbit-%d-%d",tag,zoom,k/16);MC_SHOT(name);}}keys=0;TICKS(2);assert(t->x==ox&&t->y==oy&&t->z==oz&&t->yaw==oa&&t->dayhp==oh&&!t->overflow);printf("MOONPACKETSUMMARY %s %d peak %u overflow %u\n",tag,zoom,peak,t->overflow);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);}assert(!t->zoom);unsigned ef=t->frames,maxpoly=0;for(int v=0;v<600;v++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}printf("MOONBENCH %s 600 VBlanks updates %u max polygons %u overflow %u\n",tag,t->frames-ef,maxpoly,t->overflow);}while(0)
+  MC_SHOT("entry");MC_ORBIT("entry");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(3);assert(t->x==190&&t->moonwalls>0);MC_SHOT("wall");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(19);keys=0;TICKS(2);assert(t->x==0);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(70);keys=0;TICKS(2);assert(t->z==700&&t->moonzone==0);MC_SHOT("turn");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(25);keys=0;TICKS(2);assert(t->x==-250&&t->z==700&&t->moonzone==1&&t->yaw==3072);MC_SHOT("bend");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(90);keys=0;TICKS(3);assert(t->x==-1150&&t->moonreached&&t->moonzone==2);
+  unsigned ml=130;while(!t->moonorbhits&&ml--)TICKS(1);
+  assert(t->moonorbhits==1&&t->dayhp==4&&t->daydamage==1);TICKS(62);assert(t->moonorbstate==3&&!t->dayinvuln);
+  MC_SHOT("room");MC_ORBIT("room");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(50);keys=0;TICKS(3);assert(t->x==-1420&&t->scene==4);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(14);keys=0;TICKS(3);assert(t->x==-1280);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(39);keys=0;TICKS(3);assert(t->z==1090&&t->moonzone==3&&t->yaw==0&&t->moonside);MC_SHOT("side");MC_ORBIT("side");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(44);keys=0;TICKS(2);assert(t->moongold&&t->moongoldflash&&t->dayhp==4);MC_SHOT("gold");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(100);keys=0;TICKS(3);assert(t->z==2370&&t->moongold&&!t->moonflash&&!t->overflow);MC_SHOT("relief");
+  printf("PASS MOONCORRIDOR actual route, 768 orbit updates and three benchmarks\n");
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef MC_SHOT
+  #undef MC_ORBIT
+  #undef EA_TAP
+ }
+
  if(argc>4&&!strcmp(argv[4],"moonload")){
   #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
   EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);

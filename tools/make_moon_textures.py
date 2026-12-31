@@ -2,41 +2,83 @@
 from PIL import Image,ImageDraw,ImageFilter
 import math,random
 r=random.Random(615)
-# Wall tiles: irregular polygonal relief, moss cracks and dark mortar.
+# Independently modelled stone relief for C1504--1548. Thick, crooked
+# joints, rounded shoulders and shallow carved motifs. No extracted pixels.
+import numpy as np
+from scipy.ndimage import distance_transform_edt,gaussian_filter
 S=128
-wall=Image.new('RGB',(S,S),(15,30,27));d=ImageDraw.Draw(wall)
-for row in range(3):
- y=row*43-2
- xs=[-20,28,69,105,149] if row%2 else [-8,43,86,138]
- for a,b in zip(xs,xs[1:]):
-  p=[(a+3,y+4),(b-4,y+1),(b-2,y+5),(b-5,y+37),(a+7,y+40),(a+1,y+34)]
-  base=r.randrange(118,179);d.polygon(p,fill=(base-8,base+9,base-17))
-  d.line([p[0],p[1],p[2]],fill=(min(255,base+37),min(255,base+43),base+5),width=4)
-  d.line([p[2],p[3],p[4],p[5]],fill=(base//2,base*2//3,base//2),width=4)
-  d.line([(a+4,y+7),(a+7,y+31)],fill=(base+12,base+15,base-4),width=3)
-wall=wall.filter(ImageFilter.GaussianBlur(1.0))
-# Stone floor, single irregular block shaded and beveled.
-floor=Image.new('RGB',(S,S),(21,35,20));d=ImageDraw.Draw(floor)
-d.polygon([(8,5),(117,8),(123,21),(116,117),(10,122),(5,100)],fill=(159,163,111))
-d.line([(8,8),(115,11),(120,23)],fill=(204,208,139),width=9)
-d.line([(117,24),(114,115),(13,120)],fill=(73,88,49),width=10)
-d.line([(12,17),(12,98)],fill=(192,197,122),width=5)
-floor=floor.filter(ImageFilter.GaussianBlur(2.0))
-# Lower band: carved spiral stone panel and ribbed edges.
-trim=Image.new('RGB',(S,S),(40,53,35));d=ImageDraw.Draw(trim)
-d.rounded_rectangle((5,7,122,121),radius=8,fill=(121,137,86),outline=(58,72,48),width=7)
-d.rounded_rectangle((13,13,113,113),radius=5,outline=(194,195,132),width=5)
-pts=[(31,82),(31,39),(85,39),(85,86),(49,86),(49,56),(68,56),(68,69)]
-d.line(pts,fill=(51,67,42),width=13,joint='curve');d.line([(x-2,y-2) for x,y in pts],fill=(185,190,126),width=5,joint='curve')
-trim=trim.filter(ImageFilter.GaussianBlur(1.2))
-for im in [wall,floor,trim]:
- p=im.load()
- for y in range(S):
-  for x in range(S):
-   n=r.randrange(-11,12);col=p[x,y];p[x,y]=tuple(max(0,min(255,c+n)) for c in col)
-wall=wall.resize((64,64),Image.Resampling.LANCZOS)
-floor=floor.resize((64,64),Image.Resampling.LANCZOS)
-trim=trim.resize((64,64),Image.Resampling.LANCZOS)
+yy,xx=np.mgrid[:S,:S]
+def wave(x,y):
+ return (np.sin(x*.115+y*.073)*9+np.sin(x*.221-y*.141)*6+
+         np.sin(x*.048-y*.208)*9+np.sin(x*.49+y*.37)*2)
+# Each native material uses a bounded luminance/hue ramp. Quantize final
+# RGB555-compatible values explicitly; preserve the other atlas tiles.
+def palette(lum,hue):
+ v=np.clip(np.round(lum/8)*8,8,248).astype(np.int32)
+ ratios=np.array([[1.0,1.0,.76],[.85,1.0,.73],[1.0,.92,.70],[.87,.94,.86]])
+ c=ratios[np.asarray(hue,dtype=np.int32)]*v[...,None]
+ return np.clip(np.round(c/8)*8,8,248).astype(np.uint8)
+def poly_mask(points):
+ im=Image.new('L',(S,S));ImageDraw.Draw(im).polygon(points,fill=255)
+ return np.asarray(im)>0
+def bevel_shade(mask,base,seed):
+ dist=distance_transform_edt(mask)
+ bevel=np.minimum(1,dist/7)**.65
+ height=bevel*(8+2.6*np.sin(xx*.075+yy*.061+seed)+1.4*np.sin(xx*.22-yy*.095+seed))
+ dy,dx=np.gradient(height)
+ # Upper-left highlight, undercut lower/right sides, soft broad face.
+ normal=(.75*dx+.62*dy+1.6)/np.sqrt(dx*dx+dy*dy+1)
+ lum=(base+55*np.clip(normal/1.6,-.7,1.2)+wave(xx+seed*3,yy)+
+      18*np.sin(xx*.07+yy*.05+seed))*bevel+19*(1-bevel)
+ return lum
+wall_lum=19+wave(xx,yy)*.35;wall_hue=np.ones((S,S),np.uint8)
+rows=[(-6,35,[-26,37,101,154]),(32,66,[-6,62,132]),(63,98,[-27,37,102,151]),(94,134,[-5,64,133])]
+for row,(y0,y1,edges) in enumerate(rows):
+ for k,(x0,x1) in enumerate(zip(edges,edges[1:])):
+  q=(row*5+k*3)%7;d=(row+k*2)%5
+  points=[(x0+3,y0+7+d),(x0+10,y0+2),(x1-10,y0+1+q//2),
+          (x1-2,y0+8),(x1-4-d,y1-7),(x1-12,y1-3-q//2),
+          (x0+8,y1-3),(x0+2+d,y1-10)]
+  msk=poly_mask(points);lum=bevel_shade(msk,105+q*6,row*7+k)
+  wall_lum[msk]=lum[msk];wall_hue[msk]=(row+k)%3
+wall=Image.fromarray(palette(wall_lum,wall_hue)).resize((64,64),Image.Resampling.LANCZOS)
+# Final palette after resampling to keep indexed native storage bounded.
+def requant(im):
+ q=np.asarray(im,dtype=np.float32);val=q.max(axis=2)
+ ratios=np.array([[1.,1.,.76],[.85,1.,.73],[1.,.92,.70],[.87,.94,.86]])
+ norm=q/np.maximum(val[...,None],1)
+ hues=np.argmin(((norm[:,:,None,:]-ratios[None,None,:,:])**2).sum(axis=3),axis=2)
+ return Image.fromarray(palette(val,hues))
+wall=requant(wall)
+# Irregular moss-rimmed slab with softly sculpted shoulder. The floor
+# geometry/collision does not change; alternating UV orientation is native.
+floor_lum=24+wave(xx+5,yy+7)*.4;floor_hue=np.ones((S,S),np.uint8)
+mask=poly_mask([(7,14),(21,5),(100,7),(119,19),(123,55),(116,110),(103,121),(24,123),(7,109),(4,63)])
+lum=bevel_shade(mask,108,23);floor_lum[mask]=lum[mask];floor_hue[mask]=np.where((np.sin(xx*.11+yy*.06)[mask]>.35),2,0)
+floor=requant(Image.fromarray(palette(floor_lum,floor_hue)).resize((64,64),Image.Resampling.LANCZOS))
+# Two shallow sculptural lower-band motifs in a 64-wide tile. A spiral
+# and a ribbed fan inspired by the recorded lower wall; exact original
+# carving and unseen repetitions remain unknown.
+def trim_panel(fan):
+ h=Image.new('L',(S,S),14);d=ImageDraw.Draw(h)
+ d.rounded_rectangle((4,7,123,122),10,fill=60)
+ d.rounded_rectangle((11,14,116,114),8,fill=100)
+ d.rounded_rectangle((19,22,108,106),5,fill=75)
+ if fan:
+  for i in range(-2,3):
+   pts=[(64,91),(64+i*9,70),(64+i*16,50),(64+i*18,33)]
+   d.line(pts,fill=133,width=8,joint='curve')
+  d.ellipse((54,79,74,97),fill=132)
+ else:
+  pts=[(30,85),(30,42),(43,32),(93,39),(96,78),(82,92),(48,88),(45,60),(70,53),(79,65),(69,75)]
+  d.line(pts,fill=27,width=13,joint='curve')
+  d.line([(x-3,y-3) for x,y in pts],fill=128,width=5,joint='curve')
+ z=gaussian_filter(np.asarray(h,dtype=float),1.7)
+ dy,dx=np.gradient(z)
+ lum=32+z*1.06+np.clip(1.3*dx+1.8*dy,-78,78)+wave(xx+13,yy+2)*.65
+ hue=np.where(z>80,2,1)
+ return requant(Image.fromarray(palette(lum,hue)).resize((32,64),Image.Resampling.LANCZOS))
+trim=Image.new('RGB',(64,64));trim.paste(trim_panel(False),(0,0));trim.paste(trim_panel(True),(32,0))
 # Independently shaded blue-gray billows with large curling lobes, deep
 # clefts and transparent outer edge. A bounded grayscale ramp preserves
 # the exact indexed storage of the unaffected original floor tile.

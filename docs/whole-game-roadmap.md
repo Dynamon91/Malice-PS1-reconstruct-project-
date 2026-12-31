@@ -100,3 +100,7 @@ Refined native visual stepping and airborne stance against later PS1 evidence wi
 ### v0.103 coherent environment integration
 
 Twelve independently verified native visual studies integrated in 6/1/7, 6/1/9 and 6/1/15. All current model poses, game state, earlier input pace and the eleven previous model/lighting refinements are preserved. Further work on original-style masonry, illumination, character models, UI and unknown scene connections remains.
+
+### v0.104 lunar masonry
+
+Independent broad wall blocks, irregular floor and carved lower trim from source C. Real controller-driven 56 paired corridor views and 768 normal/close orbit updates verify the local material support, existing gameplay and performance. More illumination and visible models remain.

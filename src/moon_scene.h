@@ -207,7 +207,7 @@ static void moon_floor_y(int x0,int z0,int x1,int z1,int h){
   int xx=clamp(x+160,x0,x1),zz=clamp(z+160,z0,z1);
   if(!coarse_visible((x+xx)/2,(z+zz)/2,130))continue;
   texture_tint=moon_lighting((x+xx)/2,(z+zz)/2);
-  f_texquad((Pos){x,h,z},(Pos){xx,h,z},(Pos){x,h,zz},(Pos){xx,h,zz},0,64,63,127);
+  int flip=((x/160)^(z/160))&1;f_texquad((Pos){x,h,z},(Pos){xx,h,z},(Pos){x,h,zz},(Pos){xx,h,zz},flip?63:0,64,flip?0:63,127);
  }
  ground_pass=0;
 }
@@ -218,8 +218,8 @@ static void moon_wall_y(int x0,int z0,int x1,int z1,int h){
   int b=clamp(k+160,0,len),x=x0+(x1-x0)*k/len,z=z0+(z1-z0)*k/len,xx=x0+(x1-x0)*b/len,zz=z0+(z1-z0)*b/len;
   if(!coarse_visible((x+xx)/2,(z+zz)/2,200))continue;
   texture_tint=moon_lighting((x+xx)/2,(z+zz)/2);
-  f_texquad((Pos){x,h-104,z},(Pos){xx,h-104,zz},(Pos){x,h,z},(Pos){xx,h,zz},64,0,127,63);
-  f_texquad((Pos){x,h-385,z},(Pos){xx,h-385,zz},(Pos){x,h-104,z},(Pos){xx,h-104,zz},0,0,63,63);
+  int panel=((k/160)^(x0/160)^(z0/160))&1;int tu=64+panel*32;f_texquad((Pos){x,h-104,z},(Pos){xx,h-104,zz},(Pos){x,h,z},(Pos){xx,h,zz},tu,0,tu+31,63);
+  f_texquad((Pos){x,h-385,z},(Pos){xx,h-385,zz},(Pos){x,h-104,z},(Pos){xx,h-104,zz},panel?63:0,0,panel?0:63,63);
   // A thin carved band bead, slightly inset from the wall face.
   quad((Pos){x,h-108,z},(Pos){xx,h-108,zz},(Pos){x,h-115,z},(Pos){xx,h-115,zz},tint(texture_tint,150));
  }
@@ -328,7 +328,7 @@ static void moon_ruin_pillar(int x,int h,int z){
  box(x,h-237,z,38,26,38,0x476d50);
  // spiral lower relief on independent native textured quad.
  uint16_t old=tpage;tpage=moon_page;texture_tint=0x567d64;
- f_texquad((Pos){x-44,h-50,z-46},(Pos){x+44,h-50,z-46},(Pos){x-44,h,z-46},(Pos){x+44,h,z-46},64,0,127,63);
+ f_texquad((Pos){x-44,h-50,z-46},(Pos){x+44,h-50,z-46},(Pos){x-44,h,z-46},(Pos){x+44,h,z-46},64,0,95,63);
  tpage=old;texture_tint=0;
 }
 static void moon_ruin_route(void){

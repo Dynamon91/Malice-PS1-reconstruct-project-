@@ -1,0 +1,31 @@
+PASS only independent wall/trim/floor material and four UV selections plus optional route change; exact cloud/celestial words, geometry, gameplay and actor source preserved
+PASS independently generated RGB555 stone/floor atlas exact
+PASS exe: 56 matched native views, 3297023 differences restricted to changed stone support; neutral backgrounds/UV diagnostic and HUD exact, 768 orbit records zero drops and three pace benchmarks exact
+PASS exe: all lunar phase/transition ticks and actor-free frames exact
+PASS exe: escortpacket 2816 earlier stress records and captures exact
+PASS exe: escortfirstpacket 256 earlier stress records and captures exact
+PASS exe: sandplant 256 earlier stress records and captures exact
+PASS exe: sandrock 256 earlier stress records and captures exact
+PASS exe: sandlight 256 earlier stress records and captures exact
+PASS exe: firecorridor 512 earlier stress records and captures exact
+PASS exe: fireleaf 256 earlier stress records and captures exact
+PASS exe: fireoverhead 256 earlier stress records and captures exact
+PASS exe: 39 current model idle/stride/jump views exact
+PASS cue: 56 matched native views, 3297023 differences restricted to changed stone support; neutral backgrounds/UV diagnostic and HUD exact, 768 orbit records zero drops and three pace benchmarks exact
+PASS cue: all lunar phase/transition ticks and actor-free frames exact
+PASS cue: escortpacket 2816 earlier stress records and captures exact
+PASS cue: escortfirstpacket 256 earlier stress records and captures exact
+PASS cue: sandplant 256 earlier stress records and captures exact
+PASS cue: sandrock 256 earlier stress records and captures exact
+PASS cue: sandlight 256 earlier stress records and captures exact
+PASS cue: firecorridor 512 earlier stress records and captures exact
+PASS cue: fireleaf 256 earlier stress records and captures exact
+PASS cue: fireoverhead 256 earlier stress records and captures exact
+PASS cue: 39 current model idle/stride/jump views exact
+PASS moon-corridor local reference palette 426->367
+PASS moon-corridor local reference palette 381->318
+PASS moon-corridor local reference palette 1396->1411
+PASS moon-room local reference palette 420->291
+PASS moon-side-corridor local reference palette 358->293
+PASS selected local palette 2981->2680, 4/5 improve, floor darkness still needs light-field calibration; not global fidelity
+PASS 418 matching unrelated full-suite frames identical; 28 intentional lunar masonry views changed

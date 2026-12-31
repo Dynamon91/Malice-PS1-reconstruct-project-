@@ -515,3 +515,7 @@ Source-guided wider stepping motion, alternating foot lift and bent knees, subtl
 ### v0.103 — coherent environment and illumination integration
 
 Twelve independent native studies of the sandy clearing, fiery interior and lunar eclipse are integrated with the current human Alice model. Irregular bark, later ochre floor lighting and pale flank, smoky fire materials, corrected visible side boundary, forms and eclipse relief/clouds, with lossless lunar atlas compression. 240 controller verifications per format, 39 preserved fixed-phase human model images and 4,864 matched stress updates per format, zero rejected GPU submissions. [Evidence notes](docs/environment-integration-v103.md).
+
+### v0.104 — carved lunar masonry and floor materials
+
+Source-guided broad uneven native wall blocks, deep seams, asymmetric relief and irregular ochre floor slabs; geometry, collision, original lighting field, actor models and eclipse state unchanged. 56 paired actual native corridor views each, 3,297,023 differences restricted to stone support; 768 orbit updates plus earlier 4,864 stress records, zero rejected GPU submissions, 39 preserved human model poses. Selected local color crops 2,981 → 2,680, 4/5 improve; floor still requires illumination calibration. [Evidence notes](docs/moon-masonry-v104.md).
