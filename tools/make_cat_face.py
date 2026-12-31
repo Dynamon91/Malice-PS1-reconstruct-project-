@@ -19,11 +19,20 @@ def make_face():
   poly([(14,25),(20,24),(24,28),(22,38),(17,39),(14,33)],'#73d33a')
   poly([(19,25),(23,27),(23,36),(19,38),(17,33)],'#102a19')
   poly([(13,27),(17,26),(18,30),(14,31)],'#efffee')
-  poly([(0,0),(7,0),(12,9),(8,17),(0,10)],'#33180e')
-  poly([(18,0),(23,0),(25,12),(21,16)],'#2d170d')
- # red forehead tapers into the nasal bridge; narrow stripes stop at brow
- d.polygon([(29,0),(34,0),(35,17),(32,25),(29,17)],fill='#4a1b0c')
+ # Red forehead tapers into the nasal bridge.
  d.polygon([(24,12),(32,18),(39,12),(35,30),(32,41),(28,30)],fill='#c93a13')
+ # C460.75/462.00 profile bars and J37 frontal mask: three narrow
+ # tapering streaks instead of six broad square brow spots.
+ # Constrain the new marks to the red forehead, outside eyes and cheeks.
+ stripes=Image.new('1',(64,64));sd=ImageDraw.Draw(stripes)
+ sd.polygon([(30,0),(34,0),(34,7),(33,15),(32,22),(31,16)],fill=1)
+ for flip in (False,True):
+  pts=[(17,0),(21,0),(22,7),(24,17),(23,20),(20,13),(18,6)]
+  sd.polygon([(63-x if flip else x,y) for x,y in pts],fill=1)
+ for yy in range(23):
+  for xx in range(64):
+   if stripes.getpixel((xx,yy)) and face.getpixel((xx,yy))==(201,58,19):
+    face.putpixel((xx,yy),(37,14,9))
  d.polygon([(27,43),(36,43),(39,57),(32,63),(25,57)],fill='#e8f0df')
  return face
 

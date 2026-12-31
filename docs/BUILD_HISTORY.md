@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.77
+# Malice PS1 — native reconstruction study v0.78
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/2 feline swept-back ear silhouette
+## Milestone: C 6/1/2 feline forehead markings
+
+Independently authored three tapered dark forehead strokes instead of the earlier squat brow spots. Exactly 651 native RGB555 words change in the upper face atlas, while all other arrays, geometry, UVs and gameplay remain unchanged. The central frontal stroke's local height/width ratio changes 1.000 to 2.333 (supplementary J37 local reference 2.333, not global accuracy). A native face-only diagnostic isolates 2,046 changed pixels across 143 matched controller poses per format; all green masks and state/packet counts exact. See docs/cat-forehead-c-v078.md.
+
+## Previous work: C 6/1/2 feline swept-back ear silhouette
 
 Three symmetric ear-tip vertices now sweep rearward and sit lower in local space, with slightly wider outer points. The existing folded topology, inner pale and outer red materials, eye/cheek visibility, head vertex cache and all gameplay remain unchanged. Actual independent ear-only GPU diagnostics isolate 24,756 changed pixels in 143 matched controller poses per format. The selected native side tip-to-eye rearward/rise ratio moves 0.345 to 0.717 toward the source-observed direction; this is a local perspective-dependent metric, not global accuracy. See docs/cat-ears-c-v077.md.
 

@@ -1,0 +1,27 @@
+PASS exactly 651/4096 authored RGB555 face words change (rows 0–22); all other arrays, eye colors, geometry, UVs and game code retained
+PASS independent face generator exactly reproduces current native atlas header
+PASS native diagnostic differs only by opaque face texture marker; same geometry/UVs valid for both revisions
+SOURCE supplementary J37 frontal middle dark stroke: 49 pixels, 6x14 bbox, height/width 2.333 (local perspective-dependent shape, not global accuracy)
+PASS exe catmodel: 8 views, 5 changed, 146 changed pixels all in actual face mask; green pixels and all state/packet counts exact
+PASS cue catmodel: 8 views, 5 changed, 146 changed pixels all in actual face mask; green pixels and all state/packet counts exact
+PASS exe catframe: 52 views, 16 changed, 658 changed pixels all in actual face mask; green pixels and all state/packet counts exact
+PASS cue catframe: 52 views, 16 changed, 658 changed pixels all in actual face mask; green pixels and all state/packet counts exact
+PASS exe pondjump: 23 views, 4 changed, 75 changed pixels all in actual face mask; green pixels and all state/packet counts exact
+PASS cue pondjump: 23 views, 4 changed, 75 changed pixels all in actual face mask; green pixels and all state/packet counts exact
+PASS exe pondjump-side: 23 views, 14 changed, 100 changed pixels all in actual face mask; green pixels and all state/packet counts exact
+PASS cue pondjump-side: 23 views, 14 changed, 100 changed pixels all in actual face mask; green pixels and all state/packet counts exact
+PASS exe pondgems: 10 views, 2 changed, 18 changed pixels all in actual face mask; green pixels and all state/packet counts exact
+PASS cue pondgems: 10 views, 2 changed, 18 changed pixels all in actual face mask; green pixels and all state/packet counts exact
+PASS exe pondcross: 5 views, 5 changed, 284 changed pixels all in actual face mask; green pixels and all state/packet counts exact
+PASS cue pondcross: 5 views, 5 changed, 284 changed pixels all in actual face mask; green pixels and all state/packet counts exact
+PASS exe pondwalkoff: 10 views, 7 changed, 543 changed pixels all in actual face mask; green pixels and all state/packet counts exact
+PASS cue pondwalkoff: 10 views, 7 changed, 543 changed pixels all in actual face mask; green pixels and all state/packet counts exact
+PASS exe pondcap: 12 views, 6 changed, 222 changed pixels all in actual face mask; green pixels and all state/packet counts exact
+PASS cue pondcap: 12 views, 6 changed, 222 changed pixels all in actual face mask; green pixels and all state/packet counts exact
+PASS 143 matched poses per format (59 changed views, 2046 visible changed pixels)
+PASS exe: central forehead stroke bbox (np.int64(5), np.int64(5)) -> (np.int64(3), np.int64(7)), height/width 1.000 -> 2.333 (J37 reference 2.333; local shape only)
+PASS cue: central forehead stroke bbox (np.int64(5), np.int64(5)) -> (np.int64(3), np.int64(7)), height/width 1.000 -> 2.333 (J37 reference 2.333; local shape only)
+PASS exe menu route cat entry 0 changed face-only pixels
+PASS exe: 240 controls, all benchmark update and packet thresholds exact, 41 non-cat day/menu views exact
+PASS cue menu route cat entry 0 changed face-only pixels
+PASS cue: 240 controls, all benchmark update and packet thresholds exact, 41 non-cat day/menu views exact
