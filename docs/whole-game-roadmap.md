@@ -136,3 +136,8 @@ Two dialogue pages now use independently hand-authored, irregular blue-white PS1
 ### v0.111 Winged rider visual model
 
 The rear humanlike silhouette from C174–205 now has asymmetrical, articulated red/gold appendages, a shorter lower head, pale collar and a more subdued facial band. The appendages have independent low-poly geometry and native material. Exact identities and the original animation rig remain unknown. 67 fixed-phase rider-only views. Further source-guided model, environment and UI work remains.
+
+
+### v0.112 Local forest illumination
+
+The early winged route uses native Gouraud shaded textured polygons, dark forest surroundings and localized white/gold orb illumination with a cooler cyan strip during movement. Existing geometry, textures, depth order, UVs and player behavior remain unchanged. Actual original lighting equations are unknown. 67 fixed-phase light-only views. Further source-guided model, environment and UI work remains.

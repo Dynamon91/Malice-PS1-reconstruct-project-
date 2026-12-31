@@ -73,14 +73,51 @@ static void wing_step(unsigned keys,unsigned pressed){
  if(player.z>=7410&&wing_tunnel_seen)wing_tunnel_exit=1;
  if(player.z>=WING_END_Z){player.z=WING_END_Z;wing_finish=1;wing_end_tick=0;alice_motion=0;}
 }
+/* C174--218/230: deep green shade, localized illumination near the
+ * moving white/gold orb and a cooler cyan strip during the run.
+ * Independent approximate native light field; no gameplay or source map. */
+static unsigned wing_local_light(int x,int y,int z,int bark){
+ int ox=wing_lead_x-(wing_tutorial?180:125),oz=player.z+(wing_tutorial?340:480);
+ int dist=abs_i(x-ox)+abs_i(z-oz)/2+abs_i(y+117)/3;
+ int lamp=clamp(620-dist,0,620)*100/620;
+ int cyan=clamp(520-abs_i(z-1500)-abs_i(x)/2,0,520)*102/520;
+ int green=clamp(380-abs_i(x),0,380)*12/380;
+ int r=(bark?33:17)+lamp/2+cyan/8;
+ int g=(bark?49:29)+lamp+cyan+green;
+ int b=(bark?19:22)+lamp/4+cyan*5/4;
+ return (clamp(r,2,190)<<16)|(clamp(g,2,210)<<8)|clamp(b,2,190);
+}
+/* Retain legacy depth order, UV and projection; interpolate only the
+ * local RGB light on actual native textured polygons. */
+static void wing_lit_tri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2,unsigned ca,unsigned cb,unsigned cc){
+ if(ca==cb&&cb==cc){int ot=texture_tint;texture_tint=ca;ttri(a,b,c,u0,v0,u1,v1,u2,v2);texture_tint=ot;return;}
+ if(forest_mode==1&&(depth(a)<104||depth(b)<104||depth(c)<104)){
+  int ot=texture_tint;texture_tint=ca;ttri(a,b,c,u0,v0,u1,v1,u2,v2);texture_tint=ot;return;
+ }
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ if(cull_back&&((xy[2]-xy[0])*(xy[5]-xy[1])-(xy[3]-xy[1])*(xy[4]-xy[0]))<=0)return;
+ if(next+sizeof(POLY_GT3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_GT3*p=(POLY_GT3*)next;setPolyGT3(p);
+ setRGB0(p,ca>>16,(ca>>8)&255,ca&255);setRGB1(p,cb>>16,(cb>>8)&255,cb&255);setRGB2(p,cc>>16,(cc>>8)&255,cc&255);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);setUV3(p,u0,v0,u1,v1,u2,v2);p->tpage=tpage;p->clut=0;
+ addPrim(db[active].ot+clamp(z+(ground_pass==2?450:ground_pass?500:0),1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
+}
+static void wing_lit_quad(Pos a,Pos b,Pos c,Pos d,int u0,int v0,int u1,int v1,unsigned ca,unsigned cb,unsigned cc,unsigned cd){
+ wing_lit_tri(a,b,c,u0,v0,u1,v0,u0,v1,ca,cb,cc);
+ wing_lit_tri(b,d,c,u1,v0,u1,v1,u0,v1,cb,cd,cc);
+}
 static void wing_floor_draw(void){
  uint16_t old=tpage;tpage=wing_page;ground_pass=1;
- for(int z=clamp(player.z-600,-480,WING_END_Z)/160*160;z<player.z+1650&&z<8300;z+=160)for(int x=-720;x<720;x+=240){
-  if(!coarse_visible(x+120,z+80,160)||z>=6720&&z<7520)continue;
-  int light=clamp(125-abs_i(x+120)/7,45,128);
-  if(z>1100&&z<1900)texture_tint=0x6abfb2;
-  else texture_tint=(light<<16)|((light+28)<<8)|light;
-  f_texquad((Pos){x,0,z},(Pos){x+240,0,z},(Pos){x,0,z+160},(Pos){x+240,0,z+160},0,0,63,63);
+ int start=clamp(player.z-600,-480,WING_END_Z)/160*160;
+ unsigned last[7],nextrow[7];
+ for(int i=0;i<7;i++)last[i]=wing_local_light(-720+i*240,0,start,0);
+ for(int z=start;z<player.z+1650&&z<8300;z+=160){
+  for(int i=0;i<7;i++)nextrow[i]=wing_local_light(-720+i*240,0,z+160,0);
+  for(int i=0;i<6;i++){int x=-720+i*240;
+   if(!coarse_visible(x+120,z+80,160)||z>=6720&&z<7520)continue;
+   wing_lit_quad((Pos){x,0,z},(Pos){x+240,0,z},(Pos){x,0,z+160},(Pos){x+240,0,z+160},0,0,63,63,last[i],last[i+1],nextrow[i],nextrow[i+1]);
+  }
+  for(int i=0;i<7;i++)last[i]=nextrow[i];
  }
  texture_tint=0;ground_pass=0;tpage=old;
 }
@@ -89,9 +126,10 @@ static void wing_tree_draw(WingTree t){
  // Keep the rider visible at local tree contact and from the chase camera.
  if(!wing_tutorial&&t.z>player.z-500&&t.z<player.z+150&&abs_i(t.x-player.x)<t.r+75)return;
  Pos r[4][8];for(int j=0;j<4;j++)for(int i=0;i<8;i++){int a=i*512,rr=t.r+(j==0?25:0)-j*12;r[j][i]=(Pos){t.x+mul(rr,icos(a))+j*6,-j*t.h/3,t.z+mul(rr,isin(a))};}
- uint16_t old=tpage;tpage=wing_page;texture_tint=0x496b36;
+ uint16_t old=tpage;tpage=wing_page;unsigned light[4][8];
+ for(int j=0;j<4;j++)for(int i=0;i<8;i++)light[j][i]=wing_local_light(r[j][i].x,r[j][i].y,r[j][i].z,1);
  for(int j=0;j<3;j++)for(int i=0;i<8;i++){
-  int n=(i+1)&7;f_texquad(r[j+1][i],r[j+1][n],r[j][i],r[j][n],64,0,127,63);
+  int n=(i+1)&7;wing_lit_quad(r[j+1][i],r[j+1][n],r[j][i],r[j][n],64,0,127,63,light[j+1][i],light[j+1][n],light[j][i],light[j][n]);
  }
  texture_tint=0;tpage=old;
  for(int i=0;i<5;i++){int a=i*819;Pos tip={t.x+mul(t.r+60,icos(a)),0,t.z+mul(t.r+60,isin(a))};tri(tip,r[0][i],r[1][i],0x293817);}

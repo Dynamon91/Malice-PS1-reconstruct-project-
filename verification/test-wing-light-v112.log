@@ -1,0 +1,31 @@
+PASS only floor/bark light field and native Gouraud textured packet RGB changes; geometry, existing materials, controls, rider/tether/HUD and all other scene code exact
+PASS exe: 67 fixed-phase actual matched poses, 2998987 changes solely light support; neutral backgrounds, tether, HUD and all actual gameplay states exact
+PASS exe: idle pace 200/600 VBlanks retained; 186 advance updates zero rejects, peak packet usage 30100->31948
+PASS exe: escortpacket 2816 earlier stress records and captures exact
+PASS exe: escortfirstpacket 256 earlier stress records and captures exact
+PASS exe: sandplant 256 earlier stress records and captures exact
+PASS exe: sandrock 256 earlier stress records and captures exact
+PASS exe: sandlight 256 earlier stress records and captures exact
+PASS exe: firecorridor 512 earlier stress records and captures exact
+PASS exe: fireleaf 256 earlier stress records and captures exact
+PASS exe: fireoverhead 256 earlier stress records and captures exact
+PASS exe: mooncorridor 768 earlier stress records and captures exact
+PASS exe: current human, witch, riddle scene and other side route images unchanged
+PASS cue: 67 fixed-phase actual matched poses, 2998987 changes solely light support; neutral backgrounds, tether, HUD and all actual gameplay states exact
+PASS cue: idle pace 200/600 VBlanks retained; 186 advance updates zero rejects, peak packet usage 30100->31948
+PASS cue: escortpacket 2816 earlier stress records and captures exact
+PASS cue: escortfirstpacket 256 earlier stress records and captures exact
+PASS cue: sandplant 256 earlier stress records and captures exact
+PASS cue: sandrock 256 earlier stress records and captures exact
+PASS cue: sandlight 256 earlier stress records and captures exact
+PASS cue: firecorridor 512 earlier stress records and captures exact
+PASS cue: fireleaf 256 earlier stress records and captures exact
+PASS cue: fireoverhead 256 earlier stress records and captures exact
+PASS cue: mooncorridor 768 earlier stress records and captures exact
+PASS cue: current human, witch, riddle scene and other side route images unchanged
+PASS local wing-page2.ppm selected RGB distance 330->124
+PASS local wing-page2.ppm selected RGB distance 299->267
+PASS local wing-run.ppm selected RGB distance 186->20
+PASS local wing-steer.ppm selected RGB distance 488->654
+PASS selected local RGB aggregate 1303->1065, 3/4 improve; cyan foreground still needs material calibration, not global fidelity percent
+PASS 424 matching unrelated full-suite frames identical; 22 intentional wing-light visible changes
