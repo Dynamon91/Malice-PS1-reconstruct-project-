@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.46
+# Malice PS1 — native reconstruction study v0.47
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C normal-form facial profile and angular UVs
+## Milestone: C normal-form swept hair volume and golden bindings
+
+Seven eight-point rings per lock in a fixed-point 3D tangent frame, higher broad crowns, shorter thicker swept tips and narrow encircling golden bindings, with the original local strand atlas and sway retained. Head, facial UV, clothing, Bat and local gameplay unchanged. 240 controller checks per format; four new hair shape/binding and 30 prior model checks. See docs/alice-locks-c-v047.md.
+
+## Previous work: C normal-form facial profile and angular UVs
 
 Eight sixteen-vertex cranial rings, fuller cheeks and nose ridge, angular texture mapping across the temples so the near green eye remains visible at lateral and three-quarter views. Existing face/blink maps, hair, clothes, Bat and local gameplay unchanged. 240 controller checks per format; three new profile checks and 27 prior model checks. See docs/alice-profile-c-v046.md.
 

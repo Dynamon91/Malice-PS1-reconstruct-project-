@@ -4,5 +4,5 @@ moon-final-purple-jump.ppm expected 4 best 4 [42, 21, 41, 37, 13, 37]
 moon-final-eight.ppm expected 4 best 4 [42, 21, 41, 37, 13, 37]
 moon-final-sweep.ppm expected 4 best 4 [42, 21, 41, 37, 13, 37]
 moon-final-zero.ppm expected 0 best 0 [11, 56, 46, 40, 46, 34]
-brightness 51.22921875 10.014171006944444 0.0
+brightness 51.353511284722224 10.056232638888888 0.0
 PASS six final chamber HUD states, progressive darkening and black endpoint

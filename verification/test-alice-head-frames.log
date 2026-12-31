@@ -1,4 +1,4 @@
 PASS opaque RGB555 hair atlas: 4096 texels, 45 colors, SHA256 cae84637a3146b817349f4d18e59ef030e93419757e2692162e723a88f1f5501
 PASS textured scalp rear: 662 red-class pixels, 33 native colors
-PASS textured left lock: 648 red-class pixels, 68 native colors
+PASS textured left lock: 721 red-class pixels, 75 native colors
 PASS integrated frontal blue band: 212 pixels; longest contiguous row 35

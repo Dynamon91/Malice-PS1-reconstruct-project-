@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1507328 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:10:10
-End 00:12:10 (sector 910)
+Loaded CD Image: <local workspace> (1509376 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:11
+End 00:12:11 (sector 911)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
@@ -93,7 +93,7 @@ PASS C daylight gem and tree collision
 day cap x781 z611 y-68 landings1
 PASS C jump onto red cap from shore
 PASS C ride invitation and input lock on cap
-PASS C daylight 600 VBlanks updates 150 max polygons 1273 overflow 0
+PASS C daylight 600 VBlanks updates 150 max polygons 1323 overflow 0
 PASS C boosted cap jump catches flying creature
 PASS C attached flight toward islands under normal input
 PASS C release above first island
@@ -304,4 +304,4 @@ PASS C return to observed area-13 selector, no inferred original cause
 PASS C selector replay restores escort opening and all local state
 PASS C local escort reset restores opening
 PASS C escort study returns to original A forest
-Lightrec RAM usage: IR 440 KiB, CODE 2067 KiB, MIPS 396 KiB, TOTAL 5609 KiB, avg. IPI 5.209178
+Lightrec RAM usage: IR 444 KiB, CODE 2077 KiB, MIPS 399 KiB, TOTAL 5626 KiB, avg. IPI 5.197932

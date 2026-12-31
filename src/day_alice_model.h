@@ -88,30 +88,49 @@ static void day_a_head(int bob){
   day_a_hair_tri(c,e,d,14,43,58,39,30,63,103);cull_back=old;
  }
 }
+// Small exact integer square root for a local fixed-point tangent frame.
+static int day_hair_sqrt(int n){
+ unsigned x=(unsigned)n,b=1u<<30,r=0;
+ while(b>x)b>>=2;
+ while(b){if(x>=r+b){x-=r+b;r=(r>>1)+b;}else r>>=1;b>>=2;}return (int)r;
+}
 static void day_a_tail(int side,int bob,int sway){
- // Thick swept red locks, with curved 3D cross-section and strand atlas.
- enum {R=6,N=8};
+ // C and user-10/11: a narrow tied root, high broad angular crown,
+ // then a compact thick lobe swept behind the head. Cross sections
+ // are normal to the 3D tangent, not planes slanted only in XY.
+ enum {R=7,N=8};
  Pos c[R]={
   {side*23,-186-bob,-5},
-  {side*32,-200-bob+sway,-10},
-  {side*39,-204-bob+sway,-20},
-  {side*42,-187-bob+sway*2,-32-sway},
-  {side*38,-166-bob+sway*2,-42-sway},
-  {side*30,-150-bob+sway*3,-45-sway}};
- int w[R]={5,13,16,16,12,2},dep[R]={6,13,16,17,13,2};Pos r[R][N];
- a_ell(c[0].x,c[0].y,c[0].z,8,6,8,0xdfb12d);
+  {side*32,-199-bob+sway,-9},
+  {side*40,-211-bob+sway,-16},
+  {side*44,-203-bob+sway*2,-24-sway/2},
+  {side*45,-187-bob+sway*2,-31-sway},
+  {side*40,-171-bob+sway*3,-36-sway},
+  {side*36,-160-bob+sway*3,-39-sway}};
+ int w[R]={5,8,14,16,17,13,5},dep[R]={6,9,14,16,16,12,5};Pos r[R][N];
  for(int j=0;j<R;j++){
-  int a=j?j-1:j,b=j==R-1?j:j+1,tx=c[b].x-c[a].x,ty=c[b].y-c[a].y;
-  int den=abs_i(tx)+abs_i(ty);if(!den)den=1;
+  int a=j?j-1:j,b=j==R-1?j:j+1,tx=c[b].x-c[a].x,ty=c[b].y-c[a].y,tz=c[b].z-c[a].z;
+  int p=day_hair_sqrt(tx*tx+ty*ty),l=day_hair_sqrt(tx*tx+ty*ty+tz*tz);
+  if(!p)p=1;if(!l)l=1;
+  int ux=-ty*4096/p,uy=tx*4096/p;
+  int vx=-tz*tx*4096/(l*p),vy=-tz*ty*4096/(l*p),vz=p*4096/l;
   for(int k=0;k<N;k++){
-   int ang=k*4096/N,m=mul(w[j],icos(ang));
-   r[j][k]=(Pos){c[j].x-m*ty/den,c[j].y+m*tx/den,c[j].z+mul(dep[j],isin(ang))};
+   int ang=k*4096/N,m=mul(w[j],icos(ang)),n=mul(dep[j],isin(ang));
+   r[j][k]=(Pos){c[j].x+mul(m,ux)+mul(n,vx),c[j].y+mul(m,uy)+mul(n,vy),c[j].z+mul(n,vz)};
   }
  }
  int old=cull_back;cull_back=0;
- for(int j=0;j<R-1;j++)for(int k=0;k<N;k++){
-  int n=(k+1)%N,shade=106+mul(26,icos(k*4096/N-1024));
-  day_a_hair_quad(r[j][k],r[j][n],r[j+1][k],r[j+1][n],k*63/N,(k+1)*63/N,j*63/(R-1),(j+1)*63/(R-1),shade);
+ // Narrow gold strip on the binding, not a long yellow lock.
+ Pos gold[N];
+ for(int k=0;k<N;k++)gold[k]=(Pos){(r[0][k].x+r[1][k].x*2)/3,(r[0][k].y+r[1][k].y*2)/3,(r[0][k].z+r[1][k].z*2)/3};
+ for(int k=0;k<N;k++){
+  int n=(k+1)%N,light=207+mul(37,isin(k*512));
+  day_a_hair_quad(r[0][k],r[0][n],gold[k],gold[n],k*63/N,(k+1)*63/N,0,8,105);
+  a_quad(gold[k],gold[n],r[1][k],r[1][n],tint(0xe4b52c,light));
+ }
+ for(int j=1;j<R-1;j++)for(int k=0;k<N;k++){
+  int n=(k+1)%N,shade=110+mul(25,icos(k*4096/N-1024));
+  day_a_hair_quad(r[j][k],r[j][n],r[j+1][k],r[j+1][n],k*63/N,(k+1)*63/N,(j-1)*63/(R-2),j*63/(R-2),shade);
  }
  for(int k=0;k<N;k++)day_a_hair_tri(c[R-1],r[R-1][(k+1)%N],r[R-1][k],(k*2+1)*63/(N*2),63,(k+1)*63/N,61,k*63/N,61,100);
  cull_back=old;

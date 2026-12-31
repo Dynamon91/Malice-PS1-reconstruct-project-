@@ -8,7 +8,7 @@ Give credit to the original Argonaut PS1 team. Only the available recorded
 excerpts can be used to establish factual fidelity. No original ROM/source.
 
 ## Primary later PS1 source C documented areas (build number unverified)
-| Area (6/Level1) | Observed location | Status, v0.46 |
+| Area (6/Level1) | Observed location | Status, v0.47 |
 |---|---|---|
 | 1 | Forest, red wing-like silhouette and orb | Partial playable native recreation; six tutorial pages, scroll/steering, delayed leap, knockdown and double-tap recovery; extended local forest with fire arches, stumps, Danger signs, gold/heart shapes, striated tunnel and observed Continue/replay; exact original map/physics and fidelity pending |
 | 2 | Cat woods, witch, nest, lily pond | Partial playable native recreation; refined cat rig; exact physics, full route, ingredients, creatures and visuals pending |
@@ -67,3 +67,6 @@ Close PS1 stills support blue toes, raised cyan rim and pale sole; independent R
 
 ### v0.46 visual fidelity pass
 Angular facial UV arc and sixteen-vertex cranial rings restore lateral iris visibility, sculpted cheek/nose profile. 240 controller checks each format, 30 model checks. Source shape still needs comparative refinement; static end 0x801bed18 (~260.7 KiB before heap/stack).
+
+### v0.47 visual fidelity pass
+Swept red locks rebuilt as seven tangent-oriented eight-point rings; higher angular crowns, compact lower tips and narrow gold binding. 240 controller checks per format, 34 model checks; static end 0x801bf1b8 (~259.6 KiB before heap/stack). All seven area studies remain partial.
