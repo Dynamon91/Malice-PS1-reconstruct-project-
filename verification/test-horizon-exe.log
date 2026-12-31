@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1562624 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:10:37
-End 00:12:37 (sector 937)
+Loaded CD Image: <local workspace> (1566720 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:39
+End 00:12:39 (sector 939)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
@@ -106,15 +106,17 @@ FLY pose 2 phase=1034 tip=229 span=30 polys=48 grip=0 wings=3 hash=b85f9dfc
 FLY pose 3 phase=1884 tip=173 span=304 polys=48 grip=0 wings=3 hash=b85f9dfc
 FLY pose 4 phase=2309 tip=-38 span=544 polys=48 grip=0 wings=3 hash=b85f9dfc
 FLY 74 distinct update samples, eight phase bins, tip -292..236 span 8..568 max polygons 52, exact grip
-HAZE transition 47 updates maximum step 127 of 4096, max polygons 1215
+HAZE transition 47 updates maximum step 127 of 4096, max polygons 1214
 HAZE flight tick=400 level=4096 cutoff=720 columns=3 tiles=1
 PASS C attached flight toward islands under normal input
 PASS C release above first island
+FERNS landing mask=f polys=126 far=0 camera=1560,-730,1320
 PASS C first island touchdown and fourth crystal
-WATER fades 806bd5ee 1cf6ae0a 47739ffd 3b0a9b85 strips=1
+WATER fades 806bd5ee 1cf6ae0a 47739ffd 3b0a9b85 strips=0
 HAZE level=4096 cutoff=720 columns=3 tiles=0 hash=59312910
 ISLAND side=ca37217e support=ffffffff
-HAZE orbit 79 shore views, 49 open views, max 3 forms, max polygons 522
+FERNS orbit union=1f max=142 far=0
+HAZE orbit 79 shore views, 49 open views, max 3 forms, max polygons 507
 PASS C horizon 128 orbit increments, 1 full wraps, 2 page crossings, 54 split-page views; position/gems/collision preserved
 PASS C horizon settles at original yaw 512, offset 8, pages 1 after wrap
-Lightrec RAM usage: IR 276 KiB, CODE 1317 KiB, MIPS 258 KiB, TOTAL 4558 KiB, avg. IPI 5.086862
+Lightrec RAM usage: IR 280 KiB, CODE 1339 KiB, MIPS 263 KiB, TOTAL 4588 KiB, avg. IPI 5.083563

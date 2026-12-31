@@ -669,12 +669,17 @@ static void day_mush(void){
  box(DAY_MUSH_X,150,DAY_MUSH_Z,17,DAY_MUSH_Y<0?215:150,17,0xace0cc);
  for(int i=0;i<10;i++){int k=(i+1)%10;tri(top,a[i],a[k],day_cap_pulse?((i&1)?0xb538e8:0x8526bf):((i&1)?0xf52c4e:0xd11937));quad(a[i],a[k],b[i],b[k],day_cap_pulse?0x4c157e:0x940d34);tri(bot,b[k],b[i],0xd18c9a);}
 }
+static unsigned day_far_islets;
 static void day_islet(int x,int z,int radius,int height){
+ // These three distant bark proxies predate the documented local fog
+ // field. Its shorter draw distance removes unsupported floating trunks
+ // from the open island view; the real coastal tree is unchanged.
+ if(day_haze&&abs_i(x-player.x)+abs_i(z-player.z)>4300-mul(3300,day_haze)+radius/2)return;
  if(!coarse_visible(x,z,radius))return;
- Pos a[8],b[8];uint16_t old=tpage;tpage=groundpage;
+ unsigned before=g_trace.polys;Pos a[8],b[8];uint16_t old=tpage;tpage=groundpage;
  for(int i=0;i<8;i++){int t=i*512;a[i]=(Pos){x+mul(radius,icos(t)),-height,z+mul(radius,isin(t))};b[i]=(Pos){x+mul(radius*2/3,icos(t)),180,z+mul(radius*2/3,isin(t))};}
  for(int i=0;i<8;i++){int k=(i+1)&7;ttri((Pos){x,-height,z},a[i],a[k],31,31,(i&1)?0:63,0,(k&1)?0:63,63);f_texquad(a[i],a[k],b[i],b[k],64,64,127,127);}
- tpage=old;
+ if(g_trace.polys>before)day_far_islets++;tpage=old;
 }
 static void day_creature(void){
  if(day_enemy&&!day_enemy_timer)return;
@@ -979,6 +984,84 @@ static void day_leaf_border(void){
  day_leaf_clump(DAY_TREE_X+420,DAY_TREE_Z-94,42,19);
  day_leaf_clump(DAY_TREE_X-325,DAY_TREE_Z-166,68,23);
 }
+/* Small low folded rosettes from the dark leaf clusters visible in
+ * C624–626. The five patch centers/radii are independent estimates and
+ * stay well inside the established four cap footprints. Decoration only. */
+typedef struct {short id,dx,dz,scale,seed;} DayFernPatch;
+static const DayFernPatch day_fern_patches[]={
+ {0,-96,54,36,3},{0,60,-53,18,11},
+ {1,-52,-28,20,5},{2,31,-38,27,7},{3,-33,55,34,13}
+};
+enum {DAY_FERN_COUNT=sizeof day_fern_patches/sizeof day_fern_patches[0]};
+static unsigned day_fern_mask,day_fern_polys;
+// A small local ordering bias keeps the folded leaves on the cap.
+ // An island's large top fan triangles otherwise hide nearly coplanar
+ // fronds through average-depth sorting. Ground plants elsewhere use
+ // the old packet path unchanged.
+static void day_fern_tri(Pos a,Pos b,Pos c,unsigned ca,unsigned cb,unsigned cc,int bias){
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ if(next+sizeof(POLY_G3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_G3*p=(POLY_G3*)next;setPolyG3(p);
+ setRGB0(p,ca>>16,(ca>>8)&255,ca&255);setRGB1(p,cb>>16,(cb>>8)&255,cb&255);setRGB2(p,cc>>16,(cc>>8)&255,cc&255);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);
+ addPrim(db[active].ot+clamp(z-bias,1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
+}
+static void day_island_fern(int x,int y,int z,int scale,int seed,int n){
+ // Low, dark radial base under the main rosette; keeps the root
+ // readable against the green texture without a new collision object.
+ if(scale>30&&n>=6){
+  Pos mid={x,y-6,z};
+  for(int j=0;j<6;j++){
+   int a=j*4096/6,b=(j+1)*4096/6,r=scale*3/8;
+   day_fern_tri(mid,(Pos){x+mul(r,icos(a)),y-6,z+mul(r,isin(a))},
+    (Pos){x+mul(r,icos(b)),y-6,z+mul(r,isin(b))},0x03170a,0x0b3018,0x0b3018,9);
+  }
+ }
+ for(int j=0;j<n;j++){
+  int ang=(seed*173+j*4096/n+(j%3)*87)&4095,cs=icos(ang),sn=isin(ang);
+  int len=scale*(74+((seed*19+j*31)%35))/100,width=scale*(12+(j%3)*2)/100;
+  int mid=len*2/5,hh=5+scale*(15+(j%3)*3)/100;
+  Pos root={x,y-7,z},tip={x+mul(len,cs),y-9,z+mul(len,sn)};
+  Pos ridge={x+mul(mid,cs),y-hh,z+mul(mid,sn)};
+  Pos l={ridge.x-mul(width,sn),y-7,ridge.z+mul(width,cs)},r={ridge.x+mul(width,sn),y-7,ridge.z-mul(width,cs)};
+  // Dark underside plus pale green folded midrib, not tall meadow grass.
+  unsigned base=0x020f07,edge=0x062b14,tipc=0x196436,hi=(j+seed)%3?0x4aa757:0x347e42;
+  day_fern_tri(root,l,ridge,base,edge,hi,13);
+  day_fern_tri(l,tip,ridge,edge,tipc,hi,13);
+  day_fern_tri(root,r,ridge,base,0x052a16,0x1d6030,13);
+  day_fern_tri(r,tip,ridge,0x052a16,tipc,0x1d6030,13);
+  // The close C625 tuft has small side leaflets rather than an even
+  // star of bare blades. Two paired tapered pinnae along each longer
+  // frond; omit this subpixel detail for the distant LOD.
+  if(scale>=32&&n>=6){
+   for(int k=0;k<2;k++){
+    int along=len*(k?59:27)/100,reach=len*(k?80:54)/100;
+    int sidew=width*(k?2:3)/2+2;
+    Pos a={x+mul(along,cs),y-hh/2-5,z+mul(along,sn)};
+    Pos b={x+mul(reach,cs),y-8,z+mul(reach,sn)};
+    for(int side=-1;side<=1;side+=2){
+     Pos c={b.x-side*mul(sidew,sn),y-8,b.z+side*mul(sidew,cs)};
+     day_fern_tri(a,b,c,0x337c3d,0x082b16,0x3b9148,12);
+    }
+   }
+  }
+ }
+}
+static void day_island_ferns(void){
+ day_fern_mask=day_fern_polys=0;
+ // Detailed small tufts become legible near the descent/landed
+ // camera; never add expense to the stationary cap or mid-flight.
+ if(day_haze<2048||day_riding==1||(!day_rides&&day_riding!=2))return;
+ for(int i=0;i<DAY_FERN_COUNT;i++){
+  const DayFernPatch*p=&day_fern_patches[i];const DayIsland*a=&day_islands[p->id];
+  int x=a->x+p->dx,z=a->z+p->dz,dist=abs_i(player.x-x)+abs_i(player.z-z);
+  if(dist>1000||!coarse_visible(x,z,p->scale+24))continue;
+  unsigned before=g_trace.polys;
+  int n=dist>520?4:(p->scale>32?8:5);
+  day_island_fern(x,a->y,z,p->scale,p->seed,n);
+  if(g_trace.polys>before){day_fern_mask|=1u<<i;day_fern_polys+=g_trace.polys-before;}
+ }
+}
 static void day_back_gem(int x,int z,int index){
  int y=day_ground_height(x,z)-75+mul(10,isin(g_trace.frames*90+index*400)),phase=g_trace.frames*36+index*381;
  Pos top={x,y-50,z},bot={x,y+40,z};
@@ -1102,11 +1185,11 @@ static void day_skull_render(void){
 #include "day_birds.h"
 #include "day_exit.h"
 static void day_render(void){
- day_clip_count=day_clip_ground=day_clip_emit=day_screen_clip=day_horizon_packets=0;day_haze_columns=day_haze_tiles=day_haze_cutoff=0;day_haze=day_haze_level();
+ day_clip_count=day_clip_ground=day_clip_emit=day_screen_clip=day_horizon_packets=0;day_haze_columns=day_haze_tiles=day_haze_cutoff=0;day_far_islets=day_fern_mask=day_fern_polys=0;day_haze=day_haze_level();
  if(day_intro_tick&&day_intro_tick<840){day_intro_render();return;}
  day_sky();day_terrain();day_haze_backdrop();day_haze_forms();day_leaf_border();day_tree();day_mush();day_nest_render();day_mound();day_skull_ground();day_bone_render();day_skull_render();day_cliff_decor();for(int i=0;i<3;i++)day_cliff_cap(i);day_cliff_marker();day_bird_draw();day_exit_draw();
  // Distant visual elements only, no traversable floating island topology yet.
- day_islet(-1950,2700,370,220);day_islet(-1800,3900,220,200);day_islet(2950,2900,340,350);day_ride_environment();day_flying();
+ day_islet(-1950,2700,370,220);day_islet(-1800,3900,220,200);day_islet(2950,2900,340,350);day_ride_environment();day_island_ferns();day_flying();
  for(int i=0;i<3;i++)if(!(day_gems&(1u<<i)))cat_crystal_draw(day_gemsites[i][0],day_gemsites[i][1],i);
  for(int i=0;i<3;i++)if(!(day_gems&(16u<<i))&&coarse_visible(day_back_gems[i][0],day_back_gems[i][1],90))day_back_gem(day_back_gems[i][0],day_back_gems[i][1],i);
  day_creature();day_foe_draw();

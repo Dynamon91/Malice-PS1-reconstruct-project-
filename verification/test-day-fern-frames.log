@@ -1,0 +1,21 @@
+PASS patch 1: conservative footprint inside unchanged island 1, margin 31.9 units
+PASS patch 2: conservative footprint inside unchanged island 1, margin 84.4 units
+PASS patch 3: conservative footprint inside unchanged island 2, margin 47.9 units
+PASS patch 4: conservative footprint inside unchanged island 3, margin 54.2 units
+PASS patch 5: conservative footprint inside unchanged island 4, margin 65.4 units
+PASS exe: all five patches submitted over orbit, zero unsupported distant bark proxies, old support/flight/haze intact
+PASS exe projected cap_width: 112 -> 142 native px; C625 normalized sample 152.5
+PASS exe projected cap_height: 82 -> 103 native px; C625 normalized sample 110.0
+PASS exe projected actor_height: 59 -> 82 native px; C625 normalized sample 74.5
+PASS exe: selected unsupported warm bark pixels 2729 -> 18; reference 0
+PASS exe: controlled no-fern diagnostic difference 142 pixels, 22×15 main rosette; dark/pale leaf contrast increases
+PASS exe: 96,000 unaffected lower coastal pixels exact
+PASS exe: 5,764 scarlet model pixels byte-identical across eight actual flyer phases
+PASS cue: all five patches submitted over orbit, zero unsupported distant bark proxies, old support/flight/haze intact
+PASS cue projected cap_width: 112 -> 142 native px; C625 normalized sample 152.5
+PASS cue projected cap_height: 82 -> 103 native px; C625 normalized sample 110.0
+PASS cue projected actor_height: 59 -> 82 native px; C625 normalized sample 74.5
+PASS cue: selected unsupported warm bark pixels 2729 -> 18; reference 0
+PASS cue: controlled no-fern diagnostic difference 142 pixels, 22×15 main rosette; dark/pale leaf contrast increases
+PASS cue: 96,000 unaffected lower coastal pixels exact
+PASS cue: 5,764 scarlet model pixels byte-identical across eight actual flyer phases

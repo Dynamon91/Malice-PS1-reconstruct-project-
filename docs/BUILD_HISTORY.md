@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.57
+# Malice PS1 — native reconstruction study v0.58
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/5 articulated flyer and rider
+## Milestone: C 6/1/5 island vegetation and local scale
+
+Five native low fern rosettes with folded leaves and close leaflets, a closer camera for the landed local caps, and a fog-linked draw distance that removes unsupported distant bark proxies. All platform support and controls remain intact. Projected cap size and selected actor extent move toward the C625 reference; controlled diagnostic proves the new rosette is visible, and all eight red flyer masks are exact. See docs/day-island-ferns-c-v058.md.
+
+## Previous work: C 6/1/5 articulated flyer and rider
 
 A new independent red/gold flyer silhouette, bowed neck, faceted grip and three-segment phase-lagged wings, with a native generated RGB555 material. Alice's visual riding pose now has a raised left hand and separate downward Bat; exact grip contact and eight native wing phases verify over 74 actual updates. 150/600 cap and 47-step haze benchmarks preserved. See docs/day-flyer-c-v057.md.
 

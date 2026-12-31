@@ -1,0 +1,88 @@
+{
+  "source": {
+    "cap_width": 305,
+    "cap_height": 220,
+    "actor_height": 149,
+    "warm": 0
+  },
+  "old": {
+    "cap_width": 112,
+    "cap_height": 82,
+    "actor_height": 59,
+    "warm": 2729
+  },
+  "new": {
+    "cap_width": 142,
+    "cap_height": 103,
+    "actor_height": 82,
+    "warm": 18
+  },
+  "old_sha256": "808c11812df3c635d7869c4b51830a8fe4c3f631d6595a9abce9076ca26a71ba",
+  "new_sha256": "d8f2faa00bfd997606436dd25595c01f61e7699a5bd78f93d3523a6fa47ac3cc",
+  "fern": {
+    "old": {
+      "dark": 0,
+      "pale": 139
+    },
+    "new": {
+      "dark": 11,
+      "pale": 192
+    },
+    "changed": 142,
+    "bbox": [
+      22,
+      15
+    ],
+    "diagnostic_sha": "2c55f6545ec39fd1e08ec3d68229dad38041165bfe674130698de6b7b3aeaa25",
+    "final_crop_sha": "48cb08a64e3d00a4a675b28485002cf5e5f04873dabe101872316edebdc93b81"
+  },
+  "shore": {
+    "day-initial.ppm": "4b8a11917d28adff56b57a34f6e513e91e59558df6ac0a239d1fe28fb65f6472",
+    "day-gem.ppm": "778c4fc0432083818cd763039df98c6c37ecd8a1e82e210fe45d08c9da69dc7a",
+    "day-red-cap.ppm": "da8f6fa9f2d4a8e3a7288fe94193aeedb21552c5fc11fcfaacd01af8409743ee",
+    "day-ride-invite.ppm": "bff7d81ffcf0781bcf44680fee8820c7ac5bdd38cfbc14e3bd4207a37762114e",
+    "day-ride-catch.ppm": "14e761bad7121a556d2de8e983d73a9c650f38c4fd86a8ccced318984373a523"
+  },
+  "flyer": {
+    "day-fly-pose-0.ppm": {
+      "mask_sha": "ff718e8e9112b9300361aa9b819829ab2e6a1ea29b692391d288796d05966c52",
+      "rgb_sha": "a724bb60cc4cccb64de16f1b4e20ae5e927da2d5dd58d6261e9d98f77e998445",
+      "count": 852
+    },
+    "day-fly-pose-1.ppm": {
+      "mask_sha": "8a11de6b6460c7c257605b35ccf406069b9ae9c834b80b5b92a22f585e867f5c",
+      "rgb_sha": "67d309d153808f222340e12bebdac27c88b51ab40620fafb812f687d73e4d94e",
+      "count": 556
+    },
+    "day-fly-pose-2.ppm": {
+      "mask_sha": "c6dfebb3f5afa49992e0d9ac78a7030bf26539e3678681818cc1835fd1c78073",
+      "rgb_sha": "21861731aab31151d1302f99e7c593d3eedbf317c08c76670d21ba1cc68dd361",
+      "count": 536
+    },
+    "day-fly-pose-3.ppm": {
+      "mask_sha": "fe06b8ccf272e36735184e923ef78742364a0682516e1930fa53f69d4fffa681",
+      "rgb_sha": "57581e71897e348153681aef1d3014d530b16877a4d3b6bf08e463e2733a7a5d",
+      "count": 550
+    },
+    "day-fly-pose-4.ppm": {
+      "mask_sha": "2d00b9315158966702e6a9573f44ee56a7f402867d6f26468f48c2978d527d5f",
+      "rgb_sha": "6f8ab5ce83910c6c9f4e002213030969c83211b7c42bd3b23cb6fe90099cf82f",
+      "count": 567
+    },
+    "day-fly-pose-5.ppm": {
+      "mask_sha": "23f86a2628c6ca83bbdfe5cecc4083f48b0429d5ddac722d38b287d88662aa4b",
+      "rgb_sha": "ddd7bc890535f0aa76adb7f944695a1803b85bc0b3cbef827764be45b6f3481d",
+      "count": 790
+    },
+    "day-fly-pose-6.ppm": {
+      "mask_sha": "e0dc0f1af86e50ccbab2e967cdd650e6e487a283861a0129fa25399b783a0220",
+      "rgb_sha": "e6e3f29200b78c79f7782200c56f26b7d5ad152943f869e4a0333701548898e3",
+      "count": 954
+    },
+    "day-fly-pose-7.ppm": {
+      "mask_sha": "e63c7cc6d16ca4d15a902e81d4ef4572162ae2d55840dbf324963aa34b59962d",
+      "rgb_sha": "1935b98d1ccc5bacf4705d542730d67a105ea806493dd69744d85a1beb29929b",
+      "count": 959
+    }
+  }
+}

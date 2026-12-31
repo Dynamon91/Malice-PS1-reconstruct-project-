@@ -6,6 +6,14 @@ from PIL import Image
 from scipy.ndimage import label
 
 root=Path(__file__).resolve().parents[1]
+argv=sys.argv[1:]
+def option(key,default):
+ if key not in argv:return default
+ i=argv.index(key);out=Path(argv[i+1]);del argv[i:i+2];return out
+# Later intended camera/terrain work uses this exact historical test
+# against archived verified frames, never weaker pixel thresholds.
+capture_root=option('--capture-root',root/'build')
+log_root=option('--log-root',root/'build')
 def rgb(p):return np.asarray(Image.open(p).convert('RGB'),dtype=np.uint8)
 def sha(a):return hashlib.sha256(a.tobytes()).hexdigest()
 def head(a,box=(135,12,180,80)):
@@ -38,7 +46,7 @@ def verify():
  ref=samples['source_head']
  ref_aspect=ref['height']/ref['width'];err=lambda v:int(np.abs(np.array(v['rgb'])-ref['rgb']).sum())
  for fmt in ('exe','cue'):
-  log=(root/f'build/test-horizon-{fmt}.log').read_text();base=root/f'build/horizon-{fmt}'
+  log=(log_root/f'test-horizon-{fmt}.log').read_text();base=capture_root/f'horizon-{fmt}'
   assert 'PASS C daylight 600 VBlanks updates 150 max polygons 1437 overflow 0' in log
   assert 'HAZE transition 47 updates maximum step 127 of 4096, max polygons 1215' in log
   assert 'HAZE orbit 79 shore views, 49 open views, max 3 forms, max polygons 522' in log
@@ -59,8 +67,8 @@ def verify():
    b=rgb(base/n)
    keep=np.concatenate([b[:,:90],b[:,245:]],axis=1)
    assert sha(keep)==s['sha256']
-   if len(sys.argv)>1:
-    a=rgb(Path(sys.argv[1])/f'horizon-{fmt}'/n)
+   if argv:
+    a=rgb(Path(argv[0])/f'horizon-{fmt}'/n)
     assert np.array_equal(a[:,:90],b[:,:90]) and np.array_equal(a[:,245:],b[:,245:])
    total+=keep.shape[0]*keep.shape[1]
   assert total==198000
@@ -68,8 +76,8 @@ def verify():
   for n,s in samples['head'].items():
    b=rgb(base/n);v=head(b);old=s['old']
    assert v==s['new'] and sha(b)==s['new_sha256']
-   if len(sys.argv)>1:
-    a=rgb(Path(sys.argv[1])/f'horizon-{fmt}'/n)
+   if argv:
+    a=rgb(Path(argv[0])/f'horizon-{fmt}'/n)
     assert sha(a)==s['old_sha256'] and head(a)==old
    assert v['colors']>=40 and v['colors']>=old['colors']*3
    assert abs(v['height']/v['width']-ref_aspect)<abs(old['height']/old['width']-ref_aspect)
