@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.75
+# Malice PS1 — native reconstruction study v0.76
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/2 feline brush-tail material
+## Milestone: C 6/1/2 feline cheek silhouette and native head vertex cache
+
+Independently modeled pale faceted cheek lobes reaching back toward the ear root, plus two subdivided lateral head facets. Eyes, UVs, nose, ears and body/tail remain unchanged. The visual candidate initially reduced the pond benchmark from 300 to 200 simulation updates per 600 VBlanks; exact shared head vertex transforms are now cached once per pose, restoring 300 without dropping any geometry. 143 actual paired poses per format show 7,552 visible changes exclusively in actual old/new head masks; native frontal selected pale fraction improves 28.72% to 37.35% compared to source 52.85%, with green-eye pixels unchanged. See docs/cat-cheek-c-v076.md.
+
+## Previous work: C 6/1/2 feline brush-tail material
 
 Independent native RGB555 64×64 red/black tail with narrowed pale underside, warm orange-red closed tip and five separated dorsal stripes. Actual same-geometry native marker diagnostic confines all 92,579 changed visible pixels across 143 matched poses per format to the tail; the menu route cat entry adds 819 tail-only pixel changes. The selected side red/pale proportion moves from 76.30% to 95.69% (source 96.02%, not a whole-game accuracy score); inverted white underside remains visible. Mesh, rig, camera, physics, state and all 240 controls per format retained. See docs/cat-tail-material-c-v075.md.
 

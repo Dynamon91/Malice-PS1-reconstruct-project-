@@ -206,12 +206,14 @@ static void cat_ttri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2
 }
 /* Compact C/J cranial assembly, wider cheeks over a shorter torso.
  * Keep its established relative eye, muzzle and UV geometry intact. */
-static Pos cat_head_pos(Pos p){p.x=p.x*9/8;p.z-=55;return p;}
+/* Transform each shared head vertex once per pose. The exact fixed-point
+ * arithmetic and triangle submission order are preserved. */
+static Pos cat_head_world(Pos p){p.x=p.x*9/8;p.z-=55;return cat_local(p);}
 static void cat_head_tri(Pos a,Pos b,Pos c,unsigned rgb){
- cat_tri(cat_head_pos(a),cat_head_pos(b),cat_head_pos(c),rgb);
+ if(cat_model_fast)tri_raw(a,b,c,rgb);else tri(a,b,c,rgb);
 }
 static void cat_head_ttri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2){
- cat_ttri(cat_head_pos(a),cat_head_pos(b),cat_head_pos(c),u0,v0,u1,v1,u2,v2);
+ if(cat_model_fast)ttri_raw(a,b,c,u0,v0,u1,v1,u2,v2);else ttri(a,b,c,u0,v0,u1,v1,u2,v2);
 }
 static void cat_ear_tri(int side,Pos a,Pos b,Pos c,unsigned rgb){
  if(side>0)cat_head_tri(a,b,c,rgb);else cat_head_tri(a,c,b,rgb);
@@ -309,26 +311,44 @@ static void cat_draw(void){
  static const short hy[3]={-153,-131,-104},hx[3]={26,39,29},
                     hz[3]={157,161,166},hr[3]={23,29,25};
  static const unsigned rear[4]={0xc63b13,0x76240c,0xa6290c,0xd94714};
- Pos head[3][8];
- for(int j=0;j<3;j++)for(int i=0;i<8;i++)
+ Pos head[3][8],headw[3][8];
+ for(int j=0;j<3;j++)for(int i=0;i<8;i++){
   head[j][i]=(Pos){mul(hx[j],cs[i]),hy[j],hz[j]+mul(hr[j],sn[i])};
+  headw[j][i]=cat_head_world(head[j][i]);
+ }
  cull_back=1;
  for(int j=0;j<2;j++)for(int i=0;i<8;i++){
   int k=(i+1)&7;
   if(i<4){
    int u=63-i*16,uu=i==3?0:63-(i+1)*16,v=128+j*32,vv=j?191:160;
-   cat_head_ttri(head[j][i],head[j][k],head[j+1][i],u,v,uu,v,u,vv);
-   cat_head_ttri(head[j][k],head[j+1][k],head[j+1][i],uu,v,uu,vv,u,vv);
+   cat_head_ttri(headw[j][i],headw[j][k],headw[j+1][i],u,v,uu,v,u,vv);
+   cat_head_ttri(headw[j][k],headw[j+1][k],headw[j+1][i],uu,v,uu,vv,u,vv);
   }else{
    unsigned shade=rear[i-4];
-   cat_head_tri(head[j][i],head[j][k],head[j+1][i],shade);
-   cat_head_tri(head[j][k],head[j+1][k],head[j+1][i],(j==1&&i==7)?0xac786b:shade);
+   Pos a=head[j][i],b=head[j][k],c=head[j+1][i],d=head[j+1][k];
+   Pos aw=headw[j][i],bw=headw[j][k],cw=headw[j+1][i],dw=headw[j+1][k];
+   if(j==1&&(i==4||i==7)){
+    // C460.75/462.00: the pale lateral mask reaches behind the eye.
+    // Split the two existing lateral facets; retain the central red rear.
+    int n=i==4?2:1;
+    Pos p={a.x+(b.x-a.x)*n/3,a.y,a.z+(b.z-a.z)*n/3},
+        q={(c.x+d.x)/2,c.y,(c.z+d.z)/2};
+    Pos pw=cat_head_world(p),qw=cat_head_world(q);
+    cat_head_tri(aw,pw,cw,i==4?0xdbe9e2:shade);
+    cat_head_tri(pw,qw,cw,i==4?0xbdcbd4:shade);
+    cat_head_tri(pw,bw,qw,i==7?0xdbe9e2:shade);
+    cat_head_tri(bw,dw,qw,i==7?0xbdcbd4:shade);
+   }else{
+    cat_head_tri(aw,bw,cw,shade);
+    cat_head_tri(bw,dw,cw,shade);
+   }
   }
  }
+ Pos topw=cat_head_world((Pos){0,-156,157}),bottomw=cat_head_world((Pos){0,-101,166});
  for(int i=0;i<8;i++){
   int k=(i+1)&7;
-  cat_head_tri((Pos){0,-156,157},head[0][k],head[0][i],i&1?0xbf3210:0xe24316);
-  cat_head_tri((Pos){0,-101,166},head[2][i],head[2][k],i<4?0xdbe0d5:0x9a3016);
+  cat_head_tri(topw,headw[0][k],headw[0][i],i&1?0xbf3210:0xe24316);
+  cat_head_tri(bottomw,headw[2][i],headw[2][k],i<4?0xdbe0d5:0x9a3016);
  }
  cull_back=0;
  // The source shows a broad pale triangular inner ear in frontal
@@ -342,6 +362,9 @@ static void cat_draw(void){
   // separate overlapping decal can disappear in the PS1 ordering table.
   Pos i={side*17,-152,173},j={side*35,-148,167},k={side*40,-182,156};
   Pos m={side*26,-150,170};
+  a=cat_head_world(a);b=cat_head_world(b);c=cat_head_world(c);
+  d=cat_head_world(d);e=cat_head_world(e);f=cat_head_world(f);
+  i=cat_head_world(i);j=cat_head_world(j);k=cat_head_world(k);m=cat_head_world(m);
   cat_ear_tri(side,a,b,j,0xd94714);cat_ear_tri(side,a,j,i,0xdc4415);
   cat_ear_tri(side,b,c,k,0xed4e17);cat_ear_tri(side,b,k,j,0xd63c12);
   cat_ear_tri(side,c,a,i,0xc8350f);cat_ear_tri(side,c,i,k,0xe74115);
@@ -351,13 +374,26 @@ static void cat_draw(void){
   cat_ear_tri(side,b,e,f,0x97270e);cat_ear_tri(side,b,f,c,0xe04414);
   cat_ear_tri(side,a,d,e,0xac2d0d);cat_ear_tri(side,a,e,b,0xc43914);
   cull_back=0;
-  Pos cheek={side*27,-116,183},tip={side*8,-114,207},low={side*9,-103,198};
+  // C375.50/381.00/460.75 and J32/37: pale cheek lobes wrap out
+  // toward the base of the ear, tapering to the small unchanged snout.
+  // Closed faceted lateral volume; upper edge stays outside the iris.
+  Pos wing={side*43,-134,145},upper={side*34,-125,181},
+      cheek={side*35,-116,186},base={side*29,-105,177},
+      back={side*30,-121,150},tip={side*8,-114,207},low={side*9,-103,198};
+  wing=cat_head_world(wing);upper=cat_head_world(upper);cheek=cat_head_world(cheek);
+  base=cat_head_world(base);back=cat_head_world(back);tip=cat_head_world(tip);low=cat_head_world(low);
+  cat_head_tri(wing,upper,cheek,side<0?0xe5f0e2:0xd9e6e5);
+  cat_head_tri(upper,tip,cheek,side<0?0xe9f1e8:0xd8e7e5);
   cat_head_tri(cheek,tip,low,side<0?0xebf3e8:0xcddedc);
-  cat_head_tri(cheek,low,(Pos){side*24,-105,183},0xb9c2ce);
-  cat_head_tri(tip,(Pos){0,-110,211},low,0xf4f3e2);
+  cat_head_tri(cheek,low,base,0xb9c2ce);
+  cat_head_tri(wing,back,cheek,0xb7c5c9);
+  cat_head_tri(cheek,back,base,0xb2bdc7);
+  cat_head_tri(base,back,low,0xaab2bc);
+  cat_head_tri(tip,cat_head_world((Pos){0,-110,211}),low,0xf4f3e2);
  }
- cat_head_tri((Pos){-8,-116,206},(Pos){8,-116,206},(Pos){0,-109,212},0x251916);
- cat_head_tri((Pos){-8,-116,206},(Pos){0,-119,202},(Pos){8,-116,206},0x483323);
+ Pos nl=cat_head_world((Pos){-8,-116,206}),nr=cat_head_world((Pos){8,-116,206});
+ cat_head_tri(nl,nr,cat_head_world((Pos){0,-109,212}),0x251916);
+ cat_head_tri(nl,cat_head_world((Pos){0,-119,202}),nr,0x483323);
  for(int side=-1;side<=1;side+=2){
   // Short, independently animated forelegs and hind paws.
   for(int j=0;j<2;j++){

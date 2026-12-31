@@ -1,0 +1,46 @@
+PASS cheek geometry/facet colors and shared head vertex transform cache only; eyes, face UVs, ears, snout, body, tail, rig, camera, collision, physics and other sources retained
+PASS old and new diagnostic source differs only in the head marker palette; actual native geometry and all gameplay code retained
+PASS three selected C head crops, pale 4283, red 3509, green 312; pale 52.85% of selected colors (not overall accuracy)
+PASS exe catmodel: 8 matched controller views, 8 changed, 515 changed pixels all in union of old/new native head masks, simulation trace exact, max packet delta 12
+PASS cue catmodel: 8 matched controller views, 8 changed, 515 changed pixels all in union of old/new native head masks, simulation trace exact, max packet delta 12
+PASS exe catframe: 52 matched controller views, 44 changed, 2703 changed pixels all in union of old/new native head masks, simulation trace exact, max packet delta 15
+PASS cue catframe: 52 matched controller views, 44 changed, 2703 changed pixels all in union of old/new native head masks, simulation trace exact, max packet delta 15
+PASS exe pondjump: 23 matched controller views, 22 changed, 941 changed pixels all in union of old/new native head masks, simulation trace exact, max packet delta 0
+PASS cue pondjump: 23 matched controller views, 22 changed, 941 changed pixels all in union of old/new native head masks, simulation trace exact, max packet delta 0
+PASS exe pondjump-side: 23 matched controller views, 23 changed, 1148 changed pixels all in union of old/new native head masks, simulation trace exact, max packet delta 0
+PASS cue pondjump-side: 23 matched controller views, 23 changed, 1148 changed pixels all in union of old/new native head masks, simulation trace exact, max packet delta 0
+PASS exe pondgems: 10 matched controller views, 10 changed, 313 changed pixels all in union of old/new native head masks, simulation trace exact, max packet delta 0
+PASS cue pondgems: 10 matched controller views, 10 changed, 313 changed pixels all in union of old/new native head masks, simulation trace exact, max packet delta 0
+PASS exe pondcross: 5 matched controller views, 5 changed, 454 changed pixels all in union of old/new native head masks, simulation trace exact, max packet delta 0
+PASS cue pondcross: 5 matched controller views, 5 changed, 454 changed pixels all in union of old/new native head masks, simulation trace exact, max packet delta 0
+PASS exe pondwalkoff: 10 matched controller views, 10 changed, 837 changed pixels all in union of old/new native head masks, simulation trace exact, max packet delta 0
+PASS cue pondwalkoff: 10 matched controller views, 10 changed, 837 changed pixels all in union of old/new native head masks, simulation trace exact, max packet delta 0
+PASS exe pondcap: 12 matched controller views, 12 changed, 641 changed pixels all in union of old/new native head masks, simulation trace exact, max packet delta 0
+PASS cue pondcap: 12 matched controller views, 12 changed, 641 changed pixels all in union of old/new native head masks, simulation trace exact, max packet delta 0
+PASS 143 matched poses per format (7552 visible changed pixels)
+PASS exe: all eight unoptimized-vs-optimized native orbit captures pixel-exact and simulation trace exact (one hidden packet-count variation 322→331); reproduced 200/600 pond slowdown corrected in final full test
+PASS cue: all eight unoptimized-vs-optimized native orbit captures pixel-exact and simulation trace exact (one hidden packet-count variation 322→331); reproduced 200/600 pond slowdown corrected in final full test
+CATHEAD exe 0 selected pale/red/green (0, 440, 0) -> (16, 442, 0)
+CATHEAD exe 1 selected pale/red/green (5, 451, 0) -> (36, 442, 0)
+CATHEAD exe 2 selected pale/red/green (75, 408, 7) -> (119, 391, 7)
+CATHEAD exe 3 selected pale/red/green (177, 416, 24) -> (258, 416, 24)
+CATHEAD exe 4 selected pale/red/green (208, 478, 33) -> (342, 478, 33)
+CATHEAD exe 5 selected pale/red/green (178, 429, 17) -> (233, 429, 17)
+CATHEAD exe 6 selected pale/red/green (58, 407, 7) -> (98, 402, 7)
+CATHEAD exe 7 selected pale/red/green (2, 433, 0) -> (35, 429, 0)
+PASS exe front: selected pale fraction 28.72% -> 37.35% vs local C 52.85%; green eye pixels 74 -> 74
+PASS exe side: selected pale fraction 13.83% -> 21.19% vs local C 52.85%; green eye pixels 14 -> 14
+CATHEAD cue 0 selected pale/red/green (0, 440, 0) -> (16, 442, 0)
+CATHEAD cue 1 selected pale/red/green (5, 451, 0) -> (36, 442, 0)
+CATHEAD cue 2 selected pale/red/green (75, 408, 7) -> (119, 391, 7)
+CATHEAD cue 3 selected pale/red/green (177, 416, 24) -> (258, 416, 24)
+CATHEAD cue 4 selected pale/red/green (208, 478, 33) -> (342, 478, 33)
+CATHEAD cue 5 selected pale/red/green (178, 429, 17) -> (233, 429, 17)
+CATHEAD cue 6 selected pale/red/green (58, 407, 7) -> (98, 402, 7)
+CATHEAD cue 7 selected pale/red/green (2, 433, 0) -> (35, 429, 0)
+PASS cue front: selected pale fraction 28.72% -> 37.35% vs local C 52.85%; green eye pixels 74 -> 74
+PASS cue side: selected pale fraction 13.83% -> 21.19% vs local C 52.85%; green eye pixels 14 -> 14
+PASS exe menu route cat entry 20 changed head-only pixels
+PASS exe: all 240 controls, all benchmark update thresholds unchanged, 41 non-cat day/menu views exact
+PASS cue menu route cat entry 20 changed head-only pixels
+PASS cue: all 240 controls, all benchmark update thresholds unchanged, 41 non-cat day/menu views exact
