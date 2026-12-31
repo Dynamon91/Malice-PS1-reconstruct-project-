@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.79
+# Malice PS1 — native reconstruction study v0.80
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/2 lateral crown and red outer-ear markings
+## Milestone: C 6/1/2 feline torso material and transparency correction
+
+Independent native 64×64 RGB555 body material narrows the pale ventral field and tapers the three dark dorsal marks. The selected side red/pale proportion moves 64.09% to 97.81% against source 96.39% (local appearance only, not global accuracy). The previous body atlas contained 66 zero-valued transparent words; actual transparent-body diagnostic proves 48 background-green pixels in 12 pond captures are now corrected. All 32,017 changed visible pixels across 143 matched poses per format are confined to the body mask; all geometry, controls, state and packet counts retained. See docs/cat-body-material-c-v080.md.
+
+## Previous work: C 6/1/2 lateral crown and red outer-ear markings
 
 Independent native 64×32 RGB555 RLE texture adds narrow dark bars across the two lateral crown sectors and red outer ear folds; original geometry, pale inner ears, eyes and gameplay are preserved. Actual old/new F3/FT3 diagnostic masks isolate 10,016 changed pixels across 143 matched controller poses per format. Three separate visible marks now appear in both sampled side views, as observed in the local C461 source crop, not a global accuracy score. Real cat→day→cat replay restores pixel-identical material after shared VRAM reuse. See docs/cat-crown-c-v079.md.
 

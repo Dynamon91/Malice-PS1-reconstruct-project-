@@ -1,0 +1,56 @@
+PASS 66 old transparent RGB555 words removed; no zero-valued torso texels remain
+PASS exactly one 4096-word torso atlas changes (3397 words); all other arrays, geometry, UVs and code retained, three detached dorsal bars at five columns
+PASS independent body generator exactly reproduces current native atlas header
+PASS native diagnostic differs only by opaque torso texture marker; identical geometry/UVs valid for both versions
+PASS independent all-transparent body diagnostic differs only in the same 4096 GPU texture words
+SOURCE three selected red bridge/torso crops C460.75/462/461, red 3448, pale 129, local ratio 96.39% (perspective-dependent, not overall accuracy)
+PASS exe catmodel: 8 views, 7 changed, 1725 changed pixels all in actual torso mask; green outside torso and simulation/packet counts exact
+PASS cue catmodel: 8 views, 7 changed, 1725 changed pixels all in actual torso mask; green outside torso and simulation/packet counts exact
+PASS exe catframe: 52 views, 42 changed, 10303 changed pixels all in actual torso mask; green outside torso and simulation/packet counts exact
+PASS cue catframe: 52 views, 42 changed, 10303 changed pixels all in actual torso mask; green outside torso and simulation/packet counts exact
+PASS exe pondjump: 23 views, 22 changed, 5941 changed pixels all in actual torso mask; green outside torso and simulation/packet counts exact
+PASS cue pondjump: 23 views, 22 changed, 5941 changed pixels all in actual torso mask; green outside torso and simulation/packet counts exact
+PASS exe pondjump-side: 23 views, 23 changed, 6131 changed pixels all in actual torso mask; green outside torso and simulation/packet counts exact
+PASS cue pondjump-side: 23 views, 23 changed, 6131 changed pixels all in actual torso mask; green outside torso and simulation/packet counts exact
+PASS exe pondgems: 10 views, 10 changed, 3000 changed pixels all in actual torso mask; green outside torso and simulation/packet counts exact
+PASS cue pondgems: 10 views, 10 changed, 3000 changed pixels all in actual torso mask; green outside torso and simulation/packet counts exact
+PASS exe pondcross: 5 views, 4 changed, 931 changed pixels all in actual torso mask; green outside torso and simulation/packet counts exact
+PASS cue pondcross: 5 views, 4 changed, 931 changed pixels all in actual torso mask; green outside torso and simulation/packet counts exact
+PASS exe pondwalkoff: 10 views, 6 changed, 1069 changed pixels all in actual torso mask; green outside torso and simulation/packet counts exact
+PASS cue pondwalkoff: 10 views, 6 changed, 1069 changed pixels all in actual torso mask; green outside torso and simulation/packet counts exact
+PASS exe pondcap: 12 views, 11 changed, 2917 changed pixels all in actual torso mask; green outside torso and simulation/packet counts exact
+PASS cue pondcap: 12 views, 11 changed, 2917 changed pixels all in actual torso mask; green outside torso and simulation/packet counts exact
+PASS 143 matched poses per format (125 changed views, 32017 visible changed pixels)
+PASS 48 old background-green pixels across 12 matched pond captures per format exactly match transparent-body diagnostic; new opaque material fixes all, no other green pixels change
+CATBODY exe orbit 0: red/pale/dark (172, 48, 115) -> (250, 0, 96)
+CATBODY exe orbit 1: red/pale/dark (152, 57, 93) -> (216, 5, 80)
+CATBODY exe orbit 2: red/pale/dark (134, 78, 86) -> (220, 6, 68)
+CATBODY exe orbit 3: red/pale/dark (46, 54, 44) -> (105, 6, 29)
+CATBODY exe orbit 4: red/pale/dark (0, 0, 0) -> (0, 0, 0)
+CATBODY exe orbit 5: red/pale/dark (55, 69, 48) -> (131, 10, 41)
+CATBODY exe orbit 6: red/pale/dark (123, 66, 91) -> (226, 4, 68)
+CATBODY exe orbit 7: red/pale/dark (153, 52, 104) -> (235, 2, 87)
+PASS exe side orbits: selected red fraction 64.09% -> 97.81% vs local source 96.39%; dark pixels 177 ->136
+PASS exe pondjump water-origin inverted torso still shows pale surface 472 -> 382 pixels
+PASS exe pondjump water-origin inverted torso still shows pale surface 187 -> 148 pixels
+PASS exe pondjump-side water-origin inverted torso still shows pale surface 322 -> 220 pixels
+PASS exe pondjump-side water-origin inverted torso still shows pale surface 90 -> 29 pixels
+PASS exe cat→day→cat replay restores identical torso material
+CATBODY cue orbit 0: red/pale/dark (172, 48, 115) -> (250, 0, 96)
+CATBODY cue orbit 1: red/pale/dark (152, 57, 93) -> (216, 5, 80)
+CATBODY cue orbit 2: red/pale/dark (134, 78, 86) -> (220, 6, 68)
+CATBODY cue orbit 3: red/pale/dark (46, 54, 44) -> (105, 6, 29)
+CATBODY cue orbit 4: red/pale/dark (0, 0, 0) -> (0, 0, 0)
+CATBODY cue orbit 5: red/pale/dark (55, 69, 48) -> (131, 10, 41)
+CATBODY cue orbit 6: red/pale/dark (123, 66, 91) -> (226, 4, 68)
+CATBODY cue orbit 7: red/pale/dark (153, 52, 104) -> (235, 2, 87)
+PASS cue side orbits: selected red fraction 64.09% -> 97.81% vs local source 96.39%; dark pixels 177 ->136
+PASS cue pondjump water-origin inverted torso still shows pale surface 472 -> 382 pixels
+PASS cue pondjump water-origin inverted torso still shows pale surface 187 -> 148 pixels
+PASS cue pondjump-side water-origin inverted torso still shows pale surface 322 -> 220 pixels
+PASS cue pondjump-side water-origin inverted torso still shows pale surface 90 -> 29 pixels
+PASS cue cat→day→cat replay restores identical torso material
+PASS exe menu route cat entry 312 body-only pixels
+PASS exe: 240 controls, all benchmark update and packet thresholds exact, 41 non-cat day/menu views exact
+PASS cue menu route cat entry 312 body-only pixels
+PASS cue: 240 controls, all benchmark update and packet thresholds exact, 41 non-cat day/menu views exact

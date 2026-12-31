@@ -51,7 +51,9 @@ white=np.stack([227*shade+grain,188*shade+grain,154*shade+grain],2)
 white2=np.stack([232*shade+grain,207*shade+grain,225*shade+grain],2)
 body=np.where((belly>-.30+np.sin(V*60)*.09)[:,:,None],white2,body)
 body=np.where(((belly>-.40)&(belly<=-.30))[:,:,None],white,body)
-body=Image.fromarray(np.uint8(np.clip(body,0,255)),'RGB')
+# Keep the original RNG consumption above for the rest of the atlas.
+from make_cat_body import make_body
+body=make_body()
 # Independently painted face for the revised 3-D head (v0.59).
 from make_cat_face import make_face
 face=make_face()

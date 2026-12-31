@@ -7,22 +7,24 @@ early-build content by default or invent unseen material as recovered fact.
 Give credit to the original Argonaut PS1 team. Only the available recorded
 excerpts can be used to establish factual fidelity. No original ROM/source.
 
-## Primary later PS1 source C documented areas (build number unverified)
-| Area (6/Level1) | Observed location | Status, v0.47 |
-|---|---|---|
-| 1 | Forest, red wing-like silhouette and orb | Partial playable native recreation; six tutorial pages, scroll/steering, delayed leap, knockdown and double-tap recovery; extended local forest with fire arches, stumps, Danger signs, gold/heart shapes, striated tunnel and observed Continue/replay; exact original map/physics and fidelity pending |
-| 2 | Cat woods, witch, nest, lily pond | Partial playable native recreation; refined cat rig; exact physics, full route, ingredients, creatures and visuals pending |
-| 5 | Bright cliffs, hut, bat tutorial, floating islands | Shore, carrier ride, three tested islets/local key, branch/nest effect, mound, bone and skull route with two observed pickups; initial hut/riddle cinematic approximation, red cap ascent and third observed key; higher island route, combat, three tall nests/local keys, full three-head ascent and seventh observed key at orange entrance; refined Alice normal model and Bat, optional meadow opponent and health gauge approximation, unknown destination and exact creature trigger pending |
-| 7 | Sandy clearing, ramps, purple protuberances | Partial playable native recreation; dark slope, ochre clearing, three local rock platforms, gold effects, violet ramp and orange-green plant; later clearing with additional mossy rocks, provisional gold contacts, footprint-like marks, white bulb and yellow light, pale wall and purple shelf; exact topology and fidelity pending |
-| 9 | Fiery interior | Partial playable native recreation; warm sloping walls, maroon ground, circular ring, violet growth, gold sparks, red chamber and raised shelf; 5/5 to 4/5 provisional trigger; later dark chamber and provisional HUD sequence to 3/5 then 0/5 with sustained movement, pale puff, green leaf form, triangular shelf and large red pad; later narrow passage, 0/5 to 1/5 with provisional trigger, return to red pad, yellow aperture, black and local replay of observed interior return; intervening exterior connection and exact topology unknown |
-| 13 | Dark forest, pillars, escort | Partial playable native recreation; dark foliage, teal root, carved blue pillars and four local tiers, winged form and visible escort request; gap jump/recovery, later blue-walled clearing, three gold contacts, flying form with provisional Bat reaction and 5/5 to 4/5, pink blooms and stone threshold; blue carved passage, brighter green terraces with gold and slender blue stalk, provisional lower route and return jump; final luminous angular form, lower/upper ledges, crooked violet-cap stalk, explicit development black/selector return; enemy/reward semantics and exact topology pending |
-| 15 | Moonlike introduction and corridors | Partial playable native recreation; eclipse, first stone passage, illuminated chamber, provisional luminous hazard with 5/5→4/5, dark extension and gold-object flare, mossy ledges with two provisional jump gaps, torch-lit ruins and return to masonry corridor; gold/purple object chamber, observed 4/5 to 0/5 and fade; exact map, geometry and enemy/object semantics pending |
-Other selectors without confirmed footage remain unverified. Seven area
-codes are not proof of total game size. No percentage of the whole game can
-honestly be measured from these files.
+## Current coverage — documented later PS1 source C (v0.80)
+
+These are the seven selector codes confirmed from the recorded PS1 excerpts.
+Each is a **partial, playable native reconstruction**, not a recovered
+original map or a measure of whole-game completion.
+
+| Area (6/Level1) | Recreated and verified | Remaining evidence-guided work | Unverified or undocumented |
+|---|---|---|---|
+| 1 — Forest / winged form | Local forest, tutorial pages, scroll/steering, recovery, fire arches, stumps, signs, gold/heart shapes, striated tunnel and replay. | Character and foliage silhouette/material, camera and observed transitions. | Exact map, physics and original triggers. |
+| 2 — Feline woods / witch / pond | Witch and dialogue, nest, lily pond/cap/crystals, airborne pose, feline head, tail and body materials refined through v0.80. | Remaining character/ground details, observed magic and interaction sequences. | Exact full route, ingredient outcomes, creature names/AI and original map. |
+| 5 — Bright cliffs / Bat / islands | Alice and Bat model studies, shore, ride, islands and local key route, nest effect, mound, bone/skull, hut/riddle approximation, red cap ascent, tall nests, seven observed keys; island, shore, camera and flight haze refined. | Source-local terrain, creature and interaction details. | Destination of orange entrance and exact creature triggers, original map and physics. |
+| 7 — Sandy clearing | Slope, ochre clearing, rock platforms, gold effects, violet ramp, growth, later mossy rocks, footprints, bulb/light, pale wall and purple shelf; local collision. | Geometry, materials, vegetation and observed route refinement. | Exact original topology, placements and object semantics. |
+| 9 — Fiery interior | Warm sloping walls, ring/growth, sparks, red chamber/shelf, staged HUD reactions, later dark chamber, leaf form, triangular shelf, red pad, passage, aperture, observed return/replay. | Match recorded surfaces, silhouettes, lighting and transitions. | Exact health/interaction triggers and intervening exterior connection. |
+| 13 — Dark forest / escort | Local pillars/tiers, escort request/follow, gap recovery, gold contacts, bright angular encounters and staged HUD reactions, blooms, threshold, passages and terraces, luminous angular form, return. | Compare the pale follower and distinct bright form separately against C, then refine models/materials and camera. | Original enemy names, AI, complete route, nest delivery or reward. |
+| 15 — Moonlike corridors | Eclipse, stone passage, illuminated chamber, provisional hazard, mossy ledges/gaps, torch-lit ruins, return corridor, gold/purple chamber and staged fade/HUD. | Source-local model, environment and lighting fidelity. | Exact original map, enemy/object semantics and triggers. |
 
 ## Cross-area work
-- Title/selector/Continue: V2 attract cycle and estimated 16-keyframe route (v0.13); partial native UI; exact demo sequence, menu completeness, fonts,
+- Title/selector/Continue (cross-area, not an eighth stage): V2 attract cycle and estimated 16-keyframe route (v0.13); partial native UI; v0.68 reduced menu atlas RAM without changing pixels; exact demo sequence, menu completeness, fonts,
   transitions, results/health/keys/crystals and inventory pending.
 - Human Alice: partial A/B appearance and controls; later-build model,
   v0.40 beveled Bat head and stamped/olive RGB555 material refined from C; further character proportions, animation, movement and camera validation pending.
