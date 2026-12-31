@@ -1,0 +1,9 @@
+PASS exact deterministic strip generation and every original UI UV macro
+PASS packed strip words [4483, 5728, 5508, 5682, 4039] payload saving 80192 bytes
+PASS strip 1 56 rows VRAM y=256: 8e295cb10a10d9cda6e1da742c3e146b217b59ec144ca6d8a4bd51df16ffa469
+PASS strip 2 56 rows VRAM y=312: 4c24ee83e6b983c7fc8889d5ef96b01c7fba1bd997ae0ddb538251563e3b5295
+PASS strip 3 56 rows VRAM y=368: a4a1382a1b0c1f33b0b0082cf065f0028ec705353c372e6cd389f0b960a833d0
+PASS strip 4 56 rows VRAM y=424: 421ca33d85538460e832a8f56a32dd6b94765fb05601fe945944deff26f01b22
+PASS strip 5 32 rows VRAM y=480: 7b9c81dfdb5b95014d94f0cfcdb570b42ddf678fe806fb8f6e4e4a6ebca567b6
+PASS all 65536 VRAM words exact including bit15, guard words intact, gap-free rows 256..511; SHA256 148b0c7603196978efb856f893c4488230783059b673738e2137be351e69834e
+PASS original raw and decoded FNV32 b2ec946d, independently matching GPU readback

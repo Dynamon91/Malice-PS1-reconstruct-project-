@@ -61,6 +61,49 @@ int main(int argc,char**argv){
  #define TICKS(n) do {unsigned end=t->frames+(n),budget=(n)*12+30;while(t->frames<end&&budget--)retro_run();assert(t->frames>=end);} while(0)
  #define WPATH_SHOT(tag) do{if(argc>4&&(!strcmp(argv[4],"witchpath")||!strcmp(argv[4],"witchpathdiag"))){char file[90];snprintf(file,sizeof file,"build/witchpath-%s.ppm",tag);shot(file);printf("WPATH %s frame %u yaw %d root %d %d %d heading %d page %u demo %u mask %x polys %u\n",tag,t->frames,t->yaw,t->x,t->y,t->z,t->heading,t->witchpage,t->witchdemo,t->catmask,t->polys);}}while(0)
 
+ if(argc>4&&!strcmp(argv[4],"menuatlas")){
+  // Real input to state submission, plus the next completed frame to
+  // account for double buffering. Both counts are measured in VBlanks.
+  printf("MATLAS boot %u VBlanks to trace10\n",n);
+  #define MATLAS_TRANS(tag,mask,cond) do{unsigned b=0,v=0;keys=(mask);while(!(cond)&&b<600){retro_run();b++;}assert(cond);keys=0;unsigned goal=t->frames+1;while(t->frames<goal&&v<30){retro_run();v++;}assert(t->frames==goal&&!t->overflow);printf("MATLAS %s state %u VBlanks next %u state %u scene %u root %d %d %d\n",tag,b,v,t->menustate,t->scene,t->x,t->y,t->z);}while(0)
+  #define MATLAS_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  #define MATLAS_VRAM(tag) do{if(argc>6){uint8_t*ram=retro_get_memory_data(RETRO_MEMORY_SYSTEM_RAM);unsigned a=strtoul(argv[5],0,16)&0x1fffff,b=strtoul(argv[6],0,16)&0x1fffff;assert(ram&&a+4<=retro_get_memory_size(RETRO_MEMORY_SYSTEM_RAM)&&b+4<=retro_get_memory_size(RETRO_MEMORY_SYSTEM_RAM));uint32_t vh,vc;memcpy(&vh,ram+a,4);memcpy(&vc,ram+b,4);printf("MATLAS VRAM %s %08x count %u\n",tag,vh,vc);}}while(0)
+  #define MATLAS_TITLE(tag) do{unsigned budget=600;while(t->titleelapsed<120&&budget--)retro_run();TICKS(2);assert(t->menustate==1&&t->titlephase==0&&t->titlelabel==1);printf("MATLAS %s title elapsed %u route %u\n",tag,t->titleelapsed,t->titleroute);shot("build/matlas-" tag ".ppm");MATLAS_VRAM(tag);}while(0)
+  MATLAS_TITLE("cold");
+  MATLAS_TRANS("title-selector",1u<<RETRO_DEVICE_ID_JOYPAD_B,t->menustate==2);TICKS(2);shot("build/matlas-selector.ppm");
+  MATLAS_TRANS("selector-unavailable",1u<<RETRO_DEVICE_ID_JOYPAD_B,t->menustate==3);TICKS(2);shot("build/matlas-unavailable.ppm");
+  MATLAS_TRANS("unavailable-back",1u<<RETRO_DEVICE_ID_JOYPAD_A,t->menustate==2);
+  MATLAS_TRANS("selector-A",1u<<RETRO_DEVICE_ID_JOYPAD_X,!t->menustate&&t->scene==1);TICKS(4);shot("build/matlas-A.ppm");
+  MATLAS_TRANS("A-title",(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT)|(1u<<RETRO_DEVICE_ID_JOYPAD_START),t->menustate==1);
+  MATLAS_TITLE("A-title");
+  MATLAS_TRANS("title-selector2",1u<<RETRO_DEVICE_ID_JOYPAD_B,t->menustate==2);
+  MATLAS_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)MATLAS_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  MATLAS_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);MATLAS_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  MATLAS_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);MATLAS_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  MATLAS_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);shot("build/matlas-selector-day.ppm");
+  MATLAS_TRANS("selector-day",1u<<RETRO_DEVICE_ID_JOYPAD_B,!t->menustate&&t->scene==3);TICKS(4);shot("build/matlas-day.ppm");
+  MATLAS_TRANS("day-title",(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT)|(1u<<RETRO_DEVICE_ID_JOYPAD_START),t->menustate==1);
+  MATLAS_TITLE("day-title");
+  MATLAS_TRANS("title-selector3",1u<<RETRO_DEVICE_ID_JOYPAD_B,t->menustate==2);
+  MATLAS_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<3;j++)MATLAS_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  MATLAS_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==2&&t->menurow==3);shot("build/matlas-selector-cat.ppm");
+  MATLAS_TRANS("selector-cat",1u<<RETRO_DEVICE_ID_JOYPAD_B,!t->menustate&&t->scene==2);TICKS(4);shot("build/matlas-cat.ppm");
+  MATLAS_TRANS("cat-title",(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT)|(1u<<RETRO_DEVICE_ID_JOYPAD_START),t->menustate==1);
+  MATLAS_TITLE("cat-title");
+  MATLAS_TRANS("continue",(1u<<RETRO_DEVICE_ID_JOYPAD_L)|(1u<<RETRO_DEVICE_ID_JOYPAD_R),t->menustate==4);TICKS(2);shot("build/matlas-continue.ppm");
+  MATLAS_TRANS("continue-title",1u<<RETRO_DEVICE_ID_JOYPAD_B,t->menustate==1);
+  MATLAS_TITLE("continue-title");
+  MATLAS_TRANS("A-reentry",1u<<RETRO_DEVICE_ID_JOYPAD_X,!t->menustate&&t->scene==1);TICKS(4);shot("build/matlas-A-reentry.ppm");
+  #undef MATLAS_TRANS
+  #undef MATLAS_TAP
+  #undef MATLAS_TITLE
+  #undef MATLAS_VRAM
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
  TICKS(8);assert(t->menustate==1&&t->titlephase==0&&t->titlelabel==1);shot("build/menu-title.ppm");
  // V2/C observed attract route: time in VBlanks, independent of render ticks.
  #define WAIT_TITLE(v) do {unsigned left=8000;while(t->titleelapsed<(v)&&left--)retro_run();assert(t->titleelapsed>=(v));} while(0)

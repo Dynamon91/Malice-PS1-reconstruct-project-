@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.67
+# Malice PS1 — native reconstruction study v0.68
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/2 main conversation framing and translucent panel
+## Milestone: lossless menu atlas RAM reserve
+
+Five bounded strips in the existing native VRAM staging buffer reproduce every original atlas word and every UI UV. Actual GPU readback verifies repeated title loads; the linker end moves down 80,112 bytes without changing the existing art. See docs/menu-atlas-memory-v068.md.
+
+## Previous work: C 6/1/2 main conversation framing and translucent panel
 
 Separate locked perspective and render-only feline orientation, native half-black blend under unchanged caption glyphs, focal-dependent culling and deterministic cached tile selection. The centered benchmark returns to 300 updates per 600 VBlanks. A brittle later bird-terrace test boundary was diagnosed against v0.66 and corrected without changing the route mechanics or dropping progression assertions. See docs/witch-dialog-c-v067.md.
 

@@ -1,0 +1,9 @@
+PASS exe: cold trace 31->33 VBlanks; three title reloads each +1 VBlank to submitted state; next-frame and other transitions identical
+PASS exe: 13/14 native menu and scene re-entry frames pixel-identical; cold animated view differs by one title phase, not atlas data
+PASS exe: actual GPU StoreImage readback of all 65536 words FNV b2ec946d on four separate loads and unchanged Continue return
+PASS cue: cold trace 31->33 VBlanks; three title reloads each +1 VBlank to submitted state; next-frame and other transitions identical
+PASS cue: 13/14 native menu and scene re-entry frames pixel-identical; cold animated view differs by one title phase, not atlas data
+PASS cue: actual GPU StoreImage readback of all 65536 words FNV b2ec946d on four separate loads and unchanged Continue return
+PASS all 14 current dedicated frames EXE/CUE pixel-identical
+PASS actual ELF static end 801da138 -> 801c6848; 80112 bytes net reclaimed, 235448 bytes to RAM top, scratch unchanged
+PASS PS-X EXE 79872 bytes smaller; BIN 39 sectors (91728 bytes) smaller

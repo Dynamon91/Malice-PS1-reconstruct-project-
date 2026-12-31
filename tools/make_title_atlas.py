@@ -95,8 +95,7 @@ for i,(rr,gg,bb) in enumerate(atlas.get_flattened_data()):
  v=(rr>>3)|((gg>>3)<<5)|((bb>>3)<<10)
  if i//256<114 and v:v|=0x8000
  pix.append(v)
+from menu_atlas_pack import write_menu_atlas
 with open('src/menu_textures.h','w') as f:
- f.write('/* Clean UI lettering derived only from user-supplied C video; independent water texture. */\nstatic const uint16_t menu_atlas_tex[65536] __attribute__((aligned(4)))={\n')
- for i in range(0,len(pix),16):f.write(','.join('0x%04x'%v for v in pix[i:i+16])+',\n')
- f.write('};\n')
+ write_menu_atlas(f,pix)
  for n,x,y,w,h in entries:f.write(f'#define UI_{n.upper()} {x},{y},{w},{h}\n')

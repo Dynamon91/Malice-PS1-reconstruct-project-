@@ -1,0 +1,5 @@
+PASS all native source files unchanged except the two menu serialization files
+PASS exe: all 164 native gameplay, conversation, idle, lateral, and camera/flight captures pixel-identical to v0.67
+PASS exe: all 240 controls, later route performance and bird timing exact
+PASS cue: all 164 native gameplay, conversation, idle, lateral, and camera/flight captures pixel-identical to v0.67
+PASS cue: all 240 controls, later route performance and bird timing exact

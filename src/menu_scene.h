@@ -17,9 +17,17 @@ static const int subs[]={1,2,3,4,5,6};
 static const int areas[]={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15};
 static unsigned game_last;
 static void menu_atlas_load(int is_menu){
- RECT r={640,256,256,256};DrawSync(0);
- LoadImage(&r,(const uint32_t*)(is_menu?menu_atlas_tex:forest_ground_tex));DrawSync(0);
- if(is_menu){RECT t={896,256,128,192};LoadImage(&t,(const uint32_t*)title_world_tex);DrawSync(0);title_world_page=getTPage(2,0,896,256);}
+ if(is_menu){
+  // Each stripe fits the existing shared 14336-word staging surface.
+  // dialog_upload waits for DMA before each reuse; same full VRAM page.
+  RECT r={640,256,256,0};
+  for(unsigned i=0;i<5;i++){
+   r.h=menu_atlas_rows[i];dialog_upload(&r,menu_atlas_strips[i]);r.y+=r.h;
+  }
+  RECT t={896,256,128,192};LoadImage(&t,(const uint32_t*)title_world_tex);DrawSync(0);title_world_page=getTPage(2,0,896,256);
+ }else{
+  RECT r={640,256,256,256};DrawSync(0);LoadImage(&r,(const uint32_t*)forest_ground_tex);DrawSync(0);
+ }
 }
 static void ui_sprite(int x,int y,int u,int v,int w,int h,int shade,int add){
  if(next+sizeof(POLY_FT4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
