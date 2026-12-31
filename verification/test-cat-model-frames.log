@@ -1,0 +1,11 @@
+PASS orbit 0: 350 changed head pixels, outside exact; green 0->0, pale 2->3; EXE=CUE
+PASS orbit 1: 470 changed head pixels, outside exact; green 0->1, pale 10->14; EXE=CUE
+PASS orbit 2: 643 changed head pixels, outside exact; green 0->9, pale 25->67; EXE=CUE
+PASS orbit 3: 1062 changed head pixels, outside exact; green 0->27, pale 89->150; EXE=CUE
+PASS orbit 4: 1177 changed head pixels, outside exact; green 0->42, pale 154->197; EXE=CUE
+PASS orbit 5: 1070 changed head pixels, outside exact; green 2->19, pale 113->215; EXE=CUE
+PASS orbit 6: 636 changed head pixels, outside exact; green 0->6, pale 64->90; EXE=CUE
+PASS orbit 7: 446 changed head pixels, outside exact; green 0->0, pale 14->12; EXE=CUE
+PASS exe: all eight player roots, headings, simulation ticks and camera yaw identical; packet variation <=20
+PASS cue: all eight player roots, headings, simulation ticks and camera yaw identical; packet variation <=20
+PASS 5854 changed pixels restricted to head across eight angles; no environment/body changes

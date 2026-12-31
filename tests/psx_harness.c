@@ -179,6 +179,16 @@ int main(int argc,char**argv){
  while(t->menuarea!=2){keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(1);keys=0;TICKS(1);}
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(1);keys=0;TICKS(2);assert(t->menurow==3);shot("build/cat-selector.ppm");
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(4);assert(!t->menustate&&t->scene==2&&t->catmask==0);shot("build/cat-initial.ppm");printf("PASS C selector 6/1/2 loads partial cat forest\n");
+ if(argc>4&&!strcmp(argv[4],"catmodel")){
+  int x=t->x,y=t->y,z=t->z,heading=t->heading,yaw=t->yaw;
+  for(int n=0;n<8;n++){
+   if(n){int goal=(yaw+n*512)&4095;keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;for(int a=0;a<100&&t->yaw!=goal;a++)retro_run();keys=0;assert(t->yaw==goal);}
+   TICKS(2);assert(t->x==x&&t->y==y&&t->z==z&&t->heading==heading&&!t->catmask&&!t->overflow);
+   char filename[90];snprintf(filename,sizeof(filename),"build/catmodel-%d.ppm",n);shot(filename);
+   printf("CATMODEL %d yaw %d frame %u heading %d polys %u root %d %d %d\n",n,t->yaw,t->frames,t->heading,t->polys,t->x,t->y,t->z);
+  }
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_R2;TICKS(3);shot("build/cat-reference-angle.ppm");keys=0;TICKS(2);
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(3);keys=0;TICKS(6);assert(t->catflips==1&&t->y<0);shot("build/cat-flip.ppm");TICKS(30);assert(t->y==0);
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(5);keys=0;TICKS(3);shot("build/cat-side.ppm");

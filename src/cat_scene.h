@@ -167,38 +167,50 @@ static void cat_draw(void){
  Pos tip=cat_local(cat_tail_joint((Pos){0,-52,-229},cp,sp,cy,sy));
  for(int i=0;i<8;i++){int k=(i+1)&7;tri(tip,tail[0][i],tail[0][k],i<4?0xd4b9d1:0x9c250b);}
  cull_back=0;
- Pos lf={-35,-143,180},rf={35,-143,180},lb={-28,-96,191},rb={28,-96,191};
- Pos lbt={-34,-144,132},rbt={34,-144,132},lbb={-29,-96,136},rbb={29,-96,136};
- cat_tri(lbt,rbt,lbb,0xb52a0b);cat_tri(rbt,rbb,lbb,0xd5350d);
- cat_tri(lbt,lf,lbb,0x97270b);cat_tri(lf,lb,lbb,0xbb2c0c);
- cat_tri(rbt,rf,rbb,0xd6380c);cat_tri(rf,rb,rbb,0xa7280b);
- cat_tri(lbt,rbt,lf,0xe23a0d);cat_tri(rbt,rf,lf,0xac250b);
- cat_tri(lbb,rbb,lb,0xc0ad98);cat_tri(rbb,rb,lb,0xe3d3bd);
- int facing=mul(cat_cp,mul(cat_sn,camera_eye.x-player.x)+mul(cat_cs,camera_eye.z-player.z))-mul(cat_sp,camera_eye.y-player.y);
- if(facing>0)cat_tquad(lf,rf,lb,rb,0,128,63,191);
- // Angular ears on a separate broad head; dark markings are independently drawn.
- cat_tri((Pos){-12,-145,131},(Pos){12,-145,131},(Pos){0,-109,131},0x291008);
- cat_tri(lbt,(Pos){-39,-184,146},lf,0xbc240a);
- cat_tri(lf,(Pos){-39,-184,146},(Pos){-10,-143,157},0xf04a12);
- cat_tri(rbt,(Pos){39,-184,146},rf,0xaa2209);
- cat_tri(rf,(Pos){39,-184,146},(Pos){10,-143,157},0xd4420c);
- cat_tri((Pos){-33,-153,158},(Pos){-36,-177,150},(Pos){-16,-145,162},0x28140e);
- cat_tri((Pos){33,-153,158},(Pos){36,-177,150},(Pos){16,-145,162},0x28140e);
- for(int side=-1;side<=1;side+=2){
-  int x=side*35;
-  int vis=side*mul(cat_cs,camera_eye.x-player.x)-side*mul(cat_sn,camera_eye.z-player.z);
-  if(vis>0){
-   cat_tri((Pos){x,-137,157},(Pos){x,-136,180},(Pos){x,-121,174},0xe4ddbb);
-   cat_tri((Pos){x+side,-134,163},(Pos){x+side,-134,179},(Pos){x+side,-123,174},0x80b83d);
-   cat_tri((Pos){x+side*2,-134,173},(Pos){x+side*2,-125,173},(Pos){x+side*2,-129,177},0x17220c);
-   // Tapered side muzzle and dark cheek stripes, rather than a flat red wedge.
-   cat_tri((Pos){side*31,-119,181},(Pos){side*21,-113,208},(Pos){side*27,-98,193},0xd95123);
-   cat_tri((Pos){side*21,-113,208},(Pos){side*27,-98,193},(Pos){side*12,-103,208},0xba3714);
-   cat_tri((Pos){side*21,-115,208},(Pos){side*11,-115,212},(Pos){side*16,-109,210},0x35150f);
-   cat_tri((Pos){side*35,-142,137},(Pos){side*35,-142,151},(Pos){side*34,-125,145},0x361307);
-   // Pale lower cheek follows the jaw rather than extending into the tail.
-   cat_tri((Pos){x,-110,175},(Pos){side*28,-97,191},(Pos){side*30,-96,153},0xccaeb6);
+ // C 375–381/460–470; J 32–39 supplementary: broad cheek mask,
+ // narrowed red crown, green eyes and projecting small tapered muzzle.
+ // The three octagonal rings reconstruct a closed head rather than
+ // a flat face pasted onto a rectangular block. Hidden back is inferred.
+ static const short hy[3]={-153,-131,-104},hx[3]={26,39,29},
+                    hz[3]={157,161,166},hr[3]={23,29,25};
+ static const unsigned rear[4]={0xc63b13,0x76240c,0xa6290c,0xd94714};
+ Pos head[3][8];
+ for(int j=0;j<3;j++)for(int i=0;i<8;i++)
+  head[j][i]=(Pos){mul(hx[j],cs[i]),hy[j],hz[j]+mul(hr[j],sn[i])};
+ cull_back=1;
+ for(int j=0;j<2;j++)for(int i=0;i<8;i++){
+  int k=(i+1)&7;
+  if(i<4){
+   int u=63-i*16,uu=i==3?0:63-(i+1)*16,v=128+j*32,vv=j?191:160;
+   cat_ttri(head[j][i],head[j][k],head[j+1][i],u,v,uu,v,u,vv);
+   cat_ttri(head[j][k],head[j+1][k],head[j+1][i],uu,v,uu,vv,u,vv);
+  }else{
+   unsigned shade=rear[i-4];
+   cat_tri(head[j][i],head[j][k],head[j+1][i],shade);
+   cat_tri(head[j][k],head[j+1][k],head[j+1][i],(j==1&&i==7)?0xac786b:shade);
   }
+ }
+ for(int i=0;i<8;i++){
+  int k=(i+1)&7;
+  cat_tri((Pos){0,-156,157},head[0][k],head[0][i],i&1?0xbf3210:0xe24316);
+  cat_tri((Pos){0,-101,166},head[2][i],head[2][k],i<4?0xdbe0d5:0x9a3016);
+ }
+ cull_back=0;
+ // Distinct tapered ears with dark inset and thickness. Side/back views
+ // show orange outer planes; pale muzzle projects beyond the face.
+ for(int side=-1;side<=1;side+=2){
+  Pos a={side*15,-149,165},b={side*31,-144,143},c={side*43,-184,142},
+      d={side*29,-152,155},e={side*19,-153,164};
+  cat_tri(a,b,c,0xb33210);cat_tri(a,c,d,0xf14b17);cat_tri(b,d,c,0x9d280b);
+  cat_tri(e,(Pos){side*39,-176,145},(Pos){side*26,-149,154},0x39211a);
+  Pos cheek={side*27,-116,183},tip={side*8,-114,207},low={side*9,-103,198};
+  cat_tri(cheek,tip,low,side<0?0xebf3e8:0xcddedc);
+  cat_tri(cheek,low,(Pos){side*24,-105,183},0xb9c2ce);
+  cat_tri(tip,(Pos){0,-110,211},low,0xf4f3e2);
+ }
+ cat_tri((Pos){-8,-116,206},(Pos){8,-116,206},(Pos){0,-109,212},0x251916);
+ cat_tri((Pos){-8,-116,206},(Pos){0,-119,202},(Pos){8,-116,206},0x483323);
+ for(int side=-1;side<=1;side+=2){
   // Short, independently animated forelegs and hind paws.
   for(int j=0;j<2;j++){
    int x=side*(j?23:20),z=j?51:118;

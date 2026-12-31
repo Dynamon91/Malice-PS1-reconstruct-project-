@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.58
+# Malice PS1 — native reconstruction study v0.59
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/5 island vegetation and local scale
+## Milestone: C/J 6/1/2 feline head and face
+
+The old flat block head is replaced with three closed octagonal rings, tapered ears, a small modeled muzzle and independently painted cheek/eye material. Primary C observations and supplementary J views support the pale cheeks, green eyes and red crown. Eight native pad-driven angles in each format confirm 5,854 changed pixels confined to the head; unchanged scene, body, tail, controller state and camera timing. See docs/cat-head-cj-v059.md.
+
+## Previous work: C 6/1/5 island vegetation and local scale
 
 Five native low fern rosettes with folded leaves and close leaflets, a closer camera for the landed local caps, and a fog-linked draw distance that removes unsupported distant bark proxies. All platform support and controls remain intact. Projected cap size and selected actor extent move toward the C625 reference; controlled diagnostic proves the new rosette is visible, and all eight red flyer masks are exact. See docs/day-island-ferns-c-v058.md.
 

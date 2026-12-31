@@ -52,13 +52,13 @@ PASS B mode returns to separate A controls
 PASS A sandbox returns to C UI preview
 PASS C selector 6/1/2 loads partial cat forest
 PASS C cat flip lands; 5/5 distinct crystals collected mask 1f x-528 z883
-PASS C cat 600 VBlanks 600 ticks max 401 polys overflow 0
+PASS C cat 600 VBlanks 600 ticks max 415 polys overflow 0
 PASS C cat reset restores five crystals
 PASS C cutaway duration 510 emulated VBlanks
-PASS C nest camera, caption, bird silhouette, freeze and return x0 z2500 mask 26, max 544 polys
+PASS C nest camera, caption, bird silhouette, freeze and return x0 z2500 mask 26, max 567 polys
 PASS C later clearing crystal collected, x176 z3501 mask 66, one nest visit
 witch path x176 z5415 mask 3e6
-PASS C witch 600 VBlanks, updates 300 max polygons 1062 overflow 0
+PASS C witch 600 VBlanks, updates 300 max polygons 1073 overflow 0
 PASS C spore and mushroom cutaway 540 VBlanks, page9 auto return, player frozen
 PASS C eleven observed main dialogue pages, input freeze, return x0 z6108 mask 7e6
 PASS C circle startle and square swipe distinct edge-triggered actions
@@ -76,7 +76,7 @@ pond second x-4972 z5954 y-18 landings 2
 pond cluster x-5214 z5954 y-18
 pond cap x-5423 z5954 y-108 landings 3
 PASS C pond edge contact, two lily pads, and raised blue platform
-PASS C pond 600 VBlanks, updates 300 max polygons 811 overflow 0
+PASS C pond 600 VBlanks, updates 300 max polygons 834 overflow 0
 PASS C reset clears extension gems, nest script and witch pages
 PASS C trunk collision and camera turn x-561 z850
 PASS C return to title then A restores terrain atlas
@@ -119,4 +119,4 @@ FERNS orbit union=1f max=142 far=0
 HAZE orbit 79 shore views, 49 open views, max 3 forms, max polygons 507
 PASS C horizon 128 orbit increments, 1 full wraps, 2 page crossings, 54 split-page views; position/gems/collision preserved
 PASS C horizon settles at original yaw 512, offset 8, pages 1 after wrap
-Lightrec RAM usage: IR 280 KiB, CODE 1339 KiB, MIPS 263 KiB, TOTAL 4588 KiB, avg. IPI 5.083563
+Lightrec RAM usage: IR 281 KiB, CODE 1345 KiB, MIPS 264 KiB, TOTAL 4596 KiB, avg. IPI 5.085854
