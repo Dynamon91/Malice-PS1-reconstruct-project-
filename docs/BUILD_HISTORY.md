@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.90
+# Malice PS1 — native reconstruction study v0.91
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/13 magenta flowers and rendering safeguards
+## Milestone: C 6/1/13 blue bent stalk
+
+Independent tapered angular blue stalk with faceted widened base, blue/cyan faces and deep indigo lower shading based on C1423–1426.50. Existing root and all gameplay unchanged. 18 actual controller views per format, 11,014 changed pixels only within stalk support. Selected local lower/mid width ratio 1.23→2.42 (source crop 2.56; perspectives differ). Full240, 2,816 late and 256 early camera stress updates per format, zero rejected GPU submissions, 384 sampled HUD masks consistent. See docs/escort-bluestem-c-v091.md.
+
+## Previous work: C 6/1/13 magenta flowers and rendering safeguards
 
 Independent six-sided tapered magenta heads, segmented brown/pink stems, blue collars and small warm flecks from C1391–1395/C1415/C1430. Existing placements and gameplay unchanged; 22 actual controller views per format, 26,392 changes only in bloom support. The high-detail trial caused real late-camera packet starvation (135 rejects); conservative complete-bloom visibility and corrected closed-mesh face winding restore 100/600 VBlank fidelity-test pace and zero rejects across 2,816 stress updates. Added separate 256-update first-cluster camera route, zero rejects and all 384 sampled HUD masks consistent per format. See docs/escort-bloom-c-v090.md.
 

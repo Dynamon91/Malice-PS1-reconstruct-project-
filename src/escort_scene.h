@@ -383,10 +383,20 @@ static void escort_glowfloor(int w,int z0,int z1,int h,int front){
  if(front)for(int x=-w;x<w;x+=120){int xx=clamp(x+120,-w,w);escort_quad((Pos){x,h,z0},(Pos){xx,h,z0},(Pos){x,h+170,z0},(Pos){xx,h+170,z0},1);}
  texture_shade=128;tpage=old;
 }
+// C1423–1426.50: tapered angular blue stalk, broad faceted base.
+// Hidden top/detail/identity remain reconstruction estimates.
 static void escort_blue_stem(int x,int z,int base){
- Pos ring[4][6];static const short xo[]={0,-14,32,55},yo[]={0,-135,-275,-420};
- for(int j=0;j<4;j++)for(int i=0;i<6;i++){int a=i*683,r=j==0?17:j==3?7:10;ring[j][i]=(Pos){x+xo[j]+mul(r,icos(a)),base+yo[j],z+mul(r,isin(a))};}
- for(int j=0;j<3;j++)for(int i=0;i<6;i++){int k=(i+1)%6;quad(ring[j][i],ring[j][k],ring[j+1][i],ring[j+1][k],i&1?0x4c79c4:0x314d93);}
+ if(!coarse_visible(x,z,270))return;
+ static const short xo[]={-3,-2,-10,-15,22,44,27},yo[]={0,-14,-44,-100,-240,-330,-420},zo[]={0,0,2,6,-5,-9,-10};
+ static const short rr[]={18,37,28,12,10,8,5};
+ static const unsigned blue[6]={0x7dbcf7,0x437fe0,0x294bb2,0x20357f,0x345eb7,0x6aaaf1};
+ Pos ring[7][6];
+ for(int j=0;j<7;j++)for(int i=0;i<6;i++){int a=i*683,r=rr[j];ring[j][i]=(Pos){x+xo[j]+mul(r,icos(a)),base+yo[j],z+zo[j]+mul(r,isin(a))};}
+ int old=cull_back;cull_back=1;
+ for(int j=0;j<6;j++)for(int i=0;i<6;i++){int k=(i+1)%6;unsigned col=blue[i];
+  if(j==0)col=(col&0xfefefe)>>1;else if(j<=2)col=((col&0xfefefe)>>1)+((col&0xfcfcfc)>>2);
+  quad(ring[j][k],ring[j][i],ring[j+1][k],ring[j+1][i],col);}
+ cull_back=old;
 }
 static void escort_final_green(void){
  escort_floor(-240,240,5050,5280,-260,4,1);

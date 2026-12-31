@@ -1,0 +1,27 @@
+PASS only the single blue stem model changes; all placements, gameplay, collision and other models exact
+PASS optional controller mode only; old 240 and packet route statements exact
+PASS actual independent old/new stem-off source deltas
+SOURCE later C1426 close crop: blue support, height, mid and lower row widths p50/p90: (15642, np.int64(466), (np.float64(26.0), np.float64(27.0)), (np.float64(51.5), np.float64(69.0))) widened lower base and narrow bent shaft. This is a local motif, not overall fidelity.
+PASS exe benchmark PASS ESCORTBLUESTEM 600 VBlanks updates 100 max polygons 1646 overflow 0 => PASS ESCORTBLUESTEM 600 VBlanks updates 100 max polygons 1640 overflow 0
+PASS exe escortbluestem-orbit-0: old vs new local silhouette width stats (479, np.int64(99), (np.float64(5.0), np.float64(5.0)), (np.float64(5.0), np.float64(7.0))) -> (562, np.int64(98), (np.float64(4.0), np.float64(4.0)), (np.float64(8.0), np.float64(15.0)))
+PASS exe escortbluestem-orbit-1: old vs new local silhouette width stats (580, np.int64(108), (np.float64(5.0), np.float64(5.0)), (np.float64(6.0), np.float64(7.0))) -> (644, np.int64(105), (np.float64(4.0), np.float64(5.0)), (np.float64(8.0), np.float64(15.0)))
+PASS exe escortbluestem-orbit-2: old vs new local silhouette width stats (608, np.int64(105), (np.float64(6.0), np.float64(6.0)), (np.float64(6.0), np.float64(7.4))) -> (674, np.int64(105), (np.float64(5.0), np.float64(6.0)), (np.float64(7.0), np.float64(15.4)))
+PASS exe escortbluestem-orbit-3: old vs new local silhouette width stats (493, np.int64(95), (np.float64(5.0), np.float64(5.0)), (np.float64(6.0), np.float64(8.0))) -> (581, np.int64(95), (np.float64(5.0), np.float64(5.0)), (np.float64(8.0), np.float64(14.7)))
+PASS exe escortbluestem-side-close: old vs new local silhouette width stats (2002, np.int64(162), (np.float64(12.0), np.float64(12.2)), (np.float64(13.0), np.float64(15.0))) -> (2448, np.int64(162), (np.float64(12.0), np.float64(12.0)), (np.float64(21.0), np.float64(29.0)))
+PASS exe lower/mid p90 width ratio 1.23 -> 2.42; selected source crop 2.56, perspective not identical
+PASS exe escortbluestem-side: old vs new local silhouette width stats (373, np.int64(88), (np.float64(4.0), np.float64(4.0)), (np.float64(5.0), np.float64(7.0))) -> (479, np.int64(87), (np.float64(4.0), np.float64(4.0)), (np.float64(7.0), np.float64(13.0)))
+PASS exe: 18 matched controller views, 17 changed; all 11,014 changed pixels confined to actual blue stem support; stem-off backgrounds and gameplay exact
+PASS cue benchmark PASS ESCORTBLUESTEM 600 VBlanks updates 100 max polygons 1646 overflow 0 => PASS ESCORTBLUESTEM 600 VBlanks updates 100 max polygons 1640 overflow 0
+PASS cue escortbluestem-orbit-0: old vs new local silhouette width stats (479, np.int64(99), (np.float64(5.0), np.float64(5.0)), (np.float64(5.0), np.float64(7.0))) -> (562, np.int64(98), (np.float64(4.0), np.float64(4.0)), (np.float64(8.0), np.float64(15.0)))
+PASS cue escortbluestem-orbit-1: old vs new local silhouette width stats (580, np.int64(108), (np.float64(5.0), np.float64(5.0)), (np.float64(6.0), np.float64(7.0))) -> (644, np.int64(105), (np.float64(4.0), np.float64(5.0)), (np.float64(8.0), np.float64(15.0)))
+PASS cue escortbluestem-orbit-2: old vs new local silhouette width stats (608, np.int64(105), (np.float64(6.0), np.float64(6.0)), (np.float64(6.0), np.float64(7.4))) -> (674, np.int64(105), (np.float64(5.0), np.float64(6.0)), (np.float64(7.0), np.float64(15.4)))
+PASS cue escortbluestem-orbit-3: old vs new local silhouette width stats (493, np.int64(95), (np.float64(5.0), np.float64(5.0)), (np.float64(6.0), np.float64(8.0))) -> (581, np.int64(95), (np.float64(5.0), np.float64(5.0)), (np.float64(8.0), np.float64(14.7)))
+PASS cue escortbluestem-side-close: old vs new local silhouette width stats (2002, np.int64(162), (np.float64(12.0), np.float64(12.2)), (np.float64(13.0), np.float64(15.0))) -> (2448, np.int64(162), (np.float64(12.0), np.float64(12.0)), (np.float64(21.0), np.float64(29.0)))
+PASS cue lower/mid p90 width ratio 1.23 -> 2.42; selected source crop 2.56, perspective not identical
+PASS cue escortbluestem-side: old vs new local silhouette width stats (373, np.int64(88), (np.float64(4.0), np.float64(4.0)), (np.float64(5.0), np.float64(7.0))) -> (479, np.int64(87), (np.float64(4.0), np.float64(4.0)), (np.float64(7.0), np.float64(13.0)))
+PASS cue: 18 matched controller views, 17 changed; all 11,014 changed pixels confined to actual blue stem support; stem-off backgrounds and gameplay exact
+PASS exe: full 240 controls, all 2816 camera-stress frames zero drop, peak 100724 of114688 bytes, all 352 HUD masks exact
+PASS exe: additional 256 first-bloom stress updates zero drop, 32 HUD masks exact
+PASS cue: full 240 controls, all 2816 camera-stress frames zero drop, peak 100724 of114688 bytes, all 352 HUD masks exact
+PASS cue: additional 256 first-bloom stress updates zero drop, 32 HUD masks exact
+PASS 409 matching full-suite non-Area13 capture files byte-identical across old/new build
