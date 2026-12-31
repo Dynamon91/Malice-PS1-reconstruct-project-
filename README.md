@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.105`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.106`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.105 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.105/malice-calibration.exe) |
-| v0.105 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.105/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.105/malice-calibration.cue) |
+| v0.106 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.106/malice-calibration.exe) |
+| v0.106 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.106/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.106/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.105/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.106/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.105 local light proof](verification/test-moon-lightfield-v105.log) verifies 56 paired native views with lighting-only changes, 39 preserved current model poses, 4,864 prior stress records and 768 matched lunar orbit updates with no rejected GPU submissions. [Regression log](verification/test-v105-regressions.log) preserves the earlier verified milestones through v0.104. [Clean build comparison](verification/verify-v105-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
+**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.106 witch model proof](verification/test-witch-silhouette-v106.log) verifies 44 paired native views with model-only changes, unchanged dialogue/game state, 39 preserved human poses and 5,632 earlier stress updates with no rejected GPU submissions. [Regression log](verification/test-v106-regressions.log) preserves the earlier verified milestones through v0.105. [Clean build comparison](verification/verify-v106-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
 
 Real PlayStation hardware validation is still pending.
 
@@ -38,7 +38,7 @@ Real PlayStation hardware validation is still pending.
 | Recorded selector | Location | Reconstruction status |
 |---|---|---|
 | 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation |
-| 6 / 1 / 2 | Feline woods, witch, nest, lily pond | Partial playable native recreation; refined feline head, body, tail and pond |
+| 6 / 1 / 2 | Feline woods, witch, nest, lily pond | Partial playable native recreation; refined feline head, body, tail and pond; witch silhouette and hands refined |
 | 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight; revised human Alice, Bat and boots |
 | 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation; sculpted orange-green plant and early ochre floor/shadows and layered rocks, bark, late floor lighting and flank refined; lossless texture memory optimization |
 | 6 / 1 / 9 | Fiery interior | Partial playable native recreation; corridor materials, boundary, rings, wedge, scenic forms and lighting refined |
@@ -47,7 +47,7 @@ Real PlayStation hardware validation is still pending.
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.105):** separate independent warm and cool illumination fields for lunar walls, floor and character, using native PS1 Gouraud interpolation. Existing masonry, actor designs, geometry, controls and transition state are preserved. [Evidence notes](docs/moon-lightfield-v105.md).
+**Latest milestone (v0.106):** the source-guided witch model now has a broader tapering coiffure, offset bun and darker ridges, wider sleeves and more articulated hands. Existing dialogue and controls are preserved. [Evidence notes](docs/witch-model-v106.md).
 
 **Next:** continue refining character designs, models, scene layouts and interface against surviving PS1 evidence. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 

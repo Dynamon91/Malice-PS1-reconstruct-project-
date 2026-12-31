@@ -3,34 +3,44 @@
  * visible frames, not recovered source mesh or animation. */
 typedef struct {short y,x,z,rx,rz;uint32_t color;} WitchActorRing;
 static const WitchActorRing wa_body[]={
- {-3,0,0,23,20,0x040a18},{-43,0,1,29,25,0x09172d},
- {-96,0,2,23,20,0x111930},{-132,0,2,33,28,0x151930},
- {-154,0,0,23,19,0x24243e}
+ {-3,0,0,33,24,0x030711},{-40,0,1,39,29,0x071125},
+ {-91,0,2,27,24,0x0b1329},{-133,0,2,39,31,0x10182c},
+ {-153,0,0,26,20,0x1b1935}
 };
 static const WitchActorRing wa_face[]={
- {-137,0,-12,9,12,0x635042},{-154,0,-9,17,17,0x927057},
- {-177,0,-6,25,22,0x735f59},{-206,0,0,29,25,0x2a233e}
+ {-135,0,-12,16,13,0x7d6546},{-151,0,-10,14,16,0xa0855f},
+ {-176,0,-7,19,19,0x6e5149},{-201,0,0,22,22,0x33244b}
 };
 static const WitchActorRing wa_hair[]={
- {-188,0,0,21,24,0x24204b},{-219,-3,1,48,38,0x29214f},
- {-250,-8,2,66,50,0x605168},{-277,-5,2,55,43,0xae986a},
- {-298,0,3,28,25,0x8c835e},{-309,5,4,10,12,0x686263}
+ {-183,0,0,16,20,0x23205a},{-214,-1,1,37,35,0x28225d},
+ {-247,-7,2,64,49,0x514565},
+ {-251,-7,2,66,49,0x5a4a60},{-255,-7,2,67,49,0x816d68},
+ {-260,-8,2,69,48,0x776064},{-264,-8,2,71,48,0x9c835f},
+ {-267,-8,2,72,48,0xb29969},
+ {-284,-4,3,56,40,0xab9b70},{-299,-8,4,30,27,0x89886b}
 };
 static const WitchActorRing wa_bun[]={
- {-297,5,4,12,12,0x67636d},{-318,7,5,27,25,0x54516d},
- {-341,8,7,25,23,0x777e84},{-354,8,7,10,12,0x99a181}
+ {-295,-9,4,15,13,0x5c5770},{-307,-18,6,27,22,0x4d527e},
+ {-330,-19,8,31,24,0x6d748c},{-347,-17,8,21,17,0x9ca48b}
 };
 enum {WA_BODY=sizeof wa_body/sizeof wa_body[0],WA_FACE=sizeof wa_face/sizeof wa_face[0],WA_HAIR=sizeof wa_hair/sizeof wa_hair[0],WA_BUN=sizeof wa_bun/sizeof wa_bun[0]};
-static Pos wa_mesh[4][6][8];
-static uint32_t wa_shade[4][6][8];
+static Pos wa_mesh[4][10][8];
+static uint32_t wa_shade[4][10][8];
 static void witch_actor_init(void){
  const WitchActorRing* rings[]={wa_body,wa_face,wa_hair,wa_bun};
  const int counts[]={WA_BODY,WA_FACE,WA_HAIR,WA_BUN};
- static const unsigned shades[]={82,76,69,67,86,108,128,112};
+ static const unsigned shades[]={75,63,61,65,84,108,128,114};
  for(int m=0;m<4;m++)for(int j=0;j<counts[m];j++)for(int i=0;i<8;i++){
   const WitchActorRing*r=&rings[m][j];int a=i*512;
   wa_mesh[m][j][i]=(Pos){475+r->x+mul(r->rx,icos(a)),r->y,WITCH_Z-155+r->z+mul(r->rz,isin(a))};
   unsigned c=r->color,k=shades[i];
+  // Small asymmetric dark ridges are baked in the front sloped vertices,
+  // rather than floating over the geometry. The top retains gold glints.
+  if(m==2&&j>=3&&j<=6){
+   static const short ridge[8]={0,0,0,0,1,-1,2,-2};
+   wa_mesh[m][j][i].y+=ridge[i];
+   if(i>=4&&(j==3||j==5))k=k*3/4;
+  }
   wa_shade[m][j][i]=((((c>>16)*k/128)&255)<<16)|(((((c>>8)&255)*k/128)&255)<<8)|((c&255)*k/128);
  }
 }
@@ -75,14 +85,14 @@ static void wa_limb(Pos a,Pos b,int ra,int rb,unsigned col){
  quad(p[3],p[0],q[3],q[0],mid);
 }
 static void wa_hand(Pos wrist,int side,int lift,int prop){
- Pos palm={wrist.x+side*12,wrist.y+6-lift/6,wrist.z-3};
- wa_limb(wrist,palm,8,11,0x9a8b61);
+ Pos palm={wrist.x+side*15,wrist.y+6-lift/6,wrist.z-4};
+ wa_limb(wrist,palm,10,14,0xb6a16c);
  // Three separated long tapered fingers seen in C377 and C378.
  for(int i=0;i<3;i++){
-  Pos a={palm.x+side*(4+i*4),palm.y+2+i*3,palm.z-5+i*4};
-  Pos b={a.x+side*(11+i*2),a.y+16-i*3,a.z-3};
-  Pos d={b.x-side*3,b.y+8,b.z+1};
-  wa_limb(a,b,3,2,0xa69a70);
+  Pos a={palm.x+side*(4+i*5),palm.y+2+i*3,palm.z-6+i*5};
+  Pos b={a.x+side*(13+i*3),a.y+22-i*3,a.z-5};
+  Pos d={b.x-side*4,b.y+12,b.z+1};
+  wa_limb(a,b,4,2,0xb9a777);
   tri(b,(Pos){b.x+side*3,b.y,b.z-1},d,0x958669);
  }
  if(prop){
@@ -103,24 +113,15 @@ static void witch_actor_draw(void){
   tri(wa_at(side*18-12,-2,-22),wa_at(side*18+12,-2,-22),wa_at(side*18,-2,-39),0x293438);
  }
  // Nose and jaw, front cyan eyes behind the hair's tapered lower edge.
- Pos n=wa_at(0,-153+bob,-48);
+ Pos n=wa_at(0,-149+bob,-48);
  tri(wa_at(-8,-184+bob,-24),wa_at(7,-184+bob,-24),n,0xad875f);
  tri(wa_at(7,-184+bob,-24),wa_at(14,-151+bob,-24),n,0x674a3f);
  tri(wa_at(-8,-184+bob,-24),n,wa_at(-12,-150+bob,-24),0x89684d);
  for(int s=-1;s<=1;s+=2){
-  int x=s*13;
-  quad(wa_at(x-7,-186+bob,-32),wa_at(x+6,-186+bob,-32),
-       wa_at(x-5,-178+bob,-34),wa_at(x+7,-178+bob,-34),0x1fc2db);
+  int x=s*14;
+  quad(wa_at(x-8,-184+bob,-32),wa_at(x+7,-184+bob,-32),
+       wa_at(x-6,-179+bob,-34),wa_at(x+8,-179+bob,-34),0x1fc2db);
   tri(wa_at(x-7,-189+bob,-33),wa_at(x+7,-190+bob,-33),wa_at(x,-186+bob,-34),0x29223c);
- }
- // Two stylised angular dark grooves in the broad front hair band.
- if(camera_eye.z<WITCH_Z-155){
-  for(int j=0;j<2;j++){
-   int y=-252-j*12+bob,z=-50+j*3;
-   Pos a=wa_at(-38,y+3,z+12),b=wa_at(-9,y-2,z-2),c=wa_at(32,y-4,z+11);
-   quad(a,b,wa_at(-38,y+7,z+12),wa_at(-9,y+2,z-2),0x554553);
-   quad(b,c,wa_at(-9,y+2,z-2),wa_at(32,y,z+11),0x554553);
-  }
  }
  // Two thin pale chain/ribbon accents trail beside the coiffure.
  for(int s=-1;s<=1;s+=2)for(int j=0;j<5;j++){
@@ -136,12 +137,12 @@ static void witch_actor_draw(void){
  if(witch_demo_tick&&witch_demo_tick<240){spread=36;lift=mul(92,isin((int)witch_demo_tick*7));}
  for(int s=-1;s<=1;s+=2){
   int g=s>0?lift:-lift/2;
-  Pos shoulder=wa_at(s*28,-130,0);
-  Pos elbow=wa_at(s*(55+spread/2),-95-g/2,-1);
-  Pos wrist=wa_at(s*(48+spread),-67-g,-20);
+  Pos shoulder=wa_at(s*35,-130,0);
+  Pos elbow=wa_at(s*(73+spread/2),-105-g/2,-1);
+  Pos wrist=wa_at(s*(78+spread),-78-g,-22);
   if(!witch_page&&spread>65){wrist.y-=spread/3;elbow.y-=spread/5;}
   if(s<0&&witch_page){wrist.y=-112;elbow.y=-95;}
-  wa_limb(shoulder,elbow,15,12,0x151a30);wa_limb(elbow,wrist,12,7,0x182338);
+  wa_limb(shoulder,elbow,21,16,0x10152d);wa_limb(elbow,wrist,16,21,0x10182e);
   wa_hand(wrist,s,g,s<0&&witch_page);
  }
 }

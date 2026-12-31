@@ -1,0 +1,28 @@
+PASS only witch visual model source changes; collision, dialogue, input, texture and all other scene code exact
+PASS exe witchactor: 12 paired fixed-update actual captures, 25899 changes solely witch model support; all other pixels and traced pose/game state identical
+PASS exe witch-idle: 32 paired fixed-update actual captures, 14323 changes solely witch model support; all other pixels and traced pose/game state identical
+PASS exe: normal actual dialogue update pace 300/600 VBlanks retained, no GPU overflow
+PASS exe: escortpacket 2816 earlier stress records and captures exact
+PASS exe: escortfirstpacket 256 earlier stress records and captures exact
+PASS exe: sandplant 256 earlier stress records and captures exact
+PASS exe: sandrock 256 earlier stress records and captures exact
+PASS exe: sandlight 256 earlier stress records and captures exact
+PASS exe: firecorridor 512 earlier stress records and captures exact
+PASS exe: fireleaf 256 earlier stress records and captures exact
+PASS exe: fireoverhead 256 earlier stress records and captures exact
+PASS exe: mooncorridor 768 earlier stress records and captures exact
+PASS exe: current model, moon load and other later route images unchanged
+PASS cue witchactor: 12 paired fixed-update actual captures, 25899 changes solely witch model support; all other pixels and traced pose/game state identical
+PASS cue witch-idle: 32 paired fixed-update actual captures, 14323 changes solely witch model support; all other pixels and traced pose/game state identical
+PASS cue: normal actual dialogue update pace 300/600 VBlanks retained, no GPU overflow
+PASS cue: escortpacket 2816 earlier stress records and captures exact
+PASS cue: escortfirstpacket 256 earlier stress records and captures exact
+PASS cue: sandplant 256 earlier stress records and captures exact
+PASS cue: sandrock 256 earlier stress records and captures exact
+PASS cue: sandlight 256 earlier stress records and captures exact
+PASS cue: firecorridor 512 earlier stress records and captures exact
+PASS cue: fireleaf 256 earlier stress records and captures exact
+PASS cue: fireoverhead 256 earlier stress records and captures exact
+PASS cue: mooncorridor 768 earlier stress records and captures exact
+PASS cue: current model, moon load and other later route images unchanged
+PASS 435 matching unrelated full-suite frames identical; 11 intentional witch-visible changes

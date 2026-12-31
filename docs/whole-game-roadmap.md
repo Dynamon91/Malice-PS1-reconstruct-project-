@@ -108,3 +108,7 @@ Independent broad wall blocks, irregular floor and carved lower trim from source
 ### v0.105 lunar illumination
 
 Independent local warm/cool reflection and shadow fields for walls, floor and character, preserving geometry, gameplay and pace. Verified with 56 paired native corridor views and 768 normal/close orbit updates. Further model likeness, unrecorded connections and UI/effects remain.
+
+### v0.106 witch model
+
+Native independent silhouette and articulation refinements of the source witch. Verified local model support in 44 paired native poses; dialogue and gameplay retained. Other character likeness and undocumented original details remain.
