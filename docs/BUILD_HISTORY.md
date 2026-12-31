@@ -581,3 +581,10 @@ Two independently authored opaque 64 × 64 native texture tiles refine dark teal
 The early forest trees feature more irregular four-ring flared trunks, taper and five raised textured root buttresses. Actual gameplay centers, collision radii, existing occlusion guard and lighting remain unchanged; root extents stay within earlier bounds.
 
 67 actual paired views, 1,809,943 pixel changes confined to tree support. Independently suppressed rider diagnostics confirm all 415,595 formerly visible rider-support pixels remain visible with 1,193 additional support pixels in five views. No new rider occlusion. Full suite 240 per format. See docs/wing-trunk-v114.md.
+
+
+## Milestone v0.115: Luminous round orb
+
+The bright white/gold form from C174–218 now uses independent native camera-facing faceted geometry, an uneven amber rim, warm shading and a pale luminous core with a subtle pulse. Existing orb coordinates, distinct leading shape, tether anchor and local light center remain unchanged. The source object identity and original effect implementation are unknown.
+
+67 actual paired views, 88,759 changes confined to orb support; independently suppressed orb images are exact. A separate transition holdout preserves page-6 acceptance with stationary rider and first translated frame at z14, including previous camera values. This verifies existing reconstruction behavior, not original source timing. Full suite 240 per format. See docs/wing-orb-v115.md.

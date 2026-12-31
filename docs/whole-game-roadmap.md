@@ -151,3 +151,8 @@ Two independently authored opaque 64 × 64 native texture tiles refine dark teal
 ### v0.114 Sculpted tree trunks and roots
 
 The early forest trees feature more irregular four-ring flared trunks, taper and five raised textured root buttresses. Actual gameplay centers, collision radii, existing occlusion guard and lighting remain unchanged; root extents stay within earlier bounds. 67 fixed-phase tree-only views. Further source-guided model, environment and UI work remains.
+
+
+### v0.115 Luminous round orb
+
+The bright white/gold form from C174–218 now uses independent native camera-facing faceted geometry, an uneven amber rim, warm shading and a pale luminous core with a subtle pulse. Existing orb coordinates, distinct leading shape, tether anchor and local light center remain unchanged. The source object identity and original effect implementation are unknown. 67 fixed-phase orb-only views. Further source-guided model, environment and UI work remains.

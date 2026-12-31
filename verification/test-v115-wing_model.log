@@ -1,0 +1,6 @@
+WINGBENCH idle 600 VBlanks updates 200 peak 35192 overflow 0
+WINGSTRESS 186 sampled advance updates, peak 39576 overflow 0
+PASS WINGMODEL real input route and fixed-phase poses
+WINGBENCH idle 600 VBlanks updates 200 peak 35192 overflow 0
+WINGSTRESS 186 sampled advance updates, peak 39576 overflow 0
+PASS WINGMODEL real input route and fixed-phase poses

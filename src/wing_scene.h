@@ -234,12 +234,38 @@ static void wing_rider_draw(void){
  }
  cull_back=0;
 }
+/* C174--218: observed luminous near-white round form with irregular
+ * yellow/orange corona. Independently authored native faceted effect,
+ * identity and exact original material unresolved. */
+static Pos wing_orb_point(Pos c,int r,int ang){
+ int u=mul(r,icos(ang)),v=mul(r,isin(ang));
+ return (Pos){c.x+mul(u,view.m[0][0])+mul(v,view.m[1][0]),
+              c.y+mul(u,view.m[0][1])+mul(v,view.m[1][1]),
+              c.z+mul(u,view.m[0][2])+mul(v,view.m[1][2])};
+}
+static void wing_glow_orb(int x,int y,int z){
+ Pos c={x,y,z},outer[12],rim[12],inner[12];
+ int p=mul(5,isin(wing_flap*91));
+ for(int i=0;i<12;i++){
+  int a=i*4096/12,ir=(i%3)*3;
+  outer[i]=wing_orb_point(c,105+p+ir,a);
+  rim[i]=wing_orb_point(c,91+p,a);
+  inner[i]=wing_orb_point(c,72+p,a);
+ }
+ for(int i=0;i<12;i++){
+  int j=(i+1)%12;
+  unsigned col=i<6?0xe1a32b:0xb86410;
+  quad(outer[i],outer[j],rim[i],rim[j],col);
+  wa_gtri(rim[i],rim[j],inner[i],0xffd34b,0xffd34b,0xffffb1);
+  wa_gtri(rim[j],inner[j],inner[i],0xffd34b,0xffffb1,0xffffb1);
+  wa_gtri(c,inner[i],inner[j],0xffffff,0xffffc9,0xffffcf);
+ }
+}
 static void wing_lead_draw(void){
  int x=wing_lead_x,z=player.z+(wing_tutorial?340:480),y=-117+mul(10,isin(wing_flap*166));
  int ox=x-(wing_tutorial?180:125);
  // Bright white/yellow orb with warm shaded edge and adjacent dark silhouette.
- moon_gem_draw(ox,y,z,105,wing_flap*33,0xffffda,0xffdb43,0xe68c14);
- moon_gem_draw(ox+5,y-7,z-12,78,wing_flap*33,0xfffff8,0xffffc1,0xffe45c);
+ wing_glow_orb(ox,y,z);
  moon_polyball(x-30,-86,z,63,0x242421,0x171610);
  moon_polyball(x-26,-151,z-11,37,0x2d241d,0x101212);
  moon_polyball(x-43,-158,z-41,9,0xffffc8,0xffffff);moon_polyball(x-14,-158,z-41,9,0xffffc8,0xffffff);

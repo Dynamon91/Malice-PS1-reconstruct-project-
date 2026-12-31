@@ -1,0 +1,26 @@
+PASS only local orb draw changes; figure, tether, anchors, light field, geometry, controls and other renderers exact
+PASS exe: 67 fixed-phase actual matched poses, 88759 changes solely native orb support; neutral backgrounds, figure, tether, HUD and all actual gameplay states exact
+PASS exe: idle pace 200/600 VBlanks retained; 186 advance updates zero rejects, peak packet usage 39048->39576
+PASS exe: escortpacket 2816 earlier stress records and captures exact
+PASS exe: escortfirstpacket 256 earlier stress records and captures exact
+PASS exe: sandplant 256 earlier stress records and captures exact
+PASS exe: sandrock 256 earlier stress records and captures exact
+PASS exe: sandlight 256 earlier stress records and captures exact
+PASS exe: firecorridor 512 earlier stress records and captures exact
+PASS exe: fireleaf 256 earlier stress records and captures exact
+PASS exe: fireoverhead 256 earlier stress records and captures exact
+PASS exe: mooncorridor 768 earlier stress records and captures exact
+PASS exe: current human, witch, riddle scene and other side route images unchanged
+PASS cue: 67 fixed-phase actual matched poses, 88759 changes solely native orb support; neutral backgrounds, figure, tether, HUD and all actual gameplay states exact
+PASS cue: idle pace 200/600 VBlanks retained; 186 advance updates zero rejects, peak packet usage 39048->39576
+PASS cue: escortpacket 2816 earlier stress records and captures exact
+PASS cue: escortfirstpacket 256 earlier stress records and captures exact
+PASS cue: sandplant 256 earlier stress records and captures exact
+PASS cue: sandrock 256 earlier stress records and captures exact
+PASS cue: sandlight 256 earlier stress records and captures exact
+PASS cue: firecorridor 512 earlier stress records and captures exact
+PASS cue: fireleaf 256 earlier stress records and captures exact
+PASS cue: fireoverhead 256 earlier stress records and captures exact
+PASS cue: mooncorridor 768 earlier stress records and captures exact
+PASS cue: current human, witch, riddle scene and other side route images unchanged
+PASS 424 matching unrelated full-suite frames identical; 22 intentional orb-visible changes
