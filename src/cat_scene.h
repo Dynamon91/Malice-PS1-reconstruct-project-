@@ -98,14 +98,17 @@ static int cat_ground_top_bound,cat_ground_bottom_bound;
 static int cat_ground_visible(int x,int z){
  int d=depth((Pos){x,0,z});
  int v=((view.m[1][0]*x+view.m[1][2]*z)>>12)+view.t[1];
- if(210*v+120*d+cat_ground_top_bound < -1024)return 0;
- if(210*v-120*d-cat_ground_bottom_bound > 1024)return 0;
+ if(camera_focal*v+120*d+cat_ground_top_bound < -1024)return 0;
+ if(camera_focal*v-120*d-cat_ground_bottom_bound > 1024)return 0;
  return 1;
 }
 static void cat_ground_draw(void){
  // Axis-aligned 384x384 blocks: exact maximum plane variation at corners.
- cat_ground_top_bound=((abs_i(210*view.m[1][0]+120*view.m[2][0])+abs_i(210*view.m[1][2]+120*view.m[2][2]))*192)>>12;
- cat_ground_bottom_bound=((abs_i(210*view.m[1][0]-120*view.m[2][0])+abs_i(210*view.m[1][2]-120*view.m[2][2]))*192)>>12;
+ cat_ground_top_bound=((abs_i(camera_focal*view.m[1][0]+120*view.m[2][0])+abs_i(camera_focal*view.m[1][2]+120*view.m[2][2]))*192)>>12;
+ cat_ground_bottom_bound=((abs_i(camera_focal*view.m[1][0]-120*view.m[2][0])+abs_i(camera_focal*view.m[1][2]-120*view.m[2][2]))*192)>>12;
+ // The last old floor corner z5376 is behind the wide camera's
+ // near plane; skip both invisible floor grids during this shot.
+ if(witch_main_dialog())return;
  uint16_t old=tpage;tpage=groundpage;ground_pass=1;
  for(int iz=0;iz<16;iz+=2)for(int ix=0;ix<16;ix+=2){
   int x=-1536+ix*192,z=-768+iz*192,w=384;
@@ -180,7 +183,7 @@ static void cat_grass_border(const short edge[][2],int count){
   }
  }
 }
-static void cat_grass(void){cat_grass_border(cat_edge,13);if(player.z>1300){cat_grass_border(cat_edge2,9);cat_grass_border(cat_edge3,8);}}
+static void cat_grass(void){if(witch_main_dialog())return;cat_grass_border(cat_edge,13);if(player.z>1300){cat_grass_border(cat_edge2,9);cat_grass_border(cat_edge3,8);}}
 static int cat_model_fast;
 static Pos cat_local(Pos p){
  int dy=p.y+72,z=p.z;
@@ -223,7 +226,10 @@ static void cat_draw(void){
  // All transformed model points are within a conservative 345 units
  // of the flip center; only bypass near clipping well outside that bound.
  cat_model_fast=depth((Pos){player.x,player.y-72,player.z})>=470;
- cat_cs=icos(alice_heading);cat_sn=isin(alice_heading);
+ // Source C conversation uses a rear three-quarter foreground pose;
+ // render-only orientation, never changing the held control heading.
+ int draw_heading=witch_main_dialog()?(-96+mul(170,isin(g_trace.frames*69))):alice_heading;
+ cat_cs=icos(draw_heading);cat_sn=isin(draw_heading);
  int angle=grounded?0:(jump_age*178)&4095;cat_cp=icos(angle);cat_sp=isin(angle);
  static const short cs[8]={4096,2896,0,-2896,-4096,-2896,0,2896},sn[8]={0,2896,4096,2896,0,-2896,-4096,-2896};
  // Observed deep brush arch and low blunt end (C/J); angles/hidden profile inferred.
@@ -247,6 +253,17 @@ static void cat_draw(void){
  }
  for(int j=0;j<4;j++)for(int i=0;i<8;i++){
   body[j][i]=cat_local((Pos){mul(bx[j],cs[i]),bc[j]+mul(by[j],sn[i]),bz[j]});
+ }
+ // The fixed conversation is close to the tail, but its actual
+ // transformed vertices stay beyond the near plane. Test them once
+ // rather than repeating near-depth calculations for each triangle.
+ if(witch_main_dialog()&&depth((Pos){player.x,player.y-72,player.z})>=320){
+  int safe=1;
+  for(int j=0;j<7;j++)for(int i=0;i<8;i++)if(depth(tail[j][i])<108)safe=0;
+  for(int j=0;j<4;j++)for(int i=0;i<8;i++)if(depth(body[j][i])<108)safe=0;
+  if(depth(cat_local(cat_tail_joint((Pos){0,-36,-246},cp,sp,cy,sy)))<108)safe=0;
+  // Head and paws lie within 205 units of the flip center.
+  if(safe)cat_model_fast=1;
  }
  #define CAT_MODEL_TTRI(...) do{if(cat_model_fast)ttri_raw(__VA_ARGS__);else ttri(__VA_ARGS__);}while(0)
  uint16_t old=tpage;tpage=catpage;cull_back=1;
@@ -415,7 +432,7 @@ static void cat_nest_render(void){
 static void cat_render(void){
  if(cat_nest_tick){cat_nest_render();return;}
  cat_ground_draw();cat_grass();witch_ground();witch_mushroom_draw();if(witch_demo_tick>=240){forest_hud();witch_dialog_draw();return;}witch_architecture();pond_render();
- for(int i=0;i<(player.z>1300?CAT_NTRUNKS:9);i++)cat_wood(i);
+ if(!witch_main_dialog())for(int i=0;i<(player.z>1300?CAT_NTRUNKS:9);i++)cat_wood(i);
  for(int i=0;i<(player.x<-900?17:player.z>3000?11:player.z>1300?7:5);i++)if(!(cat_gems&(1u<<i))&&abs_i(cat_crystals[i][1]-player.z)<1900&&abs_i(cat_crystals[i][0]-player.x)<1900)cat_crystal_draw(cat_crystals[i][0],cat_crystals[i][1],i);
  if(grounded&&player.y<0){for(int i=0;i<8;i++){int a=i*512,b=(i+1)*512;tri((Pos){player.x,player.y-2,player.z},(Pos){player.x+mul(37,icos(a)),player.y-2,player.z+mul(25,isin(a))},(Pos){player.x+mul(37,icos(b)),player.y-2,player.z+mul(25,isin(b))},0x100b23);}}else forest_shadow();cat_draw();cat_particles();forest_hud();witch_dialog_draw();
 }

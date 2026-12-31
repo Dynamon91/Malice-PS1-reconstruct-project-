@@ -27,6 +27,8 @@ static int day_mode,day_slash_timer,day_quake_timer,day_hurt_timer;
 static unsigned day_intro_tick,day_intro_seen;
 static unsigned day_riding;static int day_flycam;
 static unsigned witch_page,witch_seen,witch_done,witch_start,witch_demo_tick,witch_demo_start;
+static int witch_main_dialog(void){return cat_mode&&witch_page&&witch_page!=8&&witch_page!=12&&!witch_demo_tick;}
+static int camera_focal=210;
 static unsigned cat_startle_timer,cat_swipe_timer,cat_startles,cat_swipes,mushroom_landings;
 static unsigned cat_nest_tick,cat_nest_seen,cat_nest_returns,cat_nest_start;
 static int b_controls,b_unarmed,kick_timer,lookaround,look_pitch,jump_age,double_used,peak;
@@ -188,6 +190,11 @@ static void camera(void){
  if(cat_mode&&(witch_page&&witch_page!=12||witch_demo_tick)){cs=4096;sn=0;cp=4038;sp=687;e=(Pos){0,-330,4900};}
  if(cat_mode&&witch_demo_tick>=240){cs=4096;sn=0;cp=3430;sp=2240;int t=clamp((int)witch_demo_tick-240,0,270);e=(Pos){-1000-t*200/270,-560+t*200/270,5480+t*420/270};}
  if(forest_mode&&forest_compare){cs=3951;sn=1080;cp=3450;sp=2204;e=(Pos){-24,-620,-472};}
+ // C330–370 main conversation: an independently calibrated wider
+ // lens and near foreground feline; unaffected cutaways retain their camera.
+ int focal=210;
+ if(witch_main_dialog()){cs=4096;sn=0;cp=3908;sp=1228;e=(Pos){player.x+15,-330,player.z-410};focal=112;}
+ if(focal!=camera_focal){gte_SetGeomScreen(focal);camera_focal=focal;}
  camera_eye=e;
  view.m[0][0]=cs;view.m[0][1]=0;view.m[0][2]=-sn;
  view.m[1][0]=-mul(sp,sn);view.m[1][1]=cp;view.m[1][2]=-mul(sp,cs);

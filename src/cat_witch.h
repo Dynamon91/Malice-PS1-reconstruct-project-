@@ -154,9 +154,40 @@ static void witch_path_leaves(void){
   }
  }
 }
+/* The conversation freezes the actor root and camera. Cache the exact
+ * 20x13 tile selection, tint and ordering for that locked shot only. */
+typedef struct {short x,z;uint16_t page;uint32_t tint;} WitchDialogTile;
+static WitchDialogTile witch_dialog_tiles[260];
+static int witch_dialog_tile_count,witch_dialog_cache_valid,witch_dialog_cache_x,witch_dialog_cache_z;
+static void witch_dialog_ground(void){
+ if(!witch_dialog_cache_valid||witch_dialog_cache_x!=player.x||witch_dialog_cache_z!=player.z){
+  witch_dialog_tile_count=0;witch_dialog_cache_x=player.x;witch_dialog_cache_z=player.z;witch_dialog_cache_valid=1;
+  for(int z=5376;z<7872;z+=192)for(int x=-2304;x<1536;x+=192){
+   if(abs_i(x+96-player.x)>1450||abs_i(z+96-player.z)>1750||!coarse_visible(x+96,z+96,96)||!cat_ground_visible(x+96,z+96))continue;
+   int edge=abs_i(x+96-witch_path_center(z)),path=edge<((z>5900)?475:330);
+   unsigned tint=0;
+   if(path){
+    int lamp=clamp((z+96-6100)*4096/650,0,4096);
+    lamp=mul(lamp,clamp((780-edge)*4096/780,0,4096));
+    int rr=80+mul(110,lamp),gg=112+mul(48,lamp),bb=96+mul(52,lamp);
+    tint=(rr<<16)|(gg<<8)|bb;
+   }else if(x<-700)tint=0x456b65;
+   if(z+96<6180)tint=((tint?tint:0x808080)&0xfefefe)>>1;
+   WitchDialogTile*t=&witch_dialog_tiles[witch_dialog_tile_count++];
+   *t=(WitchDialogTile){x,z,getTPage(2,0,path?640:768,0),tint};
+  }
+ }
+ for(int i=0;i<witch_dialog_tile_count;i++){
+  const WitchDialogTile*t=&witch_dialog_tiles[i];int x=t->x,z=t->z;tpage=t->page;texture_tint=t->tint;
+  f_texquad((Pos){x,0,z},(Pos){x+192,0,z},(Pos){x,0,z+192},(Pos){x+192,0,z+192},0,64,63,127);
+ }
+ texture_tint=0;
+}
 static void witch_ground(void){
  if(player.z<4300)return;
  uint16_t old=tpage;ground_pass=1;
+ if(witch_main_dialog()){witch_dialog_ground();ground_pass=0;tpage=old;witch_path_leaves();return;}
+ witch_dialog_cache_valid=0;
  for(int z=5376;z<7872;z+=192)for(int x=-2304;x<1536;x+=192){
   int focus=witch_demo_tick>=240?camera_eye.x:player.x;
   if(abs_i(x+96-focus)>1450||abs_i(z+96-player.z)>1750||!coarse_visible(x+96,z+96,192))continue;
@@ -293,9 +324,14 @@ static void witch_architecture(void){
   }else{
    witch_stonequad((Pos){-w0,y0,z},(Pos){w0,y0,z},(Pos){-w1,y1,z},(Pos){w1,y1,z},0,0,63,63);
   }
+  // Camera centred in the front opening hides back wall; keep both
+  // side surfaces when the approach was from an extreme lateral root.
+  if(!witch_main_dialog()||abs_i(player.x)>180){
   witch_stonequad((Pos){-w0,y0,z},(Pos){-w0*3/4,y0,z+d0},(Pos){-w1,y1,z},(Pos){-w1*3/4,y1,z+d1},0,0,63,63);
   witch_stonequad((Pos){w0,y0,z},(Pos){w0*3/4,y0,z+d0},(Pos){w1,y1,z},(Pos){w1*3/4,y1,z+d1},0,0,63,63);
   witch_stonequad((Pos){-w0*3/4,y0,z+d0},(Pos){w0*3/4,y0,z+d0},(Pos){-w1*3/4,y1,z+d1},(Pos){w1*3/4,y1,z+d1},0,0,63,63);
+  }
+
  }
  quad((Pos){-130,0,z+8},(Pos){130,0,z+8},(Pos){-137,-305,z+8},(Pos){137,-305,z+8},0x030605);
  // Pointed over-door canopy and slender glowing jamb at left.
@@ -333,7 +369,7 @@ static void witch_architecture(void){
 static void witch_dialog_draw(void){
  if(!witch_page)return;
  // opaque bottom band, blue text revealed horizontally, cross prompt after reveal.
- if(next+sizeof(TILE)+sizeof(POLY_FT4)+2*sizeof(POLY_F4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ if(next+sizeof(TILE)+sizeof(DR_TPAGE)+sizeof(POLY_FT4)+2*sizeof(POLY_F4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
  unsigned tick=(unsigned)VSync(-1)-witch_start;int width=clamp((int)tick*4,1,256);
  POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);
  setXY4(p,25,155,25+width,155,25,211,25+width,211);setUV4(p,0,168,width-1,168,0,223,width-1,223);p->tpage=getTPage(2,0,640,0);p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);
@@ -341,5 +377,10 @@ static void witch_dialog_draw(void){
   // blue X made of two screen-space triangles.
   for(int i=0;i<2;i++){POLY_F4*q=(POLY_F4*)next;setPolyF4(q);setRGB0(q,114,142,207);if(!i)setXY4(q,299,211,301,211,306,218,308,218);else setXY4(q,306,211,308,211,299,218,301,218);addPrim(db[active].ot,q);next+=sizeof(*q);}
  }
- TILE*b=(TILE*)next;setTile(b);setRGB0(b,0,0,0);setXY0(b,0,150);setWH(b,320,75);addPrim(db[active].ot,b);next+=sizeof(*b);
+ TILE*b=(TILE*)next;setTile(b);setRGB0(b,0,0,0);setXY0(b,0,150);setWH(b,320,75);
+ if(witch_main_dialog())setSemiTrans(b,1);
+ addPrim(db[active].ot,b);next+=sizeof(*b);
+ if(witch_main_dialog()){
+  DR_TPAGE*m=(DR_TPAGE*)next;setDrawTPage(m,0,1,getTPage(0,0,0,0));addPrim(db[active].ot,m);next+=sizeof(*m);
+ }
 }

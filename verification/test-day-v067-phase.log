@@ -1,0 +1,12 @@
+PASS unchanged source day_scene.h
+PASS unchanged source day_birds.h
+PASS unchanged source day_alice_model.h
+PASS exe: fern crop exact; 75,353 landing pixels exact, different bounded idle pose
+PASS exe: all 96,000 original lower coastal pixels exact
+PASS exe: 74 actual flight samples/eight distinct visible masks (508..1004 pixels), original material and exact grip, same supports and haze
+PASS exe: genuine bird approach x1485 after 45 simulation updates/232 VBlanks; retains 3 keys and no fall, all 240 controls
+PASS cue: fern crop exact; 75,353 landing pixels exact, different bounded idle pose
+PASS cue: all 96,000 original lower coastal pixels exact
+PASS cue: 74 actual flight samples/eight distinct visible masks (508..1004 pixels), original material and exact grip, same supports and haze
+PASS cue: genuine bird approach x1485 after 45 simulation updates/232 VBlanks; retains 3 keys and no fall, all 240 controls
+PASS all 26 current horizon/flight captures identical EXE/CUE

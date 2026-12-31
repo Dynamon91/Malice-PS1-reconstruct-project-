@@ -1,0 +1,5 @@
+PASS matched frontal blink-phase hair: 1786 positions and RGB exact to v0.63
+PASS current rear original range 91x67, 3322 red pixels
+PASS current side original range 58x74, 2025 red pixels
+INFO current open frontal sway phase (77, 52, 1840); open-eye checks separately retained
+PASS normal-form model source byte-identical to v0.63

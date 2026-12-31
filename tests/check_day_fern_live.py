@@ -4,11 +4,13 @@ The exact old phase-specific screenshot assertions remain in
 check_day_fern_frames.py, run against verified v0.63 evidence separately.
 These checks do not claim that different camera/animation samples match.
 """
-import hashlib,json,re
+import hashlib,json,re,sys
 from pathlib import Path
 import numpy as np
 from check_day_fern_frames import rgb,sha,scene,sprout,redmask
 root=Path(__file__).resolve().parents[1]
+capture_root=Path(sys.argv[sys.argv.index('--capture-root')+1]) if '--capture-root' in sys.argv else root/'build'
+log_root=Path(sys.argv[sys.argv.index('--log-root')+1]) if '--log-root' in sys.argv else root/'build'
 v=json.loads((root/'tests/day_fern_baseline.json').read_text())
 # Independent source preservation: geometry, flyer, normal-form actor.
 for name,digest in {
@@ -19,9 +21,9 @@ for name,digest in {
  assert hashlib.sha256((root/'src'/name).read_bytes()).hexdigest()==digest
  print('PASS unchanged source',name)
 for fmt in ('exe','cue'):
- base=root/f'build/horizon-{fmt}'
+ base=capture_root/f'horizon-{fmt}'
  old=root/f'evidence/v063-day-horizon-baseline/horizon-{fmt}'
- log=(root/f'build/test-horizon-{fmt}.log').read_text()
+ log=(log_root/f'test-horizon-{fmt}.log').read_text()
  for s in (
   'FERNS landing mask=f polys=126 far=0 camera=1560,-730,1320',
   'FERNS orbit union=1f max=142 far=0',
@@ -50,6 +52,6 @@ for fmt in ('exe','cue'):
   assert m.sum()>=500 and len(np.unique(img[m],axis=0))>=120
  assert len(set(hashes))==8
  print(f'PASS {fmt}: eight actual distinct visible scarlet flyer masks, {min(counts)}..{max(counts)} selected pixels; unchanged material and grip; new animation samples')
-for p in (root/'build/horizon-exe').glob('*.ppm'):
- assert sha(rgb(p))==sha(rgb(root/'build/horizon-cue'/p.name)),p.name
+for p in (capture_root/'horizon-exe').glob('*.ppm'):
+ assert sha(rgb(p))==sha(rgb(capture_root/'horizon-cue'/p.name)),p.name
 print('PASS every current horizon view EXE/CUE pixel-identical')

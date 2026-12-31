@@ -19,7 +19,12 @@ static void f_texquad(Pos a,Pos b,Pos c,Pos d,int u0,int v0,int u1,int v1) {
 static int coarse_visible(int x,int z,int r){
  int d=depth((Pos){x,0,z});
  int h=((view.m[0][0]*x+view.m[0][2]*z)>>12)+view.t[0];
- return d+r>104&&abs_i(h)<(d+r)*3/4+r;
+ // Keep exact old culling at the default lens. The scripted wide
+ // conversation must not discard a visible horizontal tile.
+ if(d+r<=104)return 0;
+ if(camera_focal==210)return abs_i(h)<(d+r)*3/4+r;
+ // Algebraically identical integer bound without per-tile MIPS division.
+ return (abs_i(h)-r+1)*camera_focal<=(d+r)*160;
 }
 static void forest_ground_tile(int ix,int iz,int step){
  int x=-1280+ix*160,z=-768+iz*160,w=step*160;

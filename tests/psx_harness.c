@@ -332,11 +332,36 @@ int main(int argc,char**argv){
  keys=0;TICKS(3);printf("witch path x%d z%d mask %x\n",t->x,t->z,t->catmask);assert((t->catmask&0x380)==0x380);
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;for(int i=0;i<90&&t->x>20;i++)retro_run();keys=0;TICKS(2);
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;int wapp=0;
+ int sideentry=argc>4&&!strcmp(argv[4],"witchdialogleft")?-1:argc>4&&!strcmp(argv[4],"witchdialogright")?1:0;
  for(int i=0;i<450&&!t->witchpage;i++){retro_run();if(t->z>5900&&t->z<5925)shot("build/witch-approach.ppm");
+  if(sideentry&&!wapp&&t->z>=5900){
+   keys=sideentry<0?1u<<RETRO_DEVICE_ID_JOYPAD_LEFT:1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;
+   for(int j=0;j<90&&sideentry*t->x<190;j++)retro_run();
+   keys=0;TICKS(2);assert(sideentry*t->x>=190&&sideentry*t->x<240&&!t->witchpage);
+   wapp=1;keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;
+  }
   if(argc>4&&(!strcmp(argv[4],"witchpath")||!strcmp(argv[4],"witchpathdiag"))&&!wapp&&t->z>=5900){keys=0;TICKS(4);WPATH_SHOT("approach");wapp=1;keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;}}
  keys=0;assert(t->witchpage==1&&t->witchseen==1&&(t->catmask&0x400));
  int wx=t->x,wz=t->z;unsigned oldmask=t->catmask;
  TICKS(65);shot("build/witch-first.ppm");WPATH_SHOT("dialog");
+ if(sideentry){
+  assert(sideentry*t->x>=190&&sideentry*t->x<240&&t->witchpage==1);
+  shot("build/witchdialog-side.ppm");
+  printf("WDIALOG SIDE %d root %d %d %d eye %d %d %d page %u heading %d\n",sideentry,t->x,t->y,t->z,t->camx,t->camy,t->camz,t->witchpage,t->heading);
+  assert(t->camx==t->x+15&&t->camy==-330&&t->camz==t->z-410);
+  f0=t->frames;maxpoly=t->polys;for(int j=0;j<600;j++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
+  assert(t->x==wx&&t->z==wz&&t->witchpage==1&&!t->overflow);
+  printf("WDIALOG SIDE benchmark %u updates max %u polygons overflow %u\n",t->frames-f0,maxpoly,t->overflow);
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
+ if(argc>4&&!strcmp(argv[4],"witchdialogidle")){
+  for(int j=0;j<32;j++){
+   char name[96];snprintf(name,sizeof name,"build/witchdialog-idle-%02d.ppm",j);shot(name);
+   printf("WDIALOG IDLE %d frame %u root %d %d %d page %u\n",j,t->frames,t->x,t->y,t->z,t->witchpage);
+   assert(t->x==wx&&t->z==wz&&t->witchpage==1&&!t->overflow);TICKS(8);
+  }
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
  if(argc>4&&!strcmp(argv[4],"witchpathdiag")){retro_unload_game();retro_deinit();dlclose(h);return 0;}
  f0=t->frames;maxpoly=t->polys;for(int i=0;i<600;i++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
  assert(t->frames>=f0+100&&t->overflow==0&&t->witchpage==1);printf("PASS C witch 600 VBlanks, updates %u max polygons %u overflow %u\n",t->frames-f0,maxpoly,t->overflow);
@@ -724,7 +749,16 @@ int main(int argc,char**argv){
  TICKS(50);assert(t->daykeys==3&&t->daykeypickups==3&&!t->overflow);printf("PASS C third observed key and unique pickup on high terrace\n");
  // Continuous route along the upper terrace toward three tall nest creatures.
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<150&&t->z<5570;i++)retro_run();keys=0;TICKS(2);assert(t->y==-310);
- keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;for(int i=0;i<220&&t->x<1480;i++)retro_run();keys=0;TICKS(2);
+ // At this slow terrace, 220 real VBlanks can finish just before
+ // the last movement update. Bound actual simulation and real time.
+ assert(t->x==1001&&t->z>=5570&&t->z<=5605&&t->y==-310);
+ unsigned birdapproach0=t->frames,birdapproachblanks=0;
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;
+ while(t->x<1480&&birdapproachblanks<250){retro_run();birdapproachblanks++;}
+ keys=0;printf("bird approach move: %u VBlanks, %u simulation updates, x%d z%d y%d\n",birdapproachblanks,t->frames-birdapproach0,t->x,t->z,t->y);
+ assert(t->x==1485&&t->frames-birdapproach0>=44&&t->frames-birdapproach0<=46);
+ TICKS(2);
+ printf("bird approach x%d z%d y%d seen%u keys%u lower%x falls%u\n",t->x,t->z,t->y,t->daybirdseen,t->daykeys,t->daybirdlower,t->dayfalls);
  assert(t->daybirdseen&&t->daykeys==3&&!t->daybirdlower&&!t->dayfalls);shot("build/day-bird-standing.ppm");printf("PASS C tall nest forms approached with three carried ground-route keys\n");
  for(int n=0;n<3;n++){
   unsigned k=4+n;keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;for(int i=0;i<160&&t->daykeys<k;i++)retro_run();keys=0;TICKS(65);

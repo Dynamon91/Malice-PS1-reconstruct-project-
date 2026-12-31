@@ -1,0 +1,23 @@
+PASS exe: seven state/control samples and ten free camera rays exact; first three animation phases exact; 300/600, zero overflow
+PASS exe: independent uncached renderer gives identical native locked dialogue and approach
+PASS exe: two diagnostics at exact root and phase; free approach image pixel-identical
+PASS exe: actual native no-cat isolation 3648 feline pixels, 2710 visible inside subtitle band, no viewport edge contact
+PASS exe: local source-selected red pixels 307 -> 1259 (reference 4105); under band 0 -> 675 (reference 3282)
+PASS exe: all 24000 panel pixels exactly half in RGB555 or unchanged glyph/prompt pixels; 20759 affected, outside exact
+PASS exe: 12098 existing glyph RGB pixels exact across four sampled conversation pages; no selected feline edges
+PASS exe: all nine free doorway views retain 2289..2905 selected actor pixels, old camera rays exact; >=74823 other pixels exact per frame despite changed idle phase
+PASS exe: both lateral entries (±209) follow their root, preserve input lock and 300/600, no selected feline bottom edge
+PASS exe: 32 actual idle samples at 8-update spacing, same root, max selected feline y229, no lower edge
+PASS exe: all 76 earlier cat/forest captures exact
+PASS cue: seven state/control samples and ten free camera rays exact; first three animation phases exact; 300/600, zero overflow
+PASS cue: independent uncached renderer gives identical native locked dialogue and approach
+PASS cue: two diagnostics at exact root and phase; free approach image pixel-identical
+PASS cue: actual native no-cat isolation 3648 feline pixels, 2710 visible inside subtitle band, no viewport edge contact
+PASS cue: local source-selected red pixels 307 -> 1259 (reference 4105); under band 0 -> 675 (reference 3282)
+PASS cue: all 24000 panel pixels exactly half in RGB555 or unchanged glyph/prompt pixels; 20759 affected, outside exact
+PASS cue: 12098 existing glyph RGB pixels exact across four sampled conversation pages; no selected feline edges
+PASS cue: all nine free doorway views retain 2289..2905 selected actor pixels, old camera rays exact; >=74823 other pixels exact per frame despite changed idle phase
+PASS cue: both lateral entries (±209) follow their root, preserve input lock and 300/600, no selected feline bottom edge
+PASS cue: 32 actual idle samples at 8-update spacing, same root, max selected feline y229, no lower edge
+PASS cue: all 76 earlier cat/forest captures exact
+PASS all current path, gesture and lateral views EXE/CUE identical

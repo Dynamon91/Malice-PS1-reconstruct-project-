@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.66
+# Malice PS1 — native reconstruction study v0.67
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/2 witch actor and gestures
+## Milestone: C 6/1/2 main conversation framing and translucent panel
+
+Separate locked perspective and render-only feline orientation, native half-black blend under unchanged caption glyphs, focal-dependent culling and deterministic cached tile selection. The centered benchmark returns to 300 updates per 600 VBlanks. A brittle later bird-terrace test boundary was diagnosed against v0.66 and corrected without changing the route mechanics or dropping progression assertions. See docs/witch-dialog-c-v067.md.
+
+## Previous work: C 6/1/2 witch actor and gestures
 
 Independent octagonal ring model with tall coiffure, separate bun, local gradients, cyan eyes, nose, narrow coat, articulated sleeves, pale fingers and source-observed pointed hand detail of unknown identity. Matched no-actor diagnostic views isolate the native changes, and twelve live free-play poses validate gesture variation without altered root, collisions or dialogue. See docs/witch-actor-c-v066.md.
 

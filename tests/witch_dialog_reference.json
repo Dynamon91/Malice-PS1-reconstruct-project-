@@ -1,0 +1,9 @@
+{
+  "source": "C330, user-supplied later PS1 footage, resampled 640x480 to 320x240 Lanczos. Foreground local red selection is a deliberately bounded visual marker, not a whole actor segmentation or fidelity percentage.",
+  "source_box": [95, 125, 255, 240],
+  "native_box": [95, 109, 255, 240],
+  "red_pixels": 4105,
+  "red_band_pixels": 3282,
+  "red_bbox": [116, 141, 229, 238],
+  "band": [0, 150, 320, 225]
+}

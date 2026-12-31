@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1599488 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:10:55
-End 00:12:55 (sector 955)
+Loaded CD Image: <local workspace> (1603584 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:57
+End 00:12:57 (sector 957)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
@@ -58,7 +58,7 @@ PASS C cutaway duration 510 emulated VBlanks
 PASS C nest camera, caption, bird silhouette, freeze and return x0 z2500 mask 26, max 557 polys
 PASS C later clearing crystal collected, x176 z3501 mask 66, one nest visit
 witch path x176 z5415 mask 3e6
-PASS C witch 600 VBlanks, updates 300 max polygons 1362 overflow 0
+PASS C witch 600 VBlanks, updates 300 max polygons 1274 overflow 0
 PASS C spore and mushroom cutaway 540 VBlanks, page9 auto return, player frozen
 PASS C eleven observed main dialogue pages, input freeze, return x0 z6108 mask 7e6
 PASS C circle startle and square swipe distinct edge-triggered actions
@@ -94,18 +94,18 @@ PASS C daylight gem and tree collision
 day cap x781 z611 y-68 landings1
 PASS C jump onto red cap from shore
 PASS C ride invitation and input lock on cap
-PASS C daylight 600 VBlanks updates 150 max polygons 1436 overflow 0
+PASS C daylight 600 VBlanks updates 150 max polygons 1437 overflow 0
 PASS C boosted cap jump catches flying creature
 HAZE early tick=108 level=43 cutoff=2620 columns=0 tiles=41
-FLY pose 4 phase=2395 tip=-92 span=532 polys=48 grip=0 wings=3 hash=b85f9dfc
-FLY pose 5 phase=2820 tip=-270 span=260 polys=48 grip=0 wings=3 hash=b85f9dfc
-FLY pose 6 phase=3245 tip=-291 span=62 polys=48 grip=0 wings=3 hash=b85f9dfc
-FLY pose 7 phase=3670 tip=-271 span=212 polys=48 grip=0 wings=3 hash=b85f9dfc
-FLY pose 0 phase=424 tip=141 span=460 polys=48 grip=0 wings=3 hash=b85f9dfc
-FLY pose 1 phase=849 tip=235 span=76 polys=48 grip=0 wings=3 hash=b85f9dfc
-FLY pose 2 phase=1274 tip=217 span=60 polys=48 grip=0 wings=3 hash=b85f9dfc
-FLY pose 3 phase=1699 tip=206 span=142 polys=48 grip=0 wings=3 hash=b85f9dfc
-FLY 74 distinct update samples, eight phase bins, tip -292..235 span 8..568 max polygons 52, exact grip
+FLY pose 4 phase=2506 tip=-156 span=490 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 5 phase=2931 tip=-284 span=180 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 6 phase=3356 tip=-289 span=70 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 7 phase=3781 tip=-252 span=298 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 0 phase=110 tip=-55 span=564 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 1 phase=535 tip=188 span=360 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 2 phase=1385 tip=215 span=38 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 3 phase=1810 tip=191 span=236 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY 74 distinct update samples, eight phase bins, tip -293..236 span 4..570 max polygons 52, exact grip
 HAZE transition 47 updates maximum step 127 of 4096, max polygons 1214
 HAZE flight tick=400 level=4096 cutoff=720 columns=3 tiles=1
 PASS C attached flight toward islands under normal input
@@ -116,7 +116,7 @@ WATER fades 806bd5ee 1cf6ae0a 47739ffd 3b0a9b85 strips=0
 HAZE level=4096 cutoff=720 columns=3 tiles=0 hash=59312910
 ISLAND side=ca37217e support=ffffffff
 FERNS orbit union=1f max=142 far=0
-HAZE orbit 79 shore views, 49 open views, max 3 forms, max polygons 507
+HAZE orbit 79 shore views, 49 open views, max 3 forms, max polygons 505
 PASS C horizon 128 orbit increments, 1 full wraps, 2 page crossings, 54 split-page views; position/gems/collision preserved
 PASS C horizon settles at original yaw 512, offset 8, pages 1 after wrap
-Lightrec RAM usage: IR 308 KiB, CODE 1472 KiB, MIPS 291 KiB, TOTAL 4776 KiB, avg. IPI 5.055839
+Lightrec RAM usage: IR 315 KiB, CODE 1500 KiB, MIPS 296 KiB, TOTAL 4818 KiB, avg. IPI 5.058605
