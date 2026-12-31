@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.83
+# Malice PS1 — native reconstruction study v0.84
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/13 fluted blue pillar material
+## Milestone: C 6/1/13 threshold occlusion correction
+
+Reproduced prior side-route occlusion in v0.82/v0.83, where tall decorative threshold pillars conceal Alice at valid controller roots. Low carved blue ribs outside the traversable ledge reflect C1396–1399 and leave collision/gameplay exact. Independent native threshold/Alice-off proof across 11 views preserves 54,198 of 54,210 reference-visible Alice pixels versus 40,491 before (local visibility only, twelve pixels remain). Full 240 controls per format. See docs/escort-threshold-c-v084.md.
+
+## Previous work: C 6/1/13 fluted blue pillar material
 
 Independent opaque RGB555 flutes and dark double collars, separate native VRAM material preserving other scene textures. Actual 22 paired controller views per format isolate 288,460 changed pixels to the pillars. Local five-view color distance 564→193; independent holdout aggregate 625→514 with one local regression. Reproduced missing incremental dependency corrected. 100/600 VBlank updates retained, 240 controls per format. See docs/escort-pillar-c-v083.md.
 

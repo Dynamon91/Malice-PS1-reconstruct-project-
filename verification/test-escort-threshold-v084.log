@@ -1,0 +1,29 @@
+PASS only the two threshold pillar calls are replaced by low carved ribs; all gameplay, collision, original pillars and assets exact
+PASS only optional controller capture added; 240 test route statements exact
+PASS independent actual threshold-only and Alice-off diagnostic source deltas
+PASS exe escortthreshold-arrival: visible Alice reference pixels 2145 -> 2149 of 2149
+PASS exe escortthreshold-center-close: visible Alice reference pixels 8739 -> 8739 of 8739
+PASS exe escortthreshold-center: visible Alice reference pixels 1763 -> 1763 of 1763
+PASS exe escortthreshold-left-inside-close: visible Alice reference pixels 2823 -> 7884 of 7884
+PASS exe escortthreshold-left-inside: visible Alice reference pixels 565 -> 1537 of 1543
+PASS exe escortthreshold-left-near-close: visible Alice reference pixels 6884 -> 7671 of 7671
+PASS exe escortthreshold-left-near: visible Alice reference pixels 1396 -> 1543 of 1543
+PASS exe escortthreshold-right-inside-close: visible Alice reference pixels 5174 -> 10019 of 10019
+PASS exe escortthreshold-right-inside: visible Alice reference pixels 965 -> 1809 of 1815
+PASS exe escortthreshold-right-near-close: visible Alice reference pixels 8410 -> 9287 of 9287
+PASS exe escortthreshold-right-near: visible Alice reference pixels 1627 -> 1797 of 1797
+PASS exe: 11 matched real-controller views; 54,198 of 54,210 reference-visible Alice pixels preserved vs 40,491 before (12 local pixels remain); threshold-off backgrounds exact; health, landings, escort, wall counters exact; 228640 changed image pixels
+PASS cue escortthreshold-arrival: visible Alice reference pixels 2145 -> 2149 of 2149
+PASS cue escortthreshold-center-close: visible Alice reference pixels 8739 -> 8739 of 8739
+PASS cue escortthreshold-center: visible Alice reference pixels 1763 -> 1763 of 1763
+PASS cue escortthreshold-left-inside-close: visible Alice reference pixels 2823 -> 7884 of 7884
+PASS cue escortthreshold-left-inside: visible Alice reference pixels 565 -> 1537 of 1543
+PASS cue escortthreshold-left-near-close: visible Alice reference pixels 6884 -> 7671 of 7671
+PASS cue escortthreshold-left-near: visible Alice reference pixels 1396 -> 1543 of 1543
+PASS cue escortthreshold-right-inside-close: visible Alice reference pixels 5174 -> 10019 of 10019
+PASS cue escortthreshold-right-inside: visible Alice reference pixels 965 -> 1809 of 1815
+PASS cue escortthreshold-right-near-close: visible Alice reference pixels 8410 -> 9287 of 9287
+PASS cue escortthreshold-right-near: visible Alice reference pixels 1627 -> 1797 of 1797
+PASS cue: 11 matched real-controller views; 54,198 of 54,210 reference-visible Alice pixels preserved vs 40,491 before (12 local pixels remain); threshold-off backgrounds exact; health, landings, escort, wall counters exact; 228640 changed image pixels
+PASS exe: 240 controls and prior budgets retained
+PASS cue: 240 controls and prior budgets retained

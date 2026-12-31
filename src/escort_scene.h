@@ -269,6 +269,29 @@ static void escort_pink(int x,int z,int h,int r){
  Pos n={x,h-r/3,z-r},s={x,h-r/3,z+r},n2={x,h+r*2/3,z-r*3/4},s2={x,h+r*2/3,z+r*3/4},d={x+16,h,z};
  tri(top,n,d,0xf831b4);tri(top,d,s,0xd9138c);tri(n,n2,d,0xf01b9c);tri(d,s2,s,0xcc087c);tri(n2,lo,d,0xb90a79);tri(d,lo,s2,0xe52bac);
 }
+/* C1396-1399: low carved blue border alongside the raised
+ * threshold. Independent geometry, kept outside the traversable
+ * |x|<=260 ledge; no new collision or original topology asserted. */
+static void escort_threshold_rib(int side){
+ static const short zz[5]={4345,4380,4440,4500,4535};
+ static const short inner[5]={295,285,285,285,295};
+ static const short outer[5]={330,345,350,345,330};
+ static const short top[5]={-225,-251,-259,-251,-225};
+ Pos r[5][4];
+ for(int j=0;j<5;j++){
+  r[j][0]=(Pos){side*inner[j],-75,zz[j]};
+  r[j][1]=(Pos){side*(inner[j]+8),top[j],zz[j]};
+  r[j][2]=(Pos){side*(outer[j]-8),top[j]+5,zz[j]};
+  r[j][3]=(Pos){side*outer[j],-75,zz[j]};
+ }
+ for(int j=0;j<4;j++){
+  texture_shade=91;escort_quad(r[j][0],r[j+1][0],r[j][1],r[j+1][1],2);
+  texture_shade=132;escort_quad(r[j][1],r[j+1][1],r[j][2],r[j+1][2],2);
+  texture_shade=76;escort_quad(r[j][2],r[j+1][2],r[j][3],r[j+1][3],2);
+ }
+ texture_shade=88;escort_quad(r[0][0],r[0][1],r[0][3],r[0][2],2);escort_quad(r[4][0],r[4][1],r[4][3],r[4][2],2);
+ texture_shade=128;
+}
 static void escort_late_world(void){
  escort_floor(-560,560,2440,3290,-185,3,1);escort_floor(-420,420,3290,3750,-185,0,2);escort_floor(-470,470,3750,4310,-185,3,2);
  escort_floor(-260,260,4310,5050,-215,2,1);
@@ -280,8 +303,8 @@ static void escort_late_world(void){
  // Three bright pink faceted blooms on reddish tapered stems (C1391–1395).
  for(int i=0;i<3;i++){int x=260+(i-1)*63,z=3950+(i&1)*38,h=-390-(i%2)*55;
   box(x,-185,z,7,-185-h-24,7,0xb65a6a);escort_pink(x,z,h,38+(i&1)*7);}
- // Carved blue stone threshold; destination remains future work.
- escort_column(-275,4440,-65,650,95);escort_column(275,4440,-65,650,95);
+ // Low carved blue threshold borders, distinct from opening fluted columns.
+ escort_threshold_rib(-1);escort_threshold_rib(1);
  for(int i=0;i<ESCORT_GEMS;i++)if(!(escort_gold_mask&(1u<<i)))moon_gem_draw(escort_gx[i],i==3?-360:-255,escort_gz[i],24,g_trace.frames*22,0xfff883,0xffd322,0xe6a004);
  if(escort_gold_flash)moon_sparks(escort_gx[escort_gold_last],escort_gold_last==3?-360:-255,escort_gz[escort_gold_last],escort_gold_flash);
  escort_foe_draw();texture_shade=128;
