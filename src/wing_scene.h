@@ -78,13 +78,15 @@ static void wing_step(unsigned keys,unsigned pressed){
  * Independent approximate native light field; no gameplay or source map. */
 static unsigned wing_local_light(int x,int y,int z,int bark){
  int ox=wing_lead_x-(wing_tutorial?180:125),oz=player.z+(wing_tutorial?340:480);
- int dist=abs_i(x-ox)+abs_i(z-oz)/2+abs_i(y+117)/3;
+ int zone=clamp(680-abs_i(player.z-1500),0,680);
+ int dist=abs_i(x-ox)+((bark||zone)?abs_i(z-oz)/2:abs_i(z-oz))+abs_i(y+117)/3;
  int lamp=clamp(620-dist,0,620)*100/620;
- int cyan=clamp(520-abs_i(z-1500)-abs_i(x)/2,0,520)*102/520;
+ int cyan=clamp(780-abs_i(z-(player.z-160))-abs_i(x-player.x)/2,0,780)*zone*145/(780*680);
+ if(bark)cyan/=3;
  int green=clamp(380-abs_i(x),0,380)*12/380;
- int r=(bark?33:17)+lamp/2+cyan/8;
- int g=(bark?49:29)+lamp+cyan+green;
- int b=(bark?19:22)+lamp/4+cyan*5/4;
+ int r=(bark?33:10)+lamp/2+cyan/8;
+ int g=(bark?49:11)+lamp+cyan+green;
+ int b=(bark?19:7)+lamp/4+cyan*5/4;
  return (clamp(r,2,190)<<16)|(clamp(g,2,210)<<8)|clamp(b,2,190);
 }
 /* Retain legacy depth order, UV and projection; interpolate only the

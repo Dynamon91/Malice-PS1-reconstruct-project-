@@ -1,0 +1,20 @@
+MOONLOAD cold state 3 VBlanks next 1 frame 109 root 0 0 0 tick 1
+MOONPHASE clouds tick 172 phase 1 root 0 0 0 hp 5 overflow 0
+MOONPHASE separated tick 427 phase 2 root 0 0 0 hp 5 overflow 0
+MOONPHASE aligned tick 647 phase 3 root 0 0 0 hp 5 overflow 0
+MOONPHASE fade tick 782 phase 4 root 0 0 0 hp 5 overflow 0
+MOONPHASE black tick 952 phase 5 root 0 0 0 hp 5 overflow 0
+MOONPHASE corridor tick 1320 phase 0 root 0 0 0 hp 5 overflow 0
+MOONLOAD reload-1 state 3 VBlanks next 1 frame 1441 root 0 0 0 tick 1
+MOONLOAD reload-2 state 3 VBlanks next 1 frame 1452 root 0 0 0 tick 1
+PASS MOONLOAD three actual area transitions
+MOONLOAD cold state 3 VBlanks next 1 frame 109 root 0 0 0 tick 1
+MOONPHASE clouds tick 172 phase 1 root 0 0 0 hp 5 overflow 0
+MOONPHASE separated tick 427 phase 2 root 0 0 0 hp 5 overflow 0
+MOONPHASE aligned tick 647 phase 3 root 0 0 0 hp 5 overflow 0
+MOONPHASE fade tick 782 phase 4 root 0 0 0 hp 5 overflow 0
+MOONPHASE black tick 952 phase 5 root 0 0 0 hp 5 overflow 0
+MOONPHASE corridor tick 1320 phase 0 root 0 0 0 hp 5 overflow 0
+MOONLOAD reload-1 state 3 VBlanks next 1 frame 1441 root 0 0 0 tick 1
+MOONLOAD reload-2 state 3 VBlanks next 1 frame 1452 root 0 0 0 tick 1
+PASS MOONLOAD three actual area transitions

@@ -567,3 +567,10 @@ The rear humanlike silhouette from C174–205 now has asymmetrical, articulated 
 The early winged route uses native Gouraud shaded textured polygons, dark forest surroundings and localized white/gold orb illumination with a cooler cyan strip during movement. Existing geometry, textures, depth order, UVs and player behavior remain unchanged. Actual original lighting equations are unknown.
 
 67 actual paired views and 2,998,987 changes confined to the local illumination support. Neutral rendering and game state are exact. Three of four selected local palette samples improve, with one cyan sample still pending. Full suite 240 per format. See docs/wing-light-v112.md.
+
+
+## Milestone v0.113: Native bark and forest floor materials
+
+Two independently authored opaque 64 × 64 native texture tiles refine dark teal floor and organic moss bark from C178/205/210. The local light palette is adjusted to preserve the original-style deep green shade and localized cyan illumination. Other atlas words and game state remain exact.
+
+67 actual paired views, 2,609,324 changed pixels confined to the bark/floor support; independent neutral renders exact. All four selected local palette samples improve, aggregate distance 1,059 to 544, not an overall fidelity score. Full suite 240 per format. See docs/wing-material-v113.md.

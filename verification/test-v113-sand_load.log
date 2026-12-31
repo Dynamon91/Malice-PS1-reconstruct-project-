@@ -1,0 +1,8 @@
+SANDLOAD cold state 7 VBlanks next 4 frame 77 root 0 133 0
+SANDLOAD reload-1 state 7 VBlanks next 4 frame 88 root 0 133 0
+SANDLOAD reload-2 state 7 VBlanks next 4 frame 99 root 0 133 0
+PASS SANDLOAD three actual area transitions
+SANDLOAD cold state 7 VBlanks next 4 frame 77 root 0 133 0
+SANDLOAD reload-1 state 7 VBlanks next 4 frame 88 root 0 133 0
+SANDLOAD reload-2 state 7 VBlanks next 4 frame 99 root 0 133 0
+PASS SANDLOAD three actual area transitions

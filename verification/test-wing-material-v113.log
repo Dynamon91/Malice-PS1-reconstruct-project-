@@ -1,0 +1,32 @@
+PASS only floor/bark tile colors and local RGB falloff change; geometry, packet path, rider/tether/HUD and all controls other scene code exact
+PASS independently generated floor/bark tiles exact; lower red-gold appendage/orb tiles and all caption pages unchanged
+PASS exe: 67 fixed-phase actual matched poses, 2609324 changes solely floor/bark material and light support; neutral backgrounds, tether, HUD and all actual gameplay states exact
+PASS exe: idle pace 200/600 VBlanks retained; 186 advance updates zero rejects, peak packet usage 31948->31740
+PASS exe: escortpacket 2816 earlier stress records and captures exact
+PASS exe: escortfirstpacket 256 earlier stress records and captures exact
+PASS exe: sandplant 256 earlier stress records and captures exact
+PASS exe: sandrock 256 earlier stress records and captures exact
+PASS exe: sandlight 256 earlier stress records and captures exact
+PASS exe: firecorridor 512 earlier stress records and captures exact
+PASS exe: fireleaf 256 earlier stress records and captures exact
+PASS exe: fireoverhead 256 earlier stress records and captures exact
+PASS exe: mooncorridor 768 earlier stress records and captures exact
+PASS exe: current human, witch, riddle scene and other side route images unchanged
+PASS cue: 67 fixed-phase actual matched poses, 2609324 changes solely floor/bark material and light support; neutral backgrounds, tether, HUD and all actual gameplay states exact
+PASS cue: idle pace 200/600 VBlanks retained; 186 advance updates zero rejects, peak packet usage 31948->31740
+PASS cue: escortpacket 2816 earlier stress records and captures exact
+PASS cue: escortfirstpacket 256 earlier stress records and captures exact
+PASS cue: sandplant 256 earlier stress records and captures exact
+PASS cue: sandrock 256 earlier stress records and captures exact
+PASS cue: sandlight 256 earlier stress records and captures exact
+PASS cue: firecorridor 512 earlier stress records and captures exact
+PASS cue: fireleaf 256 earlier stress records and captures exact
+PASS cue: fireoverhead 256 earlier stress records and captures exact
+PASS cue: mooncorridor 768 earlier stress records and captures exact
+PASS cue: current human, witch, riddle scene and other side route images unchanged
+PASS local wingmodel-page-2.ppm selected RGB distance 124->78
+PASS local wingmodel-page-2.ppm selected RGB distance 267->235
+PASS local wingmodel-run.ppm selected RGB distance 20->14
+PASS local wingmodel-steer.ppm selected RGB distance 648->217
+PASS selected local RGB aggregate 1059->544, 4/4 improve including cyan foreground, not global fidelity percent
+PASS 424 matching unrelated full-suite frames identical; 22 intentional wing-material visible changes
