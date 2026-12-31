@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.127`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.128`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.127 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.127/malice-calibration.exe) |
-| v0.127 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.127/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.127/malice-calibration.cue) |
+| v0.128 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.128/malice-calibration.exe) |
+| v0.128 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.128/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.128/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.127/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.128/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.127 proof](verification/test-wing-indexed-v127.log) verifies all 16,384 atlas words, 135 native route views per format and actual movement records remain exact. [Regression log](verification/test-v127-regressions.log) preserves the earlier verified milestones through v0.126. [Clean build comparison](verification/verify-v127-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
+**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.128 proof](verification/test-wing-late-green-v128.log) verifies 68 late views, all 67 early views unchanged, 329 actual moving updates in 1,110 VBlanks, zero rejects and rider visibility retained. [Regression log](verification/test-v128-regressions.log) preserves the earlier verified milestones through v0.127. [Clean build comparison](verification/verify-v128-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -37,7 +37,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 
 | Recorded selector | Location | Reconstruction status |
 |---|---|---|
-| 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation; refined rider appendages and head and local illumination, bark and forest floor materials, sculpted trunks and roots, round luminous orb and separate leading form; refined six tutorial pages and late tunnel geometry/material/flame opening/illumination, golden ground motif red heart and warning signs, outdoor flame arches and stumps; lossless atlas memory optimization |
+| 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation; refined rider appendages and head and local illumination, bark and forest floor materials, sculpted trunks and roots, round luminous orb and separate leading form; refined six tutorial pages and late tunnel geometry/material/flame opening/illumination, golden ground motif red heart and warning signs, outdoor flame arches and stumps; lossless atlas memory optimization and late exterior green lighting |
 | 6 / 1 / 2 | Feline woods, witch, nest, lily pond | Partial playable native recreation; refined feline head, body, tail and pond; witch silhouette and hands refined |
 | 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight; revised human Alice, Bat, boots, riddle speaker and hut |
 | 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation; sculpted orange-green plant and early ochre floor/shadows and layered rocks, bark, late floor lighting and flank refined; lossless texture memory optimization |
@@ -47,7 +47,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.127, lossless atlas optimization):** The existing wing-forest RGB555 atlas now uses two exact 8-bit dictionaries, one per 128 × 64 half. The existing aligned texture upload scratch surface is reused, and all 16,384 original texture words are restored exactly to the same VRAM coordinates. The atlas payload falls from 32,768 to 16,980 bytes; linked static RAM savings are 15,504 bytes (_end 0x801f2010→0x801ee380). This is a lossless technical optimization, not a graphics redesign. [Evidence notes](docs/wing-indexed-v127.md).
+**Latest milestone (v0.128, late exterior green lighting):** The later outdoor forest floor now carries a rich localized green illumination pool based on C240–241, with a smooth fade before the tunnel. This changes only the native floor vertex lighting; the existing textures, meshes, actor and gameplay remain unchanged. The precise recorded spatial and timing correspondence remains an estimate. [Evidence notes](docs/wing-late-green-v128.md).
 
 **Next:** continue refining scene architecture, character designs, models and interface against surviving PS1 evidence. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 

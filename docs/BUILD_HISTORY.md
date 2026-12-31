@@ -672,3 +672,10 @@ See [evidence notes](wing-stump-v126.md).
 The existing wing-forest RGB555 atlas now uses two exact 8-bit dictionaries, one per 128 × 64 half. The existing aligned texture upload scratch surface is reused, and all 16,384 original texture words are restored exactly to the same VRAM coordinates. The atlas payload falls from 32,768 to 16,980 bytes; linked static RAM savings are 15,504 bytes (_end 0x801f2010→0x801ee380). This is a lossless technical optimization, not a graphics redesign. The same 67 early and 68 late actual views are byte-identical per format, as are the traced states, 200 idle updates over 600 VBlanks, 186 sampled advances, and 329 moving updates over 1,110 VBlanks. Zero packet rejects; all 240 controls per format, 5,632 earlier stress updates and 39 human/44 witch/409 riddle poses remain exact. The host decoder verifies original RGB555 words, bounds and canaries; the independent generator reproduces the header byte-for-byte. Approximately 71 KiB remains to the end of physical RAM including heap and stack, versus about 56 KiB before.
 
 See [evidence notes](wing-indexed-v127.md).
+
+
+### v0.128 late exterior green lighting
+
+The later outdoor forest floor now carries a rich localized green illumination pool based on C240–241, with a smooth fade before the tunnel. This changes only the native floor vertex lighting; the existing textures, meshes, actor and gameplay remain unchanged. The precise recorded spatial and timing correspondence remains an estimate. 68 native late-route views, 45 changed, 1,164,561 changes confined exclusively to floor support, all 441,345 prior rider-support pixels retained. All 67 early views and states remain byte-identical. The same 329 actual moving updates take 1,110 VBlanks; packet peak 42,328→42,384 bytes, zero rejects. Selected source-local RGB distance C240 191→26 and C241 257→69, not global fidelity. Earlier 5,632 stress updates and 39 human/44 witch/409 riddle poses remain exact per format; 240 controller checks per format.
+
+See [evidence notes](wing-late-green-v128.md).

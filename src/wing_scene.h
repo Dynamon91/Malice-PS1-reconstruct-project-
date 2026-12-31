@@ -92,6 +92,15 @@ static unsigned wing_local_light(int x,int y,int z,int bark){
  int r=(bark?33:10)+lamp/2+cyan/8;
  int g=(bark?49:11)+lamp+cyan+green;
  int b=(bark?19:7)+lamp/4+cyan*5/4;
+ // C239--241: localized rich green floor around the moving orb;
+ // approximate late exterior light only, with a fade before the tunnel.
+ if(!bark&&player.z>3300&&player.z<6600){
+  int phase=clamp(player.z-3300,0,500)*clamp(6600-player.z,0,500)/500;
+  int pool=clamp(900-abs_i(x-ox)/2-abs_i(z-(player.z+100)),0,900);
+  int late=phase*pool/4500;
+  g+=late*2; r+=late/12; b=clamp(b-late/2,2,190);
+ }
+
  return (clamp(r,2,190)<<16)|(clamp(g,2,210)<<8)|clamp(b,2,190);
 }
 /* Retain legacy depth order, UV and projection; interpolate only the
