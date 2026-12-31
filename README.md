@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.117`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.118`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.117 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.117/malice-calibration.exe) |
-| v0.117 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.117/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.117/malice-calibration.cue) |
+| v0.118 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.118/malice-calibration.exe) |
+| v0.118 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.118/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.118/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.117/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.118/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.117 proof](verification/test-wing-dialog-v117.log) verifies 67 fixed-phase views plus 150 actual reveal/acceptance views, exact line extents and unchanged gameplay pace. Earlier human, witch and 5,632 stress updates remain verified per format. [Regression log](verification/test-v117-regressions.log) preserves the earlier verified milestones through v0.116. [Clean build comparison](verification/verify-v117-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
+**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.118 proof](verification/test-wing-tunnel-material-v118.log) verifies 68 late-route views, 329 actual moving updates in 1,133 VBlanks, zero rejects and earlier wing rider/UI exact. Earlier human, witch and 5,632 stress updates remain verified per format. [Regression log](verification/test-v118-regressions.log) preserves the earlier verified milestones through v0.117. [Clean build comparison](verification/verify-v118-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -37,7 +37,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 
 | Recorded selector | Location | Reconstruction status |
 |---|---|---|
-| 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation; refined rider appendages and head and local illumination, bark and forest floor materials, sculpted trunks and roots, round luminous orb and separate leading form; refined six tutorial pages |
+| 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation; refined rider appendages and head and local illumination, bark and forest floor materials, sculpted trunks and roots, round luminous orb and separate leading form; refined six tutorial pages and late tunnel material |
 | 6 / 1 / 2 | Feline woods, witch, nest, lily pond | Partial playable native recreation; refined feline head, body, tail and pond; witch silhouette and hands refined |
 | 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight; revised human Alice, Bat, boots, riddle speaker and hut |
 | 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation; sculpted orange-green plant and early ochre floor/shadows and layered rocks, bark, late floor lighting and flank refined; lossless texture memory optimization |
@@ -47,7 +47,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.117, forest tutorial UI):** All six forest tutorial pages now use independently hand-authored blue-white irregular letterforms, sequential per-row revelation and a dark translucent band. Existing previously transcribed content and 60-VBlank acceptance rule are retained; exact original timing and font data remain unknown. The native reveal completes every line before the existing acceptance gate, with no imported source pixels. [Evidence notes](docs/wing-dialog-v117.md).
+**Latest milestone (v0.118, tunnel material):** The late forest tunnel now uses an independently authored opaque 64 × 64 RGB555 material with rough longitudinal red/amber ridges, deep contrast and a changing warm cast near the fire opening, based on C249–251. The sign and dust textures are exactly retained; tunnel geometry, camera and gameplay remain unchanged. Two initial trial variants were rejected for slower actual native updates. The final cached strip tint restores the exact former pace. [Evidence notes](docs/wing-tunnel-material-v118.md).
 
 **Next:** continue refining scene architecture, character designs, models and interface against surviving PS1 evidence. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 
@@ -67,6 +67,8 @@ The [coverage roadmap](docs/whole-game-roadmap.md) distinguishes recreated featu
 These are reconstruction controls; exact original input bindings are not established.
 
 ## Build from source
+
+Use GNU Make 4.3 or later; [incremental build and BIN/CUE reliability](docs/build-graph-v118.md) is verified.
 
 The current native binary is built using [PSn00bSDK v0.24](https://github.com/Lameguy64/PSn00bSDK/releases/tag/v0.24), with MIPS GCC 12.3, `elf2x` and `mkpsxiso`.
 

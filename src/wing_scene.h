@@ -381,19 +381,34 @@ static void wing_heart_draw(void){
  tri((Pos){-45,y,z},(Pos){45,y,z},(Pos){0,y+54,z},0xe71a12);
  for(int i=0;i<4;i++){int a=i*1024;tri((Pos){0,-5,z},(Pos){mul(48,icos(a)),0,z+mul(48,isin(a))},(Pos){mul(20,icos(a+1024)),-13,z+mul(20,isin(a+1024))},0x7ab73b);}
 }
+/* C249--251: deep red longitudinal ridges and changing orange/gold
+ * cast near the fire opening. The phase and original lighting are
+ * estimates; preserve all existing tunnel geometry and gameplay. */
 static void wing_tunnel_draw(void){
  if(player.z<6100||player.z>7850)return;
- uint16_t old=tpage;tpage=wing_late_page;texture_tint=0xb7744b;
- for(int z=6750;z<7450;z+=140){
+ uint16_t old=tpage;tpage=wing_late_page;
+ // Cache three local tints per longitudinal strip. The baked texture
+ // carries most of the fine shading; no per-facet light calculation.
+ int warm=clamp(player.z-7080,0,320),warm_add=(warm*95)/320;
+ static const unsigned char glowR[]={68,91,110,94,77},glowG[]={29,49,66,54,38},glowB[]={31,38,47,39,33};
+ for(int z=6750,strip=0;z<7450;z+=140,strip++){
+  int near=clamp(380-abs_i(player.z-z-70),0,380);
+  int rr=glowR[strip]+((near*94)>>9);
+  int gg=clamp(glowG[strip]+warm_add,1,160),bb=glowB[strip];
+  unsigned low=(rr<<16)|(gg<<8)|bb;
+  unsigned top=(rr<<16)|(clamp(gg+28,1,185)<<8)|bb;
+  unsigned right=(((rr*3)>>2)<<16)|(((gg*3)>>2)<<8)|bb;
   for(int i=0;i<12;i++){
    // Open cylindrical trunk-like interior, radial red-brown ridges and dark center.
    int a=i*4096/12,b=(i+1)*4096/12,r=450+mul(18,isin(i*900));
    Pos p={mul(r,icos(a)),-360+mul(r,isin(a)),z},q={mul(r,icos(b)),-360+mul(r,isin(b)),z};
    Pos u={p.x,p.y,z+140},v={q.x,q.y,z+140};
    if((p.y>4&&q.y>4)||(!coarse_visible((p.x+q.x)/2,z+70,260)))continue;
+   texture_tint=(i>=6)?top:(i<3?right:low);
    f_texquad(p,q,u,v,0,0,63,63);
   }
   {ground_pass=1;
+   texture_tint=low;
    f_texquad((Pos){-440,-1,z},(Pos){440,-1,z},(Pos){-440,-1,z+140},(Pos){440,-1,z+140},0,0,63,63);
    ground_pass=0;}
  }

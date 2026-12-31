@@ -1,0 +1,7 @@
+PASS clean rebuilt EXE byte-identical
+PASS clean rebuilt CUE byte-identical
+PASS 818 matching disc sectors outside timestamp fields and dependent EDC/ECC; changed metadata sectors: [16, 22]
+PASS clean rebuilt EXE byte-identical
+PASS clean rebuilt CUE byte-identical
+PASS 818 matching disc sectors outside timestamp fields and dependent EDC/ECC; changed metadata sectors: [16, 22]
+BUILD_GRAPH_PASS

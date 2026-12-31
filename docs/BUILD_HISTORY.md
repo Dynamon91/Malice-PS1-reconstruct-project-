@@ -602,3 +602,10 @@ The distinct dark leading form now uses independently authored elongated brown s
 All six forest tutorial pages now use independently hand-authored blue-white irregular letterforms, sequential per-row revelation and a dark translucent band. Existing previously transcribed content and 60-VBlank acceptance rule are retained; exact original timing and font data remain unknown. The native reveal completes every line before the existing acceptance gate, with no imported source pixels.
 
 67 actual fixed-phase matched views, 388,567 changes confined to the caption band across 37 changed views; neutral scenes and non-tutorial views exact. A separate 150-view native reveal route verifies ordered starts/completions, exact line extents, 1,439,174 caption-band-only changes, and unchanged stationary acceptance/first gameplay state. All 186 sampled moving updates remain free of GPU rejects and the 200/600 idle pace is preserved. Full suite 240 per format. See docs/wing-dialog-v117.md.
+
+
+## Milestone v0.118: late tunnel material
+
+The late forest tunnel now uses an independently authored opaque 64 × 64 RGB555 material with rough longitudinal red/amber ridges, deep contrast and a changing warm cast near the fire opening, based on C249–251. The sign and dust textures are exactly retained; tunnel geometry, camera and gameplay remain unchanged. Two initial trial variants were rejected for slower actual native updates. The final cached strip tint restores the exact former pace.
+
+68 fixed-phase late-route views, 29 visibly altered, 570,419 changed pixels constrained to tunnel surface support. Surface-off neutral renders and all actual gameplay states exact. The standalone controller route preserves 329 updates in exactly 1,133 VBlanks, peak packet usage 42,152 bytes with zero rejects and the terminal Continue menu. All 67 preceding wing rider/UI captures remain exact. Full suite 240 per format. See docs/wing-tunnel-material-v118.md.

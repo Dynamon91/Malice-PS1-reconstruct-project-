@@ -1,0 +1,28 @@
+PASS only tunnel tint and left 64x64 atlas tile change; all sign/dust words, geometry, UV, camera, mechanics and other draw code exact
+PASS exe: all 67 earlier wing rider/UI views and pace exactly retained
+PASS exe: 68 late actual views, 29 intentionally changed, 570419 changes solely tunnel surfaces; neutral scenes and all actual gameplay states exact
+PASS exe: 329 actual moving updates, exactly 1133 VBlanks and peak 42152, zero rejects; terminal Continue intact
+PASS exe: escortpacket 2816 earlier stress records and captures exact
+PASS exe: escortfirstpacket 256 earlier stress records and captures exact
+PASS exe: sandplant 256 earlier stress records and captures exact
+PASS exe: sandrock 256 earlier stress records and captures exact
+PASS exe: sandlight 256 earlier stress records and captures exact
+PASS exe: firecorridor 512 earlier stress records and captures exact
+PASS exe: fireleaf 256 earlier stress records and captures exact
+PASS exe: fireoverhead 256 earlier stress records and captures exact
+PASS exe: mooncorridor 768 earlier stress records and captures exact
+PASS exe: current human, witch, riddle scene and other side route images unchanged
+PASS cue: all 67 earlier wing rider/UI views and pace exactly retained
+PASS cue: 68 late actual views, 29 intentionally changed, 570419 changes solely tunnel surfaces; neutral scenes and all actual gameplay states exact
+PASS cue: 329 actual moving updates, exactly 1133 VBlanks and peak 42152, zero rejects; terminal Continue intact
+PASS cue: escortpacket 2816 earlier stress records and captures exact
+PASS cue: escortfirstpacket 256 earlier stress records and captures exact
+PASS cue: sandplant 256 earlier stress records and captures exact
+PASS cue: sandrock 256 earlier stress records and captures exact
+PASS cue: sandlight 256 earlier stress records and captures exact
+PASS cue: firecorridor 512 earlier stress records and captures exact
+PASS cue: fireleaf 256 earlier stress records and captures exact
+PASS cue: fireoverhead 256 earlier stress records and captures exact
+PASS cue: mooncorridor 768 earlier stress records and captures exact
+PASS cue: current human, witch, riddle scene and other side route images unchanged
+PASS 443 matching unrelated full-suite frames identical; 3 intentional tunnel-visible changes

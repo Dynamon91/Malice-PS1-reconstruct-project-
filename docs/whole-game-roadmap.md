@@ -166,3 +166,8 @@ The distinct dark leading form now uses independently authored elongated brown s
 ### v0.117 forest tutorial UI
 
 All six forest tutorial pages now use independently hand-authored blue-white irregular letterforms, sequential per-row revelation and a dark translucent band. Existing previously transcribed content and 60-VBlank acceptance rule are retained; exact original timing and font data remain unknown. The native reveal completes every line before the existing acceptance gate, with no imported source pixels. 150 native reveal frames plus 67 direct fixed-phase views. Other models, environments and unknown details remain.
+
+
+### v0.118 late tunnel material
+
+The late forest tunnel now uses an independently authored opaque 64 × 64 RGB555 material with rough longitudinal red/amber ridges, deep contrast and a changing warm cast near the fire opening, based on C249–251. The sign and dust textures are exactly retained; tunnel geometry, camera and gameplay remain unchanged. Two initial trial variants were rejected for slower actual native updates. The final cached strip tint restores the exact former pace. 68 native late-route views; roof structure and affine floor geometry need further refinement. Other original details remain unknown.
