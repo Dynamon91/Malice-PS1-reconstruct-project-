@@ -39,7 +39,7 @@ static void poll(void){}
 static int16_t input(unsigned port,unsigned device,unsigned index,unsigned id){if(port||device!=RETRO_DEVICE_JOYPAD||index)return 0;if(id==RETRO_DEVICE_ID_JOYPAD_MASK)return keys;return !!(keys&(1u<<id));}
 static void shot(const char*path){FILE*f=fopen(path,"wb");assert(f&&W&&H);fprintf(f,"P6\n%u %u\n255\n",W,H);fwrite(rgb,1,W*H*3,f);fclose(f);}
 #define LOAD(name,ret,args) ret (*name)args=dlsym(h,#name);assert(name)
-typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower,dayexitseen,dayexitentered,dayexitland,dayhp,daydamage,dayinvuln,dayfoehp,dayfoehits,dayfoestate,dayfoephase,moonphase,moontick,moonzone,moonreached,moonwalls,moonlands,moonorbstate,moonorbhits,moonflash,moongold,moongoldflash,moonside,moonplatformmask,moonplatformlands,moonvoidreturns,moonlater,moonfinal,moongemmask,moongemflash,moonpurple,moonpurplejumps,moonsweep,moonend,moonendtick,wingpage,wingpages,wingrun,winghits,wingdown,wingcrouch,wingjumps,wingrecoveries,wingfinish,wingmask,winglate,winggems,winggemflash,wingheart,wingtunnel,wingtunnelexit,wingendtick,sandmask,sandflash,sandramp,sandrocks,sandplant,sandwalls,sandlands,sandlate,sandlamp,sandpale,sandshelf,sandlatelands,sandfeet,firemask,fireflash,firering,fireroom,fireshelf,firelands,firewalls,firedamage,firelate,firelatedamage,firepuff,firezeromoves,firezerojumps,fireleaf,firelateshelf,firelatering,firerecover,firereturnring,fireportal,fireportaltick,firereturns,firereturnhit,firebranch,escortroot,escortpillar,escorttiers,escortlands,escortwalls,escortdialog,escortseen,escortactive,escortmoves,escortnpcx,escortnpcz,escortlate,escortvoids,escortgold,escortgoldflash,escortfoestage,escortfoecontacts,escortfoehits,escortfoeflash,escortfoex,escortfoez,escortflowers,escortstone,escortinner,escortgreen,escortstem,escortlower,escortupper,escortnewlands,escortleafseen,escortlastlower,escortlastupper,escortlaststem,escortreturn,escortreturntick;int camx,camy,camz,camangle,camblocked,modelhair,modelblink;uint32_t dayclip,daylandclip,dayclipemit,dayscreenclip,dayhorizon,dayhorizonpackets,waterfadehash[4],waterfadestrips,islandsidehash,islandsupport;} Trace;
+typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower,dayexitseen,dayexitentered,dayexitland,dayhp,daydamage,dayinvuln,dayfoehp,dayfoehits,dayfoestate,dayfoephase,moonphase,moontick,moonzone,moonreached,moonwalls,moonlands,moonorbstate,moonorbhits,moonflash,moongold,moongoldflash,moonside,moonplatformmask,moonplatformlands,moonvoidreturns,moonlater,moonfinal,moongemmask,moongemflash,moonpurple,moonpurplejumps,moonsweep,moonend,moonendtick,wingpage,wingpages,wingrun,winghits,wingdown,wingcrouch,wingjumps,wingrecoveries,wingfinish,wingmask,winglate,winggems,winggemflash,wingheart,wingtunnel,wingtunnelexit,wingendtick,sandmask,sandflash,sandramp,sandrocks,sandplant,sandwalls,sandlands,sandlate,sandlamp,sandpale,sandshelf,sandlatelands,sandfeet,firemask,fireflash,firering,fireroom,fireshelf,firelands,firewalls,firedamage,firelate,firelatedamage,firepuff,firezeromoves,firezerojumps,fireleaf,firelateshelf,firelatering,firerecover,firereturnring,fireportal,fireportaltick,firereturns,firereturnhit,firebranch,escortroot,escortpillar,escorttiers,escortlands,escortwalls,escortdialog,escortseen,escortactive,escortmoves,escortnpcx,escortnpcz,escortlate,escortvoids,escortgold,escortgoldflash,escortfoestage,escortfoecontacts,escortfoehits,escortfoeflash,escortfoex,escortfoez,escortflowers,escortstone,escortinner,escortgreen,escortstem,escortlower,escortupper,escortnewlands,escortleafseen,escortlastlower,escortlastupper,escortlaststem,escortreturn,escortreturntick;int camx,camy,camz,camangle,camblocked,modelhair,modelblink;uint32_t dayclip,daylandclip,dayclipemit,dayscreenclip,dayhorizon,dayhorizonpackets,waterfadehash[4],waterfadestrips,islandsidehash,islandsupport,hazelevel,hazecutoff,hazecolumns,hazetiles,columnhash;} Trace;
 static int angdiff(int a,int b){return abs(((a-b+2048)&4095)-2048);}
 static double camera_clearance2(const Trace*t,int nominal){
  double x=t->x+490.0,z=t->z-570.0,dx=t->camx-t->x,dz=t->camz-t->z;
@@ -398,26 +398,37 @@ int main(int argc,char**argv){
  // The cap's first contact reveals the documented ride invitation.
  assert(t->daypage==4&&t->dayinvited&&!t->dayriding);
  int px=t->x,pz=t->z;keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(10);keys=0;TICKS(40);assert(t->x==px&&t->z==pz&&t->daypage==4);shot("build/day-ride-invite.ppm");
- keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(!t->daypage&&t->y==-68&&t->dayinvited);printf("PASS C ride invitation and input lock on cap\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(!t->daypage&&t->y==-68&&t->dayinvited);assert(t->hazelevel==0&&t->hazecutoff==2640&&t->hazecolumns==0&&t->hazetiles>0);printf("PASS C ride invitation and input lock on cap\n");
  f0=t->frames;maxpoly=t->polys;for(int i=0;i<600;i++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}assert(t->frames>=f0+100&&t->overflow==0);printf("PASS C daylight 600 VBlanks updates %u max polygons %u overflow %u\n",t->frames-f0,maxpoly,t->overflow);
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(5);assert(t->dayriding==1&&t->dayboosts==1&&t->y<-148);shot("build/day-ride-catch.ppm");printf("PASS C boosted cap jump catches flying creature\n");
- keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;for(int i=0;i<220&&t->dayridetick<100;i++)retro_run();keys=0;TICKS(2);assert(t->dayriding==1&&t->x>=960&&t->z>=800);shot("build/day-ride-flight.ppm");
- for(int i=0;i<420&&t->dayridetick<400;i++)retro_run();assert(t->dayriding==1&&t->y<-420);shot("build/day-ride-islands.ppm");printf("PASS C attached flight toward islands under normal input\n");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;for(int i=0;i<220&&t->dayridetick<100;i++)retro_run();keys=0;TICKS(2);assert(t->dayriding==1&&t->x>=960&&t->z>=800);shot("build/day-ride-flight.ppm");printf("HAZE early tick=%u level=%u cutoff=%u columns=%u tiles=%u\n",t->dayridetick,t->hazelevel,t->hazecutoff,t->hazecolumns,t->hazetiles);
+ unsigned hzprev=t->hazelevel,cutprev=t->hazecutoff,hzchanges=0,hzstep=0,flightmax=t->polys;
+ for(int i=0;i<420&&t->dayridetick<400;i++){retro_run();
+  assert(t->hazelevel>=hzprev&&t->hazecutoff<=cutprev&&t->hazelevel<=4096&&!t->overflow);
+  unsigned step=t->hazelevel-hzprev;if(step){hzchanges++;if(step>hzstep)hzstep=step;}
+  hzprev=t->hazelevel;cutprev=t->hazecutoff;if(t->polys>flightmax)flightmax=t->polys;
+ }
+ assert(t->dayriding==1&&t->y<-420&&t->hazelevel==4096&&t->hazecutoff==720&&hzchanges>20&&hzstep<300);
+ printf("HAZE transition %u updates maximum step %u of 4096, max polygons %u\n",hzchanges,hzstep,flightmax);shot("build/day-ride-islands.ppm");printf("HAZE flight tick=%u level=%u cutoff=%u columns=%u tiles=%u\n",t->dayridetick,t->hazelevel,t->hazecutoff,t->hazecolumns,t->hazetiles);printf("PASS C attached flight toward islands under normal input\n");
  for(int i=0;i<200&&t->dayridetick<545;i++)retro_run();assert(t->dayriding==2&&t->x==1840&&t->z==1600);shot("build/day-ride-release.ppm");printf("PASS C release above first island\n");
  for(int i=0;i<180&&!t->dayrides;i++)retro_run();TICKS(3);assert(!t->dayriding&&t->dayrides==1&&t->dayislandlands==1&&t->x==1840&&t->z==1600&&t->y==-230&&(t->daygems&8)&&t->dayridetick==600);shot("build/day-island-land.ppm");printf("PASS C first island touchdown and fourth crystal\n");
  if(argc>4&&!strcmp(argv[4],"horizon")){
   int px=t->x,py=t->y,pz=t->z,oldyaw=t->yaw,baseyaw=t->yaw,j=0,wraps=0,pagecross=0,twopackets=0;
-  unsigned oldoffset=t->dayhorizon,gems=t->daygems,collisions=t->collisions;
+  unsigned oldoffset=t->dayhorizon,gems=t->daygems,collisions=t->collisions,shoreviews=0,openviews=0,colmax=0,orbitmax=t->polys;
   assert(oldoffset==(((baseyaw>>3)+512-56)&511));
   shot("build/day-horizon-orbit-000.ppm");printf("WATER fades %08x %08x %08x %08x strips=%u\n",t->waterfadehash[0],t->waterfadehash[1],t->waterfadehash[2],t->waterfadehash[3],t->waterfadestrips);
-  assert(t->waterfadestrips>0);printf("ISLAND side=%08x support=%08x\n",t->islandsidehash,t->islandsupport);assert(t->islandsidehash&&t->islandsupport==0xffffffffu);
+  assert(t->hazelevel==4096&&t->hazecutoff==720&&t->columnhash&&t->hazecolumns>0);printf("HAZE level=%u cutoff=%u columns=%u tiles=%u hash=%08x\n",t->hazelevel,t->hazecutoff,t->hazecolumns,t->hazetiles,t->columnhash);printf("ISLAND side=%08x support=%08x\n",t->islandsidehash,t->islandsupport);assert(t->islandsidehash&&t->islandsupport==0xffffffffu);
   keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;
   for(int budget=0;j<128&&budget<144;budget++){
    TICKS(1);int delta=(t->yaw-oldyaw)&4095;oldyaw=t->yaw;
    assert((delta==0||delta==32)&&t->camangle==t->yaw&&t->x==px&&t->y==py&&t->z==pz&&t->daygems==gems&&t->collisions==collisions&&!t->overflow);
    unsigned offset=((t->yaw>>3)+512-56)&511,packets=(offset%256+112>256)?2:1;
    assert(t->dayhorizon==offset&&t->dayhorizonpackets==packets);
+   assert(t->hazelevel==4096&&t->hazecutoff==720&&t->columnhash==0x59312910u&&t->islandsupport==0xffffffffu);
    if(!delta)continue;
+   if(t->hazetiles)shoreviews++;else openviews++;
+   if(t->hazecolumns>colmax)colmax=t->hazecolumns;
+   if(t->polys>orbitmax)orbitmax=t->polys;
    if(offset<oldoffset)wraps++;
    if((offset>>8)!=(oldoffset>>8))pagecross++;
    if(packets==2)twopackets++;
@@ -425,6 +436,8 @@ int main(int argc,char**argv){
    if(j%16==0){char file[64];snprintf(file,sizeof file,"build/day-horizon-orbit-%03d.ppm",j);shot(file);}
   }
   assert(j==128&&t->yaw==baseyaw&&t->dayhorizon==(((baseyaw>>3)+512-56)&511)&&wraps==1&&pagecross==2&&twopackets>0);
+  assert(shoreviews>0&&openviews>0&&colmax==3);
+  printf("HAZE orbit %u shore views, %u open views, max %u forms, max polygons %u\n",shoreviews,openviews,colmax,orbitmax);
   printf("PASS C horizon 128 orbit increments, %d full wraps, %d page crossings, %d split-page views; position/gems/collision preserved\n",wraps,pagecross,twopackets);
   keys=0;TICKS(4);
   // Release may leave one normal pad-latch increment. A brief opposite

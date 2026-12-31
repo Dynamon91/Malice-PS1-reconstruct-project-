@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.55
+# Malice PS1 — native reconstruction study v0.56
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/5 four local floating islands
+## Milestone: C 6/1/5 flight haze and isolated cyan forms
+
+A local fixed-point flight/landing field continuously restricts the old water grid toward the shoreline, translating the skyline up and interpolating the view pitch/height. Three six-ring decorative cellular forms with independent RGB555 lower fades restore the blue space and cyan features observed in C616–628. 47 monotone updates, 79 shore-facing and 49 open orbit views verify the transition; the old shoreline/gameplay remain. See docs/day-flight-haze-c-v056.md.
+
+## Previous work: C 6/1/5 four local floating islands
 
 Four irregular eight-point caps now have distinct shoulder and truncated base profiles, radial grass light, and a 64×64 runtime-generated shaded grass/earth material. All 32 native fixed-point top edges enclose the unchanged conservative circular support. Distant LOD and backface rejection retain 150 updates per 600 VBlanks. The local C625 underside and rim palette improve; 399,601 masked unaffected pixels remain exact across ten orbit views per format. See docs/day-islands-c-v055.md.
 

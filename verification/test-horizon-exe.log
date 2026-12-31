@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1554432 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:10:33
-End 00:12:33 (sector 933)
+Loaded CD Image: <local workspace> (1558528 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:35
+End 00:12:35 (sector 935)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
@@ -96,11 +96,16 @@ PASS C jump onto red cap from shore
 PASS C ride invitation and input lock on cap
 PASS C daylight 600 VBlanks updates 150 max polygons 1439 overflow 0
 PASS C boosted cap jump catches flying creature
+HAZE early tick=108 level=43 cutoff=2620 columns=0 tiles=41
+HAZE transition 47 updates maximum step 127 of 4096, max polygons 1206
+HAZE flight tick=400 level=4096 cutoff=720 columns=3 tiles=1
 PASS C attached flight toward islands under normal input
 PASS C release above first island
 PASS C first island touchdown and fourth crystal
-WATER fades 806bd5ee 1cf6ae0a 47739ffd 3b0a9b85 strips=8
+WATER fades 806bd5ee 1cf6ae0a 47739ffd 3b0a9b85 strips=1
+HAZE level=4096 cutoff=720 columns=3 tiles=0 hash=59312910
 ISLAND side=ca37217e support=ffffffff
+HAZE orbit 79 shore views, 49 open views, max 3 forms, max polygons 522
 PASS C horizon 128 orbit increments, 1 full wraps, 2 page crossings, 54 split-page views; position/gems/collision preserved
 PASS C horizon settles at original yaw 512, offset 8, pages 1 after wrap
-Lightrec RAM usage: IR 270 KiB, CODE 1264 KiB, MIPS 248 KiB, TOTAL 4488 KiB, avg. IPI 5.097739
+Lightrec RAM usage: IR 272 KiB, CODE 1290 KiB, MIPS 253 KiB, TOTAL 4521 KiB, avg. IPI 5.093446

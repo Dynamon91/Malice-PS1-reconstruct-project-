@@ -1,0 +1,223 @@
+{
+  "shore": {
+    "day-initial.ppm": {
+      "rgb_sha256": "0f8fb5343b475663060d7ea1722df539bf51bcbb6b869d1138654cb9f7bad3d5"
+    },
+    "day-gem.ppm": {
+      "rgb_sha256": "ef9b2d4730cf0c5367dd2c49d14dd8a829c16b81136ef72518dff81870401bc4"
+    },
+    "day-red-cap.ppm": {
+      "rgb_sha256": "916b1778921cac453fca5e778e9c93afddcd5f2612eb6987c952a660a6db6e15"
+    },
+    "day-ride-invite.ppm": {
+      "rgb_sha256": "eaad4e0bf28f9022bc17cda77b289c11111b3d4f781a9f141cb1e8ab3324236e"
+    },
+    "day-ride-catch.ppm": {
+      "rgb_sha256": "9d8af3fe596baaa71945c12c3a56ccfdd659fc630edecd28abf7548313448929"
+    }
+  },
+  "haze": {
+    "day-ride-islands.ppm": {
+      "source_seconds": 620,
+      "source_rgb_sha256": "0cfa2a34eaed0d5f8573fea91991f7acbb51ed5ee740b0b0d636f8fd519db1ae",
+      "source": {
+        "area": 230784,
+        "fog": 183743,
+        "cyan": 1480,
+        "fog_rgb": [
+          0,
+          87,
+          201
+        ],
+        "cyan_rgb": [
+          8,
+          169,
+          207
+        ],
+        "large_cyan": [
+          1251,
+          113
+        ]
+      },
+      "old_sha256": "ee4b9e96704dbed7eadcf3099b408377fc2fd5fa41efdf679f5ec53be9d28973",
+      "old": {
+        "area": 57792,
+        "fog": 20350,
+        "cyan": 10615,
+        "fog_rgb": [
+          0,
+          72,
+          189
+        ],
+        "cyan_rgb": [
+          0,
+          170,
+          238
+        ],
+        "large_cyan": [
+          9177,
+          257,
+          187,
+          126,
+          101
+        ]
+      },
+      "new_sha256": "524f5b6cf640543283469bbfb50eb7d7b4ab68313533dcd553aeaba0c2bfcd9a",
+      "new": {
+        "area": 57792,
+        "fog": 44544,
+        "cyan": 1953,
+        "fog_rgb": [
+          0,
+          89,
+          197
+        ],
+        "cyan_rgb": [
+          0,
+          178,
+          230
+        ],
+        "large_cyan": [
+          1025,
+          332,
+          285,
+          150
+        ]
+      }
+    },
+    "day-island-land.ppm": {
+      "source_seconds": 625,
+      "source_rgb_sha256": "ed2294c74d194db9f28fd311812efe097ad71786be77293db472a090fe82f69a",
+      "source": {
+        "area": 230784,
+        "fog": 119386,
+        "cyan": 14417,
+        "fog_rgb": [
+          0,
+          86,
+          200
+        ],
+        "cyan_rgb": [
+          9,
+          198,
+          236
+        ],
+        "large_cyan": [
+          13450,
+          849,
+          102
+        ]
+      },
+      "old_sha256": "6d52ab061012832bfdd174e6932482140bc3b9cbf77d57557733de61aa2fa13b",
+      "old": {
+        "area": 57792,
+        "fog": 8467,
+        "cyan": 15048,
+        "fog_rgb": [
+          0,
+          72,
+          189
+        ],
+        "cyan_rgb": [
+          0,
+          178,
+          238
+        ],
+        "large_cyan": [
+          8586,
+          5751,
+          241,
+          126
+        ]
+      },
+      "new_sha256": "2509d4905ebc0abf230a029b8949b53a86facd5f9db6022404f60ba9e1cf0078",
+      "new": {
+        "area": 57792,
+        "fog": 32039,
+        "cyan": 4630,
+        "fog_rgb": [
+          0,
+          89,
+          197
+        ],
+        "cyan_rgb": [
+          0,
+          194,
+          230
+        ],
+        "large_cyan": [
+          2641,
+          1359,
+          569
+        ]
+      }
+    },
+    "day-horizon-orbit-048.ppm": {
+      "source_seconds": 625,
+      "source_rgb_sha256": "ed2294c74d194db9f28fd311812efe097ad71786be77293db472a090fe82f69a",
+      "source": {
+        "area": 230784,
+        "fog": 119386,
+        "cyan": 14417,
+        "fog_rgb": [
+          0,
+          86,
+          200
+        ],
+        "cyan_rgb": [
+          9,
+          198,
+          236
+        ],
+        "large_cyan": [
+          13450,
+          849,
+          102
+        ]
+      },
+      "old_sha256": "1416184469552d34d96b958a937cade3e827031f45956a76af2ec3b7a38ebed1",
+      "old": {
+        "area": 57792,
+        "fog": 12123,
+        "cyan": 10387,
+        "fog_rgb": [
+          0,
+          72,
+          189
+        ],
+        "cyan_rgb": [
+          0,
+          178,
+          238
+        ],
+        "large_cyan": [
+          4679,
+          4648,
+          338,
+          124
+        ]
+      },
+      "new_sha256": "416de3b1e64598c3e850e6e261c16354e8d35f4de7206fc45fe8eb521cef6d12",
+      "new": {
+        "area": 57792,
+        "fog": 33304,
+        "cyan": 2525,
+        "fog_rgb": [
+          0,
+          89,
+          197
+        ],
+        "cyan_rgb": [
+          0,
+          194,
+          230
+        ],
+        "large_cyan": [
+          1216,
+          988,
+          102
+        ]
+      }
+    }
+  }
+}

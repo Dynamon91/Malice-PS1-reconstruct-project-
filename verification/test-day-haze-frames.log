@@ -1,0 +1,25 @@
+PASS 64x32 RGB555 cellular texture exact top row, fog-blue bottom row and FNV 59312910
+PASS exe: smooth monotone haze in 47 updates, max increment 127/4096; flight max polygons 1206
+PASS exe: 79 shore-facing views, 49 open views, three visible cyan forms, 522 max polygons
+PASS exe: 152,000 actual lower-shore pixels unchanged in five pre-flight captures
+PASS exe day-ride-islands.ppm fog coverage on normalized ROI: 35.2% -> 77.1% (reference motif 79.6%)
+PASS exe day-ride-islands.ppm cyan coverage on normalized ROI: 18.4% -> 3.4% (reference motif 0.6%)
+PASS exe day-ride-islands.ppm: haze [0, 72, 189] -> [0, 89, 197], target [0, 87, 201]; largest cyan patch 9177 -> 1025
+PASS exe day-island-land.ppm fog coverage on normalized ROI: 14.7% -> 55.4% (reference motif 51.7%)
+PASS exe day-island-land.ppm cyan coverage on normalized ROI: 26.0% -> 8.0% (reference motif 6.2%)
+PASS exe day-island-land.ppm: haze [0, 72, 189] -> [0, 89, 197], target [0, 86, 200]; largest cyan patch 8586 -> 2641
+PASS exe day-horizon-orbit-048.ppm fog coverage on normalized ROI: 21.0% -> 57.6% (reference motif 51.7%)
+PASS exe day-horizon-orbit-048.ppm cyan coverage on normalized ROI: 18.0% -> 4.4% (reference motif 6.2%)
+PASS exe day-horizon-orbit-048.ppm: haze [0, 72, 189] -> [0, 89, 197], target [0, 86, 200]; largest cyan patch 4679 -> 1216
+PASS cue: smooth monotone haze in 47 updates, max increment 127/4096; flight max polygons 1206
+PASS cue: 79 shore-facing views, 49 open views, three visible cyan forms, 522 max polygons
+PASS cue: 152,000 actual lower-shore pixels unchanged in five pre-flight captures
+PASS cue day-ride-islands.ppm fog coverage on normalized ROI: 35.2% -> 77.1% (reference motif 79.6%)
+PASS cue day-ride-islands.ppm cyan coverage on normalized ROI: 18.4% -> 3.4% (reference motif 0.6%)
+PASS cue day-ride-islands.ppm: haze [0, 72, 189] -> [0, 89, 197], target [0, 87, 201]; largest cyan patch 9177 -> 1025
+PASS cue day-island-land.ppm fog coverage on normalized ROI: 14.7% -> 55.4% (reference motif 51.7%)
+PASS cue day-island-land.ppm cyan coverage on normalized ROI: 26.0% -> 8.0% (reference motif 6.2%)
+PASS cue day-island-land.ppm: haze [0, 72, 189] -> [0, 89, 197], target [0, 86, 200]; largest cyan patch 8586 -> 2641
+PASS cue day-horizon-orbit-048.ppm fog coverage on normalized ROI: 21.0% -> 57.6% (reference motif 51.7%)
+PASS cue day-horizon-orbit-048.ppm cyan coverage on normalized ROI: 18.0% -> 4.4% (reference motif 6.2%)
+PASS cue day-horizon-orbit-048.ppm: haze [0, 72, 189] -> [0, 89, 197], target [0, 86, 200]; largest cyan patch 4679 -> 1216

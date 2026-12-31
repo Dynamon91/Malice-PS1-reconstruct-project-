@@ -114,7 +114,8 @@ static void day_reset(void){
  day_slash_timer=day_quake_timer=day_enemy_timer=day_burst=0;day_invited=day_riding=day_ride_tick=day_rides=day_island_lands=day_boosts=0;day_cap_pulse=day_launch=day_flycam=0;day_keys=day_keypickups=day_keyflash=0;day_keymask=day_bone_lands=day_skull_seen=0;day_nest_state=day_nest_tick=day_nest_lands=day_nest_clears=day_hill_seen=0;day_page=1;day_dialog_load();
 }
 #include "day_horizon_texture.h"
-static uint16_t day_water_fade_page[4],day_island_sidepage;
+static uint16_t day_water_fade_page[4],day_island_sidepage,day_column_page;
+static uint32_t day_column_hash;
 static uint32_t day_island_sidehash,day_island_support_mask;
 static void day_island_check_support(void);
 static uint32_t day_water_fade_hash[4];
@@ -173,8 +174,24 @@ static void day_island_side_load(void){
  LoadImage(&r,(const uint32_t*)dialog_pixels);DrawSync(0);
  day_island_sidepage=getTPage(2,0,896,0);day_island_sidehash=h;
 }
+/* C620-626: isolated cyan cellular forms with lower slopes fading to
+ * the saturated blue distance. Independently generated from our atlas. */
+static void day_column_load(void){
+ RECT r={896,128,64,32};DrawSync(0);uint32_t h=2166136261u;
+ for(int y=0;y<32;y++)for(int x=0;x<64;x++){
+  int t=(y*4096+15)/31,f=mul(mul(t,t),3*4096-2*t);
+  unsigned w=day_atlas_tex[(127-y*2)*128+x];
+  int rr=((w&31)*(4096-f)+2048)>>12;
+  int gg=(((w>>5)&31)*(4096-f)+11*f+2048)>>12;
+  int bb=(((w>>10)&31)*(4096-f)+24*f+2048)>>12;
+  unsigned v=rr|(gg<<5)|(bb<<10);dialog_pixels[y*64+x]=v;
+  h=(h^(v&255))*16777619u;h=(h^(v>>8))*16777619u;
+ }
+ LoadImage(&r,(const uint32_t*)dialog_pixels);DrawSync(0);
+ day_column_page=getTPage(2,0,896,0);day_column_hash=h;
+}
 static void day_load(void){
- RECT r={640,256,128,192};DrawSync(0);LoadImage(&r,(const uint32_t*)day_atlas_tex);DrawSync(0);RECT k={768,256,128,64};dialog_upload(&k,(PackedTexture)PACKED_TEXTURE(day_keyhud_tex_rle));day_key_page=getTPage(2,0,768,256);RECT sk={896,256,64,64};LoadImage(&sk,(const uint32_t*)day_skull_stone_tex);DrawSync(0);day_skull_page=getTPage(2,0,896,256);RECT dc={832,320,64,64};LoadImage(&dc,(const uint32_t*)day_cliff_tex);DrawSync(0);day_cliff_page=getTPage(2,0,832,256);RECT cr={768,320,64,64},cp={896,320,64,64};LoadImage(&cr,(const uint32_t*)day_cliff_red_tex);DrawSync(0);LoadImage(&cp,(const uint32_t*)day_cliff_pulse_tex);DrawSync(0);day_cliff_red_page=getTPage(2,0,768,256);day_cliff_pulse_page=getTPage(2,0,896,256);RECT bb={768,384,64,64},bh={832,384,64,64},bn={896,384,64,64};LoadImage(&bb,(const uint32_t*)day_bird_body_tex);DrawSync(0);LoadImage(&bh,(const uint32_t*)day_bird_head_tex);DrawSync(0);LoadImage(&bn,(const uint32_t*)day_bird_nest_tex);DrawSync(0);day_bird_body_page=getTPage(2,0,768,256);day_bird_head_page=getTPage(2,0,832,256);day_bird_nest_page=getTPage(2,0,896,256);RECT em={768,448,64,64};LoadImage(&em,(const uint32_t*)day_exit_metal_tex);DrawSync(0);day_exit_metal_page=getTPage(2,0,768,256);RECT w={896,192,64,64};LoadImage(&w,(const uint32_t*)cat_nest_tex);DrawSync(0);day_alice_load();day_combat_load();day_horizon_load();day_water_fades_load();day_island_side_load();day_island_check_support();day_reset();day_intro_seen=0;day_intro_tick=1;day_page=6;day_dialog_load();day_intro_start=(unsigned)VSync(-1);
+ RECT r={640,256,128,192};DrawSync(0);LoadImage(&r,(const uint32_t*)day_atlas_tex);DrawSync(0);RECT k={768,256,128,64};dialog_upload(&k,(PackedTexture)PACKED_TEXTURE(day_keyhud_tex_rle));day_key_page=getTPage(2,0,768,256);RECT sk={896,256,64,64};LoadImage(&sk,(const uint32_t*)day_skull_stone_tex);DrawSync(0);day_skull_page=getTPage(2,0,896,256);RECT dc={832,320,64,64};LoadImage(&dc,(const uint32_t*)day_cliff_tex);DrawSync(0);day_cliff_page=getTPage(2,0,832,256);RECT cr={768,320,64,64},cp={896,320,64,64};LoadImage(&cr,(const uint32_t*)day_cliff_red_tex);DrawSync(0);LoadImage(&cp,(const uint32_t*)day_cliff_pulse_tex);DrawSync(0);day_cliff_red_page=getTPage(2,0,768,256);day_cliff_pulse_page=getTPage(2,0,896,256);RECT bb={768,384,64,64},bh={832,384,64,64},bn={896,384,64,64};LoadImage(&bb,(const uint32_t*)day_bird_body_tex);DrawSync(0);LoadImage(&bh,(const uint32_t*)day_bird_head_tex);DrawSync(0);LoadImage(&bn,(const uint32_t*)day_bird_nest_tex);DrawSync(0);day_bird_body_page=getTPage(2,0,768,256);day_bird_head_page=getTPage(2,0,832,256);day_bird_nest_page=getTPage(2,0,896,256);RECT em={768,448,64,64};LoadImage(&em,(const uint32_t*)day_exit_metal_tex);DrawSync(0);day_exit_metal_page=getTPage(2,0,768,256);RECT w={896,192,64,64};LoadImage(&w,(const uint32_t*)cat_nest_tex);DrawSync(0);day_alice_load();day_combat_load();day_horizon_load();day_water_fades_load();day_island_side_load();day_column_load();day_island_check_support();day_reset();day_intro_seen=0;day_intro_tick=1;day_page=6;day_dialog_load();day_intro_start=(unsigned)VSync(-1);
 }
 static void day_attack(int quake){
  day_combat_attack(quake);
@@ -470,26 +487,39 @@ static int day_water_light(int x,int z){
  * original cells, UVs and vertex tint are unchanged. Fade strips share
  * the exact inside edges, then blend to the clear blue far background. */
 enum {DAY_WATER_X0=-2160,DAY_WATER_X1=2640,DAY_WATER_Z0=-2200,DAY_WATER_Z1=6440,DAY_WATER_STEP=480,DAY_WATER_FADE=960};
+/* World-position dependent transition only on the documented local
+ * flight/landing route, not a global water replacement. No physics. */
+static int day_haze_level(void){
+ if(day_intro_tick||(!day_riding&&!day_rides))return 0;
+ int x=clamp((player.x-960)*4096/440,0,4096);
+ int z=clamp((player.z-650)*4096/400,0,4096),end=clamp((3100-player.z)*4096/450,0,4096);
+ if(z<x)x=z;if(end<x)x=end;
+ return mul(mul(x,x),3*4096-2*x);
+}
+static unsigned day_haze,day_haze_cutoff,day_haze_columns,day_haze_tiles;
 static unsigned day_water_fade_strips;
-static void day_water_fades(int xl,int xr,int zl,int zr){
+static void day_water_fades(int xl,int xr,int zl,int zr,int haze){
  uint16_t old=tpage;ground_pass=3;
  for(int side=0;side<4;side++){
   int xside=side<2,edge=xside?(side==0?xr:xl):(side==2?zr:zl);
-  int outer=edge+((side==0||side==2)?DAY_WATER_FADE:-DAY_WATER_FADE);
+  int width=DAY_WATER_FADE-mul(448,haze);
+  int outer=edge+((side==0||side==2)?width:-width);
+  int tint=haze?((128-mul(128,haze))<<16)|((128+mul(48,haze))<<8)|(128+mul(12,haze)):128;
   int l=xside?zl:xl,r=xside?zr:xr;
   // A far strip can be offscreen even when the local grid is busy.
   if(abs_i(edge-(xside?player.x:player.z))>3200)continue;
   tpage=day_water_fade_page[side];
   for(int q=l;q<r;q+=DAY_WATER_STEP){
-   int cx=xside?(edge+outer)/2:q+240,cz=xside?q+240:(edge+outer)/2;
+   int qe=q+480;if(haze&&qe>r)qe=r;
+   int cx=xside?(edge+outer)/2:(q+qe)/2,cz=xside?(q+qe)/2:(edge+outer)/2;
    if(!coarse_visible(cx,cz,700))continue;
    unsigned before=g_trace.polys;
    if(xside){
-    day_lit_quad((Pos){edge,150,q},(Pos){outer,150,q},(Pos){edge,150,q+480},(Pos){outer,150,q+480},0,64,63,127,
-     day_water_light(edge,q),128,day_water_light(edge,q+480),128);
+    day_lit_quad((Pos){edge,150,q},(Pos){outer,150,q},(Pos){edge,150,qe},(Pos){outer,150,qe},0,64,63,127,
+     day_water_light(edge,q),tint,day_water_light(edge,qe),tint);
    }else{
-    day_lit_quad((Pos){q,150,edge},(Pos){q+480,150,edge},(Pos){q,150,outer},(Pos){q+480,150,outer},0,64,63,127,
-     day_water_light(q,edge),day_water_light(q+480,edge),128,128);
+    day_lit_quad((Pos){q,150,edge},(Pos){qe,150,edge},(Pos){q,150,outer},(Pos){qe,150,outer},0,64,63,127,
+     day_water_light(q,edge),day_water_light(qe,edge),tint,tint);
    }
    if(g_trace.polys>before)day_water_fade_strips++;
   }
@@ -505,13 +535,18 @@ static void day_terrain(void){
  while(xr>xl&&xr-240>player.x+2600)xr-=480;
  while(zl<zr&&zl+240<player.z-3200)zl+=480;
  while(zr>zl&&zr-240>player.z+3200)zr-=480;
+ int haze=day_haze_level(),cut=DAY_WATER_X1-mul(DAY_WATER_X1-720,haze);
+ day_haze=haze;day_haze_cutoff=cut;day_haze_tiles=0;
+ if(haze&&xr>cut)xr=cut;
  day_water_fade_strips=0;
  for(int z=-2200;z<6400;z+=480)for(int x=-2160;x<2640;x+=480){
-  if(abs_i(x+240-player.x)>2600||abs_i(z+240-player.z)>3200||!coarse_visible(x+240,z+240,480))continue;
-  day_lit_quad((Pos){x,150,z},(Pos){x+480,150,z},(Pos){x,150,z+480},(Pos){x+480,150,z+480},0,64,63,127,
-   day_water_light(x,z),day_water_light(x+480,z),day_water_light(x,z+480),day_water_light(x+480,z+480));
+  if((haze&&x>=cut)||abs_i(x+240-player.x)>2600||abs_i(z+240-player.z)>3200||!coarse_visible(x+240,z+240,480))continue;
+  int xe=x+480;if(haze&&xe>cut)xe=cut;unsigned before=g_trace.polys;
+  day_lit_quad((Pos){x,150,z},(Pos){xe,150,z},(Pos){x,150,z+480},(Pos){xe,150,z+480},0,64,63,127,
+   day_water_light(x,z),day_water_light(xe,z),day_water_light(x,z+480),day_water_light(xe,z+480));
+  if(g_trace.polys>before)day_haze_tiles++;
  }
- day_water_fades(xl,xr,zl,zr);
+ day_water_fades(xl,xr,zl,zr,haze);
  texture_tint=0;
  // Grass across each longitudinal row; narrow pale green banks match C.
  ground_pass=2;
@@ -532,6 +567,56 @@ static void day_terrain(void){
   ground_pass=2;texture_tint=0;
  }
  ground_pass=0;tpage=old;
+}
+/* Far background hue below the existing panorama, submitted after
+ * the terrain so reverse OT draws it before water and skyline. */
+static void day_haze_backdrop(void){
+ if(!day_haze)return;
+ if(next+sizeof(POLY_G4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_G4*p=(POLY_G4*)next;setPolyG4(p);
+ int r=8-mul(8,day_haze),g=66+mul(22,day_haze),b=182+mul(10,day_haze);
+ setRGB0(p,8,66,182);setRGB1(p,8,66,182);setRGB2(p,r,g,b);setRGB3(p,r,g,b);
+ int y=120-mul(96,day_haze);setXY4(p,0,y,320,y,0,y+32,320,y+32);
+ addPrim(db[active].ot+OT_LEN-1,p);next+=sizeof(*p);g_trace.polys++;
+}
+/* Three local cyan column-like shapes observed through C622-628.
+ * Their identity, positions, depth and mechanics are not documented.
+ * Pure decoration, no new floor or collision. */
+static int day_column_tint(int shade){
+ return (clamp(shade+20,0,255)<<16)|(shade<<8)|clamp(shade*7/8,0,132);
+}
+static void day_haze_form(int x,int y,int z,int r,int height,int spin){
+ if(!coarse_visible(x,z,r+100))return;
+ Pos ring[6][8];int rad[6]={53,68,82,94,100,78};int yy[6]={y,y+12,y+30,y+51,y+72,y+height};
+ uint16_t old=tpage;tpage=groundpage;int oldcull=cull_back;cull_back=1;
+ for(int j=0;j<6;j++)for(int i=0;i<8;i++){
+  int a=i*512+spin,rr=r*rad[j]/100;
+  ring[j][i]=(Pos){x+mul(rr,icos(a)),yy[j],z+mul(rr,isin(a))};
+ }
+ unsigned before=g_trace.polys;
+ int light=92+mul(52,day_haze);
+ for(int i=0;i<8;i++){
+  int k=(i+1)&7,ai=i*512+spin,ak=k*512+spin;
+  day_lit_tri((Pos){x,y-8,z},ring[0][k],ring[0][i],31,95,31+mul(30,icos(ak)),95+mul(30,isin(ak)),31+mul(30,icos(ai)),95+mul(30,isin(ai)),day_column_tint(light+12),day_column_tint(light),day_column_tint(light));
+  // Four concentric, stepped cellular rims, C624-626. Each has a pale
+  // upper band and a slightly darker slope rather than a smooth cylinder.
+  for(int j=0;j<4;j++){
+   int hi=day_column_tint(light+12+(j&1)*4),lo=j==3?128:day_column_tint(light-16);
+   day_lit_quad(ring[j][i],ring[j][k],ring[j+1][i],ring[j+1][k],0,64,63,127,hi,hi,lo,lo);
+  }
+  tpage=day_column_page;
+  day_lit_quad(ring[4][i],ring[4][k],ring[5][i],ring[5][k],0,128,63,159,128,128,128,128);
+  tpage=groundpage;
+ }
+ if(g_trace.polys>before)day_haze_columns++;
+ cull_back=oldcull;tpage=old;
+}
+static void day_haze_forms(void){
+ day_haze_columns=0;
+ if(day_haze<512)return;
+ day_haze_form(2120,-128,1410,126,595,64);
+ day_haze_form(1580,-106,1840,146,555,192);
+ day_haze_form(2450,-55,2110,118,510,320);
 }
 /* Continuous flared trunk and buttress roots, based on the visible C
  * trunk silhouettes. Decoration only: day_tree_solid stays unchanged. */
@@ -733,7 +818,7 @@ static void day_sky(void){
   int x0=done*320/112,x1=(done+span)*320/112;
   if(next+sizeof(POLY_FT4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
   POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);
-  setXY4(p,x0,0,x1,0,x0,120,x1,120);setUV4(p,local,0,local+span-1,0,local,63,local+span-1,63);
+  int sy=-mul(96,day_haze);setXY4(p,x0,sy,x1,sy,x0,120+sy,x1,120+sy);setUV4(p,local,0,local+span-1,0,local,63,local+span-1,63);
   p->tpage=day_horizon_pages[page];p->clut=day_horizon_palette;addPrim(db[active].ot+OT_LEN-1,p);next+=sizeof(*p);
   day_horizon_packets++;done+=span;u=(u+span)&511;
  }
@@ -903,9 +988,9 @@ static void day_skull_render(void){
 #include "day_birds.h"
 #include "day_exit.h"
 static void day_render(void){
- day_clip_count=day_clip_ground=day_clip_emit=day_screen_clip=day_horizon_packets=0;
+ day_clip_count=day_clip_ground=day_clip_emit=day_screen_clip=day_horizon_packets=0;day_haze_columns=day_haze_tiles=day_haze_cutoff=0;day_haze=day_haze_level();
  if(day_intro_tick&&day_intro_tick<840){day_intro_render();return;}
- day_sky();day_terrain();day_leaf_border();day_tree();day_mush();day_nest_render();day_mound();day_skull_ground();day_bone_render();day_skull_render();day_cliff_decor();for(int i=0;i<3;i++)day_cliff_cap(i);day_cliff_marker();day_bird_draw();day_exit_draw();
+ day_sky();day_terrain();day_haze_backdrop();day_haze_forms();day_leaf_border();day_tree();day_mush();day_nest_render();day_mound();day_skull_ground();day_bone_render();day_skull_render();day_cliff_decor();for(int i=0;i<3;i++)day_cliff_cap(i);day_cliff_marker();day_bird_draw();day_exit_draw();
  // Distant visual elements only, no traversable floating island topology yet.
  day_islet(-1950,2700,370,220);day_islet(-1800,3900,220,200);day_islet(2950,2900,340,350);day_ride_environment();day_flying();
  for(int i=0;i<3;i++)if(!(day_gems&(1u<<i)))cat_crystal_draw(day_gemsites[i][0],day_gemsites[i][1],i);

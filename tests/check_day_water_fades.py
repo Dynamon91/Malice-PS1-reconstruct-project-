@@ -13,6 +13,9 @@ root=Path(__file__).resolve().parents[1]
 # native archive rather than silently relaxing their thresholds.
 capture_root=root/'build'
 argv=sys.argv[1:]
+log_root=root/'build'
+if '--log-root' in argv:
+    idx=argv.index('--log-root');log_root=Path(argv[idx+1]);del argv[idx:idx+2]
 if '--capture-root' in argv:
     idx=argv.index('--capture-root')
     capture_root=Path(argv[idx+1])
@@ -50,7 +53,7 @@ if argv:
         assert np.flatnonzero(e).tolist()==v['edge_indices'] and int(c.sum())==v['clear_count'] and int(dt[e].sum())==v['old_sum_l1']
     print('PASS archived v0.52 native frame hashes and five numerical masks reproduce')
 for fmt in ('exe','cue'):
-    log=(root/f'build/test-horizon-{fmt}.log').read_text()
+    log=(log_root/f'test-horizon-{fmt}.log').read_text()
     m=re.search(r'WATER fades ([0-9a-f]{8}) ([0-9a-f]{8}) ([0-9a-f]{8}) ([0-9a-f]{8}) strips=(\d+)',log)
     assert m and list(m.groups()[:4])==hashes and int(m.group(5))>0,fmt
     print(f'PASS {fmt}: all four runtime-generated tile hashes match; {m.group(5)} visible fade strips at first island')

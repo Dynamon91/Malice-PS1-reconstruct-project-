@@ -1,11 +1,16 @@
 """Measure fixed native render regions; targets are visual palette evidence only."""
 from pathlib import Path
-import hashlib
+import hashlib,sys
 from PIL import Image
 import numpy as np
 root=Path(__file__).resolve().parents[1]
+# This old comparison sampled water below the island. Subsequent local
+# fog geometry can intentionally replace that crop, so retain that exact
+# historical sample without weakening its condition; other tests use live frames.
+island_water=Path(sys.argv[sys.argv.index('--island-water-baseline')+1]) if '--island-water-baseline' in sys.argv else root/'build'
 def frame(name):
-    return np.asarray(Image.open(root/f'build/{name}.ppm').convert('RGB'),dtype=np.int16)
+    base=island_water if name=='day-island-land' else root/'build'
+    return np.asarray(Image.open(base/f'{name}.ppm').convert('RGB'),dtype=np.int16)
 def median(name,box):
     x,y,X,Y=box
     return np.median(frame(name)[y:Y,x:X].reshape(-1,3),axis=0).astype(int)

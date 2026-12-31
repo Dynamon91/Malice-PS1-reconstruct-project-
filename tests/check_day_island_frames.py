@@ -64,6 +64,12 @@ def unaffected(n):
  return ~m
 
 root=Path(__file__).resolve().parents[1]
+argv=sys.argv[1:]
+def option(key,default):
+ if key not in argv:return default
+ i=argv.index(key);out=Path(argv[i+1]);del argv[i:i+2];return out
+capture_root=option('--capture-root',root/'build')
+log_root=option('--log-root',root/'build')
 def rgb(p):return np.asarray(Image.open(p).convert('RGB'),dtype=np.uint8)
 def sha(x):return hashlib.sha256(x.tobytes()).hexdigest()
 def palette(a,box,side=False):
@@ -89,21 +95,21 @@ def verify():
  samples=json.loads((root/'tests/day_island_baseline.json').read_text())
  edges=json.loads((root/'tests/day_water_edge_baseline.json').read_text())
  for fmt in ('exe','cue'):
-  log=(root/f'build/test-horizon-{fmt}.log').read_text()
+  log=(log_root/f'test-horizon-{fmt}.log').read_text()
   assert 'ISLAND side=ca37217e support=ffffffff' in log
   assert 'PASS C daylight 600 VBlanks updates 150 max polygons 1439 overflow 0' in log
   assert '128 orbit increments, 1 full wraps, 2 page crossings, 54 split-page views' in log
   print(f'PASS {fmt}: actual native side texture hash, all 32 support edges, full orbit, and 150/600 benchmark')
   total=water=0
   for n,v in samples.items():
-   name=f'day-horizon-orbit-{n}.ppm';b=rgb(root/f'build/horizon-{fmt}'/name)
+   name=f'day-horizon-orbit-{n}.ppm';b=rgb(capture_root/f'horizon-{fmt}'/name)
    keep=unaffected(n)
    assert sha(keep.astype(np.uint8))==v['mask_sha256']
    assert int(keep.sum())==v['untouched_count'] and sha(b[keep])==v['unchanged_sha256'],(fmt,n)
    assert sha(b)==v['new_sha256'],(fmt,n)
    total+=int(keep.sum())
-   if len(sys.argv)>1:
-    a=rgb(Path(sys.argv[1])/f'horizon-{fmt}'/name)
+   if argv:
+    a=rgb(Path(argv[0])/f'horizon-{fmt}'/name)
     assert sha(a)==v['old_sha256'] and np.array_equal(a[keep],b[keep]),(fmt,n)
    # Previous edge metric on every visible unaffected sample after the
    # island's shape intentionally covers some old screen coordinates.
@@ -115,8 +121,8 @@ def verify():
      water+=int(valid.sum())
   print(f'PASS {fmt}: {total:,} independently masked unaffected scene pixels exact across 10 views; {water}/445 old water-edge samples still outside island/actor footprints and pass original max jump')
   assert total>390000 and water>50
-  b=rgb(root/f'build/horizon-{fmt}/day-horizon-orbit-000.ppm')
-  settle=rgb(root/f'build/horizon-{fmt}/day-horizon-orbit-settled.ppm')
+  b=rgb(capture_root/f'horizon-{fmt}/day-horizon-orbit-000.ppm')
+  settle=rgb(capture_root/f'horizon-{fmt}/day-horizon-orbit-settled.ppm')
   assert np.array_equal(b[:30,80:320],settle[:30,80:320])
   diff=(b[30:110,220:320]!=settle[30:110,220:320]).any(2)
   # This new animation phase places the rotating gold key at two pixels
