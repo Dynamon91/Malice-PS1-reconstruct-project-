@@ -368,11 +368,11 @@ static void witch_architecture(void){
 }
 static void witch_dialog_draw(void){
  if(!witch_page)return;
- // opaque bottom band, blue text revealed horizontally, cross prompt after reveal.
+ // subtitle band, blue text revealed horizontally, cross prompt after reveal.
  if(next+sizeof(TILE)+sizeof(DR_TPAGE)+sizeof(POLY_FT4)+2*sizeof(POLY_F4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
  unsigned tick=(unsigned)VSync(-1)-witch_start;int width=clamp((int)tick*4,1,256);
  POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);
- setXY4(p,25,155,25+width,155,25,211,25+width,211);setUV4(p,0,168,width-1,168,0,223,width-1,223);p->tpage=getTPage(2,0,640,0);p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);
+ setXY4(p,25,160,25+width,160,25,216,25+width,216);setUV4(p,0,168,width-1,168,0,223,width-1,223);p->tpage=getTPage(2,0,640,0);p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);
  if(tick>=90&&witch_page!=8){
   // blue X made of two screen-space triangles.
   for(int i=0;i<2;i++){POLY_F4*q=(POLY_F4*)next;setPolyF4(q);setRGB0(q,114,142,207);if(!i)setXY4(q,299,211,301,211,306,218,308,218);else setXY4(q,306,211,308,211,299,218,301,218);addPrim(db[active].ot,q);next+=sizeof(*q);}

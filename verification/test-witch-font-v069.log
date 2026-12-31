@@ -1,0 +1,15 @@
+PASS only 12 caption arrays changed; all 12 non-caption arrays and all other native source files byte-identical except caption quad
+PASS all 12 native RGB555 pages retain transparent margins and valid high bit; caption Y +5, texture, width/reveal, prompt, panel and gameplay code unchanged
+PASS C330 line 1: selected source width 190, authored width 165->189, bright glyph height 10->16
+PASS C350 line 1: selected source width 120, authored width 99->119, bright glyph height 13->16
+PASS C350 line 2: selected source width 138, authored width 120->141, bright glyph height 10->18
+PASS C370 line 1: selected source width 252, authored width 197->248, bright glyph height 12->16
+PASS selected four line-width absolute errors combined 119->9 pixels (local measure, not whole-game fidelity)
+PASS exe: all twelve pages, partial reveal and prompt; 68186 changed pixels confined to caption bounds, exact control phases, no overflow
+PASS exe: 126 non-caption views exact, 38 conversation/idle/lateral captures changed only inside caption bounds
+PASS exe: all 14 native menu/return views exact
+PASS exe: all 240 controls and prior performance thresholds
+PASS cue: all twelve pages, partial reveal and prompt; 68186 changed pixels confined to caption bounds, exact control phases, no overflow
+PASS cue: 126 non-caption views exact, 38 conversation/idle/lateral captures changed only inside caption bounds
+PASS cue: all 14 native menu/return views exact
+PASS cue: all 240 controls and prior performance thresholds

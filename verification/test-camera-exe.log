@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1523712 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:10:18
-End 00:12:18 (sector 918)
+Loaded CD Image: <local workspace> (1533952 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:23
+End 00:12:23 (sector 923)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
@@ -98,4 +98,4 @@ PASS near-trunk ground intersects near plane and oversized screen geometry is cl
 PASS near-trunk zoom preserves clear ray and position
 CAM departing pos=535,0,611 yaw=32 angle=32 blocked=0
 PASS departing trunk restores requested camera and normal rightward movement
-Lightrec RAM usage: IR 293 KiB, CODE 1359 KiB, MIPS 268 KiB, TOTAL 4625 KiB, avg. IPI 5.070854
+Lightrec RAM usage: IR 293 KiB, CODE 1359 KiB, MIPS 268 KiB, TOTAL 4625 KiB, avg. IPI 5.070992

@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.68
+# Malice PS1 — native reconstruction study v0.69
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: lossless menu atlas RAM reserve
+## Milestone: C 6/1/2 independent storybook dialogue lettering
+
+Twelve native RGB555 caption textures now use independently authored narrow calligraphic glyphs, pale-to-blue shading and circular controller badges instead of the earlier ordinary bold serif. Four local source-line widths move closer to C330/350/370 (combined absolute error 119 → 9 pixels). Real controller captures cover all twelve pages, partial reveal and prompt at identical states; changes remain within the caption bounds. Script, camera, controls, panel and non-dialogue atlas assets are unchanged. See docs/witch-font-c-v069.md.
+
+## Previous work: lossless menu atlas RAM reserve
 
 Five bounded strips in the existing native VRAM staging buffer reproduce every original atlas word and every UI UV. Actual GPU readback verifies repeated title loads; the linker end moves down 80,112 bytes without changing the existing art. See docs/menu-atlas-memory-v068.md.
 

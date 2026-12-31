@@ -6,6 +6,7 @@ p=argparse.ArgumentParser()
 p.add_argument('baseline',type=Path);p.add_argument('old_diag',type=Path);p.add_argument('new_diag',type=Path)
 p.add_argument('--capture-root',type=Path,default=Path('build'))
 p.add_argument('--source-root',type=Path,default=None)
+p.add_argument('--atlas',type=Path,default=Path('src/cat_textures.h'))
 a=p.parse_args()
 root=Path(__file__).resolve().parents[1]
 def rgb(p):return np.array(Image.open(p).convert('RGB')).astype(np.int32)
@@ -106,6 +107,6 @@ for fmt in ('exe','cue'):
  assert all(np.array_equal(rgb(p),rgb(a.capture_root/f'horizon-{fmt}'/p.name)) for p in frames)
  print(f'PASS {fmt}: all 26 later daylight horizon/flight captures pixel-identical to v0.65')
 # House material source is independently preserved byte-for-byte.
-s=(root/'src/cat_textures.h').read_bytes()
+s=a.atlas.read_bytes()
 assert s==(root/'evidence/v065-house-source/cat_textures.h').read_bytes()
 print('PASS v0.65 entire cat/house texture atlas byte-identical')

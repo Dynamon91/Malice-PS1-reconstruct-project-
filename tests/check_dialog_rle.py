@@ -2,9 +2,10 @@
 Golden hashes were captured from uncompressed RGB555 words in v0.17.
 """
 from pathlib import Path
-import tempfile,subprocess,re,hashlib,struct,json
+import tempfile,subprocess,re,hashlib,struct,json,argparse
 ROOT=Path(__file__).resolve().parents[1]
-GOLD=json.loads((ROOT/'tests/dialog-rgb555-v017.json').read_text())
+p=argparse.ArgumentParser();p.add_argument('--source-root',type=Path,default=ROOT/'src');p.add_argument('--gold',type=Path,default=ROOT/'tests/dialog-rgb555-v017.json');a=p.parse_args()
+GOLD=json.loads(a.gold.read_text())
 with tempfile.TemporaryDirectory() as td:
     t=Path(td)
     entries=[]
@@ -35,7 +36,7 @@ int main(void){
  return 0;
 }'''
     (t/'test.c').write_text(source)
-    subprocess.run(['cc','-std=c99','-Wall','-Wextra','-O2','-I'+str(ROOT/'src'),str(t/'test.c'),'-o',str(t/'test')],check=True)
+    subprocess.run(['cc','-std=c99','-Wall','-Wextra','-O2','-I'+str(a.source_root),str(t/'test.c'),'-o',str(t/'test')],check=True)
     data=subprocess.check_output([str(t/'test')]); i=0
     for page,entry in GOLD.items():
         n=entry['pixels']*2

@@ -134,15 +134,9 @@ pages=[
  ["and use □ to hit them back if","they get fresh with you."],
  ["You haven't got everything I need","yet, dearie..."]]
 dialogues=[]
-dfont=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf',12)
+from make_witch_font import draw_page
 for i,page in enumerate(pages):
- dia=Image.new('RGB',(256,56),'black');dd=ImageDraw.Draw(dia)
- for j,line in enumerate(page):
-  x=2
-  for ch in line:
-   color={'×':'#7b9dff','○':'#ee7066','□':'#f08bc6'}.get(ch,'#bfd9ed')
-   dd.text((int(x),j*17),ch,font=dfont,fill=color,stroke_width=1,stroke_fill='#233f60')
-   x+=dd.textlength(ch,font=dfont)
+ dia=draw_page(page,i)
  dialogues.append(('cat_witch_dialog'+str(i),dia))
 # Small native textures for pond, independently painted and procedurally synthesized.
 wy,wx=np.mgrid[:32,:64];wave=np.sin(wx*.41+np.sin(wy*.55)*1.5)+np.sin(wy*.62+np.cos(wx*.21)*2)
@@ -160,5 +154,5 @@ with open('src/cat_textures.h','w') as f:
   if name.startswith('cat_witch_dialog'):
    write_packed(f,name+'_tex',pix);continue
   f.write(f'static const uint16_t {name}_tex[{len(pix)}] __attribute__((aligned(4)))={{\n')
-  for i in range(0,len(pix),16): f.write(','.join('0x%04x'%v for v in pix[i:i+16])+',\n')
+  for i in range(0,len(pix),16): f.write((' ' if name=='cat_face' else '')+','.join('0x%04x'%v for v in pix[i:i+16])+',\n')
   f.write('};\n')

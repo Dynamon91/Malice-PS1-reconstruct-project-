@@ -60,6 +60,9 @@ int main(int argc,char**argv){
  printf("PASS boot after %u emu frames, trace %u initial %d,%d,%d polys%u video %ux%u\n",n,t->frames,t->x,t->y,t->z,t->polys,W,H);
  #define TICKS(n) do {unsigned end=t->frames+(n),budget=(n)*12+30;while(t->frames<end&&budget--)retro_run();assert(t->frames>=end);} while(0)
  #define WPATH_SHOT(tag) do{if(argc>4&&(!strcmp(argv[4],"witchpath")||!strcmp(argv[4],"witchpathdiag"))){char file[90];snprintf(file,sizeof file,"build/witchpath-%s.ppm",tag);shot(file);printf("WPATH %s frame %u yaw %d root %d %d %d heading %d page %u demo %u mask %x polys %u\n",tag,t->frames,t->yaw,t->x,t->y,t->z,t->heading,t->witchpage,t->witchdemo,t->catmask,t->polys);}}while(0)
+ #define FONT_SHOT(tag) do{if(argc>4&&!strcmp(argv[4],"witchfont")){char file[96];snprintf(file,sizeof file,"build/wfont-%s.ppm",tag);shot(file);printf("WFONT %s frame %u root %d %d %d page %u demo %u mask %x overflow %u\n",tag,t->frames,t->x,t->y,t->z,t->witchpage,t->witchdemo,t->catmask,t->overflow);}}while(0)
+ #define FONT_PAGE() do{char tag[16];snprintf(tag,sizeof tag,"page-%02u",t->witchpage);FONT_SHOT(tag);}while(0)
+
 
  if(argc>4&&!strcmp(argv[4],"menuatlas")){
   // Real input to state submission, plus the next completed frame to
@@ -386,7 +389,7 @@ int main(int argc,char**argv){
   if(argc>4&&(!strcmp(argv[4],"witchpath")||!strcmp(argv[4],"witchpathdiag"))&&!wapp&&t->z>=5900){keys=0;TICKS(4);WPATH_SHOT("approach");wapp=1;keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;}}
  keys=0;assert(t->witchpage==1&&t->witchseen==1&&(t->catmask&0x400));
  int wx=t->x,wz=t->z;unsigned oldmask=t->catmask;
- TICKS(65);shot("build/witch-first.ppm");WPATH_SHOT("dialog");
+ if(argc>4&&!strcmp(argv[4],"witchfont")){TICKS(8);FONT_SHOT("reveal");TICKS(57);}else TICKS(65);shot("build/witch-first.ppm");WPATH_SHOT("dialog");FONT_PAGE();
  if(sideentry){
   assert(sideentry*t->x>=190&&sideentry*t->x<240&&t->witchpage==1);
   shot("build/witchdialog-side.ppm");
@@ -408,13 +411,14 @@ int main(int argc,char**argv){
  if(argc>4&&!strcmp(argv[4],"witchpathdiag")){retro_unload_game();retro_deinit();dlclose(h);return 0;}
  f0=t->frames;maxpoly=t->polys;for(int i=0;i<600;i++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
  assert(t->frames>=f0+100&&t->overflow==0&&t->witchpage==1);printf("PASS C witch 600 VBlanks, updates %u max polygons %u overflow %u\n",t->frames-f0,maxpoly,t->overflow);
- keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(15);keys=0;assert(t->x==wx&&t->z==wz&&t->witchpage==1);
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(15);keys=0;assert(t->x==wx&&t->z==wz&&t->witchpage==1);FONT_SHOT("prompt");
  for(unsigned page=2;page<=7;page++){
   for(int i=0;i<180;i++)retro_run();
+  if(page>2)FONT_PAGE();
   keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(4);assert(t->witchpage==page);
   if(page==6){TICKS(65);shot("build/witch-items.ppm");WPATH_SHOT("items");}
  }
- for(int i=0;i<180;i++)retro_run();shot("build/witch-spore-prompt.ppm");
+ for(int i=0;i<180;i++)retro_run();shot("build/witch-spore-prompt.ppm");FONT_PAGE();
  // Page seven launches the actual two-stage timed cutaway.
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;
  for(int i=0;i<30&&!t->witchdemo;i++)retro_run();
@@ -424,13 +428,13 @@ int main(int argc,char**argv){
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;
  while(t->witchdemo<370&&demoblanks<600){retro_run();demoblanks++;}keys=0;
  assert(t->witchpage==8&&t->mushrooms&&t->x==wx&&t->z==wz);shot("build/mushroom-growing.ppm");
- while(t->witchdemo<510&&demoblanks<600){retro_run();demoblanks++;}shot("build/mushroom-tutorial.ppm");
+ while(t->witchdemo<510&&demoblanks<600){retro_run();demoblanks++;}shot("build/mushroom-tutorial.ppm");FONT_PAGE();
  while(t->witchdemo&&demoblanks<600){retro_run();demoblanks++;}
  assert(demoblanks>=537&&demoblanks<=542&&t->witchpage==9&&t->x==wx&&t->z==wz&&t->catmask==oldmask);
  printf("PASS C spore and mushroom cutaway %u VBlanks, page9 auto return, player frozen\n",demoblanks);
  for(unsigned page=10;page<=11;page++){
-  for(int i=0;i<180;i++)retro_run();keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(5);assert(t->witchpage==page);
-  TICKS(65);if(page==10){shot("build/cat-control-circle.ppm");WPATH_SHOT("circle");}else{shot("build/cat-control-square.ppm");WPATH_SHOT("square");}
+  for(int i=0;i<180;i++)retro_run();FONT_PAGE();keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(5);assert(t->witchpage==page);
+  TICKS(65);FONT_PAGE();if(page==10){shot("build/cat-control-circle.ppm");WPATH_SHOT("circle");}else{shot("build/cat-control-square.ppm");WPATH_SHOT("square");}
  }
  for(int i=0;i<180;i++)retro_run();keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(10);
  assert(t->witchpage==0&&t->witchseen&&t->witchdone&&t->mushrooms&&t->catmask==oldmask&&t->x==wx&&t->z==wz);
@@ -473,9 +477,10 @@ int main(int argc,char**argv){
   retro_unload_game();retro_deinit();dlclose(h);return 0;
  }
 
- keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;for(int i=0;i<150&&!t->witchpage;i++)retro_run();keys=0;assert(t->witchpage==12);TICKS(65);shot("build/witch-repeat.ppm");
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;for(int i=0;i<150&&!t->witchpage;i++)retro_run();keys=0;assert(t->witchpage==12);TICKS(65);shot("build/witch-repeat.ppm");FONT_PAGE();
  for(int i=0;i<180;i++)retro_run();keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(5);assert(!t->witchpage&&t->witchrepeat==1&&t->witchdone);
  printf("PASS C witch revisit missing-ingredients response, quest not invented\n");
+ if(argc>4&&!strcmp(argv[4],"witchfont")){retro_unload_game();retro_deinit();dlclose(h);return 0;}
  // Return to the side clearing and reach mushroom platform tops by normal jumps.
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;for(int i=0;i<300&&t->z>6108;i++)retro_run();keys=0;TICKS(2);
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;for(int i=0;i<400&&t->x>-620;i++)retro_run();keys=0;TICKS(2);

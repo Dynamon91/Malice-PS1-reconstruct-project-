@@ -1,0 +1,18 @@
+PASS cat_witch_dialog0_tex 14336 RGB555 pixels unchanged
+PASS cat_witch_dialog1_tex 14336 RGB555 pixels unchanged
+PASS cat_witch_dialog2_tex 14336 RGB555 pixels unchanged
+PASS cat_witch_dialog3_tex 14336 RGB555 pixels unchanged
+PASS cat_witch_dialog4_tex 14336 RGB555 pixels unchanged
+PASS cat_witch_dialog5_tex 14336 RGB555 pixels unchanged
+PASS cat_witch_dialog6_tex 14336 RGB555 pixels unchanged
+PASS cat_witch_dialog7_tex 14336 RGB555 pixels unchanged
+PASS cat_witch_dialog8_tex 14336 RGB555 pixels unchanged
+PASS cat_witch_dialog9_tex 14336 RGB555 pixels unchanged
+PASS cat_witch_dialog10_tex 14336 RGB555 pixels unchanged
+PASS cat_witch_dialog11_tex 14336 RGB555 pixels unchanged
+PASS day_dialog1_tex 12288 RGB555 pixels unchanged
+PASS day_dialog2_tex 12288 RGB555 pixels unchanged
+PASS day_dialog3_tex 12288 RGB555 pixels unchanged
+PASS day_dialog4_tex 12288 RGB555 pixels unchanged
+PASS day_dialog5_tex 12288 RGB555 pixels unchanged
+PASS five malformed/truncated/overflow streams rejected

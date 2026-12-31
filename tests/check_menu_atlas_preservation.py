@@ -3,11 +3,11 @@ from pathlib import Path
 import argparse,hashlib
 import numpy as np
 from PIL import Image
-p=argparse.ArgumentParser();p.add_argument('baseline',type=Path);p.add_argument('--source-baseline',type=Path,default=Path('release/v067/verify/src'));p.add_argument('--capture-root',type=Path,default=Path('build'));a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('baseline',type=Path);p.add_argument('--source-baseline',type=Path,default=Path('release/v067/verify/src'));p.add_argument('--source-current',type=Path,default=Path('src'));p.add_argument('--capture-root',type=Path,default=Path('build'));a=p.parse_args()
 def same(x,y):return np.array_equal(np.array(Image.open(x)),np.array(Image.open(y)))
 root=Path(__file__).resolve().parents[1]
 old={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in a.source_baseline.iterdir() if f.is_file()}
-new={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in (root/'src').iterdir() if f.is_file()}
+new={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in a.source_current.iterdir() if f.is_file()}
 assert set(old)==set(new) and {k for k in old if old[k]!=new[k]}=={'menu_textures.h','menu_scene.h'}
 print('PASS all native source files unchanged except the two menu serialization files')
 for fmt in ('exe','cue'):
