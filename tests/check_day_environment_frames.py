@@ -8,8 +8,9 @@ root=Path(__file__).resolve().parents[1]
 # fog geometry can intentionally replace that crop, so retain that exact
 # historical sample without weakening its condition; other tests use live frames.
 island_water=Path(sys.argv[sys.argv.index('--island-water-baseline')+1]) if '--island-water-baseline' in sys.argv else root/'build'
+model_pose=Path(sys.argv[sys.argv.index('--model-pose-baseline')+1]) if '--model-pose-baseline' in sys.argv else root/'build'
 def frame(name):
-    base=island_water if name=='day-island-land' else root/'build'
+    base=island_water if name=='day-island-land' else model_pose if name.startswith('day-model-') else root/'build'
     return np.asarray(Image.open(base/f'{name}.ppm').convert('RGB'),dtype=np.int16)
 def median(name,box):
     x,y,X,Y=box

@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1585152 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:10:48
-End 00:12:48 (sector 948)
+Loaded CD Image: <local workspace> (1589248 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:50
+End 00:12:50 (sector 950)
 non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
@@ -58,7 +58,7 @@ PASS C cutaway duration 510 emulated VBlanks
 PASS C nest camera, caption, bird silhouette, freeze and return x0 z2500 mask 26, max 557 polys
 PASS C later clearing crystal collected, x176 z3501 mask 66, one nest visit
 witch path x176 z5415 mask 3e6
-PASS C witch 600 VBlanks, updates 300 max polygons 1081 overflow 0
+PASS C witch 600 VBlanks, updates 300 max polygons 1247 overflow 0
 PASS C spore and mushroom cutaway 540 VBlanks, page9 auto return, player frozen
 PASS C eleven observed main dialogue pages, input freeze, return x0 z6108 mask 7e6
 PASS C circle startle and square swipe distinct edge-triggered actions
@@ -98,4 +98,4 @@ PASS near-trunk ground intersects near plane and oversized screen geometry is cl
 PASS near-trunk zoom preserves clear ray and position
 CAM departing pos=535,0,611 yaw=32 angle=32 blocked=0
 PASS departing trunk restores requested camera and normal rightward movement
-Lightrec RAM usage: IR 266 KiB, CODE 1240 KiB, MIPS 243 KiB, TOTAL 4455 KiB, avg. IPI 5.088766
+Lightrec RAM usage: IR 276 KiB, CODE 1262 KiB, MIPS 248 KiB, TOTAL 4492 KiB, avg. IPI 5.083256

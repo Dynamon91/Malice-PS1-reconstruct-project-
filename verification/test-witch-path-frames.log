@@ -1,0 +1,18 @@
+PASS exe: seven path/dialog/door states exact; first three simulation phases and two no-leaf poses exact
+PASS cue: seven path/dialog/door states exact; first three simulation phases and two no-leaf poses exact
+PASS approach: visible leaf-related pixels 1153 -> 8766; EXE=CUE for both full and no-leaf renders
+PASS dialog: visible leaf-related pixels 362 -> 500; EXE=CUE for both full and no-leaf renders
+PASS slate-shade: source [ 6.81 41.41 23.46], native [ 7.66 42.   36.86] -> [10.89 49.44 25.79]; RGB mean distance 13.45 -> 9.31
+PASS slate-lit: source [30.13 67.84 43.22], native [ 6.97 41.96 36.33] -> [19.06 57.7  31.59]; RGB mean distance 35.40 -> 18.99
+PASS slate-corroboration: source [20.36 61.6  47.49], native [ 6.97 41.96 36.33] -> [19.06 57.7  31.59]; RGB mean distance 26.26 -> 16.43
+PASS frond-shade: source [ 2.26 46.57 28.92], native [18.69 80.41 65.41] -> [ 5.17 65.96 47.01]; RGB mean distance 52.41 -> 26.68
+PASS frond-lit: source [ 2.87 60.01 36.9 ], native [18.69 80.41 65.41] -> [ 5.17 65.96 47.01]; RGB mean distance 38.47 -> 11.96
+PASS three matched pose actor marker regions (4001 pixels); two upper house/caption regions exact
+PASS exe: all ten sampled actual camera rays/eyes clear; requested yaw and doorway root unchanged
+PASS cue: all ten sampled actual camera rays/eyes clear; requested yaw and doorway root unchanged
+PASS four formerly obstructed views -> zero of nine; colored actor marker range 2178..2954, former side 0->2299
+PASS exe: 76 prior native cat/forest captures pixel-identical
+PASS cue: 76 prior native cat/forest captures pixel-identical
+PASS two path/moss textures changed, remaining 22 arrays exact
+PASS exe: v0.63 route update-rate benchmarks unchanged, zero overflow
+PASS cue: v0.63 route update-rate benchmarks unchanged, zero overflow

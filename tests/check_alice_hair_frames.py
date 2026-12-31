@@ -2,9 +2,11 @@
 from pathlib import Path
 from PIL import Image
 import numpy as np
+import argparse
 root=Path(__file__).resolve().parents[1]
+p=argparse.ArgumentParser();p.add_argument('--capture-root',type=Path,default=root/'build');args=p.parse_args()
 def bbox(view,box):
-    a=np.asarray(Image.open(root/f'build/day-model-{view}.ppm').convert('RGB').crop(box),dtype=np.int16)
+    a=np.asarray(Image.open(args.capture_root/f'day-model-{view}.ppm').convert('RGB').crop(box),dtype=np.int16)
     r,g,b=a.transpose(2,0,1)
     mask=(r>90)&(r>g*2.35)&(g>b+7)&(g<90)&(r-b>65)
     y,x=np.where(mask)

@@ -59,6 +59,8 @@ int main(int argc,char**argv){
  if(!t||t->magic!=0x4d414c31||t->frames<10){fprintf(stderr,"FAIL boot n%u magic=%08x video %u %ux%u\n",n,t?t->magic:0,video_frames,W,H);shot("build/boot-fail.ppm");return 1;}
  printf("PASS boot after %u emu frames, trace %u initial %d,%d,%d polys%u video %ux%u\n",n,t->frames,t->x,t->y,t->z,t->polys,W,H);
  #define TICKS(n) do {unsigned end=t->frames+(n),budget=(n)*12+30;while(t->frames<end&&budget--)retro_run();assert(t->frames>=end);} while(0)
+ #define WPATH_SHOT(tag) do{if(argc>4&&(!strcmp(argv[4],"witchpath")||!strcmp(argv[4],"witchpathdiag"))){char file[90];snprintf(file,sizeof file,"build/witchpath-%s.ppm",tag);shot(file);printf("WPATH %s frame %u yaw %d root %d %d %d heading %d page %u demo %u mask %x polys %u\n",tag,t->frames,t->yaw,t->x,t->y,t->z,t->heading,t->witchpage,t->witchdemo,t->catmask,t->polys);}}while(0)
+
  TICKS(8);assert(t->menustate==1&&t->titlephase==0&&t->titlelabel==1);shot("build/menu-title.ppm");
  // V2/C observed attract route: time in VBlanks, independent of render ticks.
  #define WAIT_TITLE(v) do {unsigned left=8000;while(t->titleelapsed<(v)&&left--)retro_run();assert(t->titleelapsed>=(v));} while(0)
@@ -329,18 +331,20 @@ int main(int argc,char**argv){
  for(int i=0;i<750&&t->z<5400;i++){retro_run();if(t->z>=5040&&t->z<5070)shot("build/witch-path.ppm");}
  keys=0;TICKS(3);printf("witch path x%d z%d mask %x\n",t->x,t->z,t->catmask);assert((t->catmask&0x380)==0x380);
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;for(int i=0;i<90&&t->x>20;i++)retro_run();keys=0;TICKS(2);
- keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;
- for(int i=0;i<450&&!t->witchpage;i++){retro_run();if(t->z>5900&&t->z<5925)shot("build/witch-approach.ppm");}
+ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;int wapp=0;
+ for(int i=0;i<450&&!t->witchpage;i++){retro_run();if(t->z>5900&&t->z<5925)shot("build/witch-approach.ppm");
+  if(argc>4&&(!strcmp(argv[4],"witchpath")||!strcmp(argv[4],"witchpathdiag"))&&!wapp&&t->z>=5900){keys=0;TICKS(4);WPATH_SHOT("approach");wapp=1;keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;}}
  keys=0;assert(t->witchpage==1&&t->witchseen==1&&(t->catmask&0x400));
  int wx=t->x,wz=t->z;unsigned oldmask=t->catmask;
- TICKS(65);shot("build/witch-first.ppm");
+ TICKS(65);shot("build/witch-first.ppm");WPATH_SHOT("dialog");
+ if(argc>4&&!strcmp(argv[4],"witchpathdiag")){retro_unload_game();retro_deinit();dlclose(h);return 0;}
  f0=t->frames;maxpoly=t->polys;for(int i=0;i<600;i++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}
  assert(t->frames>=f0+100&&t->overflow==0&&t->witchpage==1);printf("PASS C witch 600 VBlanks, updates %u max polygons %u overflow %u\n",t->frames-f0,maxpoly,t->overflow);
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(15);keys=0;assert(t->x==wx&&t->z==wz&&t->witchpage==1);
  for(unsigned page=2;page<=7;page++){
   for(int i=0;i<180;i++)retro_run();
   keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(4);assert(t->witchpage==page);
-  if(page==6){TICKS(65);shot("build/witch-items.ppm");}
+  if(page==6){TICKS(65);shot("build/witch-items.ppm");WPATH_SHOT("items");}
  }
  for(int i=0;i<180;i++)retro_run();shot("build/witch-spore-prompt.ppm");
  // Page seven launches the actual two-stage timed cutaway.
@@ -358,7 +362,7 @@ int main(int argc,char**argv){
  printf("PASS C spore and mushroom cutaway %u VBlanks, page9 auto return, player frozen\n",demoblanks);
  for(unsigned page=10;page<=11;page++){
   for(int i=0;i<180;i++)retro_run();keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(5);assert(t->witchpage==page);
-  TICKS(65);if(page==10)shot("build/cat-control-circle.ppm");else shot("build/cat-control-square.ppm");
+  TICKS(65);if(page==10){shot("build/cat-control-circle.ppm");WPATH_SHOT("circle");}else{shot("build/cat-control-square.ppm");WPATH_SHOT("square");}
  }
  for(int i=0;i<180;i++)retro_run();keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(10);
  assert(t->witchpage==0&&t->witchseen&&t->witchdone&&t->mushrooms&&t->catmask==oldmask&&t->x==wx&&t->z==wz);
@@ -369,6 +373,22 @@ int main(int argc,char**argv){
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<280;i++)retro_run();keys=0;TICKS(4);
  assert(t->z>=6500&&t->z<6820&&!t->witchpage&&t->witchdone&&t->overflow==0);
  shot("build/witch-door.ppm");printf("PASS C witch doorway solid, no repeated dialogue at door x%d z%d\n",t->x,t->z);
+ WPATH_SHOT("door");
+ if(argc>4&&(!strcmp(argv[4],"witchpath")||!strcmp(argv[4],"witchpathdiag"))){
+  int x=t->x,z=t->z;keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(32);keys=0;TICKS(4);
+  assert(t->x==x&&t->z==z&&!t->overflow);WPATH_SHOT("door-side");
+  printf("WITCHCAM side yaw %d angle %d blocked %d eye %d %d %d root %d %d %d\n",t->yaw,t->camangle,t->camblocked,t->camx,t->camy,t->camz,t->x,t->y,t->z);
+  for(int n=0;n<8;n++){
+   if(n){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(4);}
+   assert(t->x==x&&t->z==z&&!t->overflow);
+   char file[90];snprintf(file,sizeof file,"build/witchpath-camera-%d.ppm",n);shot(file);
+   printf("WITCHCAM %d yaw %d angle %d blocked %d eye %d %d %d root %d %d %d\n",n,t->yaw,t->camangle,t->camblocked,t->camx,t->camy,t->camz,t->x,t->y,t->z);
+  }
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_SELECT;TICKS(2);keys=0;TICKS(4);assert(t->zoom&&t->x==x&&t->z==z&&!t->overflow);shot("build/witchpath-camera-zoom.ppm");
+  printf("WITCHCAM zoom yaw %d angle %d blocked %d eye %d %d %d root %d %d %d\n",t->yaw,t->camangle,t->camblocked,t->camx,t->camy,t->camz,t->x,t->y,t->z);
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+ }
+
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;for(int i=0;i<150&&!t->witchpage;i++)retro_run();keys=0;assert(t->witchpage==12);TICKS(65);shot("build/witch-repeat.ppm");
  for(int i=0;i<180;i++)retro_run();keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(5);assert(!t->witchpage&&t->witchrepeat==1&&t->witchdone);
  printf("PASS C witch revisit missing-ingredients response, quest not invented\n");
@@ -742,7 +762,14 @@ int main(int argc,char**argv){
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(2);
  assert(t->yaw==1536&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);POSE(-6,0);shot("build/day-model-front-quarter.ppm");
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(16);keys=0;TICKS(2);
- assert(t->yaw==2048&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);POSE(2,0);shot("build/day-model-front.ppm");printf("PASS C face UV under front orbit\n");printf("PASS C rear and front three-quarter views at 45-degree orbit intervals\n");
+ assert(t->yaw==2048&&t->heading==0&&t->x==mx&&t->z==mz&&!t->overflow);
+ // Full hair value, not the previous two-value /2 bin, for the frontal
+ // silhouette sample. Keep the existing visual acceptance bounds.
+ int frontbudget=2400;
+ while((t->modelhair!=4||(((t->frames-1)*154)&4095)>1024||t->modelblink||(t->frames+114)%115<5||(t->frames+114)%115>100)&&frontbudget--)TICKS(1);
+ assert(frontbudget>0&&t->modelhair==4&&!t->modelblink);
+ printf("FRONTPHASE frame %u exact hair %d blink %d\n",t->frames,t->modelhair,t->modelblink);
+ shot("build/day-model-front.ppm");printf("PASS C face UV under front orbit\n");printf("PASS C rear and front three-quarter views at 45-degree orbit intervals\n");
  // g_trace.frames increments after drawing; capture both existing expression
  // phases by ordinary idle updates, away from phase boundaries.
  POSE(1,0);shot("build/day-model-face-open.ppm");

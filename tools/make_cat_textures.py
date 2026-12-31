@@ -112,6 +112,9 @@ def stone_material(n,w,h,base,jitter,cell):
 flag=stone_material(1,64,64,[20,57,51],8,22)
 grass=Image.new('RGB',(64,64));yy,xx=np.mgrid[:64,:64];g=gaussian_filter(rng.normal(0,1,(64,64)),.8)*18
 grass=Image.fromarray(np.uint8(np.clip(np.stack([8+g*.25,49+g,24+g*.38],2),0,255)),'RGB')
+# v0.64: independent periodic path and moss, preserving the old RNG sequence.
+from make_witch_path import make_witch_path
+flag,grass=make_witch_path()
 wall=stone_material(1,64,64,[145,85,36],26,13)
 roof=stone_material(1,64,32,[26,45,103],8,7)
 # Text was read from the user's C footage, not captured pixels; first seven observed pages.

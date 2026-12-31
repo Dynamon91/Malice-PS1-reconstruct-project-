@@ -10,11 +10,12 @@ static void witch_reset(void){
  witch_page=witch_seen=witch_done=witch_spores=witch_start=witch_demo_tick=witch_demo_start=witch_mushrooms=witch_repeat=witch_repeat_armed=0;
  cat_startle_timer=cat_swipe_timer=cat_startles=cat_swipes=mushroom_landings=0;
 }
+static void witch_leaf_init(void);
 static void witch_load(void){
  RECT a={640,64,64,64},b={768,64,64,64},c={832,64,64,64},d={640,32,64,32};
  DrawSync(0);LoadImage(&a,(const uint32_t*)cat_flagstone_tex);DrawSync(0);
  LoadImage(&b,(const uint32_t*)cat_house_grass_tex);DrawSync(0);LoadImage(&c,(const uint32_t*)cat_house_wall_tex);DrawSync(0);
- LoadImage(&d,(const uint32_t*)cat_house_roof_tex);DrawSync(0);
+ LoadImage(&d,(const uint32_t*)cat_house_roof_tex);DrawSync(0);witch_leaf_init();
 }
 static void witch_show(unsigned page){
  RECT r={640,168,256,56};dialog_upload(&r,witch_text[page-1]);
@@ -97,6 +98,60 @@ static int witch_solid(int x,int z){
  return 0;
 }
 static int witch_path_center(int z){return z<5900?130-(z-5376)/4:0;}
+/* Low folded teal leaf blades around the observed witch path (C 330–400).
+ * Only render geometry; path/collision/mushroom supports are unchanged. */
+typedef struct {Pos root,l,r,ridge,tip;unsigned hi;} WitchLeaf;
+static WitchLeaf witch_leafs[24][4];
+static Pos witch_leaf_center[24];
+static void witch_leaf_init(void){
+ int n=0;
+ for(int z=5470;z<6600;z+=95)for(int side=-1;side<=1;side+=2,n++){
+  int x=witch_path_center(z)+side*(z>5900?475:330);
+  witch_leaf_center[n]=(Pos){x,0,z};
+  static const short fan[4]={-670,-180,505,1490};
+  int inward=side<0?0:2048;
+  for(int j=0;j<4;j++){
+   WitchLeaf*f=&witch_leafs[n][j];int a=inward+fan[j]+((n*113+j*71)%251)-125;
+   int cs=icos(a),sn=isin(a),len=132+((n*31+j*19)%64),w=9+((n+j*3)%7),mid=len*9/20;
+   int rise=18+((n*7+j*11)%15),tipy=-5-((n+j)%3)*3;
+   f->root=(Pos){x,-3,z};
+   f->tip=(Pos){x+mul(len,cs),tipy,z+mul(len,sn)};
+   f->ridge=(Pos){x+mul(mid,cs),-rise,z+mul(mid,sn)};
+   f->l=(Pos){f->ridge.x-mul(w,sn),-9,f->ridge.z+mul(w,cs)};
+   f->r=(Pos){f->ridge.x+mul(w,sn),-9,f->ridge.z-mul(w,cs)};
+   f->hi=(n+j)%3==0?0x1b8c63:0x126e51;
+  }
+ }
+}
+static void witch_leaf_tri(Pos a,Pos b,Pos c,unsigned ca,unsigned cb,unsigned cc){
+ // Same near-plane fallback as other native forest geometry.
+ if(depth(a)<104||depth(b)<104||depth(c)<104){tri(a,b,c,cb);return;}
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ if(next+sizeof(POLY_G3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_G3*p=(POLY_G3*)next;setPolyG3(p);
+ setRGB0(p,ca>>16,(ca>>8)&255,ca&255);setRGB1(p,cb>>16,(cb>>8)&255,cb&255);setRGB2(p,cc>>16,(cc>>8)&255,cc&255);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);
+ addPrim(db[active].ot+clamp(z-3,1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
+}
+static void witch_path_leaves(void){
+ for(int i=0;i<24;i++){
+  Pos p=witch_leaf_center[i];int d=depth(p);
+  if(d<-200||!coarse_visible(p.x,p.z,200))continue;
+  int count=d<850?4:d<1150?3:d<1650?2:1;
+  for(int j=0;j<count;j++){
+   WitchLeaf*f=&witch_leafs[i][j];unsigned hi=f->hi;
+   if(d<1150){
+    witch_leaf_tri(f->root,f->l,f->ridge,0x021912,0x063e2c,hi);
+    witch_leaf_tri(f->l,f->tip,f->ridge,0x063e2c,0x07503a,hi);
+    witch_leaf_tri(f->root,f->r,f->ridge,0x021912,0x032b1f,0x0e4934);
+    witch_leaf_tri(f->r,f->tip,f->ridge,0x032b1f,0x07503a,0x0e4934);
+   }else{
+    witch_leaf_tri(f->root,f->l,f->tip,0x021912,hi,0x07503a);
+    witch_leaf_tri(f->root,f->tip,f->r,0x021912,0x07503a,0x062f20);
+   }
+  }
+ }
+}
 static void witch_ground(void){
  if(player.z<4300)return;
  uint16_t old=tpage;ground_pass=1;
@@ -105,16 +160,16 @@ static void witch_ground(void){
   if(abs_i(x+96-focus)>1450||abs_i(z+96-player.z)>1750||!coarse_visible(x+96,z+96,192))continue;
   int path=abs_i(x+96-witch_path_center(z))<((z>5900)?475:330);
   tpage=getTPage(2,0,path?640:768,0);
-  if(!path&&x<-700)texture_tint=0x456b65;
+  if(path){
+   int lamp=clamp((z+96-6100)*4096/650,0,4096);
+   lamp=mul(lamp,clamp((780-abs_i(x+96-witch_path_center(z)))*4096/780,0,4096));
+   int rr=80+mul(110,lamp),gg=112+mul(48,lamp),bb=96+mul(52,lamp);
+   texture_tint=(rr<<16)|(gg<<8)|bb;
+  }else if(x<-700)texture_tint=0x456b65;
   f_texquad((Pos){x,0,z},(Pos){x+192,0,z},(Pos){x,0,z+192},(Pos){x+192,0,z+192},0,64,63,127);texture_tint=0;
  }
  ground_pass=0;tpage=old;
- for(int z=5470;z<6600;z+=95)for(int side=-1;side<=1;side+=2){
-  int x=witch_path_center(z)+side*(z>5900?475:330);
-  if(!coarse_visible(x,z,45))continue;
-  tri((Pos){x-24,0,z},(Pos){x+22,0,z+20},(Pos){x+side*35,-45,z-17},0x16483b);
-  tri((Pos){x-14,0,z+25},(Pos){x+8,0,z-20},(Pos){x-side*20,-30,z+8},0x1f6450);
- }
+ witch_path_leaves();
 }
 static void witch_stonequad(Pos a,Pos b,Pos c,Pos d,int u0,int v0,int u1,int v1){
  uint16_t old=tpage;tpage=getTPage(2,0,832,0);f_texquad(a,b,c,d,u0,64+v0,u1,64+v1);tpage=old;

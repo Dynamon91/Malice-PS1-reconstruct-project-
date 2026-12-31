@@ -17,9 +17,9 @@ Using PIXEL_FORMAT 2
 plugin: /builtin_gpu
 plugin: /builtin_spu
 Plugins loaded.
-Loaded CD Image: <local workspace> (1876896 bytes).
-Track 01 DATA  - Start 00:02:00, Length 00:10:48
-End 00:12:48 (sector 948)
+Loaded CD Image: <local workspace> (1881600 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:50
+End 00:12:50 (sector 950)
 CheckCdrom: missing lic sector?
 CD-ROM Label: MALICE_CALIBRATION              
 CD-ROM ID: MALICEEXE
@@ -28,7 +28,7 @@ non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB
 Memory map is sub-par. Emitted code will be slow.
 Using 32-bit LUT
 HLE BIOS initialized.
-manual booting 'MALICE.EXE;1' pc=8005bf04
+manual booting 'MALICE.EXE;1' pc=8005cdcc
 note: running with HLE BIOS, expect compatibility problems
 ----------------------------------------------------------
 PASS boot after 31 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
@@ -63,7 +63,7 @@ PASS C cutaway duration 510 emulated VBlanks
 PASS C nest camera, caption, bird silhouette, freeze and return x0 z2500 mask 26, max 557 polys
 PASS C later clearing crystal collected, x176 z3501 mask 66, one nest visit
 witch path x176 z5415 mask 3e6
-PASS C witch 600 VBlanks, updates 300 max polygons 1081 overflow 0
+PASS C witch 600 VBlanks, updates 300 max polygons 1247 overflow 0
 PASS C spore and mushroom cutaway 540 VBlanks, page9 auto return, player frozen
 PASS C eleven observed main dialogue pages, input freeze, return x0 z6108 mask 7e6
 PASS C circle startle and square swipe distinct edge-triggered actions
@@ -99,18 +99,18 @@ PASS C daylight gem and tree collision
 day cap x781 z611 y-68 landings1
 PASS C jump onto red cap from shore
 PASS C ride invitation and input lock on cap
-PASS C daylight 600 VBlanks updates 150 max polygons 1437 overflow 0
+PASS C daylight 600 VBlanks updates 150 max polygons 1436 overflow 0
 PASS C boosted cap jump catches flying creature
 HAZE early tick=108 level=43 cutoff=2620 columns=0 tiles=41
-FLY pose 5 phase=3005 tip=-289 span=138 polys=48 grip=0 wings=3 hash=b85f9dfc
-FLY pose 6 phase=3430 tip=-287 span=88 polys=48 grip=0 wings=3 hash=b85f9dfc
-FLY pose 7 phase=3855 tip=-232 span=358 polys=48 grip=0 wings=3 hash=b85f9dfc
-FLY pose 0 phase=184 tip=-6 span=568 polys=48 grip=0 wings=3 hash=b85f9dfc
-FLY pose 1 phase=609 tip=210 span=290 polys=48 grip=0 wings=3 hash=b85f9dfc
-FLY pose 2 phase=1034 tip=229 span=30 polys=48 grip=0 wings=3 hash=b85f9dfc
-FLY pose 3 phase=1884 tip=173 span=304 polys=48 grip=0 wings=3 hash=b85f9dfc
-FLY pose 4 phase=2309 tip=-38 span=544 polys=48 grip=0 wings=3 hash=b85f9dfc
-FLY 74 distinct update samples, eight phase bins, tip -292..236 span 8..568 max polygons 52, exact grip
+FLY pose 4 phase=2395 tip=-92 span=532 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 5 phase=2820 tip=-270 span=260 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 6 phase=3245 tip=-291 span=62 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 7 phase=3670 tip=-271 span=212 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 0 phase=424 tip=141 span=460 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 1 phase=849 tip=235 span=76 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 2 phase=1274 tip=217 span=60 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 3 phase=1699 tip=206 span=142 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY 74 distinct update samples, eight phase bins, tip -292..235 span 8..568 max polygons 52, exact grip
 HAZE transition 47 updates maximum step 127 of 4096, max polygons 1214
 HAZE flight tick=400 level=4096 cutoff=720 columns=3 tiles=1
 PASS C attached flight toward islands under normal input
@@ -182,6 +182,7 @@ PASS C nest/mound reset, health and local foe restored
 PASS C revised rear silhouette and Bat in normal zoom
 PASS C side orbit preserves pose and gameplay state
 PASS C full idle side sway cycle preserves camera and gameplay state
+FRONTPHASE frame 14578 exact hair 4 blink 0
 PASS C face UV under front orbit
 PASS C rear and front three-quarter views at 45-degree orbit intervals
 PASS C open and closed face phases captured at fixed zoom and position
@@ -323,4 +324,4 @@ PASS C return to observed area-13 selector, no inferred original cause
 PASS C selector replay restores escort opening and all local state
 PASS C local escort reset restores opening
 PASS C escort study returns to original A forest
-Lightrec RAM usage: IR 501 KiB, CODE 2390 KiB, MIPS 464 KiB, TOTAL 6061 KiB, avg. IPI 5.148849
+Lightrec RAM usage: IR 511 KiB, CODE 2410 KiB, MIPS 468 KiB, TOTAL 6095 KiB, avg. IPI 5.146526

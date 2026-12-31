@@ -1,0 +1,10 @@
+PASS unchanged source day_scene.h
+PASS unchanged source day_birds.h
+PASS unchanged source day_alice_model.h
+PASS exe: fern crop exact, 75,500 landing pixels exact; different actor/idle phase only in bounded region
+PASS exe: all 96,000 original lower coastal pixels exact
+PASS exe: eight actual distinct visible scarlet flyer masks, 524..1001 selected pixels; unchanged material and grip; new animation samples
+PASS cue: fern crop exact, 75,500 landing pixels exact; different actor/idle phase only in bounded region
+PASS cue: all 96,000 original lower coastal pixels exact
+PASS cue: eight actual distinct visible scarlet flyer masks, 524..1001 selected pixels; unchanged material and grip; new animation samples
+PASS every current horizon view EXE/CUE pixel-identical

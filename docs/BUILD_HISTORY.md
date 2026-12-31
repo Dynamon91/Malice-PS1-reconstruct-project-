@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.63
+# Malice PS1 — native reconstruction study v0.64
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/2 curved trunks and dark bark
+## Milestone: C 6/1/2 witch path foliage and doorway camera
+
+Low folded tapered teal leaves at 24 path clumps, independently painted periodic slate/moss tiles and local lighting. Separate native no-leaf diagnostics quantify visible foliage; five local reference colors improve. A reproduced doorway camera bug that hid the cat behind the support tree or house is corrected across nine sampled orbit/zoom views, preserving control yaw and root. See docs/witch-path-camera-c-v064.md.
+
+## Previous work: C 6/1/2 curved trunks and dark bark
 
 Independently authored native bark material, bent/narrowed five-ring silhouettes, low flared root buttresses and placement/height-dependent green and cool-blue shading. The fifteen original collision centers and radii remain untouched. Five local bark colors move toward C reference samples, while all six v0.62 ground regions and 200,558 model/HUD/collectible marker pixels remain exact. A native no-trunk diagnostic verifies the projected root change without changing physics. See docs/cat-trunks-c-v063.md.
 

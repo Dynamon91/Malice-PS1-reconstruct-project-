@@ -10,6 +10,12 @@ from PIL import Image
 from scipy.ndimage import label
 
 root=Path(__file__).resolve().parents[1]
+argv=sys.argv[1:]
+def option(key,default):
+ if key not in argv:return default
+ i=argv.index(key);out=Path(argv[i+1]);del argv[i:i+2];return out
+capture_root=option('--capture-root',root/'build')
+log_root=option('--log-root',root/'build')
 def rgb(p):return np.asarray(Image.open(p).convert('RGB'),dtype=np.uint8)
 def sha(a):return hashlib.sha256(a.tobytes()).hexdigest()
 def comp(a,box,mode):
@@ -46,7 +52,7 @@ def verify():
  v=json.loads((root/'tests/day_fern_baseline.json').read_text())
  ref=v['source']
  for fmt in ('exe','cue'):
-  base=root/f'build/horizon-{fmt}';log=(root/f'build/test-horizon-{fmt}.log').read_text()
+  base=capture_root/f'horizon-{fmt}';log=(log_root/f'test-horizon-{fmt}.log').read_text()
   assert 'FERNS landing mask=f polys=126 far=0 camera=1560,-730,1320' in log
   assert 'FERNS orbit union=1f max=142 far=0' in log
   assert 'HAZE orbit 79 shore views, 49 open views, max 3 forms, max polygons 507' in log
@@ -57,8 +63,8 @@ def verify():
   print(f'PASS {fmt}: all five patches submitted over orbit, zero unsupported distant bark proxies, old support/flight/haze intact')
   b=rgb(base/'day-island-land.ppm');new=scene(b,'new');old=v['old']
   assert sha(b)==v['new_sha256'] and new==v['new']
-  if len(sys.argv)>1:
-   a=rgb(Path(sys.argv[1])/f'horizon-{fmt}/day-island-land.ppm')
+  if len(argv)>0:
+   a=rgb(Path(argv[0])/f'horizon-{fmt}/day-island-land.ppm')
    assert sha(a)==v['old_sha256'] and scene(a,'old')==old
   for k in ('cap_width','cap_height','actor_height'):
    t=ref[k]/2
@@ -68,8 +74,8 @@ def verify():
   print(f'PASS {fmt}: selected unsupported warm bark pixels {old["warm"]} -> {new["warm"]}; reference {ref["warm"]}')
   z=b[143:180,103:143]
   assert sha(z)==v['fern']['final_crop_sha'] and sprout(b)==v['fern']['new']
-  if len(sys.argv)>2:
-   a=rgb(Path(sys.argv[2]));assert sha(a)==v['fern']['diagnostic_sha']
+  if len(argv)>1:
+   a=rgb(Path(argv[1]));assert sha(a)==v['fern']['diagnostic_sha']
    d=(a[143:180,103:143]!=z).any(2);ys,xs=np.where(d)
    assert int(d.sum())==v['fern']['changed'] and [int(np.ptp(xs)+1),int(np.ptp(ys)+1)]==v['fern']['bbox']
    assert sprout(a)==v['fern']['old']
@@ -79,7 +85,7 @@ def verify():
   for name,s in v['shore'].items():
    b=rgb(base/name)
    assert sha(b[180:])==s
-   if len(sys.argv)>1:assert np.array_equal(b[180:],rgb(Path(sys.argv[1])/f'horizon-{fmt}'/name)[180:])
+   if len(argv)>0:assert np.array_equal(b[180:],rgb(Path(argv[0])/f'horizon-{fmt}'/name)[180:])
    n+=b[180:].shape[0]*b.shape[1]
   assert n==96000
   print(f'PASS {fmt}: 96,000 unaffected lower coastal pixels exact')
@@ -87,8 +93,8 @@ def verify():
   for name,s in v['flyer'].items():
    b=rgb(base/name);m=redmask(b)
    assert sha(m.astype(np.uint8))==s['mask_sha'] and sha(b[m])==s['rgb_sha'] and m.sum()==s['count']
-   if len(sys.argv)>1:
-    a=rgb(Path(sys.argv[1])/f'horizon-{fmt}'/name)
+   if len(argv)>0:
+    a=rgb(Path(argv[0])/f'horizon-{fmt}'/name)
     assert np.array_equal(redmask(a),m) and np.array_equal(a[m],b[m])
    n+=int(m.sum())
   assert n==5764

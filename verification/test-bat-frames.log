@@ -3,5 +3,5 @@ PASS 64x64 RGB555 day_alice_blink ca7d84818c68a0b500a35f405d9a9647065bf9340396ba
 PASS 64x64 RGB555 day_bat_wood c6e46192014c6b1d3e8eb22ad56ebdd280b804aef9b2ac7c44a300a9e4f25a10
 PASS 64x64 RGB555 day_bat_metal 056f1cdd1be528ad35dc1bb06917f2ac9c430172fff9aeaaea3fe015fc354ab5
 PASS rear: silver=850; olive end=858; amber=0
-PASS side: silver=568; dark engraved center/edge=161; side; 18/29 in original bounds
+PASS side: silver=568; dark engraved center/edge=161; side; 17/29 in original bounds
 PASS front: silver=450; exposed handle colors=502
