@@ -693,3 +693,10 @@ See [evidence notes](wing-warm-trunk-v129.md).
 The prominent side branch on the golden right-hand trunk visible in C240 is represented by six independent native textured triangles, with a broad angular root, rising taper and a visible side bevel. The existing bark material, trunk, terrain and all collision and controls remain unchanged. Exact source branch depth, placement and hidden geometry remain unknown. 68 native late-route views, 25 changed, 11,594 changes within the added branch support; 63 of 67 early views exact, with four approach views and 640 branch-only changes. Removing the inserted branch restores exact previous source and byte-identical native EXE. All 441,345 prior rider-support pixels remain visible. The same 329 actual moving updates take 1,110 VBlanks; packet peak 42,728→42,920 bytes, zero rejects. Earlier 5,632 stress updates and 39 human/44 witch/409 riddle poses remain exact per format; 240 controller checks per format.
 
 See [evidence notes](wing-warm-fork-v130.md).
+
+
+### v0.131 airborne appendage pose
+
+The two red appendages now blend smoothly from the existing swept pose to a tall tapered raised pose using the current native jump height. The visible rising silhouettes in C238.75, C239.75–240 and C242.25 guide this independent animation; their exact original identity, rig and input remain unknown. Head, body, topology, materials, ground pose, jump physics and controls are unchanged. 67 early native views, five changed with 18,365 appendage-only pixels; 68 late views, seven changed with 25,223 appendage-only pixels. Neutral appendage-off diagnostic scenes and actual gameplay states are exact. At the selected native apex, the visible appendage mask changes from 141×75 to 59×91 pixels, establishing the intended horizontal-to-raised silhouette, not exact source scale. The same 329 actual moving updates take 1,110 VBlanks; packet peak 42,920 bytes unchanged, zero rejects. Earlier idle 200/600 and 186 advances exact. Earlier 5,632 stress updates and 39 human/44 witch/409 riddle poses remain exact per format; 240 controller checks per format.
+
+See [evidence notes](wing-air-pose-v131.md).

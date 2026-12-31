@@ -202,6 +202,24 @@ static void wing_appendage_draw(int side,int bob){
   {{side*(104-fold/2),-179-bob+f,-54},{side*96,-146-bob+f+bend/3,-88}},
   {{side*(151-fold),-157-bob+f+bend,-88},{side*(145-fold),-146-bob+f+bend,-105}}
  };
+ // C238.75, C239.75--240 and C242.25 show the two red
+ // appendages raised high during airborne-looking poses, then swept
+ // laterally. Blend the current native flight pose only with jump
+ // height; exact original animation and appendage identity unknown.
+ if(!wing_tutorial&&!grounded){
+  int rise=clamp(-player.y*256/140,0,256);
+  Pos up[4][2]={
+   {{side*23,-167-bob,-3},{side*27,-151-bob,-19}},
+   {{side*39,-225-bob+f/10,-8},{side*20,-218-bob+f/10,-27}},
+   {{side*57,-272-bob+f/8,-23},{side*23,-265-bob+f/8,-46}},
+   {{side*49,-335-bob+f/12,-52},{side*43,-324-bob+f/12,-58}}
+  };
+  for(int j=1;j<4;j++)for(int k=0;k<2;k++){
+   edge[j][k].x+=(up[j][k].x-edge[j][k].x)*rise/256;
+   edge[j][k].y+=(up[j][k].y-edge[j][k].y)*rise/256;
+   edge[j][k].z+=(up[j][k].z-edge[j][k].z)*rise/256;
+  }
+ }
  Pos back[4][2];
  for(int j=0;j<4;j++)for(int k=0;k<2;k++){
   back[j][k]=edge[j][k];back[j][k].z-=j==0?4:j==3?3:12;

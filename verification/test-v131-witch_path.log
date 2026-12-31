@@ -1,0 +1,36 @@
+WPATH approach frame 6736 yaw 0 root 0 0 5921 heading 0 page 0 demo 0 mask 7e6 polys 500
+WPATH dialog frame 6820 yaw 0 root 0 0 6108 heading 1024 page 1 demo 0 mask 7e6 polys 675
+PASS C witch 600 VBlanks, updates 300 max polygons 1319 overflow 0
+WPATH items frame 7680 yaw 0 root 0 0 6108 heading 1024 page 6 demo 0 mask 7e6 polys 675
+WPATH circle frame 8389 yaw 0 root 0 0 6108 heading 1024 page 10 demo 0 mask 7e6 polys 631
+WPATH square frame 8551 yaw 0 root 0 0 6108 heading 1024 page 11 demo 0 mask 7e6 polys 631
+WPATH door frame 8862 yaw 0 root 0 0 6680 heading 0 page 0 demo 0 mask 7e6 polys 253
+WPATH door-side frame 8898 yaw 1024 root 0 0 6680 heading 0 page 0 demo 0 mask 7e6 polys 253
+WITCHCAM side yaw 1024 angle 512 blocked 1 eye -317 -570 6363 root 0 0 6680
+WITCHCAM 0 yaw 1024 angle 512 blocked 1 eye -317 -570 6363 root 0 0 6680
+WITCHCAM 1 yaw 1536 angle 512 blocked 1 eye -317 -570 6363 root 0 0 6680
+WITCHCAM 2 yaw 2048 angle 4032 blocked 1 eye 44 -570 6236 root 0 0 6680
+WITCHCAM 3 yaw 2560 angle 3008 blocked 1 eye 445 -570 6724 root 0 0 6680
+WITCHCAM 4 yaw 3072 angle 3072 blocked 0 eye 447 -570 6680 root 0 0 6680
+WITCHCAM 5 yaw 3584 angle 3584 blocked 0 eye 318 -570 6363 root 0 0 6680
+WITCHCAM 6 yaw 0 angle 0 blocked 0 eye 0 -570 6233 root 0 0 6680
+WITCHCAM 7 yaw 512 angle 512 blocked 0 eye -317 -570 6363 root 0 0 6680
+WITCHCAM zoom yaw 512 angle 512 blocked 0 eye -287 -515 6393 root 0 0 6680
+WPATH approach frame 6736 yaw 0 root 0 0 5921 heading 0 page 0 demo 0 mask 7e6 polys 500
+WPATH dialog frame 6820 yaw 0 root 0 0 6108 heading 1024 page 1 demo 0 mask 7e6 polys 675
+PASS C witch 600 VBlanks, updates 300 max polygons 1319 overflow 0
+WPATH items frame 7680 yaw 0 root 0 0 6108 heading 1024 page 6 demo 0 mask 7e6 polys 675
+WPATH circle frame 8389 yaw 0 root 0 0 6108 heading 1024 page 10 demo 0 mask 7e6 polys 631
+WPATH square frame 8551 yaw 0 root 0 0 6108 heading 1024 page 11 demo 0 mask 7e6 polys 631
+WPATH door frame 8862 yaw 0 root 0 0 6680 heading 0 page 0 demo 0 mask 7e6 polys 253
+WPATH door-side frame 8898 yaw 1024 root 0 0 6680 heading 0 page 0 demo 0 mask 7e6 polys 253
+WITCHCAM side yaw 1024 angle 512 blocked 1 eye -317 -570 6363 root 0 0 6680
+WITCHCAM 0 yaw 1024 angle 512 blocked 1 eye -317 -570 6363 root 0 0 6680
+WITCHCAM 1 yaw 1536 angle 512 blocked 1 eye -317 -570 6363 root 0 0 6680
+WITCHCAM 2 yaw 2048 angle 4032 blocked 1 eye 44 -570 6236 root 0 0 6680
+WITCHCAM 3 yaw 2560 angle 3008 blocked 1 eye 445 -570 6724 root 0 0 6680
+WITCHCAM 4 yaw 3072 angle 3072 blocked 0 eye 447 -570 6680 root 0 0 6680
+WITCHCAM 5 yaw 3584 angle 3584 blocked 0 eye 318 -570 6363 root 0 0 6680
+WITCHCAM 6 yaw 0 angle 0 blocked 0 eye 0 -570 6233 root 0 0 6680
+WITCHCAM 7 yaw 512 angle 512 blocked 0 eye -317 -570 6363 root 0 0 6680
+WITCHCAM zoom yaw 512 angle 512 blocked 0 eye -287 -515 6393 root 0 0 6680
