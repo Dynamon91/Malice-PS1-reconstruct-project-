@@ -574,3 +574,10 @@ The early winged route uses native Gouraud shaded textured polygons, dark forest
 Two independently authored opaque 64 × 64 native texture tiles refine dark teal floor and organic moss bark from C178/205/210. The local light palette is adjusted to preserve the original-style deep green shade and localized cyan illumination. Other atlas words and game state remain exact.
 
 67 actual paired views, 2,609,324 changed pixels confined to the bark/floor support; independent neutral renders exact. All four selected local palette samples improve, aggregate distance 1,059 to 544, not an overall fidelity score. Full suite 240 per format. See docs/wing-material-v113.md.
+
+
+## Milestone v0.114: Sculpted tree trunks and roots
+
+The early forest trees feature more irregular four-ring flared trunks, taper and five raised textured root buttresses. Actual gameplay centers, collision radii, existing occlusion guard and lighting remain unchanged; root extents stay within earlier bounds.
+
+67 actual paired views, 1,809,943 pixel changes confined to tree support. Independently suppressed rider diagnostics confirm all 415,595 formerly visible rider-support pixels remain visible with 1,193 additional support pixels in five views. No new rider occlusion. Full suite 240 per format. See docs/wing-trunk-v114.md.

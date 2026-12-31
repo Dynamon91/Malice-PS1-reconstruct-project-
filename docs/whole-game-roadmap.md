@@ -146,3 +146,8 @@ The early winged route uses native Gouraud shaded textured polygons, dark forest
 ### v0.113 Native bark and forest floor materials
 
 Two independently authored opaque 64 × 64 native texture tiles refine dark teal floor and organic moss bark from C178/205/210. The local light palette is adjusted to preserve the original-style deep green shade and localized cyan illumination. Other atlas words and game state remain exact. 67 fixed-phase material-only views. Further source-guided model, environment and UI work remains.
+
+
+### v0.114 Sculpted tree trunks and roots
+
+The early forest trees feature more irregular four-ring flared trunks, taper and five raised textured root buttresses. Actual gameplay centers, collision radii, existing occlusion guard and lighting remain unchanged; root extents stay within earlier bounds. 67 fixed-phase tree-only views. Further source-guided model, environment and UI work remains.

@@ -127,14 +127,32 @@ static void wing_tree_draw(WingTree t){
  if(abs_i(t.z-player.z)>1700||!coarse_visible(t.x,t.z,t.r+160))return;
  // Keep the rider visible at local tree contact and from the chase camera.
  if(!wing_tutorial&&t.z>player.z-500&&t.z<player.z+150&&abs_i(t.x-player.x)<t.r+75)return;
- Pos r[4][8];for(int j=0;j<4;j++)for(int i=0;i<8;i++){int a=i*512,rr=t.r+(j==0?25:0)-j*12;r[j][i]=(Pos){t.x+mul(rr,icos(a))+j*6,-j*t.h/3,t.z+mul(rr,isin(a))};}
+ // Irregular flared stem/shoulder profile, preserving the existing
+ // tree center, gameplay hazard radius and supported local path.
+ Pos r[4][8];int seed=(abs_i(t.x)+t.z/13)&7;
+ static const short rim[]={107,94,112,97,102,92,109,96};
+ for(int j=0;j<4;j++)for(int i=0;i<8;i++){
+  int a=i*512,rr=(t.r+(j==0?25:0)-j*12)*rim[(i+seed+j)&7]/100;
+  int yy=j==0?0:j==1?-t.h/7:j==2?-t.h*2/5:-t.h;
+  r[j][i]=(Pos){t.x+mul(rr,icos(a))+j*(4+(seed&3)),yy,t.z+mul(rr,isin(a))+j*((seed&3)-1)*6};
+ }
  uint16_t old=tpage;tpage=wing_page;unsigned light[4][8];
  for(int j=0;j<4;j++)for(int i=0;i<8;i++)light[j][i]=wing_local_light(r[j][i].x,r[j][i].y,r[j][i].z,1);
  for(int j=0;j<3;j++)for(int i=0;i<8;i++){
   int n=(i+1)&7;wing_lit_quad(r[j+1][i],r[j+1][n],r[j][i],r[j][n],64,0,127,63,light[j+1][i],light[j+1][n],light[j][i],light[j][n]);
  }
+ // Five raised angular buttresses replace the thin flat triangular
+ // root panels, with a textured dark side and taper into the floor.
+ for(int i=0;i<5;i++){
+  int k=(i*8/5+seed)&7,n=(k+1)&7,a=k*512+256;
+  Pos tip={t.x+mul(t.r+60,icos(a)),0,t.z+mul(t.r+60,isin(a))};
+  Pos ridge={(r[1][k].x+r[1][n].x)/2,-t.h/9,(r[1][k].z+r[1][n].z)/2};
+  unsigned tl=wing_local_light(tip.x,tip.y,tip.z,1);
+  unsigned rl=wing_local_light(ridge.x,ridge.y,ridge.z,1);
+  wing_lit_tri(r[0][k],tip,ridge,64,63,96,63,64,10,light[0][k],tl,rl);
+  wing_lit_tri(tip,r[0][n],ridge,96,63,127,63,127,10,tl,light[0][n],rl);
+ }
  texture_tint=0;tpage=old;
- for(int i=0;i<5;i++){int a=i*819;Pos tip={t.x+mul(t.r+60,icos(a)),0,t.z+mul(t.r+60,isin(a))};tri(tip,r[0][i],r[1][i],0x293817);}
  for(int i=0;i<8;i++){int a=i*512;Pos top={t.x+mul(t.r*2,icos(a)),-t.h+80,t.z+mul(t.r*2,isin(a))};tri((Pos){t.x,-t.h-100,t.z},top,(Pos){t.x+mul(t.r*3,icos(a+390)),-t.h+150,t.z+mul(t.r*3,isin(a+390))},0x21461b);}
 }
 /* C174--205: broad red-gold swept appendages on the rear silhouette.
