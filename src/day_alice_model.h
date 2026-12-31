@@ -17,13 +17,21 @@ static void day_alice_load(void){
  day_alice_facepage=getTPage(2,0,832,256);day_alice_blinkpage=getTPage(2,0,896,256);
  day_bat_woodpage=getTPage(2,0,640,256);day_bat_metalpage=getTPage(2,0,704,256);day_alice_hairpage=getTPage(2,0,960,256);day_alice_clothingpage=getTPage(2,0,960,256);
 }
-static void day_a_face_tri(Pos a,Pos b,Pos c,int bob){
- uint16_t saved=tpage;int old=texture_tint;tpage=alice_blink?day_alice_blinkpage:day_alice_facepage;if(day_hurt_timer&&(day_hurt_timer&4))texture_tint=0xff5555;
+// Angular UVs are attached to the head vertices. The old planar x mapping
+// compressed the outer eye toward the side and made it disappear in profile.
+static void day_a_face_tri(Pos a,Pos b,Pos c,int ua,int ub,int uc,int bob,int shade){
+ uint16_t saved=tpage;int os=texture_shade,ot=texture_tint;
+ tpage=alice_blink?day_alice_blinkpage:day_alice_facepage;texture_shade=shade;
+ texture_tint=day_hurt_timer&&(day_hurt_timer&4)?0xff5555:0;
  ttri(alice_local(a.x,a.y,a.z),alice_local(b.x,b.y,b.z),alice_local(c.x,c.y,c.z),
- clamp((a.x+30)*63/60,0,63),192+clamp((a.y+194+bob)*63/78,0,63),
- clamp((b.x+30)*63/60,0,63),192+clamp((b.y+194+bob)*63/78,0,63),
- clamp((c.x+30)*63/60,0,63),192+clamp((c.y+194+bob)*63/78,0,63));
- tpage=saved;texture_tint=old;
+ ua,192+clamp((a.y+194+bob)*63/78,0,63),
+ ub,192+clamp((b.y+194+bob)*63/78,0,63),
+ uc,192+clamp((c.y+194+bob)*63/78,0,63));
+ tpage=saved;texture_shade=os;texture_tint=ot;
+}
+static int day_face_u(int i){
+ // Facial arc 337.5° -> 202.5° wraps around both temples; the front is U31.
+ int k=(i+1)&15;return 63-clamp(k,0,10)*63/10;
 }
 static void day_a_hair_tri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2,int shade){
  uint16_t saved=tpage;int os=texture_shade,ot=texture_tint;
@@ -37,37 +45,43 @@ static void day_a_hair_quad(Pos a,Pos b,Pos c,Pos d,int u0,int u1,int v0,int v1,
  day_a_hair_tri(b,d,c,u1,v0,u1,v1,u0,v1,shade);
 }
 static void day_a_head(int bob){
- // Unified cranial shell: band is an integral strip, not a second
- // intersecting mesh. Round crown and fuller cheeks follow C and stills.
- enum {R=8,N=12};
- const int rx[R]={14,22,25,27,30,30,26,17},rz[R]={16,22,25,27,29,30,27,17};
- const int yy[R]={-199,-194,-188,-180,-165,-148,-132,-122},zc[R]={-2,-2,-1,-1,2,4,7,8};
- Pos ring[R][N],top={0,-207-bob,-3},chin={0,-116-bob,9};
+ // Profile study C730 + user-10/11: wider cheek arc and a small forward
+ // muzzle/nose plane; angular face UVs extend one facet behind each temple.
+ // Band remains integrated. The head is a closed native low-poly shell.
+ enum {R=8,N=16};
+ const int rx[R]={14,22,25,27,30,31,27,18},rz[R]={16,22,25,27,30,32,28,18};
+ const int yy[R]={-199,-194,-188,-180,-165,-148,-132,-122},zc[R]={-2,-2,-1,-1,3,6,9,10};
+ Pos ring[R][N],top={0,-207-bob,-3},chin={0,-116-bob,12};
  for(int j=0;j<R;j++)for(int i=0;i<N;i++){
-  int ang=i*4096/N;ring[j][i]=(Pos){mul(rx[j],icos(ang)),yy[j]-bob,mul(rz[j],isin(ang))+zc[j]};
+  int ang=i*4096/N,front=isin(ang),zp=mul(rz[j],front)+zc[j];
+  // Small nose ridge and fuller forward cheek, not a separate billboard.
+  if(j==5&&i==4)zp+=4;
+  if(j==6&&(i==3||i==4||i==5))zp+=2;
+  ring[j][i]=(Pos){mul(rx[j],icos(ang)),yy[j]-bob,zp};
  }
  for(int i=0;i<N;i++){
-  int n=(i+1)%N,face=i<N/2,shade=100+mul(24,icos(i*4096/N-1024));
-  int u0=(i%6)*63/6,u1=(i%6+1)*63/6;
-  // Closed crown even when the camera exposes upper/back facets.
+  int n=(i+1)%N,face=i==15||i<9,shade=100+mul(24,icos(i*256-1024));
+  int u0=(i%8)*63/8,u1=(i%8+1)*63/8,fu0=day_face_u(i),fu1=day_face_u(n);
+  int fshade=118+mul(10,isin(i*256+128));
   int old=cull_back;cull_back=0;
   day_a_hair_tri(top,ring[0][i],ring[0][n],(u0+u1)/2,0,u0,11,u1,11,shade);
   cull_back=old;
   for(int j=0;j<R-1;j++){
    if(j==2){
-    unsigned col=tint(0x3976d8,213+mul(36,isin(i*4096/N)));
+    unsigned col=tint(0x3976d8,213+mul(36,isin(i*256)));
     a_quad(ring[j][i],ring[j][n],ring[j+1][i],ring[j+1][n],col);
    }else if(face&&j>=3){
-    day_a_face_tri(ring[j][i],ring[j][n],ring[j+1][i],bob);day_a_face_tri(ring[j][n],ring[j+1][n],ring[j+1][i],bob);
+    day_a_face_tri(ring[j][i],ring[j][n],ring[j+1][i],fu0,fu1,fu0,bob,fshade);
+    day_a_face_tri(ring[j][n],ring[j+1][n],ring[j+1][i],fu1,fu1,fu0,bob,fshade);
    }else day_a_hair_quad(ring[j][i],ring[j][n],ring[j+1][i],ring[j+1][n],u0,u1,j*63/(R-1),(j+1)*63/(R-1),shade);
   }
-  if(face)day_a_face_tri(chin,ring[R-1][n],ring[R-1][i],bob);
+  if(face)day_a_face_tri(chin,ring[R-1][n],ring[R-1][i],(fu0+fu1)/2,fu1,fu0,bob,fshade);
   else day_a_hair_tri(chin,ring[R-1][n],ring[R-1][i],(u0+u1)/2,63,u1,61,u0,61,shade);
  }
- // Two short, narrow textured temple locks blending into the scalp.
+ // Narrow swept locks sit behind the projected eye surface.
  for(int side=-1;side<=1;side+=2){
-  Pos a={side*23,-181-bob,11},b={side*31,-171-bob,8},
-      c={side*26,-153-bob,17},d={side*30,-144-bob,9},e={side*33,-158-bob,9};
+  Pos a={side*24,-181-bob,8},b={side*31,-171-bob,1},
+      c={side*29,-153-bob,10},d={side*30,-144-bob,2},e={side*34,-158-bob,1};
   int old=cull_back;cull_back=0;
   day_a_hair_tri(a,b,c,8,2,49,10,14,43,127);
   day_a_hair_tri(b,e,c,49,10,58,39,14,43,108);

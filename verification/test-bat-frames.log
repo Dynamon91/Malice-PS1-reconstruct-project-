@@ -4,4 +4,4 @@ PASS 64x64 RGB555 day_bat_wood c6e46192014c6b1d3e8eb22ad56ebdd280b804aef9b2ac7c4
 PASS 64x64 RGB555 day_bat_metal 056f1cdd1be528ad35dc1bb06917f2ac9c430172fff9aeaaea3fe015fc354ab5
 PASS rear: silver=850; olive end=858; amber=0
 PASS side: silver=556; dark engraved center/edge=160; side-sway-00; 16/29 in original bounds
-PASS front: silver=438; exposed handle colors=562
+PASS front: silver=450; exposed handle colors=502

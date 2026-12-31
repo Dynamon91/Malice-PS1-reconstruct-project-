@@ -1,5 +1,5 @@
 PASS expression map differences localized: 777 texels, extent x9-53 y20-44
 PASS green iris regions: open=193, closed=0
-PASS rendered eyes open: 43 left and 40 right green pixels
+PASS rendered eyes open: 45 left and 36 right green pixels
 PASS rendered eyelids closed: 0 residual green pixels
-PASS native expression transition: 395 changed face-region pixels
+PASS native expression transition: 481 changed face-region pixels

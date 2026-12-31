@@ -93,7 +93,7 @@ PASS C daylight gem and tree collision
 day cap x781 z611 y-68 landings1
 PASS C jump onto red cap from shore
 PASS C ride invitation and input lock on cap
-PASS C daylight 600 VBlanks updates 150 max polygons 1242 overflow 0
+PASS C daylight 600 VBlanks updates 150 max polygons 1273 overflow 0
 PASS C boosted cap jump catches flying creature
 PASS C attached flight toward islands under normal input
 PASS C release above first island
@@ -304,4 +304,4 @@ PASS C return to observed area-13 selector, no inferred original cause
 PASS C selector replay restores escort opening and all local state
 PASS C local escort reset restores opening
 PASS C escort study returns to original A forest
-Lightrec RAM usage: IR 440 KiB, CODE 2066 KiB, MIPS 396 KiB, TOTAL 5608 KiB, avg. IPI 5.208036
+Lightrec RAM usage: IR 440 KiB, CODE 2067 KiB, MIPS 396 KiB, TOTAL 5609 KiB, avg. IPI 5.209178
