@@ -6,6 +6,7 @@
 #include "wing_late_textures.h"
 #include "wing_gold_floor.h"
 #include "wing_stump_texture.h"
+#include "wing_warm_bark.h"
 static uint16_t wing_page,wing_late_page,wing_dust_page,wing_gold_floor_page;
 static unsigned wing_late_seen,wing_gems,wing_gem_flash,wing_gem_last,wing_heart_seen,wing_tunnel_seen,wing_tunnel_exit,wing_end_tick;
 enum {WING_END_Z=7900,WING_GEMS=6,WING_HAZARDS=7};
@@ -37,6 +38,7 @@ static void wing_load(void){
  RECT r={640,256,128,64},l={640,320,128,64};dialog_upload_indexed(&r,(IndexedTexture)INDEXED_TEXTURE(wing_atlas_upper));dialog_upload_indexed(&l,(IndexedTexture)INDEXED_TEXTURE(wing_atlas_lower));wing_page=getTPage(2,0,640,256);RECT q={768,256,128,64};dialog_upload(&q,(PackedTexture)PACKED_TEXTURE(wing_late_tex_rle));wing_late_page=getTPage(2,0,768,256);RECT dust={896,256,64,64};dialog_upload(&dust,(PackedTexture)PACKED_TEXTURE(wing_dust_tex_rle));wing_dust_page=getTPage(2,0,896,256);
  RECT gold={960,256,64,64};dialog_upload(&gold,(PackedTexture)PACKED_TEXTURE(wing_gold_floor_tex));wing_gold_floor_page=getTPage(2,0,960,256);
  RECT stump={768,320,64,64};dialog_upload(&stump,(PackedTexture)PACKED_TEXTURE(wing_stump_tex));
+ RECT warm={832,320,64,64};dialog_upload_indexed(&warm,(IndexedTexture)INDEXED_TEXTURE(wing_warm_bark_tex));
  day_alice_load();day_combat_load();wing_reset();
 }
 static void wing_step(unsigned keys,unsigned pressed){
@@ -150,10 +152,17 @@ static void wing_tree_draw(WingTree t){
   int yy=j==0?0:j==1?-t.h/7:j==2?-t.h*2/5:-t.h;
   r[j][i]=(Pos){t.x+mul(rr,icos(a))+j*(4+(seed&3)),yy,t.z+mul(rr,isin(a))+j*((seed&3)-1)*6};
  }
- uint16_t old=tpage;tpage=wing_page;unsigned light[4][8];
- for(int j=0;j<4;j++)for(int i=0;i<8;i++)light[j][i]=wing_local_light(r[j][i].x,r[j][i].y,r[j][i].z,1);
+ int warm=t.x>0&&t.z==4690;
+ uint16_t old=tpage;tpage=warm?wing_late_page:wing_page;unsigned light[4][8];
+ int v0=warm?64:0,v1=warm?127:63;
+ if(warm){
+  int phase=clamp(850-abs_i(t.z-player.z-260)/2-abs_i(t.x-player.x)/3,0,850);
+  unsigned col=((58+phase*180/850)<<16)|((48+phase*147/850)<<8)|(15+phase*35/850);
+  static const short shades[]={148,170,194,225,249,240,217,178};
+  for(int j=0;j<4;j++)for(int i=0;i<8;i++)light[j][i]=tint(col,shades[i]-(j==3?10:0));
+ }else for(int j=0;j<4;j++)for(int i=0;i<8;i++)light[j][i]=wing_local_light(r[j][i].x,r[j][i].y,r[j][i].z,1);
  for(int j=0;j<3;j++)for(int i=0;i<8;i++){
-  int n=(i+1)&7;wing_lit_quad(r[j+1][i],r[j+1][n],r[j][i],r[j][n],64,0,127,63,light[j+1][i],light[j+1][n],light[j][i],light[j][n]);
+  int n=(i+1)&7;wing_lit_quad(r[j+1][i],r[j+1][n],r[j][i],r[j][n],64,v0,127,v1,light[j+1][i],light[j+1][n],light[j][i],light[j][n]);
  }
  // Five raised angular buttresses replace the thin flat triangular
  // root panels, with a textured dark side and taper into the floor.
@@ -163,8 +172,8 @@ static void wing_tree_draw(WingTree t){
   Pos ridge={(r[1][k].x+r[1][n].x)/2,-t.h/9,(r[1][k].z+r[1][n].z)/2};
   unsigned tl=wing_local_light(tip.x,tip.y,tip.z,1);
   unsigned rl=wing_local_light(ridge.x,ridge.y,ridge.z,1);
-  wing_lit_tri(r[0][k],tip,ridge,64,63,96,63,64,10,light[0][k],tl,rl);
-  wing_lit_tri(tip,r[0][n],ridge,96,63,127,63,127,10,tl,light[0][n],rl);
+  wing_lit_tri(r[0][k],tip,ridge,64,v1,96,v1,64,v0+10,light[0][k],warm?light[0][k]:tl,warm?light[1][k]:rl);
+  wing_lit_tri(tip,r[0][n],ridge,96,v1,127,v1,127,v0+10,warm?light[0][n]:tl,light[0][n],warm?light[1][n]:rl);
  }
  texture_tint=0;tpage=old;
  for(int i=0;i<8;i++){int a=i*512;Pos top={t.x+mul(t.r*2,icos(a)),-t.h+80,t.z+mul(t.r*2,isin(a))};tri((Pos){t.x,-t.h-100,t.z},top,(Pos){t.x+mul(t.r*3,icos(a+390)),-t.h+150,t.z+mul(t.r*3,isin(a+390))},0x21461b);}
