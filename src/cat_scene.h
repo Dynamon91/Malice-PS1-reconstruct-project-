@@ -6,6 +6,7 @@
  */
 #include "cat_textures.h"
 #include "cat_tail_texture.h"
+#include "cat_crown_texture.h"
 #include "cat_bark_texture.h"
 static void pond_reset(void);static void pond_load(void);static int pond_solid(int x,int z);
 static void witch_reset(void);static void witch_load(void);static int witch_solid(int x,int z);
@@ -68,10 +69,11 @@ static void cat_reset(void){
 /* The day scene reuses the same VRAM words. Restore all cat materials
  * on every entry, not only once at system boot. */
 static void cat_load_model(void){
- RECT r={896,64,64,64},q={896,128,64,64},t={960,192,64,64};
+ RECT r={896,64,64,64},q={896,128,64,64},t={960,192,64,64},c={960,128,64,32};
  DrawSync(0);LoadImage(&r,(const uint32_t*)cat_body_tex);DrawSync(0);
  LoadImage(&q,(const uint32_t*)cat_face_tex);DrawSync(0);
  dialog_upload(&t,(PackedTexture)PACKED_TEXTURE(cat_tail_tex_rle));
+ dialog_upload(&c,(PackedTexture)PACKED_TEXTURE(cat_crown_tex_rle));
 }
 static void cat_load_ground(void){
  cat_load_model();forest_reload_shared();
@@ -218,6 +220,14 @@ static void cat_head_ttri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,i
 static void cat_ear_tri(int side,Pos a,Pos b,Pos c,unsigned rgb){
  if(side>0)cat_head_tri(a,b,c,rgb);else cat_head_tri(a,c,b,rgb);
 }
+/* Only the red outer fold uses the neutral striped material. Preserve
+ * the existing per-face red shading and the pale inner-ear geometry. */
+static void cat_ear_ttri(int side,Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2,unsigned rgb){
+ int saved=texture_tint;texture_tint=rgb;
+ if(side>0)cat_head_ttri(a,b,c,u0,v0,u1,v1,u2,v2);
+ else cat_head_ttri(a,c,b,u0,v0,u2,v2,u1,v1);
+ texture_tint=saved;
+}
 static void cat_tquad(Pos a,Pos b,Pos c,Pos d,int u0,int v0,int u1,int v1){
  cat_ttri(a,b,c,u0,v0,u1,v0,u0,v1);cat_ttri(b,d,c,u1,v0,u1,v1,u0,v1);
 }
@@ -338,6 +348,12 @@ static void cat_draw(void){
     cat_head_tri(pw,qw,cw,i==4?0xbdcbd4:shade);
     cat_head_tri(pw,bw,qw,i==7?0xdbe9e2:shade);
     cat_head_tri(bw,dw,qw,i==7?0xbdcbd4:shade);
+   }else if(j==0&&(i==4||i==7)){
+    // C461.00 lateral crown: dark tapered bars, central rear still red.
+    // Reuse the same four vertices, winding, order and native geometry.
+    int u=i==4?64:80,uu=u+15;
+    cat_head_ttri(aw,bw,cw,u,128,uu,128,u,159);
+    cat_head_ttri(bw,dw,cw,uu,128,uu,159,u,159);
    }else{
     cat_head_tri(aw,bw,cw,shade);
     cat_head_tri(bw,dw,cw,shade);
@@ -369,9 +385,12 @@ static void cat_draw(void){
   cat_ear_tri(side,b,c,k,0xed4e17);cat_ear_tri(side,b,k,j,0xd63c12);
   cat_ear_tri(side,c,a,i,0xc8350f);cat_ear_tri(side,c,i,k,0xe74115);
   cat_ear_tri(side,i,m,k,0xe9efe2);cat_ear_tri(side,m,j,k,0xbec5db);
-  cat_ear_tri(side,d,f,e,0xad2e0d);
-  cat_ear_tri(side,a,c,f,0xb32c10);cat_ear_tri(side,a,f,d,0xcb370e);
-  cat_ear_tri(side,b,e,f,0x97270e);cat_ear_tri(side,b,f,c,0xe04414);
+  // C461/J32/J34: fine dark bars on the red outer folds.
+  cat_ear_ttri(side,d,f,e,96,159,112,128,127,159,0xad2e0d);
+  cat_ear_ttri(side,a,c,f,96,159,96,128,127,128,0xb32c10);
+  cat_ear_ttri(side,a,f,d,96,159,127,128,127,159,0xcb370e);
+  cat_ear_ttri(side,b,e,f,96,159,127,159,127,128,0x97270e);
+  cat_ear_ttri(side,b,f,c,96,159,127,128,96,128,0xe04414);
   cat_ear_tri(side,a,d,e,0xac2d0d);cat_ear_tri(side,a,e,b,0xc43914);
   cull_back=0;
   // C375.50/381.00/460.75 and J32/37: pale cheek lobes wrap out

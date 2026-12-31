@@ -1,0 +1,32 @@
+2048 native RGB555 words; 365 packed words
+PASS only the four lateral crown and ten red outer-ear triangles receive new UVs/material; same vertices, winding, order; all previous palettes/tints, eyes, cheeks, inner ears, and game logic retained
+PASS 2048 guarded RGB555 words decoded by native C routine; SHA256 exact; deterministic header and three detached dark bands at seven control columns
+PASS independent old F3/new FT3 markers isolate exactly the converted head/outer-ear facets
+SOURCE C461.00 selected red-side crop: three separated dark components 12/15/20 pixels (small edge fragments 1/2), local motif only
+PASS exe catmodel: 8 views, 8 changed, 648 changed pixels all in union actual converted-facet masks; green and simulation exact; packet counts verified
+PASS cue catmodel: 8 views, 8 changed, 648 changed pixels all in union actual converted-facet masks; green and simulation exact; packet counts verified
+PASS exe catframe: 52 views, 42 changed, 3345 changed pixels all in union actual converted-facet masks; green and simulation exact; packet counts verified
+PASS cue catframe: 52 views, 42 changed, 3345 changed pixels all in union actual converted-facet masks; green and simulation exact; packet counts verified
+PASS exe pondjump: 23 views, 22 changed, 1693 changed pixels all in union actual converted-facet masks; green and simulation exact; packet counts verified
+PASS cue pondjump: 23 views, 22 changed, 1693 changed pixels all in union actual converted-facet masks; green and simulation exact; packet counts verified
+PASS exe pondjump-side: 23 views, 23 changed, 1835 changed pixels all in union actual converted-facet masks; green and simulation exact; packet counts verified
+PASS cue pondjump-side: 23 views, 23 changed, 1835 changed pixels all in union actual converted-facet masks; green and simulation exact; packet counts verified
+PASS exe pondgems: 10 views, 10 changed, 805 changed pixels all in union actual converted-facet masks; green and simulation exact; packet counts verified
+PASS cue pondgems: 10 views, 10 changed, 805 changed pixels all in union actual converted-facet masks; green and simulation exact; packet counts verified
+PASS exe pondcross: 5 views, 4 changed, 80 changed pixels all in union actual converted-facet masks; green and simulation exact; packet counts verified
+PASS cue pondcross: 5 views, 4 changed, 80 changed pixels all in union actual converted-facet masks; green and simulation exact; packet counts verified
+PASS exe pondwalkoff: 10 views, 10 changed, 643 changed pixels all in union actual converted-facet masks; green and simulation exact; packet counts verified
+PASS cue pondwalkoff: 10 views, 10 changed, 643 changed pixels all in union actual converted-facet masks; green and simulation exact; packet counts verified
+PASS exe pondcap: 12 views, 12 changed, 967 changed pixels all in union actual converted-facet masks; green and simulation exact; packet counts verified
+PASS cue pondcap: 12 views, 12 changed, 967 changed pixels all in union actual converted-facet masks; green and simulation exact; packet counts verified
+PASS 143 matched poses per format (131 changed views, 10016 visible changed pixels)
+PASS exe side 2: three separate visible dark outer-ear marking components [3, 7, 16]; source observed three dark marks (local motif count, not global accuracy)
+PASS exe side 6: three separate visible dark outer-ear marking components [3, 3, 14]; source observed three dark marks (local motif count, not global accuracy)
+PASS exe cat→day→cat replay restores identical fully rendered crown and ear materials after shared VRAM reuse
+PASS cue side 2: three separate visible dark outer-ear marking components [3, 7, 16]; source observed three dark marks (local motif count, not global accuracy)
+PASS cue side 6: three separate visible dark outer-ear marking components [3, 3, 14]; source observed three dark marks (local motif count, not global accuracy)
+PASS cue cat→day→cat replay restores identical fully rendered crown and ear materials after shared VRAM reuse
+PASS exe menu route cat entry 77 converted-facet-only pixels
+PASS exe: 240 controls, all benchmark update and packet thresholds exact, 41 non-cat day/menu views exact
+PASS cue menu route cat entry 77 converted-facet-only pixels
+PASS cue: 240 controls, all benchmark update and packet thresholds exact, 41 non-cat day/menu views exact
