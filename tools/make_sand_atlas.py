@@ -16,4 +16,7 @@ for y in range(64):
    v=int(19*math.sin(u*.61+math.sin(y*.21)*2))
    rgb=(54+n+v,46+n+v,92+n+v)
   pixels.append(sum((max(0,min(255,c))>>3)<<(5*k) for k,c in enumerate(rgb)))
-Path('src/sand_textures.h').write_text('/* Original procedural RGB555, no video pixels. */\nstatic const unsigned short sand_tex[8192] __attribute__((aligned(4)))={\n'+''.join(','.join(f'0x{v:04x}' for v in pixels[i:i+16])+',\n' for i in range(0,len(pixels),16))+'};\n')
+from pack_indexed import write_indexed
+with open('src/sand_textures.h','w') as f:
+ f.write('/* Independent RGB555, losslessly indexed; no captured pixels. */\n')
+ write_indexed(f,'sand_tex',pixels)

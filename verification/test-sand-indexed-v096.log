@@ -1,0 +1,23 @@
+PASS native indexed decoder: exact two 8,192-word surfaces, bounded malformed inputs and canaries
+PASS only the two actual sand atlas representations and bounded shared-buffer upload change; all geometry, lighting, gameplay, previous harness and VRAM rectangles exact
+PASS sand_textures.h: exact 8192 RGB555 words, 82 unique, SHA256 83b3f63350d952476714dfd5feb0ab4700879b334fb87ae3e5f261547c0b7937, 8028 static data bytes saved
+PASS sand_late_textures.h: exact 8192 RGB555 words, 213 unique, SHA256 ca1be7129d6d6edb941626cae0040e2046c176b3b0cb7a4336cad72ed2c3f3e1, 7766 static data bytes saved
+PASS aggregate exact atlas data saving 15794 bytes
+PASS generators reproducible and native decoder host bounds/canaries
+PASS exe: all23 actual Area7 captures byte-identical, 256 orbit counters and benchmark exact, zero drops
+PASS exe cold transition 6 -> 6 VBlanks, next 4 -> 4
+PASS exe reload-1 transition 6 -> 6 VBlanks, next 4 -> 4
+PASS exe reload-2 transition 6 -> 6 VBlanks, next 4 -> 4
+PASS exe: three cold/re-entry actual captures exact
+PASS cue: all23 actual Area7 captures byte-identical, 256 orbit counters and benchmark exact, zero drops
+PASS cue cold transition 6 -> 6 VBlanks, next 4 -> 4
+PASS cue reload-1 transition 6 -> 6 VBlanks, next 4 -> 4
+PASS cue reload-2 transition 6 -> 6 VBlanks, next 4 -> 4
+PASS cue: three cold/re-entry actual captures exact
+PASS exe: all2816 prior Area13 stress counters and 352 captures byte-identical, zero drops
+PASS exe: all256 prior Area13 stress counters and 32 captures byte-identical, zero drops
+PASS exe: full240 controls
+PASS cue: all2816 prior Area13 stress counters and 352 captures byte-identical, zero drops
+PASS cue: all256 prior Area13 stress counters and 32 captures byte-identical, zero drops
+PASS cue: full240 controls
+PASS 446 matching full-suite native captures byte-identical, all areas

@@ -858,6 +858,31 @@ printf("PASS C pink faceted blooms reached beyond dark foliage\n");
   #undef EA_TAP
  }
 
+ if(argc>4&&!strcmp(argv[4],"sandload")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=20;while(t->menuarea!=7&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==7&&t->menusub==6&&t->menulevel==3);
+  #define SL_LOAD(tag) do{unsigned b=0,v=0;keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;while((t->menustate||t->scene!=6)&&b<600){retro_run();b++;}assert(!t->menustate&&t->scene==6&&t->dayhp==5&&t->y==133);keys=0;unsigned goal=t->frames+1;while(t->frames<goal&&v<60){retro_run();v++;}assert(t->frames==goal&&!t->overflow);printf("SANDLOAD %s state %u VBlanks next %u frame %u root %d %d %d\n",tag,b,v,t->frames,t->x,t->y,t->z);shot("build/sandload-"tag".ppm");}while(0)
+  SL_LOAD("cold");
+  for(int n=0;n<2;n++){
+   EA_TAP((1u<<RETRO_DEVICE_ID_JOYPAD_SELECT)|(1u<<RETRO_DEVICE_ID_JOYPAD_START));assert(t->menustate==1);
+   EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2&&t->menuarea==7);
+   if(n==0){SL_LOAD("reload-1");}else{SL_LOAD("reload-2");}
+  }
+  printf("PASS SANDLOAD three actual area transitions\n");
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef SL_LOAD
+  #undef EA_TAP
+ }
+
  if(argc>4&&!strcmp(argv[4],"menuatlas")){
   // Real input to state submission, plus the next completed frame to
   // account for double buffering. Both counts are measured in VBlanks.

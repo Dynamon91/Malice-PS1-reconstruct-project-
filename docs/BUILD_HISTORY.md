@@ -1,4 +1,4 @@
-# Malice PS1 — native reconstruction study v0.95
+# Malice PS1 — native reconstruction study v0.96
 
 Independent reconstruction of Argonaut's cancelled PlayStation project from
 fourteen user-supplied video files (approximately 63:32 summed durations excluding four known overlapping duplicates; overlap remains). Not a recovered original
@@ -6,7 +6,11 @@ prototype, nor a conversion of the later Xbox/PS2 game.
 
 The independent recreation honors the original Argonaut Games PS1 team.
 
-## Milestone: C 6/1/7 orange-green plant
+## Milestone: lossless Area7 texture memory optimization
+
+Exact 8-bit dictionaries for two 8,192-word RGB555 atlases, existing staging buffer and unchanged VRAM. Payload saving15,794 bytes; linked static saving15,632 bytes and reserve113,376→129,008 bytes before heap/stack. Host decoder bounds/canaries and reproducible generators pass. All actual native images, 256 Area7 and 3,072 Area13 stress counters, 240 controls per format and three cold/re-entry loads per format exact. No visual or gameplay changes. See docs/sand-indexed-v096.md.
+
+## Previous work: C 6/1/7 orange-green plant
 
 Independent broad folded leaves, ribbed green-yellow bulb and orange angular crown from C858–861. Existing root, sway and gameplay unchanged. 23 matched views per format, 22 changed; 329,356 changes confined to plant support. Selected local crown aspect 1.05→0.61 (source 0.72; perspectives differ). Detailed trial pace corrected to 120/600 VBlanks; 240 full controls and 256 new Area7 orbit stress updates, zero rejects and 16 sampled HUDs. All prior 3,072 Area13 stress counts and 384 HUDs unchanged. See docs/sand-plant-c-v095.md.
 

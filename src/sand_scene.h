@@ -33,8 +33,8 @@ static void sand_reset(void){
  for(int i=0;i<16;i++)sand_prints[i].age=0;
 }
 static void sand_load(void){
- RECT r={768,256,128,64};DrawSync(0);LoadImage(&r,(const uint32_t*)sand_tex);DrawSync(0);sand_page=getTPage(2,0,768,256);
- RECT q={896,256,128,64};LoadImage(&q,(const uint32_t*)sand_late_tex);DrawSync(0);sand_late_page=getTPage(2,0,896,256);
+ RECT r={768,256,128,64};dialog_upload_indexed(&r,(IndexedTexture)INDEXED_TEXTURE(sand_tex));sand_page=getTPage(2,0,768,256);
+ RECT q={896,256,128,64};dialog_upload_indexed(&q,(IndexedTexture)INDEXED_TEXTURE(sand_late_tex));sand_late_page=getTPage(2,0,896,256);
  day_alice_load();day_combat_load();sand_reset();
 }
 static void sand_step(unsigned keys,unsigned pressed){

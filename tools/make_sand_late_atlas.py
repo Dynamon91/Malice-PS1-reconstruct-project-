@@ -19,4 +19,7 @@ for y in range(64):
    v=int(22*math.sin(u*.18+y*.13)+17*math.sin(y*.38))
    rgb=(95+n+v,30+n+v//2,148+n+v)
   pix.append(sum((max(0,min(255,c))>>3)<<(k*5) for k,c in enumerate(rgb)))
-Path('src/sand_late_textures.h').write_text('/* Independent RGB555 material atlas, no source-frame pixels. */\nstatic const unsigned short sand_late_tex[8192] __attribute__((aligned(4)))={\n'+''.join(','.join(f'0x{v:04x}' for v in pix[i:i+16])+',\n' for i in range(0,len(pix),16))+'};\n')
+from pack_indexed import write_indexed
+with open('src/sand_late_textures.h','w') as f:
+ f.write('/* Independent RGB555, losslessly indexed; no captured pixels. */\n')
+ write_indexed(f,'sand_late_tex',pix)
