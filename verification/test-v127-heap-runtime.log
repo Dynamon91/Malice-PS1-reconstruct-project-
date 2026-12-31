@@ -1,0 +1,2 @@
+exe: HEAP_OBSERVED samples 79916 start 801ee384 limit 801ffffc peak_end 801ef8d0 peak_growth 5452 peak_alloc 5331 reported_peak 5331
+cue: HEAP_OBSERVED samples 79916 start 801ee384 limit 801ffffc peak_end 801ef8d0 peak_growth 5452 peak_alloc 5331 reported_peak 5331

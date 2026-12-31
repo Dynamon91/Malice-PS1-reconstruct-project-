@@ -34,7 +34,7 @@ static void wing_reset(void){
  wing_down=wing_crouch=wing_lead_x=0;wing_late_seen=wing_gems=wing_gem_flash=wing_gem_last=wing_heart_seen=wing_tunnel_seen=wing_tunnel_exit=wing_end_tick=0;wing_dialog_load();
 }
 static void wing_load(void){
- RECT r={640,256,128,128};DrawSync(0);LoadImage(&r,(const uint32_t*)wing_atlas_tex);DrawSync(0);wing_page=getTPage(2,0,640,256);RECT q={768,256,128,64};dialog_upload(&q,(PackedTexture)PACKED_TEXTURE(wing_late_tex_rle));wing_late_page=getTPage(2,0,768,256);RECT dust={896,256,64,64};dialog_upload(&dust,(PackedTexture)PACKED_TEXTURE(wing_dust_tex_rle));wing_dust_page=getTPage(2,0,896,256);
+ RECT r={640,256,128,64},l={640,320,128,64};dialog_upload_indexed(&r,(IndexedTexture)INDEXED_TEXTURE(wing_atlas_upper));dialog_upload_indexed(&l,(IndexedTexture)INDEXED_TEXTURE(wing_atlas_lower));wing_page=getTPage(2,0,640,256);RECT q={768,256,128,64};dialog_upload(&q,(PackedTexture)PACKED_TEXTURE(wing_late_tex_rle));wing_late_page=getTPage(2,0,768,256);RECT dust={896,256,64,64};dialog_upload(&dust,(PackedTexture)PACKED_TEXTURE(wing_dust_tex_rle));wing_dust_page=getTPage(2,0,896,256);
  RECT gold={960,256,64,64};dialog_upload(&gold,(PackedTexture)PACKED_TEXTURE(wing_gold_floor_tex));wing_gold_floor_page=getTPage(2,0,960,256);
  RECT stump={768,320,64,64};dialog_upload(&stump,(PackedTexture)PACKED_TEXTURE(wing_stump_tex));
  day_alice_load();day_combat_load();wing_reset();
