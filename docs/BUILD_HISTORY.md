@@ -527,3 +527,7 @@ Native independent wall/floor color grids, interpolated light on stone surfaces,
 ### v0.106 — witch model silhouette and gestures
 
 Independently authored tapered hair rings, offset bun, darker vertex ridges, wider coat/sleeve geometry and longer articulated fingers following C350/377/379. 44 matched native views each, 40,222 model-only pixel changes; neutral backgrounds and game state exact. 240 controller checks, earlier 5,632 stress records, 39 human poses and actual dialogue pace 300/600 VBlanks retained. [Evidence notes](docs/witch-model-v106.md).
+
+### v0.107 — skeletal riddle speaker
+
+Independent source-guided skull, dark sockets, pale collar, short ragged coat, elongated curved bones and subdued hat from C542–546. 268 same-tick paired actual model-off diagnostic views each, 824,681 changes solely speaker support; 455 timed updates and 1,020 VBlanks exact. 240 controller verifications, 5,632 prior stress records and 39 human/44 witch poses retained. [Evidence notes](docs/riddle-model-v107.md).

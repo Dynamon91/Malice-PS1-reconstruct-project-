@@ -69,6 +69,35 @@ int main(int argc,char**argv){
 
 
 
+ if(argc>4&&!strcmp(argv[4],"riddlepose")){
+  #define RI_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  RI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  RI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)RI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  RI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);RI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  RI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);RI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  RI_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;
+  unsigned v=0;while((t->menustate||t->scene!=3)&&v++<600)retro_run();assert(v<600);
+  keys=0;int x=t->x,z=t->z;unsigned last=0,start=t->frames,peak=0,updates=0;
+  for(v=0;v<1200;v++){
+   keys=t->dayintrotick<315?1u<<RETRO_DEVICE_ID_JOYPAD_UP:t->dayintrotick<600?1u<<RETRO_DEVICE_ID_JOYPAD_Y:0;
+   retro_run();unsigned tick=t->dayintrotick;
+   if(!tick&&t->dayintroseen)break;
+   if(!tick||tick==last)continue;last=tick;updates++;
+   if(t->packetbytes>peak)peak=t->packetbytes;
+   assert(t->x==x&&t->z==z&&!t->dayslashes&&!t->overflow&&!t->packetdrops);
+   printf("RIDDLEPOSE %u frame %u root %d %d %d page %u camera %d %d %d hp %u packetbytes %u drop %u\n",tick,t->frames,t->x,t->y,t->z,t->daypage,t->camx,t->camy,t->camz,t->dayhp,t->packetbytes,t->packetdrops);
+   if(tick>20&&tick<840){char name[80];snprintf(name,sizeof name,"build/riddlepose-%04u.ppm",tick);shot(name);}
+  }
+  assert(t->scene==3&&t->dayintroseen&&t->daypage==1&&t->x==x&&t->z==z&&!t->dayintrotick&&!t->daygems&&!t->overflow);
+  printf("RIDDLEEND VBlanks %u updates %u frames %u peak %u overflow %u\n",v,updates,t->frames-start,peak,t->overflow);
+  printf("PASS RIDDLEPOSE actual timed cutscene preserves input lock and tutorial entry\n");
+  retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef RI_TAP
+ }
+
  if(argc>4&&!strcmp(argv[4],"escortactor")){
   #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
   #define EA_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/escortactor-%s.ppm",tag);shot(file);printf("ESCORTACTOR %s frame %u root %d %d %d yaw %d heading %d npc %d %d dialog %u active %u moves %u hp %u contacts %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,(int)t->escortnpcx,(int)t->escortnpcz,t->escortdialog,t->escortactive,t->escortmoves,t->dayhp,t->escortfoecontacts,t->overflow,t->polys);}while(0)

@@ -112,3 +112,7 @@ Independent local warm/cool reflection and shadow fields for walls, floor and ch
 ### v0.106 witch model
 
 Native independent silhouette and articulation refinements of the source witch. Verified local model support in 44 paired native poses; dialogue and gameplay retained. Other character likeness and undocumented original details remain.
+
+### v0.107 riddle speaker
+
+Independent source-guided visual model of the skeletal speaker, preserving all timed-dialogue mechanics and other stages. 268 exact cue-tick model comparisons; further architecture, UI and other character/environment likeness remain.

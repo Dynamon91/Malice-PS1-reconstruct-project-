@@ -59,42 +59,78 @@ static void intro_link(Pos a,Pos b,int r,unsigned color){
  Pos n[4]={{b.x-r,b.y,b.z-r},{b.x+r,b.y,b.z-r},{b.x+r,b.y,b.z+r},{b.x-r,b.y,b.z+r}};
  for(int i=0;i<4;i++){int j=(i+1)&3;quad(m[i],m[j],n[i],n[j],i&1?color:((color&0xfefefe)>>1));}
 }
+/* Independently authored angular skull, broad gone-to-seed collar and
+ * short tattered coat. The close source frames C542--546 show long thin
+ * greenish limbs; their exact original topology and poses are unknown. */
+static void intro_bone(Pos a,Pos b,int r0,int r1,unsigned c){
+ int dx=b.x-a.x,dy=b.y-a.y,len=abs_i(dx)+abs_i(dy);
+ if(len<1)return;
+ int ax=-dy*r0/len,ay=dx*r0/len,bx=-dy*r1/len,by=dx*r1/len;
+ Pos p[4]={{a.x+ax,a.y+ay,a.z-r0},{a.x-ax,a.y-ay,a.z-r0},{a.x-ax,a.y-ay,a.z+r0},{a.x+ax,a.y+ay,a.z+r0}};
+ Pos q[4]={{b.x+bx,b.y+by,b.z-r1},{b.x-bx,b.y-by,b.z-r1},{b.x-bx,b.y-by,b.z+r1},{b.x+bx,b.y+by,b.z+r1}};
+ for(int i=0;i<4;i++){int j=(i+1)&3;quad(p[i],p[j],q[i],q[j],tint(c,i==0?256:i==1?178:i==2?112:211));}
+}
 static void intro_pirate(void){
- // Skinny green bones and tattered red coat; bone arms gesturing with crescent.
- int x=0,z=-38,sw=mul(16,isin(day_intro_tick*29)),bob=mul(5,isin(day_intro_tick*37));
- Pos neck={x,-132+bob,z},hip={x,-62+bob,z};
+ int x=0,z=8,sw=mul(16,isin(day_intro_tick*29)),bob=mul(5,isin(day_intro_tick*37));
+ // Long bent dark green bones remain visible below the short hem.
  for(int s=-1;s<=1;s+=2){
-  Pos knee={x+s*20,-34,z+s*4},ankle={x+s*29,-8,z-7};
-  intro_link((Pos){x+s*13,hip.y,z},knee,4,0xa3ba4a);intro_link(knee,ankle,3,0x899f36);
-  box(ankle.x,-1,ankle.z-8,11,7,16,0xd4e671);
+  Pos a={x+s*17,-77+bob,z},k={x+s*30,-42,z-3+s*8},b={x+s*21,-3,z-18+s*15};
+  intro_bone(a,k,4,3,0x73742e);intro_bone(k,b,3,2,0x777535);
+  intro_frustum(k.x,k.y+4,k.z,6,6,8,4,5,6,0xafa345,0x70662f);
+  intro_bone(b,(Pos){b.x+s*9,-1,b.z-13},3,2,0xa39b47);
  }
- intro_frustum(x,-36+bob,z,32,12,80,23,15,8,0x7d140e,0xc32915);
- for(int i=0;i<8;i++){int a=i*512,j=(i+1)*512;Pos u={x+mul(33,icos(a)),-43+bob,z+mul(14,isin(a))},v={x+mul(33,icos(j)),-43+bob,z+mul(14,isin(j))},tip={x+mul(38,icos(a+256)),-24+bob,z+mul(18,isin(a+256))};tri(u,v,tip,i&1?0x9e2015:0x54130e);}
- intro_frustum(x,-109+bob,z,24,17,16,12,11,8,0xc2cb41,0xe3de68);
- // Faceted pale skull, dark inset eyes and jaw; red collar.
- intro_frustum(x,-126+bob,z,17,13,35,27,18,8,0xc9d178,0xe0e7a5);
- intro_frustum(x,-161+bob,z,27,18,13,22,15,8,0xcbd17d,0xe7eac1);
+ // Faceted short red coat, darker ragged irregular strips along hem.
+ Pos r[4][8];intro_ring(r[0],x,-78+bob,z,34,19,8);
+ intro_ring(r[1],x,-94+bob,z,37,21,8);intro_ring(r[2],x,-121+bob,z,32,18,8);intro_ring(r[3],x,-141+bob,z,21,14,8);
+ static const unsigned cols[4][8]={{0x35120d,0x25110c,0x1d0d0a,0x30110a,0x47110b,0x6a180e,0x72160b,0x52120b},{0x9d1c0c,0x53120b,0x3f0b09,0x66170c,0x9b190e,0xd0270d,0xb91d09,0x9b170a},{0xb82b10,0x7d1b0c,0x5c1509,0x871b0c,0xc52b0d,0xed3b12,0xc8290e,0xc4210d},{0x861c0d,0x5b190a,0x4c0f09,0x75160b,0xa3220d,0xc12d10,0xbf2810,0x9c1e0c}};
+ for(int k=0;k<3;k++)for(int i=0;i<8;i++){int j=(i+1)&7;wa_gtri(r[k][i],r[k][j],r[k+1][i],cols[k][i],cols[k][j],cols[k+1][i]);wa_gtri(r[k][j],r[k+1][j],r[k+1][i],cols[k][j],cols[k+1][j],cols[k+1][i]);}
+ for(int i=0;i<8;i++){int j=(i+1)&7;Pos a=r[0][i],b=r[0][j];Pos tip={(a.x+b.x)/2,-61+bob-(i%3)*4,(a.z+b.z)/2};tri(a,b,tip,i&1?0x2a120c:0x54130b);}
+ // Angular yellow collar and front pale bone-like decoration.
+ Pos collar[8],rim[8];intro_ring(collar,x,-141+bob,z,25,16,8);intro_ring(rim,x,-119+bob,z,41,21,8);
+ for(int i=0;i<8;i++)rim[i].y+=(i%3)*3-3;
+ for(int i=0;i<8;i++){int j=(i+1)&7;unsigned bright=i>=4?0xf9df69:0xa4a53d,dark=i>=4?0xb7b13b:0x6f7528;
+  wa_gtri(collar[i],collar[j],rim[i],bright,bright,dark);wa_gtri(collar[j],rim[j],rim[i],bright,dark,dark);
+  Pos a=rim[i],b=rim[j],tip={(a.x+b.x)/2,-108+bob-(i&1)*4,(a.z+b.z)/2-1};tri(a,b,tip,i>=4?0xd9c244:0x84752d);}
  for(int s=-1;s<=1;s+=2){
-  Pos eye={x+s*12,-148+bob,z-20};
-  for(int j=0;j<8;j++){int a=j*512,b=(j+1)*512;tri(eye,(Pos){eye.x+mul(10,icos(a)),eye.y+mul(12,isin(a)),eye.z},(Pos){eye.x+mul(10,icos(b)),eye.y+mul(12,isin(b)),eye.z},0x11151a);}
-  box(x+s*8,-127+bob,z-14,4,7,2,0x8b9b42);
+  Pos a={x+s*7,-127+bob,z-23},b={x+s*16,-117+bob,z-24},c={x+s*5,-111+bob,z-24};
+  tri(a,b,c,0xffe6a4);tri(a,c,(Pos){x+s*1,-118+bob,z-26},0x71582d);
  }
- tri((Pos){x,-143+bob,z-20},(Pos){x-5,-133+bob,z-18},(Pos){x+5,-133+bob,z-18},0x13181a);
- box(x,-126+bob,z-15,12,4,2,0x858f37);
- for(int i=-2;i<=2;i++)box(x+i*5,-128+bob,z-18,2,5,1,0xf2e5ad);
- // Tall black tricorn-like hat with pointed brim and blue feather.
- intro_frustum(x,-167+bob,z,43,29,6,40,28,8,0x131218,0x201b1a);
- intro_frustum(x,-173+bob,z,27,20,20,21,17,8,0x141216,0x27211e);
- for(int s=-1;s<=1;s+=2)tri((Pos){x+s*44,-171+bob,z-3},(Pos){x+s*26,-195+bob,z-3},(Pos){x+s*8,-171+bob,z-23},0x161417);
- quad((Pos){23,-172+bob,z-3},(Pos){29,-175+bob,z-3},(Pos){41,-206+bob,z-2},(Pos){50,-203+bob,z-2},0x1829c8);
- tri((Pos){41,-206+bob,z-2},(Pos){50,-203+bob,z-2},(Pos){66,-196+bob,z-2},0x2a48ef);
+ // Irregular pale detail seen below the skull; its identity is unresolved.
+ Pos med={x,-111+bob,z-25},ml={x-9,-118+bob,z-25},mr={x+9,-118+bob,z-25};
+ tri(med,ml,mr,0xe2d398);tri(ml,mr,(Pos){x,-125+bob,z-24},0xf1df9b);
+ for(int s=-1;s<=1;s+=2)quad((Pos){x+s*4-2,-121+bob,z-26},(Pos){x+s*4+2,-121+bob,z-26},(Pos){x+s*4-2,-117+bob,z-26},(Pos){x+s*4+2,-117+bob,z-26},0x21180e);
+ intro_frustum(x,-139+bob,z,9,10,9,10,11,8,0x9f9e48,0xdcd694);
+ // Skull: bulging upper cranium, tapering cheek/jaw and forward muzzle.
+ Pos h[4][8];intro_ring(h[0],x,-148+bob,z-2,10,11,8);
+ intro_ring(h[1],x,-157+bob,z,18,17,8);intro_ring(h[2],x,-177+bob,z+1,24,18,8);intro_ring(h[3],x,-190+bob,z+1,18,15,8);
+ for(int k=0;k<3;k++)for(int i=0;i<8;i++){int j=(i+1)&7;unsigned ca=i>=4?0xd3c58a:0x8c8552,cb=j>=4?0xeedda0:0x9e9561,cc=i>=4?0xf1e3ad:0xa49a67,cd=j>=4?0xf5e7ae:0xb9ac73;wa_gtri(h[k][i],h[k][j],h[k+1][i],ca,cb,cc);wa_gtri(h[k][j],h[k+1][j],h[k+1][i],cb,cd,cc);}
  for(int s=-1;s<=1;s+=2){
-  Pos shoulder={x+s*24,-117+bob,z},elbow={x+s*55,-94+bob+s*sw,z-8},hand={x+s*(78+sw/2),-124+bob+s*sw,z-16};
-  intro_link(shoulder,elbow,4,0xa4ad38);intro_link(elbow,hand,4,0xb9c850);
-  intro_frustum(hand.x,hand.y+6,hand.z,8,6,12,6,5,6,0xc7d55d,0x8d9d36);
-  for(int j=0;j<4;j++){Pos end={hand.x+s*(9+j*2),hand.y-3-j*4,hand.z-2};intro_link(hand,end,2,0xc1cf51);}
+  // Slightly asymmetric black orbits and a strong cream brow.
+  int ex=x+s*10,ey=-176+bob;
+  Pos center={ex,ey,z-21};Pos eye[6]={{ex-8,ey-9,z-20},{ex+5,ey-11,z-20},{ex+9,ey-5,z-22},{ex+8,ey+8,z-23},{ex-5,ey+10,z-23},{ex-10,ey,z-22}};
+  for(int i=0;i<6;i++)tri(center,eye[i],eye[(i+1)%6],0x080b0c);
+  tri((Pos){x+s*18,-158+bob,z-17},(Pos){x+s*10,-151+bob,z-24},(Pos){x+s*3,-159+bob,z-29},0xe4d291);
+ }
+ Pos sn={x,-158+bob,z-30};
+ tri((Pos){x-7,-171+bob,z-22},(Pos){x+7,-171+bob,z-22},sn,0xf1df9b);
+ tri((Pos){x+7,-171+bob,z-22},(Pos){x+8,-151+bob,z-21},sn,0xc9ae71);
+ tri((Pos){x-7,-171+bob,z-22},sn,(Pos){x-8,-151+bob,z-21},0xe5cc85);
+ tri((Pos){x,-164+bob,z-31},(Pos){x-4,-156+bob,z-31},(Pos){x+4,-156+bob,z-31},0x14120c);
+ for(int i=-2;i<=2;i++){int tx=x+i*4;quad((Pos){tx-1,-150+bob,z-24},(Pos){tx+2,-150+bob,z-24},(Pos){tx-1,-145+bob,z-24},(Pos){tx+2,-145+bob,z-24},0xf2dda0);}
+ // Dark broad, irregular hat with the two surviving pale/blue details.
+ intro_frustum(x,-188+bob,z+2,43,29,5,38,27,8,0x090b0e,0x111116);
+ intro_frustum(x,-193+bob,z+2,27,21,17,21,17,8,0x090a0d,0x131319);
+ for(int s=-1;s<=1;s+=2)tri((Pos){x+s*45,-191+bob,z-2},(Pos){x+s*29,-207+bob,z+1},(Pos){x+s*9,-191+bob,z-24},0x08090c);
+ quad((Pos){-10,-195+bob,z-24},(Pos){8,-195+bob,z-24},(Pos){-10,-198+bob,z-25},(Pos){8,-199+bob,z-25},0xc5d7ca);
+ quad((Pos){19,-194+bob,z-3},(Pos){27,-190+bob,z-3},(Pos){46,-213+bob,z-2},(Pos){57,-208+bob,z-2},0x6773a6);
+ tri((Pos){46,-213+bob,z-2},(Pos){57,-208+bob,z-2},(Pos){63,-216+bob,z-2},0x93a1b5);
+ for(int s=-1;s<=1;s+=2){
+  Pos shoulder={x+s*25,-133+bob,z},elbow={x+s*51,-108+bob+s*sw,z-8},hand={x+s*(82+sw/2),-133+bob+s*sw,z-16};
+  intro_bone(shoulder,elbow,4,3,0x8f8e32);intro_bone(elbow,hand,4,3,0xa3a746);
+  intro_frustum(hand.x,hand.y+4,hand.z,6,5,9,5,4,6,0xc8c959,0x777c35);
+  for(int j=0;j<3;j++){Pos end={hand.x+s*(11+j*3),hand.y-3-j*5,hand.z-2};intro_bone(hand,end,2,1,0xd1ca6a);}
   if(s<0){
-   // Crescent follows the hand throughout the gesture. No weapon gameplay inferred.
+   // Crescent follows the existing gesture; function remains unknown.
    for(int j=0;j<9;j++){int a=1024+j*2048/9,b=1024+(j+1)*2048/9;Pos u={hand.x+mul(30,icos(a)),hand.y+mul(30,isin(a)),hand.z-7},v={hand.x+mul(30,icos(b)),hand.y+mul(30,isin(b)),hand.z-7},p={hand.x-5+mul(17,icos(a)),hand.y+mul(25,isin(a)),hand.z-7},q={hand.x-5+mul(17,icos(b)),hand.y+mul(25,isin(b)),hand.z-7};quad(u,v,p,q,0xe2eee2);}
   }
  }
