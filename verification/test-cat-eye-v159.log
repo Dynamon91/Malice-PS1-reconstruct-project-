@@ -1,0 +1,14 @@
+PASS 1253/4096 authored RGB555 face words change (rows10–45 only), all opaque; deterministic generator reproduces full atlas; geometry, UV, rig, gameplay and all other assets exact
+PASS exe: 106 actual views, 56 changed, 2981 differences exclusively inside native opaque face marker; all 106 state/poly records and both formats exact;240 checks
+PASS exe: cat→day→cat re-entry byte-identical within each build, 116 face-only changes at matching entry; forest replay exact;64 prior day views and512 native states exact, five performance benchmarks exact
+PASS cue: 106 actual views, 56 changed, 2981 differences exclusively inside native opaque face marker; all 106 state/poly records and both formats exact;240 checks
+PASS cue: cat→day→cat re-entry byte-identical within each build, 116 face-only changes at matching entry; forest replay exact;64 prior day views and512 native states exact, five performance benchmarks exact
+PASS 320 full controller-suite images: 11 inspected face-local changes, 492 pixels, 309 byte-identical
+PASS local iris crop view 2 (103, 82, 147, 126) (green pixels,width,height) [(7, 5, 7), (10, 5, 7)]
+PASS local iris crop view 3 (128, 125, 144, 141) (green pixels,width,height) [(19, 11, 5), (19, 9, 7)]
+PASS local iris crop view 4 (147, 130, 161, 146) (green pixels,width,height) [(16, 10, 6), (17, 8, 8)]
+PASS local iris crop view 4 (164, 130, 178, 146) (green pixels,width,height) [(17, 10, 7), (14, 8, 8)]
+PASS local iris crop view 5 (181, 122, 194, 138) (green pixels,width,height) [(15, 10, 5), (24, 9, 7)]
+PASS local iris crop view 6 (193, 83, 225, 129) (green pixels,width,height) [(7, 4, 6), (9, 4, 6)]
+PASS source local green eye crop (100, 10, 22) directional shape only; perspective differs
+PASS source local green eye crop (119, 13, 21) directional shape only; perspective differs
