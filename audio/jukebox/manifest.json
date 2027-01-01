@@ -1,0 +1,57 @@
+[
+  {
+    "file": "effetto-demo-A.flac",
+    "source": "Malice PS1 Unreleased Prototype v2 Title Screen and Demo Mode Teaser.mp4",
+    "start_s": 55.78,
+    "end_s": 56.04,
+    "sha256": "1cc8c964a7818114c8ce324374b5fd88e70d98b10af23395bda5598dc7c51729",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration": "0.260000",
+    "decoded_pcm_sha256": "f431215b56f3737ef61ed03012b52a3ad5b623f45d6a107230fe30674627ac88"
+  },
+  {
+    "file": "effetto-demo-B.flac",
+    "source": "Malice PS1 Unreleased Prototype v2 Title Screen and Demo Mode Teaser.mp4",
+    "start_s": 56.99,
+    "end_s": 57.27,
+    "sha256": "45146f9cf6aa3fe7d48637a983008ade3f4e3b7165861d345e7ebdf59faefcaf",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration": "0.280000",
+    "decoded_pcm_sha256": "f18aae5f2345e039b35dd2b43aa4ef8c215d1b14458b075741493588cb921081"
+  },
+  {
+    "file": "effetto-demo-C.flac",
+    "source": "Malice PS1 Unreleased Prototype v2 Title Screen and Demo Mode Teaser.mp4",
+    "start_s": 59.85,
+    "end_s": 60.37,
+    "sha256": "6efed470dc6a2ed63e7232104ddbcb6b586a747da4cd8996dca8417c0de7b63d",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration": "0.520000",
+    "decoded_pcm_sha256": "0543747f83d8905ae797359709f453508873d8ab1905a77b3760732626079bf1"
+  },
+  {
+    "file": "effetto-demo-D.flac",
+    "source": "Malice PS1 Unreleased Prototype v2 Title Screen and Demo Mode Teaser.mp4",
+    "start_s": 61.38,
+    "end_s": 61.65,
+    "sha256": "bf8d4e6e3631cd43dadcf3293b4c5b449f2f510925bb6b557d43f2958b84c22b",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration": "0.270000",
+    "decoded_pcm_sha256": "d48d94502a804ad1e1e2372a07971d9846d540b277dd4bf86c9d6b31ba7c6853"
+  },
+  {
+    "file": "estratto-montaggio-B-non-attribuito.flac",
+    "source": "Malice PS1 Version 2  Assorted Gameplay.mp4",
+    "start_s": 2.0,
+    "end_s": 29.7,
+    "sha256": "7b1d8a77c0a4c7a0d2c25c399d78a529444c690e9e5a3b4769409c5fd1f00088",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration": "27.700000",
+    "decoded_pcm_sha256": "9ece1c388ea60e8174cb7d5149d65c9d82c0e82655ffef3f72bf91d1d5ebd339"
+  }
+]

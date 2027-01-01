@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malice PS1 — Archivio audio non ufficiale</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1620;--panel:#192634;--line:#364c5a;--ink:#f2f6f7;--muted:#a9bac5;--green:#73e0b3;--gold:#ffcf88}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#223347 0,var(--bg) 42%);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(920px,100%);margin:auto;padding:38px 20px 70px}
+header{margin-bottom:26px;border-bottom:1px solid var(--line);padding-bottom:26px}.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--green);font-weight:750}
+h1{font-size:clamp(34px,6vw,57px);font-weight:750;line-height:1.04;margin:12px 0 8px}h2{font-size:23px;margin:30px 0 13px}h3{margin:0;font-size:18px}
+p{margin:8px 0}.muted{color:var(--muted)}.badge{display:inline-block;font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:100px;margin:6px 6px 0 0;color:var(--muted)}.badge.good{color:var(--green);border-color:#447a6c}.badge.warn{color:var(--gold);border-color:#775f3e}
+section.track{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:10px 0}
+.tracktop{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.time{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}audio{display:block;width:100%;margin-top:14px;min-height:44px}.note{border-left:3px solid var(--gold);padding:10px 16px;background:#222727;border-radius:4px;margin:16px 0}
+a{color:var(--green)}footer{margin-top:32px;font-size:13px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted)}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">Ricostruzione indipendente • archivio audio non ufficiale</div><h1>Malice PS1<br>Jukebox</h1><p class="muted">Prima raccolta non ufficiale dai filmati forniti. Nessun brano è stato ricomposto o completato artificialmente.</p><span class="badge good">4 effetti candidati</span><span class="badge warn">1 estratto non attribuito</span><span class="badge">Offline • v0.1</span></header>
+<h2>Effetti della demo V2</h2><p class="muted">Confrontati con la registrazione Twitch. La funzione specifica di ciascun effetto deve ancora essere verificata.</p>
+<section class="track"><div class="tracktop"><h3>Effetto A</h3><span class="time">0,26 s</span></div><p class="muted">V2 Demo Mode • 55,78–56,04 s</p><audio controls preload="metadata" src="audio/effetto-demo-A.flac"></audio></section>
+<section class="track"><div class="tracktop"><h3>Effetto B</h3><span class="time">0,28 s</span></div><p class="muted">V2 Demo Mode • 56,99–57,27 s</p><audio controls preload="metadata" src="audio/effetto-demo-B.flac"></audio></section>
+<section class="track"><div class="tracktop"><h3>Effetto C</h3><span class="time">0,52 s</span></div><p class="muted">V2 Demo Mode • 59,85–60,37 s</p><audio controls preload="metadata" src="audio/effetto-demo-C.flac"></audio></section>
+<section class="track"><div class="tracktop"><h3>Effetto D</h3><span class="time">0,27 s</span></div><p class="muted">V2 Demo Mode • 61,38–61,65 s</p><audio controls preload="metadata" src="audio/effetto-demo-D.flac"></audio></section>
+<h2>Estratti musicali da verificare</h2>
+<div class="note"><strong>Attenzione:</strong> la presenza nel filmato non prova l'origine nel gioco. L'estratto seguente compare in diverse scene di montaggi.</div>
+<section class="track"><div class="tracktop"><h3>Estratto del montaggio V2</h3><span class="time">27,7 s</span></div><span class="badge warn">Frammento • attribuzione incerta</span><p class="muted">Version 2 — Assorted Gameplay • 2,0–29,7 s. Nessuna estensione o loop artificiale.</p><audio controls preload="metadata" src="audio/estratto-montaggio-B-non-attribuito.flac"></audio></section>
+<h2>Composizioni originali future</h2><p class="muted">Una sezione separata per eventuali brani originali nuovi, chiaramente identificati come non appartenenti al prototipo.</p>
+<footer>Progetto fan-made non ufficiale. Nessuna ROM originale recuperata. Estratti da filmati forniti, pubblicati come raccolta documentaria su richiesta dell’utente. Diritti dei rispettivi titolari; nessuna licenza ulteriore è concessa. <a href="README.md">Provenienza e limiti</a> · <a href="manifest.json">Registro tecnico</a></footer>
+</main><script>document.querySelectorAll('audio').forEach(player=>player.addEventListener('play',()=>{document.querySelectorAll('audio').forEach(other=>{if(other!==player)other.pause()})}));</script></body></html>
