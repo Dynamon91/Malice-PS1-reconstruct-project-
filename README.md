@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.147`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.148`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.147 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.147/malice-calibration.exe) |
-| v0.147 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.147/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.147/malice-calibration.cue) |
+| v0.148 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.148/malice-calibration.exe) |
+| v0.148 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.148/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.148/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.147/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.148/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.147 proof](verification/test-human-cuff-v147.log) verifies 1,308 paired route views, unchanged gameplay records and zero packet rejects, with forearm-local support in eight fixed-phase orbit captures. [Regression log](verification/test-v147-regressions.log) preserves the earlier verified milestones through v0.146. [Clean build comparison](verification/verify-v147-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
+**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.148 proof](verification/test-bat-olive-shaft-v148.log) verifies 1,308 paired route views, unchanged gameplay and packet records, and a shared neutral shaft diagnostic. [Regression log](verification/test-v148-regressions.log) preserves the earlier verified milestones through v0.147. [Clean build comparison](verification/verify-v148-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -39,7 +39,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 |---|---|---|
 | 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation; refined rider appendages and head and local illumination, bark and forest floor materials, sculpted trunks and roots, round luminous orb and separate leading form; refined six tutorial pages and late tunnel geometry/material/flame opening/illumination, golden ground motif red heart and warning signs, outdoor flame arches and stumps; lossless atlas memory optimization and late exterior green lighting, golden bark material and side branch, broader airborne appendage animation and red rider lighting and bent green-crowned stalk and gold crystals |
 | 6 / 1 / 2 | Feline woods, witch, nest, lily pond | Partial playable native recreation; refined feline head, body, tail and pond; witch silhouette and hands refined |
-| 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight; revised human Alice, elongated green eyes, pale angular hands and cuffs, compact ponytails and separated forehead locks, Bat, boots, riddle speaker skull, robe, collar and upright form, hut and flanking scenic cliffs |
+| 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight; revised human Alice, elongated green eyes, pale angular hands and cuffs, compact ponytails and separated forehead locks, olive Bat shaft, boots, riddle speaker skull, robe, collar and upright form, hut and flanking scenic cliffs |
 | 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation; sculpted orange-green plant and early ochre floor/shadows and layered rocks, bark, late floor lighting and flank refined; lossless texture memory optimization |
 | 6 / 1 / 9 | Fiery interior | Partial playable native recreation; corridor materials, boundary, rings, wedge, scenic forms and lighting refined |
 | 6 / 1 / 13 | Dark forest, pillars and escort | Partial playable native recreation; winged forms, pillars, threshold, root, late renderer, slate/masonry, clearing material, luminous form, magenta flowers and blue stalk, violet plant, organic arch and final trunks refined |
@@ -47,7 +47,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.147, tapered pale forearm cuffs):** Normal Alice now has a tapered ivory lower-forearm cuff continuous with the independently modeled pale hand, guided by C730 and user-supplied PS1 stills. The same six-sided primitive budget is redistributed from a capped bare forearm to two bands with overlapping adjacent arm and hand endpoints; wrist/grip, animation, other geometry, texture, collision and controls remain unchanged. Exact original glove material and hidden geometry remain unknown. [Evidence notes](docs/human-cuff-v147.md).
+**Latest milestone (v0.148, muted olive Bat shaft):** The Bat shaft now uses a more muted olive timber panel, with broader longitudinal ridges and darker grooves, guided by C730 and user-supplied PS1 stills. Only 512 RGB555 words in the dedicated 16×32 tile change; all other 3,584 clothing and boot words, the Bat collar and tip, geometry, animation, grip and controls remain unchanged. The source color varies with lighting: a selected user-11 crop red/green median ratio is 0.895 versus the native old 1.223 and new 1.011, a directional comparison across different viewpoints and lighting, not a global metric. [Evidence notes](docs/bat-olive-shaft-v148.md).
 
 **Next:** continue refining scene architecture, character designs, models and interface against surviving PS1 evidence. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 
