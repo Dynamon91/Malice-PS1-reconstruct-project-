@@ -149,22 +149,25 @@ static void intro_pirate(void){
  for(int s=-1;s<=1;s+=2)quad((Pos){x+s*4-2,-121+bob,z-26},(Pos){x+s*4+2,-121+bob,z-26},(Pos){x+s*4-2,-117+bob,z-26},(Pos){x+s*4+2,-117+bob,z-26},0x21180e);
  intro_frustum(x,-139+bob,z,9,10,9,10,11,8,0x9f9e48,0xdcd694);
  // Skull: bulging upper cranium, tapering cheek/jaw and forward muzzle.
- Pos h[4][8];intro_ring(h[0],x,-148+bob,z-2,10,11,8);
- intro_ring(h[1],x,-157+bob,z,18,17,8);intro_ring(h[2],x,-177+bob,z+1,24,18,8);intro_ring(h[3],x,-190+bob,z+1,18,15,8);
- for(int k=0;k<3;k++)for(int i=0;i<8;i++){int j=(i+1)&7;unsigned ca=i>=4?0xd3c58a:0x8c8552,cb=j>=4?0xeedda0:0x9e9561,cc=i>=4?0xf1e3ad:0xa49a67,cd=j>=4?0xf5e7ae:0xb9ac73;wa_gtri(h[k][i],h[k][j],h[k+1][i],ca,cb,cc);wa_gtri(h[k][j],h[k+1][j],h[k+1][i],cb,cd,cc);}
+ Pos h[4][8];intro_ring(h[0],x,-148+bob,z-2,8,9,8);
+ intro_ring(h[1],x,-157+bob,z,15,14,8);intro_ring(h[2],x,-177+bob,z+1,25,18,8);intro_ring(h[3],x,-190+bob,z+1,19,15,8);
+ for(int k=0;k<3;k++)for(int i=0;i<8;i++){int j=(i+1)&7;unsigned ca=i>=4?0xe0d4a3:0x8c8568,cb=j>=4?0xffefbf:0xa39a79,cc=i>=4?0xf8e9be:0xb2a687,cd=j>=4?0xfff2c5:0xbeb08a;wa_gtri(h[k][i],h[k][j],h[k+1][i],ca,cb,cc);wa_gtri(h[k][j],h[k+1][j],h[k+1][i],cb,cd,cc);}
  for(int s=-1;s<=1;s+=2){
   // Slightly asymmetric black orbits and a strong cream brow.
-  int ex=x+s*10,ey=-176+bob;
-  Pos center={ex,ey,z-21};Pos eye[6]={{ex-8,ey-9,z-20},{ex+5,ey-11,z-20},{ex+9,ey-5,z-22},{ex+8,ey+8,z-23},{ex-5,ey+10,z-23},{ex-10,ey,z-22}};
+  int ex=x+s*12,ey=-172+bob,xx=s<0?8:7;
+  Pos center={ex,ey,z-23};Pos eye[6]={{ex-xx,ey-7,z-22},{ex,ey-11,z-22},{ex+xx,ey-7,z-23},{ex+xx,ey+7,z-24},{ex,ey+11,z-24},{ex-xx,ey+7,z-24}};
+  // Project the pale curved brow in front of the dark hat edge,
+  // then the recessed black socket. Keep an independent angular PS1 mesh.
+  tri((Pos){ex-xx-2,ey-6,z-25},(Pos){ex,ey-15,z-25},(Pos){ex+xx+2,ey-6,z-25},0xeedfb1);
   for(int i=0;i<6;i++)tri(center,eye[i],eye[(i+1)%6],0x080b0c);
   tri((Pos){x+s*18,-158+bob,z-17},(Pos){x+s*10,-151+bob,z-24},(Pos){x+s*3,-159+bob,z-29},0xe4d291);
  }
- Pos sn={x,-158+bob,z-30};
- tri((Pos){x-7,-171+bob,z-22},(Pos){x+7,-171+bob,z-22},sn,0xf1df9b);
- tri((Pos){x+7,-171+bob,z-22},(Pos){x+8,-151+bob,z-21},sn,0xc9ae71);
- tri((Pos){x-7,-171+bob,z-22},sn,(Pos){x-8,-151+bob,z-21},0xe5cc85);
- tri((Pos){x,-164+bob,z-31},(Pos){x-4,-156+bob,z-31},(Pos){x+4,-156+bob,z-31},0x14120c);
- for(int i=-2;i<=2;i++){int tx=x+i*4;quad((Pos){tx-1,-150+bob,z-24},(Pos){tx+2,-150+bob,z-24},(Pos){tx-1,-145+bob,z-24},(Pos){tx+2,-145+bob,z-24},0xf2dda0);}
+ Pos sn={x,-151+bob,z-34};
+ tri((Pos){x-7,-171+bob,z-22},(Pos){x+7,-171+bob,z-22},sn,0xffedc4);
+ tri((Pos){x+7,-171+bob,z-22},(Pos){x+8,-151+bob,z-21},sn,0xc0ad82);
+ tri((Pos){x-7,-171+bob,z-22},sn,(Pos){x-8,-151+bob,z-21},0xe7d2a4);
+ tri((Pos){x,-165+bob,z-32},(Pos){x-4,-157+bob,z-34},(Pos){x+4,-157+bob,z-34},0x14120c);
+ for(int i=-2;i<=2;i++){int tx=x+i*3;quad((Pos){tx-1,-151+bob,z-29},(Pos){tx+1,-151+bob,z-29},(Pos){tx-1,-146+bob,z-29},(Pos){tx+1,-146+bob,z-29},0xf4e4b7);}
  // Dark broad, irregular hat with the two surviving pale/blue details.
  intro_frustum(x,-188+bob,z+2,43,29,5,38,27,8,0x090b0e,0x111116);
  intro_frustum(x,-193+bob,z+2,27,21,17,21,17,8,0x090a0d,0x131319);
