@@ -5,7 +5,8 @@
 #include "moon_textures.h"
 #include "moon_platform_textures.h"
 #include "moon_chamber_texture.h"
-static uint16_t moon_page,moon_platform_page,moon_chamber_page;
+#include "moon_relief_texture.h"
+static uint16_t moon_page,moon_platform_page,moon_chamber_page,moon_relief_page;
 static unsigned moon_final_seen,moon_gem_mask,moon_gem_flash,moon_gem_last,moon_purple_seen,moon_purple_jumps,moon_sweep_tick,moon_end_state,moon_end_tick;
 enum {MOON_GEMS=8,MOON_PINK_X=1260,MOON_PINK_Z=2010,MOON_HAZARD_X=1620,MOON_HAZARD_Z=2250};
 static const short moon_gem_x[MOON_GEMS]={760,850,940,1120,1200,1360,1530,1630};
@@ -32,7 +33,7 @@ static void moon_load(void){
  dialog_upload_indexed(&r0,(IndexedTexture)INDEXED_TEXTURE(moon_atlas_stone));
  dialog_upload_indexed(&r1,(IndexedTexture)INDEXED_TEXTURE(moon_atlas_cloud));
  dialog_upload(&r2,(PackedTexture)PACKED_TEXTURE(moon_atlas_celestial_rle));
- moon_page=getTPage(2,0,640,256);RECT p={768,256,128,64};LoadImage(&p,(const uint32_t*)moon_platform_tex);DrawSync(0);moon_platform_page=getTPage(2,0,768,256);RECT q={896,256,64,64};LoadImage(&q,(const uint32_t*)moon_chamber_tex);DrawSync(0);moon_chamber_page=getTPage(2,0,896,256);day_alice_load();day_combat_load();moon_reset();
+ moon_page=getTPage(2,0,640,256);RECT p={768,256,128,64};LoadImage(&p,(const uint32_t*)moon_platform_tex);DrawSync(0);moon_platform_page=getTPage(2,0,768,256);RECT q={896,256,64,64};LoadImage(&q,(const uint32_t*)moon_chamber_tex);DrawSync(0);moon_chamber_page=getTPage(2,0,896,256);RECT r={960,256,32,32};LoadImage(&r,(const uint32_t*)moon_relief_tex);DrawSync(0);moon_relief_page=getTPage(2,0,960,256);day_alice_load();day_combat_load();moon_reset();
 }
 static int moon_old_floor(int x,int z){
  return (x>=-190&&x<=190&&z>=-340&&z<=900)||
@@ -285,19 +286,83 @@ static void moon_sconce(int x,int z,int green){
  tri(a,b,c,green?0x5ca640:0xb97826);tri(b,c,top,green?0x9fe068:0xffe26e);
  tri((Pos){x-12,-129,z+12},(Pos){x+12,-129,z+12},(Pos){x+f,-174,z+5},0xfff991);
 }
+/* C 1522 and 1540: carved arched stone ornament around a narrower,
+ * glowing central plaque. Independently authored local relief mesh.
+ * Orientation is toward the traversable interior at each existing site. */
+static Pos moon_relief_point(int x,int z,int axis,int u,int y,int dep){
+ // The old ornament's protruding boxes reached close to the root
+ // limits. Seat the new relief in the actual wall plane. At all three
+ // sites even its outermost crest retains 40 units of root clearance.
+ int height=3+((dep-6)*(axis||x>=0?7:17))/23;
+ if(axis)return(Pos){x+u,y,z+15-height};
+ return(Pos){x<0?x-15+height:x+21-height,y,z+u};
+}
+/* Keep the shallow relief after its supporting wall's large OT
+ * triangle at oblique views; cap the bias away from the actor. */
+static void moon_relief_tri(Pos a,Pos b,Pos c,unsigned rgb,int u0,int v0,int u1,int v1,int u2,int v2,int tex,int bias){
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ z=clamp(z-bias,1,OT_LEN-1);
+ if(tex){
+  if(next+sizeof(POLY_FT3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+  POLY_FT3*p=(POLY_FT3*)next;setPolyFT3(p);setRGB0(p,rgb>>16,(rgb>>8)&255,rgb&255);
+  setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);setUV3(p,u0,v0,u1,v1,u2,v2);p->tpage=moon_relief_page;p->clut=0;addPrim(db[active].ot+z,p);next+=sizeof(*p);
+ }else{
+  if(next+sizeof(POLY_F3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+  POLY_F3*p=(POLY_F3*)next;setPolyF3(p);setRGB0(p,rgb>>16,(rgb>>8)&255,rgb&255);
+  setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);addPrim(db[active].ot+z,p);next+=sizeof(*p);
+ }
+ g_trace.polys++;
+}
+static void moon_relief_quad(Pos a,Pos b,Pos c,Pos d,unsigned rgb,int tex,int bias){
+ moon_relief_tri(a,b,c,rgb,0,0,31,0,0,31,tex,bias);
+ moon_relief_tri(b,d,c,rgb,31,0,31,31,0,31,tex,bias);
+}
 static void moon_relief(int x,int z,int green,int axis){
- // Repeated gold/green raised ornament in C 1522 and 1540 (identity uncertain).
- unsigned dark=green?0x28583b:0x66551b, gold=green?0x9bd06f:0xd9b448, hi=green?0xc0e794:0xffe98a;
- // plane along z if axis=0, x if axis=1; modelling independent of footage pixels.
- for(int i=0;i<3;i++){
-  int yy=-168-i*46;
-  if(!axis){box(x,yy,z,9,38,58-i*11,dark);box(x+7,yy-5,z,10,26,46-i*9,gold);}
-  else{box(x,yy,z,58-i*11,38,9,dark);box(x,yy-5,z-7,46-i*9,26,10,gold);}
+ // Backing, bevel, face and raised center use distinct local OT layers.
+ // Near the root, never pull any layer ahead of its geometric bucket.
+ int bias=(axis?abs_i(player.z-z):abs_i(player.x-x))>120?6:-3;
+ static const short outer[9][2]={{-77,-127},{-88,-176},{-79,-225},{-50,-271},{0,-298},{50,-271},{79,-225},{88,-176},{77,-127}};
+ static const short inner[9][2]={{-46,-127},{-53,-173},{-46,-212},{-29,-241},{0,-258},{29,-241},{46,-212},{53,-173},{46,-127}};
+ unsigned dark=green?0x15382a:0x4d3b12,base=green?0x78bf6d:0xc9a134;
+ unsigned light=green?0xc9e693:0xffe269,edge=green?0x3e754b:0x897025;
+ 
+ Pos center=moon_relief_point(x,z,axis,0,-197,6);
+ // A shallow dark arched backing gives the joints visible shadow.
+ for(int i=0;i<8;i++)moon_relief_tri(center,moon_relief_point(x,z,axis,outer[i][0],outer[i][1],6),
+  moon_relief_point(x,z,axis,outer[i+1][0],outer[i+1][1],6),dark,0,0,0,0,0,0,0,bias-2);
+ moon_relief_tri(center,moon_relief_point(x,z,axis,outer[8][0],outer[8][1],6),
+  moon_relief_point(x,z,axis,outer[0][0],outer[0][1],6),dark,0,0,0,0,0,0,0,bias-2);
+ for(int i=0;i<8;i++){
+  // The cut stones taper radially. Leave thin dark joints between them.
+  int u[4]={(outer[i][0]*15+outer[i+1][0])/16,(outer[i+1][0]*15+outer[i][0])/16,
+            (inner[i][0]*15+inner[i+1][0])/16,(inner[i+1][0]*15+inner[i][0])/16};
+  int v[4]={(outer[i][1]*15+outer[i+1][1])/16,(outer[i+1][1]*15+outer[i][1])/16,
+            (inner[i][1]*15+inner[i+1][1])/16,(inner[i+1][1]*15+inner[i][1])/16};
+  int cu=(u[0]+u[1]+u[2]+u[3])/4,cv=(v[0]+v[1]+v[2]+v[3])/4;
+  Pos a[4],b[4];for(int k=0;k<4;k++){
+   a[k]=moon_relief_point(x,z,axis,u[k],v[k],8);
+   b[k]=moon_relief_point(x,z,axis,(u[k]*7+cu)/8,(v[k]*7+cv)/8,19+(i==3||i==4?3:0));
+  }
+  unsigned face=i&1?base:tint(light,190);
+  moon_relief_quad(a[0],a[1],b[0],b[1],tint(light,165),0,bias);
+  moon_relief_quad(a[2],a[3],b[2],b[3],edge,0,bias);
+  moon_relief_quad(a[0],a[2],b[0],b[2],tint(edge,185),0,bias);
+  moon_relief_quad(a[1],a[3],b[1],b[3],base,0,bias);
+  moon_relief_quad(b[0],b[1],b[2],b[3],face,1,bias+2);
  }
- for(int j=-1;j<=1;j+=2)for(int i=0;i<4;i++){
-  int a=56+i*8,y=-130-i*42;
-  if(!axis)box(x+8,y,z+j*a,12,16,24,hi);else box(x+j*a,y,z-8,24,16,12,hi);
+ // Independent central tapered relief, visible as a raised warm core
+ // within the arch rather than several overlapping rectangular steps.
+ static const short plaque[8][2]={{-26,-133},{-32,-168},{-17,-202},{-20,-235},{0,-258},{20,-235},{17,-202},{32,-168}};
+ Pos p[8];for(int k=0;k<8;k++)p[k]=moon_relief_point(x,z,axis,plaque[k][0],plaque[k][1],17);
+ Pos crest=moon_relief_point(x,z,axis,0,-194,29);
+ for(int k=0;k<8;k++){
+  int n=(k+1)&7;unsigned color=k==3||k==4?light:k<4?base:tint(light,222);
+  moon_relief_tri(crest,p[k],p[n],color,16,16,clamp((plaque[k][0]+32)*31/64,0,31),clamp((-plaque[k][1]-130)*31/128,0,31),clamp((plaque[n][0]+32)*31/64,0,31),clamp((-plaque[n][1]-130)*31/128,0,31),1,bias+3);
  }
+ // A compact plinth ties the plaque to the bottom of the stone arch.
+ moon_relief_quad(moon_relief_point(x,z,axis,-40,-128,13),moon_relief_point(x,z,axis,40,-128,13),
+      moon_relief_point(x,z,axis,-34,-145,18),moon_relief_point(x,z,axis,34,-145,18),base,0,bias+1);
+
 }
 static void moon_polyball(int x,int y,int z,int r,unsigned a,unsigned b){
  Pos up={x,y-r,z},dn={x,y+r,z};Pos ring[8];

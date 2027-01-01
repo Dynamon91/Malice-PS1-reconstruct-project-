@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.163`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.164`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.163 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.163/malice-calibration.exe) |
-| v0.163 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.163/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.163/malice-calibration.cue) |
+| v0.164 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.164/malice-calibration.exe) |
+| v0.164 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.164/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.164/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.163/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.164/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.163 forehead band proof](verification/test-human-band-v163.log) verifies 72 paired native views, 520 normalized records, preserved bird-route and collision states, and a correct red damage flash. [Clean build comparison](verification/verify-v163-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata. Prior verified versions and evidence remain available.
+**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.164 carved relief proof](verification/test-moon-relief-v164.log) verifies 73 paired native views, 1,024 orbit updates, retained route and loading states and zero dropped packets. [Clean build comparison](verification/verify-v164-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata. Prior verified versions and evidence remain available.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -47,7 +47,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.163, Alice model):** The more vivid blue forehead band has a cyan upper highlight and a slightly broader closed shape, guided by original PS1 imagery. The existing damage flash, controls and bird-route timing are preserved. [Evidence notes](docs/human-band-v163.md).
+**Latest milestone (v0.164, stone corridors):** Three shallow gold/green arched reliefs use carved beveled stones, raised central shapes and native texture, guided by PS1 footage. Existing route and collision logic are preserved. [Evidence notes](docs/moon-relief-v164.md).
 
 **Next:** verify blocked movement in other areas and collision behavior, and continue evidence-guided character, scene and interface refinement. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 

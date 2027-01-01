@@ -1,0 +1,4 @@
+PASS only the three-site relief renderer and new independent 32x32 RGB555 locally loaded material change; all gameplay/collision source identical; geometric wall-root clearance at least 40 units
+PASS exe: 73 matched native views, 37 changed / 87665 relief-local pixels inside paired omission support; 1024 orbit states exact except packet bytes, zero drops; four benchmarks retain update rate, 9 load snapshots exact, 240 controls and bird traces exact
+PASS cue: 73 matched native views, 37 changed / 87665 relief-local pixels inside paired omission support; 1024 orbit states exact except packet bytes, zero drops; four benchmarks retain update rate, 9 load snapshots exact, 240 controls and bird traces exact
+PASS 320 full controller-suite images: 17 local moon relief changes, 12931 pixels, 303 byte-identical; EXE/CUE exact
