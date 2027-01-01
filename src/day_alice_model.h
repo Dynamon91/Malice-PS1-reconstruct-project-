@@ -3,6 +3,7 @@
  * Build-specific: older A/B forest study retains its original model.
  */
 #include "day_alice_textures.h"
+#include "day_alice_half_lid_texture.h"
 #include "day_alice_hair_texture.h"
 #include "day_alice_clothing_texture.h"
 static uint16_t day_alice_facepage,day_alice_blinkpage,day_bat_woodpage,day_bat_metalpage,day_alice_hairpage,day_alice_clothingpage;
@@ -10,6 +11,11 @@ static uint16_t day_alice_facepage,day_alice_blinkpage,day_bat_woodpage,day_bat_
  * hair VRAM coordinates. The later route and all other forms retain
  * their original texture and local shade. */
 static unsigned day_hair_material_level;
+static uint16_t day_alice_half_lid_page;
+static void day_alice_half_lid_load(void){
+ RECT r={896,32,64,32};DrawSync(0);LoadImage(&r,(const uint32_t*)day_alice_half_lid);DrawSync(0);
+ day_alice_half_lid_page=getTPage(2,0,896,0);
+}
 static __attribute__((noinline)) void day_early_hair_update(int allowed){
  unsigned level=0;
  if(allowed&&day_mode&&!day_riding&&!day_hurt_timer){
@@ -44,6 +50,17 @@ static void day_a_face_tri(Pos a,Pos b,Pos c,int ua,int ub,int uc,int bob,int sh
  uc,192+clamp((c.y+194+bob)*63/78,0,63));
  tpage=saved;texture_shade=os;texture_tint=ot;
 }
+/* Only the two face rows covering the eyes switch to the intermediate lid.
+ * All other face rows keep their existing texture. */ 
+static __attribute__((noinline)) void day_a_half_tri(Pos a,Pos b,Pos c,int ua,int ub,int uc,int bob,int shade){
+ uint16_t saved=tpage;int os=texture_shade,ot=texture_tint;
+ tpage=day_alice_half_lid_page;texture_shade=shade;texture_tint=0;
+ ttri(alice_local(a.x,a.y,a.z),alice_local(b.x,b.y,b.z),alice_local(c.x,c.y,c.z),
+ ua,32+clamp((a.y+194+bob)*63/78-23,0,31),
+ ub,32+clamp((b.y+194+bob)*63/78-23,0,31),
+ uc,32+clamp((c.y+194+bob)*63/78-23,0,31));
+ tpage=saved;texture_shade=os;texture_tint=ot;
+}
 static int day_face_u(int i){
  // Facial arc 337.5° -> 202.5° wraps around both temples; the front is U31.
  int k=(i+1)&15;return 63-clamp(k,0,10)*63/10;
@@ -66,6 +83,8 @@ static void day_a_head_pose(int bob,int lean){
  enum {R=8,N=16};
  const int rx[R]={14,22,26,28,32,32,30,22},rz[R]={16,22,25,27,29,30,27,20};
  const int yy[R]={-199,-194,-192,-184,-165,-148,-132,-122},zc[R]={-2,-2,-1,-1,3,6,10,10};
+ int half_lid=day_mode&&!day_riding&&!day_hurt_timer&&alice_blink&&(g_trace.frames%115<111||g_trace.frames%115==114);
+ int savedblink=alice_blink;if(half_lid)alice_blink=0;
  Pos ring[R][N],top={0,-207-bob,-3+lean},chin={0,-119-bob,12+lean};
  for(int j=0;j<R;j++)for(int i=0;i<N;i++){
   int ang=i*4096/N,front=isin(ang),zp=mul(rz[j],front)+zc[j];
@@ -100,6 +119,11 @@ static void day_a_head_pose(int bob,int lean){
     ttri(alice_local(b.x,b.y,b.z),alice_local(d.x,d.y,d.z),alice_local(c.x,c.y,c.z),63,192,63,199,0,199);
     tpage=save;texture_shade=os;texture_tint=ot;
    }else if(face&&j>=3){
+    if(half_lid&&(j==4||j==5)){
+     day_a_half_tri(ring[j][i],ring[j][n],ring[j+1][i],fu0,fu1,fu0,bob,fshade);
+     day_a_half_tri(ring[j][n],ring[j+1][n],ring[j+1][i],fu1,fu1,fu0,bob,fshade);
+     continue;
+    }
     day_a_face_tri(ring[j][i],ring[j][n],ring[j+1][i],fu0,fu1,fu0,bob,fshade);
     day_a_face_tri(ring[j][n],ring[j+1][n],ring[j+1][i],fu1,fu1,fu0,bob,fshade);
    }else day_a_hair_quad(ring[j][i],ring[j][n],ring[j+1][i],ring[j+1][n],u0,u1,j*63/(R-1),(j+1)*63/(R-1),shade);
@@ -116,6 +140,7 @@ static void day_a_head_pose(int bob,int lean){
   day_a_hair_tri(b,e,c,49,10,58,39,14,43,108);
   day_a_hair_tri(c,e,d,14,43,58,39,30,63,103);cull_back=old;
  }
+ alice_blink=savedblink;
 }
 static void day_a_head(int bob){day_a_head_pose(bob,0);}
 // Small exact integer square root for a local fixed-point tangent frame.

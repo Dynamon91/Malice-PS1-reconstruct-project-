@@ -1,0 +1,7 @@
+PASS full open/closed and bat atlas words exact; 331 altered words in separate 2048-word lid strip; FNV-1a 3de4eae5
+PASS full 250 actual native records equal
+PASS full 320 views / format; 1 changed; 615 pixels all within actual eye marker union; EXE / CUE exact
+PASS phase 114 actual native records equal
+PASS phase 112 views / format; 21 changed; 6387 pixels all within actual eye marker union; EXE / CUE exact
+PASS exe: two actual 2048-word strip readbacks, both neighboring rectangles 6144 words exact, 4096 open and 4096 closed words exact per readback
+PASS cue: two actual 2048-word strip readbacks, both neighboring rectangles 6144 words exact, 4096 open and 4096 closed words exact per readback
