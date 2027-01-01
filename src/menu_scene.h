@@ -24,9 +24,9 @@ static void menu_atlas_load(int is_menu){
   for(unsigned i=0;i<5;i++){
    r.h=menu_atlas_rows[i];dialog_upload(&r,menu_atlas_strips[i]);r.y+=r.h;
   }
-  RECT t={896,256,128,192};LoadImage(&t,(const uint32_t*)title_world_tex);DrawSync(0);title_world_page=getTPage(2,0,896,256);
+  RECT t={896,256,128,192};dialog_upload_indexed_strips(&t,(IndexedTexture)INDEXED_TEXTURE(title_world_tex));title_world_page=getTPage(2,0,896,256);
  }else{
-  RECT r={640,256,256,256};DrawSync(0);LoadImage(&r,(const uint32_t*)forest_ground_tex);DrawSync(0);
+  RECT r={640,256,256,256};dialog_upload_indexed_strips(&r,(IndexedTexture)INDEXED_TEXTURE(forest_ground_tex));
  }
 }
 static void ui_sprite(int x,int y,int u,int v,int w,int h,int shade,int add){

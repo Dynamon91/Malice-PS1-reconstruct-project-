@@ -1,0 +1,15 @@
+PASS only exact atlas encoding and three upload calls changed; existing staging buffer reused
+PASS forest_ground_tex 65536 exact RGB555 words 2f62455b21206d2cafcd9f6d0173e15b0ab96cb5656889d13487f32ab8a0c55b FNV ae1a934f
+PASS title_world_tex 24576 exact RGB555 words 0b03e448bbf72c8c741b2a4f505fa6b17a836574022875e58557a9413c080d63 FNV 75a8e429
+PASS independent lossless regeneration; 90,112 words and 89,462 raw asset bytes saved
+exe PASS actual GPU readback 3×65,536 forest and 4×24,576 title words per guest; zero mismatches, unchanged hashes
+exe PASS all 14 menu/forest restore views exact; only load timing 1–3 VBlanks changed (about 17–50 ms at 60 Hz)
+exe PASS 240 controls, all six bird and nine mounted flyer records; 320 ordinary native views byte-identical
+exe PASS 495 cap/flight records and 386 actual views exact
+cue PASS actual GPU readback 3×65,536 forest and 4×24,576 title words per guest; zero mismatches, unchanged hashes
+cue PASS all 14 menu/forest restore views exact; only load timing 1–3 VBlanks changed (about 17–50 ms at 60 Hz)
+cue PASS 240 controls, all six bird and nine mounted flyer records; 320 ordinary native views byte-identical
+cue PASS 495 cap/flight records and 386 actual views exact
+PASS complete clean EXE/BIN/CUE byte identical; EXE/CUE all native images exact
+PASS linked geometric gap 37,012 -> 126,356 bytes (+89,344); not runtime free memory
+PASS diagnostic source and host harness reproduced byte-identically

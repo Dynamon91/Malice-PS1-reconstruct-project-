@@ -464,7 +464,7 @@ static void init(void){
  }
  RECT a={640,0,64,32};LoadImage(&a,(uint32_t*)tex);DrawSync(0);tpage=getTPage(2,0,640,0);
  RECT f={704,0,64,64},fb={704,64,64,64};LoadImage(&f,(const uint32_t*)alice_face_tex);DrawSync(0);LoadImage(&fb,(const uint32_t*)alice_blink_tex);DrawSync(0);facepage=getTPage(2,0,704,0);
- RECT g={640,256,256,256},b={768,0,64,64},p={832,0,64,64},hud={896,0,64,32};LoadImage(&g,(const uint32_t*)forest_ground_tex);DrawSync(0);LoadImage(&b,(const uint32_t*)forest_bark_tex);DrawSync(0);LoadImage(&p,(const uint32_t*)forest_pod_tex);DrawSync(0);LoadImage(&hud,(const uint32_t*)forest_hud_tex);DrawSync(0);
+ RECT g={640,256,256,256},b={768,0,64,64},p={832,0,64,64},hud={896,0,64,32};dialog_upload_indexed_strips(&g,(IndexedTexture)INDEXED_TEXTURE(forest_ground_tex));LoadImage(&b,(const uint32_t*)forest_bark_tex);DrawSync(0);LoadImage(&p,(const uint32_t*)forest_pod_tex);DrawSync(0);LoadImage(&hud,(const uint32_t*)forest_hud_tex);DrawSync(0);
  groundpage=getTPage(2,0,640,256);barkpage=getTPage(2,0,768,0);podpage=getTPage(2,0,832,0);hudpage=getTPage(2,0,896,0);
  forest_mesh_init();cat_init();FntLoad(960,0);cal_font_id=FntOpen(8,8,304,36,0,168);forest_dialog_id=FntOpen(33,162,254,18,0,72);menu_notice_id=FntOpen(38,99,244,30,0,72);
  for(int i=0;i<2;i++)for(int j=0;j<34;j++)pad[i][j]=255;
