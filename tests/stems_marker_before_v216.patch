@@ -1,0 +1,13 @@
+--- a/src/day_cliff.h
++++ b/src/day_cliff.h
+@@ -55,8 +55,8 @@
+   ttri(top,ring[0][i],ring[0][j],31,95,uv[0][i][0],uv[0][i][1],uv[0][j][0],uv[0][j][1]);
+   ttri(ring[0][i],ring[1][i],ring[0][j],uv[0][i][0],uv[0][i][1],uv[1][i][0],uv[1][i][1],uv[0][j][0],uv[0][j][1]);
+   ttri(ring[1][i],ring[1][j],ring[0][j],uv[1][i][0],uv[1][i][1],uv[1][j][0],uv[1][j][1],uv[0][j][0],uv[0][j][1]);
+-  quad(ring[1][i],ring[1][j],ring[2][i],ring[2][j],pulse?0x4d22bd:0x642b7a);
+-  tri(root,ring[2][j],ring[2][i],i&1?0x39a6c8:0x70dbea);
++  quad(ring[1][i],ring[1][j],ring[2][i],ring[2][j],0xff00ff);
++  tri(root,ring[2][j],ring[2][i],0xff00ff);
+  }
+  tpage=old;
+ }

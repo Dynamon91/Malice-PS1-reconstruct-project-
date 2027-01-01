@@ -39,7 +39,7 @@ static void day_cliff_decor(void){
 static void day_cliff_cap(int idx){
  const DayCliffCap *c=&day_cliff_caps[idx];
  if(player.z<3860||!coarse_visible(c->x,c->z,180))return;
- int pulse=day_cliff_flash[idx]>0;Pos ring[3][12],root={c->x,c->y+125,c->z};
+ int pulse=day_cliff_flash[idx]>0;Pos ring[3][12],root={c->x,c->y+38,c->z};
  int uv[2][12][2];
  Pos top={c->x,c->y-17,c->z};
  for(int i=0;i<12;i++){
@@ -55,8 +55,20 @@ static void day_cliff_cap(int idx){
   ttri(top,ring[0][i],ring[0][j],31,95,uv[0][i][0],uv[0][i][1],uv[0][j][0],uv[0][j][1]);
   ttri(ring[0][i],ring[1][i],ring[0][j],uv[0][i][0],uv[0][i][1],uv[1][i][0],uv[1][i][1],uv[0][j][0],uv[0][j][1]);
   ttri(ring[1][i],ring[1][j],ring[0][j],uv[1][i][0],uv[1][i][1],uv[1][j][0],uv[1][j][1],uv[0][j][0],uv[0][j][1]);
-  quad(ring[1][i],ring[1][j],ring[2][i],ring[2][j],pulse?0x4d22bd:0x642b7a);
-  tri(root,ring[2][j],ring[2][i],i&1?0x39a6c8:0x70dbea);
+  /* C725/C730: shallow dark purple/red underside, not a wide cyan cone.
+   * Preserve every upper support vertex, elevation and collision footprint. */
+  unsigned rim=i<6?(pulse?0x42178e:0x461878):(pulse?0x531041:0x4b1236);
+  quad(ring[1][i],ring[1][j],ring[2][i],ring[2][j],rim);
+  tri(root,ring[2][j],ring[2][i],i&1?0x250e39:0x32134a);
+ }
+ /* Only the small tapered pale stem visible under the cap in the supplied
+  * recording is represented. Exact hidden stem length/shape is unknown. */
+ Pos tip={c->x,c->y+105,c->z};
+ for(int i=0;i<3;i++){
+  int a=i*4096/3,b=(i+1)*4096/3;
+  Pos u={c->x+mul(15,icos(a)),c->y+38,c->z+mul(12,isin(a))};
+  Pos v={c->x+mul(15,icos(b)),c->y+38,c->z+mul(12,isin(b))};
+  tri(tip,v,u,i&1?0x39798f:0x61bac9);
  }
  tpage=old;
 }

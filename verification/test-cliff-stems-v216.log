@@ -1,0 +1,9 @@
+PASS only the lower cap draw helper changes; exact upper mesh/UV, terrain, collision, all textures and other sources preserved
+exe full PASS exact state trace (render-only counters normalized on direct orbits); 320 native views; 5 changed; 2177 pixels inside old/new underside marker support
+exe eight orbit VBlank pace old -> new: [('approach', 0, 672, 673), ('approach', 1, 666, 668), ('land1', 0, 671, 672), ('land1', 1, 648, 651), ('land2', 0, 737, 740), ('land2', 1, 674, 674), ('land3', 0, 763, 769), ('land3', 1, 742, 745)]
+exe cliffpalette PASS exact state trace (render-only counters normalized on direct orbits); 96 native views; 93 changed; 49615 pixels inside old/new underside marker support
+cue full PASS exact state trace (render-only counters normalized on direct orbits); 320 native views; 5 changed; 2177 pixels inside old/new underside marker support
+cue eight orbit VBlank pace old -> new: [('approach', 0, 672, 673), ('approach', 1, 666, 668), ('land1', 0, 671, 672), ('land1', 1, 648, 651), ('land2', 0, 737, 740), ('land2', 1, 674, 674), ('land3', 0, 763, 769), ('land3', 1, 742, 745)]
+cue cliffpalette PASS exact state trace (render-only counters normalized on direct orbits); 96 native views; 93 changed; 49615 pixels inside old/new underside marker support
+full EXE/CUE exact 320
+cliffpalette EXE/CUE exact 96

@@ -1,0 +1,36 @@
+--- a/tests/psx_harness.c
++++ b/tests/psx_harness.c
+@@ -2687,25 +2687,28 @@
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(22);keys=0;TICKS(2);assert(t->x==gx&&t->z==gz&&t->dayhp==2);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_L;TICKS(32);keys=0;TICKS(2);assert(t->yaw==0);
+ 
++
++ #define CP_ORBIT(tag) do{if(argc>4&&!strcmp(argv[4],"cliffpalette")){int ox=t->x,oy=t->y,oz=t->z,oa=t->yaw;int before=t->daycliffmask,lands=t->dayclifflands,health=t->dayhp,keymask=t->daykeymask;for(int clos=0;clos<2;clos++){unsigned peak=0,start=frame;for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(t->packetbytes>peak)peak=t->packetbytes;printf("CAPORBIT %s %d %d frame %u root %d %d %d yaw %d mask %u lands %u hp %u keys %u bytes %u drop %u\n",tag,clos,k,t->frames,t->x,t->y,t->z,t->yaw,t->daycliffmask,t->dayclifflands,t->dayhp,t->daykeymask,t->packetbytes,t->packetdrops);assert(!t->packetdrops&&!t->overflow);if(k==1||k==5||k==12||k==20||k%16==0){char f[96];snprintf(f,sizeof f,"build/caporbit-%s-%d-%03d.ppm",tag,clos,k);shot(f);}}keys=0;TICKS(2);assert(t->x==ox&&t->y==oy&&t->z==oz&&t->yaw==oa&&t->daycliffmask==before&&t->dayclifflands==lands&&t->dayhp==health&&t->daykeymask==keymask);printf("CAPORBITPACE %s %d peak %u VBlanks %u\n",tag,clos,peak,frame-start);keys=1u<<RETRO_DEVICE_ID_JOYPAD_SELECT;TICKS(1);keys=0;TICKS(2);}}}while(0)
+  // The source shows a continuous grass-to-red-cap ascent after key 2.
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<300&&t->z<4480;i++)retro_run();keys=0;TICKS(2);
+- assert(t->y==0&&t->daykeys==2&&!t->dayfalls);shot("build/day-cliff-approach.ppm");
++ assert(t->y==0&&t->daykeys==2&&!t->dayfalls);shot("build/day-cliff-approach.ppm");CP_ORBIT("approach");
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(15);keys=0;TICKS(18);
+  printf("cliff cap1 x%d z%d y%d mask%x lands%u\n",t->x,t->z,t->y,t->daycliffmask,t->dayclifflands);
+- assert(t->y==-60&&t->daycliffmask==1&&t->dayclifflands==1&&!t->dayfalls);shot("build/day-cliff-cap1.ppm");printf("PASS C first red cap landing after skull route\n");
++ assert(t->y==-60&&t->daycliffmask==1&&t->dayclifflands==1&&!t->dayfalls);shot("build/day-cliff-cap1.ppm");CP_ORBIT("land1");printf("PASS C first red cap landing after skull route\n");
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(22);keys=0;TICKS(10);
+  printf("cliff cap2 x%d z%d y%d mask%x lands%u\n",t->x,t->z,t->y,t->daycliffmask,t->dayclifflands);
+- assert(t->y==-145&&t->daycliffmask==3&&t->dayclifflands==2&&!t->dayfalls);shot("build/day-cliff-cap2.ppm");printf("PASS C second glowing cap landing\n");
++ assert(t->y==-145&&t->daycliffmask==3&&t->dayclifflands==2&&!t->dayfalls);shot("build/day-cliff-cap2.ppm");CP_ORBIT("land2");printf("PASS C second glowing cap landing\n");
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(22);keys=0;TICKS(10);
+  printf("cliff cap3 x%d z%d y%d mask%x lands%u\n",t->x,t->z,t->y,t->daycliffmask,t->dayclifflands);
+- assert(t->y==-235&&t->daycliffmask==7&&t->dayclifflands==3&&!t->dayfalls);shot("build/day-cliff-cap3.ppm");printf("PASS C third cap landing above blue cliff\n");
++ assert(t->y==-235&&t->daycliffmask==7&&t->dayclifflands==3&&!t->dayfalls);shot("build/day-cliff-cap3.ppm");CP_ORBIT("land3");printf("PASS C third cap landing above blue cliff\n");
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(22);keys=0;TICKS(12);
+  printf("cliff terrace x%d z%d y%d seen%u\n",t->x,t->z,t->y,t->daycliffseen);
+  assert(t->y==-310&&t->daycliffseen&&t->daykeys==2&&!t->dayfalls);shot("build/day-cliff-terrace.ppm");printf("PASS C jump from upper cap to elevated key terrace\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<150&&t->z<5480;i++)retro_run();keys=0;TICKS(2);
+  printf("cliff key x%d z%d y%d keys%u mask%x\n",t->x,t->z,t->y,t->daykeys,t->daykeymask);
+  assert(t->y==-310&&t->daykeys==3&&t->daykeymask==14&&t->daykeypickups==3&&!t->dayfalls);shot("build/day-cliff-key.ppm");
+- TICKS(50);assert(t->daykeys==3&&t->daykeypickups==3&&!t->overflow);printf("PASS C third observed key and unique pickup on high terrace\n");
++ TICKS(50);assert(t->daykeys==3&&t->daykeypickups==3&&!t->overflow);printf("PASS C third observed key and unique pickup on high terrace\n");if(argc>4&&!strcmp(argv[4],"cliffpalette")){printf("PASS CLIFFPALETTE all three landings and third unique key after eight actual orbits\n");retro_unload_game();retro_deinit();dlclose(h);return 0;}
++ #undef CP_ORBIT
+  // Continuous route along the upper terrace toward three tall nest creatures.
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;for(int i=0;i<150&&t->z<5570;i++)retro_run();keys=0;TICKS(2);assert(t->y==-310);
+  // At this slow terrace, 220 real VBlanks can finish just before

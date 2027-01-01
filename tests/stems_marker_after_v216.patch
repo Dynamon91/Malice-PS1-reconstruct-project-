@@ -1,0 +1,23 @@
+--- a/src/day_cliff.h
++++ b/src/day_cliff.h
+@@ -57,9 +57,9 @@
+   ttri(ring[1][i],ring[1][j],ring[0][j],uv[1][i][0],uv[1][i][1],uv[1][j][0],uv[1][j][1],uv[0][j][0],uv[0][j][1]);
+   /* C725/C730: shallow dark purple/red underside, not a wide cyan cone.
+    * Preserve every upper support vertex, elevation and collision footprint. */
+-  unsigned rim=i<6?(pulse?0x42178e:0x461878):(pulse?0x531041:0x4b1236);
++  unsigned rim=0xff00ff;
+   quad(ring[1][i],ring[1][j],ring[2][i],ring[2][j],rim);
+-  tri(root,ring[2][j],ring[2][i],i&1?0x250e39:0x32134a);
++  tri(root,ring[2][j],ring[2][i],0xff00ff);
+  }
+  /* Only the small tapered pale stem visible under the cap in the supplied
+   * recording is represented. Exact hidden stem length/shape is unknown. */
+@@ -68,7 +68,7 @@
+   int a=i*4096/3,b=(i+1)*4096/3;
+   Pos u={c->x+mul(15,icos(a)),c->y+38,c->z+mul(12,isin(a))};
+   Pos v={c->x+mul(15,icos(b)),c->y+38,c->z+mul(12,isin(b))};
+-  tri(tip,v,u,i&1?0x39798f:0x61bac9);
++  tri(tip,v,u,0xff00ff);
+  }
+  tpage=old;
+ }
