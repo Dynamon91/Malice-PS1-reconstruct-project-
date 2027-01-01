@@ -1,0 +1,11 @@
+PASS only the late visual floor ring changes, original packed atlas, exact collision, route, HUD, first ring and all other source unchanged
+exe full PASS exact state records; 320 views; 11 changed; 75670 pixels only within union of true late wood-ring marker support
+exe all three 100/600 benchmarks retained; late max polygon change FIREBENCH late 600 VBlanks updates 100 max polygons 1472 overflow 0 FIREBENCH late 600 VBlanks updates 100 max polygons 1504 overflow 0
+exe 768 actual normal/close orbit states exact (render packet sizes normalized), zero drops, peak 75452
+exe firering PASS exact state records; 74 views; 27 changed; 477549 pixels only within union of true late wood-ring marker support
+cue full PASS exact state records; 320 views; 11 changed; 75670 pixels only within union of true late wood-ring marker support
+cue all three 100/600 benchmarks retained; late max polygon change FIREBENCH late 600 VBlanks updates 100 max polygons 1472 overflow 0 FIREBENCH late 600 VBlanks updates 100 max polygons 1504 overflow 0
+cue 768 actual normal/close orbit states exact (render packet sizes normalized), zero drops, peak 75452
+cue firering PASS exact state records; 74 views; 27 changed; 477549 pixels only within union of true late wood-ring marker support
+full EXE/CUE exact 320
+firering EXE/CUE exact 74

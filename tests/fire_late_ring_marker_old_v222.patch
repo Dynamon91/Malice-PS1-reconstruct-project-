@@ -1,0 +1,11 @@
+--- a/src/fire_scene.h
++++ b/src/fire_scene.h
+@@ -191,7 +191,7 @@
+   int j=(i+1)&15,a=i*256,b=j*256;
+   Pos p={x+mul(rx*scale[i]/100,icos(a)),-3,z+mul(rz*scale[i]/100,isin(a))};
+   Pos q={x+mul(rx*scale[j]/100,icos(b)),-3,z+mul(rz*scale[j]/100,isin(b))};
+-  ttri(ct,p,q,32,32,32+mul(31,icos(a)),32+mul(31,isin(a)),32+mul(31,icos(b)),32+mul(31,isin(b)));
++  if(z==3550)tri(ct,p,q,0xff00ff);else ttri(ct,p,q,32,32,32+mul(31,icos(a)),32+mul(31,isin(a)),32+mul(31,icos(b)),32+mul(31,isin(b)));
+  }
+  texture_tint=0;tpage=old;
+ }

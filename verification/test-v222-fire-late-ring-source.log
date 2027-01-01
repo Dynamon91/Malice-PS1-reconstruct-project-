@@ -1,0 +1,13 @@
+firecorridor-late-rings.ppm actual visible wood-ring pixels 15780 -> 20023 (1.269x)
+  C1230 local percentile L1 59 -> 75
+  C1255 local percentile L1 105 -> 69
+firecorridor-late-orbit-0-3.ppm actual visible wood-ring pixels 13525 -> 19595 (1.449x)
+  C1230 local percentile L1 67 -> 108
+  C1255 local percentile L1 73 -> 56
+firecorridor-late-orbit-1-3.ppm actual visible wood-ring pixels 27324 -> 29267 (1.071x)
+  C1230 local percentile L1 51 -> 55
+  C1255 local percentile L1 103 -> 73
+firecorridor-final-ring-return.ppm actual visible wood-ring pixels 15595 -> 19788 (1.269x)
+  C1230 local percentile L1 59 -> 75
+  C1255 local percentile L1 105 -> 69
+PASS selected actual ring coverage increases. Color comparisons are mixed across viewpoints, not a global fidelity score.

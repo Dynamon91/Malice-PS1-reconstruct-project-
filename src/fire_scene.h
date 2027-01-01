@@ -195,6 +195,26 @@ static void fire_ring_draw(int x,int z,int rx,int rz){
  }
  texture_tint=0;tpage=old;
 }
+/* C1230/1255: the later burn-ring motif extends over the chamber
+ * floor, unlike the small first pad. Broad irregular outline follows
+ * the existing corridor bounds; nothing new provides collision. */
+static __attribute__((noinline)) void fire_late_ring_floor(void){
+ static const short xz[16][2]={{508,0},{516,160},{468,286},{270,318},{0,324},{-260,308},{-482,290},{-515,168},{-508,0},{-516,-155},{-474,-310},{-250,-402},{0,-416},{250,-397},{490,-307},{515,-149}};
+ uint16_t old=tpage;int oldpass=ground_pass;ground_pass=2;tpage=fire_ring_page;texture_tint=0xa98e80;texture_shade=128;
+ Pos ct={0,-3,3550};
+ for(int i=0;i<16;i++){
+  int j=(i+1)&15;
+  Pos p={xz[i][0],-3,3550+xz[i][1]},q={xz[j][0],-3,3550+xz[j][1]};
+  int u=clamp(32+xz[i][0]*31/520,0,63),v=clamp(32+xz[i][1]*31/(xz[i][1]<0?420:325),0,63);
+  int uu=clamp(32+xz[j][0]*31/520,0,63),vv=clamp(32+xz[j][1]*31/(xz[j][1]<0?420:325),0,63);
+  Pos a={(ct.x+p.x)/2,-3,(ct.z+p.z)/2},b={(ct.x+q.x)/2,-3,(ct.z+q.z)/2};
+  int au=(32+u)/2,av=(32+v)/2,bu=(32+uu)/2,bv=(32+vv)/2;
+  ttri(ct,a,b,32,32,au,av,bu,bv);
+  ttri(a,p,b,au,av,u,v,bu,bv);
+  ttri(p,q,b,u,v,uu,vv,bu,bv);
+ }
+ texture_tint=0;tpage=old;ground_pass=oldpass;
+}
 static void fire_leaf_draw(void){
  // C1202–1204 broad folded green shell-like form with dark interior
  // and smaller pale basal leaflets. Identity and behavior unverified.
@@ -248,7 +268,7 @@ static void fire_late_shapes(void){
   texture_shade=95;ttri(a,b,p,64,0,95,0,80,63);ttri(b,c,p,64,0,95,0,80,63);ttri(c,d,p,64,0,95,0,80,63);ttri(d,a,p,64,0,95,0,80,63);texture_shade=128;
  }
  if(coarse_visible(0,3550,420)){
-  fire_ring_draw(0,3550,360,285);fire_growth(-350,3520,-38,92,80);fire_growth(210,3690,-78,83,105);
+  fire_late_ring_floor();fire_growth(-350,3520,-38,92,80);fire_growth(210,3690,-78,83,105);
   fire_hanging(60,3690);fire_hanging(-310,3400);
  }
  fire_puff_draw();

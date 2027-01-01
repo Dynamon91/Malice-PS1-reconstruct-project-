@@ -1,0 +1,20 @@
+--- a/tests/psx_harness.c
++++ b/tests/psx_harness.c
+@@ -1101,7 +1101,7 @@
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert(t->z==3080&&t->y==0);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16);keys=0;TICKS(18);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==3310&&t->y==-80);
+- keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");FL_BENCH("late");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
++ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");FL_BENCH("late");FL_ORBIT("late");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==3880&&t->dayhp==0&&!t->overflow);FL_SHOT("old-late-limit");printf("PASS C narrow continuation from previous local boundary\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==4210&&t->dayhp==1&&t->firerecover&&t->daydamage==5);FL_SHOT("final-health1");printf("PASS C observed zero to one HUD recovery with provisional trigger\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(55);keys=0;TICKS(3);assert(t->z==4660&&t->dayhp==1);FL_SHOT("final-cluster");printf("PASS C overhead violet cluster and local narrow passage boundary\n");
+@@ -1635,7 +1635,7 @@
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert(t->z==3080&&t->y==0);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16);keys=0;TICKS(18);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==3310&&t->y==-80);
+- keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");FL_BENCH("late");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
++ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");FL_BENCH("late");FL_ORBIT("late");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==3880&&t->dayhp==0&&!t->overflow);FL_SHOT("old-late-limit");printf("PASS C narrow continuation from previous local boundary\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==4210&&t->dayhp==1&&t->firerecover&&t->daydamage==5);FL_SHOT("final-health1");printf("PASS C observed zero to one HUD recovery with provisional trigger\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(55);keys=0;TICKS(3);assert(t->z==4660&&t->dayhp==1);FL_SHOT("final-cluster");printf("PASS C overhead violet cluster and local narrow passage boundary\n");

@@ -1,0 +1,6 @@
+malice-ps1-v222-fire-ring-floor4/build
+PASS retail alloc/load: ELF highest allocated 801f2504; PT_LOAD end 801f2504; EXE padded end 801a4000; exact EXE embedded in BIN
+PASS boot metadata: entry 80087eb4; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 56044 bytes (not runtime free memory)
+malice-ps1-v222-ring-clean4/build
+PASS retail alloc/load: ELF highest allocated 801f2504; PT_LOAD end 801f2504; EXE padded end 801a4000; exact EXE embedded in BIN
+PASS boot metadata: entry 80087eb4; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 56044 bytes (not runtime free memory)
