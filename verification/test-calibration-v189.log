@@ -1,0 +1,10 @@
+PASS scope limited to restoring overwritten existing calibration tile and SDK debug font; other source exact
+exe PASS recovered floor and top label: cold vs returned bottom y150+ and text y0–31 byte-exact; 376 central actor animation pixels differ; 49520 old corrupt pixels corrected
+exe PASS 1048 pixels restored in missing-area label only; reentered day HUD/scene screenshot exact, HP5, original controller states exact
+exe PASS actual GPU readback in diagnostic: floor 2048 wrong words -> 0; each two font repairs 1024 wrong glyph words plus 2 CLUT words -> 0; cold exact
+exe PASS all 240 controls, six bird records and 320 ordinary native screenshots byte-identical
+cue PASS recovered floor and top label: cold vs returned bottom y150+ and text y0–31 byte-exact; 376 central actor animation pixels differ; 49520 old corrupt pixels corrected
+cue PASS 1048 pixels restored in missing-area label only; reentered day HUD/scene screenshot exact, HP5, original controller states exact
+cue PASS actual GPU readback in diagnostic: floor 2048 wrong words -> 0; each two font repairs 1024 wrong glyph words plus 2 CLUT words -> 0; cold exact
+cue PASS all 240 controls, six bird records and 320 ordinary native screenshots byte-identical
+PASS EXE/CUE all actual native views identical

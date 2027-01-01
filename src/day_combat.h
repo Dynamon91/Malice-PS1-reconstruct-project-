@@ -8,7 +8,7 @@ static unsigned day_hp,day_damage,day_invuln,day_foe_hp,day_foe_hits,day_foe_sta
 static int foe_cs,foe_sn,day_foe_heading;
 static uint16_t day_health_page;
 static void day_combat_load(void){
- RECT r={960,0,64,192};DrawSync(0);dialog_upload(&r,(PackedTexture)PACKED_TEXTURE(day_health_tex_rle));
+ debug_font_dirty=1;RECT r={960,0,64,192};DrawSync(0);dialog_upload(&r,(PackedTexture)PACKED_TEXTURE(day_health_tex_rle));
  day_health_page=getTPage(2,0,960,0);
 }
 static void day_combat_reset(void){

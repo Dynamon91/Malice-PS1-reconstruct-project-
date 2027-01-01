@@ -1,0 +1,44 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v189-font-readback/build/malice-calibration.cue[+cue] (1973328 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:11:14
+End 00:13:14 (sector 989)
+CheckCdrom: missing lic sector?
+CD-ROM Label: MALICE_CALIBRATION              
+CD-ROM ID: MALICEEXE
+CD-ROM EXE Name: MALICE.EXE;1
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+manual booting 'MALICE.EXE;1' pc=800824bc
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 33 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+GRID cold frame 22 scene 0 pos 0 0 240 drops 0
+GRID unavailable after day frame 559 scene 1 menu 3 drops 0
+GRID day reentry frame 1036 scene 3 hp 5 drops 0
+GRID after-day frame 1052 scene 0 pos 0 0 240 drops 0
+GRID VRAM cold 0 dirty-before 2048 restored 0
+FONT cold glyph 0 CLUT 0 restores 2
+FONT restore 0 glyph-before 1024 clut-before 2 glyph-after 0 clut-after 0
+FONT restore 1 glyph-before 1024 clut-before 2 glyph-after 0 clut-after 0
+PASS real cold calibration vs post-day calibration route
+Lightrec RAM usage: IR 213 KiB, CODE 997 KiB, MIPS 194 KiB, TOTAL 4109 KiB, avg. IPI 5.134326

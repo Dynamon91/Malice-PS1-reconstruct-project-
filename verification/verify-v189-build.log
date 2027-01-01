@@ -1,0 +1,4 @@
+PASS clean rebuilt EXE byte-identical
+PASS clean rebuilt CUE byte-identical
+PASS 838 matching disc sectors outside timestamp fields and dependent EDC/ECC; changed metadata sectors: []
+PASS full BIN byte-identical
