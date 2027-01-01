@@ -50,7 +50,7 @@ static void day_a_head_pose(int bob,int lean){
  // Band remains integrated. The head is a closed native low-poly shell.
  enum {R=8,N=16};
  const int rx[R]={14,22,26,28,32,32,30,22},rz[R]={16,22,25,27,29,30,27,20};
- const int yy[R]={-199,-194,-190,-184,-165,-148,-132,-122},zc[R]={-2,-2,-1,-1,3,6,10,10};
+ const int yy[R]={-199,-194,-192,-184,-165,-148,-132,-122},zc[R]={-2,-2,-1,-1,3,6,10,10};
  Pos ring[R][N],top={0,-207-bob,-3+lean},chin={0,-119-bob,12+lean};
  for(int j=0;j<R;j++)for(int i=0;i<N;i++){
   int ang=i*4096/N,front=isin(ang),zp=mul(rz[j],front)+zc[j];
@@ -68,8 +68,22 @@ static void day_a_head_pose(int bob,int lean){
   cull_back=old;
   for(int j=0;j<R-1;j++){
    if(j==2){
-    unsigned col=tint(0x3976d8,213+mul(36,isin(i*256)));
-    a_quad(ring[j][i],ring[j][n],ring[j+1][i],ring[j+1][n],col);
+    // Source C730 and user still 10: narrow cyan highlight over a
+    // vivid blue forehead band. Use the otherwise unaddressed first
+    // eight rows of the existing face atlas; same two closed facets.
+    // Keep the existing red damage-flash response; multiplying the
+    // new blue texture by red alone would leave a dark blue band.
+    if(day_hurt_timer&&(day_hurt_timer&4)){
+     unsigned col=tint(0x3976d8,213+mul(36,isin(i*256)));
+     a_quad(ring[j][i],ring[j][n],ring[j+1][i],ring[j+1][n],col);
+     continue;
+    }
+    uint16_t save=tpage;int os=texture_shade,ot=texture_tint;
+    tpage=day_alice_facepage;texture_shade=fshade;texture_tint=0;
+    Pos a=ring[j][i],b=ring[j][n],c=ring[j+1][i],d=ring[j+1][n];
+    ttri(alice_local(a.x,a.y,a.z),alice_local(b.x,b.y,b.z),alice_local(c.x,c.y,c.z),0,192,63,192,0,199);
+    ttri(alice_local(b.x,b.y,b.z),alice_local(d.x,d.y,d.z),alice_local(c.x,c.y,c.z),63,192,63,199,0,199);
+    tpage=save;texture_shade=os;texture_tint=ot;
    }else if(face&&j>=3){
     day_a_face_tri(ring[j][i],ring[j][n],ring[j+1][i],fu0,fu1,fu0,bob,fshade);
     day_a_face_tri(ring[j][n],ring[j+1][n],ring[j+1][i],fu1,fu1,fu0,bob,fshade);

@@ -1,0 +1,7 @@
+PASS sole material change uses 512 previously unaddressed face words; 2-unit upper band ring change, existing red damage-flash branch; common omission of upper strip and band; all other source exact
+PASS exe: 72 matched fixed/orbit views, 70 changed 9054 pixels exclusively band and upper-strip omission footprint; 520 normalized guest records exact; blue counts increase all 8; 240 controls and all bird traces intact
+PASS cue: 72 matched fixed/orbit views, 70 changed 9054 pixels exclusively band and upper-strip omission footprint; 520 normalized guest records exact; blue counts increase all 8; 240 controls and all bird traces intact
+PASS 320 full controller-suite images: 209 local changes, 19720 pixels, 111 byte-identical; EXE/CUE exact
+PASS exe: all four regional blocked-gait and directional-jump probes and both sand collisions retain exact tagged guest states; 54 local band changes across paired captures
+PASS cue: all four regional blocked-gait and directional-jump probes and both sand collisions retain exact tagged guest states; 54 local band changes across paired captures
+PASS seven actual damaged frames retain red response throughout every changed local pixel; no dark-blue regression
