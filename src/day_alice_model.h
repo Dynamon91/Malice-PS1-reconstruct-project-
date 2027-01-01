@@ -294,21 +294,29 @@ static void day_a_shoe(Pos ankle,int side){
  const int zz[N]={-13,-13,-5,28,40,40,28,-5};
  // User still 10: a substantially thicker pale side sole beneath
  // the blue toe; retain the existing upper and ground-contact rings.
- const int yy[R]={10,2,-1,-8,-14};
- const int sx[R]={100,100,100,96,76},sz[R]={100,100,98,87,56};
+ // User stills 10/11 show a high, broad cyan ankle rim. Lift only
+ // the upper ring and center it nearer the ankle; the outer sole
+ // and blue toe extent stay unchanged.
+ const int yy[R]={10,2,-1,-8,-21};
+ const int sx[R]={100,100,100,96,83},sz[R]={100,100,98,87,58};
  int turn=side*(day_riding==1?80:150),cs=icos(turn),sn=isin(turn);
  Pos r[R][N];
  for(int j=0;j<R;j++)for(int k=0;k<N;k++){
-  int dx=xx[k]*sx[j]/100,dz=11+(zz[k]-11)*sz[j]/100;
+  int dx=xx[k]*sx[j]/100,dz=(j==R-1?5:11)+(zz[k]-11)*sz[j]/100;
   r[j][k]=(Pos){ankle.x+mul(dx,cs)+mul(dz,sn),ankle.y+yy[j],ankle.z+mul(dz,cs)-mul(dx,sn)};
  }
  for(int j=0;j<R-1;j++)for(int k=0;k<N;k++){
   int n=(k+1)%N,front=k>=3&&k<=5;
   int tile=j==0?0:j<=1?1:j==2?(front?1:2):2;
   int u0=tile*16,u1=u0+15,shade=119+mul(13,icos(k*512-1024));
-  day_a_cloth_quad(r[j+1][k],r[j+1][n],r[j][k],r[j][n],u0,u1,32,63,shade);
+  if(j==3&&front){
+   // Keep the deep blue front toe visible below the raised cyan cuff.
+   // Shared atlas edge, same two facets, no new texture or geometry.
+   day_a_cloth_tri(r[j+1][k],r[j+1][n],r[j][k],40,32,40,63,20,32,shade);
+   day_a_cloth_tri(r[j+1][n],r[j][n],r[j][k],40,63,20,63,20,32,shade);
+  }else day_a_cloth_quad(r[j+1][k],r[j+1][n],r[j][k],r[j][n],u0,u1,32,63,shade);
  }
- Pos top={ankle.x+mul(11,sn),ankle.y-14,ankle.z+mul(11,cs)},bottom={ankle.x+mul(11,sn),ankle.y+10,ankle.z+mul(11,cs)};
+ Pos top={ankle.x+mul(5,sn),ankle.y-21,ankle.z+mul(5,cs)},bottom={ankle.x+mul(11,sn),ankle.y+10,ankle.z+mul(11,cs)};
  for(int k=0;k<N;k++){
   int n=(k+1)%N;
   int origin=k>=3&&k<=5?16:32;

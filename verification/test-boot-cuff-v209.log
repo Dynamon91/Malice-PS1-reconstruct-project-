@@ -1,0 +1,39 @@
+PASS only the shoe helper changes; other meshes, grip, joints, animation, textures, and physics source exact
+exe humanphaseexact PASS exact state; actual shoe marker-local support; 8 views; 8 changed; 2171 pixels; maximum support 877
+exe humanwalk PASS exact state; actual shoe marker-local support; 31 views; 31 changed; 7361 pixels; maximum support 675
+exe cyan cuff angle 2 (np.int64(282), np.int64(26), np.int64(34), np.int64(288), np.int64(21), np.int64(36))
+exe cyan cuff angle 3 (np.int64(329), np.int64(43), np.int64(27), np.int64(303), np.int64(38), np.int64(30))
+exe cyan cuff angle 4 (np.int64(297), np.int64(47), np.int64(16), np.int64(236), np.int64(46), np.int64(18))
+exe cyan cuff angle 5 (np.int64(346), np.int64(43), np.int64(28), np.int64(326), np.int64(39), np.int64(30))
+exe cyan cuff angle 6 (np.int64(273), np.int64(28), np.int64(33), np.int64(297), np.int64(24), np.int64(36))
+exe full PASS 240 controls, bird/flyer records exact except render counters; 320 images; 195 changed, 20929 pixels, maximum 447 per image. The targeted actual marker independently proves support.
+exe escortpacket2 2816 actual packet/state records; peak 101528 zero drops; benchmark timing identical
+exe sandplant 256 actual packet/state records; peak 61004 zero drops; benchmark timing identical
+exe firecorridor 512 actual packet/state records; peak 67504 zero drops; benchmark timing identical
+exe moonhazard-pace exact tested contact/damage sequence and normal orbit one VBlank faster, close unchanged: [('144', '576'), ('128', '555'), ('28', '112')] [('144', '576'), ('128', '554'), ('28', '112')]
+exe moonhazardclose-pace exact tested contact/damage sequence and normal orbit one VBlank faster, close unchanged: [('144', '576'), ('128', '564'), ('28', '112')] [('144', '576'), ('128', '564'), ('28', '112')]
+exe moonpillarallfast 72/72 no interior vertex contacts, >=5 plane separation; 2 absent envelope samples rechecked
+exe moonpillarallnearangle 72/72 no contacts, all actual envelope samples
+cue humanphaseexact PASS exact state; actual shoe marker-local support; 8 views; 8 changed; 2171 pixels; maximum support 877
+cue humanwalk PASS exact state; actual shoe marker-local support; 31 views; 31 changed; 7361 pixels; maximum support 675
+cue cyan cuff angle 2 (np.int64(282), np.int64(26), np.int64(34), np.int64(288), np.int64(21), np.int64(36))
+cue cyan cuff angle 3 (np.int64(329), np.int64(43), np.int64(27), np.int64(303), np.int64(38), np.int64(30))
+cue cyan cuff angle 4 (np.int64(297), np.int64(47), np.int64(16), np.int64(236), np.int64(46), np.int64(18))
+cue cyan cuff angle 5 (np.int64(346), np.int64(43), np.int64(28), np.int64(326), np.int64(39), np.int64(30))
+cue cyan cuff angle 6 (np.int64(273), np.int64(28), np.int64(33), np.int64(297), np.int64(24), np.int64(36))
+cue full PASS 240 controls, bird/flyer records exact except render counters; 320 images; 195 changed, 20929 pixels, maximum 447 per image. The targeted actual marker independently proves support.
+cue escortpacket2 2816 actual packet/state records; peak 101528 zero drops; benchmark timing identical
+cue sandplant 256 actual packet/state records; peak 61004 zero drops; benchmark timing identical
+cue firecorridor 512 actual packet/state records; peak 67504 zero drops; benchmark timing identical
+cue moonhazard-pace exact tested contact/damage sequence and normal orbit one VBlank faster, close unchanged: [('144', '576'), ('128', '555'), ('28', '112')] [('144', '576'), ('128', '554'), ('28', '112')]
+cue moonhazardclose-pace exact tested contact/damage sequence and normal orbit one VBlank faster, close unchanged: [('144', '576'), ('128', '564'), ('28', '112')] [('144', '576'), ('128', '564'), ('28', '112')]
+cue moonpillarallfast 72/72 no interior vertex contacts, >=5 plane separation; 2 absent envelope samples rechecked
+cue moonpillarallnearangle 72/72 no contacts, all actual envelope samples
+full EXE/CUE exact 320
+humanphaseexact EXE/CUE exact 8
+humanwalk EXE/CUE exact 31
+escortpacket2 EXE/CUE exact 352
+sandplant EXE/CUE exact 23
+firecorridor EXE/CUE exact 58
+moonhazard-pace EXE/CUE exact 40
+moonhazardclose-pace EXE/CUE exact 40
