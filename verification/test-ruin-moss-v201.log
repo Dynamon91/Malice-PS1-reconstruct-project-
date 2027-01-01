@@ -1,0 +1,8 @@
+changed ground words 4096
+PASS only 4096 left-ground RGB555 words change; carved stone side, all other source, geometry, collision and gameplay exact
+exe full PASS exact controller/packet records; 320 native views; 5 changed 12551 pixels exclusively actual marker coverage
+exe moonruin2 PASS exact controller/packet records; 227 native views; 29 changed 112238 pixels exclusively actual marker coverage
+cue full PASS exact controller/packet records; 320 native views; 5 changed 12551 pixels exclusively actual marker coverage
+cue moonruin2 PASS exact controller/packet records; 227 native views; 29 changed 112238 pixels exclusively actual marker coverage
+full EXE/CUE exact 320
+moonruin2 EXE/CUE exact 227
