@@ -1,0 +1,31 @@
+PASS only scoped upright dark shaft and pale angular topper added; previous actor geometry, dialogue and controls exact; omitted-model EXE identical
+PASS exe: 409 actual matched views, 403 changed with129038 changes in added model support; exact scope and 455 actual states
+PASS exe: 455 updates over1020 VBlanks, peak53052, zero rejects and existing tutorial entry exact
+PASS exe: winglate 68 earlier native records and captures exact
+PASS exe: wingmodel 67 earlier native records and captures exact
+PASS exe: escortpacket 2816 earlier native records and captures exact
+PASS exe: escortfirstpacket 256 earlier native records and captures exact
+PASS exe: sandplant 256 earlier native records and captures exact
+PASS exe: sandrock 256 earlier native records and captures exact
+PASS exe: sandlight 256 earlier native records and captures exact
+PASS exe: firecorridor 512 earlier native records and captures exact
+PASS exe: fireleaf 256 earlier native records and captures exact
+PASS exe: fireoverhead 256 earlier native records and captures exact
+PASS exe: mooncorridor 768 earlier native records and captures exact
+PASS exe: human, witch and other side route images unchanged
+PASS cue: 409 actual matched views, 403 changed with129038 changes in added model support; exact scope and 455 actual states
+PASS cue: 455 updates over1020 VBlanks, peak53052, zero rejects and existing tutorial entry exact
+PASS cue: winglate 68 earlier native records and captures exact
+PASS cue: wingmodel 67 earlier native records and captures exact
+PASS cue: escortpacket 2816 earlier native records and captures exact
+PASS cue: escortfirstpacket 256 earlier native records and captures exact
+PASS cue: sandplant 256 earlier native records and captures exact
+PASS cue: sandrock 256 earlier native records and captures exact
+PASS cue: sandlight 256 earlier native records and captures exact
+PASS cue: firecorridor 512 earlier native records and captures exact
+PASS cue: fireleaf 256 earlier native records and captures exact
+PASS cue: fireoverhead 256 earlier native records and captures exact
+PASS cue: mooncorridor 768 earlier native records and captures exact
+PASS cue: human, witch and other side route images unchanged
+PASS selected native 98 pale tip and602 dark shaft changed pixels, directional source cues only
+PASS 443 matching unrelated full-suite frames identical; 3 intentional upright-form-visible changes

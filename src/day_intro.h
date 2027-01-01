@@ -192,6 +192,19 @@ static void intro_pirate(void){
   if(s<0){
    // Crescent follows the existing gesture; function remains unknown.
    for(int j=0;j<9;j++){int a=1024+j*2048/9,b=1024+(j+1)*2048/9;Pos u={hand.x+mul(30,icos(a)),hand.y+mul(30,isin(a)),hand.z-7},v={hand.x+mul(30,icos(b)),hand.y+mul(30,isin(b)),hand.z-7},p={hand.x-5+mul(17,icos(a)),hand.y+mul(25,isin(a)),hand.z-7},q={hand.x-5+mul(17,icos(b)),hand.y+mul(25,isin(b)),hand.z-7};quad(u,v,p,q,0xe2eee2);}
+  }else{
+   // C542/C548: dark curved upright form with a pale angular
+   // illuminated tip beside the right-hand gesture. Identity and
+   // attachment are estimates from the visible silhouette only.
+   Pos low={hand.x-37,-24+bob,hand.z-8},mid={hand.x,-135+bob,hand.z-2},top={hand.x+33,-224+bob,hand.z-7};
+   quad((Pos){low.x-5,low.y,low.z},(Pos){low.x+7,low.y,low.z},(Pos){mid.x-5,mid.y,mid.z},(Pos){mid.x+5,mid.y,mid.z},0x151515);
+   quad((Pos){mid.x-5,mid.y,mid.z},(Pos){mid.x+5,mid.y,mid.z},(Pos){top.x-4,top.y,top.z},(Pos){top.x+4,top.y,top.z},0x201c15);
+   Pos c={top.x,top.y-9,top.z-5};
+   Pos l={c.x-5,c.y-4,c.z},r={c.x+5,c.y-4,c.z},d={c.x+4,c.y+5,c.z},e={c.x-4,c.y+5,c.z};
+   tri(e,d,(Pos){c.x+1,c.y-22,c.z},0xffffdb);
+   tri(r,d,(Pos){c.x+21,c.y-11,c.z},0xe5ddb0);
+   tri(r,l,(Pos){c.x-11,c.y+19,c.z},0xffffdb);
+   tri(e,l,(Pos){c.x-18,c.y+2,c.z},0xe5ddb0);
   }
  }
 }

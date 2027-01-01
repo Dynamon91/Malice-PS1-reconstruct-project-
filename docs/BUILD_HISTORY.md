@@ -763,3 +763,10 @@ See [evidence notes](riddle-coat-v139.md).
 The skeletal riddle speaker now has a broader horizontal yellow-green collar, pale angular shoulder ornaments and a larger bone-like chest pendant with two separated dark sockets, guided by C542–546. Only collar/pendant geometry and colors change; skull, robe, hat, limbs, dialogue, animation timing and controls remain unchanged. Exact source identity, dimensions and attachment are unknown. All 409 matched actual panorama views change, with 77,775 changes restricted to collar/pendant support; neutral diagnostics recompile byte-identically and all 455 actual states are exact. 455 updates over 1,020 VBlanks, peak 53,052 bytes, zero rejects and existing tutorial entry exact. Selected native dark pendant pixels 1→32 and yellow-green band pixel cue 73→98, directional cues only. All 135 wing early/late route views and states, 5,632 earlier stress updates and 39 human/44 witch poses remain exact per format; 240 controller checks per format.
 
 See [evidence notes](riddle-collar-v140.md).
+
+
+### v0.141 dark upright form and pale tip
+
+A dark two-segment angled upright form with a pale irregular illuminated tip is independently modeled beside the riddle speaker’s right-hand gesture, guided by C542/C548. The attachment, hidden geometry, identity and function remain uncertain; no new interaction is inferred. Previous actor geometry, dialogue, animation timing and controls remain unchanged. 403 of 409 matched actual panorama views change, with 129,038 changes within the added model support; omitting the new model restores byte-identical prior source and EXE. All 455 actual states are exact. 455 updates over 1,020 VBlanks, peak 53,052 bytes, zero rejects and existing tutorial entry exact. Selected native view has 98 pale tip and 602 dark shaft changed pixels, directional cues only. All 135 wing early/late route views and states, 5,632 earlier stress updates and 39 human/44 witch poses remain exact per format; 240 controller checks per format.
+
+See [evidence notes](riddle-staff-v141.md).
