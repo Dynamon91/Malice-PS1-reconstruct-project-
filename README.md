@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.185`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.186`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.185 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.185/malice-calibration.exe) |
-| v0.185 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.185/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.185/malice-calibration.cue) |
+| v0.186 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.186/malice-calibration.exe) |
+| v0.186 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.186/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.186/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.185/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.186/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.185 rosette proof](verification/test-day-rosettes-v185.log) confirms 51 matched native root poses per format, exact control records and zero rejected GPU packets. [Clean build comparison](verification/verify-v185-build.log) confirms byte-identical EXE/BIN/CUE. Prior verified versions and evidence remain available.
+**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.186 cap proof](verification/test-day-cap-v186.log) confirms 57 matched native cap poses per format, exact control records and zero rejected GPU packets. [Clean build comparison](verification/verify-v186-build.log) confirms byte-identical EXE/BIN/CUE. Prior verified versions and evidence remain available.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -47,9 +47,9 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Reference audio:** [Unofficial offline jukebox](audio/jukebox/README.md), kept separate from the playable build. Four candidate effects and one unattributed montage excerpt are preserved as supplied reference audio, not an official soundtrack.
+**Reference audio:** [Unofficial offline jukebox](audio/jukebox/README.md), kept separate from the playable build. Four candidate effects and one unattributed montage excerpt are preserved as supplied reference audio, not an official soundtrack. To listen offline, extract the full project ZIP or repository and open `audio/jukebox/index.html` in your browser, keeping its adjacent audio files in place.
 
-**Latest milestone (v0.185, woodland rosettes):** Broad folded green leaves follow the reconstructed root surface at the existing two estimated local anchors; collision and gameplay remain unchanged. Exact original plant geometry remains unverified. [Evidence notes](docs/day-rosettes-v185.md).
+**Latest milestone (v0.186, red shore cap):** The red-purple platform now has a rounded shaded cap, visually aligned to the established landing plane and covering every allowed integer landing point; jump and ride mechanics remain unchanged. Exact original dimensions are unverified. [Evidence notes](docs/day-cap-v186.md).
 
 **Next:** verify blocked movement in other areas and collision behavior, and continue evidence-guided character, scene and interface refinement. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 

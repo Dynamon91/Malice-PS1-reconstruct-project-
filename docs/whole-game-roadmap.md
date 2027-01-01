@@ -786,3 +786,13 @@ The supplied C590–595 footage shows low broad green radial plants near the lar
 Per format, 51 matched native root views show 19,802 changed pixels exclusively within the rosette omission support, omitted backgrounds exact, 380 root controller states exact, zero packet drops, 54 camera checks exact and 240 controls plus bird records exact. Among 320 ordinary native screenshots, 11 day-area views alone change (2,557 pixels), 309 are byte-identical. Independent clean EXE/BIN/CUE identical (831 sectors). Highest allocated 0x801f19dc leaves geometric gap 58,900 bytes to configured stack, not runtime free memory. Tested under PCSX-ReARMed HLE, not physical PS1.
 
 See [evidence notes](day-rosettes-v185.md).
+
+## v0.186 — Red shore cap geometry and landing footprint
+
+The supplied C600–610 PS1 footage shows a low broad red cap with a smooth bright centre, dark crimson/violet edges, a thin pale cyan underside support and purple coloration at contact. The independent native cap now uses a closed 12-sided beveled shell with a flat Gouraud-shaded top, shadowed side facets and thin stem faces attached beneath the cap. Corrected winding removes hidden backfaces; the stem no longer bleeds through the top in the ordering table. The previous elliptical cap (radii 139/125) was narrower than the established circular landing radius 145. The new top is exactly at the existing y=-68 plane and conservatively contains all 66,009 integer landing positions. It does not change the collider, jump, invitation, rebound, ride trigger or distant rendering.
+
+Selected local red-component RGB percentile distances to source C607 (different camera viewpoints) improve from 783 to 175/198/142/174 across four native poses. To C600 they improve from 734 to 102/123/85/101. These are local palette checks, not whole-scene fidelity percentages. The original source geometry and exact dimensions are not recovered.
+
+Per format, 57 matched actual native views show 50 changed views (192,494 pixels), exclusively within cap omission support; both omitted backgrounds exact. All 224 actual shore/orbit/jump/landing/rebound states exact, zero packet drops, 240 general controls plus bird records pass. Daylight benchmark remains 120 updates per 600 VBlanks; maximum polygons 1,468 to 1,436, overflow zero. Among 320 ordinary native screenshots, 40 day-area views alone change (33,726 pixels), 280 are byte-identical; EXE/CUE identical. Independent clean EXE/BIN/CUE identical (832 sectors). Highest allocated 0x801f225c leaves geometric gap 56,724 bytes to configured stack, not runtime free memory. Tested under PCSX-ReARMed HLE, not physical PS1.
+
+See [evidence notes](day-cap-v186.md).

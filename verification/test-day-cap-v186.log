@@ -1,0 +1,10 @@
+PASS all 66,009 integer points in unchanged radius-145 landing footprint covered by the local top mesh at exact y=-68
+PASS only local cap renderer changed; other source, collision, controls and distant renderer preserved
+exe PASS 224 exact actual shore/orbit/jump/landing/rebound states, no packet drops; 57 matched views, 50 changes 192494 pixels exclusively cap, omitted backgrounds exact
+exe measured native PASS C daylight 600 VBlanks updates 120 max polygons 1468 overflow 0 -> PASS C daylight 600 VBlanks updates 120 max polygons 1436 overflow 0
+exe PASS 240 controls and six bird records; benchmark updates exact
+cue PASS 224 exact actual shore/orbit/jump/landing/rebound states, no packet drops; 57 matched views, 50 changes 192494 pixels exclusively cap, omitted backgrounds exact
+cue measured native PASS C daylight 600 VBlanks updates 120 max polygons 1468 overflow 0 -> PASS C daylight 600 VBlanks updates 120 max polygons 1436 overflow 0
+cue PASS 240 controls and six bird records; benchmark updates exact
+PASS 320 ordinary native views; 40 day-area only changed 33726 pixels; 280 exact; EXE/CUE identical
+Local palette study: C607 supplied source red mask x495..904/y505..684, red>green*1.7+12, red>blue*0.75, red>25. RGB p10/25/50/75/90 L1 distance, each corresponding independently rendered cap mask with actual omission support: 783 -> 175, 783 -> 198, 783 -> 142, 783 -> 174 (shore-000, orbit-016, orbit-048, orbit-096). C600 supplied source crop x470..601/y95..158, same mask: 734 -> 102, 734 -> 123, 734 -> 85, 734 -> 101. Different viewpoints and compression; not global fidelity estimates.

@@ -801,11 +801,55 @@ static void day_tree(void){
  if(player.z>4000){day_tree_distant();return;}
  day_tree_near();
 }
-static void day_mush(void){
+static __attribute__((noinline)) void day_mush_legacy(void){
  Pos top={DAY_MUSH_X,DAY_MUSH_Y-15,DAY_MUSH_Z},bot={DAY_MUSH_X,DAY_MUSH_Y+28,DAY_MUSH_Z};
  Pos a[10],b[10];for(int i=0;i<10;i++){int ang=i*4096/10;a[i]=(Pos){DAY_MUSH_X+mul(139,icos(ang)),DAY_MUSH_Y,DAY_MUSH_Z+mul(125,isin(ang))};b[i]=(Pos){DAY_MUSH_X+mul(107,icos(ang)),DAY_MUSH_Y+34,DAY_MUSH_Z+mul(95,isin(ang))};}
  box(DAY_MUSH_X,150,DAY_MUSH_Z,17,DAY_MUSH_Y<0?215:150,17,0xace0cc);
  for(int i=0;i<10;i++){int k=(i+1)%10;tri(top,a[i],a[k],day_cap_pulse?((i&1)?0xb538e8:0x8526bf):((i&1)?0xf52c4e:0xd11937));quad(a[i],a[k],b[i],b[k],day_cap_pulse?0x4c157e:0x940d34);tri(bot,b[k],b[i],0xd18c9a);}
+}
+/* C600--610: low rounded red cap with smooth highlight and dark
+ * beveled edge, purple after contact. Flat top coincides with existing
+ * landing height; outer 12-sided radius conservatively covers the
+ * established circular collision footprint. Geometry independent. */
+static void day_cap_gtri(Pos a,Pos b,Pos c,unsigned ca,unsigned cb,unsigned cc,int bias){
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ if((xy[2]-xy[0])*(xy[5]-xy[1])-(xy[3]-xy[1])*(xy[4]-xy[0])<=0)return;
+ if(next+sizeof(POLY_G3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_G3*p=(POLY_G3*)next;setPolyG3(p);
+ setRGB0(p,ca>>16,(ca>>8)&255,ca&255);setRGB1(p,cb>>16,(cb>>8)&255,cb&255);setRGB2(p,cc>>16,(cc>>8)&255,cc&255);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);addPrim(db[active].ot+clamp(z+bias,1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
+}
+static __attribute__((noinline)) void day_mush_near(void){
+ static const short ring[12][2]={{151,0},{131,76},{76,131},{0,151},{-76,131},{-131,76},{-151,0},{-131,-76},{-76,-131},{0,-151},{76,-131},{131,-76}};
+ static const short lower[12][2]={{121,0},{105,61},{61,105},{0,121},{-61,105},{-105,61},{-121,0},{-105,-61},{-61,-105},{0,-121},{61,-105},{105,-61}};
+ static const unsigned red[12]={0x61002c,0x510032,0x3c0035,0x290033,0x250037,0x330039,0x440038,0x5c0027,0x710020,0x81001e,0x7d001a,0x6d0021};
+ static const unsigned purple[12]={0x501bba,0x3c1699,0x291182,0x190d6c,0x160b68,0x281078,0x33128e,0x5016a3,0x651cc3,0x7024cc,0x681cca,0x601dc0};
+ const unsigned*rim=day_cap_pulse?purple:red;
+ unsigned center=day_cap_pulse?0xb135e3:0xf0002e;
+ Pos top={DAY_MUSH_X,DAY_MUSH_Y,DAY_MUSH_Z},bot={DAY_MUSH_X,DAY_MUSH_Y+32,DAY_MUSH_Z};
+ Pos a[12],b[12];
+ for(int i=0;i<12;i++){
+  a[i]=(Pos){DAY_MUSH_X+ring[i][0],DAY_MUSH_Y,DAY_MUSH_Z+ring[i][1]};
+  b[i]=(Pos){DAY_MUSH_X+lower[i][0],DAY_MUSH_Y+32,DAY_MUSH_Z+lower[i][1]};
+ }
+ /* Stem attaches at the underside; no top face that can bleed
+  * through the cap in the PS1 ordering table. */
+ Pos st[4],sb[4];static const short dir[4][2]={{17,17},{-17,17},{-17,-17},{17,-17}};
+ for(int i=0;i<4;i++){st[i]=(Pos){DAY_MUSH_X+dir[i][0],DAY_MUSH_Y+32,DAY_MUSH_Z+dir[i][1]};sb[i]=(Pos){DAY_MUSH_X+dir[i][0],150,DAY_MUSH_Z+dir[i][1]};}
+ for(int i=0;i<4;i++){int k=(i+1)&3;day_cap_gtri(st[i],st[k],sb[k],0x86bbaa,0xace0cc,0x389da0,12);day_cap_gtri(st[i],sb[k],sb[i],0x86bbaa,0x389da0,0x277780,12);}
+ int old_cull=cull_back;cull_back=1;
+ for(int i=0;i<12;i++){
+  int k=(i+1)%12;
+  day_cap_gtri(top,a[k],a[i],center,rim[k],rim[i],0);
+  unsigned side=day_cap_pulse?((i>5)?0x35107e:0x230b58):((i>5)?0x590021:0x280031);
+  quad(a[i],a[k],b[i],b[k],side);
+  tri(bot,b[i],b[k],day_cap_pulse?0x210d43:0x31001c);
+ }
+ cull_back=old_cull;
+}
+static void day_mush(void){
+ if(player.z>1700){day_mush_legacy();return;}
+ day_mush_near();
 }
 static unsigned day_far_islets;
 static void day_islet(int x,int z,int radius,int height){
