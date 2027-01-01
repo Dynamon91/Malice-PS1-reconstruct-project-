@@ -1,0 +1,180 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v203-contact-diagnostic-old/build/malice-calibration.cue[+cue] (1883952 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:51
+End 00:12:51 (sector 951)
+CheckCdrom: missing lic sector?
+CD-ROM Label: MALICE_CALIBRATION              
+CD-ROM ID: MALICEEXE
+CD-ROM EXE Name: MALICE.EXE;1
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+manual booting 'MALICE.EXE;1' pc=800851d8
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys497 video 320x240
+PILLARALL first-walk 10 frame 2080 root -980 0 2370 yaw 1024 heading 1024 zoom 0 hp 4 walls 45 drop 0
+PILLARCONTACT first-walk 10 actual vertices 143 feet 143 hair 0 max depth 17
+PILLARALL first-walk 11 frame 2081 root -970 0 2370 yaw 1024 heading 1024 zoom 0 hp 4 walls 45 drop 0
+PILLARCONTACT first-walk 11 actual vertices 181 feet 132 hair 49 max depth 17
+PILLARALL first-walk 12 frame 2082 root -960 0 2370 yaw 1024 heading 1024 zoom 0 hp 4 walls 45 drop 0
+PILLARCONTACT first-walk 12 actual vertices 244 feet 126 hair 85 max depth 17
+PILLARALL first-walk 13 frame 2083 root -950 0 2370 yaw 1024 heading 1024 zoom 0 hp 4 walls 45 drop 0
+PILLARCONTACT first-walk 13 actual vertices 299 feet 104 hair 121 max depth 17
+PILLARALL first-walk 14 frame 2084 root -940 0 2370 yaw 1024 heading 1024 zoom 0 hp 4 walls 45 drop 0
+PILLARCONTACT first-walk 14 actual vertices 334 feet 104 hair 145 max depth 24
+PILLARALL first-idle 0 frame 2087 root -930 0 2370 yaw 1024 heading 1024 zoom 0 hp 4 walls 45 drop 0
+PILLARCONTACT first-idle 0 actual vertices 411 feet 184 hair 136 max depth 27
+PILLARALL first-orbit 16 frame 2103 root -930 0 2370 yaw 1504 heading 1024 zoom 0 hp 4 walls 45 drop 0
+PILLARCONTACT first-orbit 16 actual vertices 405 feet 184 hair 130 max depth 26
+PILLARALL first-orbit 32 frame 2119 root -930 0 2370 yaw 2016 heading 1024 zoom 0 hp 4 walls 45 drop 0
+PILLARCONTACT first-orbit 32 actual vertices 411 feet 184 hair 136 max depth 29
+PILLARALL first-orbit 48 frame 2135 root -930 0 2370 yaw 2528 heading 1024 zoom 0 hp 4 walls 45 drop 0
+PILLARCONTACT first-orbit 48 actual vertices 426 feet 184 hair 151 max depth 26
+PILLARALL first-orbit 64 frame 2151 root -930 0 2370 yaw 3040 heading 1024 zoom 0 hp 4 walls 45 drop 0
+PILLARCONTACT first-orbit 64 actual vertices 387 feet 184 hair 112 max depth 29
+PILLARALL first-orbit 80 frame 2167 root -930 0 2370 yaw 3552 heading 1024 zoom 0 hp 4 walls 45 drop 0
+PILLARCONTACT first-orbit 80 actual vertices 0 feet 0 hair 0 max depth 0
+PILLARALL first-orbit 96 frame 2183 root -930 0 2370 yaw 4064 heading 1024 zoom 0 hp 4 walls 45 drop 0
+PILLARCONTACT first-orbit 96 actual vertices 0 feet 0 hair 0 max depth 0
+PILLARALL first-orbit 112 frame 2199 root -930 0 2370 yaw 480 heading 1024 zoom 0 hp 4 walls 45 drop 0
+PILLARCONTACT first-orbit 112 actual vertices 411 feet 184 hair 136 max depth 29
+PILLARALL first-orbit 128 frame 2215 root -930 0 2370 yaw 992 heading 1024 zoom 0 hp 4 walls 45 drop 0
+PILLARCONTACT first-orbit 128 actual vertices 426 feet 184 hair 151 max depth 26
+PILLARALL first-orbit 144 frame 2237 root -930 0 2370 yaw 1504 heading 1024 zoom 1 hp 4 walls 45 drop 0
+PILLARCONTACT first-orbit 144 actual vertices 411 feet 184 hair 136 max depth 27
+PILLARALL first-orbit 160 frame 2253 root -930 0 2370 yaw 2016 heading 1024 zoom 1 hp 4 walls 45 drop 0
+PILLARCONTACT first-orbit 160 actual vertices 387 feet 184 hair 112 max depth 29
+PILLARALL first-orbit 176 frame 2269 root -930 0 2370 yaw 2528 heading 1024 zoom 1 hp 4 walls 45 drop 0
+PILLARCONTACT first-orbit 176 actual vertices 426 feet 184 hair 151 max depth 26
+PILLARALL first-orbit 192 frame 2285 root -930 0 2370 yaw 3040 heading 1024 zoom 1 hp 4 walls 45 drop 0
+PILLARCONTACT first-orbit 192 actual vertices 411 feet 184 hair 136 max depth 29
+PILLARALL first-orbit 208 frame 2301 root -930 0 2370 yaw 3552 heading 1024 zoom 1 hp 4 walls 45 drop 0
+PILLARCONTACT first-orbit 208 actual vertices 0 feet 0 hair 0 max depth 0
+PILLARALL first-orbit 224 frame 2317 root -930 0 2370 yaw 4064 heading 1024 zoom 1 hp 4 walls 45 drop 0
+PILLARCONTACT first-orbit 224 actual vertices 0 feet 0 hair 0 max depth 0
+PILLARALL first-orbit 240 frame 2333 root -930 0 2370 yaw 480 heading 1024 zoom 1 hp 4 walls 45 drop 0
+PILLARCONTACT first-orbit 240 actual vertices 387 feet 184 hair 112 max depth 29
+PILLARALL first-orbit 256 frame 2349 root -930 0 2370 yaw 992 heading 1024 zoom 1 hp 4 walls 45 drop 0
+PILLARCONTACT first-orbit 256 actual vertices 426 feet 184 hair 151 max depth 26
+PILLARALL first-block 0 frame 2370 root -930 0 2370 yaw 1024 heading 0 zoom 0 hp 4 walls 57 drop 0
+PILLARCONTACT first-block 0 actual vertices 144 feet 102 hair 42 max depth 22
+PILLARALL first-retreat 0 frame 2378 root -930 0 2320 yaw 1024 heading 2048 zoom 0 hp 4 walls 57 drop 0
+PILLARCONTACT first-retreat 0 actual vertices 0 feet 0 hair 0 max depth 0
+PILLARALL second-walk 11 frame 2556 root -320 -35 2370 yaw 1024 heading 1024 zoom 0 hp 4 walls 77 drop 0
+PILLARCONTACT second-walk 11 actual vertices 109 feet 94 hair 0 max depth 27
+PILLARALL second-walk 12 frame 2557 root -310 -35 2370 yaw 1024 heading 1024 zoom 0 hp 4 walls 77 drop 0
+PILLARCONTACT second-walk 12 actual vertices 174 feet 113 hair 46 max depth 22
+PILLARALL second-walk 13 frame 2558 root -300 -35 2370 yaw 1024 heading 1024 zoom 0 hp 4 walls 77 drop 0
+PILLARCONTACT second-walk 13 actual vertices 219 feet 100 hair 82 max depth 17
+PILLARALL second-walk 14 frame 2559 root -290 -35 2370 yaw 1024 heading 1024 zoom 0 hp 4 walls 77 drop 0
+PILLARCONTACT second-walk 14 actual vertices 276 feet 78 hair 130 max depth 17
+PILLARALL second-walk 15 frame 2560 root -280 -35 2370 yaw 1024 heading 1024 zoom 0 hp 4 walls 77 drop 0
+PILLARCONTACT second-walk 15 actual vertices 287 feet 66 hair 136 max depth 25
+PILLARALL second-idle 0 frame 2563 root -270 -35 2370 yaw 1024 heading 1024 zoom 0 hp 4 walls 77 drop 0
+PILLARCONTACT second-idle 0 actual vertices 426 feet 184 hair 151 max depth 26
+PILLARALL second-orbit 16 frame 2579 root -270 -35 2370 yaw 1504 heading 1024 zoom 0 hp 4 walls 77 drop 0
+PILLARCONTACT second-orbit 16 actual vertices 405 feet 184 hair 130 max depth 26
+PILLARALL second-orbit 32 frame 2595 root -270 -35 2370 yaw 2016 heading 1024 zoom 0 hp 4 walls 77 drop 0
+PILLARCONTACT second-orbit 32 actual vertices 399 feet 184 hair 124 max depth 26
+PILLARALL second-orbit 48 frame 2611 root -270 -35 2370 yaw 2528 heading 1024 zoom 0 hp 4 walls 77 drop 0
+PILLARCONTACT second-orbit 48 actual vertices 416 feet 184 hair 141 max depth 26
+PILLARALL second-orbit 64 frame 2627 root -270 -35 2370 yaw 3040 heading 1024 zoom 0 hp 4 walls 77 drop 0
+PILLARCONTACT second-orbit 64 actual vertices 387 feet 184 hair 112 max depth 29
+PILLARALL second-orbit 80 frame 2643 root -270 -35 2370 yaw 3552 heading 1024 zoom 0 hp 4 walls 77 drop 0
+PILLARCONTACT second-orbit 80 actual vertices 426 feet 184 hair 151 max depth 26
+PILLARALL second-orbit 96 frame 2659 root -270 -35 2370 yaw 4064 heading 1024 zoom 0 hp 4 walls 77 drop 0
+PILLARCONTACT second-orbit 96 actual vertices 0 feet 0 hair 0 max depth 0
+PILLARALL second-orbit 112 frame 2675 root -270 -35 2370 yaw 480 heading 1024 zoom 0 hp 4 walls 77 drop 0
+PILLARCONTACT second-orbit 112 actual vertices 399 feet 184 hair 124 max depth 26
+PILLARALL second-orbit 128 frame 2691 root -270 -35 2370 yaw 992 heading 1024 zoom 0 hp 4 walls 77 drop 0
+PILLARCONTACT second-orbit 128 actual vertices 416 feet 184 hair 141 max depth 26
+PILLARALL second-orbit 144 frame 2713 root -270 -35 2370 yaw 1504 heading 1024 zoom 1 hp 4 walls 77 drop 0
+PILLARCONTACT second-orbit 144 actual vertices 399 feet 184 hair 124 max depth 26
+PILLARALL second-orbit 160 frame 2729 root -270 -35 2370 yaw 2016 heading 1024 zoom 1 hp 4 walls 77 drop 0
+PILLARCONTACT second-orbit 160 actual vertices 405 feet 184 hair 130 max depth 26
+PILLARALL second-orbit 176 frame 2745 root -270 -35 2370 yaw 2528 heading 1024 zoom 1 hp 4 walls 77 drop 0
+PILLARCONTACT second-orbit 176 actual vertices 426 feet 184 hair 151 max depth 26
+PILLARALL second-orbit 192 frame 2761 root -270 -35 2370 yaw 3040 heading 1024 zoom 1 hp 4 walls 77 drop 0
+PILLARCONTACT second-orbit 192 actual vertices 387 feet 184 hair 112 max depth 29
+PILLARALL second-orbit 208 frame 2777 root -270 -35 2370 yaw 3552 heading 1024 zoom 1 hp 4 walls 77 drop 0
+PILLARCONTACT second-orbit 208 actual vertices 0 feet 0 hair 0 max depth 0
+PILLARALL second-orbit 224 frame 2793 root -270 -35 2370 yaw 4064 heading 1024 zoom 1 hp 4 walls 77 drop 0
+PILLARCONTACT second-orbit 224 actual vertices 0 feet 0 hair 0 max depth 0
+PILLARALL second-orbit 240 frame 2809 root -270 -35 2370 yaw 480 heading 1024 zoom 1 hp 4 walls 77 drop 0
+PILLARCONTACT second-orbit 240 actual vertices 405 feet 184 hair 130 max depth 26
+PILLARALL second-orbit 256 frame 2825 root -270 -35 2370 yaw 992 heading 1024 zoom 1 hp 4 walls 77 drop 0
+PILLARCONTACT second-orbit 256 actual vertices 426 feet 184 hair 151 max depth 26
+PILLARALL second-block 0 frame 2846 root -270 -35 2370 yaw 1024 heading 0 zoom 0 hp 4 walls 89 drop 0
+PILLARCONTACT second-block 0 actual vertices 144 feet 102 hair 42 max depth 22
+PILLARALL second-retreat 0 frame 2854 root -270 -35 2320 yaw 1024 heading 2048 zoom 0 hp 4 walls 89 drop 0
+PILLARCONTACT second-retreat 0 actual vertices 0 feet 0 hair 0 max depth 0
+PILLARALL third-walk 23 frame 2991 root 200 -55 2150 yaw 1024 heading 2048 zoom 0 hp 4 walls 105 drop 0
+PILLARCONTACT third-walk 23 actual vertices 0 feet 0 hair 0 max depth 0
+PILLARALL third-walk 24 frame 2992 root 200 -55 2140 yaw 1024 heading 2048 zoom 0 hp 4 walls 105 drop 0
+PILLARCONTACT third-walk 24 actual vertices 57 feet 51 hair 6 max depth 17
+PILLARALL third-walk 25 frame 2993 root 200 -55 2130 yaw 1024 heading 2048 zoom 0 hp 4 walls 105 drop 0
+PILLARCONTACT third-walk 25 actual vertices 107 feet 68 hair 24 max depth 32
+PILLARALL third-walk 26 frame 2994 root 200 -55 2120 yaw 1024 heading 2048 zoom 0 hp 4 walls 105 drop 0
+PILLARCONTACT third-walk 26 actual vertices 227 feet 111 hair 93 max depth 45
+PILLARALL third-walk 27 frame 2995 root 200 -55 2110 yaw 1024 heading 2048 zoom 0 hp 4 walls 105 drop 0
+PILLARCONTACT third-walk 27 actual vertices 509 feet 319 hair 185 max depth 34
+PILLARALL third-idle 0 frame 2998 root 200 -55 2100 yaw 1024 heading 2048 zoom 0 hp 4 walls 105 drop 0
+PILLARCONTACT third-idle 0 actual vertices 297 feet 148 hair 139 max depth 30
+PILLARALL third-orbit 16 frame 3014 root 200 -55 2100 yaw 1504 heading 2048 zoom 0 hp 4 walls 105 drop 0
+PILLARCONTACT third-orbit 16 actual vertices 297 feet 148 hair 139 max depth 30
+PILLARALL third-orbit 32 frame 3030 root 200 -55 2100 yaw 2016 heading 2048 zoom 0 hp 4 walls 105 drop 0
+PILLARCONTACT third-orbit 32 actual vertices 297 feet 148 hair 139 max depth 30
+PILLARALL third-orbit 48 frame 3046 root 200 -55 2100 yaw 2528 heading 2048 zoom 0 hp 4 walls 105 drop 0
+PILLARCONTACT third-orbit 48 actual vertices 297 feet 148 hair 139 max depth 30
+PILLARALL third-orbit 64 frame 3062 root 200 -55 2100 yaw 3040 heading 2048 zoom 0 hp 4 walls 105 drop 0
+PILLARCONTACT third-orbit 64 actual vertices 297 feet 148 hair 139 max depth 30
+PILLARALL third-orbit 80 frame 3078 root 200 -55 2100 yaw 3552 heading 2048 zoom 0 hp 4 walls 105 drop 0
+PILLARCONTACT third-orbit 80 actual vertices 297 feet 148 hair 139 max depth 30
+PILLARALL third-orbit 96 frame 3094 root 200 -55 2100 yaw 4064 heading 2048 zoom 0 hp 4 walls 105 drop 0
+PILLARCONTACT third-orbit 96 actual vertices 297 feet 148 hair 139 max depth 30
+PILLARALL third-orbit 112 frame 3110 root 200 -55 2100 yaw 480 heading 2048 zoom 0 hp 4 walls 105 drop 0
+PILLARCONTACT third-orbit 112 actual vertices 297 feet 148 hair 139 max depth 30
+PILLARALL third-orbit 128 frame 3126 root 200 -55 2100 yaw 992 heading 2048 zoom 0 hp 4 walls 105 drop 0
+PILLARCONTACT third-orbit 128 actual vertices 297 feet 148 hair 139 max depth 30
+PILLARALL third-orbit 144 frame 3148 root 200 -55 2100 yaw 1504 heading 2048 zoom 1 hp 4 walls 105 drop 0
+PILLARCONTACT third-orbit 144 actual vertices 297 feet 148 hair 139 max depth 30
+PILLARALL third-orbit 160 frame 3164 root 200 -55 2100 yaw 2016 heading 2048 zoom 1 hp 4 walls 105 drop 0
+PILLARCONTACT third-orbit 160 actual vertices 297 feet 148 hair 139 max depth 30
+PILLARALL third-orbit 176 frame 3180 root 200 -55 2100 yaw 2528 heading 2048 zoom 1 hp 4 walls 105 drop 0
+PILLARCONTACT third-orbit 176 actual vertices 297 feet 148 hair 139 max depth 30
+PILLARALL third-orbit 192 frame 3196 root 200 -55 2100 yaw 3040 heading 2048 zoom 1 hp 4 walls 105 drop 0
+PILLARCONTACT third-orbit 192 actual vertices 297 feet 148 hair 139 max depth 30
+PILLARALL third-orbit 208 frame 3212 root 200 -55 2100 yaw 3552 heading 2048 zoom 1 hp 4 walls 105 drop 0
+PILLARCONTACT third-orbit 208 actual vertices 297 feet 148 hair 139 max depth 30
+PILLARALL third-orbit 224 frame 3228 root 200 -55 2100 yaw 4064 heading 2048 zoom 1 hp 4 walls 105 drop 0
+PILLARCONTACT third-orbit 224 actual vertices 0 feet 0 hair 0 max depth 0
+PILLARALL third-orbit 240 frame 3244 root 200 -55 2100 yaw 480 heading 2048 zoom 1 hp 4 walls 105 drop 0
+PILLARCONTACT third-orbit 240 actual vertices 297 feet 148 hair 139 max depth 30
+PILLARALL third-orbit 256 frame 3260 root 200 -55 2100 yaw 992 heading 2048 zoom 1 hp 4 walls 105 drop 0
+PILLARCONTACT third-orbit 256 actual vertices 297 feet 148 hair 139 max depth 30
+PILLARALL third-block 0 frame 3281 root 200 -55 2100 yaw 1024 heading 2048 zoom 0 hp 4 walls 117 drop 0
+PILLARCONTACT third-block 0 actual vertices 297 feet 148 hair 139 max depth 30
+PILLARALL third-retreat 0 frame 3289 root 200 -55 2150 yaw 1024 heading 0 zoom 0 hp 4 walls 117 drop 0
+PILLARCONTACT third-retreat 0 actual vertices 6 feet 0 hair 0 max depth 3
+PASS PILLARALL all three actual approach/orbit/blocked/retreat probes and two gap jumps
+Lightrec RAM usage: IR 154 KiB, CODE 671 KiB, MIPS 132 KiB, TOTAL 3663 KiB, avg. IPI 5.050040

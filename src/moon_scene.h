@@ -431,6 +431,27 @@ static void moon_ruin_platform(int x0,int x1,int h){
  * shaft envelope. All coordinates in the physical floor remain unchanged.
  * The existing stone atlas supplies independent spiral and flute relief. */
 static __attribute__((noinline)) void moon_ruin_pillar(int x,int h,int z){
+ /* The prior decorative base intersected actual foot and hair vertices
+  * on the supported platform edge. Set it outward, above a lower stone
+  * corbel connected to the existing rendered rim. No new walkable floor. */
+ int side=z>2300?1:-1;
+ int edge=side>0?2410:2070;
+ z+=side>0?56:-78;
+ int inner=edge-side*12,outer=z+side*45;
+ int near=inner<outer?inner:outer,far=inner<outer?outer:inner;
+ uint16_t op=tpage;int tint0=texture_tint,cb0=cull_back;tpage=moon_platform_page;cull_back=1;
+ Pos a={x-43,h+20,near},b={x+43,h+20,near},c={x-43,h+20,far},d={x+43,h+20,far};
+ Pos e={x-35,h+86,near},f={x+35,h+86,near},g={x-35,h+86,far},k={x+35,h+86,far};
+ texture_tint=0x6a8b76;
+ f_texquad(c,d,a,b,64,0,127,26);
+ texture_tint=0x605e58;
+ f_texquad(a,b,e,f,64,28,127,63);f_texquad(b,d,f,k,64,28,127,63);
+ f_texquad(d,c,k,g,64,28,127,63);f_texquad(c,a,g,e,64,28,127,63);
+ texture_tint=0;tpage=op;cull_back=cb0;
+ // Low support under the outer pillar base, never a new collision floor.
+ box(x,h+20,z,42,20,42,0x243b2c);
+ texture_tint=tint0;
+
  enum{RINGS=7};const short dy[RINGS]={0,-12,-52,-135,-225,-237,-263};
  const short w[RINGS]={45,45,30,28,28,30,38};
  Pos r[RINGS][4];

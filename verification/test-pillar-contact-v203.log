@@ -1,0 +1,22 @@
+PASS only the decorative column draw helper changes; common omitted source and actual support/collision logic exact
+exe full PASS exact controller/normalized packet records; 320 native views; 6 changed 41682 pixels; common pillar/support render contributions 20296 -> 30718
+exe
+packet summary:
+RUINSUMMARY entry peak 58392 overflow 0
+RUINSUMMARY second peak 56536 overflow 0
+RUINSUMMARY third peak 61288 overflow 0
+exe moonruin2 PASS exact controller/normalized packet records; 227 native views; 30 changed 208441 pixels; common pillar/support render contributions 124627 -> 148637
+exe moonpillarallfast PASS exact controller/normalized packet records; 72 native views; 72 changed 748228 pixels; common pillar/support render contributions 383068 -> 560866
+exe PASS diagnostic 61/72 poses (19556 repeated vertex calls; 9297 feet,7171 hair; max depth45) -> 0/72. 70 original envelope samples and all 72 measured with nearby-angle recheck: clearance >=5, above corbel >=21.
+cue full PASS exact controller/normalized packet records; 320 native views; 6 changed 41682 pixels; common pillar/support render contributions 20296 -> 30718
+cue
+packet summary:
+RUINSUMMARY entry peak 58392 overflow 0
+RUINSUMMARY second peak 56536 overflow 0
+RUINSUMMARY third peak 61288 overflow 0
+cue moonruin2 PASS exact controller/normalized packet records; 227 native views; 30 changed 208441 pixels; common pillar/support render contributions 124627 -> 148637
+cue moonpillarallfast PASS exact controller/normalized packet records; 72 native views; 72 changed 748228 pixels; common pillar/support render contributions 383068 -> 560866
+cue PASS diagnostic 61/72 poses (19556 repeated vertex calls; 9297 feet,7171 hair; max depth45) -> 0/72. 70 original envelope samples and all 72 measured with nearby-angle recheck: clearance >=5, above corbel >=21.
+full EXE/CUE exact 320
+moonruin2 EXE/CUE exact 227
+moonpillarallfast EXE/CUE exact 72

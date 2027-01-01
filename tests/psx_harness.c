@@ -1273,6 +1273,59 @@ printf("PASS C pink faceted blooms reached beyond dark foliage\n");
  #undef EA_TAP
  }
 
+ if(argc>4&&!strcmp(argv[4],"moonpillarallfast")){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=40;while(t->menuarea!=15&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==15&&t->menusub==6&&t->menulevel==3);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==4&&!t->menustate&&t->moonphase==1);
+  unsigned left=9000;while(t->moontick<1320&&left--)retro_run();assert(left);TICKS(3);
+  assert(!t->moonphase&&t->x==0&&t->z==0&&t->dayhp==5);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(3);assert(t->x==190&&t->moonwalls>0);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(19);keys=0;TICKS(2);assert(t->x==0);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(70);keys=0;TICKS(2);assert(t->z==700&&t->moonzone==0);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(25);keys=0;TICKS(2);assert(t->x==-250&&t->z==700&&t->moonzone==1&&t->yaw==3072);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(90);keys=0;TICKS(3);assert(t->x==-1150&&t->moonreached&&t->moonzone==2);
+  unsigned ml=130;while(!t->moonorbhits&&ml--)TICKS(1);
+  assert(t->moonorbhits==1&&t->dayhp==4&&t->daydamage==1);TICKS(62);assert(t->moonorbstate==3&&!t->dayinvuln);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(50);keys=0;TICKS(3);assert(t->x==-1420&&t->scene==4);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(14);keys=0;TICKS(3);assert(t->x==-1280);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(39);keys=0;TICKS(3);assert(t->z==1090&&t->moonzone==3&&t->yaw==0&&t->moonside);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(44);keys=0;TICKS(2);assert(t->moongold&&t->dayhp==4);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(100);keys=0;TICKS(3);assert(t->z==2370&&t->moongold&&!t->overflow);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(21);keys=0;TICKS(3);assert(t->x==-1070&&t->z==2370&&t->moonzone==4&&t->yaw==1024&&(t->moonplatformmask&1));
+  #define PA_SHOT(label,k) do{char file[80];snprintf(file,sizeof file,"build/pillarall-%s-%03d.ppm",label,k);shot(file);printf("PILLARALL %s %d frame %u root %d %d %d yaw %d heading %d zoom %u hp %u walls %u drop %u\n",label,k,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->dayhp,t->moonwalls,t->packetdrops);}while(0)
+  #define PA_MOVE(mask,n) do{keys=(mask);TICKS(n);keys=0;TICKS(3);}while(0)
+  #define PA_ORBIT(label) do{int ox=t->x,oy=t->y,oz=t->z,oa=t->yaw;for(int z=0;z<2;z++){for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(k%16==0)PA_SHOT(label,z*128+k);}keys=0;TICKS(2);assert(t->x==ox&&t->y==oy&&t->z==oz&&t->yaw==oa&&!t->overflow);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);}assert(!t->zoom);}while(0)
+  for(int k=1;k<=14;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(1);if(k>=10)PA_SHOT("first-walk",k);}keys=0;TICKS(3);assert(t->x==-930&&t->z==2370);PA_SHOT("first-idle",0);PA_ORBIT("first-orbit");
+  unsigned wa=t->moonwalls;PA_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT,12);assert(t->z==2370&&t->moonwalls==wa+12);PA_SHOT("first-block",0);
+  PA_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT,5);assert(t->z==2320);PA_SHOT("first-retreat",0);PA_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT,5);PA_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN,14);assert(t->x==-1070&&t->z==2370);
+  PA_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_UP,60);assert(t->x==-650&&t->y==0);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(7);keys=0;TICKS(45);assert(t->x==-650&&t->y==0&&t->moonvoidreturns==1&&t->dayhp==4);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(14);assert(t->y<0);keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(10);keys=0;TICKS(3);assert(t->x==-420&&t->y==-35&&t->moonplatformlands==1&&(t->moonplatformmask&2));
+  for(int k=1;k<=15;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(1);if(k>=11)PA_SHOT("second-walk",k);}keys=0;TICKS(3);assert(t->x==-270&&t->z==2370);PA_SHOT("second-idle",0);PA_ORBIT("second-orbit");
+  wa=t->moonwalls;PA_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT,12);assert(t->z==2370&&t->moonwalls==wa+12);PA_SHOT("second-block",0);
+  PA_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT,5);PA_SHOT("second-retreat",0);PA_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT,5);PA_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN,15);assert(t->x==-420&&t->z==2370);
+  PA_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_UP,50);assert(t->x==-70&&t->y==-35);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(4);assert(t->x==160&&t->y==-55&&t->moonplatformlands==2&&(t->moonplatformmask&4));
+  PA_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_UP,4);assert(t->x==200);
+  for(int k=1;k<=27;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(1);if(k>=23)PA_SHOT("third-walk",k);}keys=0;TICKS(3);assert(t->x==200&&t->z==2100);PA_SHOT("third-idle",0);PA_ORBIT("third-orbit");
+  wa=t->moonwalls;PA_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT,12);assert(t->z==2100&&t->moonwalls==wa+12);PA_SHOT("third-block",0);
+  PA_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT,5);assert(t->z==2150);PA_SHOT("third-retreat",0);
+  printf("PASS PILLARALL all three actual approach/orbit/blocked/retreat probes and two gap jumps\n");retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef PA_SHOT
+  #undef PA_MOVE
+  #undef PA_ORBIT
+  #undef EA_TAP
+ }
+
  if(argc>4&&!strcmp(argv[4],"mooncorridor")){
   #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
   EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);

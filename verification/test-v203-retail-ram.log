@@ -1,0 +1,6 @@
+malice-ps1-v203-pillar-clearance3/build
+PASS retail alloc/load: ELF highest allocated 801e279c; PT_LOAD end 801e279c; EXE padded end 80194000; exact EXE embedded in BIN
+PASS boot metadata: entry 8008519c; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 120916 bytes (not runtime free memory)
+malice-ps1-v203-clean/build
+PASS retail alloc/load: ELF highest allocated 801e279c; PT_LOAD end 801e279c; EXE padded end 80194000; exact EXE embedded in BIN
+PASS boot metadata: entry 8008519c; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 120916 bytes (not runtime free memory)
