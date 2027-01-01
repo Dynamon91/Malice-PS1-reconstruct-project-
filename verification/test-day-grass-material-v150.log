@@ -1,0 +1,43 @@
+PASS only4096 RGB555 grass tile words change, opaque; all20480 other atlas words and other textures, geometry byte-exact, deterministic generation and common neutral diagnostic
+PASS exe: winglate 68 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS exe: wingmodel 67 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS exe: escortpacket 352 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS exe: escortfirstpacket 32 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS exe: sandplant 23 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS exe: sandrock 21 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS exe: sandlight 25 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS exe: firecorridor 58 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS exe: fireleaf 31 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS exe: fireoverhead 38 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS exe: mooncorridor 56 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS exe: humanexact 8 views, 8 changed/346137 pixels grass and derived surface diagnostic support, native records exact
+PASS exe: humanwalk 31 views, 31 changed/1192158 pixels grass and derived surface diagnostic support, native records exact
+PASS exe: moonload 9 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS exe: sandrocklate 12 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS exe: fireboundary 24 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS exe: witchactor 12 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS exe: witch-idle 32 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS exe: riddlepose 409 views, 409 changed/4418791 pixels grass and derived surface diagnostic support, native records exact
+PASS exe: route totals [1308, 448, 5957086]; all gameplay/packet records exact
+PASS cue: winglate 68 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS cue: wingmodel 67 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS cue: escortpacket 352 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS cue: escortfirstpacket 32 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS cue: sandplant 23 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS cue: sandrock 21 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS cue: sandlight 25 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS cue: firecorridor 58 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS cue: fireleaf 31 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS cue: fireoverhead 38 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS cue: mooncorridor 56 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS cue: humanexact 8 views, 8 changed/346137 pixels grass and derived surface diagnostic support, native records exact
+PASS cue: humanwalk 31 views, 31 changed/1192158 pixels grass and derived surface diagnostic support, native records exact
+PASS cue: moonload 9 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS cue: sandrocklate 12 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS cue: fireboundary 24 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS cue: witchactor 12 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS cue: witch-idle 32 views, 0 changed/0 pixels grass and derived surface diagnostic support, native records exact
+PASS cue: riddlepose 409 views, 409 changed/4418791 pixels grass and derived surface diagnostic support, native records exact
+PASS cue: route totals [1308, 448, 5957086]; all gameplay/packet records exact
+PASS 332 matching controller-suite views,103 changed2419821 pixels,229 exact
+PASS 998118 bright cyan/blue mask pixels retained exactly; not a whole-water segmentation
