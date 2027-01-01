@@ -1,3 +1,4 @@
+#include "day_trunk_bark_texture.h"
 /* C 6/1/5: first playable grassy tree/island edge study.
  * 559–600s later PS1 recording; intro cinematic and onward islands pending.
  * Local world coordinates and enemy response estimated from footage.
@@ -218,8 +219,16 @@ static void day_fly_load(void){
  LoadImage(&r,(const uint32_t*)dialog_pixels);DrawSync(0);
  day_fly_page=getTPage(2,0,896,0);day_fly_hash=h;
 }
+/* Load this local tile only when the day terrain is first drawn,
+ * after the unrelated riddle cinematic. No overlap with existing VRAM. */
+static unsigned day_bark_ready;
+static __attribute__((noinline)) void day_tree_material_load(void){
+ RECT r={960,192,64,64};
+ dialog_upload_indexed(&r,(IndexedTexture)INDEXED_TEXTURE(day_trunk_bark_tex));
+ day_bark_ready=1;
+}
 static void day_load(void){
- RECT r={640,256,128,192};DrawSync(0);LoadImage(&r,(const uint32_t*)day_atlas_tex);DrawSync(0);RECT k={768,256,128,64};dialog_upload(&k,(PackedTexture)PACKED_TEXTURE(day_keyhud_tex_rle));day_key_page=getTPage(2,0,768,256);RECT sk={896,256,64,64};LoadImage(&sk,(const uint32_t*)day_skull_stone_tex);DrawSync(0);day_skull_page=getTPage(2,0,896,256);RECT dc={832,320,64,64};LoadImage(&dc,(const uint32_t*)day_cliff_tex);DrawSync(0);day_cliff_page=getTPage(2,0,832,256);RECT cr={768,320,64,64},cp={896,320,64,64};LoadImage(&cr,(const uint32_t*)day_cliff_red_tex);DrawSync(0);LoadImage(&cp,(const uint32_t*)day_cliff_pulse_tex);DrawSync(0);day_cliff_red_page=getTPage(2,0,768,256);day_cliff_pulse_page=getTPage(2,0,896,256);RECT bb={768,384,64,64},bh={832,384,64,64},bn={896,384,64,64};LoadImage(&bb,(const uint32_t*)day_bird_body_tex);DrawSync(0);LoadImage(&bh,(const uint32_t*)day_bird_head_tex);DrawSync(0);LoadImage(&bn,(const uint32_t*)day_bird_nest_tex);DrawSync(0);day_bird_body_page=getTPage(2,0,768,256);day_bird_head_page=getTPage(2,0,832,256);day_bird_nest_page=getTPage(2,0,896,256);RECT em={768,448,64,64};LoadImage(&em,(const uint32_t*)day_exit_metal_tex);DrawSync(0);day_exit_metal_page=getTPage(2,0,768,256);RECT w={896,192,64,64};LoadImage(&w,(const uint32_t*)cat_nest_tex);DrawSync(0);RECT ih={960,256,64,64};dialog_upload_indexed(&ih,(IndexedTexture)INDEXED_TEXTURE(day_intro_hut_atlas));RECT ic={960,384,64,64};dialog_upload_indexed(&ic,(IndexedTexture)INDEXED_TEXTURE(day_intro_scene_atlas));day_alice_load();day_combat_load();day_horizon_load();day_water_fades_load();day_island_side_load();day_column_load();day_fly_load();day_island_check_support();day_reset();day_intro_seen=0;day_intro_tick=1;day_page=6;day_dialog_load();day_page_start--;day_intro_start=(unsigned)VSync(-1)-1; /* retain existing cue phase after the additional synchronized atlas upload */
+ RECT r={640,256,128,192};DrawSync(0);LoadImage(&r,(const uint32_t*)day_atlas_tex);DrawSync(0);RECT k={768,256,128,64};dialog_upload(&k,(PackedTexture)PACKED_TEXTURE(day_keyhud_tex_rle));day_key_page=getTPage(2,0,768,256);RECT sk={896,256,64,64};LoadImage(&sk,(const uint32_t*)day_skull_stone_tex);DrawSync(0);day_skull_page=getTPage(2,0,896,256);RECT dc={832,320,64,64};LoadImage(&dc,(const uint32_t*)day_cliff_tex);DrawSync(0);day_cliff_page=getTPage(2,0,832,256);RECT cr={768,320,64,64},cp={896,320,64,64};LoadImage(&cr,(const uint32_t*)day_cliff_red_tex);DrawSync(0);LoadImage(&cp,(const uint32_t*)day_cliff_pulse_tex);DrawSync(0);day_cliff_red_page=getTPage(2,0,768,256);day_cliff_pulse_page=getTPage(2,0,896,256);RECT bb={768,384,64,64},bh={832,384,64,64},bn={896,384,64,64};LoadImage(&bb,(const uint32_t*)day_bird_body_tex);DrawSync(0);LoadImage(&bh,(const uint32_t*)day_bird_head_tex);DrawSync(0);LoadImage(&bn,(const uint32_t*)day_bird_nest_tex);DrawSync(0);day_bird_body_page=getTPage(2,0,768,256);day_bird_head_page=getTPage(2,0,832,256);day_bird_nest_page=getTPage(2,0,896,256);RECT em={768,448,64,64};LoadImage(&em,(const uint32_t*)day_exit_metal_tex);DrawSync(0);day_exit_metal_page=getTPage(2,0,768,256);RECT w={896,192,64,64};LoadImage(&w,(const uint32_t*)cat_nest_tex);DrawSync(0);day_bark_ready=0;RECT ih={960,256,64,64};dialog_upload_indexed(&ih,(IndexedTexture)INDEXED_TEXTURE(day_intro_hut_atlas));RECT ic={960,384,64,64};dialog_upload_indexed(&ic,(IndexedTexture)INDEXED_TEXTURE(day_intro_scene_atlas));day_alice_load();day_combat_load();day_horizon_load();day_water_fades_load();day_island_side_load();day_column_load();day_fly_load();day_island_check_support();day_reset();day_intro_seen=0;day_intro_tick=1;day_page=6;day_dialog_load();day_page_start--;day_intro_start=(unsigned)VSync(-1)-1; /* retain existing cue phase after the additional synchronized atlas upload */
 }
 static void day_attack(int quake){
  day_combat_attack(quake);
@@ -653,7 +662,7 @@ static void day_haze_forms(void){
 }
 /* Continuous flared trunk and buttress roots, based on the visible C
  * trunk silhouettes. Decoration only: day_tree_solid stays unchanged. */
-static void day_tree(void){
+static __attribute__((noinline)) void day_tree_distant(void){
  enum {N=12,RINGS=6};
  Pos a[RINGS][N];
  static const short ys[]={0,-10,-86,-235,-700,-1500};
@@ -672,6 +681,38 @@ static void day_tree(void){
   day_lit_quad(a[j+1][i],a[j+1][k],a[j][i],a[j][k],64,v,127,v2,si+up,sk+up,si-down,sk-down);
  }
  cull_back=0;tpage=old;
+}
+static __attribute__((noinline)) void day_tree_near(void){
+ enum {N=12,RINGS=6};
+ Pos a[RINGS][N];
+ static const short ys[]={0,-10,-86,-235,-700,-1500};
+ static const short base[N]={456,327,424,319,463,334,398,326,470,337,418,328};
+ static const short flare[N]={292,284,290,280,294,283,290,282,296,285,290,282};
+ uint16_t old=tpage;tpage=getTPage(2,0,960,0);cull_back=1;
+ for(int j=0;j<RINGS;j++)for(int i=0;i<N;i++){
+  int ang=i*4096/N,rr=j==0?base[i]:j==1?310:j==2?flare[i]:j==3?275:j==4?250:208;
+  int bend=j==5?-26:j==4?-8:0;
+  a[j][i]=(Pos){DAY_TREE_X+bend+mul(rr,icos(ang)),ys[j],DAY_TREE_Z+mul(rr,isin(ang))};
+ }
+ for(int j=0;j<RINGS-1;j++)for(int i=0;i<N;i++){
+  int k=(i+1)%N;
+  static const uint8_t vv[]={255,242,223,192,255,192};
+  static const uint32_t light[5][24]={
+  {0x79b96c,0x63a356,0x6aaa5d,0x549447,0x557a4e,0x3f6438,0x3f3444,0x291e2e,0x350e41,0x1f002b,0x3a1346,0x240030,0x461f52,0x30093c,0x552e61,0x3f184b,0x643d70,0x4e275a,0x6e477a,0x583164,0x7d877d,0x677167,0x83b878,0x6da262},
+  {0x81c174,0x73b366,0x72b265,0x64a457,0x5d8256,0x4f7448,0x473c4c,0x392e3e,0x3d1649,0x2f083b,0x421b4e,0x340d40,0x4e275a,0x40194c,0x5d3669,0x4f285b,0x6c4578,0x5e376a,0x764f82,0x684174,0x858f85,0x778177,0x8bc080,0x7db272},
+  {0x7fbf72,0x75b568,0x70b063,0x66a659,0x5b8054,0x51764a,0x453a4a,0x3b3040,0x3b1447,0x310a3d,0x40194c,0x360f42,0x4c2558,0x421b4e,0x5b3467,0x512a5d,0x6a4376,0x60396c,0x744d80,0x6a4376,0x838d83,0x798379,0x89be7e,0x7fb474},
+  {0x79b96c,0x79b96c,0x6aaa5d,0x6aaa5d,0x557a4e,0x557a4e,0x3f3444,0x3f3444,0x350e41,0x350e41,0x3a1346,0x3a1346,0x461f52,0x461f52,0x552e61,0x552e61,0x643d70,0x643d70,0x6e477a,0x6e477a,0x7d877d,0x7d877d,0x83b878,0x83b878},
+  {0x79b96c,0x79b96c,0x6aaa5d,0x6aaa5d,0x557a4e,0x557a4e,0x3f3444,0x3f3444,0x350e41,0x350e41,0x3a1346,0x3a1346,0x461f52,0x461f52,0x552e61,0x552e61,0x643d70,0x643d70,0x6e477a,0x6e477a,0x7d877d,0x7d877d,0x83b878,0x83b878}
+  };
+  day_lit_quad(a[j+1][i],a[j+1][k],a[j][i],a[j][k],(i&1)?63:0,vv[j+1],(i&1)?0:63,vv[j],light[j][i*2],light[j][k*2],light[j][i*2+1],light[j][k*2+1]);
+ }
+ cull_back=0;tpage=old;
+}
+/* The late cliff route is separated from this local tree study by
+ * thousands of world units. Preserve its previous distant renderer. */
+static void day_tree(void){
+ if(player.z>4000){day_tree_distant();return;}
+ day_tree_near();
 }
 static void day_mush(void){
  Pos top={DAY_MUSH_X,DAY_MUSH_Y-15,DAY_MUSH_Z},bot={DAY_MUSH_X,DAY_MUSH_Y+28,DAY_MUSH_Z};
@@ -1235,6 +1276,7 @@ static void day_skull_render(void){
 static void day_render(void){
  day_clip_count=day_clip_ground=day_clip_emit=day_screen_clip=day_horizon_packets=0;day_haze_columns=day_haze_tiles=day_haze_cutoff=0;day_far_islets=day_fern_mask=day_fern_polys=0;day_haze=day_haze_level();
  if(day_intro_tick&&day_intro_tick<840){day_intro_render();return;}
+ if(!day_bark_ready)day_tree_material_load();
  day_sky();day_terrain();day_haze_backdrop();day_haze_forms();day_leaf_border();day_tree();day_mush();day_nest_render();day_mound();day_skull_ground();day_bone_render();day_skull_render();day_cliff_decor();for(int i=0;i<3;i++)day_cliff_cap(i);day_cliff_marker();day_bird_draw();day_exit_draw();
  // Distant visual elements only, no traversable floating island topology yet.
  day_islet(-1950,2700,370,220);day_islet(-1800,3900,220,200);day_islet(2950,2900,340,350);day_ride_environment();day_island_ferns();day_flying();

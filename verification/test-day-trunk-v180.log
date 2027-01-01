@@ -1,0 +1,10 @@
+PASS independent local bark and static color only; all geometry, collision, camera and the distant renderer unchanged; lazy load after riddle scene
+PASS 64x64 opaque RGB555 local bark, 36 exact palette words
+PASS exe camera: 23 matched actual views, 18 root-local changes (333642 pixels), both actual omissions identical; camera/controller trace unchanged
+PASS exe: all 240 controls and six bird records exact
+PASS cue camera: 23 matched actual views, 18 root-local changes (333642 pixels), both actual omissions identical; camera/controller trace unchanged
+PASS cue: all 240 controls and six bird records exact
+PASS full suite: 320 frames, 16 day-only changes 212119 pixels; remaining byte-identical; EXE/CUE exact
+Local color sample day-initial (35, 30, 70, 65): source percentile distance 397 → 65 (different view; not a whole-scene metric)
+Local color sample day-gem (70, 15, 120, 50): source percentile distance 49 → 117 (different view; not a whole-scene metric)
+Local color sample day-gem (120, 10, 180, 35): source percentile distance 147 → 155 (different view; not a whole-scene metric)

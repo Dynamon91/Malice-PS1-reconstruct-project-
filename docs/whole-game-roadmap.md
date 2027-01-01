@@ -728,3 +728,13 @@ Per format, 215 matched actual views have 17 smoke-only changes (59,621 pixels);
 An independent clean build with different source timestamps and timezone yields byte-identical EXE/BIN/CUE (822 sectors). Highest allocated native address 0x801ece34 leaves geometric gap 78,268 bytes to configured stack, not runtime free memory. Tested under PCSX-ReARMed HLE, not physical PS1.
 
 See [evidence notes](wing-smoke-v179.md).
+
+## v0.180 — Day tree irregular bark and directional color
+
+The supplied PS1 C590/C592/C596 views and distinct 2013 Borman still show crooked brown grain with olive illumination toward the trunk edge, not the previous uniform straight yellow-green grooves. Independently authored 64×64 opaque RGB555 bark (36 palette words), alternating UV direction, and a cached directional color table improve the local material, without copying screenshot pixels. New local VRAM slot 960,192 is loaded only once when gameplay terrain first renders; the prior distant renderer remains exact beyond z4000. The brown local color percentile distance improves 397→65; olive/mixed local samples change 49→117 and 147→155, so their palette and the root shape still require refinement. These differently framed source/native samples are not global fidelity metrics.
+
+An earlier candidate introduced a bird-route timing shift; caching the local light and retaining the distant renderer restored all controller and bird records. A second candidate changed the unrelated introductory riddle animation phase; the deferred upload restores all three intro views identically. Per format, 23 matched actual daylight camera views have 18 tree-local changes (333,642 pixels) confined to actual neutral omission support, with both omitted backgrounds exact. All 240 controls and six bird records per format remain exact. Among 320 ordinary native screenshots, 16 daytime views change by 212,119 pixels; 304 remain identical; both formats agree. Near-trunk camera orbit, zoom and retreat states exact, zero drops.
+
+Independent clean EXE/BIN/CUE byte-identical (825 sectors). Highest allocated 0x801ee5d8 leaves geometric gap 72,216 bytes to configured stack, not runtime free memory. Tested under PCSX-ReARMed HLE, not physical PS1.
+
+See [evidence notes](day-trunk-v180.md).
