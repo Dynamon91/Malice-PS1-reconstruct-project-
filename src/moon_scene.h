@@ -409,7 +409,7 @@ static void moon_ruin_platform(int x0,int x1,int h){
   f_texquad((Pos){x,h,z},(Pos){xx,h,z},(Pos){x,h,zz},(Pos){xx,h,zz},0,0,63,63);
   ground_pass=0;
  }
- texture_tint=0x605641;for(int z=z0;z<z1;z+=110){
+ texture_tint=0x605e58;for(int z=z0;z<z1;z+=110){
   int zz=clamp(z+110,z0,z1);
   f_texquad((Pos){x0,h,z},(Pos){x0,h,zz},(Pos){x0,h+155,z},(Pos){x0,h+155,zz},64,0,127,63);
   f_texquad((Pos){x1,h,z},(Pos){x1,h,zz},(Pos){x1,h+155,z},(Pos){x1,h+155,zz},64,0,127,63);
@@ -420,10 +420,10 @@ static void moon_ruin_platform(int x0,int x1,int h){
   f_texquad((Pos){x,h,z0},(Pos){xx,h,z0},(Pos){x,h+155,z0},(Pos){xx,h+155,z0},64,0,127,63);
  }
  texture_tint=0;tpage=old;
- // Timber braces are modeled on the side faces, not a flat copied image.
+ // Old diagonal braces retain geometry, now dark stone seams.
  for(int x=x0;x+130<x1;x+=170){
-  int xx=x+130;quad((Pos){x,h+133,z0-1},(Pos){x+17,h+143,z0-1},(Pos){xx-15,h+5,z0-1},(Pos){xx,h+15,z0-1},0x392b1d);
-  quad((Pos){x,h+133,z1+1},(Pos){x+17,h+143,z1+1},(Pos){xx-15,h+5,z1+1},(Pos){xx,h+15,z1+1},0x392b1d);
+  int xx=x+130;quad((Pos){x,h+133,z0-1},(Pos){x+17,h+143,z0-1},(Pos){xx-15,h+5,z0-1},(Pos){xx,h+15,z0-1},0x171b10);
+  quad((Pos){x,h+133,z1+1},(Pos){x+17,h+143,z1+1},(Pos){xx-15,h+5,z1+1},(Pos){xx,h+15,z1+1},0x171b10);
  }
 }
 static void moon_ruin_pillar(int x,int h,int z){
@@ -444,8 +444,8 @@ static void moon_ruin_route(void){
  texture_tint=0;tpage=old;
  moon_ruin_pillar(-930,0,2435);moon_ruin_pillar(-270,-35,2435);moon_ruin_pillar(205,-55,2045);
  moon_ruin_torch(-715,0,2090);moon_ruin_torch(-450,-35,2390);moon_ruin_torch(-115,-35,2090);moon_ruin_torch(340,-55,2390);moon_relief(999,2335,1,0);
- // Timber rail glimpses are decorative at the extreme margins.
- box(-275,-72,2396,190,12,10,0x5c4027);box(245,-94,2084,160,12,10,0x5c4027);
+ // Dark stone rail glimpses remain decorative at the extreme margins.
+ box(-275,-72,2396,190,12,10,0x162b22);box(245,-94,2084,160,12,10,0x162b22);
 }
 static void moon_gem_draw(int x,int y,int z,int r,int a,unsigned top,unsigned side,unsigned bottom){
  Pos u={x,y-r,z},d={x,y+r,z},p[6],q[6];
