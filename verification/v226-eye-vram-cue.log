@@ -1,0 +1,149 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v226-eye-vram/build/malice-calibration.cue[+cue] (1966272 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:11:11
+End 00:13:11 (sector 986)
+CheckCdrom: missing lic sector?
+CD-ROM Label: MALICE_CALIBRATION              
+CD-ROM ID: MALICEEXE
+CD-ROM EXE Name: MALICE.EXE;1
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+manual booting 'MALICE.EXE;1' pc=800886e4
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+LID angle 0 phase 106 frame 2407 root 0 0 -170 yaw 0 heading 0 hair 3 blink 0 hp 5 packetbytes 49128 drop 0
+LID angle 0 phase 107 frame 2408 root 0 0 -170 yaw 0 heading 0 hair 0 blink 0 hp 5 packetbytes 49128 drop 0
+LID angle 0 phase 108 frame 2409 root 0 0 -170 yaw 0 heading 0 hair -3 blink 0 hp 5 packetbytes 49128 drop 0
+LID angle 0 phase 109 frame 2410 root 0 0 -170 yaw 0 heading 0 hair -6 blink 1 hp 5 packetbytes 49128 drop 0
+LID angle 0 phase 110 frame 2411 root 0 0 -170 yaw 0 heading 0 hair -9 blink 1 hp 5 packetbytes 49128 drop 0
+LID angle 0 phase 111 frame 2412 root 0 0 -170 yaw 0 heading 0 hair -11 blink 1 hp 5 packetbytes 49128 drop 0
+LID angle 0 phase 112 frame 2413 root 0 0 -170 yaw 0 heading 0 hair -12 blink 1 hp 5 packetbytes 49128 drop 0
+LID angle 0 phase 113 frame 2414 root 0 0 -170 yaw 0 heading 0 hair -13 blink 1 hp 5 packetbytes 49128 drop 0
+LID angle 0 phase 114 frame 2415 root 0 0 -170 yaw 0 heading 0 hair -13 blink 1 hp 5 packetbytes 49128 drop 0
+LID angle 0 phase 115 frame 2416 root 0 0 -170 yaw 0 heading 0 hair -13 blink 0 hp 5 packetbytes 49128 drop 0
+LID angle 0 phase 116 frame 2417 root 0 0 -170 yaw 0 heading 0 hair -12 blink 0 hp 5 packetbytes 49128 drop 0
+LID angle 0 phase 117 frame 2418 root 0 0 -170 yaw 0 heading 0 hair -10 blink 0 hp 5 packetbytes 49128 drop 0
+LID angle 0 phase 118 frame 2419 root 0 0 -170 yaw 0 heading 0 hair -7 blink 0 hp 5 packetbytes 49128 drop 0
+LID angle 0 phase 119 frame 2420 root 0 0 -170 yaw 0 heading 0 hair -5 blink 0 hp 5 packetbytes 49128 drop 0
+LID angle 1 phase 106 frame 2637 root 0 0 -170 yaw 512 heading 0 hair 8 blink 0 hp 5 packetbytes 47768 drop 0
+LID angle 1 phase 107 frame 2638 root 0 0 -170 yaw 512 heading 0 hair 10 blink 0 hp 5 packetbytes 47828 drop 0
+LID angle 1 phase 108 frame 2639 root 0 0 -170 yaw 512 heading 0 hair 11 blink 0 hp 5 packetbytes 47828 drop 0
+LID angle 1 phase 109 frame 2640 root 0 0 -170 yaw 512 heading 0 hair 12 blink 1 hp 5 packetbytes 47828 drop 0
+LID angle 1 phase 110 frame 2641 root 0 0 -170 yaw 512 heading 0 hair 12 blink 1 hp 5 packetbytes 47828 drop 0
+LID angle 1 phase 111 frame 2642 root 0 0 -170 yaw 512 heading 0 hair 12 blink 1 hp 5 packetbytes 47828 drop 0
+LID angle 1 phase 112 frame 2643 root 0 0 -170 yaw 512 heading 0 hair 11 blink 1 hp 5 packetbytes 47828 drop 0
+LID angle 1 phase 113 frame 2644 root 0 0 -170 yaw 512 heading 0 hair 9 blink 1 hp 5 packetbytes 47828 drop 0
+LID angle 1 phase 114 frame 2645 root 0 0 -170 yaw 512 heading 0 hair 7 blink 1 hp 5 packetbytes 47828 drop 0
+LID angle 1 phase 115 frame 2646 root 0 0 -170 yaw 512 heading 0 hair 4 blink 0 hp 5 packetbytes 47828 drop 0
+LID angle 1 phase 116 frame 2647 root 0 0 -170 yaw 512 heading 0 hair 1 blink 0 hp 5 packetbytes 47828 drop 0
+LID angle 1 phase 117 frame 2648 root 0 0 -170 yaw 512 heading 0 hair -2 blink 0 hp 5 packetbytes 47768 drop 0
+LID angle 1 phase 118 frame 2649 root 0 0 -170 yaw 512 heading 0 hair -5 blink 0 hp 5 packetbytes 47768 drop 0
+LID angle 1 phase 119 frame 2650 root 0 0 -170 yaw 512 heading 0 hair -8 blink 0 hp 5 packetbytes 47768 drop 0
+LID angle 2 phase 106 frame 2867 root 0 0 -170 yaw 1024 heading 0 hair -13 blink 0 hp 5 packetbytes 37600 drop 0
+LID angle 2 phase 107 frame 2868 root 0 0 -170 yaw 1024 heading 0 hair -13 blink 0 hp 5 packetbytes 37600 drop 0
+LID angle 2 phase 108 frame 2869 root 0 0 -170 yaw 1024 heading 0 hair -12 blink 0 hp 5 packetbytes 37600 drop 0
+LID angle 2 phase 109 frame 2870 root 0 0 -170 yaw 1024 heading 0 hair -10 blink 1 hp 5 packetbytes 37600 drop 0
+LID angle 2 phase 110 frame 2871 root 0 0 -170 yaw 1024 heading 0 hair -8 blink 1 hp 5 packetbytes 37600 drop 0
+LID angle 2 phase 111 frame 2872 root 0 0 -170 yaw 1024 heading 0 hair -5 blink 1 hp 5 packetbytes 37600 drop 0
+LID angle 2 phase 112 frame 2873 root 0 0 -170 yaw 1024 heading 0 hair -2 blink 1 hp 5 packetbytes 37600 drop 0
+LID angle 2 phase 113 frame 2874 root 0 0 -170 yaw 1024 heading 0 hair 1 blink 1 hp 5 packetbytes 37600 drop 0
+LID angle 2 phase 114 frame 2875 root 0 0 -170 yaw 1024 heading 0 hair 4 blink 1 hp 5 packetbytes 37600 drop 0
+LID angle 2 phase 115 frame 2876 root 0 0 -170 yaw 1024 heading 0 hair 7 blink 0 hp 5 packetbytes 37600 drop 0
+LID angle 2 phase 116 frame 2877 root 0 0 -170 yaw 1024 heading 0 hair 9 blink 0 hp 5 packetbytes 37600 drop 0
+LID angle 2 phase 117 frame 2878 root 0 0 -170 yaw 1024 heading 0 hair 11 blink 0 hp 5 packetbytes 37600 drop 0
+LID angle 2 phase 118 frame 2879 root 0 0 -170 yaw 1024 heading 0 hair 12 blink 0 hp 5 packetbytes 37600 drop 0
+LID angle 2 phase 119 frame 2880 root 0 0 -170 yaw 1024 heading 0 hair 12 blink 0 hp 5 packetbytes 37600 drop 0
+LID angle 3 phase 106 frame 3097 root 0 0 -170 yaw 1536 heading 0 hair 7 blink 0 hp 5 packetbytes 32924 drop 0
+LID angle 3 phase 107 frame 3098 root 0 0 -170 yaw 1536 heading 0 hair 4 blink 0 hp 5 packetbytes 32924 drop 0
+LID angle 3 phase 108 frame 3099 root 0 0 -170 yaw 1536 heading 0 hair 1 blink 0 hp 5 packetbytes 32924 drop 0
+LID angle 3 phase 109 frame 3100 root 0 0 -170 yaw 1536 heading 0 hair -2 blink 1 hp 5 packetbytes 32924 drop 0
+LID angle 3 phase 110 frame 3101 root 0 0 -170 yaw 1536 heading 0 hair -5 blink 1 hp 5 packetbytes 32924 drop 0
+LID angle 3 phase 111 frame 3102 root 0 0 -170 yaw 1536 heading 0 hair -8 blink 1 hp 5 packetbytes 32924 drop 0
+LID angle 3 phase 112 frame 3103 root 0 0 -170 yaw 1536 heading 0 hair -10 blink 1 hp 5 packetbytes 32924 drop 0
+LID angle 3 phase 113 frame 3104 root 0 0 -170 yaw 1536 heading 0 hair -12 blink 1 hp 5 packetbytes 32924 drop 0
+LID angle 3 phase 114 frame 3105 root 0 0 -170 yaw 1536 heading 0 hair -13 blink 1 hp 5 packetbytes 32924 drop 0
+LID angle 3 phase 115 frame 3106 root 0 0 -170 yaw 1536 heading 0 hair -13 blink 0 hp 5 packetbytes 32924 drop 0
+LID angle 3 phase 116 frame 3107 root 0 0 -170 yaw 1536 heading 0 hair -13 blink 0 hp 5 packetbytes 32924 drop 0
+LID angle 3 phase 117 frame 3108 root 0 0 -170 yaw 1536 heading 0 hair -12 blink 0 hp 5 packetbytes 32924 drop 0
+LID angle 3 phase 118 frame 3109 root 0 0 -170 yaw 1536 heading 0 hair -11 blink 0 hp 5 packetbytes 32924 drop 0
+LID angle 3 phase 119 frame 3110 root 0 0 -170 yaw 1536 heading 0 hair -9 blink 0 hp 5 packetbytes 32924 drop 0
+LID angle 4 phase 106 frame 3327 root 0 0 -170 yaw 2048 heading 0 hair 4 blink 0 hp 5 packetbytes 30892 drop 0
+LID angle 4 phase 107 frame 3328 root 0 0 -170 yaw 2048 heading 0 hair 6 blink 0 hp 5 packetbytes 30892 drop 0
+LID angle 4 phase 108 frame 3329 root 0 0 -170 yaw 2048 heading 0 hair 9 blink 0 hp 5 packetbytes 30892 drop 0
+LID angle 4 phase 109 frame 3330 root 0 0 -170 yaw 2048 heading 0 hair 11 blink 1 hp 5 packetbytes 30892 drop 0
+LID angle 4 phase 110 frame 3331 root 0 0 -170 yaw 2048 heading 0 hair 12 blink 1 hp 5 packetbytes 30892 drop 0
+LID angle 4 phase 111 frame 3332 root 0 0 -170 yaw 2048 heading 0 hair 12 blink 1 hp 5 packetbytes 30892 drop 0
+LID angle 4 phase 112 frame 3333 root 0 0 -170 yaw 2048 heading 0 hair 12 blink 1 hp 5 packetbytes 30892 drop 0
+LID angle 4 phase 113 frame 3334 root 0 0 -170 yaw 2048 heading 0 hair 12 blink 1 hp 5 packetbytes 30892 drop 0
+LID angle 4 phase 114 frame 3335 root 0 0 -170 yaw 2048 heading 0 hair 10 blink 1 hp 5 packetbytes 30892 drop 0
+LID angle 4 phase 115 frame 3336 root 0 0 -170 yaw 2048 heading 0 hair 8 blink 0 hp 5 packetbytes 30892 drop 0
+LID angle 4 phase 116 frame 3337 root 0 0 -170 yaw 2048 heading 0 hair 5 blink 0 hp 5 packetbytes 30892 drop 0
+LID angle 4 phase 117 frame 3338 root 0 0 -170 yaw 2048 heading 0 hair 2 blink 0 hp 5 packetbytes 30892 drop 0
+LID angle 4 phase 118 frame 3339 root 0 0 -170 yaw 2048 heading 0 hair -1 blink 0 hp 5 packetbytes 30892 drop 0
+LID angle 4 phase 119 frame 3340 root 0 0 -170 yaw 2048 heading 0 hair -4 blink 0 hp 5 packetbytes 30892 drop 0
+LID angle 5 phase 106 frame 3557 root 0 0 -170 yaw 2560 heading 0 hair -13 blink 0 hp 5 packetbytes 28516 drop 0
+LID angle 5 phase 107 frame 3558 root 0 0 -170 yaw 2560 heading 0 hair -13 blink 0 hp 5 packetbytes 28516 drop 0
+LID angle 5 phase 108 frame 3559 root 0 0 -170 yaw 2560 heading 0 hair -13 blink 0 hp 5 packetbytes 28516 drop 0
+LID angle 5 phase 109 frame 3560 root 0 0 -170 yaw 2560 heading 0 hair -13 blink 1 hp 5 packetbytes 28516 drop 0
+LID angle 5 phase 110 frame 3561 root 0 0 -170 yaw 2560 heading 0 hair -11 blink 1 hp 5 packetbytes 28516 drop 0
+LID angle 5 phase 111 frame 3562 root 0 0 -170 yaw 2560 heading 0 hair -9 blink 1 hp 5 packetbytes 28516 drop 0
+LID angle 5 phase 112 frame 3563 root 0 0 -170 yaw 2560 heading 0 hair -7 blink 1 hp 5 packetbytes 28516 drop 0
+LID angle 5 phase 113 frame 3564 root 0 0 -170 yaw 2560 heading 0 hair -4 blink 1 hp 5 packetbytes 28516 drop 0
+LID angle 5 phase 114 frame 3565 root 0 0 -170 yaw 2560 heading 0 hair -1 blink 1 hp 5 packetbytes 28516 drop 0
+LID angle 5 phase 115 frame 3566 root 0 0 -170 yaw 2560 heading 0 hair 2 blink 0 hp 5 packetbytes 28516 drop 0
+LID angle 5 phase 116 frame 3567 root 0 0 -170 yaw 2560 heading 0 hair 5 blink 0 hp 5 packetbytes 28516 drop 0
+LID angle 5 phase 117 frame 3568 root 0 0 -170 yaw 2560 heading 0 hair 8 blink 0 hp 5 packetbytes 28516 drop 0
+LID angle 5 phase 118 frame 3569 root 0 0 -170 yaw 2560 heading 0 hair 10 blink 0 hp 5 packetbytes 28516 drop 0
+LID angle 5 phase 119 frame 3570 root 0 0 -170 yaw 2560 heading 0 hair 11 blink 0 hp 5 packetbytes 28516 drop 0
+LID angle 6 phase 106 frame 3787 root 0 0 -170 yaw 3072 heading 0 hair 10 blink 0 hp 5 packetbytes 31592 drop 0
+LID angle 6 phase 107 frame 3788 root 0 0 -170 yaw 3072 heading 0 hair 8 blink 0 hp 5 packetbytes 31592 drop 0
+LID angle 6 phase 108 frame 3789 root 0 0 -170 yaw 3072 heading 0 hair 6 blink 0 hp 5 packetbytes 31592 drop 0
+LID angle 6 phase 109 frame 3790 root 0 0 -170 yaw 3072 heading 0 hair 3 blink 1 hp 5 packetbytes 31592 drop 0
+LID angle 6 phase 110 frame 3791 root 0 0 -170 yaw 3072 heading 0 hair 0 blink 1 hp 5 packetbytes 31592 drop 0
+LID angle 6 phase 111 frame 3792 root 0 0 -170 yaw 3072 heading 0 hair -3 blink 1 hp 5 packetbytes 31592 drop 0
+LID angle 6 phase 112 frame 3793 root 0 0 -170 yaw 3072 heading 0 hair -6 blink 1 hp 5 packetbytes 31592 drop 0
+LID angle 6 phase 113 frame 3794 root 0 0 -170 yaw 3072 heading 0 hair -9 blink 1 hp 5 packetbytes 31592 drop 0
+LID angle 6 phase 114 frame 3795 root 0 0 -170 yaw 3072 heading 0 hair -11 blink 1 hp 5 packetbytes 31592 drop 0
+LID angle 6 phase 115 frame 3796 root 0 0 -170 yaw 3072 heading 0 hair -12 blink 0 hp 5 packetbytes 31592 drop 0
+LID angle 6 phase 116 frame 3797 root 0 0 -170 yaw 3072 heading 0 hair -13 blink 0 hp 5 packetbytes 31592 drop 0
+LID angle 6 phase 117 frame 3798 root 0 0 -170 yaw 3072 heading 0 hair -13 blink 0 hp 5 packetbytes 31592 drop 0
+LID angle 6 phase 118 frame 3799 root 0 0 -170 yaw 3072 heading 0 hair -13 blink 0 hp 5 packetbytes 31592 drop 0
+LID angle 6 phase 119 frame 3800 root 0 0 -170 yaw 3072 heading 0 hair -12 blink 0 hp 5 packetbytes 31592 drop 0
+LID angle 7 phase 106 frame 4017 root 0 0 -170 yaw 3584 heading 0 hair -1 blink 0 hp 5 packetbytes 41160 drop 0
+LID angle 7 phase 107 frame 4018 root 0 0 -170 yaw 3584 heading 0 hair 2 blink 0 hp 5 packetbytes 41160 drop 0
+LID angle 7 phase 108 frame 4019 root 0 0 -170 yaw 3584 heading 0 hair 5 blink 0 hp 5 packetbytes 41160 drop 0
+LID angle 7 phase 109 frame 4020 root 0 0 -170 yaw 3584 heading 0 hair 8 blink 1 hp 5 packetbytes 41160 drop 0
+LID angle 7 phase 110 frame 4021 root 0 0 -170 yaw 3584 heading 0 hair 10 blink 1 hp 5 packetbytes 41160 drop 0
+LID angle 7 phase 111 frame 4022 root 0 0 -170 yaw 3584 heading 0 hair 11 blink 1 hp 5 packetbytes 41160 drop 0
+LID angle 7 phase 112 frame 4023 root 0 0 -170 yaw 3584 heading 0 hair 12 blink 1 hp 5 packetbytes 41160 drop 0
+LID angle 7 phase 113 frame 4024 root 0 0 -170 yaw 3584 heading 0 hair 12 blink 1 hp 5 packetbytes 41160 drop 0
+LID angle 7 phase 114 frame 4025 root 0 0 -170 yaw 3584 heading 0 hair 12 blink 1 hp 5 packetbytes 41160 drop 0
+LID angle 7 phase 115 frame 4026 root 0 0 -170 yaw 3584 heading 0 hair 11 blink 0 hp 5 packetbytes 41160 drop 0
+LID angle 7 phase 116 frame 4027 root 0 0 -170 yaw 3584 heading 0 hair 9 blink 0 hp 5 packetbytes 41160 drop 0
+LID angle 7 phase 117 frame 4028 root 0 0 -170 yaw 3584 heading 0 hair 7 blink 0 hp 5 packetbytes 41160 drop 0
+LID angle 7 phase 118 frame 4029 root 0 0 -170 yaw 3584 heading 0 hair 4 blink 0 hp 5 packetbytes 41160 drop 0
+LID angle 7 phase 119 frame 4030 root 0 0 -170 yaw 3584 heading 0 hair 1 blink 0 hp 5 packetbytes 41160 drop 0
+PASS LID 112 real fixed-root poses with open, intermediate and closed phase capture
+LIDVRAM loads 1 bad-strip 0 bad-upper 0 bad-lower 0 hash b2d3211d bad-face 0 bad-blink 0 later 1
+Lightrec RAM usage: IR 206 KiB, CODE 1012 KiB, MIPS 199 KiB, TOTAL 4122 KiB, avg. IPI 5.082536

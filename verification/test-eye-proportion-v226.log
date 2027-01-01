@@ -1,0 +1,7 @@
+PASS closed and bat words exact; 602 open and 460 intermediate local RGB555 words modified; strip FNV-1a b2d3211d
+PASS full 250 actual native records equal
+PASS full 320 views / format; 81 changed; 10551 pixels all within actual eye marker union; EXE / CUE exact
+PASS phase 226 actual native records equal
+PASS phase 224 views / format; 143 changed; 32449 pixels all within actual eye marker union; EXE / CUE exact
+PASS exe: two actual 2048-word strip readbacks, both neighboring rectangles 6144 words exact, 4096 open and 4096 closed words exact per readback
+PASS cue: two actual 2048-word strip readbacks, both neighboring rectangles 6144 words exact, 4096 open and 4096 closed words exact per readback
