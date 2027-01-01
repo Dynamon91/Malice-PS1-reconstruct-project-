@@ -13,6 +13,7 @@
 static unsigned day_intro_start;
 static unsigned day_page,day_page_start,day_gems,day_hit,day_slashes,day_quakes,day_mushlands,day_falls,day_enemy;
 static int day_burst,day_enemy_timer,day_cap_pulse,day_launch;
+static int day_enemy_visual_dir;
 static unsigned day_invited,day_ride_start,day_ride_tick,day_rides,day_island_lands,day_boosts;
 static Pos day_ride_origin;
 static unsigned day_keys,day_keypickups,day_keymask,day_bone_lands,day_skull_seen;
@@ -163,7 +164,7 @@ static void day_reset(void){
  day_intro_tick=0;day_cliff_lands=day_cliff_mask=day_cliff_seen=0;for(int i=0;i<3;i++)day_cliff_flash[i]=day_bird_lower[i]=0;day_bird_lands=day_bird_seen=0;day_exit_seen=day_exit_entered=day_exit_land=0;
  day_camera_live=day_camera_blocked=0;player=(Pos){0,0,-170};grounded=1;vy=0;yaw=0;alice_heading=0;alice_motion=0;closeup=0;steps=0;jump_age=0;peak=0;
  day_gems=day_hit=day_slashes=day_quakes=day_mushlands=day_falls=day_enemy=0;
- day_slash_timer=day_quake_timer=day_enemy_timer=day_burst=0;day_invited=day_riding=day_ride_tick=day_rides=day_island_lands=day_boosts=0;day_cap_pulse=day_launch=day_flycam=0;day_keys=day_keypickups=day_keyflash=0;day_keymask=day_bone_lands=day_skull_seen=0;day_nest_state=day_nest_tick=day_nest_lands=day_nest_clears=day_hill_seen=0;day_page=1;day_dialog_load();
+ day_slash_timer=day_quake_timer=day_enemy_timer=day_burst=0;day_enemy_visual_dir=0;day_invited=day_riding=day_ride_tick=day_rides=day_island_lands=day_boosts=0;day_cap_pulse=day_launch=day_flycam=0;day_keys=day_keypickups=day_keyflash=0;day_keymask=day_bone_lands=day_skull_seen=0;day_nest_state=day_nest_tick=day_nest_lands=day_nest_clears=day_hill_seen=0;day_page=1;day_dialog_load();
 }
 #include "day_horizon_texture.h"
 static uint16_t day_water_fade_page[4],day_island_sidepage,day_column_page;
@@ -286,6 +287,9 @@ static void day_attack(int quake){
  // Range, recovery and response are provisional. No guessed original HP.
  if(quake?dx*dx+dz*dz<265*265:along>0&&along<200&&abs_i(across)<88){
   day_hit++;day_enemy=1;day_enemy_timer=28;
+  // A render-only departure direction toward the actor at impact.
+  int vx=-dx,vz=-dz;
+  day_enemy_visual_dir=abs_i(vx)*2<abs_i(vz)?(vz>=0?0:2048):abs_i(vz)*2<abs_i(vx)?(vx>=0?1024:3072):(vx>=0?(vz>=0?512:1536):(vz>=0?3584:2560));
  }
 }
 static void day_ride_move(void){
@@ -836,8 +840,66 @@ static uint32_t day_creature_colour(uint32_t a,uint32_t b,int mix){
  unsigned bl=(((a&255)*(128-mix)+(b&255)*mix)>>7);
  return (r<<16)|(g<<8)|bl;
 }
+/* C591.0--592.8 shows a pale contact flash and later a bright
+ * green central form with four dark paddles, also visible in the
+ * archived Borman still. Use only the existing hit timer; the origin,
+ * flight arc and effect identity are approximate, no new reward/collider. */
+static Pos day_response_point(Pos p,int dir,int spin,int r,int tilt,int thick){
+ int h=mul(r,icos(spin)),v=mul(r,isin(spin));
+ int f=mul(v,isin(tilt))+thick,yy=mul(v,icos(tilt));
+ return (Pos){p.x+mul(h,icos(dir))+mul(f,isin(dir)),p.y+yy,p.z-mul(h,isin(dir))+mul(f,icos(dir))};
+}
+static void day_response_gtri(Pos a,Pos b,Pos c,unsigned ca,unsigned cb,unsigned cc){
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ if(next+sizeof(POLY_G3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_G3*p=(POLY_G3*)next;setPolyG3(p);
+ setRGB0(p,ca>>16,(ca>>8)&255,ca&255);setRGB1(p,cb>>16,(cb>>8)&255,cb&255);setRGB2(p,cc>>16,(cc>>8)&255,cc&255);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);addPrim(db[active].ot+z,p);next+=sizeof(*p);g_trace.polys++;
+}
+static __attribute__((noinline)) void day_contact_flash(int x,int y,int z,int age){
+ // Low-poly pale flash; no texture/source pixels are sampled.
+ int dir=day_enemy_visual_dir,rad=24+age*8,tilt=120;
+ Pos p={x+mul(48,icos(dir)),y-35,z-mul(48,isin(dir))};
+ for(int i=0;i<8;i++){
+  Pos a=day_response_point(p,dir,i*512,rad,tilt,0),b=day_response_point(p,dir,((i+1)&7)*512,rad,tilt,0);
+  day_response_gtri(p,a,b,0xc8ffe1,0x279b45,0x279b45);
+ }
+}
+static __attribute__((noinline)) void day_green_response(int age){
+ int n=age-5,dir=day_enemy_visual_dir;
+ int arc=mul(388,isin(n*2048/22)),drift=n*n*650/(22*22);
+ Pos p={DAY_ENEMY_X+age*4+mul(48,icos(dir))+mul(drift,isin(dir)),-72-arc,DAY_ENEMY_Z-mul(48,isin(dir))+mul(drift,icos(dir))};
+ int radius=36+clamp(n-12,0,10)*2,spin=age*226+512,tilt=mul(430,isin(age*137));
+ Pos upper[8],rim[8],lower[8];
+ for(int i=0;i<8;i++){
+  int a=i*512+spin;
+  upper[i]=day_creature_p(p.x,p.y,p.z,a,radius*3/4,-radius*2/3);
+  rim[i]=day_creature_p(p.x,p.y,p.z,a,radius,0);
+  lower[i]=day_creature_p(p.x,p.y,p.z,a,radius*3/4,radius*2/3);
+ }
+ Pos top={p.x,p.y-radius,p.z},bottom={p.x,p.y+radius,p.z};
+ for(int i=0;i<8;i++){
+  int k=(i+1)&7;
+  tri(top,upper[i],upper[k],(i&1)?0x2dff13:0x17ff09);
+  quad(upper[i],upper[k],rim[i],rim[k],(i&1)?0x26ff0c:0x20fc08);
+  quad(rim[i],rim[k],lower[i],lower[k],(i&1)?0x21ff10:0x19ef0a);
+  tri(bottom,lower[k],lower[i],0x0dd509);
+ }
+ for(int i=0;i<4;i++){
+  int a=spin+i*1024,mid=radius*79/36,end=radius*105/36,tipbase=radius*94/36;
+  Pos root=day_response_point(p,dir,a,radius-4,tilt,0),
+      l=day_response_point(p,dir,a-198,mid,tilt,-4),r=day_response_point(p,dir,a+198,mid,tilt,-4),
+      tip=day_response_point(p,dir,a,end,tilt,3),
+      ridge=day_response_point(p,dir,a,radius*2,tilt,9),
+      gl=day_response_point(p,dir,a-100,tipbase,tilt,2),gr=day_response_point(p,dir,a+100,tipbase,tilt,2);
+  tri(root,l,ridge,0x030605);tri(root,ridge,r,0x0a1208);tri(l,tip,ridge,0x071109);tri(ridge,tip,r,0x030604);
+  tri(root,r,l,0x030503);tri(l,r,tip,0x08110a);tri(gl,tip,gr,0x1afc16);
+ }
+}
 static __attribute__((noinline)) void day_creature_near(void){
  if(day_enemy&&!day_enemy_timer)return;
+ int age=28-day_enemy_timer;
+ if(day_enemy&&age>=5){day_green_response(age);return;}
  int x=DAY_ENEMY_X,z=DAY_ENEMY_Z,y=-mul(8,isin(g_trace.frames*180));
  if(day_enemy){y-=mul(95,isin((28-day_enemy_timer)*2048/28));x+=(28-day_enemy_timer)*4;}
  int dx=player.x-x,dz=player.z-z;
@@ -887,6 +949,7 @@ static __attribute__((noinline)) void day_creature_near(void){
       e=day_creature_p(x,y,z,ang,spread+5,h2+4);
   quad(a,b,c,d,0x101821);tri(c,d,e,0x142127);
  }
+ if(day_enemy)day_contact_flash(x,y,z,age);
 }
 /* Preserve the legacy distant path and its pacing outside this
  * source-documented local encounter. */

@@ -768,3 +768,13 @@ In each format, 42 actual direct poses have 35 creature-only changes (11,214 pix
 An independent clean build yields byte-identical EXE/BIN/CUE (828 sectors). Highest allocated native address 0x801f02e8 leaves a 64,776-byte geometric gap to the configured stack, not runtime free memory. Tested under PCSX-ReARMed HLE, not physical PS1.
 
 See [evidence notes](day-creature-v183.md).
+
+## v0.184 — Day creature luminous response
+
+The C591.0–592.8 sequence shows a pale contact flash followed by a bright green central form with four dark paddles and green tips, also visible in the separately attributed 2013 Borman still. Dense source sampling shows the form rising out of the top of the image, then returning toward the foreground. An independent native visual response uses the existing 28-update accepted-hit timer: initial pale flash, a faceted luminous green body, four dark paddles, rotation and estimated rise/foreground drift. A render-only departure direction is set at the accepted hit and reset with the scene. The source does not establish exact effect identity, original trajectory, pickup state or original game mechanism; no new collider, pickup, AI, reward or trigger is added.
+
+Earlier visual trials were too low and dark. In the final native revision, selected Borman-source bright-green RGB percentile distances at three different native poses improve from 338/370/290 to 106/106/81 relative to the first trial (different viewpoints, not overall fidelity metrics). Actual native visible green regions are 500, 1,835 and 3,530 pixels in selected rising and falling poses. The original source has a much closer final camera and greater apparent area; it remains approximate.
+
+Per format, 75 matched actual control views show 56 response-only changes (109,539 pixels), confined to native omission support, with both omitted backgrounds exact and all guest records exact. All 240 controls and six bird records per format pass. Among 320 ordinary native screenshots, only the two attack views change (291 pixels), 318 are byte-identical, and EXE/CUE agree. Independent clean EXE/BIN/CUE identical (830 sectors). Highest allocated 0x801f12ac leaves geometric gap 60,740 bytes to the configured stack, not runtime free memory. Tested under PCSX-ReARMed HLE, not physical PS1.
+
+See [evidence notes](day-response-v184.md).

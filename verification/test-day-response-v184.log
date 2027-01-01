@@ -1,0 +1,9 @@
+PASS existing accepted-hit timer and reset retained; new render-only direction, flash and green form only; no new collider, pickup, AI or trigger
+PASS exe: 75 matched actual views, 56 response-only changes 109539 pixels; neutral actual backgrounds, all guest states and zero drops exact
+PASS exe: all 240 controls and six bird records exact
+PASS cue: 75 matched actual views, 56 response-only changes 109539 pixels; neutral actual backgrounds, all guest states and zero drops exact
+PASS cue: all 240 controls and six bird records exact
+PASS full suite: 320 frames, 2 attack-only changes 291 pixels; remaining byte-identical; EXE/CUE exact
+PASS local 13: green region 500px, bbox 145,33..170,58, source colour distance 106; different viewpoints
+PASS local 22: green region 1835px, bbox 153,31..202,81, source colour distance 106; different viewpoints
+PASS local 25: green region 3530px, bbox 157,135..225,203, source colour distance 81; different viewpoints
