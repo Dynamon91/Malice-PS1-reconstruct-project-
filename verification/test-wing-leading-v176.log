@@ -1,0 +1,19 @@
+PASS only local leading form, neck, crest position/proportion and golden ribbon geometry/material change; orb, light field, rider, controller and collision source exact
+PASS closed tapered neck connector: 26 vertices, 48 triangles, 72 paired undirected edges; crest topology/phase retained
+PASS exe wingcrest: 80 matched actual views, 80 leading-form/ribbon changes (83203 pixels), both omission backgrounds identical and guest states exact
+PASS exe wingmodel: 67 matched actual views, 67 leading-form/ribbon changes (54793 pixels), both omission backgrounds identical and guest states exact
+PASS exe winglate: 68 matched actual views, 66 leading-form/ribbon changes (44475 pixels), both omission backgrounds identical and guest states exact
+PASS exe: all seven sampled red airborne rider omission backgrounds exact, idle 200/600, late 329 updates 913→931 VBlanks, zero dropped packets
+PASS exe: 1686 actual lateral route updates exact, collision correction retained
+PASS exe: actual upper ribbon warm support median screen span 3→35 pixels, 522→5805 visible warm pixels across 80 views; source selected span 115/3≈38 pixels
+PASS cue wingcrest: 80 matched actual views, 80 leading-form/ribbon changes (83203 pixels), both omission backgrounds identical and guest states exact
+PASS cue wingmodel: 67 matched actual views, 67 leading-form/ribbon changes (54793 pixels), both omission backgrounds identical and guest states exact
+PASS cue winglate: 68 matched actual views, 66 leading-form/ribbon changes (44475 pixels), both omission backgrounds identical and guest states exact
+PASS cue: all seven sampled red airborne rider omission backgrounds exact, idle 200/600, late 329 updates 913→931 VBlanks, zero dropped packets
+PASS cue: 1686 actual lateral route updates exact, collision correction retained
+PASS cue: actual upper ribbon warm support median screen span 3→35 pixels, 522→5805 visible warm pixels across 80 views; source selected span 115/3≈38 pixels
+PASS tutorial: crest/head vertical separation 38→66 native pixels vs source 68–70; relative horizontal offset -7→+4 vs source +5.5–6; warm bbox 22×24→18×21 vs source ~16–17×15–17
+PASS held-out C204 side view: native crest/orb separation 12→30 pixels vs selected source ~37.7; different cameras, orb remains fixed
+PASS exe: all 240 controls and six bird records exact
+PASS cue: all 240 controls and six bird records exact
+PASS full suite: 320 frames, 22 wing-only changes 15636 pixels; remaining byte-identical; EXE/CUE exact

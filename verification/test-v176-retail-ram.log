@@ -1,0 +1,6 @@
+malice-ps1-v176-leading-proportions/build
+PASS retail alloc/load: ELF highest allocated 801e63e4; PT_LOAD end 801e63e4; EXE padded end 80198000; exact EXE embedded in BIN
+PASS boot metadata: entry 8007c210; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 105484 bytes (not runtime free memory)
+malice-ps1-v176-leading-proportions-clean/build
+PASS retail alloc/load: ELF highest allocated 801e63e4; PT_LOAD end 801e63e4; EXE padded end 80198000; exact EXE embedded in BIN
+PASS boot metadata: entry 8007c210; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 105484 bytes (not runtime free memory)
