@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.166`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.167`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.166 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.166/malice-calibration.exe) |
-| v0.166 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.166/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.166/malice-calibration.cue) |
+| v0.167 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.167/malice-calibration.exe) |
+| v0.167 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.167/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.167/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.166/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.167/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.166 camera proof](verification/test-moon-camera-wall-v166.log) verifies 1,024 fixed-update orbit records, 550→0 wall sight-line intersections, 73 matched route poses and zero dropped packets. [Clean build comparison](verification/verify-v166-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata. Prior verified versions and evidence remain available.
+**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.167 lossless atlas proof](verification/test-cat-ground-indexed-v167.log) confirms exact 98,304 RGB555 words on actual GPU readback, 320 byte-identical controller-suite views, and 95.6 KiB additional static geometric headroom. [Clean build comparison](verification/verify-v167-build.log) confirms byte-identical EXE/BIN/CUE across different source timestamps and timezones. Prior verified versions and evidence remain available.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -38,16 +38,16 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 | Recorded selector | Location | Reconstruction status |
 |---|---|---|
 | 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation; refined rider appendages and head and local illumination, bark and forest floor materials, sculpted trunks and roots, round luminous orb and separate leading form; refined six tutorial pages and late tunnel geometry/material/flame opening/illumination, golden ground motif red heart and warning signs, outdoor flame arches and stumps; lossless atlas memory optimization and late exterior green lighting, golden bark material and side branch, broader airborne appendage animation and red rider lighting and bent green-crowned stalk and gold crystals |
-| 6 / 1 / 2 | Feline woods, witch, nest, lily pond | Partial playable native recreation; refined feline head and elongated green eyes, body, elongated curved brush silhouette and pond; corrected unsupported floor movement and stationary blocked gait; witch silhouette and hands refined; corrected witch-house side collision |
+| 6 / 1 / 2 | Feline woods, witch, nest, lily pond | Partial playable native recreation; refined feline head and elongated green eyes, body, elongated curved brush silhouette and pond; corrected unsupported floor movement and stationary blocked gait; witch silhouette and hands refined; corrected witch-house side collision; both ground atlases now losslessly indexed |
 | 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight and muted emerald terrain and late folded leaf clumps; flared opponent mallet with integrated cross, tapered opponent shell with elongated sockets and blue-rim cap; revised human Alice, elongated green eyes, pale angular hands and cuffs, compact ponytails and separated forehead locks, olive Bat shaft and silver relief, boots, riddle speaker skull, robe, collar and upright form, hut and flanking scenic cliffs |
 | 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation; sculpted orange-green plant and early ochre floor/shadows and layered rocks, bark, late floor lighting and flank refined; solid flared trunk bases and corrected blocked gait/footprints; lossless texture memory optimization |
 | 6 / 1 / 9 | Fiery interior | Partial playable native recreation; corridor materials, boundary, rings, wedge, scenic forms and lighting refined |
 | 6 / 1 / 13 | Dark forest, pillars and escort | Partial playable native recreation; winged forms, pillars, threshold, root, late renderer, slate/masonry, clearing material, luminous form, magenta flowers and blue stalk, violet plant, organic arch and final trunks refined |
-| 6 / 1 / 15 | Eclipse and stone corridors | Partial playable native recreation; celestial relief/corona, cloud forms, broad masonry, carved relief and local illumination; lossless texture memory optimized |
+| 6 / 1 / 15 | Eclipse and stone corridors | Partial playable native recreation; celestial relief/corona, cloud forms, broad masonry, carved relief and local illumination; corrected obstructed corridor camera; lossless texture memory optimized |
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.166, stone corridor camera):** Constrain obstructed camera sight-lines against reconstructed wall planes while preserving the original requested orbit, collision and controls. Raised and wider obstructed framing helps keep Alice readable. [Evidence notes](docs/moon-camera-wall-v166.md).
+**Latest milestone (v0.167, lossless ground atlas and deterministic disc):** Store the two feline ground texture atlases more compactly, preserving every native RGB555 word and all tested gameplay views. The static headroom supports later art refinement; the disc is now exactly reproducible. [Evidence notes](docs/cat-ground-indexed-v167.md).
 
 **Next:** verify blocked movement in other areas and collision behavior, and continue evidence-guided character, scene and interface refinement. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 
@@ -76,7 +76,7 @@ The current native binary is built using [PSn00bSDK v0.24](https://github.com/La
 bash tools/bootstrap.sh
 make
 make disc
-python3 tests/check_dialog_rle.py
+python3 tests/check_dialog_rle.py --gold tests/dialog-rgb555-v069.json
 ```
 
 Set `SDK=/path/to/PSn00bSDK-0.24-Linux` when you already have the SDK. Checked-in generated RGB555 assets allow compilation without source footage. Some research/generation scripts require private reference captures.

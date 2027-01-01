@@ -1,0 +1,15 @@
+PASS cat_ground_tex 65536 exact RGB555 words f8b375b4090c0f19f71bc4f531759d94c7a4637ccbcc849bfd69f26cf9592057
+PASS cat_ground2_tex 32768 exact RGB555 words 9c450adfec39c65e28d25f6bb320eeeaa8c031921f9c54a5d06d632633811974
+PASS independent lossless source regeneration, 98304 words exact; 98060 raw asset bytes saved without new staging buffer
+PASS exe: two real cat atlas reloads per guest, 98304 GPU words each, zero per-word mismatches and same FNV32 d812dcc5
+PASS cue: two real cat atlas reloads per guest, 98304 GPU words each, zero per-word mismatches and same FNV32 d812dcc5
+PASS exe: 14 menu/restore images exact; cat transition adds three VBlanks only (3→6), all 240 controls and six bird records exact
+PASS cue: 14 menu/restore images exact; cat transition adds three VBlanks only (3→6), all 240 controls and six bird records exact
+PASS all 320 full controller-suite images byte-identical across baseline and both native formats
+PASS complete clean exe exact SHA256 e140a774d77f26408d482a01416157368939836d2aa6cec3ef41683a789113d9
+PASS complete clean bin exact SHA256 feaaf35e7bfda106c925cdb553cba9be3dee3a550c68e5e02a8b8db0570d4494
+PASS complete clean cue exact SHA256 41d25df1790fc48d365ec07c86b6c97975d250f472fcfb2e1341e6f1a29e3fde
+PASS normalized only staged input copies; independent source timestamps preserved
+PASS verified retail static geometric gap 36540→134396 bytes (+97856); not a runtime free-memory measurement
+PASS exe: 98 feline/pond captures and states, 146 lunar camera/benchmark captures, 2048 camera/packet records and four actual benchmark lines exact
+PASS cue: 98 feline/pond captures and states, 146 lunar camera/benchmark captures, 2048 camera/packet records and four actual benchmark lines exact

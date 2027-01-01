@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <iso_project image_name="build/malice-calibration.bin" cue_sheet="build/malice-calibration.cue">
  <track type="data">
-  <identifiers system="PLAYSTATION" volume="MALICE_CALIBRATION" volume_set="MALICE_CALIBRATION" publisher="INDEPENDENT_HOMEBREW" data_preparer="PSN00BSDK" application="PLAYSTATION"/>
+  <identifiers system="PLAYSTATION" volume="MALICE_CALIBRATION" volume_set="MALICE_CALIBRATION" publisher="INDEPENDENT_HOMEBREW" data_preparer="PSN00BSDK" application="PLAYSTATION" creation_date="2026123014220600+0"/>
   <directory_tree>
-   <file name="SYSTEM.CNF" type="data" source="src/SYSTEM.CNF"/>
-   <file name="MALICE.EXE" type="data" source="build/malice-calibration.exe"/>
+   <file name="SYSTEM.CNF" type="data" source="build/disc-inputs/SYSTEM.CNF"/>
+   <file name="MALICE.EXE" type="data" source="build/disc-inputs/malice-calibration.exe"/>
   </directory_tree>
  </track>
 </iso_project>

@@ -1,3 +1,4 @@
+PYTHON ?= python3
 SDK ?= .toolchain/sdk/PSn00bSDK-0.24-Linux
 CC = $(SDK)/bin/mipsel-none-elf-gcc
 LIB = $(SDK)/lib/libpsn00b
@@ -16,5 +17,5 @@ clean:
 disc: build/malice-calibration.bin build/malice-calibration.cue
 # mkpsxiso writes a BIN/CUE pair; either missing output must rebuild both.
 # Grouped targets require GNU Make 4.3 or later.
-build/malice-calibration.bin build/malice-calibration.cue &: build/malice-calibration.exe src/SYSTEM.CNF disc.xml
-	$(SDK)/bin/mkpsxiso -y disc.xml
+build/malice-calibration.bin build/malice-calibration.cue &: build/malice-calibration.exe src/SYSTEM.CNF disc.xml tools/build_disc_reproducible.py
+	$(PYTHON) tools/build_disc_reproducible.py "$(SDK)/bin/mkpsxiso"
