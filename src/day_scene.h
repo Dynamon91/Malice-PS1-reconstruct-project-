@@ -281,11 +281,13 @@ static __attribute__((noinline)) void day_waterfall_load(void){
  RECT r={640,224,64,32};DrawSync(0);LoadImage(&r,(const uint32_t*)day_waterfall_tex);DrawSync(0);RECT f={704,224,64,32};LoadImage(&f,(const uint32_t*)day_waterfall_foam_tex);DrawSync(0);day_waterfall_ready=1;
 }
 #include "day_cliff_ground_texture.h"
+#include "day_creature_cap_texture.h"
 static uint16_t day_cliff_soil_page;
 static void day_cliff_soil_load(void){
  RECT a={768,224,64,32},b={832,224,64,32};
  LoadImage(&a,(const uint32_t*)day_cliff_warm_ground_tex);DrawSync(0);
  LoadImage(&b,(const uint32_t*)day_cliff_cool_ground_tex);DrawSync(0);
+ RECT c={640,136,32,32};LoadImage(&c,(const uint32_t*)day_creature_cap_tex);DrawSync(0);
  day_cliff_soil_page=getTPage(2,0,768,0);
 }
 static void day_load(void){
@@ -1010,6 +1012,17 @@ static __attribute__((noinline)) void day_green_response(int age){
   tri(root,r,l,0x030503);tri(l,r,tip,0x08110a);tri(gl,tip,gr,0x1afc16);
  }
 }
+/* Local cap artwork, using the unused daylight VRAM region below the
+ * horizon CLUT and above the dialogue atlas. Topology and state are separate. */
+static __attribute__((noinline)) void day_creature_cap_face(Pos a,Pos b,Pos c,int x,int z){
+ int u0=clamp(16+(a.x-x)*15/56,0,31),v0=136+clamp(16+(a.z-z)*15/56,0,31);
+ int u1=clamp(16+(b.x-x)*15/56,0,31),v1=136+clamp(16+(b.z-z)*15/56,0,31);
+ int u2=clamp(16+(c.x-x)*15/56,0,31),v2=136+clamp(16+(c.z-z)*15/56,0,31);
+ unsigned save=tpage,shade=texture_shade,tint=texture_tint;
+ tpage=getTPage(2,0,640,0);texture_shade=128;texture_tint=0;
+ ttri(a,b,c,u0,v0,u1,v1,u2,v2);
+ tpage=save;texture_shade=shade;texture_tint=tint;
+}
 static __attribute__((noinline)) void day_creature_near(void){
  if(day_enemy&&!day_enemy_timer)return;
  int age=28-day_enemy_timer;
@@ -1025,17 +1038,18 @@ static __attribute__((noinline)) void day_creature_near(void){
   int ang=i*512;
   bodytop[i]=day_creature_p(x,y,z,ang,25,capy);
   bodybase[i]=day_creature_p(x,y,z,ang,39+alert/32,-4);
-  capcrown[i]=day_creature_p(x,y,z,ang,30,capy-21+alert*5/128);
+  capcrown[i]=day_creature_p(x,y,z,ang,30,capy-13+alert*3/128);
   caprim[i]=day_creature_p(x,y,z,ang,56,capy-6);
   capunder[i]=day_creature_p(x,y,z,ang,43,capy+4);
  }
- Pos top={x,y+capy-25+alert*6/128,z},under={x,y+capy+8,z};
+ Pos top={x,y+capy-15+alert*3/128,z},under={x,y+capy+8,z};
  unsigned pale=day_creature_colour(0xa6c0bf,0x235f9b,alert),shade=day_creature_colour(0x536d78,0x163758,alert);
  for(int i=0;i<8;i++){
   int k=(i+1)&7;
   quad(bodytop[i],bodytop[k],bodybase[i],bodybase[k],(i&1)?shade:pale);
-  tri(top,capcrown[i],capcrown[k],i==2?0xa449b7:(i&1)?0x501473:0x77268f);
-  quad(capcrown[i],capcrown[k],caprim[i],caprim[k],(i&1)?0x54146f:0x7d279c);
+  day_creature_cap_face(top,capcrown[i],capcrown[k],x,z);
+  day_creature_cap_face(capcrown[i],capcrown[k],caprim[i],x,z);
+  day_creature_cap_face(capcrown[k],caprim[k],caprim[i],x,z);
   quad(caprim[i],caprim[k],capunder[i],capunder[k],(i&1)?0x361353:0x4c1b67);
   tri(under,capunder[k],capunder[i],0x43195d);
  }

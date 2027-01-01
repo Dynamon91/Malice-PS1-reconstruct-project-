@@ -1,0 +1,10 @@
+C590.5 creature-orbit-awake-032.ppm: local percentile L1 263 -> 133, blue accent share 0.000 -> 0.167, source 0.183
+C590.5 creature-orbit-awake-080.ppm: local percentile L1 263 -> 143, blue accent share 0.000 -> 0.146, source 0.183
+C590.5 creature-orbit-idle-080.ppm: local percentile L1 222 -> 143, blue accent share 0.000 -> 0.132, source 0.183
+C591 creature-orbit-awake-032.ppm: local percentile L1 376 -> 118, blue accent share 0.000 -> 0.167, source 0.217
+C591 creature-orbit-awake-080.ppm: local percentile L1 376 -> 138, blue accent share 0.000 -> 0.146, source 0.217
+C591 creature-orbit-idle-080.ppm: local percentile L1 303 -> 138, blue accent share 0.000 -> 0.132, source 0.217
+C732 creature-orbit-awake-032.ppm: local percentile L1 359 -> 143, blue accent share 0.000 -> 0.167, source 0.234
+C732 creature-orbit-awake-080.ppm: local percentile L1 359 -> 173, blue accent share 0.000 -> 0.146, source 0.234
+C732 creature-orbit-idle-080.ppm: local percentile L1 286 -> 173, blue accent share 0.000 -> 0.132, source 0.234
+PASS nine local color comparisons improve, including held-out C732; not a global fidelity score or species identification

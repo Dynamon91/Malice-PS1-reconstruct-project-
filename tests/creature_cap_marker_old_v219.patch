@@ -1,0 +1,13 @@
+--- a/src/day_scene.h
++++ b/src/day_scene.h
+@@ -1034,8 +1034,8 @@
+  for(int i=0;i<8;i++){
+   int k=(i+1)&7;
+   quad(bodytop[i],bodytop[k],bodybase[i],bodybase[k],(i&1)?shade:pale);
+-  tri(top,capcrown[i],capcrown[k],i==2?0xa449b7:(i&1)?0x501473:0x77268f);
+-  quad(capcrown[i],capcrown[k],caprim[i],caprim[k],(i&1)?0x54146f:0x7d279c);
++  tri(top,capcrown[i],capcrown[k],0xff00ff);
++  quad(capcrown[i],capcrown[k],caprim[i],caprim[k],0xff00ff);
+   quad(caprim[i],caprim[k],capunder[i],capunder[k],(i&1)?0x361353:0x4c1b67);
+   tri(under,capunder[k],capunder[i],0x43195d);
+  }

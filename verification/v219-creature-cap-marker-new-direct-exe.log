@@ -1,0 +1,73 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v219-cap-marker-new/build/malice-calibration.exe[+cue] (1636352 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:73
+End 00:12:73 (sector 973)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+CREATURE idle 0 frame 662 root 0 0 -170 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 50492 drop 0
+CREATURE approach 4 frame 666 root 0 0 -137 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 50876 drop 0
+CREATURE approach 8 frame 670 root 0 0 -93 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 57472 drop 0
+CREATURE approach 12 frame 674 root 0 0 -49 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 57444 drop 0
+CREATURE approach 16 frame 678 root 0 0 -5 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 56640 drop 0
+CREATURE approach 20 frame 682 root 0 0 39 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 56624 drop 0
+CREATURE approach 24 frame 686 root 0 0 83 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 56832 drop 0
+CREATURE approach 28 frame 690 root 0 0 127 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 56116 drop 0
+CREATURE approach 32 frame 694 root 0 0 171 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 55944 drop 0
+CREATURE approach 36 frame 698 root 0 0 215 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 55576 drop 0
+CREATURE approach 38 frame 700 root 0 0 237 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 54644 drop 0
+CREATURE approach 0 frame 702 root 0 0 248 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 54324 drop 0
+CREATURE miss 0 frame 709 root 0 0 237 heading 2048 page 0 hit 0 slash 1 quake 0 enemy 0 hp 5 packetbytes 54312 drop 0
+CREATURE hit 1 frame 713 root 0 0 248 heading 0 page 0 hit 1 slash 2 quake 0 enemy 1 hp 5 packetbytes 54488 drop 0
+CREATURE hit 2 frame 714 root 0 0 248 heading 0 page 0 hit 1 slash 2 quake 0 enemy 1 hp 5 packetbytes 54548 drop 0
+CREATURE hit 4 frame 716 root 0 0 248 heading 0 page 0 hit 1 slash 2 quake 0 enemy 1 hp 5 packetbytes 54468 drop 0
+CREATURE hit 6 frame 718 root 0 0 248 heading 0 page 0 hit 1 slash 2 quake 0 enemy 1 hp 5 packetbytes 54224 drop 0
+CREATURE hit 8 frame 720 root 0 0 248 heading 0 page 0 hit 1 slash 2 quake 0 enemy 1 hp 5 packetbytes 54144 drop 0
+CREATURE hit 10 frame 722 root 0 0 248 heading 0 page 0 hit 1 slash 2 quake 0 enemy 1 hp 5 packetbytes 54144 drop 0
+CREATURE hit 12 frame 724 root 0 0 248 heading 0 page 0 hit 1 slash 2 quake 0 enemy 1 hp 5 packetbytes 54224 drop 0
+CREATURE hit 14 frame 726 root 0 0 248 heading 0 page 0 hit 1 slash 2 quake 0 enemy 1 hp 5 packetbytes 54084 drop 0
+CREATURE hit 16 frame 728 root 0 0 248 heading 0 page 0 hit 1 slash 2 quake 0 enemy 1 hp 5 packetbytes 53944 drop 0
+CREATURE hit 18 frame 730 root 0 0 248 heading 0 page 0 hit 1 slash 2 quake 0 enemy 1 hp 5 packetbytes 54044 drop 0
+CREATURE hit 20 frame 732 root 0 0 248 heading 0 page 0 hit 1 slash 2 quake 0 enemy 1 hp 5 packetbytes 54164 drop 0
+CREATURE hit 22 frame 734 root 0 0 248 heading 0 page 0 hit 1 slash 2 quake 0 enemy 1 hp 5 packetbytes 54204 drop 0
+CREATURE hit 24 frame 736 root 0 0 248 heading 0 page 0 hit 1 slash 2 quake 0 enemy 1 hp 5 packetbytes 54204 drop 0
+CREATURE hit 26 frame 738 root 0 0 248 heading 0 page 0 hit 1 slash 2 quake 0 enemy 1 hp 5 packetbytes 52684 drop 0
+CREATURE hit 28 frame 740 root 0 0 248 heading 0 page 0 hit 1 slash 2 quake 0 enemy 1 hp 5 packetbytes 52684 drop 0
+CREATURE hit 30 frame 742 root 0 0 248 heading 0 page 0 hit 1 slash 2 quake 0 enemy 1 hp 5 packetbytes 52684 drop 0
+CREATURE hit 31 frame 743 root 0 0 248 heading 0 page 0 hit 1 slash 2 quake 0 enemy 1 hp 5 packetbytes 52684 drop 0
+CREATURE quake 1 frame 938 root 0 0 237 heading 2048 page 0 hit 1 slash 0 quake 1 enemy 1 hp 5 packetbytes 54916 drop 0
+CREATURE quake 3 frame 940 root 0 0 237 heading 2048 page 0 hit 1 slash 0 quake 1 enemy 1 hp 5 packetbytes 54876 drop 0
+CREATURE quake 6 frame 943 root 0 0 237 heading 2048 page 0 hit 1 slash 0 quake 1 enemy 1 hp 5 packetbytes 54532 drop 0
+CREATURE quake 9 frame 946 root 0 0 237 heading 2048 page 0 hit 1 slash 0 quake 1 enemy 1 hp 5 packetbytes 54532 drop 0
+CREATURE quake 12 frame 949 root 0 0 237 heading 2048 page 0 hit 1 slash 0 quake 1 enemy 1 hp 5 packetbytes 54532 drop 0
+CREATURE quake 15 frame 952 root 0 0 237 heading 2048 page 0 hit 1 slash 0 quake 1 enemy 1 hp 5 packetbytes 54412 drop 0
+CREATURE quake 18 frame 955 root 0 0 237 heading 2048 page 0 hit 1 slash 0 quake 1 enemy 1 hp 5 packetbytes 54372 drop 0
+CREATURE quake 21 frame 958 root 0 0 237 heading 2048 page 0 hit 1 slash 0 quake 1 enemy 1 hp 5 packetbytes 54512 drop 0
+CREATURE quake 24 frame 961 root 0 0 237 heading 2048 page 0 hit 1 slash 0 quake 1 enemy 1 hp 5 packetbytes 54172 drop 0
+CREATURE quake 27 frame 964 root 0 0 237 heading 2048 page 0 hit 1 slash 0 quake 1 enemy 1 hp 5 packetbytes 52652 drop 0
+CREATURE quake 30 frame 967 root 0 0 237 heading 2048 page 0 hit 1 slash 0 quake 1 enemy 1 hp 5 packetbytes 52652 drop 0
+CREATURE quake 31 frame 968 root 0 0 237 heading 2048 page 0 hit 1 slash 0 quake 1 enemy 1 hp 5 packetbytes 52652 drop 0
+PASS CREATURE original reconstructed attack range, miss, hit, quake and reset unchanged
+Lightrec RAM usage: IR 220 KiB, CODE 1030 KiB, MIPS 202 KiB, TOTAL 4158 KiB, avg. IPI 5.079019

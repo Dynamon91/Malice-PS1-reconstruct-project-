@@ -1,0 +1,6 @@
+malice-ps1-v219-creature-cap/build
+PASS retail alloc/load: ELF highest allocated 801edae0; PT_LOAD end 801edae0; EXE padded end 8019f000; exact EXE embedded in BIN
+PASS boot metadata: entry 800874d4; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 75024 bytes (not runtime free memory)
+malice-ps1-v219-cap-clean/build
+PASS retail alloc/load: ELF highest allocated 801edae0; PT_LOAD end 801edae0; EXE padded end 8019f000; exact EXE embedded in BIN
+PASS boot metadata: entry 800874d4; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 75024 bytes (not runtime free memory)

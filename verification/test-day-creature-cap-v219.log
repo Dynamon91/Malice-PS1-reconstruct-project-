@@ -1,0 +1,23 @@
+PASS exact source diff: independent cap material and modest crown height only; all attack, collision, body and green response code unchanged
+exe full PASS exact state records (local render packet size normalized); 320 views; 9 changed; 1176 pixels only within union of actual old/new cap markers
+exe direct PASS exact state records (local render packet size normalized); 42 views; 16 changed; 606 pixels only within union of actual old/new cap markers
+exe orbit PASS exact state records (local render packet size normalized); 19 views; 18 changed; 6953 pixels only within union of actual old/new cap markers
+cue full PASS exact state records (local render packet size normalized); 320 views; 9 changed; 1176 pixels only within union of actual old/new cap markers
+cue direct PASS exact state records (local render packet size normalized); 42 views; 16 changed; 606 pixels only within union of actual old/new cap markers
+cue orbit PASS exact state records (local render packet size normalized); 19 views; 18 changed; 6953 pixels only within union of actual old/new cap markers
+full EXE/CUE exact 320
+direct EXE/CUE exact 42
+orbit EXE/CUE exact 19
+CLIFFLOAD 0 state 11 VBlanks next 2 frame 61 root 0 0 -170
+CLIFFLOAD 1 state 11 VBlanks next 2 frame 72 root 0 0 -170
+CLIFFLOAD 2 state 11 VBlanks next 2 frame 83 root 0 0 -170
+CLIFFVRAM 0 count 1 hash 74e045d6 bad 0 adjacent 0
+CLIFFVRAM 1 count 2 hash 74e045d6 bad 0 adjacent 0
+CLIFFVRAM 2 count 3 hash 74e045d6 bad 0 adjacent 0
+CLIFFLOAD 0 state 11 VBlanks next 2 frame 61 root 0 0 -170
+CLIFFLOAD 1 state 11 VBlanks next 2 frame 72 root 0 0 -170
+CLIFFLOAD 2 state 11 VBlanks next 2 frame 83 root 0 0 -170
+CLIFFVRAM 0 count 1 hash 74e045d6 bad 0 adjacent 0
+CLIFFVRAM 1 count 2 hash 74e045d6 bad 0 adjacent 0
+CLIFFVRAM 2 count 3 hash 74e045d6 bad 0 adjacent 0
+PASS 1024 cap RGB555 words and 256 adjacent horizon CLUT words exact on all three loads per format; retail load pace unchanged
