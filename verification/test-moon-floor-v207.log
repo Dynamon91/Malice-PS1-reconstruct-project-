@@ -1,0 +1,18 @@
+PASS only chamber floor color sampling changes; all textures, geometry, core, sweep motion, collision and hit/end logic exactly preserved
+exe full PASS exact normalized trace; 320 native views; 10 changed; 38874 pixels within actual chamber floor omission footprint
+exe moonhazard-pace retail VBlank timing [(144, 576), (128, 555), (28, 112)] -> [(144, 576), (128, 554), (28, 112)]
+exe moonhazard-pace 144 safe sweep +128 orbit +20 contact +2 ending state records exact; peak 38328
+exe moonhazard-pace PASS exact normalized trace; 40 native views; 39 changed; 200041 pixels within actual chamber floor omission footprint
+exe moonhazardclose-pace retail VBlank timing [(144, 576), (128, 564), (28, 112)] -> [(144, 576), (128, 564), (28, 112)]
+exe moonhazardclose-pace 144 safe sweep +128 orbit +20 contact +2 ending state records exact; peak 51100
+exe moonhazardclose-pace PASS exact normalized trace; 40 native views; 38 changed; 264727 pixels within actual chamber floor omission footprint
+cue full PASS exact normalized trace; 320 native views; 10 changed; 38874 pixels within actual chamber floor omission footprint
+cue moonhazard-pace retail VBlank timing [(144, 576), (128, 555), (28, 112)] -> [(144, 576), (128, 554), (28, 112)]
+cue moonhazard-pace 144 safe sweep +128 orbit +20 contact +2 ending state records exact; peak 38328
+cue moonhazard-pace PASS exact normalized trace; 40 native views; 39 changed; 200041 pixels within actual chamber floor omission footprint
+cue moonhazardclose-pace retail VBlank timing [(144, 576), (128, 564), (28, 112)] -> [(144, 576), (128, 564), (28, 112)]
+cue moonhazardclose-pace 144 safe sweep +128 orbit +20 contact +2 ending state records exact; peak 51100
+cue moonhazardclose-pace PASS exact normalized trace; 40 native views; 38 changed; 264727 pixels within actual chamber floor omission footprint
+full EXE/CUE exact 320
+moonhazard-pace EXE/CUE exact 40
+moonhazardclose-pace EXE/CUE exact 40

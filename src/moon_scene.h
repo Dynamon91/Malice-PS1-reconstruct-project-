@@ -576,6 +576,25 @@ static void moon_hazard_draw(void){
  int a=g_trace.frames*53;moon_hazard_core(x,y,z,a);
  int t=moon_sweep_tick,zs=1980+t*530/144;moon_sweep_glow(x,zs);
 }
+/* C1628 floor shows a local warm pool beneath the luminous streak.
+ * Approximate floor-only modulation; no new light geometry, collider,
+ * contact trigger, or change to the moving object's established clock. */
+static unsigned moon_final_floor_light(int x,int z){
+ unsigned c=moon_light_node(x,z);
+ int zs=1980+moon_sweep_tick*530/144;
+ int dx=abs_i(x-MOON_HAZARD_X),dz=abs_i(z-zs);
+ int v=clamp(256-(dx*dx*256/(300*300)+dz*dz*256/(230*230)),0,256);
+ v=v*v/256;
+ int r=clamp(((c>>16)&255)+v*210/256,0,255);
+ int g=clamp(((c>>8)&255)+v*178/256,0,255);
+ int b=clamp((c&255)+v*44/256,0,255);
+ return (r<<16)|(g<<8)|b;
+}
+static __attribute__((noinline)) void moon_final_floor_quad(int x,int z,int xx,int zz,unsigned ca,unsigned cb,unsigned cc,unsigned cd){
+ Pos a={x,-55,z},b={xx,-55,z},c={x,-55,zz},d={xx,-55,zz};
+ moon_gouraud_tri(a,b,c,0,0,63,0,0,63,ca,cb,cc);
+ moon_gouraud_tri(b,d,c,63,0,63,63,0,63,cb,cd,cc);
+}
 static void moon_final_room(void){
  // Gold objects also appear in the corridor before the chamber.
  for(int i=0;i<MOON_GEMS;i++)if(!(moon_gem_mask&(1u<<i))&&coarse_visible(moon_gem_x[i],moon_gem_z[i],100)&&abs_i(player.x-moon_gem_x[i])<1100)
@@ -589,11 +608,13 @@ static void moon_final_room(void){
  if(moon_zone!=5){moon_wall_y(1100,1910,1100,2150,-55);moon_wall_y(1100,2290,1100,2600,-55);}
  // Mottled colored stone floor, not the video pixels.
  tpage=moon_chamber_page;ground_pass=1;
+ unsigned lights[6][6];for(int ix=0;ix<=5;ix++)for(int iz=0;iz<=5;iz++)lights[ix][iz]=moon_final_floor_light(1100+ix*132,1910+iz*138);
  for(int x=1100;x<1760;x+=132)for(int z=1910;z<2600;z+=138){
   int xx=clamp(x+132,1100,1760),zz=clamp(z+138,1910,2600);
   if(!coarse_visible((x+xx)/2,(z+zz)/2,150))continue;
   texture_tint=moon_light_node((x+xx)/2,(z+zz)/2);
-  moon_litquad((Pos){x,-55,z},(Pos){xx,-55,z},(Pos){x,-55,zz},(Pos){xx,-55,zz},0,0,63,63,0,-55);
+  int ix=(x-1100)/132,iz=(z-1910)/138;
+  moon_final_floor_quad(x,z,xx,zz,lights[ix][iz],lights[ix+1][iz],lights[ix][iz+1],lights[ix+1][iz+1]);
  }
  ground_pass=0;texture_tint=0;tpage=old;
  moon_twisted_pillar(1370,2240,71);moon_twisted_pillar(1550,2490,59);

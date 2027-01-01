@@ -58,7 +58,7 @@ int main(int argc,char**argv){
  for(n=0;n<600;n++){retro_run();frame++;uint8_t*ram=retro_get_memory_data(RETRO_MEMORY_SYSTEM_RAM);if(ram&&retro_get_memory_size(RETRO_MEMORY_SYSTEM_RAM)>=off+sizeof(Trace)){t=(Trace*)(ram+off);if(t->magic==0x4d414c31&&t->frames>=10)break;}}
  if(!t||t->magic!=0x4d414c31||t->frames<10){fprintf(stderr,"FAIL boot n%u magic=%08x video %u %ux%u\n",n,t?t->magic:0,video_frames,W,H);shot("build/boot-fail.ppm");return 1;}
  printf("PASS boot after %u emu frames, trace %u initial %d,%d,%d polys%u video %ux%u\n",n,t->frames,t->x,t->y,t->z,t->polys,W,H);
- #define TICKS(n) do {unsigned end=t->frames+(n),budget=(n)*12+30;while(t->frames<end&&budget--)retro_run();assert(t->frames>=end);} while(0)
+ #define TICKS(n) do {unsigned end=t->frames+(n),budget=(n)*12+30;while(t->frames<end&&budget--){retro_run();frame++;}assert(t->frames>=end);} while(0)
  #define WPATH_SHOT(tag) do{if(argc>4&&(!strcmp(argv[4],"witchpath")||!strcmp(argv[4],"witchpathdiag"))){char file[90];snprintf(file,sizeof file,"build/witchpath-%s.ppm",tag);shot(file);printf("WPATH %s frame %u yaw %d root %d %d %d heading %d page %u demo %u mask %x polys %u\n",tag,t->frames,t->yaw,t->x,t->y,t->z,t->heading,t->witchpage,t->witchdemo,t->catmask,t->polys);}}while(0)
  #define FONT_SHOT(tag) do{if(argc>4&&!strcmp(argv[4],"witchfont")){char file[96];snprintf(file,sizeof file,"build/wfont-%s.ppm",tag);shot(file);printf("WFONT %s frame %u root %d %d %d page %u demo %u mask %x overflow %u\n",tag,t->frames,t->x,t->y,t->z,t->witchpage,t->witchdemo,t->catmask,t->overflow);}}while(0)
  #define FONT_PAGE() do{char tag[16];snprintf(tag,sizeof tag,"page-%02u",t->witchpage);FONT_SHOT(tag);}while(0)
@@ -1326,11 +1326,15 @@ printf("PASS C pink faceted blooms reached beyond dark foliage\n");
    #define HAZARD_STATE(tag,k) printf("HAZARD %s %d frame %u root %d %d %d yaw %d hp %u sweep %u end %u gems %x damage %u bytes %u drop %u\n",tag,k,t->frames,t->x,t->y,t->z,t->yaw,t->dayhp,t->moonsweep,t->moonend,t->moongemmask,t->daydamage,t->packetbytes,t->packetdrops)
    #define HAZARD_SHOT(tag,k) do{char file[80];snprintf(file,sizeof file,"build/hazard-%s-%03d.ppm",tag,k);shot(file);}while(0)
    if(!strcmp(argv[4],"moonhazardclose"))EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+   unsigned begin=frame;
    for(int k=0;k<144;k++){keys=0;TICKS(1);HAZARD_STATE("sweep-safe",k);assert(t->dayhp==4&&!t->moonend&&!t->overflow);if(k%12==0)HAZARD_SHOT("sweep-safe",k);}
+   printf("HAZARDPACE sweep updates 144 VBlanks %u\n",frame-begin);begin=frame;
    for(int k=0;k<128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);HAZARD_STATE("orbit",k);if(k%8==0)HAZARD_SHOT("orbit",k);}
+   printf("HAZARDPACE orbit updates 128 VBlanks %u\n",frame-begin);begin=frame;
    keys=0;TICKS(3);assert(t->yaw==1024&&t->dayhp==4);
    for(int k=0;k<20;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(1);HAZARD_STATE("contact",k);if(k%2==0)HAZARD_SHOT("contact",k);}
    keys=0;TICKS(5);assert(!t->dayhp&&t->moonend==1&&t->daydamage==5);HAZARD_SHOT("zero",0);HAZARD_STATE("zero",0);
+   printf("HAZARDPACE approach updates 28 VBlanks %u\n",frame-begin);
    TICKS(75);assert(t->moonend==2&&!t->dayhp&&!t->overflow);HAZARD_SHOT("black",0);HAZARD_STATE("black",0);
    printf("PASS MOONHAZARD full sweep at safe root and unchanged terminal contact\n");retro_unload_game();retro_deinit();dlclose(h);return 0;
    #undef HAZARD_STATE
