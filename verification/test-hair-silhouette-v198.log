@@ -1,0 +1,10 @@
+PASS source limited to existing two tails: all other meshes, materials, movement, collision and harness unchanged
+exe PASS 240 controls, all flyer and bird records exact; 320 ordinary native views, 200 changed within local actor region, 136481 pixels, 120 exact
+exe humanexact PASS 8 exact records and views, 10786 changed pixels exclusively common tail omission support; visible areas 16878 -> 13526
+exe humanwalk PASS 31 exact records and views, 33893 changed pixels exclusively common tail omission support; visible areas 57812 -> 47389
+cue PASS 240 controls, all flyer and bird records exact; 320 ordinary native views, 200 changed within local actor region, 136481 pixels, 120 exact
+cue humanexact PASS 8 exact records and views, 10786 changed pixels exclusively common tail omission support; visible areas 16878 -> 13526
+cue humanwalk PASS 31 exact records and views, 33893 changed pixels exclusively common tail omission support; visible areas 57812 -> 47389
+full EXE/CUE exact 320
+humanexact EXE/CUE exact 8
+humanwalk EXE/CUE exact 31

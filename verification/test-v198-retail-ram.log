@@ -1,0 +1,6 @@
+malice-ps1-v198-hair-silhouette/build
+PASS retail alloc/load: ELF highest allocated 801e21ec; PT_LOAD end 801e21ec; EXE padded end 80193800; exact EXE embedded in BIN
+PASS boot metadata: entry 80084bf8; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 122372 bytes (not runtime free memory)
+malice-ps1-v198-clean/build
+PASS retail alloc/load: ELF highest allocated 801e21ec; PT_LOAD end 801e21ec; EXE padded end 80193800; exact EXE embedded in BIN
+PASS boot metadata: entry 80084bf8; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 122372 bytes (not runtime free memory)

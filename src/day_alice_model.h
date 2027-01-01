@@ -118,11 +118,11 @@ static void day_a_tail(int side,int bob,int sway,int lean){
   {side*23,-186-bob,-5},
   {side*29,-199-bob+sway,-9},
   {side*36,-219-bob+sway,-14},
-  {side*42,-211-bob+sway*2,-22-sway/2},
-  {side*45,-196-bob+sway*2,-29-sway},
-  {side*45,-181-bob+sway*3,-35-sway},
-  {side*42,-169-bob+sway*3,-38-sway}};
- int w[R]={5,7,10,15,16,14,10},dep[R]={6,8,12,16,17,15,11};Pos r[R][N];
+  {side*41,-211-bob+sway*2,-22-sway/2},
+  {side*43,-196-bob+sway*2,-29-sway},
+  {side*43,-185-bob+sway*3,-34-sway},
+  {side*40,-175-bob+sway*3,-36-sway}};
+ int w[R]={5,7,10,14,14,12,9},dep[R]={6,8,12,15,15,12,9};Pos r[R][N];
  for(int j=0;j<R;j++)c[j].z+=lean;
  for(int j=0;j<R;j++){
   int a=j?j-1:j,b=j==R-1?j:j+1,tx=c[b].x-c[a].x,ty=c[b].y-c[a].y,tz=c[b].z-c[a].z;
