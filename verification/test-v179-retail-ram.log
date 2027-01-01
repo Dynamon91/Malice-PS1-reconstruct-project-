@@ -1,0 +1,6 @@
+malice-ps1-v179-woodland-smoke-balanced/build
+PASS retail alloc/load: ELF highest allocated 801ece34; PT_LOAD end 801ece34; EXE padded end 8019e800; exact EXE embedded in BIN
+PASS boot metadata: entry 8007d834; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 78268 bytes (not runtime free memory)
+malice-ps1-v179-clean/build
+PASS retail alloc/load: ELF highest allocated 801ece34; PT_LOAD end 801ece34; EXE padded end 8019e800; exact EXE embedded in BIN
+PASS boot metadata: entry 8007d834; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 78268 bytes (not runtime free memory)

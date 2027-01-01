@@ -9,6 +9,7 @@
 #include "wing_warm_bark.h"
 #include "wing_head_texture.h"
 #include "wing_trail_texture.h"
+#include "wing_smoke_texture.h"
 static uint16_t wing_page,wing_late_page,wing_dust_page,wing_gold_floor_page;
 static unsigned wing_late_seen,wing_gems,wing_gem_flash,wing_gem_last,wing_heart_seen,wing_tunnel_seen,wing_tunnel_exit,wing_end_tick;
 enum {WING_END_Z=7900,WING_GEMS=6,WING_HAZARDS=7};
@@ -114,6 +115,7 @@ static void wing_load(void){
  RECT trail={640,384,128,64},trail_entry={768,384,128,64};
  dialog_upload_indexed(&trail,(IndexedTexture)INDEXED_TEXTURE(wing_trail));
  dialog_upload_indexed(&trail_entry,(IndexedTexture)INDEXED_TEXTURE(wing_trail_entry));
+ RECT smoke={896,384,64,64};dialog_upload_indexed(&smoke,(IndexedTexture)INDEXED_TEXTURE(wing_smoke));
  day_alice_load();day_combat_load();wing_reset();
 }
 static void wing_step(unsigned keys,unsigned pressed){
@@ -1113,8 +1115,45 @@ static void wing_tunnel_draw(void){
  texture_tint=0;tpage=old;
  wing_tunnel_flame(0,7160);
 }
+/* C208: billowing warm dust over the brown woodland strip;
+ * C211: the plume takes a green cast. Independently authored soft
+ * STP cutout puffs with native average semitransparency. These
+ * are visual effects only, not recovered particles or emit logic. */
+static void wing_smoke_quad(Pos a,Pos b,Pos c,Pos d,unsigned col,int page,int flip){
+ int z0=depth(a),z1=depth(b),z2=depth(c),z3=depth(d);
+ if(z0<104||z1<104||z2<104||z3<104)return;
+ short xy[8] __attribute__((aligned(4)));
+ SVECTOR aa={a.x,a.y,a.z,0},bb={b.x,b.y,b.z,0},cc={c.x,c.y,c.z,0},dd={d.x,d.y,d.z,0};
+ gte_ldv3(&aa,&bb,&cc);gte_rtpt();
+ gte_stsxy0((uint32_t*)(xy+0));gte_stsxy1((uint32_t*)(xy+2));gte_stsxy2((uint32_t*)(xy+4));
+ gte_ldv0(&dd);gte_rtps();gte_stsxy((uint32_t*)(xy+6));
+ if((xy[0]<0&&xy[2]<0&&xy[4]<0&&xy[6]<0)||(xy[0]>=320&&xy[2]>=320&&xy[4]>=320&&xy[6]>=320)||(xy[1]<0&&xy[3]<0&&xy[5]<0&&xy[7]<0)||(xy[1]>=240&&xy[3]>=240&&xy[5]>=240&&xy[7]>=240))return;
+ int z=(z0+z1+z2+z3)/32;if(z<=0||z>=OT_LEN)return;
+ if(next+sizeof(POLY_FT4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setSemiTrans(p,1);
+ setRGB0(p,col>>16,(col>>8)&255,col&255);
+ setXY4(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5],xy[6],xy[7]);int u0=(flip&1)?63:0,u1=63-u0,v0=(flip&2)?191:128,v1=319-v0;
+ setUV4(p,u0,v0,u1,v0,u0,v1,u1,v1);
+ p->tpage=page;p->clut=0;addPrim(db[active].ot+z,p);next+=sizeof(*p);g_trace.polys++;
+}
+static __attribute__((noinline)) void wing_smoke_draw(void){
+ int page=getTPage(2,0,896,256),phase=wing_flap%9;
+ int blend=clamp(player.z-640,0,140)*clamp(2640-player.z,0,140)/140;
+ for(int i=0;i<6;i++){
+  int age=i*7+phase,z=player.z-50-age*7;
+  int x=player.x+((i&1)?1:-1)*(8+age/3)+mul(24+age/2,isin(wing_flap*90+i*800));
+  int green=clamp(z-1150,0,500)*clamp(2130-z,0,260)/260;
+  int r=(29+age*8/5)*(84+green*10/500)/100,h=(45+age*7/5)*(80+green*5/500)/100;
+  r=22+(r-22)*blend/140;h=35+(h-35)*blend/140;
+  int rr=138-green*108/500,gg=126-green*19/500,bb=51-green*23/500;
+  int fade=clamp(250-age*2,110,250)*(75+blend)/215;
+  unsigned col=tint((rr<<16)|(gg<<8)|bb,fade);
+  wing_smoke_quad((Pos){x-r,-h*2,z},(Pos){x+r,-h*2,z},(Pos){x-r,-5,z},(Pos){x+r,-5,z},col,page,i&3);
+ }
+}
 static void wing_dust_draw(void){
  if(wing_tutorial||wing_finish||player.z<250)return;
+ if(player.z>=640&&player.z<2640){wing_smoke_draw();return;}
  uint16_t old=tpage;tpage=wing_dust_page;texture_tint=0x75b1a1;
  for(int i=0;i<4;i++){int z=player.z-55-i*65-((int)wing_flap%9)*6,x=player.x+mul(22,isin(wing_flap*90+i*800)),r=30+i*9,h=30+i*7;
   f_texquad((Pos){x-r,-h*2,z},(Pos){x+r,-h*2,z},(Pos){x-r,-5,z},(Pos){x+r,-5,z},0,0,63,63);}

@@ -1,0 +1,18 @@
+PASS only local smoke renderer and texture added; all other source, original geometry, camera and collision unchanged
+PASS native indexed 64x64 STP smoke sprite: 1952 nontransparent words, all with STP; transparent remainder
+PASS exe wingcrest: 80 matched actual views, 0 smoke-only changes (0 pixels), both actual omission backgrounds identical and guest states exact
+PASS exe wingmodel: 67 matched actual views, 17 smoke-only changes (59621 pixels), both actual omission backgrounds identical and guest states exact
+PASS exe winglate: 68 matched actual views, 0 smoke-only changes (0 pixels), both actual omission backgrounds identical and guest states exact
+PASS exe: all 80 tutorial and 68 late screenshots exact; idle 200/600, late 329 updates 940→940 VBlanks, zero dropped packets
+PASS exe: 1686 actual lateral route updates exact, collision correction retained
+PASS cue wingcrest: 80 matched actual views, 0 smoke-only changes (0 pixels), both actual omission backgrounds identical and guest states exact
+PASS cue wingmodel: 67 matched actual views, 17 smoke-only changes (59621 pixels), both actual omission backgrounds identical and guest states exact
+PASS cue winglate: 68 matched actual views, 0 smoke-only changes (0 pixels), both actual omission backgrounds identical and guest states exact
+PASS cue: all 80 tutorial and 68 late screenshots exact; idle 200/600, late 329 updates 940→940 VBlanks, zero dropped packets
+PASS cue: 1686 actual lateral route updates exact, collision correction retained
+PASS local 064 tan: count, bbox, RGB quantiles, source distance (0, (0, 0), None, None) → (2966, (88, 75), [[32, 32, 8], [49, 40, 8], [57, 48, 16], [74, 64, 24], [90, 80, 32]], 54)
+PASS local 088 green: count, bbox, RGB quantiles, source distance (828, (58, 76), [[32, 64, 49], [41, 89, 57], [57, 105, 82], [65, 129, 90], [74, 153, 106]], 865) → (4064, (86, 81), [[8, 24, 0], [16, 32, 0], [24, 48, 8], [24, 56, 8], [32, 72, 16]], 90)
+PASS local 096 green: count, bbox, RGB quantiles, source distance (807, (53, 76), [[32, 64, 49], [41, 80, 57], [49, 105, 74], [65, 129, 90], [74, 145, 106]], None) → (4119, (97, 83), [[8, 24, 0], [16, 32, 0], [16, 48, 8], [24, 56, 8], [32, 64, 16]], None)
+PASS exe: all 240 controls and six bird records exact
+PASS cue: all 240 controls and six bird records exact
+PASS full suite: 320 frames, 4 wing-only changes 14382 pixels; remaining byte-identical; EXE/CUE exact
