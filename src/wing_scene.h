@@ -652,10 +652,26 @@ static void wing_gold_floor_draw(void){
  }
  ground_pass=0;texture_tint=ot;tpage=old;
 }
+/* C242/C242.25: small bent orange stalk with a broad flat green
+ * crown to the rider's right. Position and hidden geometry are
+ * estimates; no independent collision or pickup semantics assigned. */
+static void wing_sapling_draw(void){
+ int x=415,z=6150;
+ if(player.z<z-700||player.z>z+80||!coarse_visible(x,z,150))return;
+ Pos a={x-27,0,z-15},b={x+27,0,z+10},c={x+16,-156,z+2},d={x+54,-156,z+24};
+ Pos e={x+14,-286,z+9},f={x+40,-286,z+24};
+ quad(a,b,c,d,0xc95713);quad(c,d,e,f,0xb94a14);
+ tri((Pos){x+26,-143,z},(Pos){x+100,-205,z+8},(Pos){x+62,-127,z+12},0xa84b19);
+ Pos rim[6];for(int i=0;i<6;i++){int a=i*4096/6;rim[i]=(Pos){x+25+mul(108+(i&1)*7,icos(a)),-286-mul(65,isin(a)),z+20+mul(79,isin(a))};}
+ uint16_t old=tpage;tpage=wing_page;int ot=texture_tint;
+ texture_tint=0x49b04c;
+ for(int k=0;k<6;k++){int n=(k+1)%6,a=k*4096/6,b=n*4096/6;ttri((Pos){x+25,-306,z+20},rim[k],rim[n],31,31,31+mul(30,icos(a)),31+mul(30,isin(a)),31+mul(30,icos(b)),31+mul(30,isin(b)));}
+ texture_tint=ot;tpage=old;
+}
 static void wing_late_draw(void){
  if(player.z<2650)return;
  wing_gold_floor_draw();
- wing_fire_arch(-180,3800);wing_fire_arch(180,5200);wing_stump(0,4400);wing_stump(-170,6000);
+ wing_fire_arch(-180,3800);wing_fire_arch(180,5200);wing_stump(0,4400);wing_stump(-170,6000);wing_sapling_draw();
  wing_danger(325,4050);wing_danger(-330,6390);wing_heart_draw();
  for(int i=0;i<WING_GEMS;i++)if(!(wing_gems&(1u<<i))&&abs_i(player.z-wing_gz[i])<1400&&coarse_visible(wing_gx[i],wing_gz[i],90))
   moon_gem_draw(wing_gx[i],-100+mul(7,isin(wing_flap*103+i*300)),wing_gz[i],24,wing_flap*60+i*400,0xffeb49,0xffc72b,0xdd9508);

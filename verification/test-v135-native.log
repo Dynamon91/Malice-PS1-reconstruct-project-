@@ -1,0 +1,11 @@
+cat_model PASS
+cat_ground PASS
+cat_frame PASS
+cat_replay PASS
+menu_atlas PASS
+cat_trunk PASS
+witch_actor PASS
+day_camera PASS
+day_horizon PASS
+witch_dialog_entry PASS
+witch_dialog_idle PASS

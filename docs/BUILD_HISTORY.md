@@ -721,3 +721,10 @@ See [evidence notes](wing-air-broad-v133.md).
 The rear hair and shoes now share a localized warm red cast during the late raised pose, guided by C242.25. Existing skin, clothing, headband, geometry, textures, UVs and physics remain unchanged. The effect uses the current native jump height and an estimated late path region; original light timing is unknown. All 67 early route views are exact. Seven of the 68 late views change, with 4,403 changes solely within hair/shoe support; neutral head/shoe-off scenes are exact. Three diagnostic mask pixels coincide with background color, not a geometry change. Selected source red-pixel RGB distances head 416→80.75 and shoes 287→90, local color comparisons only. The same 329 actual moving updates take 1,110 VBlanks; packet peak 42,920 bytes unchanged, zero rejects. Earlier idle 200/600 and 186 advances exact. Earlier 5,632 stress updates and 39 human/44 witch/409 riddle poses remain exact per format; 240 controller checks per format.
 
 See [evidence notes](wing-rider-red-v134.md).
+
+
+### v0.135 bent orange stalk
+
+The small bent orange stalk with a broad green crown visible to the right of the stump in C242/C242.25 is represented by an independent low-poly model with an angular bend, small side nub and six textured tilted crown facets. Its approximate placement outside the accepted lane is estimated from the footage. The source identity, hidden geometry and interaction are unknown; no new collision or pickup rule is assigned. All 67 early route views and all 332 common full-suite root frames remain exact. Six of 68 late views change, with 13,254 pixels in the new model support. All 433,826 prior rider-support pixels remain visible; removing the decorative model restores byte-identical prior source and EXE. The same 329 actual moving updates take 1,110 VBlanks; packet peak 42,920 bytes unchanged, zero rejects. Earlier idle 200/600 and 186 advances exact. Earlier 5,632 stress updates and 39 human/44 witch/409 riddle poses remain exact per format; 240 controller checks per format.
+
+See [evidence notes](wing-sapling-v135.md).
