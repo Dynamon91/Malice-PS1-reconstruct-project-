@@ -372,19 +372,63 @@ static void wing_rider_head(int bob,int red){
   else wing_hair_tri(chin,ring[R-1][n],ring[R-1][i],(u0+u1)/2,63,u1,61,u0,61,shade,color);
  }
 }
+// C204, C238 and C248 show long dark red-brown boot shafts,
+// narrowed ankles and broad angular toes, not short round shoes.
+// Keep the original sole plane, forward stride phase and damage/red cast.
+static unsigned wing_boot_tint(unsigned c,int light){
+ c=tint(c,light);
+ if(day_hurt_timer&&(day_hurt_timer&4))c=((128+((c>>16)&255)/2)<<16)|((((c>>8)&255)/5)<<8)|((c&255)/5);
+ return c;
+}
+static __attribute__((noinline)) void wing_boot_draw(int side,int k,unsigned color){
+ enum{R=4,N=6};
+ static const short yy[]={0,-5,-13,-31};
+ static const short rx[]={18,22,14,15},rz[]={25,31,20,16},zc[]={7,8,3,-1};
+ WingFoldVert r[R][N],bottom=wing_fold_vert((Pos){side*30,0,k+7}),top=wing_fold_vert((Pos){side*30,-31,k-1});
+ int cs[N],sn[N];
+ for(int i=0;i<N;i++){cs[i]=icos(i*4096/N);sn[i]=isin(i*4096/N);}
+ for(int j=0;j<R;j++)for(int i=0;i<N;i++){
+  int splay=j<2?mul(11,sn[i]>0?sn[i]:0):0;
+  Pos p={side*(30+splay)+mul(rx[j],cs[i]),yy[j],k+zc[j]+mul(rz[j],sn[i])};
+  r[j][i]=wing_fold_vert(p);
+ }
+ int oc=cull_back;cull_back=1;
+ for(int i=0;i<N;i++){
+  int n=(i+1)%N,l=215+mul(37,isin(i*4096/N-1024));
+  unsigned sole=wing_boot_tint(color,116),toe=wing_boot_tint(color,l),ankle=wing_boot_tint(color,l-22),cuff=wing_boot_tint(color,l+12);
+  wing_fold_tri(&bottom,&r[0][i],&r[0][n],0,0,0,0,0,0,sole,0);
+  for(int j=0;j<R-1;j++){
+   unsigned c=j==0?sole:j==1?toe:ankle;
+   wing_fold_tri(&r[j][n],&r[j][i],&r[j+1][n],0,0,0,0,0,0,c,0);
+   wing_fold_tri(&r[j][i],&r[j+1][i],&r[j+1][n],0,0,0,0,0,0,c,0);
+  }
+  wing_fold_tri(&r[R-1][n],&r[R-1][i],&top,0,0,0,0,0,0,cuff,0);
+ }
+ cull_back=oc;
+}
 static void wing_rider_draw(void){
  alice_cs=icos(alice_heading);alice_sn=isin(alice_heading);alice_blink=g_trace.frames%115>=109?64:0;
  cull_back=0;
  int bob=(wing_tutorial?mul(3,isin(wing_flap*128)):0)-7;
- int red=wing_rider_red();unsigned boot=((150+red*102/256)<<16)|((33-red*21/256)<<8)|(18-red*12/256);wing_rider_head(bob,red);
+ int red=wing_rider_red();unsigned boot=((150+red*102/256)<<16)|((33-red*21/256)<<8)|(18-red*12/256);// C204 dark forest boots versus C248 gold-lit ground. A local
+ // native light scale, not a copied material; retain red flash/cast.
+ if(!red&&!(day_hurt_timer&&(day_hurt_timer&4))){
+  int gold=clamp(170-abs_i(player.z-6650),0,170);
+  int light=112+gold*68/170;
+  if(player.z>=6800&&player.z<7410)light=200;
+  boot=tint(boot,light);
+  int g=((boot>>8)&255)+gold*14/170;
+  boot=(boot&0xff00ff)|(g<<8);
+ }
+ wing_rider_head(bob,red);
  a_ell(0,-109-bob,2,24,9,23,0xa9a277);
- a_ell(0,-82,0,21,28,16,0x6f9566);a_ell(0,-53,0,20,19,17,0x163a86);
+ a_ell(0,-82,0,21,28,16,0x6f9566);a_ell(0,-61,0,17,11,15,0x152744);
  for(int side=-1;side<=1;side+=2){
   a_limb((Pos){side*17,-109,0},(Pos){side*41,-88,7},7,5,0xc3b577);
   a_ell(side*44,-86,10,7,7,7,0xf6c84c);
   int k=wing_tutorial?0:mul(11,isin(wing_flap*120+side*1024));
-  a_limb((Pos){side*11,-55,0},(Pos){side*20,-15,k},10,7,0x173582);
-  a_ell(side*20,-11,k+5,20,11,26,boot);
+  a_limb((Pos){side*11,-57,0},(Pos){side*30,-15,k},8,6,0x142444);
+  wing_boot_draw(side,k,boot);
   wing_appendage_draw(side,bob-14);
  }
  cull_back=0;

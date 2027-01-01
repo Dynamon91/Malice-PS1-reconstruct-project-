@@ -1,0 +1,17 @@
+PASS only the local pelvis, legs, closed boots, and source-guided boot lighting change; head, wings, torso, tether, leading form, collision and controls exact
+PASS each closed boot 26 vertices,48 triangles,72 undirected edges; same sole plane y0 and conservative down-pose bound; no full-body collision claim
+PASS exe wingcrest: 80 matched actual frames, 80 lower-body changes (97520 pixels), normalized actual route records exact
+PASS exe wingmodel: 67 matched actual frames, 67 lower-body changes (62990 pixels), normalized actual route records exact
+PASS exe winglate: 68 matched actual frames, 66 lower-body changes (63092 pixels), normalized actual route records exact
+PASS exe: all seven sampled red-airborne frames byte-identical to geometry-only trial; lighting gate retains red cast/flash path
+PASS exe: idle rate 200/600 unchanged, late 329 updates 1069→1040 VBlanks, zero dropped packets
+PASS cue wingcrest: 80 matched actual frames, 80 lower-body changes (97520 pixels), normalized actual route records exact
+PASS cue wingmodel: 67 matched actual frames, 67 lower-body changes (62990 pixels), normalized actual route records exact
+PASS cue winglate: 68 matched actual frames, 66 lower-body changes (63092 pixels), normalized actual route records exact
+PASS cue: all seven sampled red-airborne frames byte-identical to geometry-only trial; lighting gate retains red cast/flash path
+PASS cue: idle rate 200/600 unchanged, late 329 updates 1069→1040 VBlanks, zero dropped packets
+PASS run visible red boot span (np.int64(29), np.int64(15))→(np.int64(40), np.int64(19)), local source palette distance 542→148
+PASS advance-0240 visible red boot span (np.int64(29), np.int64(14))→(np.int64(40), np.int64(18)), local source palette distance 348→249
+PASS exe: all 240 controls and six bird records exact
+PASS cue: all 240 controls and six bird records exact
+PASS full suite: 320 frames, 22 wing-only changed (18210 pixels), 298 byte-identical; EXE/CUE exact
