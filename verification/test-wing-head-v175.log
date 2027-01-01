@@ -1,0 +1,20 @@
+PASS only local head and pale appendage binding geometry/material change; legacy red/flash path, all routes, collision, and other source exact
+PASS independent lossless indexed RGB555 hair tile: 4096 opaque words, 21 colours, local VRAM page 960,384
+PASS same closed head connectivity: 74 vertices, 144 triangles, 216 undirected edges; six independently pointed tetrahedral locks
+PASS exe wingcrest: 80 matched actual views, 80 local changes (144434 pixels), both omission backgrounds identical and guest states exact
+PASS exe wingmodel: 67 matched actual views, 66 local changes (85530 pixels), both omission backgrounds identical and guest states exact
+PASS exe winglate: 68 matched actual views, 59 local changes (65513 pixels), both omission backgrounds identical and guest states exact
+PASS exe: all seven sampled red airborne screenshots exact; idle 200/600, late 329 updates 967→913 VBlanks, zero dropped packets
+PASS exe: 1686 actual lateral route updates exact, collision correction retained
+PASS cue wingcrest: 80 matched actual views, 80 local changes (144434 pixels), both omission backgrounds identical and guest states exact
+PASS cue wingmodel: 67 matched actual views, 66 local changes (85530 pixels), both omission backgrounds identical and guest states exact
+PASS cue winglate: 68 matched actual views, 59 local changes (65513 pixels), both omission backgrounds identical and guest states exact
+PASS cue: all seven sampled red airborne screenshots exact; idle 200/600, late 329 updates 967→913 VBlanks, zero dropped packets
+PASS cue: 1686 actual lateral route updates exact, collision correction retained
+PASS hair: local source RGB distance [382, 383, 383] → [10, 11, 13] (third source held-out C195)
+PASS band: local source RGB distance [407, 423, 411] → [90, 94, 96] (third source held-out C195)
+PASS pale: local source RGB distance [500, 495, 520] → [195, 194, 213] (third source held-out C195)
+PASS crown: local source RGB distance [219, 229, 208] → [164, 168, 143] (third source held-out C195)
+PASS exe: all 240 controls and six bird records exact
+PASS cue: all 240 controls and six bird records exact
+PASS full suite: 320 frames, 20 wing-only changes 21912 pixels; remaining byte-identical; EXE/CUE exact

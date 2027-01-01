@@ -7,6 +7,7 @@
 #include "wing_gold_floor.h"
 #include "wing_stump_texture.h"
 #include "wing_warm_bark.h"
+#include "wing_head_texture.h"
 static uint16_t wing_page,wing_late_page,wing_dust_page,wing_gold_floor_page;
 static unsigned wing_late_seen,wing_gems,wing_gem_flash,wing_gem_last,wing_heart_seen,wing_tunnel_seen,wing_tunnel_exit,wing_end_tick;
 enum {WING_END_Z=7900,WING_GEMS=6,WING_HAZARDS=7};
@@ -108,6 +109,7 @@ static void wing_load(void){
  // Reserved local slot between dust and blink; keep the observed
  // saturated red airborne study unchanged while refining the ground material.
  RECT air={896,320,64,64};dialog_upload_indexed(&air,(IndexedTexture)INDEXED_TEXTURE(wing_fold_air_tex));
+ RECT hair={960,384,64,64};dialog_upload_indexed(&hair,(IndexedTexture)INDEXED_TEXTURE(wing_head_hair));
  day_alice_load();day_combat_load();wing_reset();
 }
 static void wing_step(unsigned keys,unsigned pressed){
@@ -383,7 +385,8 @@ static void wing_appendage_draw(int side,int bob){
  cull_back=oc;
  tpage=old;texture_tint=ot;
  // Small pale binding at the head and a deeper red inner joint.
- a_ell(side*28,-158-bob,-11,7,12,10,0xa9904c);
+ if(red||(day_hurt_timer&&(day_hurt_timer&4)))a_ell(side*28,-158-bob,-11,7,12,10,0xa9904c);
+ else a_ell(side*30,-179-bob,-23,8,11,8,0xb6a75e);
 }
 /* Narrower lower rear head silhouette from C178/C185. The generic
  * day human head is left unchanged for all other playable areas. */
@@ -410,7 +413,7 @@ static void wing_hair_quad(Pos a,Pos b,Pos c,Pos d,int u0,int u1,int v0,int v1,i
  wing_hair_tri(a,b,c,u0,v0,u1,v0,u0,v1,shade,color);
  wing_hair_tri(b,d,c,u1,v0,u1,v1,u0,v1,shade,color);
 }
-static void wing_rider_head(int bob,int red){
+static void wing_rider_head_legacy(int bob,int red){
  enum{N=12,R=6};const short rx[]={15,25,30,31,26,18},rz[]={15,23,27,29,25,18},ys[]={-172,-166,-156,-141,-124,-113};
  Pos ring[R][N],top={0,-179-bob,-3},chin={0,-109-bob,8};
  for(int j=0;j<R;j++)for(int i=0;i<N;i++){int a=i*4096/N;ring[j][i]=(Pos){mul(rx[j],icos(a)),ys[j]-bob,mul(rz[j],isin(a))+3};}
@@ -432,6 +435,82 @@ static void wing_rider_head(int bob,int red){
   if(face)wing_head_tex(chin,ring[R-1][n],ring[R-1][i],(f0+f1)/2,63,f1,59,f0,59,94);
   else wing_hair_tri(chin,ring[R-1][n],ring[R-1][i],(u0+u1)/2,63,u1,61,u0,61,shade,color);
  }
+}
+/* C178/C185/C195: deep crimson rear hair, near-black narrow band,
+ * a brighter peaked crown and broad pale olive-gold lower crescent.
+ * Front face UVs, tether and existing red-airborne/flash appearance stay intact. */
+/* Keep the same native ordering and two-sided coverage, caching each
+ * shared projected head vertex rather than retransforming it per triangle. */
+static void wing_head_emit(const WingFoldVert*a,const WingFoldVert*b,const WingFoldVert*c,int u0,int v0,int u1,int v1,int u2,int v2,int page,int shade,unsigned col){
+ uint16_t old=tpage;int os=texture_shade,ot=texture_tint;
+ if(a->z<104||b->z<104||c->z<104){
+  if(page>=0){tpage=page;texture_shade=shade;texture_tint=0;ttri(a->pos,b->pos,c->pos,u0,v0,u1,v1,u2,v2);}
+  else tri(a->pos,b->pos,c->pos,col);
+  tpage=old;texture_shade=os;texture_tint=ot;return;
+ }
+ int ax=a->x,ay=a->y,bx=b->x,by=b->y,cx=c->x,cy=c->y;
+ if((ax<0&&bx<0&&cx<0)||(ax>=320&&bx>=320&&cx>=320)||(ay<0&&by<0&&cy<0)||(ay>=240&&by>=240&&cy>=240))return;
+ int z=(a->z+b->z+c->z)/24;if(z<=0||z>=OT_LEN)return;
+ if(page>=0){
+  if(next+sizeof(POLY_FT3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+  POLY_FT3*p=(POLY_FT3*)next;setPolyFT3(p);setRGB0(p,shade,shade,shade);
+  setXY3(p,ax,ay,bx,by,cx,cy);setUV3(p,u0,v0,u1,v1,u2,v2);p->tpage=page;p->clut=0;
+  addPrim(db[active].ot+z,p);next+=sizeof(*p);
+ }else{
+  if(next+sizeof(POLY_F3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+  POLY_F3*p=(POLY_F3*)next;setPolyF3(p);setRGB0(p,col>>16,(col>>8)&255,col&255);
+  setXY3(p,ax,ay,bx,by,cx,cy);addPrim(db[active].ot+z,p);next+=sizeof(*p);
+ }
+ g_trace.polys++;
+}
+static __attribute__((noinline)) void wing_rider_head_normal(int bob){
+ enum{N=12,R=6};const short rx[]={18,25,30,31,27,19},rz[]={17,23,27,29,25,18},ys[]={-172,-166,-156,-141,-124,-113};
+ WingFoldVert ring[R][N],top=wing_fold_vert((Pos){0,-179-bob,-3}),chin=wing_fold_vert((Pos){0,-109-bob,8});
+ int hair=getTPage(2,0,960,256),facepage=alice_blink?day_alice_blinkpage:day_alice_facepage;
+ for(int j=0;j<R;j++)for(int i=0;i<N;i++){
+  int a=i*4096/N,back=i>=7&&i<=11;
+  int yy=ys[j]-(back&&j==4?abs_i(i-9)*5:0)-bob;
+  ring[j][i]=wing_fold_vert((Pos){mul(rx[j],icos(a)),yy,mul(rz[j],isin(a))+3});
+ }
+ #define HEAD_T(a,b,c,u0,v0,u1,v1,u2,v2,pg,sh) wing_head_emit(a,b,c,u0,v0,u1,v1,u2,v2,pg,sh,0)
+ #define HEAD_F(a,b,c,col) wing_head_emit(a,b,c,0,0,0,0,0,0,-1,0,col)
+ for(int i=0;i<N;i++){
+  int n=(i+1)%N,face=i==11||i<7,shade=116+mul(18,icos(i*4096/N-1024));
+  int u0=(i%6)*63/6,u1=(i%6+1)*63/6;
+  int f0=63-clamp((i+1)%N,0,8)*63/8,f1=63-clamp((n+1)%N,0,8)*63/8;
+  HEAD_T(&top,&ring[0][i],&ring[0][n],(u0+u1)/2,128,u0,138,u1,138,hair,shade);
+  unsigned skin=tint(0x75622f,220+mul(28,icos(i*4096/N-1024)));
+  for(int j=0;j<R-1;j++){
+   WingFoldVert *a=&ring[j][i],*b=&ring[j][n],*c=&ring[j+1][i],*d=&ring[j+1][n];
+   if(j==1){
+    unsigned band=tint(0x180706,180+mul(32,isin(i*4096/N)));
+    HEAD_F(a,b,c,band);HEAD_F(b,d,c,band);
+   }else if(face&&j>=2){
+    int v0=192+(j-2)*63/3,v1=192+(j-1)*63/3;
+    HEAD_T(a,b,c,f0,v0,f1,v0,f0,v1,facepage,94);
+    HEAD_T(b,d,c,f1,v0,f1,v1,f0,v1,facepage,94);
+   }else if(!face&&j==4){HEAD_F(a,b,c,skin);HEAD_F(b,d,c,skin);}
+   else{
+    int v0=128+j*63/(R-1),v1=128+(j+1)*63/(R-1);
+    HEAD_T(a,b,c,u0,v0,u1,v0,u0,v1,hair,shade);
+    HEAD_T(b,d,c,u1,v0,u1,v1,u0,v1,hair,shade);
+   }
+  }
+  if(face)HEAD_T(&chin,&ring[R-1][n],&ring[R-1][i],(f0+f1)/2,255,f1,251,f0,251,facepage,94);
+  else HEAD_F(&chin,&ring[R-1][n],&ring[R-1][i],tint(skin,176));
+ }
+ for(int side=-1;side<=1;side+=2)for(int j=0;j<3;j++){
+  int yy=-154+j*7-bob,xx=side*(27-j),zz=-14-j*3;
+  WingFoldVert a=wing_fold_vert((Pos){xx,yy,zz}),b=wing_fold_vert((Pos){xx,yy+5,zz-7}),c=wing_fold_vert((Pos){xx-side*4,yy+4,zz+2});
+  WingFoldVert d=wing_fold_vert((Pos){side*(39-j*3),yy+12+(side>0?2:0),zz-7});
+  HEAD_F(&a,&b,&d,0x651006);HEAD_F(&b,&c,&d,0x3e0704);HEAD_F(&c,&a,&d,0x960d06);HEAD_F(&a,&c,&b,0x320403);
+ }
+ #undef HEAD_T
+ #undef HEAD_F
+}
+static void wing_rider_head(int bob,int red){
+ if(red||(day_hurt_timer&&(day_hurt_timer&4)))wing_rider_head_legacy(bob,red);
+ else wing_rider_head_normal(bob);
 }
 // C204, C238 and C248 show long dark red-brown boot shafts,
 // narrowed ankles and broad angular toes, not short round shoes.

@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.174`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.175`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.174 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.174/malice-calibration.exe) |
-| v0.174 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.174/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.174/malice-calibration.cue) |
+| v0.175 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.175/malice-calibration.exe) |
+| v0.175 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.175/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.175/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.174/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.175/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.174 side-tree collision proof](verification/test-wing-side-v174.log) confirms 1,182 prior penetrating root positions eliminated in six actual route runs, 215 standard wing poses and 320 full screenshots unchanged, and zero dropped GPU packets. [Clean build comparison](verification/verify-v174-build.log) confirms byte-identical EXE/BIN/CUE. [Verification guards](verification/v169-verification-guards.log) fail closed under optimized Python. Prior verified versions and evidence remain available.
+**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.175 head and binding proof](verification/test-wing-head-v175.log) confirms 215 paired actual native poses, exact route records, seven unchanged red-airborne views and zero rejected GPU packets. [Clean build comparison](verification/verify-v175-build.log) confirms byte-identical EXE/BIN/CUE. [Verification guards](verification/v169-verification-guards.log) fail closed under optimized Python. Prior verified versions and evidence remain available.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -37,7 +37,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 
 | Recorded selector | Location | Reconstruction status |
 |---|---|---|
-| 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation; refined rider appendages and head and local illumination, bark and forest floor materials, sculpted trunks and roots, round luminous orb and separate leading form with animated amber crest and a curved golden visual connection, refined wide stance, dark legs and sculpted red-brown boots, fitted cropped vest, pale waist, slender articulated arms and red gloves; corrected side-tree collision with tapered steering support; refined six tutorial pages and late tunnel geometry/material/flame opening/illumination, golden ground motif red heart and warning signs, outdoor flame arches and stumps; lossless atlas memory optimization and late exterior green lighting, golden bark material and side branch, broader airborne appendage animation, closed folded red-gold shell geometry, independently refined crimson/gold material and red rider lighting and bent green-crowned stalk and gold crystals |
+| 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation; refined rider appendages, deep crimson hair, dark headband, sculpted pale lower crescent, side wisps, pale root bindings and local illumination, bark and forest floor materials, sculpted trunks and roots, round luminous orb and separate leading form with animated amber crest and a curved golden visual connection, refined wide stance, dark legs and sculpted red-brown boots, fitted cropped vest, pale waist, slender articulated arms and red gloves; corrected side-tree collision with tapered steering support; refined six tutorial pages and late tunnel geometry/material/flame opening/illumination, golden ground motif red heart and warning signs, outdoor flame arches and stumps; lossless atlas memory optimization and late exterior green lighting, golden bark material and side branch, broader airborne appendage animation, closed folded red-gold shell geometry, independently refined crimson/gold material and red rider lighting and bent green-crowned stalk and gold crystals |
 | 6 / 1 / 2 | Feline woods, witch, nest, lily pond | Partial playable native recreation; refined feline head and elongated green eyes, body, elongated curved brush silhouette and pond; corrected unsupported floor movement and stationary blocked gait; witch silhouette and hands refined; corrected witch-house side collision; both ground atlases now losslessly indexed |
 | 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight and muted emerald terrain and late folded leaf clumps; flared opponent mallet with integrated cross, tapered opponent shell with elongated sockets and blue-rim cap; revised human Alice, elongated green eyes, pale angular hands and cuffs, compact ponytails and separated forehead locks, olive Bat shaft and silver relief, boots, riddle speaker skull, robe, collar and upright form, hut and flanking scenic cliffs |
 | 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation; sculpted orange-green plant and early ochre floor/shadows and layered rocks, bark, late floor lighting and flank refined; solid flared trunk bases and corrected blocked gait/footprints; lossless texture memory optimization |
@@ -47,7 +47,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.174, side-tree collision):** Actual rendered low trunk and root boundaries now constrain the rider’s lateral path smoothly. All tested side routes retain 5/5 health, jumps, forward progress, and ordinary gameplay, with 1,182 previously penetrating root positions eliminated across both formats. [Evidence notes](docs/wing-side-v174.md).
+**Latest milestone (v0.175, rider rear head):** Dark crimson hair, a near-black band, curved pale lower face/neck region, angular wisps and pale bindings approximate the original PS1 tutorial views. The previous red-airborne appearance, collision correction and gameplay are retained. [Evidence notes](docs/wing-head-v175.md).
 
 **Next:** verify blocked movement in other areas and collision behavior, and continue evidence-guided character, scene and interface refinement. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 
