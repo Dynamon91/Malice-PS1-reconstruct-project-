@@ -1,0 +1,8 @@
+C730 day-cliff-approach.ppm: matching local hue percentile L1 distance 194.0 -> 23.0
+C725 day-cliff-cap1.ppm: matching local hue percentile L1 distance 585.0 -> 46.0
+C730 day-cliff-cap1.ppm: matching local hue percentile L1 distance 220.0 -> 34.0
+C725 day-cliff-cap2.ppm: matching local hue percentile L1 distance 585.0 -> 46.0
+C730 day-cliff-cap2.ppm: matching local hue percentile L1 distance 215.0 -> 32.0
+C725 day-cliff-cap3.ppm: matching local hue percentile L1 distance 585.0 -> 46.0
+C730 day-cliff-cap3.ppm: matching local hue percentile L1 distance 199.0 -> 41.0
+PASS all seven matching local color comparisons improve, NOT a global fidelity score
