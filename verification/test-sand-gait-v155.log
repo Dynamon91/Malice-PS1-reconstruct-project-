@@ -1,0 +1,7 @@
+PASS exe trunk: 35 stationary collisions unchanged, phantom prints 5→0, gait active 35→0; retreat210 and3 actual stamps preserved
+PASS exe rock: 35 stationary collisions unchanged, phantom prints 5→0, gait active 35→0; retreat210 and3 actual stamps preserved
+PASS exe: 67 other-area/earlier collision views exact; early trunk collision state exact (2 intended gait phase changes); Area7 81/17 changed11802,597 state records exact modulo85 render-work counters, same benchmark and zero drops; 240 each
+PASS cue trunk: 35 stationary collisions unchanged, phantom prints 5→0, gait active 35→0; retreat210 and3 actual stamps preserved
+PASS cue rock: 35 stationary collisions unchanged, phantom prints 5→0, gait active 35→0; retreat210 and3 actual stamps preserved
+PASS cue: 67 other-area/earlier collision views exact; early trunk collision state exact (2 intended gait phase changes); Area7 81/17 changed11802,597 state records exact modulo85 render-work counters, same benchmark and zero drops; 240 each
+PASS 320 full controller-suite captures: 8 local gait/footprint changes, 6277 pixels;312 unchanged

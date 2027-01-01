@@ -73,12 +73,17 @@ static void sand_step(unsigned keys,unsigned pressed){
  if(keys&PAD_L1)yaw=(yaw-32)&4095;if(keys&PAD_R1)yaw=(yaw+32)&4095;
  int dx=!!(keys&PAD_RIGHT)-!!(keys&PAD_LEFT),dz=!!(keys&PAD_UP)-!!(keys&PAD_DOWN);
  if((pressed&PAD_CROSS)&&grounded){grounded=0;vy=-21;jump_age=0;g_trace.jumps++;}
+ int oldx=player.x,oldz=player.z;
  int nx=player.x+mul(icos(yaw),dx*10)+mul(isin(yaw),dz*10),nz=player.z-mul(isin(yaw),dx*10)+mul(icos(yaw),dz*10);
  int h=sand_height(nx,nz);
  if(h!=9999&&!sand_trunk_solid(nx,nz)&&((grounded&&abs_i(h-player.y)<=7)||(!grounded&&player.y<=h+1))){
   player.x=nx;player.z=nz;if(grounded)player.y=h;
  }else if(dx||dz){sand_walls++;g_trace.collisions++;}
- alice_motion=!!(dx||dz);if(alice_motion){steps++;int a=dz>0?(dx>0?512:dx<0?3584:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(a+yaw)&4095;}
+ /* Blocked grounded input still turns Alice toward the intended heading,
+  * but a stationary root cannot advance gait or stamp a footprint. */
+ int moved=(player.x!=oldx||player.z!=oldz);
+ alice_motion=!!(dx||dz)&&(!grounded||moved);
+ if(dx||dz){if(alice_motion)steps++;int a=dz>0?(dx>0?512:dx<0?3584:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(a+yaw)&4095;}
  if(!grounded){player.y+=vy;vy+=2;jump_age++;if(-player.y>peak)peak=-player.y;
   h=sand_height(player.x,player.z);
   if(player.y>=h&&vy>0){player.y=h;vy=0;grounded=1;sand_lands++;g_trace.landings++;if(player.z<3220&&(h==-42||h==-65))sand_rocks++;if(player.z>3220&&h<0)sand_late_lands++;}
@@ -90,7 +95,7 @@ static void sand_step(unsigned keys,unsigned pressed){
  if(player.x<-430&&player.z>=3850&&player.z<=4800)sand_pale_seen=1;
  if(player.z>=4960&&player.y<=-75&&abs_i(player.x)<=145)sand_shelf_seen=1;
  for(int i=0;i<16;i++)if(sand_prints[i].age)sand_prints[i].age--;
- if(player.z>3220&&grounded&&!player.y&&alice_motion&&++sand_step_tick%7==0){
+ if(player.z>3220&&grounded&&!player.y&&moved&&alice_motion&&++sand_step_tick%7==0){
   SandPrint *q=&sand_prints[sand_foot_head++&15];int off=(sand_foot_count&1)?12:-12;
   q->x=player.x+mul(icos(alice_heading),off);q->z=player.z-mul(isin(alice_heading),off);q->age=100;sand_foot_count++;
  }

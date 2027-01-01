@@ -1,0 +1,6 @@
+build
+PASS retail alloc/load: ELF highest allocated 801f3d20; PT_LOAD end 801f3d20; EXE padded end 801a5800; exact EXE embedded in BIN
+PASS boot metadata: entry 80074964; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 49872 bytes (not runtime free memory)
+<local workspace>
+PASS retail alloc/load: ELF highest allocated 801f3d20; PT_LOAD end 801f3d20; EXE padded end 801a5800; exact EXE embedded in BIN
+PASS boot metadata: entry 80074964; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 49872 bytes (not runtime free memory)
