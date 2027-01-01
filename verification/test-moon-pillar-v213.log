@@ -1,0 +1,47 @@
+PASS exact source diff: only pillar material, UVs and existing edge-strip tint; geometry, collider, gameplay and other assets unchanged
+exe full PASS retail states and packet/VBlank records exact; 320 native views; 10 changed; 181288 pixels on actual pillar marker
+exe moonhazard-pace PASS retail states and packet/VBlank records exact; 40 native views; 39 changed; 1168871 pixels on actual pillar marker
+exe moonhazardclose-pace PASS retail states and packet/VBlank records exact; 40 native views; 39 changed; 913776 pixels on actual pillar marker
+exe moonpinknear PASS retail states and packet/VBlank records exact; 17 native views; 17 changed; 168343 pixels on actual pillar marker
+exe moonpinkfast PASS retail states and packet/VBlank records exact; 17 native views; 14 changed; 121363 pixels on actual pillar marker
+cue full PASS retail states and packet/VBlank records exact; 320 native views; 10 changed; 181288 pixels on actual pillar marker
+cue moonhazard-pace PASS retail states and packet/VBlank records exact; 40 native views; 39 changed; 1168871 pixels on actual pillar marker
+cue moonhazardclose-pace PASS retail states and packet/VBlank records exact; 40 native views; 39 changed; 913776 pixels on actual pillar marker
+cue moonpinknear PASS retail states and packet/VBlank records exact; 17 native views; 17 changed; 168343 pixels on actual pillar marker
+cue moonpinkfast PASS retail states and packet/VBlank records exact; 17 native views; 14 changed; 121363 pixels on actual pillar marker
+full EXE/CUE exact 320
+moonhazard-pace EXE/CUE exact 40
+moonhazardclose-pace EXE/CUE exact 40
+moonpinknear EXE/CUE exact 17
+moonpinkfast EXE/CUE exact 17
+C1626 hazard-sweep-safe-000.ppm: local percentile L1 distance 370.0 -> 29.0
+C1627 hazard-sweep-safe-000.ppm: local percentile L1 distance 348.0 -> 33.0
+C1626 hazard-orbit-016.ppm: local percentile L1 distance 362.0 -> 29.0
+C1627 hazard-orbit-016.ppm: local percentile L1 distance 340.0 -> 33.0
+C1626 hazard-orbit-096.ppm: local percentile L1 distance 378.0 -> 29.0
+C1627 hazard-orbit-096.ppm: local percentile L1 distance 356.0 -> 33.0
+C1626 hazard-contact-004.ppm: local percentile L1 distance 386.0 -> 29.0
+C1627 hazard-contact-004.ppm: local percentile L1 distance 364.0 -> 33.0
+PASS all eight local color comparisons improve, NOT a global fidelity score
+MOONLOAD cold state 4 VBlanks next 1 frame 109 root 0 0 0 tick 1
+PINKVRAM cold count 1 hash 563ebb1e bad 0 adjacent 0
+MOONLOAD reload-1 state 4 VBlanks next 1 frame 1441 root 0 0 0 tick 1
+PINKVRAM reload-1 count 2 hash 563ebb1e bad 0 adjacent 0
+MOONLOAD reload-2 state 4 VBlanks next 1 frame 1452 root 0 0 0 tick 1
+PINKVRAM reload-2 count 3 hash 563ebb1e bad 0 adjacent 0
+PASS MOONLOAD three actual area transitions
+MOONLOAD cold state 4 VBlanks next 1 frame 109 root 0 0 0 tick 1
+PINKVRAM cold count 1 hash 563ebb1e bad 0 adjacent 0
+MOONLOAD reload-1 state 4 VBlanks next 1 frame 1441 root 0 0 0 tick 1
+PINKVRAM reload-1 count 2 hash 563ebb1e bad 0 adjacent 0
+MOONLOAD reload-2 state 4 VBlanks next 1 frame 1452 root 0 0 0 tick 1
+PINKVRAM reload-2 count 3 hash 563ebb1e bad 0 adjacent 0
+PASS MOONLOAD three actual area transitions
+MOONLOAD cold state 3 VBlanks next 1 frame 109 root 0 0 0 tick 1
+MOONLOAD reload-1 state 3 VBlanks next 1 frame 1441 root 0 0 0 tick 1
+MOONLOAD reload-2 state 3 VBlanks next 1 frame 1452 root 0 0 0 tick 1
+PASS MOONLOAD three actual area transitions
+MOONLOAD cold state 3 VBlanks next 1 frame 109 root 0 0 0 tick 1
+MOONLOAD reload-1 state 3 VBlanks next 1 frame 1441 root 0 0 0 tick 1
+MOONLOAD reload-2 state 3 VBlanks next 1 frame 1452 root 0 0 0 tick 1
+PASS MOONLOAD three actual area transitions

@@ -1,0 +1,9 @@
+C1626 hazard-sweep-safe-000.ppm: local percentile L1 distance 370.0 -> 29.0
+C1627 hazard-sweep-safe-000.ppm: local percentile L1 distance 348.0 -> 33.0
+C1626 hazard-orbit-016.ppm: local percentile L1 distance 362.0 -> 29.0
+C1627 hazard-orbit-016.ppm: local percentile L1 distance 340.0 -> 33.0
+C1626 hazard-orbit-096.ppm: local percentile L1 distance 378.0 -> 29.0
+C1627 hazard-orbit-096.ppm: local percentile L1 distance 356.0 -> 33.0
+C1626 hazard-contact-004.ppm: local percentile L1 distance 386.0 -> 29.0
+C1627 hazard-contact-004.ppm: local percentile L1 distance 364.0 -> 33.0
+PASS all eight local color comparisons improve, NOT a global fidelity score

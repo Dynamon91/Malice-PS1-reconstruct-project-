@@ -7,6 +7,7 @@
 #include "moon_chamber_texture.h"
 #include "moon_relief_texture.h"
 #include "moon_final_wall_texture.h"
+#include "moon_pillar_texture.h"
 static uint16_t moon_page,moon_platform_page,moon_chamber_page,moon_relief_page;
 static unsigned moon_final_seen,moon_gem_mask,moon_gem_flash,moon_gem_last,moon_purple_seen,moon_purple_jumps,moon_sweep_tick,moon_end_state,moon_end_tick;
 enum {MOON_GEMS=8,MOON_PINK_X=1260,MOON_PINK_Z=2010,MOON_HAZARD_X=1620,MOON_HAZARD_Z=2250};
@@ -34,7 +35,7 @@ static void moon_load(void){
  dialog_upload_indexed(&r0,(IndexedTexture)INDEXED_TEXTURE(moon_atlas_stone));
  dialog_upload_indexed(&r1,(IndexedTexture)INDEXED_TEXTURE(moon_atlas_cloud));
  dialog_upload(&r2,(PackedTexture)PACKED_TEXTURE(moon_atlas_celestial_rle));
- moon_page=getTPage(2,0,640,256);RECT p={768,256,128,64};LoadImage(&p,(const uint32_t*)moon_platform_tex);DrawSync(0);moon_platform_page=getTPage(2,0,768,256);RECT q={896,256,64,64};LoadImage(&q,(const uint32_t*)moon_chamber_tex);DrawSync(0);moon_chamber_page=getTPage(2,0,896,256);RECT r={960,256,64,64};LoadImage(&r,(const uint32_t*)moon_relief_pink_tex);DrawSync(0);moon_relief_page=getTPage(2,0,960,256);RECT wall={768,320,64,64};LoadImage(&wall,(const uint32_t*)moon_final_wall_tex);DrawSync(0);day_alice_load();day_combat_load();moon_reset();
+ moon_page=getTPage(2,0,640,256);RECT p={768,256,128,64};LoadImage(&p,(const uint32_t*)moon_platform_tex);DrawSync(0);moon_platform_page=getTPage(2,0,768,256);RECT q={896,256,64,64};LoadImage(&q,(const uint32_t*)moon_chamber_tex);DrawSync(0);moon_chamber_page=getTPage(2,0,896,256);RECT r={960,256,64,64};LoadImage(&r,(const uint32_t*)moon_relief_pink_tex);DrawSync(0);moon_relief_page=getTPage(2,0,960,256);RECT wall={768,320,64,64};LoadImage(&wall,(const uint32_t*)moon_final_wall_tex);DrawSync(0);RECT pillar={832,320,64,64};LoadImage(&pillar,(const uint32_t*)moon_pillar_tex);DrawSync(0);day_alice_load();day_combat_load();moon_reset();
 }
 static int moon_old_floor(int x,int z){
  return (x>=-190&&x<=190&&z>=-340&&z<=900)||
@@ -493,11 +494,11 @@ static void moon_gem_draw(int x,int y,int z,int r,int a,unsigned top,unsigned si
 }
 static void moon_twisted_pillar(int x,int z,int r){
  int old=cull_back;cull_back=0;
- uint16_t was=tpage;tpage=moon_page;texture_tint=0x3a6649;
+ uint16_t was=tpage;tpage=moon_platform_page;texture_tint=0x808080;
  Pos p[4][8];for(int j=0;j<4;j++)for(int i=0;i<8;i++){int a=i*512+j*200,rr=r+(j==0?13:j==3?6:0);p[j][i]=(Pos){x+mul(rr,icos(a)),-55-j*122,z+mul(rr,isin(a))};}
  for(int j=0;j<3;j++)for(int i=0;i<8;i++){int k=(i+1)&7;
- f_texquad(p[j+1][i],p[j+1][k],p[j][i],p[j][k],0,0,63,63);
- Pos a=p[j+1][i],b=p[j][i],u={a.x+mul(12,icos(i*512)),a.y,a.z+mul(12,isin(i*512))},v={b.x+mul(12,icos(i*512)),b.y,b.z+mul(12,isin(i*512))};quad(a,u,b,v,0x223e2c);}
+ f_texquad(p[j+1][i],p[j+1][k],p[j][i],p[j][k],64,64+63-(j+1)*21,127,64+63-j*21);
+ Pos a=p[j+1][i],b=p[j][i],u={a.x+mul(12,icos(i*512)),a.y,a.z+mul(12,isin(i*512))},v={b.x+mul(12,icos(i*512)),b.y,b.z+mul(12,isin(i*512))};quad(a,u,b,v,0x051b17);}
  texture_tint=0;tpage=was;cull_back=old;
 }
 /* C1623/C1625: broad mottled magenta body and golden lower rim.
