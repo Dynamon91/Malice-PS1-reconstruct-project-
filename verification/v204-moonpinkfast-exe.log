@@ -1,0 +1,306 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v204-pink-facet4/build/malice-calibration.exe[+cue] (1597440 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:54
+End 00:12:54 (sector 954)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+MOONPINK approach 0 frame 2537 root 1160 -55 2010 yaw 1024 heading 3072 zoom 0 hp 4 gems 1f jumps 0 drop 0
+PINKPACKET 0 1 frame 2538 root 1160 -55 2010 yaw 1024 bytes 36600 drop 0
+PINKPACKET 0 2 frame 2539 root 1160 -55 2010 yaw 1056 bytes 35996 drop 0
+PINKPACKET 0 3 frame 2540 root 1160 -55 2010 yaw 1088 bytes 35832 drop 0
+PINKPACKET 0 4 frame 2541 root 1160 -55 2010 yaw 1120 bytes 35280 drop 0
+PINKPACKET 0 5 frame 2542 root 1160 -55 2010 yaw 1152 bytes 35012 drop 0
+PINKPACKET 0 6 frame 2543 root 1160 -55 2010 yaw 1184 bytes 34736 drop 0
+PINKPACKET 0 7 frame 2544 root 1160 -55 2010 yaw 1216 bytes 34276 drop 0
+PINKPACKET 0 8 frame 2545 root 1160 -55 2010 yaw 1248 bytes 34320 drop 0
+PINKPACKET 0 9 frame 2546 root 1160 -55 2010 yaw 1280 bytes 33824 drop 0
+PINKPACKET 0 10 frame 2547 root 1160 -55 2010 yaw 1312 bytes 33336 drop 0
+PINKPACKET 0 11 frame 2548 root 1160 -55 2010 yaw 1344 bytes 33096 drop 0
+PINKPACKET 0 12 frame 2549 root 1160 -55 2010 yaw 1376 bytes 32912 drop 0
+PINKPACKET 0 13 frame 2550 root 1160 -55 2010 yaw 1408 bytes 34216 drop 0
+PINKPACKET 0 14 frame 2551 root 1160 -55 2010 yaw 1440 bytes 33868 drop 0
+PINKPACKET 0 15 frame 2552 root 1160 -55 2010 yaw 1472 bytes 33852 drop 0
+PINKPACKET 0 16 frame 2553 root 1160 -55 2010 yaw 1504 bytes 33824 drop 0
+MOONPINK orbit 16 frame 2553 root 1160 -55 2010 yaw 1504 heading 3072 zoom 0 hp 4 gems 1f jumps 0 drop 0
+PINKPACKET 0 17 frame 2554 root 1160 -55 2010 yaw 1536 bytes 33508 drop 0
+PINKPACKET 0 18 frame 2555 root 1160 -55 2010 yaw 1568 bytes 33036 drop 0
+PINKPACKET 0 19 frame 2556 root 1160 -55 2010 yaw 1600 bytes 32948 drop 0
+PINKPACKET 0 20 frame 2557 root 1160 -55 2010 yaw 1632 bytes 33044 drop 0
+PINKPACKET 0 21 frame 2558 root 1160 -55 2010 yaw 1664 bytes 32984 drop 0
+PINKPACKET 0 22 frame 2559 root 1160 -55 2010 yaw 1696 bytes 32376 drop 0
+PINKPACKET 0 23 frame 2560 root 1160 -55 2010 yaw 1728 bytes 32660 drop 0
+PINKPACKET 0 24 frame 2561 root 1160 -55 2010 yaw 1760 bytes 32660 drop 0
+PINKPACKET 0 25 frame 2562 root 1160 -55 2010 yaw 1792 bytes 32604 drop 0
+PINKPACKET 0 26 frame 2563 root 1160 -55 2010 yaw 1824 bytes 32196 drop 0
+PINKPACKET 0 27 frame 2564 root 1160 -55 2010 yaw 1856 bytes 31912 drop 0
+PINKPACKET 0 28 frame 2565 root 1160 -55 2010 yaw 1888 bytes 32080 drop 0
+PINKPACKET 0 29 frame 2566 root 1160 -55 2010 yaw 1920 bytes 31752 drop 0
+PINKPACKET 0 30 frame 2567 root 1160 -55 2010 yaw 1952 bytes 33816 drop 0
+PINKPACKET 0 31 frame 2568 root 1160 -55 2010 yaw 1984 bytes 35056 drop 0
+PINKPACKET 0 32 frame 2569 root 1160 -55 2010 yaw 2016 bytes 30512 drop 0
+MOONPINK orbit 32 frame 2569 root 1160 -55 2010 yaw 2016 heading 3072 zoom 0 hp 4 gems 1f jumps 0 drop 0
+PINKPACKET 0 33 frame 2570 root 1160 -55 2010 yaw 2048 bytes 30292 drop 0
+PINKPACKET 0 34 frame 2571 root 1160 -55 2010 yaw 2080 bytes 30580 drop 0
+PINKPACKET 0 35 frame 2572 root 1160 -55 2010 yaw 2112 bytes 30572 drop 0
+PINKPACKET 0 36 frame 2573 root 1160 -55 2010 yaw 2144 bytes 30512 drop 0
+PINKPACKET 0 37 frame 2574 root 1160 -55 2010 yaw 2176 bytes 30400 drop 0
+PINKPACKET 0 38 frame 2575 root 1160 -55 2010 yaw 2208 bytes 30260 drop 0
+PINKPACKET 0 39 frame 2576 root 1160 -55 2010 yaw 2240 bytes 29952 drop 0
+PINKPACKET 0 40 frame 2577 root 1160 -55 2010 yaw 2272 bytes 30232 drop 0
+PINKPACKET 0 41 frame 2578 root 1160 -55 2010 yaw 2304 bytes 30228 drop 0
+PINKPACKET 0 42 frame 2579 root 1160 -55 2010 yaw 2336 bytes 30324 drop 0
+PINKPACKET 0 43 frame 2580 root 1160 -55 2010 yaw 2368 bytes 30072 drop 0
+PINKPACKET 0 44 frame 2581 root 1160 -55 2010 yaw 2400 bytes 29844 drop 0
+PINKPACKET 0 45 frame 2582 root 1160 -55 2010 yaw 2432 bytes 29748 drop 0
+PINKPACKET 0 46 frame 2583 root 1160 -55 2010 yaw 2464 bytes 29788 drop 0
+PINKPACKET 0 47 frame 2584 root 1160 -55 2010 yaw 2496 bytes 29912 drop 0
+PINKPACKET 0 48 frame 2585 root 1160 -55 2010 yaw 2528 bytes 29776 drop 0
+MOONPINK orbit 48 frame 2585 root 1160 -55 2010 yaw 2528 heading 3072 zoom 0 hp 4 gems 1f jumps 0 drop 0
+PINKPACKET 0 49 frame 2586 root 1160 -55 2010 yaw 2560 bytes 29772 drop 0
+PINKPACKET 0 50 frame 2587 root 1160 -55 2010 yaw 2592 bytes 29888 drop 0
+PINKPACKET 0 51 frame 2588 root 1160 -55 2010 yaw 2624 bytes 29640 drop 0
+PINKPACKET 0 52 frame 2589 root 1160 -55 2010 yaw 2656 bytes 29656 drop 0
+PINKPACKET 0 53 frame 2590 root 1160 -55 2010 yaw 2688 bytes 29824 drop 0
+PINKPACKET 0 54 frame 2591 root 1160 -55 2010 yaw 2720 bytes 29644 drop 0
+PINKPACKET 0 55 frame 2592 root 1160 -55 2010 yaw 2752 bytes 29460 drop 0
+PINKPACKET 0 56 frame 2593 root 1160 -55 2010 yaw 2784 bytes 29572 drop 0
+PINKPACKET 0 57 frame 2594 root 1160 -55 2010 yaw 2816 bytes 29656 drop 0
+PINKPACKET 0 58 frame 2595 root 1160 -55 2010 yaw 2848 bytes 29560 drop 0
+PINKPACKET 0 59 frame 2596 root 1160 -55 2010 yaw 2880 bytes 29652 drop 0
+PINKPACKET 0 60 frame 2597 root 1160 -55 2010 yaw 2912 bytes 29436 drop 0
+PINKPACKET 0 61 frame 2598 root 1160 -55 2010 yaw 2944 bytes 29264 drop 0
+PINKPACKET 0 62 frame 2599 root 1160 -55 2010 yaw 2976 bytes 29600 drop 0
+PINKPACKET 0 63 frame 2600 root 1160 -55 2010 yaw 3008 bytes 29952 drop 0
+PINKPACKET 0 64 frame 2601 root 1160 -55 2010 yaw 3040 bytes 29548 drop 0
+MOONPINK orbit 64 frame 2601 root 1160 -55 2010 yaw 3040 heading 3072 zoom 0 hp 4 gems 1f jumps 0 drop 0
+PINKPACKET 0 65 frame 2602 root 1160 -55 2010 yaw 3072 bytes 29640 drop 0
+PINKPACKET 0 66 frame 2603 root 1160 -55 2010 yaw 3104 bytes 29712 drop 0
+PINKPACKET 0 67 frame 2604 root 1160 -55 2010 yaw 3136 bytes 29744 drop 0
+PINKPACKET 0 68 frame 2605 root 1160 -55 2010 yaw 3168 bytes 29672 drop 0
+PINKPACKET 0 69 frame 2606 root 1160 -55 2010 yaw 3200 bytes 45020 drop 0
+PINKPACKET 0 70 frame 2607 root 1160 -55 2010 yaw 3232 bytes 32956 drop 0
+PINKPACKET 0 71 frame 2608 root 1160 -55 2010 yaw 3264 bytes 30476 drop 0
+PINKPACKET 0 72 frame 2609 root 1160 -55 2010 yaw 3296 bytes 30412 drop 0
+PINKPACKET 0 73 frame 2610 root 1160 -55 2010 yaw 3328 bytes 30220 drop 0
+PINKPACKET 0 74 frame 2611 root 1160 -55 2010 yaw 3360 bytes 30964 drop 0
+PINKPACKET 0 75 frame 2612 root 1160 -55 2010 yaw 3392 bytes 31528 drop 0
+PINKPACKET 0 76 frame 2613 root 1160 -55 2010 yaw 3424 bytes 32020 drop 0
+PINKPACKET 0 77 frame 2614 root 1160 -55 2010 yaw 3456 bytes 31964 drop 0
+PINKPACKET 0 78 frame 2615 root 1160 -55 2010 yaw 3488 bytes 31932 drop 0
+PINKPACKET 0 79 frame 2616 root 1160 -55 2010 yaw 3520 bytes 32776 drop 0
+PINKPACKET 0 80 frame 2617 root 1160 -55 2010 yaw 3552 bytes 32616 drop 0
+MOONPINK orbit 80 frame 2617 root 1160 -55 2010 yaw 3552 heading 3072 zoom 0 hp 4 gems 1f jumps 0 drop 0
+PINKPACKET 0 81 frame 2618 root 1160 -55 2010 yaw 3584 bytes 32968 drop 0
+PINKPACKET 0 82 frame 2619 root 1160 -55 2010 yaw 3616 bytes 32932 drop 0
+PINKPACKET 0 83 frame 2620 root 1160 -55 2010 yaw 3648 bytes 33452 drop 0
+PINKPACKET 0 84 frame 2621 root 1160 -55 2010 yaw 3680 bytes 33072 drop 0
+PINKPACKET 0 85 frame 2622 root 1160 -55 2010 yaw 3712 bytes 33608 drop 0
+PINKPACKET 0 86 frame 2623 root 1160 -55 2010 yaw 3744 bytes 33796 drop 0
+PINKPACKET 0 87 frame 2624 root 1160 -55 2010 yaw 3776 bytes 34324 drop 0
+PINKPACKET 0 88 frame 2625 root 1160 -55 2010 yaw 3808 bytes 34536 drop 0
+PINKPACKET 0 89 frame 2626 root 1160 -55 2010 yaw 3840 bytes 34948 drop 0
+PINKPACKET 0 90 frame 2627 root 1160 -55 2010 yaw 3872 bytes 35188 drop 0
+PINKPACKET 0 91 frame 2628 root 1160 -55 2010 yaw 3904 bytes 34916 drop 0
+PINKPACKET 0 92 frame 2629 root 1160 -55 2010 yaw 3936 bytes 34848 drop 0
+PINKPACKET 0 93 frame 2630 root 1160 -55 2010 yaw 3968 bytes 35084 drop 0
+PINKPACKET 0 94 frame 2631 root 1160 -55 2010 yaw 4000 bytes 35276 drop 0
+PINKPACKET 0 95 frame 2632 root 1160 -55 2010 yaw 4032 bytes 34888 drop 0
+PINKPACKET 0 96 frame 2633 root 1160 -55 2010 yaw 4064 bytes 35096 drop 0
+MOONPINK orbit 96 frame 2633 root 1160 -55 2010 yaw 4064 heading 3072 zoom 0 hp 4 gems 1f jumps 0 drop 0
+PINKPACKET 0 97 frame 2634 root 1160 -55 2010 yaw 0 bytes 34872 drop 0
+PINKPACKET 0 98 frame 2635 root 1160 -55 2010 yaw 32 bytes 34564 drop 0
+PINKPACKET 0 99 frame 2636 root 1160 -55 2010 yaw 64 bytes 34164 drop 0
+PINKPACKET 0 100 frame 2637 root 1160 -55 2010 yaw 96 bytes 34232 drop 0
+PINKPACKET 0 101 frame 2638 root 1160 -55 2010 yaw 128 bytes 34232 drop 0
+PINKPACKET 0 102 frame 2639 root 1160 -55 2010 yaw 160 bytes 34160 drop 0
+PINKPACKET 0 103 frame 2640 root 1160 -55 2010 yaw 192 bytes 33940 drop 0
+PINKPACKET 0 104 frame 2641 root 1160 -55 2010 yaw 224 bytes 33756 drop 0
+PINKPACKET 0 105 frame 2642 root 1160 -55 2010 yaw 256 bytes 34208 drop 0
+PINKPACKET 0 106 frame 2643 root 1160 -55 2010 yaw 288 bytes 33576 drop 0
+PINKPACKET 0 107 frame 2644 root 1160 -55 2010 yaw 320 bytes 34232 drop 0
+PINKPACKET 0 108 frame 2645 root 1160 -55 2010 yaw 352 bytes 34128 drop 0
+PINKPACKET 0 109 frame 2646 root 1160 -55 2010 yaw 384 bytes 34408 drop 0
+PINKPACKET 0 110 frame 2647 root 1160 -55 2010 yaw 416 bytes 34536 drop 0
+PINKPACKET 0 111 frame 2648 root 1160 -55 2010 yaw 448 bytes 34552 drop 0
+PINKPACKET 0 112 frame 2649 root 1160 -55 2010 yaw 480 bytes 34600 drop 0
+MOONPINK orbit 112 frame 2649 root 1160 -55 2010 yaw 480 heading 3072 zoom 0 hp 4 gems 1f jumps 0 drop 0
+PINKPACKET 0 113 frame 2650 root 1160 -55 2010 yaw 512 bytes 34744 drop 0
+PINKPACKET 0 114 frame 2651 root 1160 -55 2010 yaw 544 bytes 34496 drop 0
+PINKPACKET 0 115 frame 2652 root 1160 -55 2010 yaw 576 bytes 35224 drop 0
+PINKPACKET 0 116 frame 2653 root 1160 -55 2010 yaw 608 bytes 35188 drop 0
+PINKPACKET 0 117 frame 2654 root 1160 -55 2010 yaw 640 bytes 35792 drop 0
+PINKPACKET 0 118 frame 2655 root 1160 -55 2010 yaw 672 bytes 35956 drop 0
+PINKPACKET 0 119 frame 2656 root 1160 -55 2010 yaw 704 bytes 35780 drop 0
+PINKPACKET 0 120 frame 2657 root 1160 -55 2010 yaw 736 bytes 36252 drop 0
+PINKPACKET 0 121 frame 2658 root 1160 -55 2010 yaw 768 bytes 36196 drop 0
+PINKPACKET 0 122 frame 2659 root 1160 -55 2010 yaw 800 bytes 35952 drop 0
+PINKPACKET 0 123 frame 2660 root 1160 -55 2010 yaw 832 bytes 35940 drop 0
+PINKPACKET 0 124 frame 2661 root 1160 -55 2010 yaw 864 bytes 35824 drop 0
+PINKPACKET 0 125 frame 2662 root 1160 -55 2010 yaw 896 bytes 35848 drop 0
+PINKPACKET 0 126 frame 2663 root 1160 -55 2010 yaw 928 bytes 36360 drop 0
+PINKPACKET 0 127 frame 2664 root 1160 -55 2010 yaw 960 bytes 36180 drop 0
+PINKPACKET 0 128 frame 2665 root 1160 -55 2010 yaw 992 bytes 36288 drop 0
+MOONPINK orbit 128 frame 2665 root 1160 -55 2010 yaw 992 heading 3072 zoom 0 hp 4 gems 1f jumps 0 drop 0
+PINKSUMMARY 0 peak 45020 overflow 0
+PINKPACKET 1 1 frame 2672 root 1160 -55 2010 yaw 1024 bytes 35404 drop 0
+PINKPACKET 1 2 frame 2673 root 1160 -55 2010 yaw 1056 bytes 35312 drop 0
+PINKPACKET 1 3 frame 2674 root 1160 -55 2010 yaw 1088 bytes 33780 drop 0
+PINKPACKET 1 4 frame 2675 root 1160 -55 2010 yaw 1120 bytes 32968 drop 0
+PINKPACKET 1 5 frame 2676 root 1160 -55 2010 yaw 1152 bytes 32684 drop 0
+PINKPACKET 1 6 frame 2677 root 1160 -55 2010 yaw 1184 bytes 32052 drop 0
+PINKPACKET 1 7 frame 2678 root 1160 -55 2010 yaw 1216 bytes 31560 drop 0
+PINKPACKET 1 8 frame 2679 root 1160 -55 2010 yaw 1248 bytes 31164 drop 0
+PINKPACKET 1 9 frame 2680 root 1160 -55 2010 yaw 1280 bytes 31208 drop 0
+PINKPACKET 1 10 frame 2681 root 1160 -55 2010 yaw 1312 bytes 30752 drop 0
+PINKPACKET 1 11 frame 2682 root 1160 -55 2010 yaw 1344 bytes 30552 drop 0
+PINKPACKET 1 12 frame 2683 root 1160 -55 2010 yaw 1376 bytes 30212 drop 0
+PINKPACKET 1 13 frame 2684 root 1160 -55 2010 yaw 1408 bytes 32256 drop 0
+PINKPACKET 1 14 frame 2685 root 1160 -55 2010 yaw 1440 bytes 31600 drop 0
+PINKPACKET 1 15 frame 2686 root 1160 -55 2010 yaw 1472 bytes 31668 drop 0
+PINKPACKET 1 16 frame 2687 root 1160 -55 2010 yaw 1504 bytes 31324 drop 0
+MOONPINK orbit 144 frame 2687 root 1160 -55 2010 yaw 1504 heading 3072 zoom 1 hp 4 gems 1f jumps 0 drop 0
+PINKPACKET 1 17 frame 2688 root 1160 -55 2010 yaw 1536 bytes 30716 drop 0
+PINKPACKET 1 18 frame 2689 root 1160 -55 2010 yaw 1568 bytes 30916 drop 0
+PINKPACKET 1 19 frame 2690 root 1160 -55 2010 yaw 1600 bytes 30696 drop 0
+PINKPACKET 1 20 frame 2691 root 1160 -55 2010 yaw 1632 bytes 30444 drop 0
+PINKPACKET 1 21 frame 2692 root 1160 -55 2010 yaw 1664 bytes 30440 drop 0
+PINKPACKET 1 22 frame 2693 root 1160 -55 2010 yaw 1696 bytes 30356 drop 0
+PINKPACKET 1 23 frame 2694 root 1160 -55 2010 yaw 1728 bytes 30308 drop 0
+PINKPACKET 1 24 frame 2695 root 1160 -55 2010 yaw 1760 bytes 30828 drop 0
+PINKPACKET 1 25 frame 2696 root 1160 -55 2010 yaw 1792 bytes 30624 drop 0
+PINKPACKET 1 26 frame 2697 root 1160 -55 2010 yaw 1824 bytes 30536 drop 0
+PINKPACKET 1 27 frame 2698 root 1160 -55 2010 yaw 1856 bytes 30100 drop 0
+PINKPACKET 1 28 frame 2699 root 1160 -55 2010 yaw 1888 bytes 30204 drop 0
+PINKPACKET 1 29 frame 2700 root 1160 -55 2010 yaw 1920 bytes 31292 drop 0
+PINKPACKET 1 30 frame 2701 root 1160 -55 2010 yaw 1952 bytes 35604 drop 0
+PINKPACKET 1 31 frame 2702 root 1160 -55 2010 yaw 1984 bytes 31192 drop 0
+PINKPACKET 1 32 frame 2703 root 1160 -55 2010 yaw 2016 bytes 31904 drop 0
+MOONPINK orbit 160 frame 2703 root 1160 -55 2010 yaw 2016 heading 3072 zoom 1 hp 4 gems 1f jumps 0 drop 0
+PINKPACKET 1 33 frame 2704 root 1160 -55 2010 yaw 2048 bytes 32504 drop 0
+PINKPACKET 1 34 frame 2705 root 1160 -55 2010 yaw 2080 bytes 33440 drop 0
+PINKPACKET 1 35 frame 2706 root 1160 -55 2010 yaw 2112 bytes 35992 drop 0
+PINKPACKET 1 36 frame 2707 root 1160 -55 2010 yaw 2144 bytes 36428 drop 0
+PINKPACKET 1 37 frame 2708 root 1160 -55 2010 yaw 2176 bytes 37012 drop 0
+PINKPACKET 1 38 frame 2709 root 1160 -55 2010 yaw 2208 bytes 37984 drop 0
+PINKPACKET 1 39 frame 2710 root 1160 -55 2010 yaw 2240 bytes 39316 drop 0
+PINKPACKET 1 40 frame 2711 root 1160 -55 2010 yaw 2272 bytes 40704 drop 0
+PINKPACKET 1 41 frame 2712 root 1160 -55 2010 yaw 2304 bytes 41416 drop 0
+PINKPACKET 1 42 frame 2713 root 1160 -55 2010 yaw 2336 bytes 44828 drop 0
+PINKPACKET 1 43 frame 2714 root 1160 -55 2010 yaw 2368 bytes 45976 drop 0
+PINKPACKET 1 44 frame 2715 root 1160 -55 2010 yaw 2400 bytes 47176 drop 0
+PINKPACKET 1 45 frame 2716 root 1160 -55 2010 yaw 2432 bytes 47292 drop 0
+PINKPACKET 1 46 frame 2717 root 1160 -55 2010 yaw 2464 bytes 47652 drop 0
+PINKPACKET 1 47 frame 2718 root 1160 -55 2010 yaw 2496 bytes 47952 drop 0
+PINKPACKET 1 48 frame 2719 root 1160 -55 2010 yaw 2528 bytes 48596 drop 0
+MOONPINK orbit 176 frame 2719 root 1160 -55 2010 yaw 2528 heading 3072 zoom 1 hp 4 gems 1f jumps 0 drop 0
+PINKPACKET 1 49 frame 2720 root 1160 -55 2010 yaw 2560 bytes 48444 drop 0
+PINKPACKET 1 50 frame 2721 root 1160 -55 2010 yaw 2592 bytes 49188 drop 0
+PINKPACKET 1 51 frame 2722 root 1160 -55 2010 yaw 2624 bytes 49636 drop 0
+PINKPACKET 1 52 frame 2723 root 1160 -55 2010 yaw 2656 bytes 49592 drop 0
+PINKPACKET 1 53 frame 2724 root 1160 -55 2010 yaw 2688 bytes 50136 drop 0
+PINKPACKET 1 54 frame 2725 root 1160 -55 2010 yaw 2720 bytes 51068 drop 0
+PINKPACKET 1 55 frame 2726 root 1160 -55 2010 yaw 2752 bytes 50704 drop 0
+PINKPACKET 1 56 frame 2727 root 1160 -55 2010 yaw 2784 bytes 50120 drop 0
+PINKPACKET 1 57 frame 2728 root 1160 -55 2010 yaw 2816 bytes 49416 drop 0
+PINKPACKET 1 58 frame 2729 root 1160 -55 2010 yaw 2848 bytes 48400 drop 0
+PINKPACKET 1 59 frame 2730 root 1160 -55 2010 yaw 2880 bytes 47704 drop 0
+PINKPACKET 1 60 frame 2731 root 1160 -55 2010 yaw 2912 bytes 47224 drop 0
+PINKPACKET 1 61 frame 2732 root 1160 -55 2010 yaw 2944 bytes 46444 drop 0
+PINKPACKET 1 62 frame 2733 root 1160 -55 2010 yaw 2976 bytes 46260 drop 0
+PINKPACKET 1 63 frame 2734 root 1160 -55 2010 yaw 3008 bytes 45776 drop 0
+PINKPACKET 1 64 frame 2735 root 1160 -55 2010 yaw 3040 bytes 43912 drop 0
+MOONPINK orbit 192 frame 2735 root 1160 -55 2010 yaw 3040 heading 3072 zoom 1 hp 4 gems 1f jumps 0 drop 0
+PINKPACKET 1 65 frame 2736 root 1160 -55 2010 yaw 3072 bytes 42592 drop 0
+PINKPACKET 1 66 frame 2737 root 1160 -55 2010 yaw 3104 bytes 41896 drop 0
+PINKPACKET 1 67 frame 2738 root 1160 -55 2010 yaw 3136 bytes 41340 drop 0
+PINKPACKET 1 68 frame 2739 root 1160 -55 2010 yaw 3168 bytes 39368 drop 0
+PINKPACKET 1 69 frame 2740 root 1160 -55 2010 yaw 3200 bytes 38040 drop 0
+PINKPACKET 1 70 frame 2741 root 1160 -55 2010 yaw 3232 bytes 34860 drop 0
+PINKPACKET 1 71 frame 2742 root 1160 -55 2010 yaw 3264 bytes 41556 drop 0
+PINKPACKET 1 72 frame 2743 root 1160 -55 2010 yaw 3296 bytes 36828 drop 0
+PINKPACKET 1 73 frame 2744 root 1160 -55 2010 yaw 3328 bytes 32780 drop 0
+PINKPACKET 1 74 frame 2745 root 1160 -55 2010 yaw 3360 bytes 30020 drop 0
+PINKPACKET 1 75 frame 2746 root 1160 -55 2010 yaw 3392 bytes 29344 drop 0
+PINKPACKET 1 76 frame 2747 root 1160 -55 2010 yaw 3424 bytes 29136 drop 0
+PINKPACKET 1 77 frame 2748 root 1160 -55 2010 yaw 3456 bytes 29196 drop 0
+PINKPACKET 1 78 frame 2749 root 1160 -55 2010 yaw 3488 bytes 29124 drop 0
+PINKPACKET 1 79 frame 2750 root 1160 -55 2010 yaw 3520 bytes 29232 drop 0
+PINKPACKET 1 80 frame 2751 root 1160 -55 2010 yaw 3552 bytes 29180 drop 0
+MOONPINK orbit 208 frame 2751 root 1160 -55 2010 yaw 3552 heading 3072 zoom 1 hp 4 gems 1f jumps 0 drop 0
+PINKPACKET 1 81 frame 2752 root 1160 -55 2010 yaw 3584 bytes 29828 drop 0
+PINKPACKET 1 82 frame 2753 root 1160 -55 2010 yaw 3616 bytes 30396 drop 0
+PINKPACKET 1 83 frame 2754 root 1160 -55 2010 yaw 3648 bytes 29972 drop 0
+PINKPACKET 1 84 frame 2755 root 1160 -55 2010 yaw 3680 bytes 30480 drop 0
+PINKPACKET 1 85 frame 2756 root 1160 -55 2010 yaw 3712 bytes 31392 drop 0
+PINKPACKET 1 86 frame 2757 root 1160 -55 2010 yaw 3744 bytes 31232 drop 0
+PINKPACKET 1 87 frame 2758 root 1160 -55 2010 yaw 3776 bytes 31580 drop 0
+PINKPACKET 1 88 frame 2759 root 1160 -55 2010 yaw 3808 bytes 31508 drop 0
+PINKPACKET 1 89 frame 2760 root 1160 -55 2010 yaw 3840 bytes 31928 drop 0
+PINKPACKET 1 90 frame 2761 root 1160 -55 2010 yaw 3872 bytes 32300 drop 0
+PINKPACKET 1 91 frame 2762 root 1160 -55 2010 yaw 3904 bytes 32284 drop 0
+PINKPACKET 1 92 frame 2763 root 1160 -55 2010 yaw 3936 bytes 32388 drop 0
+PINKPACKET 1 93 frame 2764 root 1160 -55 2010 yaw 3968 bytes 32520 drop 0
+PINKPACKET 1 94 frame 2765 root 1160 -55 2010 yaw 4000 bytes 33052 drop 0
+PINKPACKET 1 95 frame 2766 root 1160 -55 2010 yaw 4032 bytes 32864 drop 0
+PINKPACKET 1 96 frame 2767 root 1160 -55 2010 yaw 4064 bytes 32060 drop 0
+MOONPINK orbit 224 frame 2767 root 1160 -55 2010 yaw 4064 heading 3072 zoom 1 hp 4 gems 1f jumps 0 drop 0
+PINKPACKET 1 97 frame 2768 root 1160 -55 2010 yaw 0 bytes 32300 drop 0
+PINKPACKET 1 98 frame 2769 root 1160 -55 2010 yaw 32 bytes 32344 drop 0
+PINKPACKET 1 99 frame 2770 root 1160 -55 2010 yaw 64 bytes 31788 drop 0
+PINKPACKET 1 100 frame 2771 root 1160 -55 2010 yaw 96 bytes 32056 drop 0
+PINKPACKET 1 101 frame 2772 root 1160 -55 2010 yaw 128 bytes 32196 drop 0
+PINKPACKET 1 102 frame 2773 root 1160 -55 2010 yaw 160 bytes 31764 drop 0
+PINKPACKET 1 103 frame 2774 root 1160 -55 2010 yaw 192 bytes 31876 drop 0
+PINKPACKET 1 104 frame 2775 root 1160 -55 2010 yaw 224 bytes 32604 drop 0
+PINKPACKET 1 105 frame 2776 root 1160 -55 2010 yaw 256 bytes 32504 drop 0
+PINKPACKET 1 106 frame 2777 root 1160 -55 2010 yaw 288 bytes 32600 drop 0
+PINKPACKET 1 107 frame 2778 root 1160 -55 2010 yaw 320 bytes 33364 drop 0
+PINKPACKET 1 108 frame 2779 root 1160 -55 2010 yaw 352 bytes 33644 drop 0
+PINKPACKET 1 109 frame 2780 root 1160 -55 2010 yaw 384 bytes 34024 drop 0
+PINKPACKET 1 110 frame 2781 root 1160 -55 2010 yaw 416 bytes 34160 drop 0
+PINKPACKET 1 111 frame 2782 root 1160 -55 2010 yaw 448 bytes 34400 drop 0
+PINKPACKET 1 112 frame 2783 root 1160 -55 2010 yaw 480 bytes 34920 drop 0
+MOONPINK orbit 240 frame 2783 root 1160 -55 2010 yaw 480 heading 3072 zoom 1 hp 4 gems 1f jumps 0 drop 0
+PINKPACKET 1 113 frame 2784 root 1160 -55 2010 yaw 512 bytes 34784 drop 0
+PINKPACKET 1 114 frame 2785 root 1160 -55 2010 yaw 544 bytes 35436 drop 0
+PINKPACKET 1 115 frame 2786 root 1160 -55 2010 yaw 576 bytes 35216 drop 0
+PINKPACKET 1 116 frame 2787 root 1160 -55 2010 yaw 608 bytes 35356 drop 0
+PINKPACKET 1 117 frame 2788 root 1160 -55 2010 yaw 640 bytes 37380 drop 0
+PINKPACKET 1 118 frame 2789 root 1160 -55 2010 yaw 672 bytes 37632 drop 0
+PINKPACKET 1 119 frame 2790 root 1160 -55 2010 yaw 704 bytes 37264 drop 0
+PINKPACKET 1 120 frame 2791 root 1160 -55 2010 yaw 736 bytes 37284 drop 0
+PINKPACKET 1 121 frame 2792 root 1160 -55 2010 yaw 768 bytes 37380 drop 0
+PINKPACKET 1 122 frame 2793 root 1160 -55 2010 yaw 800 bytes 37140 drop 0
+PINKPACKET 1 123 frame 2794 root 1160 -55 2010 yaw 832 bytes 36736 drop 0
+PINKPACKET 1 124 frame 2795 root 1160 -55 2010 yaw 864 bytes 37016 drop 0
+PINKPACKET 1 125 frame 2796 root 1160 -55 2010 yaw 896 bytes 36768 drop 0
+PINKPACKET 1 126 frame 2797 root 1160 -55 2010 yaw 928 bytes 36868 drop 0
+PINKPACKET 1 127 frame 2798 root 1160 -55 2010 yaw 960 bytes 36516 drop 0
+PINKPACKET 1 128 frame 2799 root 1160 -55 2010 yaw 992 bytes 36112 drop 0
+MOONPINK orbit 256 frame 2799 root 1160 -55 2010 yaw 992 heading 3072 zoom 1 hp 4 gems 1f jumps 0 drop 0
+PINKSUMMARY 1 peak 51068 overflow 0
+PASS MOONPINK actual approach and normal/close orbit, existing object interaction unchanged
+Lightrec RAM usage: IR 157 KiB, CODE 697 KiB, MIPS 138 KiB, TOTAL 3697 KiB, avg. IPI 5.049867

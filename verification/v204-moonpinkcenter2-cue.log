@@ -1,0 +1,108 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v204-pink-facet4/build/malice-calibration.cue[+cue] (1891008 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:54
+End 00:12:54 (sector 954)
+CheckCdrom: missing lic sector?
+CD-ROM Label: MALICE_CALIBRATION              
+CD-ROM ID: MALICEEXE
+CD-ROM EXE Name: MALICE.EXE;1
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+manual booting 'MALICE.EXE;1' pc=80085578
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+PINKCENTER standing 0 frame 2524 root 1260 -55 2010 yaw 1024 hp 4 gems 1f jumps 0 seen 1 drop 0
+MOONPINK center-standing 0 frame 2524 root 1260 -55 2010 yaw 1024 heading 1024 zoom 0 hp 4 gems 1f jumps 0 drop 0
+PINKCENTER jump 0 frame 2525 root 1260 -55 2010 yaw 1024 hp 4 gems 1f jumps 0 seen 1 drop 0
+PINKCENTER jump 1 frame 2526 root 1260 -74 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 2 frame 2527 root 1260 -91 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 3 frame 2528 root 1260 -106 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 4 frame 2529 root 1260 -119 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 5 frame 2530 root 1260 -130 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+MOONPINK center-jump 5 frame 2530 root 1260 -130 2010 yaw 1024 heading 1024 zoom 0 hp 4 gems 1f jumps 1 drop 0
+PINKCENTER jump 6 frame 2531 root 1260 -139 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 7 frame 2532 root 1260 -146 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 8 frame 2533 root 1260 -151 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 9 frame 2534 root 1260 -154 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 10 frame 2535 root 1260 -155 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+MOONPINK center-jump 10 frame 2535 root 1260 -155 2010 yaw 1024 heading 1024 zoom 0 hp 4 gems 1f jumps 1 drop 0
+PINKCENTER jump 11 frame 2536 root 1260 -154 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 12 frame 2537 root 1260 -151 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 13 frame 2538 root 1260 -146 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 14 frame 2539 root 1260 -139 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 15 frame 2540 root 1260 -130 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 16 frame 2541 root 1260 -119 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 17 frame 2542 root 1260 -106 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 18 frame 2543 root 1260 -91 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 19 frame 2544 root 1260 -74 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 20 frame 2545 root 1260 -55 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+MOONPINK center-jump 20 frame 2545 root 1260 -55 2010 yaw 1024 heading 1024 zoom 0 hp 4 gems 1f jumps 1 drop 0
+PINKCENTER jump 21 frame 2546 root 1260 -55 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 22 frame 2547 root 1260 -55 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 23 frame 2548 root 1260 -55 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 24 frame 2549 root 1260 -55 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 25 frame 2550 root 1260 -55 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 26 frame 2551 root 1260 -55 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 27 frame 2552 root 1260 -55 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 28 frame 2553 root 1260 -55 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER jump 29 frame 2554 root 1260 -55 2010 yaw 1024 hp 4 gems 1f jumps 1 seen 1 drop 0
+PINKCENTER standing 1 frame 2575 root 1330 -55 2090 yaw 1024 hp 4 gems 3f jumps 1 seen 1 drop 0
+MOONPINK center-standing 1 frame 2575 root 1330 -55 2090 yaw 1024 heading 0 zoom 0 hp 4 gems 3f jumps 1 drop 0
+PINKCENTER jump 30 frame 2576 root 1330 -55 2090 yaw 1024 hp 4 gems 3f jumps 1 seen 1 drop 0
+PINKCENTER jump 31 frame 2577 root 1330 -74 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 32 frame 2578 root 1330 -91 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 33 frame 2579 root 1330 -106 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 34 frame 2580 root 1330 -119 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 35 frame 2581 root 1330 -130 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+MOONPINK center-jump 35 frame 2581 root 1330 -130 2090 yaw 1024 heading 0 zoom 0 hp 4 gems 3f jumps 2 drop 0
+PINKCENTER jump 36 frame 2582 root 1330 -139 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 37 frame 2583 root 1330 -146 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 38 frame 2584 root 1330 -151 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 39 frame 2585 root 1330 -154 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 40 frame 2586 root 1330 -155 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+MOONPINK center-jump 40 frame 2586 root 1330 -155 2090 yaw 1024 heading 0 zoom 0 hp 4 gems 3f jumps 2 drop 0
+PINKCENTER jump 41 frame 2587 root 1330 -154 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 42 frame 2588 root 1330 -151 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 43 frame 2589 root 1330 -146 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 44 frame 2590 root 1330 -139 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 45 frame 2591 root 1330 -130 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 46 frame 2592 root 1330 -119 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 47 frame 2593 root 1330 -106 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 48 frame 2594 root 1330 -91 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 49 frame 2595 root 1330 -74 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 50 frame 2596 root 1330 -55 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+MOONPINK center-jump 50 frame 2596 root 1330 -55 2090 yaw 1024 heading 0 zoom 0 hp 4 gems 3f jumps 2 drop 0
+PINKCENTER jump 51 frame 2597 root 1330 -55 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 52 frame 2598 root 1330 -55 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 53 frame 2599 root 1330 -55 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 54 frame 2600 root 1330 -55 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 55 frame 2601 root 1330 -55 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 56 frame 2602 root 1330 -55 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 57 frame 2603 root 1330 -55 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 58 frame 2604 root 1330 -55 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER jump 59 frame 2605 root 1330 -55 2090 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+PINKCENTER return 0 frame 2626 root 1260 -55 2010 yaw 1024 hp 4 gems 3f jumps 2 seen 1 drop 0
+MOONPINK center-return 0 frame 2626 root 1260 -55 2010 yaw 1024 heading 2048 zoom 0 hp 4 gems 3f jumps 2 drop 0
+PASS MOONPINKCENTER proxy and visual center jumps preserve existing HP and counters
+Lightrec RAM usage: IR 156 KiB, CODE 696 KiB, MIPS 137 KiB, TOTAL 3696 KiB, avg. IPI 5.050974

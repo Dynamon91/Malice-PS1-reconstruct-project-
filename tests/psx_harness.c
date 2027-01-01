@@ -1273,6 +1273,74 @@ printf("PASS C pink faceted blooms reached beyond dark foliage\n");
  #undef EA_TAP
  }
 
+ if(argc>4&&(!strcmp(argv[4],"moonpinkfast")||!strcmp(argv[4],"moonpinknear")||!strcmp(argv[4],"moonpinkcenter"))){
+  #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  for(int j=0;j<5;j++)EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  assert(t->menusub==6&&t->menulevel==3&&t->menuarea==5&&t->menurow==3);
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+  unsigned eb=40;while(t->menuarea!=15&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+  EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==15&&t->menusub==6&&t->menulevel==3);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(2);keys=0;TICKS(3);assert(t->scene==4&&!t->menustate&&t->moonphase==1);
+  unsigned left=9000;while(t->moontick<1320&&left--)retro_run();assert(left);TICKS(3);
+  assert(!t->moonphase&&t->x==0&&t->z==0&&t->dayhp==5);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(3);assert(t->x==190&&t->moonwalls>0);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(19);keys=0;TICKS(2);assert(t->x==0);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(70);keys=0;TICKS(2);assert(t->z==700&&t->moonzone==0);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(25);keys=0;TICKS(2);assert(t->x==-250&&t->z==700&&t->moonzone==1&&t->yaw==3072);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(90);keys=0;TICKS(3);assert(t->x==-1150&&t->moonreached&&t->moonzone==2);
+  unsigned ml=130;while(!t->moonorbhits&&ml--)TICKS(1);
+  assert(t->moonorbhits==1&&t->dayhp==4&&t->daydamage==1);TICKS(62);assert(t->moonorbstate==3&&!t->dayinvuln);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(50);keys=0;TICKS(3);assert(t->x==-1420&&t->scene==4);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(14);keys=0;TICKS(3);assert(t->x==-1280);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(39);keys=0;TICKS(3);assert(t->z==1090&&t->moonzone==3&&t->yaw==0&&t->moonside);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(44);keys=0;TICKS(2);assert(t->moongold&&t->dayhp==4);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(100);keys=0;TICKS(3);assert(t->z==2370&&t->moongold&&!t->overflow);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(21);keys=0;TICKS(3);assert(t->x==-1070&&t->z==2370&&t->moonzone==4&&t->yaw==1024&&(t->moonplatformmask&1));
+  #define PK_MOVE(mask,n) do{keys=(mask);TICKS(n);keys=0;TICKS(3);}while(0)
+  PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_UP,60);assert(t->x==-650&&t->y==0);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(7);keys=0;TICKS(45);assert(t->x==-650&&t->y==0&&t->moonvoidreturns==1&&t->dayhp==4);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(14);assert(t->y<0);keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(10);keys=0;TICKS(3);assert(t->x==-420&&t->y==-35&&t->moonplatformlands==1&&(t->moonplatformmask&2));
+  PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_UP,50);assert(t->x==-70&&t->y==-35);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(4);assert(t->x==160&&t->y==-55&&t->moonplatformlands==2&&(t->moonplatformmask&4));
+  PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_UP,100);assert(t->x==970&&t->y==-55&&t->moonplatformmask==15&&t->dayhp==4);
+  PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT,13);assert(t->x==970&&t->z==2240&&(t->moongemmask&4));
+  PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN,21);assert(t->x==760&&t->moongemmask==7&&t->dayhp==4);
+  PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_UP,36);assert(t->x==1120&&t->moonzone==5&&t->moonfinal&&t->moongemmask==15);
+  PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT,16);assert(t->z==2080);
+  PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_UP,8);assert(t->x==1200&&(t->moongemmask&16));
+  PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT,7);
+  PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_UP,6);assert(t->x==1260&&t->z==2010&&t->moonpurple&&t->dayhp==4);
+  #define PK_SHOT(label,k) do{char file[80];snprintf(file,sizeof file,"build/moonpink-%s-%03d.ppm",label,k);shot(file);printf("MOONPINK %s %d frame %u root %d %d %d yaw %d heading %d zoom %u hp %u gems %x jumps %u drop %u\n",label,k,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->dayhp,t->moongemmask,t->moonpurplejumps,t->packetdrops);}while(0)
+  if(!strcmp(argv[4],"moonpinkcenter")){
+   #define PK_STATE(tag,k) printf("PINKCENTER %s %d frame %u root %d %d %d yaw %d hp %u gems %x jumps %u seen %u drop %u\n",tag,k,t->frames,t->x,t->y,t->z,t->yaw,t->dayhp,t->moongemmask,t->moonpurplejumps,t->moonpurple,t->packetdrops)
+   for(int pass=0;pass<2;pass++){
+    if(pass){PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_UP,7);PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT,8);assert(t->x==1330&&t->z==2090);}
+    PK_STATE("standing",pass);PK_SHOT("center-standing",pass);
+    for(int k=0;k<30;k++){keys=k==0?(1u<<RETRO_DEVICE_ID_JOYPAD_B):0;TICKS(1);PK_STATE("jump",pass*30+k);if(k==5||k==10||k==20)PK_SHOT("center-jump",pass*30+k);}
+    assert(t->y==-55&&t->dayhp==4&&t->moonpurplejumps==pass+1&&!t->overflow);
+   }
+   keys=0;PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN,7);PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT,8);assert(t->x==1260&&t->z==2010&&t->dayhp==4);PK_STATE("return",0);PK_SHOT("center-return",0);
+   printf("PASS MOONPINKCENTER proxy and visual center jumps preserve existing HP and counters\n");retro_unload_game();retro_deinit();dlclose(h);return 0;
+   #undef PK_STATE
+  }
+  // Step backward from the object to inspect its actual silhouette without
+  // a head crossing the object, then orbit normal and close views.
+  int near=!strcmp(argv[4],"moonpinknear");if(!near)PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN,10);assert(t->x==(near?1260:1160)&&t->z==2010);PK_SHOT("approach",0);
+  for(int z=0;z<2;z++){
+   unsigned peak=0;for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(t->packetbytes>peak)peak=t->packetbytes;printf("PINKPACKET %d %d frame %u root %d %d %d yaw %d bytes %u drop %u\n",z,k,t->frames,t->x,t->y,t->z,t->yaw,t->packetbytes,t->packetdrops);if(k%16==0)PK_SHOT("orbit",z*128+k);}
+   keys=0;TICKS(2);assert(t->x==(near?1260:1160)&&t->z==2010&&t->yaw==1024&&t->dayhp==4&&!t->overflow);printf("PINKSUMMARY %d peak %u overflow %u\n",z,peak,t->overflow);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+  }
+  printf("PASS MOONPINK actual approach and normal/close orbit, existing object interaction unchanged\n");retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef PK_MOVE
+  #undef PK_SHOT
+  #undef EA_TAP
+ }
+
  if(argc>4&&!strcmp(argv[4],"moonpillarallfast")){
   #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
   EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
@@ -1376,7 +1444,7 @@ printf("PASS C pink faceted blooms reached beyond dark foliage\n");
   EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
   unsigned eb=40;while(t->menuarea!=15&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
   EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==15&&t->menusub==6&&t->menulevel==3);
-  #define ML_LOAD(tag) do{unsigned b=0,v=0;keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;while((t->menustate||t->scene!=4)&&b<600){retro_run();b++;}assert(!t->menustate&&t->scene==4&&t->dayhp==5&&t->y==0&&t->moonphase==1);keys=0;unsigned goal=t->frames+1;while(t->frames<goal&&v<60){retro_run();v++;}assert(t->frames==goal&&!t->overflow);printf("MOONLOAD %s state %u VBlanks next %u frame %u root %d %d %d tick %u\n",tag,b,v,t->frames,t->x,t->y,t->z,t->moontick);shot("build/moonload-"tag".ppm");}while(0)
+  #define ML_LOAD(tag) do{unsigned b=0,v=0;keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;while((t->menustate||t->scene!=4)&&b<600){retro_run();b++;}assert(!t->menustate&&t->scene==4&&t->dayhp==5&&t->y==0&&t->moonphase==1);keys=0;unsigned goal=t->frames+1;while(t->frames<goal&&v<60){retro_run();v++;}assert(t->frames==goal&&!t->overflow);printf("MOONLOAD %s state %u VBlanks next %u frame %u root %d %d %d tick %u\n",tag,b,v,t->frames,t->x,t->y,t->z,t->moontick);shot("build/moonload-"tag".ppm");if(argc>5){uint8_t*ram=retro_get_memory_data(RETRO_MEMORY_SYSTEM_RAM);unsigned a=strtoul(argv[5],0,16)&0x1fffff;assert(ram&&a+16<=retro_get_memory_size(RETRO_MEMORY_SYSTEM_RAM));uint32_t v[4];memcpy(v,ram+a,16);printf("PINKVRAM %s count %u hash %08x bad %u adjacent %u\n",tag,v[0],v[1],v[2],v[3]);assert(!v[2]&&!v[3]);}}while(0)
   ML_LOAD("cold");
   #define ML_WAIT(n,tag) do{unsigned left=8000;while(t->moontick<(n)&&left--)retro_run();assert(t->moontick>=(n));TICKS(2);printf("MOONPHASE %s tick %u phase %u root %d %d %d hp %u overflow %u\n",tag,t->moontick,t->moonphase,t->x,t->y,t->z,t->dayhp,t->overflow);shot("build/moonload-"tag".ppm");}while(0)
   ML_WAIT(170,"clouds");ML_WAIT(425,"separated");ML_WAIT(645,"aligned");ML_WAIT(780,"fade");ML_WAIT(950,"black");ML_WAIT(1320,"corridor");

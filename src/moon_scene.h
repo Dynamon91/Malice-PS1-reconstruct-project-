@@ -33,7 +33,7 @@ static void moon_load(void){
  dialog_upload_indexed(&r0,(IndexedTexture)INDEXED_TEXTURE(moon_atlas_stone));
  dialog_upload_indexed(&r1,(IndexedTexture)INDEXED_TEXTURE(moon_atlas_cloud));
  dialog_upload(&r2,(PackedTexture)PACKED_TEXTURE(moon_atlas_celestial_rle));
- moon_page=getTPage(2,0,640,256);RECT p={768,256,128,64};LoadImage(&p,(const uint32_t*)moon_platform_tex);DrawSync(0);moon_platform_page=getTPage(2,0,768,256);RECT q={896,256,64,64};LoadImage(&q,(const uint32_t*)moon_chamber_tex);DrawSync(0);moon_chamber_page=getTPage(2,0,896,256);RECT r={960,256,32,32};LoadImage(&r,(const uint32_t*)moon_relief_tex);DrawSync(0);moon_relief_page=getTPage(2,0,960,256);day_alice_load();day_combat_load();moon_reset();
+ moon_page=getTPage(2,0,640,256);RECT p={768,256,128,64};LoadImage(&p,(const uint32_t*)moon_platform_tex);DrawSync(0);moon_platform_page=getTPage(2,0,768,256);RECT q={896,256,64,64};LoadImage(&q,(const uint32_t*)moon_chamber_tex);DrawSync(0);moon_chamber_page=getTPage(2,0,896,256);RECT r={960,256,64,64};LoadImage(&r,(const uint32_t*)moon_relief_pink_tex);DrawSync(0);moon_relief_page=getTPage(2,0,960,256);day_alice_load();day_combat_load();moon_reset();
 }
 static int moon_old_floor(int x,int z){
  return (x>=-190&&x<=190&&z>=-340&&z<=900)||
@@ -499,14 +499,35 @@ static void moon_twisted_pillar(int x,int z,int r){
  Pos a=p[j+1][i],b=p[j][i],u={a.x+mul(12,icos(i*512)),a.y,a.z+mul(12,isin(i*512))},v={b.x+mul(12,icos(i*512)),b.y,b.z+mul(12,isin(i*512))};quad(a,u,b,v,0x223e2c);}
  texture_tint=0;tpage=was;cull_back=old;
 }
-static void moon_pink_draw(void){
- int x=MOON_PINK_X+mul(7,isin(g_trace.frames*68)),z=MOON_PINK_Z,y=-246+mul(4,icos(g_trace.frames*88));
- // Two visible pale suspension strands, magenta top and golden lower facets.
- quad((Pos){x-38,-400,z},(Pos){x-35,-400,z+3},(Pos){x-10,y-35,z},(Pos){x-7,y-35,z+3},0xcad3ad);
- quad((Pos){x+32,-400,z+6},(Pos){x+35,-400,z+8},(Pos){x+9,y-35,z+2},(Pos){x+12,y-35,z+4},0xd8dec7);
- moon_gem_draw(x,y,z,34,400,0xe931c7,0xf02aa4,0xffcc34);
- // Yellow rim below magenta body, matching visible two-tone silhouette.
- moon_gem_draw(x,y+24,z,24,400,0xffb526,0xffc749,0xf6a01e);
+/* C1623/C1625: broad mottled magenta body and golden lower rim.
+ * The old two stacked pointed gems are replaced by one closed faceted
+ * shell. Existing sway and interaction anchor stay untouched. */
+static __attribute__((noinline)) void moon_pink_draw(void){
+ int x=MOON_PINK_X+74+mul(7,isin(g_trace.frames*68)),z=MOON_PINK_Z+78,y=-246+mul(4,icos(g_trace.frames*88));
+ enum{N=8,R=4};const short rad[R]={28,38,38,29},dy[R]={-28,-12,16,36},vv[R]={0,10,37,63};
+ const short cx[N]={1,3,3,1,-1,-3,-3,-1},cz[N]={-3,-1,1,3,3,1,-1,-3};
+ int cs=icos(400),sn=isin(400);
+ Pos p[R][N];for(int j=0;j<R;j++)for(int k=0;k<N;k++){
+  int dx=rad[j]*cx[k]/3,dz=rad[j]*cz[k]/3;
+  p[j][k]=(Pos){x+mul(dx,cs)-mul(dz,sn),y+dy[j],z+mul(dx,sn)+mul(dz,cs)};
+ }
+ // The suspended display center is offset from the old proximity anchor
+ // to avoid rendering through Alice on the observed approach. No new
+ // collision or collection rule; exact original placement is unresolved.
+ // Two pale strands terminate on the broadened upper face.
+ quad((Pos){x-38,-400,z},(Pos){x-35,-400,z+3},(Pos){x-10,y-28,z},(Pos){x-7,y-28,z+3},0xcad3ad);
+ quad((Pos){x+32,-400,z+6},(Pos){x+35,-400,z+8},(Pos){x+9,y-28,z+2},(Pos){x+12,y-28,z+4},0xd8dec7);
+ uint16_t old=tpage;int ot=texture_tint,oc=cull_back;tpage=moon_relief_page;cull_back=1;
+ Pos top={x,y-28,z},bot={x,y+36,z};
+ for(int k=0;k<N;k++){
+  int n=(k+1)%N,u=32+(k%4)*8,un=u+7;texture_tint=0x808080;
+  ttri(top,p[0][n],p[0][k],48,4,u,0,un,0);
+  for(int j=0;j<R-1;j++){
+   f_texquad(p[j][k],p[j][n],p[j+1][k],p[j+1][n],u,vv[j],un,vv[j+1]);
+  }
+  ttri(bot,p[R-1][k],p[R-1][n],48,63,u,63,un,63);
+ }
+ tpage=old;texture_tint=ot;cull_back=oc;
 }
 static void moon_hazard_draw(void){
  int x=MOON_HAZARD_X,z=MOON_HAZARD_Z,y=-140+mul(10,isin(g_trace.frames*170));

@@ -1,0 +1,32 @@
+PASS only the hanging shell draw/atlas changes; old relief 1024 words preserved; 2048 authored words, 1024 unused; gameplay code unchanged
+exe full PASS exact normalized trace; 320 native views; 5 changed; 5141 pixels within actual shell omission footprint
+exe
+moonpinknear
+PINKSUMMARY 0 peak 46228 overflow 0
+PINKSUMMARY 1 peak 53668 overflow 0
+exe moonpinknear PASS exact normalized trace; 17 native views; 17 changed; 42072 pixels within actual shell omission footprint
+exe
+moonpinkfast
+PINKSUMMARY 0 peak 45020 overflow 0
+PINKSUMMARY 1 peak 51068 overflow 0
+exe moonpinkfast PASS exact normalized trace; 17 native views; 17 changed; 43940 pixels within actual shell omission footprint
+exe moonpinkcenter2 PASS exact normalized trace; 9 native views; 9 changed; 11702 pixels within actual shell omission footprint
+exe PASS 3 loads identical timing; 9 unchanged screenshots; actual atlas and 8192 neighboring VRAM words exact on all 3 reads
+cue full PASS exact normalized trace; 320 native views; 5 changed; 5141 pixels within actual shell omission footprint
+cue
+moonpinknear
+PINKSUMMARY 0 peak 46228 overflow 0
+PINKSUMMARY 1 peak 53668 overflow 0
+cue moonpinknear PASS exact normalized trace; 17 native views; 17 changed; 42072 pixels within actual shell omission footprint
+cue
+moonpinkfast
+PINKSUMMARY 0 peak 45020 overflow 0
+PINKSUMMARY 1 peak 51068 overflow 0
+cue moonpinkfast PASS exact normalized trace; 17 native views; 17 changed; 43940 pixels within actual shell omission footprint
+cue moonpinkcenter2 PASS exact normalized trace; 9 native views; 9 changed; 11702 pixels within actual shell omission footprint
+cue PASS 3 loads identical timing; 9 unchanged screenshots; actual atlas and 8192 neighboring VRAM words exact on all 3 reads
+full EXE/CUE exact 320
+moonpinknear EXE/CUE exact 17
+moonpinkfast EXE/CUE exact 17
+moonpinkcenter2 EXE/CUE exact 9
+moonload2 EXE/CUE exact 9

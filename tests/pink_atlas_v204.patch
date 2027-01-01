@@ -1,0 +1,28 @@
+--- a/src/moon_scene.h
++++ b/src/moon_scene.h
+@@ -28,12 +28,24 @@
+  moon_safe=player;moon_platform_mask=moon_platform_lands=moon_void_returns=moon_later_seen=0;
+  moon_epoch=(unsigned)VSync(-1);moon_tick=0;moon_phase=1;moon_reached=moon_walls=moon_lands=0;
+ }
++static volatile uint32_t pinkvram[4];
++static void moon_pink_vram_check(void){
++ RECT r={960,256,64,64},q={896,256,64,64},c={960,320,64,64};
++ uint32_t hash=2166136261u,bad=0,adjbad=0;
++ DrawSync(0);StoreImage(&r,(uint32_t*)dialog_pixels);DrawSync(0);
++ for(unsigned i=0;i<4096;i++){uint16_t w=dialog_pixels[i];bad+=w!=moon_relief_pink_tex[i];hash=(hash^(w&255u))*16777619u;hash=(hash^(w>>8))*16777619u;}
++ DrawSync(0);StoreImage(&q,(uint32_t*)dialog_pixels);DrawSync(0);
++ for(unsigned i=0;i<4096;i++)adjbad+=dialog_pixels[i]!=moon_chamber_tex[i];
++ DrawSync(0);StoreImage(&c,(uint32_t*)dialog_pixels);DrawSync(0);
++ for(unsigned i=0;i<4096;i++)adjbad+=dialog_pixels[i]!=day_alice_clothing[i];
++ pinkvram[0]++;pinkvram[1]=hash;pinkvram[2]+=bad;pinkvram[3]+=adjbad;
++}
+ static void moon_load(void){
+  RECT r0={640,256,128,64},r1={640,320,128,64},r2={640,384,128,64};
+  dialog_upload_indexed(&r0,(IndexedTexture)INDEXED_TEXTURE(moon_atlas_stone));
+  dialog_upload_indexed(&r1,(IndexedTexture)INDEXED_TEXTURE(moon_atlas_cloud));
+  dialog_upload(&r2,(PackedTexture)PACKED_TEXTURE(moon_atlas_celestial_rle));
+- moon_page=getTPage(2,0,640,256);RECT p={768,256,128,64};LoadImage(&p,(const uint32_t*)moon_platform_tex);DrawSync(0);moon_platform_page=getTPage(2,0,768,256);RECT q={896,256,64,64};LoadImage(&q,(const uint32_t*)moon_chamber_tex);DrawSync(0);moon_chamber_page=getTPage(2,0,896,256);RECT r={960,256,64,64};LoadImage(&r,(const uint32_t*)moon_relief_pink_tex);DrawSync(0);moon_relief_page=getTPage(2,0,960,256);day_alice_load();day_combat_load();moon_reset();
++ moon_page=getTPage(2,0,640,256);RECT p={768,256,128,64};LoadImage(&p,(const uint32_t*)moon_platform_tex);DrawSync(0);moon_platform_page=getTPage(2,0,768,256);RECT q={896,256,64,64};LoadImage(&q,(const uint32_t*)moon_chamber_tex);DrawSync(0);moon_chamber_page=getTPage(2,0,896,256);RECT r={960,256,64,64};LoadImage(&r,(const uint32_t*)moon_relief_pink_tex);DrawSync(0);moon_relief_page=getTPage(2,0,960,256);day_alice_load();day_combat_load();moon_pink_vram_check();moon_reset();
+ }
+ static int moon_old_floor(int x,int z){
+  return (x>=-190&&x<=190&&z>=-340&&z<=900)||

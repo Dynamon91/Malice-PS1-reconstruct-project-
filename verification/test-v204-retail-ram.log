@@ -1,0 +1,6 @@
+malice-ps1-v204-pink-facet4/build
+PASS retail alloc/load: ELF highest allocated 801e437c; PT_LOAD end 801e437c; EXE padded end 80195800; exact EXE embedded in BIN
+PASS boot metadata: entry 80085578; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 113780 bytes (not runtime free memory)
+malice-ps1-v204-clean/build
+PASS retail alloc/load: ELF highest allocated 801e437c; PT_LOAD end 801e437c; EXE padded end 80195800; exact EXE embedded in BIN
+PASS boot metadata: entry 80085578; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 113780 bytes (not runtime free memory)
