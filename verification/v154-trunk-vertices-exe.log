@@ -1,0 +1,342 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: <local workspace> (1662976 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:11:11
+End 00:13:11 (sector 986)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 33 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+PASS V2 native title route traverses pillar, bridge, ramp, orb and beam
+PASS V2 24-second title phase and blinking upper demo label
+PASS V2 attract loops to New Game with no packet overflow
+PASS C selector shows 6 observed subcontinent values, 4 type/level examples, 16 area values
+PASS C title attract, selector row and observed code, unavailable guard, Continue preview
+move z 240 -> 680 pad=0 frames 2906 polys 455
+jump y -130 jumps 1 vy -2
+PASS jump/landing and orbit yaw 960, frames 2986, overflow 0
+PASS obstacle collision x 319 z 790 blocked 25 ticks
+PASS 600 emulated VBlanks, game ticks 300 max polygons 755, packet overflow 0
+PASS zoom and 3 model angles, yaw 2048
+PASS held-out camera view at player x187 z226
+PASS forest close-trunk approach and turn, x374 z292 clip events13499 polys438 overflow0
+PASS forest stability 600 VBlanks, updates 200 max polygons1070 overflow0
+warning approach x1001 z1106 flag1
+PASS striped barrier collision and warning at x1001 z1326
+PASS B double jump: quick tap peak 282, late tap peak 202
+PASS B L1 camera behind heading 1024
+PASS B R2 modifier: square/circle orbit, X distance, triangle lookaround
+PASS B square kick pose (no mushroom enemy yet)
+PASS B normal face blink frame 4483
+PASS B mode returns to separate A controls
+PASS A sandbox returns to C UI preview
+PASS C selector 6/1/2 loads partial cat forest
+PASS C cat flip lands; 5/5 distinct crystals collected mask 1f x-528 z883
+PASS C cat 600 VBlanks 600 ticks max 426 polys overflow 0
+PASS C cat reset restores five crystals
+PASS C cutaway duration 510 emulated VBlanks
+PASS C nest camera, caption, bird silhouette, freeze and return x0 z2500 mask 26, max 571 polys
+PASS C later clearing crystal collected, x176 z3501 mask 66, one nest visit
+witch path x176 z5415 mask 3e6
+PASS C witch 600 VBlanks, updates 300 max polygons 1319 overflow 0
+PASS C spore and mushroom cutaway 540 VBlanks, page9 auto return, player frozen
+PASS C eleven observed main dialogue pages, input freeze, return x0 z6108 mask 7e6
+PASS C circle startle and square swipe distinct edge-triggered actions
+PASS C witch doorway solid, no repeated dialogue at door x0 z6680
+PASS C witch revisit missing-ingredients response, quest not invented
+mushroom launch x-638 z6097 y0
+mushroom first x-836 z6097 y-80 landings 1
+mushroom second x-1056 z6097 y-155 landings 2
+mushroom third x-1221 z6207 y-225 landings 3
+PASS C three ascending mushroom landings (-80,-155,-225), walk off to ground
+side route x-4268 z5954 mask1ffe6
+PASS C side route, ivy arch and six additional pickups
+pond first x-4587 z5954 y-18 landings 1
+pond second x-4972 z5954 y-18 landings 2
+pond cluster x-5214 z5954 y-18
+pond cap x-5423 z5954 y-108 landings 3
+PASS C pond edge contact, two lily pads, and raised blue platform
+PASS C pond 600 VBlanks, updates 300 max polygons 934 overflow 0
+PASS C reset clears extension gems, nest script and witch pages
+PASS C trunk collision and camera turn x-561 z850
+PASS C return to title then A restores terrain atlas
+PASS C selector 6/1/5 loads riddle intro
+PASS C intro first riddle caption and normal-input lock
+PASS C intro second riddle caption and camera pullback
+PASS C timed cinematic returns to normal tutorial without extra game state
+PASS C three observed Bat tutorial pages and input freeze
+PASS C Square slash misses behind Alice
+PASS C Square forward hit on provisional creature
+PASS C Circle proximity quake reaches behind Alice
+day gem x-165 z611 mask1
+CAM gem yaw=0 angle=3264 eye=343,-490,457 blocked=1
+PASS C daylight gem and tree collision
+day cap x781 z611 y-68 landings1
+PASS C jump onto red cap from shore
+PASS C ride invitation and input lock on cap
+PASS C daylight 600 VBlanks updates 120 max polygons 1467 overflow 0
+PASS C boosted cap jump catches flying creature
+HAZE early tick=108 level=43 cutoff=2620 columns=0 tiles=41
+FLY pose 3 phase=2044 tip=114 span=436 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 4 phase=2469 tip=-136 span=510 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 5 phase=2894 tip=-280 span=206 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 6 phase=3319 tip=-290 span=64 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 7 phase=3744 tip=-260 span=270 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 0 phase=73 tip=-78 span=556 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 1 phase=923 tip=235 span=26 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 2 phase=1348 tip=215 span=48 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY 74 distinct update samples, eight phase bins, tip -293..236 span 4..570 max polygons 52, exact grip
+HAZE transition 47 updates maximum step 127 of 4096, max polygons 1250
+HAZE flight tick=400 level=4096 cutoff=720 columns=3 tiles=1
+PASS C attached flight toward islands under normal input
+PASS C release above first island
+FERNS landing mask=f polys=126 far=0 camera=1560,-730,1320
+PASS C first island touchdown and fourth crystal
+key island x2214 z1600 y-180 index2 keys1 lands2
+PASS C jump across gap to adjacent key island
+PASS C unique local key pickup and HUD count
+return island x1939 z1600 y-230 index1 lands3
+PASS C return jump to first island retains key
+west island x1466 z1721 y-270 index4 lands4
+PASS C westward jump to third local cap
+PASS C local void safety reset (provisional)
+PASS C ride state resets with stage
+day ledge x-110 z963 y-55 nest0
+PASS C jump onto branch-side ledge behind tree
+PASS C landing on red lobes triggers local effect
+nest clear x-231 z963 y-85 state2 lands2 clears1
+PASS C white crescent effect and empty wicker opening
+PASS C empty nest persists during camera orbit
+hill center x319 z2250 y-129 mask34 seen1
+hill end x440 z2371 y-96 mask74
+PASS C behind-tree route and three yellow mound crystals
+bone x440 z3339 y-30 keys1 mask2 land1 page5
+PASS C cold shore-to-bone key collection count 1
+skull bank x440 z3581 y0 key1 seen1
+PASS C key caption permits moving and jump to skull bank
+PASS C attempted eye approach leaves unverified socket key untouched
+grass key x1001 z4120 y0 keys2 mask6 pickups2
+PASS C second observed grass key and no duplicate on idle
+PASS C meadow opponent winds up with keys retained
+PASS C one damage per enemy swing and immunity, HUD 4/5
+PASS C one damage per enemy swing and immunity, HUD 3/5
+PASS C one damage per enemy swing and immunity, HUD 2/5
+PASS C side-facing slash misses meadow opponent
+PASS C Circle proximity hit interrupts attack
+PASS C forward Square hit defeats local foe with fragments
+PASS C cleared opponent cannot deal more damage or duplicate keys
+cliff cap1 x1001 z4659 y-60 mask1 lands1
+PASS C first red cap landing after skull route
+cliff cap2 x1001 z4901 y-145 mask3 lands2
+PASS C second glowing cap landing
+cliff cap3 x1001 z5143 y-235 mask7 lands3
+PASS C third cap landing above blue cliff
+cliff terrace x1001 z5385 y-310 seen1
+PASS C jump from upper cap to elevated key terrace
+cliff key x1001 z5495 y-310 keys3 maske
+PASS C third observed key and unique pickup on high terrace
+bird approach move: 240 VBlanks, 45 simulation updates, x1485 z5583 y-310
+bird approach x1496 z5583 y-310 seen1 keys3 lower0 falls0
+PASS C tall nest forms approached with three carried ground-route keys
+bird 0 x1562 z5583 y-310 keys4 mask1e lower1
+PASS C unique local nest key 4 and lowered head
+bird 1 x1870 z5583 y-310 keys5 mask3e lower3
+PASS C unique local nest key 5 and lowered head
+bird 2 x2189 z5583 y-310 keys6 mask7e lower7
+PASS C unique local nest key 6 and lowered head
+bird head x2266 z5583 y-400 lands1
+PASS C jump onto lowered broad head platform after nest key sequence
+head middle x1925 z5583 y-464 lands2
+PASS C second head platform reached by jump
+head high x1617 z5583 y-528 lands3
+PASS C third highest head reached by jump
+exit ledge x1617 z5825 y-600 seen1 lands1
+PASS C high grass ledge above three lowered heads
+exit key x1617 z6166 y-712 keys7 maskfe entered1
+PASS C seventh observed key collected by jumping into orange aperture
+PASS C local alcove ends without invented destination or duplicate key
+PASS C nest/mound reset, health and local foe restored
+PASS C revised rear silhouette and Bat in normal zoom
+PASS C side orbit preserves pose and gameplay state
+PASS C full idle side sway cycle preserves camera and gameplay state
+FRONTPHASE frame 14578 exact hair 4 blink 0
+PASS C face UV under front orbit
+PASS C rear and front three-quarter views at 45-degree orbit intervals
+PASS C open and closed face phases captured at fixed zoom and position
+PASS C Bat swing preserves logical attack and position
+PASS C daylight return restores old forest atlas
+PASS C selector 6/1/15 opens eclipse sequence
+PASS C moving clouds and input freeze during eclipse
+PASS C native moon and spiral sun separate
+PASS C celestial alignment and illuminated face
+PASS C fade to observed black interval
+PASS C cutaway returns to playable first stone corridor
+PASS C corridor wall collision and recovery
+PASS C traversable local corridor bend and camera turn
+PASS C first lit stone chamber reached under normal input
+PASS C chamber orange luminous hazard and single health loss
+PASS C hazard rebounds, rests at wall and does not repeat damage
+PASS C local corridor jump and landing
+PASS C chamber far wall collision
+PASS C darker continuation reachable from chamber
+PASS C gold object contact produces flash without invented HUD reward
+PASS C green relief corridor end and existing health retained
+PASS C lateral exit to mossy platforms
+PASS C platform brink blocks grounded walk into gap
+PASS C provisional void recovery retains health and last solid position
+PASS C first gap jump lands on raised mossy platform
+PASS C second gap jump lands on higher platform
+PASS C return to stone corridor and previous wall boundary
+PASS C three corridor gold objects and no inferred HUD reward
+PASS C distinct chamber and first local gold object
+PASS C central carved pillar blocks movement
+PASS C suspended magenta-gold object approached with no invented effect
+PASS C jump beside suspended object preserves object and HP
+PASS C eight independently placed local gold shapes uniquely encountered
+PASS C animated luminous sweep without imposed damage before local contact
+PASS C observed 4/5 to 0/5 terminal contact reaction
+PASS C local ending fades to black, no invented next area
+PASS C local reset restarts eclipse
+PASS C return from corridor restores previous study
+PASS C selector 6/1/1 opens distinct forest tutorial
+PASS C tutorial freezes steering; native caption one
+PASS C all six observed instruction pages
+PASS C tutorial releases to advancing tethered forest run
+PASS C Cross starts grounded crouch delay before leap
+PASS C delayed leap animation
+PASS C timed jump clears first provisional creature obstacle
+PASS C normal horizontal steering during automatic advance
+PASS C collision knocks rider over with one visible health loss
+PASS C double tap Cross recovers upright; single tap does not
+PASS C reaches prior forest boundary with lateral avoidance
+PASS C local gold contact sparks without inferred health reward
+PASS C first fire arch avoided; warning sign route
+PASS C delayed leap clears second local stump obstacle
+PASS C steering between side gold object and second fire arch
+PASS C red heart approach remains visible with no unsupported health change
+PASS C red striated interior reached under normal input
+PASS C local tunnel exits to forest; gold contact and health retained
+PASS C terminal fade reaches observed Continue menu with HP unchanged
+PASS C Continue Yes restarts tutorial like source
+PASS C forest run reset restores tutorial
+PASS C Continue No returns to selector as provisional choice
+PASS C wing study returns to original A forest mode
+PASS C selector 6/1/7 distinct dark sandy area
+SANDTRUNKVERT 0 0 945 3400
+SANDTRUNKVERT 0 1 858 3568
+SANDTRUNKVERT 0 2 690 3628
+SANDTRUNKVERT 0 3 517 3572
+SANDTRUNKVERT 0 4 465 3400
+SANDTRUNKVERT 0 5 513 3223
+SANDTRUNKVERT 0 6 690 3167
+SANDTRUNKVERT 0 7 864 3225
+SANDTRUNKVERT 1 0 -662 3460
+SANDTRUNKVERT 1 1 -706 3604
+SANDTRUNKVERT 1 2 -850 3645
+SANDTRUNKVERT 1 3 -998 3607
+SANDTRUNKVERT 1 4 -1043 3460
+SANDTRUNKVERT 1 5 -997 3313
+SANDTRUNKVERT 1 6 -850 3245
+SANDTRUNKVERT 1 7 -711 3320
+SANDTRUNKVERT 2 0 1105 4600
+SANDTRUNKVERT 2 1 1011 4786
+SANDTRUNKVERT 2 2 825 4853
+SANDTRUNKVERT 2 3 634 4790
+SANDTRUNKVERT 2 4 575 4600
+SANDTRUNKVERT 2 5 631 4406
+SANDTRUNKVERT 2 6 825 4342
+SANDTRUNKVERT 2 7 1017 4407
+SANDTRUNKVERT 3 0 -112 5170
+SANDTRUNKVERT 3 1 -162 5328
+SANDTRUNKVERT 3 2 -320 5375
+SANDTRUNKVERT 3 3 -482 5331
+SANDTRUNKVERT 3 4 -533 5170
+SANDTRUNKVERT 3 5 -481 5009
+SANDTRUNKVERT 3 6 -320 4935
+SANDTRUNKVERT 3 7 -166 5015
+SANDTRUNKVERT 4 0 545 5180
+SANDTRUNKVERT 4 1 465 5330
+SANDTRUNKVERT 4 2 315 5383
+SANDTRUNKVERT 4 3 160 5334
+SANDTRUNKVERT 4 4 115 5180
+SANDTRUNKVERT 4 5 156 5021
+SANDTRUNKVERT 4 6 315 4972
+SANDTRUNKVERT 4 7 471 5023
+SANDTRUNKVERT 5 0 -552 260
+SANDTRUNKVERT 5 1 -593 397
+SANDTRUNKVERT 5 2 -730 435
+SANDTRUNKVERT 5 3 -871 400
+SANDTRUNKVERT 5 4 -913 260
+SANDTRUNKVERT 5 5 -870 120
+SANDTRUNKVERT 5 6 -730 55
+SANDTRUNKVERT 5 7 -598 127
+SANDTRUNKVERT 6 0 1145 510
+SANDTRUNKVERT 6 1 1061 671
+SANDTRUNKVERT 6 2 900 728
+SANDTRUNKVERT 6 3 734 675
+SANDTRUNKVERT 6 4 685 510
+SANDTRUNKVERT 6 5 731 341
+SANDTRUNKVERT 6 6 900 287
+SANDTRUNKVERT 6 7 1067 342
+SANDTRUNKVERT 7 0 -747 1200
+SANDTRUNKVERT 7 1 -810 1390
+SANDTRUNKVERT 7 2 -1000 1450
+SANDTRUNKVERT 7 3 -1194 1393
+SANDTRUNKVERT 7 4 -1258 1200
+SANDTRUNKVERT 7 5 -1193 1007
+SANDTRUNKVERT 7 6 -1000 920
+SANDTRUNKVERT 7 7 -814 1013
+SANDTRUNKVERT 8 0 1065 1450
+SANDTRUNKVERT 8 1 981 1611
+SANDTRUNKVERT 8 2 820 1668
+SANDTRUNKVERT 8 3 654 1615
+SANDTRUNKVERT 8 4 605 1450
+SANDTRUNKVERT 8 5 651 1281
+SANDTRUNKVERT 8 6 820 1227
+SANDTRUNKVERT 8 7 987 1282
+SANDTRUNKVERT 9 0 -262 2190
+SANDTRUNKVERT 9 1 -321 2369
+SANDTRUNKVERT 9 2 -500 2425
+SANDTRUNKVERT 9 3 -684 2373
+SANDTRUNKVERT 9 4 -743 2190
+SANDTRUNKVERT 9 5 -682 2008
+SANDTRUNKVERT 9 6 -500 1925
+SANDTRUNKVERT 9 7 -325 2014
+SANDTRUNKVERT 10 0 795 2560
+SANDTRUNKVERT 10 1 696 2756
+SANDTRUNKVERT 10 2 500 2828
+SANDTRUNKVERT 10 3 299 2760
+SANDTRUNKVERT 10 4 235 2560
+SANDTRUNKVERT 10 5 295 2355
+SANDTRUNKVERT 10 6 500 2287
+SANDTRUNKVERT 10 7 703 2356
+SANDTRUNKVERT 11 0 1155 2420
+SANDTRUNKVERT 11 1 1076 2566
+SANDTRUNKVERT 11 2 930 2618
+SANDTRUNKVERT 11 3 778 2571
+SANDTRUNKVERT 11 4 735 2420
+SANDTRUNKVERT 11 5 775 2265
+SANDTRUNKVERT 11 6 930 2217
+SANDTRUNKVERT 11 7 1083 2266
+PASS SANDTRUNKVERT 96 guest vertices
+Lightrec RAM usage: IR 517 KiB, CODE 2581 KiB, MIPS 508 KiB, TOTAL 6312 KiB, avg. IPI 5.075428

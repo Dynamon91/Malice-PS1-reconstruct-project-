@@ -1,0 +1,17 @@
+PASS 96 actual guest vertex coordinates: EXE and CUE identical
+PASS trunk 690 3400 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk -850 3460 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk 825 4600 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk -320 5170 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk 315 5180 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk -730 260 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk 900 510 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk -1000 1200 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk 820 1450 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk -500 2190 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk 500 2560 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk 930 2420 8 convex base vertices, expanded boundary inside coarse guard
+PASS all 12 original trunk sites/order, shared exact shape, conservative base coverage and coarse bounds
+PASS exe: old walk to trunk center and jump through, new stop z1870 (32/27 blocked); apex -121, retreat/reset retained; 67 prior views exact; Area7 81 views and 597 gameplay records exact except 49 polys-only work differences; 240 each
+PASS cue: old walk to trunk center and jump through, new stop z1870 (32/27 blocked); apex -121, retreat/reset retained; 67 prior views exact; Area7 81 views and 597 gameplay records exact except 49 polys-only work differences; 240 each
+PASS all 320 fresh controller-suite images byte-identical; only sand_scene.h guest changes

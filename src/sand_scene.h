@@ -17,6 +17,29 @@ static unsigned sand_mask,sand_flash,sand_last,sand_ramp,sand_rocks,sand_plant,s
 static const short sand_rx[]={-220,0,240},sand_rz[]={980,1200,1010};
 static const short sand_gh[]={-78,-115,-90,-205,-270,-143,-142,-55};
 static const short sand_gx[]={0,-220,0,0,0,-340,0,0},sand_gz[]={650,980,1200,1860,2160,3650,4000,3490};
+/* Keep the exact existing trunk sites and flared base shape shared by
+ * rendering and native movement. Collision covers the visible solid base
+ * with a conservative 35-unit avatar-square margin. No original data claim. */
+#define SAND_TRUNKS_EARLY(M) M(-730,260,150,970);M(900,510,190,1100);M(-1000,1200,225,1290);M(820,1450,190,1170);M(-500,2190,210,1440);M(500,2560,240,1360);M(930,2420,170,1150)
+#define SAND_TRUNKS_LATE(M) M(690,3400,200,1120);M(-850,3460,160,1030);M(825,4600,225,1290);M(-320,5170,180,1180);M(315,5180,175,1240)
+static const short sand_trunk_shape[]={0,-18,-27,-12,-30,-7,-22,-9};
+#define SAND_TRUNK_RR(x,r,j,i) ((r)+((j)==0?55:(j)==2?-18:0)+(sand_trunk_shape[((i)+((x)<0?2:0))&7]>>((j)!=0)))
+static int sand_trunk_block(int x,int z,int tx,int tz,int r){
+ if(abs_i(x-tx)>r+110||abs_i(z-tz)>r+110)return 0;
+ int px[8],pz[8];
+ for(int i=0;i<8;i++){int rr=SAND_TRUNK_RR(tx,r,0,i);px[i]=tx+mul(rr,icos(i*512));pz[i]=tz+mul(rr,isin(i*512));}
+ for(int i=0;i<8;i++){int j=(i+1)&7,ex=px[j]-px[i],ez=pz[j]-pz[i];
+  int cross=ex*(z-pz[i])-ez*(x-px[i]);
+  if(cross < -35*(abs_i(ex)+abs_i(ez)))return 0;
+ }
+ return 1;
+}
+static int sand_trunk_solid(int x,int z){
+ #define BLOCK(tx,tz,r,h) if(sand_trunk_block(x,z,tx,tz,r))return 1
+ SAND_TRUNKS_EARLY(BLOCK);SAND_TRUNKS_LATE(BLOCK);
+ #undef BLOCK
+ return 0;
+}
 static int sand_height(int x,int z){
  if(abs_i(x)>(z<400?480:z>3220?940:900)||z< -220||z>SAND_END) return 9999;
  if(z>=3250&&x< -690&&z>=3800&&z<=4850)return 9999;
@@ -52,7 +75,7 @@ static void sand_step(unsigned keys,unsigned pressed){
  if((pressed&PAD_CROSS)&&grounded){grounded=0;vy=-21;jump_age=0;g_trace.jumps++;}
  int nx=player.x+mul(icos(yaw),dx*10)+mul(isin(yaw),dz*10),nz=player.z-mul(isin(yaw),dx*10)+mul(icos(yaw),dz*10);
  int h=sand_height(nx,nz);
- if(h!=9999&&((grounded&&abs_i(h-player.y)<=7)||(!grounded&&player.y<=h+1))){
+ if(h!=9999&&!sand_trunk_solid(nx,nz)&&((grounded&&abs_i(h-player.y)<=7)||(!grounded&&player.y<=h+1))){
   player.x=nx;player.z=nz;if(grounded)player.y=h;
  }else if(dx||dz){sand_walls++;g_trace.collisions++;}
  alice_motion=!!(dx||dz);if(alice_motion){steps++;int a=dz>0?(dx>0?512:dx<0?3584:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(a+yaw)&4095;}
@@ -110,9 +133,8 @@ static void sand_rock(int x,int z,int h,int r){
 // green silhouettes later. Exact original tree identity/topology unknown.
 static void sand_trunk(int x,int z,int r,int height){
  if(!coarse_visible(x,z,r+160))return;
- static const short shape[]={0,-18,-27,-12,-30,-7,-22,-9};
  Pos p[3][8];for(int j=0;j<3;j++)for(int i=0;i<8;i++){
-  int a=i*512,rr=r+(j==0?55:j==2?-18:0)+(shape[(i+(x<0?2:0))&7]>>(j!=0));
+  int a=i*512,rr=SAND_TRUNK_RR(x,r,j,i);
   p[j][i]=(Pos){x+mul(rr,icos(a))+j*25,-j*height/2,z+mul(rr,isin(a))};
  }
  uint16_t old=tpage;tpage=sand_page;int old_cull=cull_back;cull_back=1;
@@ -235,7 +257,7 @@ static void sand_late_world(void){
  }
  texture_shade=128;tpage=sand_page;
  for(int i=0;i<3;i++)if(coarse_visible(late_rx[i],late_rz[i],170))sand_rock(late_rx[i],late_rz[i],late_rh[i],142);
- sand_trunk(690,3400,200,1120);sand_trunk(-850,3460,160,1030);sand_trunk(825,4600,225,1290);sand_trunk(-320,5170,180,1180);sand_trunk(315,5180,175,1240);
+ SAND_TRUNKS_LATE(sand_trunk);
  // Thin curved stem and small white bulb, observed source C 898s.
  if(coarse_visible(SAND_LAMP_X,SAND_LAMP_Z,180)){
   int x=SAND_LAMP_X,z=SAND_LAMP_Z;box(x,0,z,9,130,9,0x35621d);
@@ -289,10 +311,7 @@ static void sand_render(void){
   texture_shade=49;sand_quad((Pos){-480,h,z},(Pos){-480,hh,zz},(Pos){-550,h+280,z},(Pos){-550,hh+280,zz},2);
   sand_quad((Pos){480,h,z},(Pos){480,hh,zz},(Pos){550,h+280,z},(Pos){550,hh+280,zz},2);
  }
- sand_trunk(-730,260,150,970);sand_trunk(900,510,190,1100);
- sand_trunk(-1000,1200,225,1290);sand_trunk(820,1450,190,1170);
- sand_trunk(-500,2190,210,1440);sand_trunk(500,2560,240,1360);
- sand_trunk(930,2420,170,1150);
+ SAND_TRUNKS_EARLY(sand_trunk);
  for(int i=0;i<3;i++)sand_rock(sand_rx[i],sand_rz[i],i==1?-65:-42,135);
  // Purple rounded protuberances on the sides of the dark ramp.
  for(int i=0;i<4;i++){int x=i&1?210:-210,z=1700+i*195;moon_polyball(x,-135-i*22,z,62,0x532fac,0x30216c);moon_polyball(x+18,-157-i*22,z+12,42,0x6935bd,0x38277d);}

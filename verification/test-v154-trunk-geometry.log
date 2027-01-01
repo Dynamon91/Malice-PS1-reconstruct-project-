@@ -1,0 +1,14 @@
+PASS 96 actual guest vertex coordinates: EXE and CUE identical
+PASS trunk 690 3400 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk -850 3460 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk 825 4600 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk -320 5170 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk 315 5180 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk -730 260 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk 900 510 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk -1000 1200 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk 820 1450 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk -500 2190 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk 500 2560 8 convex base vertices, expanded boundary inside coarse guard
+PASS trunk 930 2420 8 convex base vertices, expanded boundary inside coarse guard
+PASS all 12 original trunk sites/order, shared exact shape, conservative base coverage and coarse bounds

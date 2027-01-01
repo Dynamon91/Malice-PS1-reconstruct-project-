@@ -1,0 +1,9 @@
+# v0.154 — solid sandy-area trunk bases
+
+The sandy clearing now treats the 12 visible angular trunk bases as solid. Rendering and movement share the original independently reconstructed trunk sites and flared eight-sided shape; conservative expanded convex halfplanes cover the visible base with a 35-unit avatar-square margin. This is reconstruction collision, not recovered original boundaries. The height-map, jump physics, geometry, textures and draw-call order remain unchanged.
+
+## Actual verification
+
+An actual native controller replay reproduced the old bug: Alice walked into the trunk centered at x=-500,z=2190 (sample x=-510,z=2190), with no collision, then jumped through to z=2460. The corrected guest stops at z=1870, with 32 walking and 27 airborne collision updates; jump apex -121, retreat by 300 units and reset are retained. The test-only native RAM diagnostic returns 96 actual guest base vertices across all 12 trees, identical between EXE and CUE; independent polygon coverage verifies the expanded bases and broad guards using those coordinates. The original source shape and site order match. Both native formats pass all 240 controls; the dedicated probe's state records and screenshots agree across formats. All 320 fresh controller-suite images are identical to v0.153, prior foe/leaf and cat-boundary probes retain 67 views and their native state tags per format. A further 81 Area7 views remain exact; 597 tagged records preserve all gameplay/timing fields, with 49 sampled polygon-work counter differences only. Four route performance benchmarks retain their update counts and maximum polygon counts. Clean EXE/CUE byte-identical; all 835 BIN sectors agree outside generated timestamp/EDC/ECC fields. Native highest linked address 0x801f3b40, geometric gap 50,352 bytes, not measured runtime free RAM. Tested in PCSX-ReARMed HLE only, not physical hardware.
+
+See [native proof](../verification/test-sand-trunk-v154.log).
