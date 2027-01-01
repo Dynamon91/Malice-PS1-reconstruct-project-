@@ -1,0 +1,12 @@
+PASS geometric support: 296908 eligible player centers, 2375264 rim vertices, min margin 0.78668; eight adjacent key vertices inside support
+exe full PASS exact controller records; darkening only; images (320, 6, 109, [('day-island-land.ppm', 40), ('day-key-hud.ppm', 4), ('day-key-island.ppm', 4), ('day-key-launch.ppm', 10), ('day-key-return.ppm', 18), ('day-west-island.ppm', 33)])
+exe invite-orbit PASS exact controller records; darkening only; images (386, 0, 0, [])
+exe island-horizon PASS exact controller records; darkening only; images (108, 11, 637, [('day-horizon-orbit-000.ppm', 40), ('day-horizon-orbit-016.ppm', 6), ('day-horizon-orbit-032.ppm', 115), ('day-horizon-orbit-048.ppm', 256), ('day-horizon-orbit-064.ppm', 31), ('day-horizon-orbit-080.ppm', 13), ('day-horizon-orbit-096.ppm', 42), ('day-horizon-orbit-112.ppm', 8), ('day-horizon-orbit-128.ppm', 44), ('day-horizon-orbit-settled.ppm', 42), ('day-island-land.ppm', 40)])
+PASS zero changed pixels overlapping actual actor or key render omission masks
+cue full PASS exact controller records; darkening only; images (320, 6, 109, [('day-island-land.ppm', 40), ('day-key-hud.ppm', 4), ('day-key-island.ppm', 4), ('day-key-launch.ppm', 10), ('day-key-return.ppm', 18), ('day-west-island.ppm', 33)])
+cue invite-orbit PASS exact controller records; darkening only; images (386, 0, 0, [])
+cue island-horizon PASS exact controller records; darkening only; images (108, 11, 637, [('day-horizon-orbit-000.ppm', 40), ('day-horizon-orbit-016.ppm', 6), ('day-horizon-orbit-032.ppm', 115), ('day-horizon-orbit-048.ppm', 256), ('day-horizon-orbit-064.ppm', 31), ('day-horizon-orbit-080.ppm', 13), ('day-horizon-orbit-096.ppm', 42), ('day-horizon-orbit-112.ppm', 8), ('day-horizon-orbit-128.ppm', 44), ('day-horizon-orbit-settled.ppm', 42), ('day-island-land.ppm', 40)])
+PASS zero changed pixels overlapping actual actor or key render omission masks
+full EXE/CUE exact 320
+invite-orbit EXE/CUE exact 386
+island-horizon EXE/CUE exact 108

@@ -1738,6 +1738,42 @@ static void day_skull_render(void){
 #include "day_cliff.h"
 #include "day_birds.h"
 #include "day_exit.h"
+/* C625 shows a dark contact shadow on the floating cap. A visual
+ *-only subtractive Gouraud ellipse leaves the grass texels visible.
+ * Limit every vertex to the conservative existing landing support. */
+static void day_island_shadow_tri(Pos a,Pos b,Pos c,int intensity){
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ if(next+sizeof(POLY_G3)+sizeof(DR_TPAGE)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_G3*p=(POLY_G3*)next;setPolyG3(p);setSemiTrans(p,1);
+ setRGB0(p,intensity,intensity,intensity);setRGB1(p,0,0,0);setRGB2(p,0,0,0);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);
+ unsigned bucket=clamp(z+2,1,OT_LEN-1);addPrim(db[active].ot+bucket,p);next+=sizeof(*p);
+ DR_TPAGE*m=(DR_TPAGE*)next;setDrawTPage(m,0,1,getTPage(0,2,0,0));addPrim(db[active].ot+bucket,m);next+=sizeof(*m);g_trace.polys++;
+}
+static __attribute__((noinline)) void day_island_shadow(void){
+ if(day_riding||!day_rides)return;
+ int i=day_island_at(player.x,player.z);if(i<0)return;
+ const DayIsland*a=&day_islands[i];int h=a->y-player.y;
+ if(h<0||h>160)return;
+ int dx=player.x-a->x,dz=player.z-a->z;
+ int margin=(a->r-18)-moon_cam_sqrt(dx*dx+dz*dz)-2;
+ int rx=clamp(margin,0,42),rz=rx*3/4;
+ if(rx<4)return;
+ Pos center={player.x,a->y-3,player.z};
+ int intensity=72-h*38/160;
+ for(int k=0;k<8;k++){int u=k*512,v=(k+1)*512;
+  day_island_shadow_tri(center,(Pos){center.x+mul(rx,icos(u)),center.y,center.z+mul(rz,isin(u))},(Pos){center.x+mul(rx,icos(v)),center.y,center.z+mul(rz,isin(v))},intensity);
+ }
+}
+/* C625 shows a dark contact ellipse beneath the adjacent island key.
+ * Fixed on the previously supported cap, not a new collision primitive. */
+static __attribute__((noinline)) void day_key_contact_shadow(void){
+ if((day_keymask&1)||!coarse_visible(DAY_KEY_X,DAY_KEY_Z,70))return;
+ Pos center={DAY_KEY_X,DAY_KEY_Y-3,DAY_KEY_Z};
+ for(int k=0;k<8;k++){int u=k*512,v=(k+1)*512;
+  day_island_shadow_tri(center,(Pos){center.x+mul(42,icos(u)),center.y,center.z+mul(31,isin(u))},(Pos){center.x+mul(42,icos(v)),center.y,center.z+mul(31,isin(v))},120);
+ }
+}
 static void day_render(void){
  day_clip_count=day_clip_ground=day_clip_emit=day_screen_clip=day_horizon_packets=0;day_haze_columns=day_haze_tiles=day_haze_cutoff=0;day_far_islets=day_fern_mask=day_fern_polys=0;day_haze=day_haze_level();
  if(day_intro_tick&&day_intro_tick<840){day_intro_render();return;}
@@ -1750,6 +1786,7 @@ static void day_render(void){
  day_creature();day_foe_draw();
  if(day_on_land(player.x,player.z)&&!day_riding)forest_shadow();else if(player.z>4460)day_cliff_shadow();
  alice_draw();
+ if(day_rides&&!day_riding&&!day_on_land(player.x,player.z)&&player.z<=4460){day_island_shadow();day_key_contact_shadow();}
  if((day_burst&&day_island_here(player.x,player.z))||day_keyflash){for(int i=0;i<7;i++){int a=i*585+(day_burst+day_keyflash)*100;cat_star((Pos){player.x+mul(50,icos(a)),player.y-110+mul(75,isin(a)),player.z+mul(50,isin(a))},14,0xffdc21);}}
  if(day_quake_timer){
   int r=45+(22-day_quake_timer)*11;
