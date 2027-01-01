@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.201`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.202`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.201 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.201/malice-calibration.exe) |
-| v0.201 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.201/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.201/malice-calibration.cue) |
+| v0.202 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.202/malice-calibration.exe) |
+| v0.202 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.202/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.202/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.201/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.202/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.201 ruin moss proof](verification/test-ruin-moss-v201.log) confirms dark moss growth restricted to the actual ground material marker coverage; exact controls and support. [Clean build comparison](verification/verify-v201-build.log) confirms byte-identical EXE/BIN/CUE. Prior verified versions and evidence remain available.
+**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.202 ruin pillar proof](verification/test-ruin-pillars-v202.log) confirms carved column geometry and local render support, exact controls and camera/edge probes. [Clean build comparison](verification/verify-v202-build.log) confirms byte-identical EXE/BIN/CUE. Prior verified versions and evidence remain available.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -49,7 +49,7 @@ Seven of seven **documented selector codes** have partial playable studies. This
 
 **Reference audio:** [Unofficial offline jukebox](audio/jukebox/README.md), kept separate from the playable build. Four candidate effects and one unattributed montage excerpt are preserved as supplied reference audio, not an official soundtrack. To listen offline, extract the full project ZIP or repository and open `audio/jukebox/index.html` in your browser, keeping its adjacent audio files in place.
 
-**Latest milestone (v0.201, lunar ruins):** Dark organic moss across the lunar platform surface; carved stone borders, collisions and support unchanged. [Evidence notes](docs/ruin-moss-v201.md).
+**Latest milestone (v0.202, lunar ruins):** Tapered carved stone columns; the established platform route and support are retained. Close-range visual contact remains under correction. [Evidence notes](docs/ruin-pillars-v202.md).
 
 **Next:** verify blocked movement in other areas and collision behavior, and continue evidence-guided character, scene and interface refinement. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 

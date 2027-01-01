@@ -1,0 +1,20 @@
+PASS common omitted source identical; pillar shape stays inside earlier envelope; physical floor, other source and all texture atlases unchanged
+exe full PASS exact controller/normalized packet records; 320 native views; 6 changed 22232 pixels; common pillar omission visible contribution 22232 -> 20296 new-only 38
+exe
+packet summary:
+RUINSUMMARY entry peak 57576 overflow 0
+RUINSUMMARY second peak 56252 overflow 0
+RUINSUMMARY third peak 60396 overflow 0
+exe moonruin2 PASS exact controller/normalized packet records; 227 native views; 30 changed 135511 pixels; common pillar omission visible contribution 136306 -> 124627 new-only 127
+exe moonpillarprobe PASS exact controller/normalized packet records; 222 native views; 26 changed 145326 pixels; common pillar omission visible contribution 145393 -> 131652 new-only 1144
+cue full PASS exact controller/normalized packet records; 320 native views; 6 changed 22232 pixels; common pillar omission visible contribution 22232 -> 20296 new-only 38
+cue
+packet summary:
+RUINSUMMARY entry peak 57576 overflow 0
+RUINSUMMARY second peak 56252 overflow 0
+RUINSUMMARY third peak 60396 overflow 0
+cue moonruin2 PASS exact controller/normalized packet records; 227 native views; 30 changed 135511 pixels; common pillar omission visible contribution 136306 -> 124627 new-only 127
+cue moonpillarprobe PASS exact controller/normalized packet records; 222 native views; 26 changed 145326 pixels; common pillar omission visible contribution 145393 -> 131652 new-only 1144
+full EXE/CUE exact 320
+moonruin2 EXE/CUE exact 227
+moonpillarprobe EXE/CUE exact 222

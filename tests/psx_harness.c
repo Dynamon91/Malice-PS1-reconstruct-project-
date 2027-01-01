@@ -2729,6 +2729,22 @@ printf("PASS C pink faceted blooms reached beyond dark foliage\n");
   * route, same guest state and no direct memory edits. */
  #define MR_ORBIT(label) do{if(argc>4&&!strcmp(argv[4],"moonruin")){int ox=t->x,oy=t->y,oz=t->z,oa=t->yaw,oh=t->dayhp,om=t->moonplatformmask,ol=t->moonplatformlands,ow=t->moonwalls;unsigned peak=0;for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(t->packetbytes>peak)peak=t->packetbytes;printf("RUINPACKET %s %d frame %u root %d %d %d yaw %d mask %u lands %u walls %u hp %u bytes %u drop %u\n",label,k,t->frames,t->x,t->y,t->z,t->yaw,t->moonplatformmask,t->moonplatformlands,t->moonwalls,t->dayhp,t->packetbytes,t->packetdrops);if(k%16==0){char file[80];snprintf(file,sizeof file,"build/moonruin-%s-%03d.ppm",label,k);shot(file);}}keys=0;TICKS(2);assert(t->x==ox&&t->y==oy&&t->z==oz&&t->yaw==oa&&t->dayhp==oh&&t->moonplatformmask==om&&t->moonplatformlands==ol&&t->moonwalls==ow&&!t->overflow);printf("RUINSUMMARY %s peak %u overflow %u\n",label,peak,t->overflow);}}while(0)
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(21);keys=0;TICKS(3);assert(t->x==-1070&&t->z==2370&&t->moonzone==4&&t->yaw==1024&&(t->moonplatformmask&1));shot("build/moon-ruin-entry.ppm");MR_ORBIT("entry");printf("PASS C lateral exit to mossy platforms\n");
+ if(argc>4&&!strcmp(argv[4],"moonpillarprobe")){
+  #define MP_SHOT(label) do{char file[80];snprintf(file,sizeof file,"build/moonpillar-%s.ppm",label);shot(file);printf("PILLAR %s frame %u root %d %d %d yaw %d heading %d zoom %u hp %u walls %u drop %u\n",label,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->dayhp,t->moonwalls,t->packetdrops);}while(0)
+  for(int k=1;k<=14;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(1);if(k>=10){char label[32];snprintf(label,sizeof label,"walk-%02d",k);MP_SHOT(label);}}
+  keys=0;TICKS(3);assert(t->x==-930&&t->z==2370&&t->y==0);MP_SHOT("idle");
+  for(int zoom=0;zoom<2;zoom++){
+   for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(k%16==0){char label[32];snprintf(label,sizeof label,"orbit-%d-%03d",zoom,k);MP_SHOT(label);}}
+   keys=0;TICKS(2);assert(t->x==-930&&t->z==2370&&t->yaw==1024&&!t->overflow);
+   keys=1u<<RETRO_DEVICE_ID_JOYPAD_SELECT;TICKS(2);keys=0;TICKS(2);
+  }
+  unsigned walls=t->moonwalls;keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(12);keys=0;TICKS(3);
+  assert(t->x==-930&&t->z==2370&&t->moonwalls==walls+12);MP_SHOT("blocked");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(5);keys=0;TICKS(2);assert(t->x==-930&&t->z==2320);MP_SHOT("retreat");
+  printf("PASS PILLAR actual edge traversal, 256 orbit steps, blocked approach and retreat\n");retro_unload_game();retro_deinit();dlclose(h);return 0;
+  #undef MP_SHOT
+ }
+
  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(60);keys=0;TICKS(3);assert(t->x==-650&&t->y==0);shot("build/moon-ruin-edge.ppm");printf("PASS C platform brink blocks grounded walk into gap\n");
  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(7);keys=0;TICKS(45);assert(t->x==-650&&t->y==0&&t->moonvoidreturns==1&&t->dayhp==4);printf("PASS C provisional void recovery retains health and last solid position\n");
  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(14);shot("build/moon-ruin-gap.ppm");assert(t->y<0);keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(10);keys=0;TICKS(3);assert(t->x==-420&&t->y==-35&&t->moonplatformlands==1&&(t->moonplatformmask&2));shot("build/moon-ruin-torches.ppm");MR_ORBIT("second");printf("PASS C first gap jump lands on raised mossy platform\n");

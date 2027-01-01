@@ -426,14 +426,31 @@ static void moon_ruin_platform(int x0,int x1,int h){
   quad((Pos){x,h+133,z1+1},(Pos){x+17,h+143,z1+1},(Pos){xx-15,h+5,z1+1},(Pos){xx,h+15,z1+1},0x171b10);
  }
 }
-static void moon_ruin_pillar(int x,int h,int z){
- box(x,h,z,45,52,45,0x3a5741);
- box(x,h-52,z,30,185,30,0x31543b);
- box(x,h-237,z,38,26,38,0x476d50);
- // spiral lower relief on independent native textured quad.
- uint16_t old=tpage;tpage=moon_page;texture_tint=0x567d64;
- f_texquad((Pos){x-44,h-50,z-46},(Pos){x+44,h-50,z-46},(Pos){x-44,h,z-46},(Pos){x+44,h,z-46},64,0,95,63);
- tpage=old;texture_tint=0;
+/* C1560 shows dark carved vertical masonry rather than plain boxes.
+ * Form a stepped/tapered shaft entirely inside the earlier base and
+ * shaft envelope. All coordinates in the physical floor remain unchanged.
+ * The existing stone atlas supplies independent spiral and flute relief. */
+static __attribute__((noinline)) void moon_ruin_pillar(int x,int h,int z){
+ enum{RINGS=7};const short dy[RINGS]={0,-12,-52,-135,-225,-237,-263};
+ const short w[RINGS]={45,45,30,28,28,30,38};
+ Pos r[RINGS][4];
+ for(int j=0;j<RINGS;j++){
+  int q=w[j],y=h+dy[j];r[j][0]=(Pos){x-q,y,z-q};r[j][1]=(Pos){x+q,y,z-q};
+  r[j][2]=(Pos){x+q,y,z+q};r[j][3]=(Pos){x-q,y,z+q};
+ }
+ uint16_t old=tpage;int ot=texture_tint,oc=cull_back;tpage=moon_page;cull_back=1;
+ const unsigned col[4]={0x385b48,0x2d4d3e,0x20382d,0x2d4d3e};
+ for(int j=0;j<RINGS-1;j++){
+  int u0=j==1||j==3?64:j==2?96:0,u1=u0+31;
+  int v0=j==0?36:j>=4?8:0,v1=j==0?48:j>=4?23:63;
+  for(int k=0;k<4;k++){
+   int n=(k+1)&3;texture_tint=col[k];
+   f_texquad(r[j+1][k],r[j+1][n],r[j][k],r[j][n],u0,v0,u1,v1);
+  }
+ }
+ texture_tint=0;
+ quad(r[RINGS-1][3],r[RINGS-1][2],r[RINGS-1][0],r[RINGS-1][1],0x293f31);
+ tpage=old;texture_tint=ot;cull_back=oc;
 }
 static void moon_ruin_route(void){
  if(player.z<1470)return;
