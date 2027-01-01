@@ -1187,25 +1187,38 @@ static void fly_strut(FlyModel m,Pos a,Pos b,int width,unsigned color){
 static void fly_wing(FlyModel m,int side,int phase){
  // Shoulder, elbow and wrist have phase-lagged hinge angles, with
  // narrow swept membranes and a forked tip rather than one flat fan.
- const int len[3]={74,91,105},chord[4]={8,29,25,5},back[3]={-12,-28,-48};
+ const int len[3]={74,91,105},chord[4]={9,45,36,7},back[3]={-12,-28,-48};
  int a[3]={mul(810,isin(phase)),mul(810,isin(phase))+mul(440,isin(phase-390))+70,
   mul(810,isin(phase))+mul(670,isin(phase-770))+145};
- Pos p[4]={{side*25,-26,-5}},lead[4],trail[4];
+ Pos p[4]={{side*25,-26,-5}},lead[4],ridge[4],trail[4];
  for(int j=0;j<3;j++){
   a[j]=clamp(a[j],-1250,1380);
   p[j+1]=(Pos){p[j].x+side*mul(len[j],icos(a[j])),p[j].y+mul(len[j],isin(a[j])),p[j].z+back[j]};
  }
  int old=cull_back;cull_back=0;
- for(int j=0;j<4;j++){lead[j]=fly_pt(m,p[j]);trail[j]=fly_pt(m,(Pos){p[j].x-side*chord[j]/4,p[j].y+chord[j]/5,p[j].z-chord[j]});}
+ // C613–616: a narrow folded red-brown membrane has a darker outer
+ // panel and uneven midrib. Preserve the articulated leading edge,
+ // phase, actual tip/span and hand contact; refine only surface shape.
+ for(int j=0;j<4;j++){
+  int fold=mul(chord[j]/5,isin(phase+j*460));
+  lead[j]=fly_pt(m,p[j]);
+  ridge[j]=fly_pt(m,(Pos){p[j].x-side*chord[j]/10,p[j].y-chord[j]/4+fold,p[j].z-chord[j]/2});
+  trail[j]=fly_pt(m,(Pos){p[j].x-side*chord[j]/4,p[j].y+chord[j]/5,p[j].z-chord[j]});
+ }
  unsigned before=g_trace.polys;
  for(int j=0;j<3;j++){
-  int shade=132-j*12;
-  fly_tex(lead[j],lead[j+1],trail[j],16,0,31,0,16,31,shade);
-  fly_tex(lead[j+1],trail[j+1],trail[j],31,0,31,31,16,31,shade-8);
-  if(day_riding&&j==1)fly_strut(m,p[j],p[j+1],j==0?6:j==1?4:3,j==0?0xaf2310:0x651c17);
+  int shade=121-j*10;
+  texture_tint=((shade*85/100)<<16)|((shade*60/100)<<8)|(shade*55/100);
+  fly_tex(lead[j],lead[j+1],ridge[j],16,0,31,0,16,15,shade);
+  fly_tex(lead[j+1],ridge[j+1],ridge[j],31,0,31,15,16,15,shade);
+  texture_tint=((shade*58/100)<<16)|((shade*45/100)<<8)|(shade*45/100);
+  fly_tex(ridge[j],ridge[j+1],trail[j],16,15,31,15,16,31,shade);
+  fly_tex(ridge[j+1],trail[j+1],trail[j],31,15,31,31,16,31,shade);
+  texture_tint=0;
+  if(day_riding&&j==1)fly_strut(m,p[j],p[j+1],4,0x651c17);
  }
  Pos hook=fly_pt(m,(Pos){p[3].x-side*14,p[3].y+9,p[3].z-19});
- if(day_riding)tri_raw(lead[3],trail[3],hook,0xc83513);
+ if(day_riding)tri_raw(lead[3],trail[3],hook,0x7d2818);
  cull_back=old;
  if(g_trace.polys>before)day_fly_wings|=side<0?1:2;
  if(side>0){day_fly_tip_y=p[3].y;day_fly_span=abs_i(p[3].x)*2;}

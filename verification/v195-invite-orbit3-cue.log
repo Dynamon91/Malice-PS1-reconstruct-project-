@@ -1,0 +1,531 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v195-mounted-wing/build/malice-calibration.cue[+cue] (1879248 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:49
+End 00:12:49 (sector 949)
+CheckCdrom: missing lic sector?
+CD-ROM Label: MALICE_CALIBRATION              
+CD-ROM ID: MALICEEXE
+CD-ROM EXE Name: MALICE.EXE;1
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+manual booting 'MALICE.EXE;1' pc=80084590
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+CAP shore 0 frame 856 root 627 0 611 vy 0 yaw 0 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 1 frame 858 root 627 0 611 vy 0 yaw 32 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 2 frame 859 root 627 0 611 vy 0 yaw 64 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 3 frame 860 root 627 0 611 vy 0 yaw 96 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 4 frame 861 root 627 0 611 vy 0 yaw 128 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 5 frame 862 root 627 0 611 vy 0 yaw 160 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 6 frame 863 root 627 0 611 vy 0 yaw 192 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 7 frame 864 root 627 0 611 vy 0 yaw 224 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 8 frame 865 root 627 0 611 vy 0 yaw 256 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 9 frame 866 root 627 0 611 vy 0 yaw 288 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 10 frame 867 root 627 0 611 vy 0 yaw 320 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 11 frame 868 root 627 0 611 vy 0 yaw 352 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 12 frame 869 root 627 0 611 vy 0 yaw 384 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 13 frame 870 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 14 frame 871 root 627 0 611 vy 0 yaw 448 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 15 frame 872 root 627 0 611 vy 0 yaw 480 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 16 frame 873 root 627 0 611 vy 0 yaw 512 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 17 frame 874 root 627 0 611 vy 0 yaw 544 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 18 frame 875 root 627 0 611 vy 0 yaw 576 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 19 frame 876 root 627 0 611 vy 0 yaw 608 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 20 frame 877 root 627 0 611 vy 0 yaw 640 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 21 frame 878 root 627 0 611 vy 0 yaw 672 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 22 frame 879 root 627 0 611 vy 0 yaw 704 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 23 frame 880 root 627 0 611 vy 0 yaw 736 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 24 frame 881 root 627 0 611 vy 0 yaw 768 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 25 frame 882 root 627 0 611 vy 0 yaw 800 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 26 frame 883 root 627 0 611 vy 0 yaw 832 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 27 frame 884 root 627 0 611 vy 0 yaw 864 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 28 frame 885 root 627 0 611 vy 0 yaw 896 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 29 frame 886 root 627 0 611 vy 0 yaw 928 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 30 frame 887 root 627 0 611 vy 0 yaw 960 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 31 frame 888 root 627 0 611 vy 0 yaw 992 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 32 frame 889 root 627 0 611 vy 0 yaw 1024 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 33 frame 890 root 627 0 611 vy 0 yaw 1056 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 34 frame 891 root 627 0 611 vy 0 yaw 1088 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 35 frame 892 root 627 0 611 vy 0 yaw 1120 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 36 frame 893 root 627 0 611 vy 0 yaw 1152 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 37 frame 894 root 627 0 611 vy 0 yaw 1184 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 38 frame 895 root 627 0 611 vy 0 yaw 1216 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 39 frame 896 root 627 0 611 vy 0 yaw 1248 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 40 frame 897 root 627 0 611 vy 0 yaw 1280 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 41 frame 898 root 627 0 611 vy 0 yaw 1312 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 42 frame 899 root 627 0 611 vy 0 yaw 1344 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 43 frame 900 root 627 0 611 vy 0 yaw 1376 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 44 frame 901 root 627 0 611 vy 0 yaw 1408 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 45 frame 902 root 627 0 611 vy 0 yaw 1440 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 46 frame 903 root 627 0 611 vy 0 yaw 1472 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 47 frame 904 root 627 0 611 vy 0 yaw 1504 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 48 frame 905 root 627 0 611 vy 0 yaw 1536 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 49 frame 906 root 627 0 611 vy 0 yaw 1568 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 50 frame 907 root 627 0 611 vy 0 yaw 1600 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 51 frame 908 root 627 0 611 vy 0 yaw 1632 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 52 frame 909 root 627 0 611 vy 0 yaw 1664 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 53 frame 910 root 627 0 611 vy 0 yaw 1696 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 54 frame 911 root 627 0 611 vy 0 yaw 1728 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 55 frame 912 root 627 0 611 vy 0 yaw 1760 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 56 frame 913 root 627 0 611 vy 0 yaw 1792 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 57 frame 914 root 627 0 611 vy 0 yaw 1824 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 58 frame 915 root 627 0 611 vy 0 yaw 1856 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 59 frame 916 root 627 0 611 vy 0 yaw 1888 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 60 frame 917 root 627 0 611 vy 0 yaw 1920 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 61 frame 918 root 627 0 611 vy 0 yaw 1952 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 62 frame 919 root 627 0 611 vy 0 yaw 1984 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 63 frame 920 root 627 0 611 vy 0 yaw 2016 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 64 frame 921 root 627 0 611 vy 0 yaw 2048 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 65 frame 922 root 627 0 611 vy 0 yaw 2080 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 66 frame 923 root 627 0 611 vy 0 yaw 2112 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 67 frame 924 root 627 0 611 vy 0 yaw 2144 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 68 frame 925 root 627 0 611 vy 0 yaw 2176 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 69 frame 926 root 627 0 611 vy 0 yaw 2208 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 70 frame 927 root 627 0 611 vy 0 yaw 2240 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 71 frame 928 root 627 0 611 vy 0 yaw 2272 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 72 frame 929 root 627 0 611 vy 0 yaw 2304 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 73 frame 930 root 627 0 611 vy 0 yaw 2336 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 74 frame 931 root 627 0 611 vy 0 yaw 2368 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 75 frame 932 root 627 0 611 vy 0 yaw 2400 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 76 frame 933 root 627 0 611 vy 0 yaw 2432 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 77 frame 934 root 627 0 611 vy 0 yaw 2464 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 78 frame 935 root 627 0 611 vy 0 yaw 2496 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 79 frame 936 root 627 0 611 vy 0 yaw 2528 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 80 frame 937 root 627 0 611 vy 0 yaw 2560 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 81 frame 938 root 627 0 611 vy 0 yaw 2592 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 82 frame 939 root 627 0 611 vy 0 yaw 2624 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 83 frame 940 root 627 0 611 vy 0 yaw 2656 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 84 frame 941 root 627 0 611 vy 0 yaw 2688 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 85 frame 942 root 627 0 611 vy 0 yaw 2720 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 86 frame 943 root 627 0 611 vy 0 yaw 2752 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 87 frame 944 root 627 0 611 vy 0 yaw 2784 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 88 frame 945 root 627 0 611 vy 0 yaw 2816 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 89 frame 946 root 627 0 611 vy 0 yaw 2848 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 90 frame 947 root 627 0 611 vy 0 yaw 2880 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 91 frame 948 root 627 0 611 vy 0 yaw 2912 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 92 frame 949 root 627 0 611 vy 0 yaw 2944 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 93 frame 950 root 627 0 611 vy 0 yaw 2976 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 94 frame 951 root 627 0 611 vy 0 yaw 3008 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 95 frame 952 root 627 0 611 vy 0 yaw 3040 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 96 frame 953 root 627 0 611 vy 0 yaw 3072 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 97 frame 954 root 627 0 611 vy 0 yaw 3104 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 98 frame 955 root 627 0 611 vy 0 yaw 3136 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 99 frame 956 root 627 0 611 vy 0 yaw 3168 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 100 frame 957 root 627 0 611 vy 0 yaw 3200 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 101 frame 958 root 627 0 611 vy 0 yaw 3232 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 102 frame 959 root 627 0 611 vy 0 yaw 3264 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 103 frame 960 root 627 0 611 vy 0 yaw 3296 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 104 frame 961 root 627 0 611 vy 0 yaw 3328 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 105 frame 962 root 627 0 611 vy 0 yaw 3360 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 106 frame 963 root 627 0 611 vy 0 yaw 3392 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 107 frame 964 root 627 0 611 vy 0 yaw 3424 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 108 frame 965 root 627 0 611 vy 0 yaw 3456 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 109 frame 966 root 627 0 611 vy 0 yaw 3488 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 110 frame 967 root 627 0 611 vy 0 yaw 3520 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 111 frame 968 root 627 0 611 vy 0 yaw 3552 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 112 frame 969 root 627 0 611 vy 0 yaw 3584 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 113 frame 970 root 627 0 611 vy 0 yaw 3616 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 114 frame 971 root 627 0 611 vy 0 yaw 3648 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 115 frame 972 root 627 0 611 vy 0 yaw 3680 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 116 frame 973 root 627 0 611 vy 0 yaw 3712 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 117 frame 974 root 627 0 611 vy 0 yaw 3744 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 118 frame 975 root 627 0 611 vy 0 yaw 3776 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 119 frame 976 root 627 0 611 vy 0 yaw 3808 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 120 frame 977 root 627 0 611 vy 0 yaw 3840 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 121 frame 978 root 627 0 611 vy 0 yaw 3872 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 122 frame 979 root 627 0 611 vy 0 yaw 3904 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 123 frame 980 root 627 0 611 vy 0 yaw 3936 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 124 frame 981 root 627 0 611 vy 0 yaw 3968 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 125 frame 982 root 627 0 611 vy 0 yaw 4000 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 126 frame 983 root 627 0 611 vy 0 yaw 4032 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 127 frame 984 root 627 0 611 vy 0 yaw 4064 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP orbit 128 frame 985 root 627 0 611 vy 0 yaw 0 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP settle 0 frame 1033 root 627 0 611 vy 0 yaw 32 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP jump 1 frame 1034 root 627 0 611 vy 0 yaw 32 heading 1024 cols 24 hp 5 jumps 1 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP jump 2 frame 1035 root 637 -22 611 vy -20 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP jump 3 frame 1036 root 647 -42 611 vy -18 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP jump 4 frame 1037 root 657 -60 611 vy -16 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP jump 5 frame 1038 root 667 -76 611 vy -14 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP jump 6 frame 1039 root 677 -90 611 vy -12 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP jump 7 frame 1040 root 687 -102 611 vy -10 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP jump 8 frame 1041 root 697 -112 611 vy -8 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP jump 9 frame 1042 root 707 -120 611 vy -6 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP jump 10 frame 1043 root 717 -126 611 vy -4 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP jump 11 frame 1044 root 727 -130 611 vy -2 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP jump 12 frame 1045 root 737 -132 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP jump 13 frame 1046 root 747 -132 611 vy 2 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP jump 14 frame 1047 root 757 -130 611 vy 4 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP land 1 frame 1048 root 767 -126 611 vy 6 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP land 2 frame 1049 root 767 -120 611 vy 8 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP land 3 frame 1050 root 767 -112 611 vy 10 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP land 4 frame 1051 root 767 -102 611 vy 12 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP land 5 frame 1052 root 767 -90 611 vy 14 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP land 6 frame 1053 root 767 -76 611 vy 16 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 0 page 0 invite 0 ride 0 drops 0
+CAP land 7 frame 1054 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP land 8 frame 1055 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP land 9 frame 1056 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP land 10 frame 1057 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP land 11 frame 1058 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP land 12 frame 1059 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP land 13 frame 1060 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP land 14 frame 1061 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP land 15 frame 1062 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP land 16 frame 1063 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP land 17 frame 1064 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP land 18 frame 1065 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP land 19 frame 1066 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP land 20 frame 1067 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP land 21 frame 1068 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP land 22 frame 1069 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP land 23 frame 1070 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP land 24 frame 1071 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 1 frame 1072 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 2 frame 1073 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 3 frame 1074 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 4 frame 1075 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 5 frame 1076 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 6 frame 1077 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 7 frame 1078 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 8 frame 1079 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 9 frame 1080 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 10 frame 1081 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 11 frame 1082 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 12 frame 1083 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 13 frame 1084 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 14 frame 1085 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 15 frame 1086 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 16 frame 1087 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 17 frame 1088 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 18 frame 1089 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 19 frame 1090 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 20 frame 1091 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 21 frame 1092 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 22 frame 1093 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 23 frame 1094 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 24 frame 1095 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 25 frame 1096 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 26 frame 1097 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 27 frame 1098 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 28 frame 1099 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 29 frame 1100 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 30 frame 1101 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 31 frame 1102 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 32 frame 1103 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 33 frame 1104 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 34 frame 1105 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 35 frame 1106 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 36 frame 1107 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 37 frame 1108 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 38 frame 1109 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 39 frame 1110 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 40 frame 1111 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 41 frame 1112 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 42 frame 1113 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 43 frame 1114 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 44 frame 1115 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 45 frame 1116 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 46 frame 1117 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 47 frame 1118 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 48 frame 1119 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 49 frame 1120 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 50 frame 1121 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 51 frame 1122 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 52 frame 1123 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 53 frame 1124 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 54 frame 1125 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 55 frame 1126 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 56 frame 1127 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 57 frame 1128 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 58 frame 1129 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 59 frame 1130 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 60 frame 1131 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 61 frame 1132 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 62 frame 1133 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 63 frame 1134 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP reveal 64 frame 1135 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 4 invite 1 ride 0 drops 0
+CAP dismiss 0 frame 1139 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 drops 0
+FLIGHT dismiss 0 frame 1141 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 726 -308 -238 drop 0
+FLIGHT caporbit 1 frame 1143 root 767 -68 611 vy 0 yaw 64 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 684 -308 -235 drop 0
+FLIGHT caporbit 2 frame 1144 root 767 -68 611 vy 0 yaw 96 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 642 -308 -230 drop 0
+FLIGHT caporbit 3 frame 1145 root 767 -68 611 vy 0 yaw 128 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 601 -308 -223 drop 0
+FLIGHT caporbit 4 frame 1146 root 767 -68 611 vy 0 yaw 160 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 560 -308 -214 drop 0
+FLIGHT caporbit 5 frame 1147 root 767 -68 611 vy 0 yaw 192 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 520 -308 -203 drop 0
+FLIGHT caporbit 6 frame 1148 root 767 -68 611 vy 0 yaw 224 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 480 -308 -190 drop 0
+FLIGHT caporbit 7 frame 1149 root 767 -68 611 vy 0 yaw 256 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 440 -308 -175 drop 0
+FLIGHT caporbit 8 frame 1150 root 767 -68 611 vy 0 yaw 288 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 402 -308 -158 drop 0
+FLIGHT caporbit 9 frame 1151 root 767 -68 611 vy 0 yaw 320 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 365 -308 -140 drop 0
+FLIGHT caporbit 10 frame 1152 root 767 -68 611 vy 0 yaw 352 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 328 -308 -119 drop 0
+FLIGHT caporbit 11 frame 1153 root 767 -68 611 vy 0 yaw 384 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 293 -308 -97 drop 0
+FLIGHT caporbit 12 frame 1154 root 767 -68 611 vy 0 yaw 416 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 259 -308 -73 drop 0
+FLIGHT caporbit 13 frame 1155 root 767 -68 611 vy 0 yaw 448 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 226 -308 -48 drop 0
+FLIGHT caporbit 14 frame 1156 root 767 -68 611 vy 0 yaw 480 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 194 -308 -21 drop 0
+FLIGHT caporbit 15 frame 1157 root 767 -68 611 vy 0 yaw 512 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 164 -308 8 drop 0
+FLIGHT caporbit 16 frame 1158 root 767 -68 611 vy 0 yaw 544 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 135 -308 38 drop 0
+FLIGHT caporbit 17 frame 1159 root 767 -68 611 vy 0 yaw 576 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 108 -308 70 drop 0
+FLIGHT caporbit 18 frame 1160 root 767 -68 611 vy 0 yaw 608 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 83 -308 103 drop 0
+FLIGHT caporbit 19 frame 1161 root 767 -68 611 vy 0 yaw 640 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 59 -308 137 drop 0
+FLIGHT caporbit 20 frame 1162 root 767 -68 611 vy 0 yaw 672 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 37 -308 172 drop 0
+FLIGHT caporbit 21 frame 1163 root 767 -68 611 vy 0 yaw 704 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 16 -308 209 drop 0
+FLIGHT caporbit 22 frame 1164 root 767 -68 611 vy 0 yaw 736 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam -2 -308 246 drop 0
+FLIGHT caporbit 23 frame 1165 root 767 -68 611 vy 0 yaw 768 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam -19 -308 284 drop 0
+FLIGHT caporbit 24 frame 1166 root 767 -68 611 vy 0 yaw 800 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam -34 -308 324 drop 0
+FLIGHT caporbit 25 frame 1167 root 767 -68 611 vy 0 yaw 832 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam -47 -308 364 drop 0
+FLIGHT caporbit 26 frame 1168 root 767 -68 611 vy 0 yaw 864 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam -58 -308 404 drop 0
+FLIGHT caporbit 27 frame 1169 root 767 -68 611 vy 0 yaw 896 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam -67 -308 445 drop 0
+FLIGHT caporbit 28 frame 1170 root 767 -68 611 vy 0 yaw 928 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam -74 -308 486 drop 0
+FLIGHT caporbit 29 frame 1171 root 767 -68 611 vy 0 yaw 960 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam -79 -308 528 drop 0
+FLIGHT caporbit 30 frame 1172 root 767 -68 611 vy 0 yaw 992 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam -82 -308 570 drop 0
+FLIGHT caporbit 31 frame 1173 root 767 -68 611 vy 0 yaw 1024 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam -83 -308 611 drop 0
+FLIGHT caporbit 32 frame 1174 root 767 -68 611 vy 0 yaw 1056 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam -82 -308 653 drop 0
+FLIGHT caporbit 33 frame 1175 root 767 -68 611 vy 0 yaw 1088 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam -79 -308 695 drop 0
+FLIGHT caporbit 34 frame 1176 root 767 -68 611 vy 0 yaw 1120 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam -74 -308 737 drop 0
+FLIGHT caporbit 35 frame 1177 root 767 -68 611 vy 0 yaw 1152 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam -67 -308 778 drop 0
+FLIGHT caporbit 36 frame 1178 root 767 -68 611 vy 0 yaw 1184 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam -58 -308 819 drop 0
+FLIGHT caporbit 37 frame 1179 root 767 -68 611 vy 0 yaw 1216 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam -47 -308 859 drop 0
+FLIGHT caporbit 38 frame 1180 root 767 -68 611 vy 0 yaw 1248 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam -34 -308 899 drop 0
+FLIGHT caporbit 39 frame 1181 root 767 -68 611 vy 0 yaw 1280 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam -19 -308 939 drop 0
+FLIGHT caporbit 40 frame 1182 root 767 -68 611 vy 0 yaw 1312 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam -2 -308 977 drop 0
+FLIGHT caporbit 41 frame 1183 root 767 -68 611 vy 0 yaw 1344 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 16 -308 1014 drop 0
+FLIGHT caporbit 42 frame 1184 root 767 -68 611 vy 0 yaw 1376 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 37 -308 1051 drop 0
+FLIGHT caporbit 43 frame 1185 root 767 -68 611 vy 0 yaw 1408 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 59 -308 1086 drop 0
+FLIGHT caporbit 44 frame 1186 root 767 -68 611 vy 0 yaw 1440 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 83 -308 1120 drop 0
+FLIGHT caporbit 45 frame 1187 root 767 -68 611 vy 0 yaw 1472 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 108 -308 1153 drop 0
+FLIGHT caporbit 46 frame 1188 root 767 -68 611 vy 0 yaw 1504 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 135 -308 1185 drop 0
+FLIGHT caporbit 47 frame 1189 root 767 -68 611 vy 0 yaw 1536 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 164 -308 1215 drop 0
+FLIGHT caporbit 48 frame 1190 root 767 -68 611 vy 0 yaw 1568 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 194 -308 1244 drop 0
+FLIGHT caporbit 49 frame 1191 root 767 -68 611 vy 0 yaw 1600 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 226 -308 1271 drop 0
+FLIGHT caporbit 50 frame 1192 root 767 -68 611 vy 0 yaw 1632 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 259 -308 1296 drop 0
+FLIGHT caporbit 51 frame 1193 root 767 -68 611 vy 0 yaw 1664 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 293 -308 1320 drop 0
+FLIGHT caporbit 52 frame 1194 root 767 -68 611 vy 0 yaw 1696 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 328 -308 1342 drop 0
+FLIGHT caporbit 53 frame 1195 root 767 -68 611 vy 0 yaw 1728 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 365 -308 1363 drop 0
+FLIGHT caporbit 54 frame 1196 root 767 -68 611 vy 0 yaw 1760 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 402 -308 1381 drop 0
+FLIGHT caporbit 55 frame 1197 root 767 -68 611 vy 0 yaw 1792 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 440 -308 1398 drop 0
+FLIGHT caporbit 56 frame 1198 root 767 -68 611 vy 0 yaw 1824 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 480 -308 1413 drop 0
+FLIGHT caporbit 57 frame 1199 root 767 -68 611 vy 0 yaw 1856 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 520 -308 1426 drop 0
+FLIGHT caporbit 58 frame 1200 root 767 -68 611 vy 0 yaw 1888 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 560 -308 1437 drop 0
+FLIGHT caporbit 59 frame 1201 root 767 -68 611 vy 0 yaw 1920 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 601 -308 1446 drop 0
+FLIGHT caporbit 60 frame 1202 root 767 -68 611 vy 0 yaw 1952 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 642 -308 1453 drop 0
+FLIGHT caporbit 61 frame 1203 root 767 -68 611 vy 0 yaw 1984 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 684 -308 1458 drop 0
+FLIGHT caporbit 62 frame 1204 root 767 -68 611 vy 0 yaw 2016 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 726 -308 1461 drop 0
+FLIGHT caporbit 63 frame 1205 root 767 -68 611 vy 0 yaw 2048 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 767 -308 1461 drop 0
+FLIGHT caporbit 64 frame 1206 root 767 -68 611 vy 0 yaw 2080 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 809 -308 1461 drop 0
+FLIGHT caporbit 65 frame 1207 root 767 -68 611 vy 0 yaw 2112 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 851 -308 1458 drop 0
+FLIGHT caporbit 66 frame 1208 root 767 -68 611 vy 0 yaw 2144 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 893 -308 1453 drop 0
+FLIGHT caporbit 67 frame 1209 root 767 -68 611 vy 0 yaw 2176 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 934 -308 1446 drop 0
+FLIGHT caporbit 68 frame 1210 root 767 -68 611 vy 0 yaw 2208 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 975 -308 1437 drop 0
+FLIGHT caporbit 69 frame 1211 root 767 -68 611 vy 0 yaw 2240 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1015 -308 1426 drop 0
+FLIGHT caporbit 70 frame 1212 root 767 -68 611 vy 0 yaw 2272 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1055 -308 1413 drop 0
+FLIGHT caporbit 71 frame 1213 root 767 -68 611 vy 0 yaw 2304 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1095 -308 1398 drop 0
+FLIGHT caporbit 72 frame 1214 root 767 -68 611 vy 0 yaw 2336 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1133 -308 1381 drop 0
+FLIGHT caporbit 73 frame 1215 root 767 -68 611 vy 0 yaw 2368 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1170 -308 1363 drop 0
+FLIGHT caporbit 74 frame 1216 root 767 -68 611 vy 0 yaw 2400 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1207 -308 1342 drop 0
+FLIGHT caporbit 75 frame 1217 root 767 -68 611 vy 0 yaw 2432 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1242 -308 1320 drop 0
+FLIGHT caporbit 76 frame 1218 root 767 -68 611 vy 0 yaw 2464 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1276 -308 1296 drop 0
+FLIGHT caporbit 77 frame 1219 root 767 -68 611 vy 0 yaw 2496 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1309 -308 1271 drop 0
+FLIGHT caporbit 78 frame 1220 root 767 -68 611 vy 0 yaw 2528 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1341 -308 1244 drop 0
+FLIGHT caporbit 79 frame 1221 root 767 -68 611 vy 0 yaw 2560 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1371 -308 1215 drop 0
+FLIGHT caporbit 80 frame 1222 root 767 -68 611 vy 0 yaw 2592 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1400 -308 1185 drop 0
+FLIGHT caporbit 81 frame 1223 root 767 -68 611 vy 0 yaw 2624 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1427 -308 1153 drop 0
+FLIGHT caporbit 82 frame 1224 root 767 -68 611 vy 0 yaw 2656 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1452 -308 1120 drop 0
+FLIGHT caporbit 83 frame 1225 root 767 -68 611 vy 0 yaw 2688 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1476 -308 1086 drop 0
+FLIGHT caporbit 84 frame 1226 root 767 -68 611 vy 0 yaw 2720 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1498 -308 1051 drop 0
+FLIGHT caporbit 85 frame 1227 root 767 -68 611 vy 0 yaw 2752 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1519 -308 1014 drop 0
+FLIGHT caporbit 86 frame 1228 root 767 -68 611 vy 0 yaw 2784 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1537 -308 977 drop 0
+FLIGHT caporbit 87 frame 1229 root 767 -68 611 vy 0 yaw 2816 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1554 -308 939 drop 0
+FLIGHT caporbit 88 frame 1230 root 767 -68 611 vy 0 yaw 2848 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1569 -308 899 drop 0
+FLIGHT caporbit 89 frame 1231 root 767 -68 611 vy 0 yaw 2880 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1582 -308 859 drop 0
+FLIGHT caporbit 90 frame 1232 root 767 -68 611 vy 0 yaw 2912 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1593 -308 819 drop 0
+FLIGHT caporbit 91 frame 1233 root 767 -68 611 vy 0 yaw 2944 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1602 -308 778 drop 0
+FLIGHT caporbit 92 frame 1234 root 767 -68 611 vy 0 yaw 2976 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1609 -308 737 drop 0
+FLIGHT caporbit 93 frame 1235 root 767 -68 611 vy 0 yaw 3008 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1614 -308 695 drop 0
+FLIGHT caporbit 94 frame 1236 root 767 -68 611 vy 0 yaw 3040 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1617 -308 653 drop 0
+FLIGHT caporbit 95 frame 1237 root 767 -68 611 vy 0 yaw 3072 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1617 -308 611 drop 0
+FLIGHT caporbit 96 frame 1238 root 767 -68 611 vy 0 yaw 3104 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1617 -308 570 drop 0
+FLIGHT caporbit 97 frame 1239 root 767 -68 611 vy 0 yaw 3136 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1614 -308 528 drop 0
+FLIGHT caporbit 98 frame 1240 root 767 -68 611 vy 0 yaw 3168 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1609 -308 486 drop 0
+FLIGHT caporbit 99 frame 1241 root 767 -68 611 vy 0 yaw 3200 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1602 -308 445 drop 0
+FLIGHT caporbit 100 frame 1242 root 767 -68 611 vy 0 yaw 3232 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1593 -308 404 drop 0
+FLIGHT caporbit 101 frame 1243 root 767 -68 611 vy 0 yaw 3264 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1582 -308 364 drop 0
+FLIGHT caporbit 102 frame 1244 root 767 -68 611 vy 0 yaw 3296 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1569 -308 324 drop 0
+FLIGHT caporbit 103 frame 1245 root 767 -68 611 vy 0 yaw 3328 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1554 -308 284 drop 0
+FLIGHT caporbit 104 frame 1246 root 767 -68 611 vy 0 yaw 3360 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1537 -308 246 drop 0
+FLIGHT caporbit 105 frame 1247 root 767 -68 611 vy 0 yaw 3392 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1519 -308 209 drop 0
+FLIGHT caporbit 106 frame 1248 root 767 -68 611 vy 0 yaw 3424 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1498 -308 172 drop 0
+FLIGHT caporbit 107 frame 1249 root 767 -68 611 vy 0 yaw 3456 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1476 -308 137 drop 0
+FLIGHT caporbit 108 frame 1250 root 767 -68 611 vy 0 yaw 3488 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1452 -308 103 drop 0
+FLIGHT caporbit 109 frame 1251 root 767 -68 611 vy 0 yaw 3520 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1427 -308 70 drop 0
+FLIGHT caporbit 110 frame 1252 root 767 -68 611 vy 0 yaw 3552 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1400 -308 38 drop 0
+FLIGHT caporbit 111 frame 1253 root 767 -68 611 vy 0 yaw 3584 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1371 -308 8 drop 0
+FLIGHT caporbit 112 frame 1254 root 767 -68 611 vy 0 yaw 3616 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1341 -308 -21 drop 0
+FLIGHT caporbit 113 frame 1255 root 767 -68 611 vy 0 yaw 3648 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1309 -308 -48 drop 0
+FLIGHT caporbit 114 frame 1256 root 767 -68 611 vy 0 yaw 3680 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1276 -308 -73 drop 0
+FLIGHT caporbit 115 frame 1257 root 767 -68 611 vy 0 yaw 3712 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1242 -308 -97 drop 0
+FLIGHT caporbit 116 frame 1258 root 767 -68 611 vy 0 yaw 3744 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1207 -308 -119 drop 0
+FLIGHT caporbit 117 frame 1259 root 767 -68 611 vy 0 yaw 3776 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1170 -308 -140 drop 0
+FLIGHT caporbit 118 frame 1260 root 767 -68 611 vy 0 yaw 3808 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1133 -308 -158 drop 0
+FLIGHT caporbit 119 frame 1261 root 767 -68 611 vy 0 yaw 3840 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1095 -308 -175 drop 0
+FLIGHT caporbit 120 frame 1262 root 767 -68 611 vy 0 yaw 3872 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1055 -308 -190 drop 0
+FLIGHT caporbit 121 frame 1263 root 767 -68 611 vy 0 yaw 3904 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 1015 -308 -203 drop 0
+FLIGHT caporbit 122 frame 1264 root 767 -68 611 vy 0 yaw 3936 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 975 -308 -214 drop 0
+FLIGHT caporbit 123 frame 1265 root 767 -68 611 vy 0 yaw 3968 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 934 -308 -223 drop 0
+FLIGHT caporbit 124 frame 1266 root 767 -68 611 vy 0 yaw 4000 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 893 -308 -230 drop 0
+FLIGHT caporbit 125 frame 1267 root 767 -68 611 vy 0 yaw 4032 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 851 -308 -235 drop 0
+FLIGHT caporbit 126 frame 1268 root 767 -68 611 vy 0 yaw 4064 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 809 -308 -238 drop 0
+FLIGHT caporbit 127 frame 1269 root 767 -68 611 vy 0 yaw 0 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 767 -308 -239 drop 0
+FLIGHT caporbit 128 frame 1270 root 767 -68 611 vy 0 yaw 32 heading 1056 cols 24 hp 5 jumps 1 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 726 -308 -238 drop 0
+FLIGHT launch 1 frame 1274 root 767 -68 611 vy 0 yaw 64 heading 1056 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 684 -308 -235 drop 0
+FLIGHT launch 2 frame 1275 root 767 -105 611 vy -35 yaw 64 heading 1056 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 684 -308 -235 drop 0
+FLIGHT launch 3 frame 1276 root 767 -140 611 vy -33 yaw 64 heading 1056 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 0 tick 0 haze 0 cam 684 -308 -235 drop 0
+FLIGHT launch 4 frame 1277 root 767 -173 611 vy -31 yaw 64 heading 1056 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 0 haze 0 cam 684 -463 -235 drop 0
+FLIGHT launch 5 frame 1278 root 775 -182 619 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 4 haze 0 cam 172 -485 16 drop 0
+FLIGHT ride 1 frame 1279 root 783 -190 627 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 8 haze 0 cam 180 -505 24 drop 0
+FLIGHT ride 2 frame 1280 root 791 -198 635 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 12 haze 0 cam 188 -526 32 drop 0
+FLIGHT ride 3 frame 1281 root 799 -207 643 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 16 haze 0 cam 196 -547 40 drop 0
+FLIGHT ride 4 frame 1282 root 807 -215 651 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 20 haze 0 cam 204 -567 48 drop 0
+FLIGHT ride 5 frame 1283 root 815 -223 659 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 24 haze 0 cam 212 -588 56 drop 0
+FLIGHT ride 6 frame 1284 root 823 -231 668 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 28 haze 0 cam 220 -608 65 drop 0
+FLIGHT ride 7 frame 1285 root 831 -240 676 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 32 haze 0 cam 228 -630 73 drop 0
+FLIGHT ride 8 frame 1286 root 840 -248 684 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 36 haze 0 cam 237 -650 81 drop 0
+FLIGHT ride 9 frame 1287 root 848 -256 692 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 40 haze 0 cam 245 -670 89 drop 0
+FLIGHT ride 10 frame 1288 root 856 -265 700 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 44 haze 0 cam 253 -692 97 drop 0
+FLIGHT ride 11 frame 1289 root 864 -273 708 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 48 haze 0 cam 261 -712 105 drop 0
+FLIGHT ride 12 frame 1290 root 872 -281 717 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 52 haze 0 cam 269 -733 114 drop 0
+FLIGHT ride 13 frame 1291 root 880 -289 725 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 56 haze 0 cam 277 -753 122 drop 0
+FLIGHT ride 14 frame 1292 root 888 -298 733 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 60 haze 0 cam 285 -774 130 drop 0
+FLIGHT ride 15 frame 1293 root 896 -306 741 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 64 haze 0 cam 293 -795 138 drop 0
+FLIGHT ride 16 frame 1294 root 905 -314 749 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 68 haze 0 cam 302 -815 146 drop 0
+FLIGHT ride 17 frame 1295 root 913 -323 757 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 72 haze 0 cam 310 -837 154 drop 0
+FLIGHT ride 18 frame 1296 root 921 -331 765 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 76 haze 0 cam 318 -857 162 drop 0
+FLIGHT ride 19 frame 1297 root 929 -339 774 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 80 haze 0 cam 326 -877 171 drop 0
+FLIGHT ride 20 frame 1298 root 937 -347 782 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 84 haze 0 cam 334 -898 179 drop 0
+FLIGHT ride 21 frame 1299 root 945 -356 790 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 88 haze 0 cam 342 -919 187 drop 0
+FLIGHT ride 22 frame 1300 root 953 -364 798 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 92 haze 0 cam 350 -940 195 drop 0
+FLIGHT ride 23 frame 1301 root 961 -372 806 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 96 haze 0 cam 358 -960 203 drop 0
+FLIGHT ride 24 frame 1302 root 970 -380 815 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 100 haze 5 cam 368 -980 213 drop 0
+FLIGHT ride 25 frame 1303 root 978 -384 823 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 104 haze 17 cam 376 -984 221 drop 0
+FLIGHT ride 26 frame 1304 root 987 -388 831 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 108 haze 43 cam 385 -990 229 drop 0
+FLIGHT ride 27 frame 1305 root 996 -392 840 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 112 haze 76 cam 394 -995 238 drop 0
+FLIGHT ride 28 frame 1306 root 1005 -396 848 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 116 haze 117 cam 404 -1001 247 drop 0
+FLIGHT ride 29 frame 1307 root 1014 -400 857 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 120 haze 168 cam 415 -1008 258 drop 0
+FLIGHT ride 30 frame 1308 root 1023 -404 865 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 124 haze 225 cam 424 -1014 266 drop 0
+FLIGHT ride 31 frame 1309 root 1032 -407 874 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 128 haze 291 cam 435 -1021 277 drop 0
+FLIGHT ride 32 frame 1310 root 1041 -411 882 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 132 haze 363 cam 444 -1028 285 drop 0
+FLIGHT ride 33 frame 1311 root 1050 -415 891 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 136 haze 443 cam 455 -1036 296 drop 0
+FLIGHT ride 34 frame 1312 root 1059 -419 899 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 140 haze 527 cam 465 -1044 305 drop 0
+FLIGHT ride 35 frame 1313 root 1068 -423 908 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 144 haze 617 cam 476 -1053 316 drop 0
+FLIGHT ride 36 frame 1314 root 1077 -427 916 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 148 haze 713 cam 487 -1061 326 drop 0
+FLIGHT ride 37 frame 1315 root 1086 -430 925 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 152 haze 813 cam 497 -1069 336 drop 0
+FLIGHT ride 38 frame 1316 root 1095 -434 933 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 156 haze 918 cam 508 -1078 346 drop 0
+FLIGHT ride 39 frame 1317 root 1104 -438 942 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 160 haze 1027 cam 519 -1088 357 drop 0
+FLIGHT ride 40 frame 1318 root 1113 -442 950 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 164 haze 1140 cam 530 -1097 367 drop 0
+FLIGHT ride 41 frame 1319 root 1122 -446 959 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 168 haze 1256 cam 541 -1107 378 drop 0
+FLIGHT ride 42 frame 1320 root 1131 -450 967 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 172 haze 1371 cam 552 -1116 388 drop 0
+FLIGHT ride 43 frame 1321 root 1140 -453 976 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 176 haze 1492 cam 563 -1125 399 drop 0
+FLIGHT ride 44 frame 1322 root 1149 -457 984 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 180 haze 1616 cam 574 -1135 409 drop 0
+FLIGHT ride 45 frame 1323 root 1158 -461 993 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 184 haze 1740 cam 586 -1145 421 drop 0
+FLIGHT ride 46 frame 1324 root 1167 -465 1001 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 188 haze 1863 cam 597 -1155 431 drop 0
+FLIGHT ride 47 frame 1325 root 1176 -469 1009 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 192 haze 1990 cam 608 -1166 441 drop 0
+FLIGHT ride 48 frame 1326 root 1184 -473 1018 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 196 haze 2102 cam 618 -1175 452 drop 0
+FLIGHT ride 49 frame 1327 root 1193 -476 1026 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 200 haze 2228 cam 629 -1184 462 drop 0
+FLIGHT ride 50 frame 1328 root 1202 -480 1035 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 204 haze 2352 cam 640 -1194 473 drop 0
+FLIGHT ride 51 frame 1329 root 1211 -484 1043 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 208 haze 2476 cam 651 -1204 483 drop 0
+FLIGHT ride 52 frame 1330 root 1220 -488 1052 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 212 haze 2598 cam 662 -1214 494 drop 0
+FLIGHT ride 53 frame 1331 root 1229 -492 1060 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 216 haze 2719 cam 674 -1224 505 drop 0
+FLIGHT ride 54 frame 1332 root 1238 -496 1069 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 220 haze 2836 cam 685 -1234 516 drop 0
+FLIGHT ride 55 frame 1333 root 1247 -500 1077 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 224 haze 2952 cam 696 -1244 526 drop 0
+FLIGHT ride 56 frame 1334 root 1256 -500 1085 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 228 haze 3066 cam 706 -1249 535 drop 0
+FLIGHT ride 57 frame 1335 root 1265 -499 1093 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 232 haze 3174 cam 717 -1253 545 drop 0
+FLIGHT ride 58 frame 1336 root 1274 -497 1101 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 236 haze 3279 cam 729 -1257 556 drop 0
+FLIGHT ride 59 frame 1337 root 1283 -496 1109 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 240 haze 3380 cam 739 -1261 565 drop 0
+FLIGHT ride 60 frame 1338 root 1291 -495 1117 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 244 haze 3465 cam 748 -1264 574 drop 0
+FLIGHT ride 61 frame 1339 root 1300 -494 1125 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 248 haze 3556 cam 759 -1267 584 drop 0
+FLIGHT ride 62 frame 1340 root 1309 -493 1133 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 252 haze 3641 cam 769 -1270 593 drop 0
+FLIGHT ride 63 frame 1341 root 1318 -492 1141 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 256 haze 3720 cam 780 -1273 603 drop 0
+FLIGHT ride 64 frame 1342 root 1327 -491 1149 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 260 haze 3793 cam 790 -1276 612 drop 0
+FLIGHT ride 65 frame 1343 root 1336 -490 1157 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 264 haze 3860 cam 800 -1278 621 drop 0
+FLIGHT ride 66 frame 1344 root 1344 -489 1165 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 268 haze 3912 cam 809 -1280 630 drop 0
+FLIGHT ride 67 frame 1345 root 1353 -488 1173 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 272 haze 3964 cam 819 -1281 639 drop 0
+FLIGHT ride 68 frame 1346 root 1362 -486 1181 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 276 haze 4008 cam 829 -1281 648 drop 0
+FLIGHT ride 69 frame 1347 root 1371 -485 1189 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 280 haze 4044 cam 838 -1282 656 drop 0
+FLIGHT ride 70 frame 1348 root 1380 -484 1197 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 284 haze 4070 cam 848 -1282 665 drop 0
+FLIGHT ride 71 frame 1349 root 1388 -483 1205 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 288 haze 4086 cam 856 -1282 673 drop 0
+FLIGHT ride 72 frame 1350 root 1397 -482 1213 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 292 haze 4095 cam 865 -1281 681 drop 0
+FLIGHT ride 73 frame 1351 root 1406 -481 1221 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 296 haze 4096 cam 874 -1281 689 drop 0
+FLIGHT ride 74 frame 1352 root 1415 -480 1229 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 300 haze 4096 cam 883 -1280 697 drop 0
+FLIGHT ride 75 frame 1353 root 1424 -479 1237 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 304 haze 4096 cam 892 -1279 705 drop 0
+FLIGHT ride 76 frame 1354 root 1433 -478 1245 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 308 haze 4096 cam 901 -1278 713 drop 0
+FLIGHT ride 77 frame 1355 root 1441 -477 1253 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 312 haze 4096 cam 909 -1277 721 drop 0
+FLIGHT ride 78 frame 1356 root 1450 -475 1261 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 316 haze 4096 cam 918 -1275 729 drop 0
+FLIGHT ride 79 frame 1357 root 1459 -474 1269 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 320 haze 4096 cam 927 -1274 737 drop 0
+FLIGHT ride 80 frame 1358 root 1468 -473 1277 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 324 haze 4096 cam 936 -1273 745 drop 0
+FLIGHT ride 81 frame 1359 root 1477 -472 1285 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 328 haze 4096 cam 945 -1272 753 drop 0
+FLIGHT ride 82 frame 1360 root 1486 -471 1293 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 332 haze 4096 cam 954 -1271 761 drop 0
+FLIGHT ride 83 frame 1361 root 1494 -470 1301 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 336 haze 4096 cam 962 -1270 769 drop 0
+FLIGHT ride 84 frame 1362 root 1503 -469 1309 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 340 haze 4096 cam 971 -1269 777 drop 0
+FLIGHT ride 85 frame 1363 root 1512 -468 1317 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 344 haze 4096 cam 980 -1268 785 drop 0
+FLIGHT ride 86 frame 1364 root 1521 -467 1325 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 348 haze 4096 cam 989 -1267 793 drop 0
+FLIGHT ride 87 frame 1365 root 1530 -465 1333 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 352 haze 4096 cam 998 -1265 801 drop 0
+FLIGHT ride 88 frame 1366 root 1539 -464 1341 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 356 haze 4096 cam 1007 -1264 809 drop 0
+FLIGHT ride 89 frame 1367 root 1547 -463 1349 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 360 haze 4096 cam 1015 -1263 817 drop 0
+FLIGHT ride 90 frame 1368 root 1556 -462 1357 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 364 haze 4096 cam 1024 -1262 825 drop 0
+FLIGHT ride 91 frame 1369 root 1565 -461 1365 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 368 haze 4096 cam 1033 -1261 833 drop 0
+FLIGHT ride 92 frame 1370 root 1573 -460 1372 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 372 haze 4096 cam 1041 -1260 840 drop 0
+FLIGHT ride 93 frame 1371 root 1579 -459 1378 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 376 haze 4096 cam 1047 -1259 846 drop 0
+FLIGHT ride 94 frame 1372 root 1585 -458 1383 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 380 haze 4096 cam 1053 -1258 851 drop 0
+FLIGHT ride 95 frame 1373 root 1592 -457 1388 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 384 haze 4096 cam 1060 -1257 856 drop 0
+FLIGHT ride 96 frame 1374 root 1598 -456 1394 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 388 haze 4096 cam 1066 -1256 862 drop 0
+FLIGHT ride 97 frame 1375 root 1604 -455 1399 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 392 haze 4096 cam 1072 -1255 867 drop 0
+FLIGHT ride 98 frame 1376 root 1611 -454 1405 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 396 haze 4096 cam 1079 -1254 873 drop 0
+FLIGHT ride 99 frame 1377 root 1617 -453 1410 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 400 haze 4096 cam 1085 -1253 878 drop 0
+FLIGHT ride 100 frame 1378 root 1623 -453 1415 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 404 haze 4096 cam 1091 -1253 883 drop 0
+FLIGHT ride 101 frame 1379 root 1630 -452 1421 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 408 haze 4096 cam 1098 -1252 889 drop 0
+FLIGHT ride 102 frame 1380 root 1636 -451 1426 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 412 haze 4096 cam 1104 -1251 894 drop 0
+FLIGHT ride 103 frame 1381 root 1643 -450 1432 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 416 haze 4096 cam 1111 -1250 900 drop 0
+FLIGHT ride 104 frame 1382 root 1649 -449 1437 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 420 haze 4096 cam 1117 -1249 905 drop 0
+FLIGHT ride 105 frame 1383 root 1655 -448 1443 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 424 haze 4096 cam 1123 -1248 911 drop 0
+FLIGHT ride 106 frame 1384 root 1662 -447 1448 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 428 haze 4096 cam 1130 -1247 916 drop 0
+FLIGHT ride 107 frame 1385 root 1668 -446 1453 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 432 haze 4096 cam 1136 -1246 921 drop 0
+FLIGHT ride 108 frame 1386 root 1674 -445 1459 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 436 haze 4096 cam 1142 -1245 927 drop 0
+FLIGHT ride 109 frame 1387 root 1681 -444 1464 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 440 haze 4096 cam 1149 -1244 932 drop 0
+FLIGHT ride 110 frame 1388 root 1687 -443 1470 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 444 haze 4096 cam 1155 -1243 938 drop 0
+FLIGHT ride 111 frame 1389 root 1693 -442 1475 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 448 haze 4096 cam 1161 -1242 943 drop 0
+FLIGHT ride 112 frame 1390 root 1700 -441 1480 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 452 haze 4096 cam 1168 -1241 948 drop 0
+FLIGHT ride 113 frame 1391 root 1706 -440 1486 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 456 haze 4096 cam 1174 -1240 954 drop 0
+FLIGHT ride 114 frame 1392 root 1712 -439 1491 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 460 haze 4096 cam 1180 -1239 959 drop 0
+FLIGHT ride 115 frame 1393 root 1719 -438 1497 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 464 haze 4096 cam 1187 -1238 965 drop 0
+FLIGHT ride 116 frame 1394 root 1725 -437 1502 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 468 haze 4096 cam 1193 -1237 970 drop 0
+FLIGHT ride 117 frame 1395 root 1731 -437 1507 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 472 haze 4096 cam 1199 -1237 975 drop 0
+FLIGHT ride 118 frame 1396 root 1738 -436 1513 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 476 haze 4096 cam 1206 -1236 981 drop 0
+FLIGHT ride 119 frame 1397 root 1744 -435 1518 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 480 haze 4096 cam 1212 -1235 986 drop 0
+FLIGHT ride 120 frame 1398 root 1751 -434 1524 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 484 haze 4096 cam 1219 -1234 992 drop 0
+FLIGHT ride 121 frame 1399 root 1757 -433 1529 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 488 haze 4096 cam 1225 -1233 997 drop 0
+FLIGHT ride 122 frame 1400 root 1763 -432 1535 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 492 haze 4096 cam 1231 -1232 1003 drop 0
+FLIGHT ride 123 frame 1401 root 1770 -431 1540 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 496 haze 4096 cam 1238 -1231 1008 drop 0
+FLIGHT ride 124 frame 1402 root 1776 -430 1545 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 500 haze 4096 cam 1244 -1230 1013 drop 0
+FLIGHT ride 125 frame 1403 root 1782 -429 1551 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 504 haze 4096 cam 1250 -1229 1019 drop 0
+FLIGHT ride 126 frame 1404 root 1789 -428 1556 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 508 haze 4096 cam 1257 -1228 1024 drop 0
+FLIGHT ride 127 frame 1405 root 1795 -427 1562 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 512 haze 4096 cam 1263 -1227 1030 drop 0
+FLIGHT ride 128 frame 1406 root 1801 -426 1567 vy -31 yaw 512 heading 512 cols 24 hp 5 jumps 2 land 1 cap 1 page 0 invite 1 ride 1 tick 516 haze 4096 cam 1269 -1226 1035 drop 0
+PASS CAP shore orbit, jump and landing with existing invite and rebound
+Lightrec RAM usage: IR 235 KiB, CODE 1197 KiB, MIPS 236 KiB, TOTAL 4374 KiB, avg. IPI 5.058183
