@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.138`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.139`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.138 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.138/malice-calibration.exe) |
-| v0.138 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.138/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.138/malice-calibration.cue) |
+| v0.139 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.139/malice-calibration.exe) |
+| v0.139 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.139/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.139/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.138/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.139/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.138 proof](verification/test-riddle-skull-v138.log) verifies 409 panorama views, 455 actual updates in 1,020 VBlanks, zero rejects and unchanged gameplay states. [Regression log](verification/test-v138-regressions.log) preserves the earlier verified milestones through v0.137. [Clean build comparison](verification/verify-v138-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
+**Current validation:** 240 controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.139 proof](verification/test-riddle-coat-v139.log) verifies 409 panorama views, 455 actual updates in 1,020 VBlanks, zero rejects and unchanged gameplay states. [Regression log](verification/test-v139-regressions.log) preserves the earlier verified milestones through v0.138. [Clean build comparison](verification/verify-v139-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -39,7 +39,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 |---|---|---|
 | 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation; refined rider appendages and head and local illumination, bark and forest floor materials, sculpted trunks and roots, round luminous orb and separate leading form; refined six tutorial pages and late tunnel geometry/material/flame opening/illumination, golden ground motif red heart and warning signs, outdoor flame arches and stumps; lossless atlas memory optimization and late exterior green lighting, golden bark material and side branch, broader airborne appendage animation and red rider lighting and bent green-crowned stalk and gold crystals |
 | 6 / 1 / 2 | Feline woods, witch, nest, lily pond | Partial playable native recreation; refined feline head, body, tail and pond; witch silhouette and hands refined |
-| 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight; revised human Alice, Bat, boots, riddle speaker skull, hut and flanking scenic cliffs |
+| 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight; revised human Alice, Bat, boots, riddle speaker skull and robe, hut and flanking scenic cliffs |
 | 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation; sculpted orange-green plant and early ochre floor/shadows and layered rocks, bark, late floor lighting and flank refined; lossless texture memory optimization |
 | 6 / 1 / 9 | Fiery interior | Partial playable native recreation; corridor materials, boundary, rings, wedge, scenic forms and lighting refined |
 | 6 / 1 / 13 | Dark forest, pillars and escort | Partial playable native recreation; winged forms, pillars, threshold, root, late renderer, slate/masonry, clearing material, luminous form, magenta flowers and blue stalk, violet plant, organic arch and final trunks refined |
@@ -47,7 +47,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.138, skeletal riddle speaker head):** The skeletal riddle speaker now has a narrower angular jaw, more separated dark eye sockets, visible cream brow, protruding muzzle and small dark nasal opening based on the close C542–546 footage. Only the independent native skull geometry/colors change; the hat, coat, limbs, dialogue, animation timing and controls remain unchanged. The source rig and exact original proportions are unknown. [Evidence notes](docs/riddle-skull-v138.md).
+**Latest milestone (v0.139, red robe and ragged hem):** The skeletal riddle speaker now has a broader, independently modeled red robe with distinct vertical shaded panels and irregular dark hanging cloth strips, guided by C542–546. Only the coat mesh and colors change; skull, hat, collar, limbs, dialogue, animation timing and controls remain unchanged. Exact original material and proportions remain unknown. [Evidence notes](docs/riddle-coat-v139.md).
 
 **Next:** continue refining scene architecture, character designs, models and interface against surviving PS1 evidence. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 

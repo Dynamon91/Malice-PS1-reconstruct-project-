@@ -128,11 +128,16 @@ static void intro_pirate(void){
   intro_bone(b,(Pos){b.x+s*9,-1,b.z-13},3,2,0xa39b47);
  }
  // Faceted short red coat, darker ragged irregular strips along hem.
- Pos r[4][8];intro_ring(r[0],x,-78+bob,z,34,19,8);
- intro_ring(r[1],x,-94+bob,z,37,21,8);intro_ring(r[2],x,-121+bob,z,32,18,8);intro_ring(r[3],x,-141+bob,z,21,14,8);
- static const unsigned cols[4][8]={{0x35120d,0x25110c,0x1d0d0a,0x30110a,0x47110b,0x6a180e,0x72160b,0x52120b},{0x9d1c0c,0x53120b,0x3f0b09,0x66170c,0x9b190e,0xd0270d,0xb91d09,0x9b170a},{0xb82b10,0x7d1b0c,0x5c1509,0x871b0c,0xc52b0d,0xed3b12,0xc8290e,0xc4210d},{0x861c0d,0x5b190a,0x4c0f09,0x75160b,0xa3220d,0xc12d10,0xbf2810,0x9c1e0c}};
- for(int k=0;k<3;k++)for(int i=0;i<8;i++){int j=(i+1)&7;wa_gtri(r[k][i],r[k][j],r[k+1][i],cols[k][i],cols[k][j],cols[k+1][i]);wa_gtri(r[k][j],r[k+1][j],r[k+1][i],cols[k][j],cols[k+1][j],cols[k+1][i]);}
- for(int i=0;i<8;i++){int j=(i+1)&7;Pos a=r[0][i],b=r[0][j];Pos tip={(a.x+b.x)/2,-61+bob-(i%3)*4,(a.z+b.z)/2};tri(a,b,tip,i&1?0x2a120c:0x54130b);}
+ Pos r[4][8];intro_ring(r[0],x,-78+bob,z,37,19,8);
+ intro_ring(r[1],x,-94+bob,z,43,22,8);intro_ring(r[2],x,-121+bob,z,43,20,8);intro_ring(r[3],x,-141+bob,z,23,15,8);
+ static const unsigned cols[4][8]={{0x24100c,0x1a0807,0x1b0908,0x2a0a09,0x3b0a08,0x570b08,0x290606,0x450907},{0x7a160d,0x50100a,0x390909,0x64100b,0x9d1a0a,0xd3260d,0x7b0b06,0xc51a0a},{0xb82813,0x72170e,0x661209,0x96190d,0xcf1d0a,0xf23513,0xac0d06,0xe52309},{0x99190b,0x6b1209,0x530d07,0x86150b,0xb71908,0xd6290c,0x990c05,0xc52108}};
+ for(int k=0;k<3;k++)for(int i=0;i<8;i++){int j=(i+1)&7;wa_gtri(r[k][i],r[k][j],r[k+1][i],cols[k][i],cols[k][i],cols[k+1][i]);wa_gtri(r[k][j],r[k+1][j],r[k+1][i],cols[k][i],cols[k+1][i],cols[k+1][i]);}
+ // Source C542--546 shows a darker hanging, irregular ragged hem.
+ for(int i=0;i<8;i++){int j=(i+1)&7;Pos a=r[0][i],b=r[0][j];
+  Pos c={(3*a.x+b.x)/4,-56+bob-(i%3)*5,(3*a.z+b.z)/4};
+  Pos d={(a.x+3*b.x)/4,-60+bob-((i+1)%3)*4,(a.z+3*b.z)/4};
+  quad(a,b,c,d,i&1?0x250908:0x4c0a08);
+ }
  // Angular yellow collar and front pale bone-like decoration.
  Pos collar[8],rim[8];intro_ring(collar,x,-141+bob,z,25,16,8);intro_ring(rim,x,-119+bob,z,41,21,8);
  for(int i=0;i<8;i++)rim[i].y+=(i%3)*3-3;
