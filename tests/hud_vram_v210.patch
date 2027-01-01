@@ -1,0 +1,33 @@
+--- a/src/day_combat.h
++++ b/src/day_combat.h
+@@ -7,8 +7,19 @@
+ static unsigned day_hp,day_damage,day_invuln,day_foe_hp,day_foe_hits,day_foe_state,day_foe_phase;
+ static int foe_cs,foe_sn,day_foe_heading;
+ static uint16_t day_health_page;
++/* Diagnostic only: compare the full six-state native HUD VRAM word for word. */
++static volatile uint32_t hudvram[4];
++static uint16_t hudread[64*192] __attribute__((aligned(4)));
+ static void day_combat_load(void){
+  debug_font_dirty=1;RECT r={960,0,64,192};DrawSync(0);dialog_upload(&r,(PackedTexture)PACKED_TEXTURE(day_health_tex_rle));
++ DrawSync(0);StoreImage(&r,(uint32_t*)hudread);DrawSync(0);
++ uint32_t expected=2166136261u,actual=2166136261u,bad=0;
++ for(unsigned i=0;i<64*192;i++){
++  uint16_t e=dialog_pixels[i],v=hudread[i];bad+=e!=v;
++  expected=(expected^(e&255))*16777619u;expected=(expected^(e>>8))*16777619u;
++  actual=(actual^(v&255))*16777619u;actual=(actual^(v>>8))*16777619u;
++ }
++ hudvram[0]++;hudvram[1]=actual;hudvram[2]+=bad;hudvram[3]+=expected!=actual;
+  day_health_page=getTPage(2,0,960,0);
+ }
+ static void day_combat_reset(void){
+--- a/tests/psx_harness.c
++++ b/tests/psx_harness.c
+@@ -1468,7 +1468,7 @@
+   EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+   unsigned eb=40;while(t->menuarea!=15&&eb--){EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT);}
+   EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN);assert(t->menuarea==15&&t->menusub==6&&t->menulevel==3);
+-  #define ML_LOAD(tag) do{unsigned b=0,v=0;keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;while((t->menustate||t->scene!=4)&&b<600){retro_run();b++;}assert(!t->menustate&&t->scene==4&&t->dayhp==5&&t->y==0&&t->moonphase==1);keys=0;unsigned goal=t->frames+1;while(t->frames<goal&&v<60){retro_run();v++;}assert(t->frames==goal&&!t->overflow);printf("MOONLOAD %s state %u VBlanks next %u frame %u root %d %d %d tick %u\n",tag,b,v,t->frames,t->x,t->y,t->z,t->moontick);shot("build/moonload-"tag".ppm");if(argc>5){uint8_t*ram=retro_get_memory_data(RETRO_MEMORY_SYSTEM_RAM);unsigned a=strtoul(argv[5],0,16)&0x1fffff;assert(ram&&a+16<=retro_get_memory_size(RETRO_MEMORY_SYSTEM_RAM));uint32_t v[4];memcpy(v,ram+a,16);printf("PINKVRAM %s count %u hash %08x bad %u adjacent %u\n",tag,v[0],v[1],v[2],v[3]);assert(!v[2]&&!v[3]);}}while(0)
++  #define ML_LOAD(tag) do{unsigned b=0,v=0;keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;while((t->menustate||t->scene!=4)&&b<600){retro_run();b++;}assert(!t->menustate&&t->scene==4&&t->dayhp==5&&t->y==0&&t->moonphase==1);keys=0;unsigned goal=t->frames+1;while(t->frames<goal&&v<60){retro_run();v++;}assert(t->frames==goal&&!t->overflow);printf("MOONLOAD %s state %u VBlanks next %u frame %u root %d %d %d tick %u\n",tag,b,v,t->frames,t->x,t->y,t->z,t->moontick);shot("build/moonload-"tag".ppm");if(argc>5){uint8_t*ram=retro_get_memory_data(RETRO_MEMORY_SYSTEM_RAM);unsigned a=strtoul(argv[5],0,16)&0x1fffff;assert(ram&&a+16<=retro_get_memory_size(RETRO_MEMORY_SYSTEM_RAM));uint32_t v[4];memcpy(v,ram+a,16);printf("HUDVRAM %s count %u hash %08x bad %u hashbad %u\n",tag,v[0],v[1],v[2],v[3]);assert(!v[2]&&!v[3]);}}while(0)
+   ML_LOAD("cold");
+   #define ML_WAIT(n,tag) do{unsigned left=8000;while(t->moontick<(n)&&left--)retro_run();assert(t->moontick>=(n));TICKS(2);printf("MOONPHASE %s tick %u phase %u root %d %d %d hp %u overflow %u\n",tag,t->moontick,t->moonphase,t->x,t->y,t->z,t->dayhp,t->overflow);shot("build/moonload-"tag".ppm");}while(0)
+   ML_WAIT(170,"clouds");ML_WAIT(425,"separated");ML_WAIT(645,"aligned");ML_WAIT(780,"fade");ML_WAIT(950,"black");ML_WAIT(1320,"corridor");

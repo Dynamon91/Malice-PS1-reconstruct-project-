@@ -1,0 +1,12 @@
+PASS 6 unique health states, 3078 changed heart words only, all 6528 non-heart glyph words exactly unchanged; other sources exact
+exe full PASS exact trace, 320 views; 231 changed; 123905 pixels only in heart HUD rectangle
+exe moonhazard-pace PASS exact trace, 40 views; 39 changed; 20960 pixels only in heart HUD rectangle
+exe moonhazardclose-pace PASS exact trace, 40 views; 39 changed; 20963 pixels only in heart HUD rectangle
+exe PASS full 12288 HUD VRAM word readback on each of 3 actual loads; hash c292826e
+cue full PASS exact trace, 320 views; 231 changed; 123905 pixels only in heart HUD rectangle
+cue moonhazard-pace PASS exact trace, 40 views; 39 changed; 20960 pixels only in heart HUD rectangle
+cue moonhazardclose-pace PASS exact trace, 40 views; 39 changed; 20963 pixels only in heart HUD rectangle
+cue PASS full 12288 HUD VRAM word readback on each of 3 actual loads; hash c292826e
+full EXE/CUE exact 320
+moonhazard-pace EXE/CUE exact 40
+moonhazardclose-pace EXE/CUE exact 40
