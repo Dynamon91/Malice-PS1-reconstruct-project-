@@ -1,0 +1,62 @@
+PASS source limited to hand drawing; omitted source identical; wrist, grip, controls, animation and all other assets unchanged
+PASS exe: winglate (68, 0, 0, 0, 0, 0), native state records exact except render-work counters
+PASS exe: wingmodel (67, 0, 0, 0, 0, 0), native state records exact except render-work counters
+exe escortpacket native packet peaks [101212, 101232, 100892]
+PASS exe: escortpacket (352, 295, 22843, 6382, 22149, 250), native state records exact except render-work counters
+exe escortfirstpacket native packet peaks [89440, 89332, 89000]
+PASS exe: escortfirstpacket (32, 30, 2781, 773, 2687, 247), native state records exact except render-work counters
+exe sandplant native packet peaks [60616, 60556, 60216]
+PASS exe: sandplant (23, 20, 1823, 398, 1811, 245), native state records exact except render-work counters
+exe sandrock native packet peaks [43644, 43564, 43204]
+PASS exe: sandrock (21, 21, 1879, 410, 1867, 223), native state records exact except render-work counters
+exe sandlight native packet peaks [70268, 70168, 69848]
+PASS exe: sandlight (25, 24, 1740, 391, 1727, 238), native state records exact except render-work counters
+exe firecorridor native packet peaks [67196, 67096, 66748]
+PASS exe: firecorridor (58, 57, 6437, 1486, 6389, 286), native state records exact except render-work counters
+exe fireleaf native packet peaks [58900, 58800, 58580]
+PASS exe: fireleaf (31, 29, 2389, 581, 2371, 214), native state records exact except render-work counters
+exe fireoverhead native packet peaks [92432, 92332, 92032]
+PASS exe: fireoverhead (38, 38, 3481, 805, 3469, 285), native state records exact except render-work counters
+exe mooncorridor native packet peaks [51504, 51404, 51084]
+PASS exe: mooncorridor (56, 45, 8724, 2383, 8522, 417), native state records exact except render-work counters
+PASS exe: humanexact (8, 8, 773, 234, 743, 153), native state records exact except render-work counters
+PASS exe: humanwalk (31, 31, 2006, 806, 2006, 83), native state records exact except render-work counters
+PASS exe: moonload (9, 1, 112, 26, 111, 112), native state records exact except render-work counters
+PASS exe: sandrocklate (12, 12, 480, 101, 479, 159), native state records exact except render-work counters
+PASS exe: fireboundary (24, 23, 1590, 412, 1590, 119), native state records exact except render-work counters
+PASS exe: witchactor (12, 0, 0, 0, 0, 0), native state records exact except render-work counters
+PASS exe: witch-idle (32, 0, 0, 0, 0, 0), native state records exact except render-work counters
+PASS exe: riddlepose (409, 0, 0, 0, 0, 0), native state records exact except render-work counters
+PASS exe: route totals [1308, 634, 57058, 15188, 55921, 3031]; all gameplay state records exact, zero packet rejects
+PASS cue: winglate (68, 0, 0, 0, 0, 0), native state records exact except render-work counters
+PASS cue: wingmodel (67, 0, 0, 0, 0, 0), native state records exact except render-work counters
+cue escortpacket native packet peaks [101212, 101232, 100892]
+PASS cue: escortpacket (352, 295, 22843, 6382, 22149, 250), native state records exact except render-work counters
+cue escortfirstpacket native packet peaks [89440, 89332, 89000]
+PASS cue: escortfirstpacket (32, 30, 2781, 773, 2687, 247), native state records exact except render-work counters
+cue sandplant native packet peaks [60616, 60556, 60216]
+PASS cue: sandplant (23, 20, 1823, 398, 1811, 245), native state records exact except render-work counters
+cue sandrock native packet peaks [43644, 43564, 43204]
+PASS cue: sandrock (21, 21, 1879, 410, 1867, 223), native state records exact except render-work counters
+cue sandlight native packet peaks [70268, 70168, 69848]
+PASS cue: sandlight (25, 24, 1740, 391, 1727, 238), native state records exact except render-work counters
+cue firecorridor native packet peaks [67196, 67096, 66748]
+PASS cue: firecorridor (58, 57, 6437, 1486, 6389, 286), native state records exact except render-work counters
+cue fireleaf native packet peaks [58900, 58800, 58580]
+PASS cue: fireleaf (31, 29, 2389, 581, 2371, 214), native state records exact except render-work counters
+cue fireoverhead native packet peaks [92432, 92332, 92032]
+PASS cue: fireoverhead (38, 38, 3481, 805, 3469, 285), native state records exact except render-work counters
+cue mooncorridor native packet peaks [51504, 51404, 51084]
+PASS cue: mooncorridor (56, 45, 8724, 2383, 8522, 417), native state records exact except render-work counters
+PASS cue: humanexact (8, 8, 773, 234, 743, 153), native state records exact except render-work counters
+PASS cue: humanwalk (31, 31, 2006, 806, 2006, 83), native state records exact except render-work counters
+PASS cue: moonload (9, 1, 112, 26, 111, 112), native state records exact except render-work counters
+PASS cue: sandrocklate (12, 12, 480, 101, 479, 159), native state records exact except render-work counters
+PASS cue: fireboundary (24, 23, 1590, 412, 1590, 119), native state records exact except render-work counters
+PASS cue: witchactor (12, 0, 0, 0, 0, 0), native state records exact except render-work counters
+PASS cue: witch-idle (32, 0, 0, 0, 0, 0), native state records exact except render-work counters
+PASS cue: riddlepose (409, 0, 0, 0, 0, 0), native state records exact except render-work counters
+PASS cue: route totals [1308, 634, 57058, 15188, 55921, 3031]; all gameplay state records exact, zero packet rejects
+PASS 332 root views between actual versions, 198 changed/9565 pixels, maximum 146 per view; 134 unchanged. Omitted full-suite timing independently documented, not presumed phase-matched.
+native frontal pale hand pixels free 39
+native frontal pale hand pixels grip 47

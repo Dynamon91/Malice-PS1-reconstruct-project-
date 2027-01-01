@@ -299,6 +299,27 @@ static void day_a_shoe(Pos ankle,int side){
   a_tri(bottom,r[0][n],r[0][k],0xd4d8c2);
  }
 }
+/* C730 and user-10/11: small pale angular hand with distinct
+ * finger silhouettes; exact glove/skin material differs by lighting.
+ * Retain the native wrist and Bat grip positions. */
+static void day_a_hand(Pos w,int side,int gripping){
+ int r=gripping?8:10,depth=7,top=gripping?8:7,end=gripping?6:11;
+ Pos p[4]={{w.x-top,w.y-5,w.z-depth},{w.x+top,w.y-5,w.z-depth},{w.x+top,w.y-5,w.z+depth},{w.x-top,w.y-5,w.z+depth}};
+ Pos q[4]={{w.x-r+1,w.y+end,w.z-depth},{w.x+r-1,w.y+end,w.z-depth},{w.x+r-1,w.y+end,w.z+depth},{w.x-r+1,w.y+end,w.z+depth}};
+ for(int i=0;i<4;i++){int j=(i+1)&3;a_quad(p[i],p[j],q[i],q[j],i&1?0xc8ceb6:0xf9f4dc);}
+ a_quad(p[0],p[1],p[3],p[2],0xfff8e6);
+ a_quad(q[0],q[1],q[3],q[2],0xe9ebd4);
+ // Three short angular lobes, bent around the retained grip on the
+ // carried-object side, with a small opposing thumb on the free side.
+ for(int i=-1;i<=1;i++){
+  int x=w.x+i*5,z=w.z+(gripping?5:3),len=gripping?4:(i==0?10:8);
+  Pos a={x-2,w.y+end-1,z-3},b={x+2,w.y+end-1,z-3},c={x,w.y+end-1+len,z+1};
+  a_tri(a,b,c,0xf9f5dc);a_tri(b,(Pos){x+2,w.y+end-1,z+4},c,0xb8c3b4);
+  a_tri((Pos){x+2,w.y+end-1,z+4},(Pos){x-2,w.y+end-1,z+4},c,0xd3dccd);
+  a_tri((Pos){x-2,w.y+end-1,z+4},a,c,0xe3e9d8);
+ }
+ a_tri((Pos){w.x-side*r,w.y,w.z},(Pos){w.x-side*(r+5),w.y+(gripping?6:9),w.z+2},(Pos){w.x-side*(r-3),w.y+end,w.z+5},0xf3efda);
+}
 static void day_a_body(int walk,int bob,int hair){
  // Source C724--731 and C1307--1313 show a wider moving stride,
  // alternating lifted foot and bent airborne legs. This is a local
@@ -329,7 +350,7 @@ static void day_a_body(int walk,int bob,int hair){
   }
   day_a_sleeve(shoulder);
   a_limb(elbow,wrist,6,5,0xebaa72);a_limb(shoulder,elbow,7,6,0xe2a36d);
-  a_ell(wrist.x,wrist.y,wrist.z,8,8,8,0xffd392);
+  day_a_hand(wrist,side,side>0&&!sand_mode&&!fire_mode);
   Pos hip={side*10,-57-bob,0},knee={side*(stance-3),-30-bob-lift/2,w},ankle={side*stance,-11-lift,w*2};
   if(!grounded&&day_riding!=1){
    int tuck=clamp(12-abs_i(vy)/2,4,12);
