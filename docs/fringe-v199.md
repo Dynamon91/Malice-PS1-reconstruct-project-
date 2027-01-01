@@ -1,0 +1,9 @@
+# v0.199 — Broader layered red-orange fringe material
+
+The supplied high-quality PS1 still 10 and moving C730 view show broad red-orange fringe locks hanging over the forehead rather than the old narrow sawtooth texture. The independent face and blink atlases now use three broader, slightly uneven locks, deeper red seams, warm ridges and a retained blue band. Exactly 618 normal-face and 617 blink RGB555 words change in rows 8–22, columns 8–55; lower eye/face rows, blue forehead band, Bat atlas, geometry, animation and controls are untouched.
+
+After a dark trial and a brighter trial regressed high-quality source local colors, a balanced warm material improves all four selected daylight orbit comparisons to still 10 (RGB percentile L1 distances 276→246, 205→126, 188→138, 204→163) and C730 holdout (271→195, 290→249, 259→229, 253→188). Dim user still 11 is a different lighting context and remains mixed; exact original palette unresolved. These are local comparisons at different angles and compression, not a global metric.
+
+Per format, 240 actual controls and all bird/flyer records preserve the previous result. 320 ordinary native views: 84 changed, 12,495 pixels; 149 idle-route captures: 43 changes, 3,494 pixels; 172 movement-route captures: 64 changes, 7,389 pixels. Across all 641 captures, all 23,378 changed pixels are within actual diagnostic marker coverage of the changed fringe texels plus eleven trial-only texels; 8 exact absolute-frame orbit records and 31 exact stride/jump records. The actual damage capture remains red across every one of its 171 changed pixels. EXE/CUE match all actual images exactly; independently clean EXE/BIN/CUE identical, 800 sectors, linked gap122,372 bytes unchanged (not runtime RAM). PCSX-ReARMed HLE only, not physical PS1.
+
+Reproduce with `tools/test_fringe_v199.sh` and `tests/check_fringe_v199.py` using clean v0.198 and v0.199 checkouts. [Proof](../verification/test-fringe-v199.log).

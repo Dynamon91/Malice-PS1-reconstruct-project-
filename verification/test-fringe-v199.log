@@ -1,0 +1,13 @@
+day_alice_face PASS changed words 618
+day_alice_blink PASS changed words 617
+day_bat_wood PASS changed words 0
+day_bat_metal PASS changed words 0
+exe full PASS exact controller records, 320 paired actual native captures; 84 changed 12495 pixels exclusively actual marker coverage
+exe humanexact PASS exact controller records, 149 paired actual native captures; 43 changed 3494 pixels exclusively actual marker coverage
+exe humanwalk PASS exact controller records, 172 paired actual native captures; 64 changed 7389 pixels exclusively actual marker coverage
+cue full PASS exact controller records, 320 paired actual native captures; 84 changed 12495 pixels exclusively actual marker coverage
+cue humanexact PASS exact controller records, 149 paired actual native captures; 43 changed 3494 pixels exclusively actual marker coverage
+cue humanwalk PASS exact controller records, 172 paired actual native captures; 64 changed 7389 pixels exclusively actual marker coverage
+full EXE/CUE exact 320
+humanexact EXE/CUE exact 149
+humanwalk EXE/CUE exact 172
