@@ -256,15 +256,32 @@ static void wing_head_tex(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,i
  ttri(alice_local(a.x,a.y,a.z),alice_local(b.x,b.y,b.z),alice_local(c.x,c.y,c.z),u0,192+v0,u1,192+v1,u2,192+v2);
  tpage=old;texture_shade=os;texture_tint=ot;
 }
-static void wing_rider_head(int bob){
+/* C242.25: warm red cast on the rear hair and shoes during
+ * the raised pose. Keep skin, clothing, band and normal lighting. */
+static int wing_rider_red(void){
+ return !wing_tutorial&&!grounded&&player.z>3300&&player.z<6600?clamp(-player.y*256/140,0,256):0;
+}
+static void wing_hair_tri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2,int shade,unsigned color){
+ uint16_t old=tpage;int os=texture_shade,ot=texture_tint;
+ tpage=day_alice_hairpage;texture_shade=shade;
+ texture_tint=day_hurt_timer&&(day_hurt_timer&4)?0xff5555:color;
+ ttri(alice_local(a.x,a.y,a.z),alice_local(b.x,b.y,b.z),alice_local(c.x,c.y,c.z),u0,192+v0,u1,192+v1,u2,192+v2);
+ tpage=old;texture_shade=os;texture_tint=ot;
+}
+static void wing_hair_quad(Pos a,Pos b,Pos c,Pos d,int u0,int u1,int v0,int v1,int shade,unsigned color){
+ wing_hair_tri(a,b,c,u0,v0,u1,v0,u0,v1,shade,color);
+ wing_hair_tri(b,d,c,u1,v0,u1,v1,u0,v1,shade,color);
+}
+static void wing_rider_head(int bob,int red){
  enum{N=12,R=6};const short rx[]={15,25,30,31,26,18},rz[]={15,23,27,29,25,18},ys[]={-172,-166,-156,-141,-124,-113};
  Pos ring[R][N],top={0,-179-bob,-3},chin={0,-109-bob,8};
  for(int j=0;j<R;j++)for(int i=0;i<N;i++){int a=i*4096/N;ring[j][i]=(Pos){mul(rx[j],icos(a)),ys[j]-bob,mul(rz[j],isin(a))+3};}
  for(int i=0;i<N;i++){
   int n=(i+1)%N,face=i==11||i<7,shade=70+mul(20,icos(i*4096/N-1024));
+  unsigned color=red?((shade+red*(240-shade)/256)<<16)|((shade-red*(shade-23)/256)<<8)|(shade-red*(shade-12)/256):0;
   int u0=(i%6)*63/6,u1=(i%6+1)*63/6;
   int f0=63-clamp((i+1)%N,0,8)*63/8,f1=63-clamp((n+1)%N,0,8)*63/8;
-  day_a_hair_tri(top,ring[0][i],ring[0][n],(u0+u1)/2,0,u0,10,u1,10,shade);
+  wing_hair_tri(top,ring[0][i],ring[0][n],(u0+u1)/2,0,u0,10,u1,10,shade,color);
   for(int j=0;j<R-1;j++){
    if(j==1){
     a_quad(ring[j][i],ring[j][n],ring[j+1][i],ring[j+1][n],tint(0x263344,190+mul(28,isin(i*4096/N))));
@@ -272,17 +289,17 @@ static void wing_rider_head(int bob){
     int v0=(j-2)*63/3,v1=(j-1)*63/3;
     wing_head_tex(ring[j][i],ring[j][n],ring[j+1][i],f0,v0,f1,v0,f0,v1,94);
     wing_head_tex(ring[j][n],ring[j+1][n],ring[j+1][i],f1,v0,f1,v1,f0,v1,94);
-   }else day_a_hair_quad(ring[j][i],ring[j][n],ring[j+1][i],ring[j+1][n],u0,u1,j*63/(R-1),(j+1)*63/(R-1),shade);
+   }else wing_hair_quad(ring[j][i],ring[j][n],ring[j+1][i],ring[j+1][n],u0,u1,j*63/(R-1),(j+1)*63/(R-1),shade,color);
   }
   if(face)wing_head_tex(chin,ring[R-1][n],ring[R-1][i],(f0+f1)/2,63,f1,59,f0,59,94);
-  else day_a_hair_tri(chin,ring[R-1][n],ring[R-1][i],(u0+u1)/2,63,u1,61,u0,61,shade);
+  else wing_hair_tri(chin,ring[R-1][n],ring[R-1][i],(u0+u1)/2,63,u1,61,u0,61,shade,color);
  }
 }
 static void wing_rider_draw(void){
  alice_cs=icos(alice_heading);alice_sn=isin(alice_heading);alice_blink=g_trace.frames%115>=109?64:0;
  cull_back=0;
  int bob=(wing_tutorial?mul(3,isin(wing_flap*128)):0)-7;
- wing_rider_head(bob);
+ int red=wing_rider_red();unsigned boot=((150+red*102/256)<<16)|((33-red*21/256)<<8)|(18-red*12/256);wing_rider_head(bob,red);
  a_ell(0,-109-bob,2,24,9,23,0xa9a277);
  a_ell(0,-82,0,21,28,16,0x6f9566);a_ell(0,-53,0,20,19,17,0x163a86);
  for(int side=-1;side<=1;side+=2){
@@ -290,7 +307,7 @@ static void wing_rider_draw(void){
   a_ell(side*44,-86,10,7,7,7,0xf6c84c);
   int k=wing_tutorial?0:mul(11,isin(wing_flap*120+side*1024));
   a_limb((Pos){side*11,-55,0},(Pos){side*20,-15,k},10,7,0x173582);
-  a_ell(side*20,-11,k+5,20,11,26,0x962112);
+  a_ell(side*20,-11,k+5,20,11,26,boot);
   wing_appendage_draw(side,bob-14);
  }
  cull_back=0;
