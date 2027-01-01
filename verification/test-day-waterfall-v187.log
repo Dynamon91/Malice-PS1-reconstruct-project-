@@ -1,0 +1,15 @@
+PASS only local scenic renderer and independent flow/foam texture; source collision, AI, gameplay, cameras unchanged
+PASS 64x32 opaque texture two identical 16-row periods; 64x32 additive foam with transparent edges; disjoint day VRAM y224–255 under dialogue
+exe PASS 224 exact actual shore/orbit/jump/landing/rebound states, no packet drops; 57 matched views, 34 changes 378662 pixels exclusively scenic renderer; all actual omission backgrounds exact
+exe PASS 34 matched pre-invite shore/orbit views; all 87875 visible actor omission pixels preserved exactly
+exe PASS 64 actual stationary flow captures, 16 distinct waterfall UV phases, exact 32-update repeat in flow-only crop; omitted backgrounds exact
+exe measured native PASS C daylight 600 VBlanks updates 120 max polygons 1436 overflow 0 -> PASS C daylight 600 VBlanks updates 120 max polygons 1470 overflow 0
+exe PASS all 240 controls and six bird records; benchmark updates exact
+cue PASS 224 exact actual shore/orbit/jump/landing/rebound states, no packet drops; 57 matched views, 34 changes 378662 pixels exclusively scenic renderer; all actual omission backgrounds exact
+cue PASS 34 matched pre-invite shore/orbit views; all 87875 visible actor omission pixels preserved exactly
+cue PASS 64 actual stationary flow captures, 16 distinct waterfall UV phases, exact 32-update repeat in flow-only crop; omitted backgrounds exact
+cue measured native PASS C daylight 600 VBlanks updates 120 max polygons 1436 overflow 0 -> PASS C daylight 600 VBlanks updates 120 max polygons 1470 overflow 0
+cue PASS all 240 controls and six bird records; benchmark updates exact
+PASS 320 ordinary native views; 38 day-area only changed 140569 pixels; 282 exact; EXE/CUE identical
+PASS regenerated flow/foam header byte-identical SHA256 2d82fd00b4dbca619f0f3c76c1743873999b7e4581883011e0bd52f00a980ca6.
+Local color study: supplied C607 waterfall crop x995..1089/y235..534, RGB p10/25/50/75/90 L1 distance from first fully attached palette to final 278 -> 125; C600 crop x985..1094/y55..189 distance 310 -> 143. Native stationary crop x240..279/y10..59 over 64 frames. Different camera viewpoints, not overall fidelity metrics. Reconstructed flow period not claimed identical to source.

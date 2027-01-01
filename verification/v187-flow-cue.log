@@ -1,0 +1,102 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v187-day-waterfall-balanced/build/malice-calibration.cue[+cue] (1970976 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:11:13
+End 00:13:13 (sector 988)
+CheckCdrom: missing lic sector?
+CD-ROM Label: MALICE_CALIBRATION              
+CD-ROM ID: MALICEEXE
+CD-ROM EXE Name: MALICE.EXE;1
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+manual booting 'MALICE.EXE;1' pc=80081fa8
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 33 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+CAP shore 0 frame 856 root 627 0 611 vy 0 yaw 0 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 0 frame 917 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 1 frame 918 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 2 frame 919 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 3 frame 920 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 4 frame 921 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 5 frame 922 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 6 frame 923 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 7 frame 924 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 8 frame 925 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 9 frame 926 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 10 frame 927 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 11 frame 928 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 12 frame 929 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 13 frame 930 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 14 frame 931 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 15 frame 932 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 16 frame 933 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 17 frame 934 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 18 frame 935 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 19 frame 936 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 20 frame 937 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 21 frame 938 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 22 frame 939 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 23 frame 940 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 24 frame 941 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 25 frame 942 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 26 frame 943 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 27 frame 944 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 28 frame 945 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 29 frame 946 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 30 frame 947 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 31 frame 948 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 32 frame 949 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 33 frame 950 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 34 frame 951 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 35 frame 952 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 36 frame 953 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 37 frame 954 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 38 frame 955 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 39 frame 956 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 40 frame 957 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 41 frame 958 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 42 frame 959 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 43 frame 960 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 44 frame 961 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 45 frame 962 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 46 frame 963 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 47 frame 964 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 48 frame 965 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 49 frame 966 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 50 frame 967 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 51 frame 968 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 52 frame 969 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 53 frame 970 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 54 frame 971 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 55 frame 972 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 56 frame 973 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 57 frame 974 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 58 frame 975 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 59 frame 976 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 60 frame 977 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 61 frame 978 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 62 frame 979 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 63 frame 980 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+CAP stationary 64 frame 981 root 627 0 611 vy 0 yaw 416 heading 1024 cols 24 hp 5 jumps 0 land 0 cap 0 page 0 invite 0 ride 0 drops 0
+PASS stationary shore 64 updates fixed camera; visual flow capture
+Lightrec RAM usage: IR 207 KiB, CODE 1007 KiB, MIPS 198 KiB, TOTAL 4118 KiB, avg. IPI 5.080516
