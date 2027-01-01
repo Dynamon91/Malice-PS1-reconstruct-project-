@@ -496,15 +496,49 @@ static void wing_leading_form(int x,int z){
   tri(eye,(Pos){eye.x+side*6,eye.y+6,eye.z+3},(Pos){eye.x-side*3,eye.y+9,eye.z+2},0xe2d6aa);
  }
 }
+// Two-sided, narrow native Gouraud ribbon: project each shared
+// world vertex once. Keep the usual flat clipping fallback.
+static void wing_tether_quad(const WingFoldVert*a,const WingFoldVert*b,const WingFoldVert*c,const WingFoldVert*d){
+ if(a->z<104||b->z<104||c->z<104||d->z<104){
+  tri(a->pos,b->pos,c->pos,0x927c17);tri(b->pos,d->pos,c->pos,0x927c17);return;
+ }
+ int ax=a->x,ay=a->y,bx=b->x,by=b->y,cx=c->x,cy=c->y,dx=d->x,dy=d->y;
+ if((ax<0&&bx<0&&cx<0&&dx<0)||(ax>=320&&bx>=320&&cx>=320&&dx>=320)||(ay<0&&by<0&&cy<0&&dy<0)||(ay>=240&&by>=240&&cy>=240&&dy>=240))return;
+ int z=(a->z+b->z+c->z+d->z)/32;if(z<=0||z>=OT_LEN)return;
+ if(next+sizeof(POLY_G4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_G4*p=(POLY_G4*)next;setPolyG4(p);
+ setRGB0(p,104,81,9);setRGB1(p,192,173,36);setRGB2(p,104,81,9);setRGB3(p,192,173,36);
+ setXY4(p,ax,ay,bx,by,cx,cy,dx,dy);addPrim(db[active].ot+z,p);next+=sizeof(*p);g_trace.polys++;
+}
+static __attribute__((noinline)) void wing_tether_draw(Pos a,Pos b){
+ enum{SEG=4};
+ WingFoldVert left[SEG+1],right[SEG+1];
+ int swing=mul(10,isin(wing_flap*768+280))+mul(4,isin(wing_flap*468+820)),bend=-34+swing;
+ for(int i=0;i<=SEG;i++){
+  int t=i*256/SEG,w=4*t*(256-t)/256;
+  Pos p={a.x+(b.x-a.x)*t/256+bend*w/256,
+      a.y+(b.y-a.y)*t/256-50*w/256,
+      a.z+(b.z-a.z)*t/256};
+  left[i]=wing_crest_vert(p);
+  right[i]=wing_crest_vert((Pos){p.x+5,p.y,p.z});
+ }
+ for(int i=0;i<SEG;i++){
+  wing_tether_quad(&left[i],&right[i],&left[i+1],&right[i+1]);
+ }
+
+}
 static void wing_lead_draw(void){
  int x=wing_lead_x,z=player.z+(wing_tutorial?340:480),y=-117+mul(10,isin(wing_flap*166));
  int ox=x-(wing_tutorial?180:125);
  // Bright white/yellow orb with warm shaded edge and adjacent dark silhouette.
  wing_glow_orb(ox,y,z);
  wing_leading_form(x,z);
- // Luminous yellow tether from hand towards the leading shape.
+ // The PS1 tutorial close-ups show a narrow bright golden line
+ // with a moving lateral bend between the same two anchor regions.
+ // Approximate the curve in native world space; no collision or
+ // leading-object position changes. Exact original attachment is unknown.
  Pos a=alice_local(-44,-86,10),b={x-29,-148,z-32};
- quad(a,(Pos){a.x+5,a.y,a.z},b,(Pos){b.x+5,b.y,b.z},0xe0c138);
+ wing_tether_draw(a,b);
 }
 static void wing_obstacle_draw(void){
  if(abs_i(player.z-800)>1400||!coarse_visible(0,800,110))return;

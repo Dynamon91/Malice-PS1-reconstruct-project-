@@ -1072,3 +1072,17 @@ Per format, 215 actual views (80 idle cycle, 67 early and 68 late) have 212 cres
 Independent clean EXE/BIN/CUE byte-identical across changed source timestamps and timezones; 798 matching sectors. Native highest allocated address 0x801e11f4 leaves a 126,460-byte geometric gap to the configured stack, not measured runtime free RAM. Tested in PCSX-ReARMed HLE, not physical PS1.
 
 See [evidence notes](wing-crest-v170.md).
+
+### v0.171 — Curved golden rider connection
+
+The original PS1 recording C180–185 shows a narrow curved golden connection between the leading form and the rider, with repeated lateral movement and a darker edge. The previous straight constant-colour quad is replaced by four independent native Gouraud G4 segments with cached projections. The local width of five world units and the two existing reconstruction endpoints remain intact; occlusion and depth ordering are retained, and parts of the line remain hidden in some poses. Exact original attachment and rig are unresolved. All gameplay, collisions, leading position and rider geometry are unchanged.
+
+Dense source samples at 24 fps show a horizontal warm-mask spectral peak around 3.8 Hz and a second component around 2.2–2.5 Hz. The separate held-out C195–199 sequence shows 3.75 Hz. Native approximated visual harmonics yield measured peaks 3.75 and 2.25 Hz over 80 actual idle views; this is a source-guided motion study, not original animation data. Selected local warm RGB percentile distances decrease from 1,000 to 122 and 986 to 126 on the held-out source. Visible warm tether pixels across all 80 native frames increase from 2,844 to 3,363. The observed bounding box is not an uninterrupted visible line length. Source and native cameras/phases differ, so no overall fidelity score is claimed.
+
+Several exploratory strip/triangle variants were superseded for colour and measured pace. The initial inlined G4 variant caused a subtle boot polygon-count change and unrelated riddle timing drift. Isolating the new draw in a separate non-inlined native function restores the exact boot record and all previously affected riddle views; all 215 local target screenshots and packet records remain identical to the G4 test. The idle rate stays at 200 updates per 600 VBlanks. The same 329 late-moving updates take 1,069 versus 1,067 VBlanks (two additional ticks, about 33 ms total), with zero dropped packets and a peak increase of 104 bytes. The local visual refinement is retained without modifying gameplay timing records.
+
+Per format, 215 actual views (80 idle cycle, 67 early and 68 late) have 213 tether-local changes totalling 15,295 pixels within paired actual omission support. Normalized guest states, all 240 controls and six bird records are exact. Among 320 ordinary full-suite images, 22 wing-only frames change by 1,535 pixels and 298 are byte-identical; EXE/CUE agree.
+
+Independent clean EXE/BIN/CUE byte-identical across changed source timestamps and timezones; 799 matching sectors. Native highest allocated address 0x801e1814 leaves a 124,892-byte geometric gap to the configured stack, not measured runtime free RAM. Tested in PCSX-ReARMed HLE, not physical PS1.
+
+See [evidence notes](wing-tether-v171.md).

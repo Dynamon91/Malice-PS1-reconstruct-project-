@@ -1,0 +1,16 @@
+PASS only thin two-sided visual tether and local cached G4 renderer change; same endpoints and width, lead position, rider, all collision and controls exact
+PASS exe wingcrest: 80 matched actual frames, 80 tether-local changed (6207 pixels), normalized actual route records exact
+PASS exe wingmodel: 67 matched actual frames, 67 tether-local changed (4632 pixels), normalized actual route records exact
+PASS exe winglate: 68 matched actual frames, 66 tether-local changed (4456 pixels), normalized actual route records exact
+PASS exe: idle rate 200/600 unchanged, late 329 updates 1067→1069 VBlanks (+2), no packet drops; peak +104 bytes
+PASS cue wingcrest: 80 matched actual frames, 80 tether-local changed (6207 pixels), normalized actual route records exact
+PASS cue wingmodel: 67 matched actual frames, 67 tether-local changed (4632 pixels), normalized actual route records exact
+PASS cue winglate: 68 matched actual frames, 66 tether-local changed (4456 pixels), normalized actual route records exact
+PASS cue: idle rate 200/600 unchanged, late 329 updates 1067→1069 VBlanks (+2), no packet drops; peak +104 bytes
+Native warm tether mask 10/50/90 quantiles count/width/height: [[34, 9, 16], [36, 9, 17], [37, 9, 18]]
+Native warm tether mask 10/50/90 quantiles count/width/height: [[35, 13, 46], [42, 16, 46], [49, 17, 46]]
+PASS local source colour distances 1000→122, held-out986→126; visible warm tether pixels2844→3363 across 80 views, not continuous line length
+PASS measured native horizontal warm-mask spectral peak3.75Hz with secondary2.25Hz, consistent with sampled source dominant3.8/3.75Hz and secondary2.2–2.5Hz
+PASS exe: all 240 controls and six bird records exact
+PASS cue: all 240 controls and six bird records exact
+PASS full suite: 320 frames, 22 wing-only changed (1535 pixels), 298 byte-identical; EXE/CUE exact
