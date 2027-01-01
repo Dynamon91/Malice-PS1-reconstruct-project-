@@ -1,0 +1,27 @@
+PASS source scope restricted to mounted head; free hover, animation, grip, collision, camera and route exact
+PASS closed mounted head 26 vertices, 48 triangles, 72 undirected edges, consistent winding
+exe PASS 495 exact records, zero drops; 386 matched views, 129 mounted-head-only changes 46600 pixels; actual omissions exact
+exe native mounted detail FLY pose 3 phase=2044 tip=114 span=436 polys=48 grip=0 wings=3 hash=b85f9dfc -> FLY pose 3 phase=2044 tip=114 span=436 polys=60 grip=0 wings=3 hash=b85f9dfc
+exe native mounted detail FLY pose 4 phase=2469 tip=-136 span=510 polys=48 grip=0 wings=3 hash=b85f9dfc -> FLY pose 4 phase=2469 tip=-136 span=510 polys=60 grip=0 wings=3 hash=b85f9dfc
+exe native mounted detail FLY pose 5 phase=2894 tip=-280 span=206 polys=48 grip=0 wings=3 hash=b85f9dfc -> FLY pose 5 phase=2894 tip=-280 span=206 polys=60 grip=0 wings=3 hash=b85f9dfc
+exe native mounted detail FLY pose 6 phase=3319 tip=-290 span=64 polys=48 grip=0 wings=3 hash=b85f9dfc -> FLY pose 6 phase=3319 tip=-290 span=64 polys=60 grip=0 wings=3 hash=b85f9dfc
+exe native mounted detail FLY pose 7 phase=3744 tip=-260 span=270 polys=48 grip=0 wings=3 hash=b85f9dfc -> FLY pose 7 phase=3744 tip=-260 span=270 polys=60 grip=0 wings=3 hash=b85f9dfc
+exe native mounted detail FLY pose 0 phase=73 tip=-78 span=556 polys=48 grip=0 wings=3 hash=b85f9dfc -> FLY pose 0 phase=73 tip=-78 span=556 polys=60 grip=0 wings=3 hash=b85f9dfc
+exe native mounted detail FLY pose 1 phase=923 tip=235 span=26 polys=48 grip=0 wings=3 hash=b85f9dfc -> FLY pose 1 phase=923 tip=235 span=26 polys=60 grip=0 wings=3 hash=b85f9dfc
+exe native mounted detail FLY pose 2 phase=1348 tip=215 span=48 polys=48 grip=0 wings=3 hash=b85f9dfc -> FLY pose 2 phase=1348 tip=215 span=48 polys=62 grip=0 wings=3 hash=b85f9dfc
+exe native mounted detail FLY 74 distinct update samples, eight phase bins, tip -293..236 span 4..570 max polygons 52, exact grip -> FLY 74 distinct update samples, eight phase bins, tip -293..236 span 4..570 max polygons 70, exact grip
+exe PASS 240 controls, all six bird records; 74 mounted update samples, 8 exact phase bins and grip; 320 ordinary native views; 11 mounted views changed 3613 pixels; 309 exact ['day-fly-pose-0.ppm', 'day-fly-pose-1.ppm', 'day-fly-pose-2.ppm', 'day-fly-pose-3.ppm', 'day-fly-pose-4.ppm', 'day-fly-pose-5.ppm', 'day-fly-pose-6.ppm', 'day-fly-pose-7.ppm', 'day-ride-catch.ppm', 'day-ride-flight.ppm', 'day-ride-islands.ppm']
+cue PASS 495 exact records, zero drops; 386 matched views, 129 mounted-head-only changes 46600 pixels; actual omissions exact
+cue native mounted detail FLY pose 3 phase=2044 tip=114 span=436 polys=48 grip=0 wings=3 hash=b85f9dfc -> FLY pose 3 phase=2044 tip=114 span=436 polys=60 grip=0 wings=3 hash=b85f9dfc
+cue native mounted detail FLY pose 4 phase=2469 tip=-136 span=510 polys=48 grip=0 wings=3 hash=b85f9dfc -> FLY pose 4 phase=2469 tip=-136 span=510 polys=60 grip=0 wings=3 hash=b85f9dfc
+cue native mounted detail FLY pose 5 phase=2894 tip=-280 span=206 polys=48 grip=0 wings=3 hash=b85f9dfc -> FLY pose 5 phase=2894 tip=-280 span=206 polys=60 grip=0 wings=3 hash=b85f9dfc
+cue native mounted detail FLY pose 6 phase=3319 tip=-290 span=64 polys=48 grip=0 wings=3 hash=b85f9dfc -> FLY pose 6 phase=3319 tip=-290 span=64 polys=60 grip=0 wings=3 hash=b85f9dfc
+cue native mounted detail FLY pose 7 phase=3744 tip=-260 span=270 polys=48 grip=0 wings=3 hash=b85f9dfc -> FLY pose 7 phase=3744 tip=-260 span=270 polys=60 grip=0 wings=3 hash=b85f9dfc
+cue native mounted detail FLY pose 0 phase=73 tip=-78 span=556 polys=48 grip=0 wings=3 hash=b85f9dfc -> FLY pose 0 phase=73 tip=-78 span=556 polys=60 grip=0 wings=3 hash=b85f9dfc
+cue native mounted detail FLY pose 1 phase=923 tip=235 span=26 polys=48 grip=0 wings=3 hash=b85f9dfc -> FLY pose 1 phase=923 tip=235 span=26 polys=60 grip=0 wings=3 hash=b85f9dfc
+cue native mounted detail FLY pose 2 phase=1348 tip=215 span=48 polys=48 grip=0 wings=3 hash=b85f9dfc -> FLY pose 2 phase=1348 tip=215 span=48 polys=62 grip=0 wings=3 hash=b85f9dfc
+cue native mounted detail FLY 74 distinct update samples, eight phase bins, tip -293..236 span 4..570 max polygons 52, exact grip -> FLY 74 distinct update samples, eight phase bins, tip -293..236 span 4..570 max polygons 70, exact grip
+cue PASS 240 controls, all six bird records; 74 mounted update samples, 8 exact phase bins and grip; 320 ordinary native views; 11 mounted views changed 3613 pixels; 309 exact ['day-fly-pose-0.ppm', 'day-fly-pose-1.ppm', 'day-fly-pose-2.ppm', 'day-fly-pose-3.ppm', 'day-fly-pose-4.ppm', 'day-fly-pose-5.ppm', 'day-fly-pose-6.ppm', 'day-fly-pose-7.ppm', 'day-ride-catch.ppm', 'day-ride-flight.ppm', 'day-ride-islands.ppm']
+invite-orbit2 EXE/CUE 386 matched native images, all exact
+full2 EXE/CUE 320 matched native images, all exact
+Source-local head analysis: supplied C613 crop x294..322/y51..95, C614 held-out x292..318/y37..75, at 640x360 letterboxed frame. Warm mask R>1.25*B+8, R>20, G>18. Source bounds 25x43 and 25x36. Native actual omission-supported warm masks in flight-ride-022,063,081,110 change 16x21->16x23,17x23->17x28,18x23->17x28,17x23->17x28. Source/natively framed RGB p10/25/50/75/90 L1 distances across those views: C613 610->172,618->156,647->167,645->172; held-out C614 926->246,935->238,964->242,961->246. All eight local palette comparisons improve, width/height ratios closer in all four selected views. First wider trial was rejected for worse proportions. Different camera viewpoints, compression, source rig and scale unresolved; not a global metric.

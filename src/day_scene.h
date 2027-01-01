@@ -1210,6 +1210,28 @@ static void fly_wing(FlyModel m,int side,int phase){
  if(g_trace.polys>before)day_fly_wings|=side<0?1:2;
  if(side>0){day_fly_tip_y=p[3].y;day_fly_span=abs_i(p[3].x)*2;}
 }
+/* Mounted view C613–615: ochre sack-like head, rounded shoulders,
+ * dark underside. Four closed rings rather than a pointed diamond.
+ * Keep the original anchor, neck, crest, beak, antenna and hand grip. */
+static void fly_mounted_head(FlyModel m,int bend){
+ const int y[4]={-250,-230,-177,-158},z[4]={12,17,20,14},rx[4]={10,23,29,13},rz[4]={12,29,30,13};
+ Pos r[4][6];for(int i=0;i<4;i++)for(int k=0;k<6;k++){
+  int a=k*4096/6;r[i][k]=flypos(m.c,mul(rx[i],icos(a)),y[i],z[i]+bend+mul(rz[i],isin(a)),m.cs,m.sn);
+ }
+ for(int i=0;i<3;i++)for(int k=0;k<6;k++){
+  int n=(k+1)%6,u0=32+k%3*5,u1=u0+5,shade=112+mul(24,icos(k*4096/6-768));
+  int warm=i==0?83:i==1?70:58;
+  texture_tint=((shade*warm/100)<<16)|((shade*(i==0?78:45)/100)<<8)|(shade*45/100);
+  fly_tex(r[i][k],r[i][n],r[i+1][k],u0,i*10,u1,i*10,u0,(i+1)*10,shade);
+  fly_tex(r[i][n],r[i+1][n],r[i+1][k],u1,i*10,u1,(i+1)*10,u0,(i+1)*10,shade);
+ }
+ Pos top=flypos(m.c,0,y[0],z[0]+bend,m.cs,m.sn),bottom=flypos(m.c,0,y[3],z[3]+bend,m.cs,m.sn);
+ for(int k=0;k<6;k++){int n=(k+1)%6;
+  texture_tint=0x6a5638;fly_tex(top,r[0][n],r[0][k],39,0,47,10,32,10,116);
+  texture_tint=0x502e28;fly_tex(bottom,r[3][k],r[3][n],39,31,32,24,47,24,88);
+ }
+ texture_tint=0;
+}
 /* Compact ochre free-hover head. Four longitudinal rings preserve the
  * broad blunt wedge seen from the side in C602.75–604.50. Closed surfaces. */
 static void fly_idle_head(FlyModel m,int bend){
@@ -1292,8 +1314,7 @@ static void day_flying(void){
  if(day_riding)fly_shell(m,body,3,0);else fly_idle_body(m);
  int phase=(g_trace.frames*425)&4095;day_fly_phase=phase;
  int bend=mul(13,isin(phase-420));
- const FlyRing head[]={{0,-241,13+bend,7,8},{0,-196,15+bend,day_riding?34:29,day_riding?29:24},{0,-158,14+bend,13,13}};
- if(day_riding)fly_shell(m,head,3,2);
+ if(day_riding)fly_mounted_head(m,bend);
  else fly_idle_head(m,bend);
  // Long bowed dark-gold stem, two small red crest pieces and thin antenna.
  cull_back=0;

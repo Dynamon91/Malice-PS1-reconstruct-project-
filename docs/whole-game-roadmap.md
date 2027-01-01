@@ -864,3 +864,13 @@ Independent diagnostic EXE and BIN/CUE builds compare each actual GPU StoreImage
 Highest allocated 0x801e125c leaves geometric gap 126,356 bytes to configured stack, previously 37,012 bytes (+89,344 bytes / 87.25 KiB). This is a linked static geometric gap, not measured runtime free RAM. The extra room supports continued texture/model improvements without changing existing graphics. Tested under PCSX-ReARMed HLE, not physical PS1.
 
 See [evidence notes](forest-atlas-v193.md).
+
+## v0.194 — Mounted flyer head geometry and ochre material
+
+Supplied C613 and C614 show a vertical rounded ochre sack-like head instead of the previous bright pointed diamond. The revised mounted-only head uses four closed six-sided rings and two end caps (26 vertices, 48 triangles, 72 consistently wound edges), retaining the original neck, crest, beak, antenna and hand-grip anchors. The existing texture is modulated with muted ochre and dark underside color. A first broader trial was rejected because head width/height drifted away from the documented silhouette; the final elongated narrower rings improve the local proportions. The free-hover geometry from v0.192 remains unchanged. The source rig, scale, transition and lighting are not recovered exactly.
+
+Source-local warm head bounds C613 and C614 are 25×43 and 25×36 at 640×360. Four native selected mounted views with actual omission support change bounds 16×21→16×23, 17×23→17×28, 18×23→17×28, 17×23→17×28. Held-out C614 color percentile L1 distance improves 926→246, 935→238, 964→242, 961→246; all eight color comparisons and four local width/height ratios move closer. Different camera viewpoints and source compression preclude a global fidelity score.
+
+Per format, 495 exact controller records through full cap orbit, invitation, launch and flight. 386 matched native views, 129 changes (46,600 pixels) exclusively on mounted-head omission support; omitted backgrounds, free hover and other gameplay exact. 240 controller checks and six bird records per format preserved, 74 mounted update samples and eight wing phase bins with exact grip/wings/texture hash; maximum flyer polygons 52→70, below the existing threshold of 90. 320 ordinary native views: only eleven mounted-flight views changed (3,613 pixels), 309 identical. EXE/CUE actual images identical. Independent clean EXE/BIN/CUE identical (799 sectors). Geometric linked gap 124,820 bytes to configured stack, not runtime free memory. Tested under PCSX-ReARMed HLE, not physical PS1.
+
+See [evidence notes](mounted-head-v194.md).
