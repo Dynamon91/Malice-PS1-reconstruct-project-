@@ -1000,6 +1000,16 @@ static void day_leaf_clump(int x,int z,int scale,int seed){
   day_frond(x,z,ang,len,scale*((scale<70?14:9)+(j%3)*3)/100,scale*(12+(j%3)*4)/100,(seed+j)%3!=0);
  }
 }
+/* C715/C728: broad folded leaves on the later grassy bank. Centers
+ * and dimensions are visual estimates; existing land/foe rules unchanged. */
+static void day_late_leaf_clump(int x,int z,int scale,int seed){
+ if(!day_skull_bank(x,z)||!coarse_visible(x,z,135))return;
+ for(int j=0;j<6;j++){
+  int ang=(seed*173+j*4096/6+(j%3)*87)&4095;
+  int len=scale*(66+((seed*19+j*31)%57))/100;
+  day_frond(x,z,ang,len,scale*(18+(j%3)*3)/100,scale*(12+(j%3)*4)/100,(seed+j)%3!=0);
+ }
+}
 static void day_leaf_border(void){
  static const short clusters[][3]={{-630,175,84},{-410,245,106},{-210,160,91},{40,250,120},{265,156,98},{430,215,111},{653,165,83},{905,230,110},{1120,165,89},{1390,225,98}};
  for(int i=0;i<(int)(sizeof clusters/sizeof *clusters);i++){
@@ -1010,6 +1020,12 @@ static void day_leaf_border(void){
  day_leaf_clump(DAY_TREE_X+330,DAY_TREE_Z-240,48,17);
  day_leaf_clump(DAY_TREE_X+420,DAY_TREE_Z-94,42,19);
  day_leaf_clump(DAY_TREE_X-325,DAY_TREE_Z-166,68,23);
+ if(player.z>3500){
+  day_late_leaf_clump(815,4150,80,31);
+  day_late_leaf_clump(1365,4080,75,35);
+  day_late_leaf_clump(1350,4350,88,39);
+ }
+
 }
 /* Small low folded rosettes from the dark leaf clusters visible in
  * C624–626. The five patch centers/radii are independent estimates and

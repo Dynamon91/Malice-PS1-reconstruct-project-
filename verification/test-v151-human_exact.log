@@ -1,0 +1,18 @@
+HUMANEXACT 0 frame 16014 yaw 0 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 491
+HUMANEXACT 1 frame 16147 yaw 512 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 539
+HUMANEXACT 2 frame 16227 yaw 1024 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 413
+HUMANEXACT 3 frame 16360 yaw 1536 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 286
+HUMANEXACT 4 frame 16413 yaw 2048 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 239
+HUMANEXACT 5 frame 16546 yaw 2560 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 192
+HUMANEXACT 6 frame 16626 yaw 3072 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 226
+HUMANEXACT 7 frame 16759 yaw 3584 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 384
+PASS HUMANEXACT eight actual equal absolute-frame orbit angles
+HUMANEXACT 0 frame 16014 yaw 0 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 491
+HUMANEXACT 1 frame 16147 yaw 512 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 539
+HUMANEXACT 2 frame 16227 yaw 1024 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 413
+HUMANEXACT 3 frame 16360 yaw 1536 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 286
+HUMANEXACT 4 frame 16413 yaw 2048 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 239
+HUMANEXACT 5 frame 16546 yaw 2560 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 192
+HUMANEXACT 6 frame 16626 yaw 3072 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 226
+HUMANEXACT 7 frame 16759 yaw 3584 heading 0 root 0 0 -170 hair 4 blink 0 hp 5 overflow 0 polys 384
+PASS HUMANEXACT eight actual equal absolute-frame orbit angles

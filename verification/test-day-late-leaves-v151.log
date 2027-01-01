@@ -1,0 +1,6 @@
+PASS only new late leaf renderer/calls, removal restores prior source exactly, all conservative footprints on existing bank
+PASS exe: all1308 prior route views exact, gameplay records exact, only early human render-work counters may differ
+PASS exe: 256 late orbit updates, 32 views/47291 leaf-local changes; all148193 rider pixels and409551 bright cyan/blue mask pixels retained; 59180/54948 peaks zero rejects
+PASS cue: all1308 prior route views exact, gameplay records exact, only early human render-work counters may differ
+PASS cue: 256 late orbit updates, 32 views/47291 leaf-local changes; all148193 rider pixels and409551 bright cyan/blue mask pixels retained; 59180/54948 peaks zero rejects
+PASS 332 matching controller-suite views,11 late views changed4563 pixels,321 unchanged
