@@ -1,0 +1,1141 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v165-moon-light-final/build/malice-calibration.exe[+cue] (1673216 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:11:16
+End 00:13:16 (sector 991)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 33 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+MOONCORRIDOR entry frame 1431 root 0 0 0 yaw 0 heading 0 zoom 0 hp 5 walls 0 lands 0 zone 0 overflow 0 polys 476
+MOONPACKET entry 0 1 frame 1432 bytes 43756 drop 0
+MOONPACKET entry 0 2 frame 1433 bytes 42664 drop 0
+MOONPACKET entry 0 3 frame 1434 bytes 41644 drop 0
+MOONPACKET entry 0 4 frame 1435 bytes 39992 drop 0
+MOONPACKET entry 0 5 frame 1436 bytes 39192 drop 0
+MOONPACKET entry 0 6 frame 1437 bytes 35788 drop 0
+MOONPACKET entry 0 7 frame 1438 bytes 34408 drop 0
+MOONPACKET entry 0 8 frame 1439 bytes 34748 drop 0
+MOONPACKET entry 0 9 frame 1440 bytes 34432 drop 0
+MOONPACKET entry 0 10 frame 1441 bytes 34028 drop 0
+MOONPACKET entry 0 11 frame 1442 bytes 34440 drop 0
+MOONPACKET entry 0 12 frame 1443 bytes 33672 drop 0
+MOONPACKET entry 0 13 frame 1444 bytes 33304 drop 0
+MOONPACKET entry 0 14 frame 1445 bytes 32156 drop 0
+MOONPACKET entry 0 15 frame 1446 bytes 30420 drop 0
+MOONPACKET entry 0 16 frame 1447 bytes 30096 drop 0
+MOONCORRIDOR entry-orbit-0-1 frame 1447 root 0 0 0 yaw 480 heading 0 zoom 0 hp 5 walls 0 lands 0 zone 0 overflow 0 polys 244
+MOONPACKET entry 0 17 frame 1448 bytes 30080 drop 0
+MOONPACKET entry 0 18 frame 1449 bytes 29992 drop 0
+MOONPACKET entry 0 19 frame 1450 bytes 29824 drop 0
+MOONPACKET entry 0 20 frame 1451 bytes 29508 drop 0
+MOONPACKET entry 0 21 frame 1452 bytes 29396 drop 0
+MOONPACKET entry 0 22 frame 1453 bytes 29504 drop 0
+MOONPACKET entry 0 23 frame 1454 bytes 29140 drop 0
+MOONPACKET entry 0 24 frame 1455 bytes 28104 drop 0
+MOONPACKET entry 0 25 frame 1456 bytes 28028 drop 0
+MOONPACKET entry 0 26 frame 1457 bytes 27844 drop 0
+MOONPACKET entry 0 27 frame 1458 bytes 27264 drop 0
+MOONPACKET entry 0 28 frame 1459 bytes 27372 drop 0
+MOONPACKET entry 0 29 frame 1460 bytes 27140 drop 0
+MOONPACKET entry 0 30 frame 1461 bytes 27208 drop 0
+MOONPACKET entry 0 31 frame 1462 bytes 27124 drop 0
+MOONPACKET entry 0 32 frame 1463 bytes 27036 drop 0
+MOONCORRIDOR entry-orbit-0-2 frame 1463 root 0 0 0 yaw 992 heading 0 zoom 0 hp 5 walls 0 lands 0 zone 0 overflow 0 polys 224
+MOONPACKET entry 0 33 frame 1464 bytes 26672 drop 0
+MOONPACKET entry 0 34 frame 1465 bytes 26728 drop 0
+MOONPACKET entry 0 35 frame 1466 bytes 26960 drop 0
+MOONPACKET entry 0 36 frame 1467 bytes 26996 drop 0
+MOONPACKET entry 0 37 frame 1468 bytes 27104 drop 0
+MOONPACKET entry 0 38 frame 1469 bytes 26672 drop 0
+MOONPACKET entry 0 39 frame 1470 bytes 26700 drop 0
+MOONPACKET entry 0 40 frame 1471 bytes 26832 drop 0
+MOONPACKET entry 0 41 frame 1472 bytes 26720 drop 0
+MOONPACKET entry 0 42 frame 1473 bytes 26916 drop 0
+MOONPACKET entry 0 43 frame 1474 bytes 26912 drop 0
+MOONPACKET entry 0 44 frame 1475 bytes 26864 drop 0
+MOONPACKET entry 0 45 frame 1476 bytes 27088 drop 0
+MOONPACKET entry 0 46 frame 1477 bytes 27204 drop 0
+MOONPACKET entry 0 47 frame 1478 bytes 27460 drop 0
+MOONPACKET entry 0 48 frame 1479 bytes 27532 drop 0
+MOONCORRIDOR entry-orbit-0-3 frame 1479 root 0 0 0 yaw 1504 heading 0 zoom 0 hp 5 walls 0 lands 0 zone 0 overflow 0 polys 240
+MOONPACKET entry 0 49 frame 1480 bytes 27480 drop 0
+MOONPACKET entry 0 50 frame 1481 bytes 27388 drop 0
+MOONPACKET entry 0 51 frame 1482 bytes 27828 drop 0
+MOONPACKET entry 0 52 frame 1483 bytes 27832 drop 0
+MOONPACKET entry 0 53 frame 1484 bytes 27980 drop 0
+MOONPACKET entry 0 54 frame 1485 bytes 28372 drop 0
+MOONPACKET entry 0 55 frame 1486 bytes 28232 drop 0
+MOONPACKET entry 0 56 frame 1487 bytes 28072 drop 0
+MOONPACKET entry 0 57 frame 1488 bytes 27916 drop 0
+MOONPACKET entry 0 58 frame 1489 bytes 28236 drop 0
+MOONPACKET entry 0 59 frame 1490 bytes 28140 drop 0
+MOONPACKET entry 0 60 frame 1491 bytes 28044 drop 0
+MOONPACKET entry 0 61 frame 1492 bytes 28224 drop 0
+MOONPACKET entry 0 62 frame 1493 bytes 28092 drop 0
+MOONPACKET entry 0 63 frame 1494 bytes 28324 drop 0
+MOONPACKET entry 0 64 frame 1495 bytes 28300 drop 0
+MOONCORRIDOR entry-orbit-0-4 frame 1495 root 0 0 0 yaw 2016 heading 0 zoom 0 hp 5 walls 0 lands 0 zone 0 overflow 0 polys 259
+MOONPACKET entry 0 65 frame 1496 bytes 28112 drop 0
+MOONPACKET entry 0 66 frame 1497 bytes 28324 drop 0
+MOONPACKET entry 0 67 frame 1498 bytes 28008 drop 0
+MOONPACKET entry 0 68 frame 1499 bytes 28064 drop 0
+MOONPACKET entry 0 69 frame 1500 bytes 27932 drop 0
+MOONPACKET entry 0 70 frame 1501 bytes 27748 drop 0
+MOONPACKET entry 0 71 frame 1502 bytes 27924 drop 0
+MOONPACKET entry 0 72 frame 1503 bytes 27656 drop 0
+MOONPACKET entry 0 73 frame 1504 bytes 27688 drop 0
+MOONPACKET entry 0 74 frame 1505 bytes 27640 drop 0
+MOONPACKET entry 0 75 frame 1506 bytes 27812 drop 0
+MOONPACKET entry 0 76 frame 1507 bytes 27584 drop 0
+MOONPACKET entry 0 77 frame 1508 bytes 27756 drop 0
+MOONPACKET entry 0 78 frame 1509 bytes 27148 drop 0
+MOONPACKET entry 0 79 frame 1510 bytes 27384 drop 0
+MOONPACKET entry 0 80 frame 1511 bytes 26924 drop 0
+MOONCORRIDOR entry-orbit-0-5 frame 1511 root 0 0 0 yaw 2528 heading 0 zoom 0 hp 5 walls 0 lands 0 zone 0 overflow 0 polys 201
+MOONPACKET entry 0 81 frame 1512 bytes 26908 drop 0
+MOONPACKET entry 0 82 frame 1513 bytes 27116 drop 0
+MOONPACKET entry 0 83 frame 1514 bytes 27180 drop 0
+MOONPACKET entry 0 84 frame 1515 bytes 27036 drop 0
+MOONPACKET entry 0 85 frame 1516 bytes 26816 drop 0
+MOONPACKET entry 0 86 frame 1517 bytes 27452 drop 0
+MOONPACKET entry 0 87 frame 1518 bytes 28300 drop 0
+MOONPACKET entry 0 88 frame 1519 bytes 28168 drop 0
+MOONPACKET entry 0 89 frame 1520 bytes 28660 drop 0
+MOONPACKET entry 0 90 frame 1521 bytes 29868 drop 0
+MOONPACKET entry 0 91 frame 1522 bytes 31512 drop 0
+MOONPACKET entry 0 92 frame 1523 bytes 33104 drop 0
+MOONPACKET entry 0 93 frame 1524 bytes 34080 drop 0
+MOONPACKET entry 0 94 frame 1525 bytes 34468 drop 0
+MOONPACKET entry 0 95 frame 1526 bytes 35052 drop 0
+MOONPACKET entry 0 96 frame 1527 bytes 35900 drop 0
+MOONCORRIDOR entry-orbit-0-6 frame 1527 root 0 0 0 yaw 3040 heading 0 zoom 0 hp 5 walls 0 lands 0 zone 0 overflow 0 polys 416
+MOONPACKET entry 0 97 frame 1528 bytes 37136 drop 0
+MOONPACKET entry 0 98 frame 1529 bytes 37536 drop 0
+MOONPACKET entry 0 99 frame 1530 bytes 38376 drop 0
+MOONPACKET entry 0 100 frame 1531 bytes 39484 drop 0
+MOONPACKET entry 0 101 frame 1532 bytes 40012 drop 0
+MOONPACKET entry 0 102 frame 1533 bytes 41496 drop 0
+MOONPACKET entry 0 103 frame 1534 bytes 42644 drop 0
+MOONPACKET entry 0 104 frame 1535 bytes 45004 drop 0
+MOONPACKET entry 0 105 frame 1536 bytes 48716 drop 0
+MOONPACKET entry 0 106 frame 1537 bytes 49244 drop 0
+MOONPACKET entry 0 107 frame 1538 bytes 49288 drop 0
+MOONPACKET entry 0 108 frame 1539 bytes 49716 drop 0
+MOONPACKET entry 0 109 frame 1540 bytes 49512 drop 0
+MOONPACKET entry 0 110 frame 1541 bytes 49236 drop 0
+MOONPACKET entry 0 111 frame 1542 bytes 49440 drop 0
+MOONPACKET entry 0 112 frame 1543 bytes 49704 drop 0
+MOONCORRIDOR entry-orbit-0-7 frame 1543 root 0 0 0 yaw 3552 heading 0 zoom 0 hp 5 walls 0 lands 0 zone 0 overflow 0 polys 535
+MOONPACKET entry 0 113 frame 1544 bytes 49748 drop 0
+MOONPACKET entry 0 114 frame 1545 bytes 49804 drop 0
+MOONPACKET entry 0 115 frame 1546 bytes 50044 drop 0
+MOONPACKET entry 0 116 frame 1547 bytes 50168 drop 0
+MOONPACKET entry 0 117 frame 1548 bytes 50612 drop 0
+MOONPACKET entry 0 118 frame 1549 bytes 50644 drop 0
+MOONPACKET entry 0 119 frame 1550 bytes 50652 drop 0
+MOONPACKET entry 0 120 frame 1551 bytes 50056 drop 0
+MOONPACKET entry 0 121 frame 1552 bytes 50028 drop 0
+MOONPACKET entry 0 122 frame 1553 bytes 48860 drop 0
+MOONPACKET entry 0 123 frame 1554 bytes 47928 drop 0
+MOONPACKET entry 0 124 frame 1555 bytes 47348 drop 0
+MOONPACKET entry 0 125 frame 1556 bytes 45940 drop 0
+MOONPACKET entry 0 126 frame 1557 bytes 45684 drop 0
+MOONPACKET entry 0 127 frame 1558 bytes 45108 drop 0
+MOONPACKET entry 0 128 frame 1559 bytes 44540 drop 0
+MOONCORRIDOR entry-orbit-0-8 frame 1559 root 0 0 0 yaw 4064 heading 0 zoom 0 hp 5 walls 0 lands 0 zone 0 overflow 0 polys 476
+MOONPACKETSUMMARY entry 0 peak 50652 overflow 0
+MOONPACKET entry 1 1 frame 1566 bytes 42872 drop 0
+MOONPACKET entry 1 2 frame 1567 bytes 41616 drop 0
+MOONPACKET entry 1 3 frame 1568 bytes 40444 drop 0
+MOONPACKET entry 1 4 frame 1569 bytes 38972 drop 0
+MOONPACKET entry 1 5 frame 1570 bytes 36960 drop 0
+MOONPACKET entry 1 6 frame 1571 bytes 34608 drop 0
+MOONPACKET entry 1 7 frame 1572 bytes 33824 drop 0
+MOONPACKET entry 1 8 frame 1573 bytes 33844 drop 0
+MOONPACKET entry 1 9 frame 1574 bytes 33480 drop 0
+MOONPACKET entry 1 10 frame 1575 bytes 33192 drop 0
+MOONPACKET entry 1 11 frame 1576 bytes 32636 drop 0
+MOONPACKET entry 1 12 frame 1577 bytes 32024 drop 0
+MOONPACKET entry 1 13 frame 1578 bytes 29756 drop 0
+MOONPACKET entry 1 14 frame 1579 bytes 29688 drop 0
+MOONPACKET entry 1 15 frame 1580 bytes 29368 drop 0
+MOONPACKET entry 1 16 frame 1581 bytes 29360 drop 0
+MOONCORRIDOR entry-orbit-1-1 frame 1581 root 0 0 0 yaw 480 heading 0 zoom 1 hp 5 walls 0 lands 0 zone 0 overflow 0 polys 231
+MOONPACKET entry 1 17 frame 1582 bytes 29248 drop 0
+MOONPACKET entry 1 18 frame 1583 bytes 29048 drop 0
+MOONPACKET entry 1 19 frame 1584 bytes 28784 drop 0
+MOONPACKET entry 1 20 frame 1585 bytes 29012 drop 0
+MOONPACKET entry 1 21 frame 1586 bytes 28760 drop 0
+MOONPACKET entry 1 22 frame 1587 bytes 28192 drop 0
+MOONPACKET entry 1 23 frame 1588 bytes 27576 drop 0
+MOONPACKET entry 1 24 frame 1589 bytes 26864 drop 0
+MOONPACKET entry 1 25 frame 1590 bytes 26876 drop 0
+MOONPACKET entry 1 26 frame 1591 bytes 26724 drop 0
+MOONPACKET entry 1 27 frame 1592 bytes 26532 drop 0
+MOONPACKET entry 1 28 frame 1593 bytes 26472 drop 0
+MOONPACKET entry 1 29 frame 1594 bytes 26652 drop 0
+MOONPACKET entry 1 30 frame 1595 bytes 26624 drop 0
+MOONPACKET entry 1 31 frame 1596 bytes 26180 drop 0
+MOONPACKET entry 1 32 frame 1597 bytes 26164 drop 0
+MOONCORRIDOR entry-orbit-1-2 frame 1597 root 0 0 0 yaw 992 heading 0 zoom 1 hp 5 walls 0 lands 0 zone 0 overflow 0 polys 203
+MOONPACKET entry 1 33 frame 1598 bytes 25960 drop 0
+MOONPACKET entry 1 34 frame 1599 bytes 25832 drop 0
+MOONPACKET entry 1 35 frame 1600 bytes 26160 drop 0
+MOONPACKET entry 1 36 frame 1601 bytes 25864 drop 0
+MOONPACKET entry 1 37 frame 1602 bytes 25808 drop 0
+MOONPACKET entry 1 38 frame 1603 bytes 26024 drop 0
+MOONPACKET entry 1 39 frame 1604 bytes 25888 drop 0
+MOONPACKET entry 1 40 frame 1605 bytes 26140 drop 0
+MOONPACKET entry 1 41 frame 1606 bytes 26188 drop 0
+MOONPACKET entry 1 42 frame 1607 bytes 26280 drop 0
+MOONPACKET entry 1 43 frame 1608 bytes 26352 drop 0
+MOONPACKET entry 1 44 frame 1609 bytes 26604 drop 0
+MOONPACKET entry 1 45 frame 1610 bytes 26280 drop 0
+MOONPACKET entry 1 46 frame 1611 bytes 26372 drop 0
+MOONPACKET entry 1 47 frame 1612 bytes 26400 drop 0
+MOONPACKET entry 1 48 frame 1613 bytes 26512 drop 0
+MOONCORRIDOR entry-orbit-1-3 frame 1613 root 0 0 0 yaw 1504 heading 0 zoom 1 hp 5 walls 0 lands 0 zone 0 overflow 0 polys 220
+MOONPACKET entry 1 49 frame 1614 bytes 26900 drop 0
+MOONPACKET entry 1 50 frame 1615 bytes 26764 drop 0
+MOONPACKET entry 1 51 frame 1616 bytes 26924 drop 0
+MOONPACKET entry 1 52 frame 1617 bytes 27124 drop 0
+MOONPACKET entry 1 53 frame 1618 bytes 26852 drop 0
+MOONPACKET entry 1 54 frame 1619 bytes 27200 drop 0
+MOONPACKET entry 1 55 frame 1620 bytes 27624 drop 0
+MOONPACKET entry 1 56 frame 1621 bytes 27612 drop 0
+MOONPACKET entry 1 57 frame 1622 bytes 27644 drop 0
+MOONPACKET entry 1 58 frame 1623 bytes 27568 drop 0
+MOONPACKET entry 1 59 frame 1624 bytes 27564 drop 0
+MOONPACKET entry 1 60 frame 1625 bytes 27736 drop 0
+MOONPACKET entry 1 61 frame 1626 bytes 27548 drop 0
+MOONPACKET entry 1 62 frame 1627 bytes 27536 drop 0
+MOONPACKET entry 1 63 frame 1628 bytes 27460 drop 0
+MOONPACKET entry 1 64 frame 1629 bytes 27360 drop 0
+MOONCORRIDOR entry-orbit-1-4 frame 1629 root 0 0 0 yaw 2016 heading 0 zoom 1 hp 5 walls 0 lands 0 zone 0 overflow 0 polys 231
+MOONPACKET entry 1 65 frame 1630 bytes 27188 drop 0
+MOONPACKET entry 1 66 frame 1631 bytes 27400 drop 0
+MOONPACKET entry 1 67 frame 1632 bytes 27156 drop 0
+MOONPACKET entry 1 68 frame 1633 bytes 26928 drop 0
+MOONPACKET entry 1 69 frame 1634 bytes 26796 drop 0
+MOONPACKET entry 1 70 frame 1635 bytes 27052 drop 0
+MOONPACKET entry 1 71 frame 1636 bytes 26892 drop 0
+MOONPACKET entry 1 72 frame 1637 bytes 26700 drop 0
+MOONPACKET entry 1 73 frame 1638 bytes 26908 drop 0
+MOONPACKET entry 1 74 frame 1639 bytes 27044 drop 0
+MOONPACKET entry 1 75 frame 1640 bytes 26660 drop 0
+MOONPACKET entry 1 76 frame 1641 bytes 26716 drop 0
+MOONPACKET entry 1 77 frame 1642 bytes 26448 drop 0
+MOONPACKET entry 1 78 frame 1643 bytes 26340 drop 0
+MOONPACKET entry 1 79 frame 1644 bytes 26288 drop 0
+MOONPACKET entry 1 80 frame 1645 bytes 26388 drop 0
+MOONCORRIDOR entry-orbit-1-5 frame 1645 root 0 0 0 yaw 2528 heading 0 zoom 1 hp 5 walls 0 lands 0 zone 0 overflow 0 polys 181
+MOONPACKET entry 1 81 frame 1646 bytes 26436 drop 0
+MOONPACKET entry 1 82 frame 1647 bytes 26084 drop 0
+MOONPACKET entry 1 83 frame 1648 bytes 26272 drop 0
+MOONPACKET entry 1 84 frame 1649 bytes 26132 drop 0
+MOONPACKET entry 1 85 frame 1650 bytes 26184 drop 0
+MOONPACKET entry 1 86 frame 1651 bytes 26180 drop 0
+MOONPACKET entry 1 87 frame 1652 bytes 27048 drop 0
+MOONPACKET entry 1 88 frame 1653 bytes 27284 drop 0
+MOONPACKET entry 1 89 frame 1654 bytes 27524 drop 0
+MOONPACKET entry 1 90 frame 1655 bytes 27856 drop 0
+MOONPACKET entry 1 91 frame 1656 bytes 29628 drop 0
+MOONPACKET entry 1 92 frame 1657 bytes 31088 drop 0
+MOONPACKET entry 1 93 frame 1658 bytes 32376 drop 0
+MOONPACKET entry 1 94 frame 1659 bytes 33072 drop 0
+MOONPACKET entry 1 95 frame 1660 bytes 33696 drop 0
+MOONPACKET entry 1 96 frame 1661 bytes 34384 drop 0
+MOONCORRIDOR entry-orbit-1-6 frame 1661 root 0 0 0 yaw 3040 heading 0 zoom 1 hp 5 walls 0 lands 0 zone 0 overflow 0 polys 387
+MOONPACKET entry 1 97 frame 1662 bytes 35264 drop 0
+MOONPACKET entry 1 98 frame 1663 bytes 36080 drop 0
+MOONPACKET entry 1 99 frame 1664 bytes 37032 drop 0
+MOONPACKET entry 1 100 frame 1665 bytes 37580 drop 0
+MOONPACKET entry 1 101 frame 1666 bytes 39144 drop 0
+MOONPACKET entry 1 102 frame 1667 bytes 39664 drop 0
+MOONPACKET entry 1 103 frame 1668 bytes 40744 drop 0
+MOONPACKET entry 1 104 frame 1669 bytes 42044 drop 0
+MOONPACKET entry 1 105 frame 1670 bytes 44904 drop 0
+MOONPACKET entry 1 106 frame 1671 bytes 47460 drop 0
+MOONPACKET entry 1 107 frame 1672 bytes 48308 drop 0
+MOONPACKET entry 1 108 frame 1673 bytes 48104 drop 0
+MOONPACKET entry 1 109 frame 1674 bytes 48372 drop 0
+MOONPACKET entry 1 110 frame 1675 bytes 48280 drop 0
+MOONPACKET entry 1 111 frame 1676 bytes 48332 drop 0
+MOONPACKET entry 1 112 frame 1677 bytes 48384 drop 0
+MOONCORRIDOR entry-orbit-1-7 frame 1677 root 0 0 0 yaw 3552 heading 0 zoom 1 hp 5 walls 0 lands 0 zone 0 overflow 0 polys 524
+MOONPACKET entry 1 113 frame 1678 bytes 48824 drop 0
+MOONPACKET entry 1 114 frame 1679 bytes 48636 drop 0
+MOONPACKET entry 1 115 frame 1680 bytes 48736 drop 0
+MOONPACKET entry 1 116 frame 1681 bytes 48620 drop 0
+MOONPACKET entry 1 117 frame 1682 bytes 48628 drop 0
+MOONPACKET entry 1 118 frame 1683 bytes 49328 drop 0
+MOONPACKET entry 1 119 frame 1684 bytes 49104 drop 0
+MOONPACKET entry 1 120 frame 1685 bytes 49020 drop 0
+MOONPACKET entry 1 121 frame 1686 bytes 47552 drop 0
+MOONPACKET entry 1 122 frame 1687 bytes 46372 drop 0
+MOONPACKET entry 1 123 frame 1688 bytes 47040 drop 0
+MOONPACKET entry 1 124 frame 1689 bytes 45780 drop 0
+MOONPACKET entry 1 125 frame 1690 bytes 45040 drop 0
+MOONPACKET entry 1 126 frame 1691 bytes 44736 drop 0
+MOONPACKET entry 1 127 frame 1692 bytes 44456 drop 0
+MOONPACKET entry 1 128 frame 1693 bytes 43440 drop 0
+MOONCORRIDOR entry-orbit-1-8 frame 1693 root 0 0 0 yaw 4064 heading 0 zoom 1 hp 5 walls 0 lands 0 zone 0 overflow 0 polys 476
+MOONPACKETSUMMARY entry 1 peak 49328 overflow 0
+MOONBENCH entry 600 VBlanks updates 120 max polygons 1520 overflow 0
+MOONCORRIDOR wall frame 1847 root 190 0 0 yaw 0 heading 1024 zoom 0 hp 5 walls 6 lands 0 zone 0 overflow 0 polys 508
+MOONCORRIDOR turn frame 1940 root 0 0 700 yaw 0 heading 0 zoom 0 hp 5 walls 6 lands 0 zone 0 overflow 0 polys 451
+MOONCORRIDOR bend frame 1967 root -250 0 700 yaw 3072 heading 3072 zoom 0 hp 5 walls 6 lands 0 zone 1 overflow 0 polys 512
+MOONCORRIDOR room frame 2173 root -1150 0 700 yaw 3072 heading 3072 zoom 0 hp 4 walls 6 lands 0 zone 2 overflow 0 polys 326
+MOONPACKET room 0 1 frame 2174 bytes 33060 drop 0
+MOONPACKET room 0 2 frame 2175 bytes 33188 drop 0
+MOONPACKET room 0 3 frame 2176 bytes 33416 drop 0
+MOONPACKET room 0 4 frame 2177 bytes 33476 drop 0
+MOONPACKET room 0 5 frame 2178 bytes 33512 drop 0
+MOONPACKET room 0 6 frame 2179 bytes 33796 drop 0
+MOONPACKET room 0 7 frame 2180 bytes 34096 drop 0
+MOONPACKET room 0 8 frame 2181 bytes 34148 drop 0
+MOONPACKET room 0 9 frame 2182 bytes 34764 drop 0
+MOONPACKET room 0 10 frame 2183 bytes 35284 drop 0
+MOONPACKET room 0 11 frame 2184 bytes 35440 drop 0
+MOONPACKET room 0 12 frame 2185 bytes 36296 drop 0
+MOONPACKET room 0 13 frame 2186 bytes 37040 drop 0
+MOONPACKET room 0 14 frame 2187 bytes 37232 drop 0
+MOONPACKET room 0 15 frame 2188 bytes 38868 drop 0
+MOONPACKET room 0 16 frame 2189 bytes 40128 drop 0
+MOONCORRIDOR room-orbit-0-1 frame 2189 root -1150 0 700 yaw 3552 heading 3072 zoom 0 hp 4 walls 6 lands 0 zone 2 overflow 0 polys 546
+MOONPACKET room 0 17 frame 2190 bytes 40772 drop 0
+MOONPACKET room 0 18 frame 2191 bytes 40812 drop 0
+MOONPACKET room 0 19 frame 2192 bytes 40748 drop 0
+MOONPACKET room 0 20 frame 2193 bytes 40788 drop 0
+MOONPACKET room 0 21 frame 2194 bytes 40744 drop 0
+MOONPACKET room 0 22 frame 2195 bytes 41012 drop 0
+MOONPACKET room 0 23 frame 2196 bytes 40592 drop 0
+MOONPACKET room 0 24 frame 2197 bytes 41012 drop 0
+MOONPACKET room 0 25 frame 2198 bytes 41116 drop 0
+MOONPACKET room 0 26 frame 2199 bytes 40912 drop 0
+MOONPACKET room 0 27 frame 2200 bytes 40892 drop 0
+MOONPACKET room 0 28 frame 2201 bytes 40664 drop 0
+MOONPACKET room 0 29 frame 2202 bytes 40656 drop 0
+MOONPACKET room 0 30 frame 2203 bytes 40860 drop 0
+MOONPACKET room 0 31 frame 2204 bytes 41060 drop 0
+MOONPACKET room 0 32 frame 2205 bytes 40824 drop 0
+MOONCORRIDOR room-orbit-0-2 frame 2205 root -1150 0 700 yaw 4064 heading 3072 zoom 0 hp 4 walls 6 lands 0 zone 2 overflow 0 polys 557
+MOONPACKET room 0 33 frame 2206 bytes 40884 drop 0
+MOONPACKET room 0 34 frame 2207 bytes 40784 drop 0
+MOONPACKET room 0 35 frame 2208 bytes 41192 drop 0
+MOONPACKET room 0 36 frame 2209 bytes 40816 drop 0
+MOONPACKET room 0 37 frame 2210 bytes 40212 drop 0
+MOONPACKET room 0 38 frame 2211 bytes 40256 drop 0
+MOONPACKET room 0 39 frame 2212 bytes 40560 drop 0
+MOONPACKET room 0 40 frame 2213 bytes 40508 drop 0
+MOONPACKET room 0 41 frame 2214 bytes 40868 drop 0
+MOONPACKET room 0 42 frame 2215 bytes 40920 drop 0
+MOONPACKET room 0 43 frame 2216 bytes 41180 drop 0
+MOONPACKET room 0 44 frame 2217 bytes 41440 drop 0
+MOONPACKET room 0 45 frame 2218 bytes 42368 drop 0
+MOONPACKET room 0 46 frame 2219 bytes 42780 drop 0
+MOONPACKET room 0 47 frame 2220 bytes 42396 drop 0
+MOONPACKET room 0 48 frame 2221 bytes 41588 drop 0
+MOONCORRIDOR room-orbit-0-3 frame 2221 root -1150 0 700 yaw 480 heading 3072 zoom 0 hp 4 walls 6 lands 0 zone 2 overflow 0 polys 498
+MOONPACKET room 0 49 frame 2222 bytes 41104 drop 0
+MOONPACKET room 0 50 frame 2223 bytes 40408 drop 0
+MOONPACKET room 0 51 frame 2224 bytes 40756 drop 0
+MOONPACKET room 0 52 frame 2225 bytes 40240 drop 0
+MOONPACKET room 0 53 frame 2226 bytes 40292 drop 0
+MOONPACKET room 0 54 frame 2227 bytes 40612 drop 0
+MOONPACKET room 0 55 frame 2228 bytes 40780 drop 0
+MOONPACKET room 0 56 frame 2229 bytes 40676 drop 0
+MOONPACKET room 0 57 frame 2230 bytes 40988 drop 0
+MOONPACKET room 0 58 frame 2231 bytes 41084 drop 0
+MOONPACKET room 0 59 frame 2232 bytes 40848 drop 0
+MOONPACKET room 0 60 frame 2233 bytes 41224 drop 0
+MOONPACKET room 0 61 frame 2234 bytes 41280 drop 0
+MOONPACKET room 0 62 frame 2235 bytes 41796 drop 0
+MOONPACKET room 0 63 frame 2236 bytes 42080 drop 0
+MOONPACKET room 0 64 frame 2237 bytes 42544 drop 0
+MOONCORRIDOR room-orbit-0-4 frame 2237 root -1150 0 700 yaw 992 heading 3072 zoom 0 hp 4 walls 6 lands 0 zone 2 overflow 0 polys 581
+MOONPACKET room 0 65 frame 2238 bytes 42624 drop 0
+MOONPACKET room 0 66 frame 2239 bytes 42848 drop 0
+MOONPACKET room 0 67 frame 2240 bytes 43244 drop 0
+MOONPACKET room 0 68 frame 2241 bytes 43272 drop 0
+MOONPACKET room 0 69 frame 2242 bytes 43260 drop 0
+MOONPACKET room 0 70 frame 2243 bytes 43048 drop 0
+MOONPACKET room 0 71 frame 2244 bytes 43120 drop 0
+MOONPACKET room 0 72 frame 2245 bytes 43032 drop 0
+MOONPACKET room 0 73 frame 2246 bytes 42808 drop 0
+MOONPACKET room 0 74 frame 2247 bytes 42672 drop 0
+MOONPACKET room 0 75 frame 2248 bytes 42860 drop 0
+MOONPACKET room 0 76 frame 2249 bytes 42896 drop 0
+MOONPACKET room 0 77 frame 2250 bytes 42816 drop 0
+MOONPACKET room 0 78 frame 2251 bytes 42520 drop 0
+MOONPACKET room 0 79 frame 2252 bytes 42340 drop 0
+MOONPACKET room 0 80 frame 2253 bytes 41188 drop 0
+MOONCORRIDOR room-orbit-0-5 frame 2253 root -1150 0 700 yaw 1504 heading 3072 zoom 0 hp 4 walls 6 lands 0 zone 2 overflow 0 polys 496
+MOONPACKET room 0 81 frame 2254 bytes 40872 drop 0
+MOONPACKET room 0 82 frame 2255 bytes 40160 drop 0
+MOONPACKET room 0 83 frame 2256 bytes 39756 drop 0
+MOONPACKET room 0 84 frame 2257 bytes 39588 drop 0
+MOONPACKET room 0 85 frame 2258 bytes 38044 drop 0
+MOONPACKET room 0 86 frame 2259 bytes 36472 drop 0
+MOONPACKET room 0 87 frame 2260 bytes 36752 drop 0
+MOONPACKET room 0 88 frame 2261 bytes 36380 drop 0
+MOONPACKET room 0 89 frame 2262 bytes 36328 drop 0
+MOONPACKET room 0 90 frame 2263 bytes 36360 drop 0
+MOONPACKET room 0 91 frame 2264 bytes 36136 drop 0
+MOONPACKET room 0 92 frame 2265 bytes 35532 drop 0
+MOONPACKET room 0 93 frame 2266 bytes 35360 drop 0
+MOONPACKET room 0 94 frame 2267 bytes 35684 drop 0
+MOONPACKET room 0 95 frame 2268 bytes 34804 drop 0
+MOONPACKET room 0 96 frame 2269 bytes 34536 drop 0
+MOONCORRIDOR room-orbit-0-6 frame 2269 root -1150 0 700 yaw 2016 heading 3072 zoom 0 hp 4 walls 6 lands 0 zone 2 overflow 0 polys 357
+MOONPACKET room 0 97 frame 2270 bytes 33996 drop 0
+MOONPACKET room 0 98 frame 2271 bytes 33780 drop 0
+MOONPACKET room 0 99 frame 2272 bytes 33096 drop 0
+MOONPACKET room 0 100 frame 2273 bytes 32528 drop 0
+MOONPACKET room 0 101 frame 2274 bytes 32316 drop 0
+MOONPACKET room 0 102 frame 2275 bytes 31952 drop 0
+MOONPACKET room 0 103 frame 2276 bytes 31828 drop 0
+MOONPACKET room 0 104 frame 2277 bytes 32080 drop 0
+MOONPACKET room 0 105 frame 2278 bytes 32028 drop 0
+MOONPACKET room 0 106 frame 2279 bytes 32012 drop 0
+MOONPACKET room 0 107 frame 2280 bytes 32196 drop 0
+MOONPACKET room 0 108 frame 2281 bytes 32084 drop 0
+MOONPACKET room 0 109 frame 2282 bytes 31820 drop 0
+MOONPACKET room 0 110 frame 2283 bytes 31616 drop 0
+MOONPACKET room 0 111 frame 2284 bytes 31768 drop 0
+MOONPACKET room 0 112 frame 2285 bytes 31420 drop 0
+MOONCORRIDOR room-orbit-0-7 frame 2285 root -1150 0 700 yaw 2528 heading 3072 zoom 0 hp 4 walls 6 lands 0 zone 2 overflow 0 polys 316
+MOONPACKET room 0 113 frame 2286 bytes 31592 drop 0
+MOONPACKET room 0 114 frame 2287 bytes 31780 drop 0
+MOONPACKET room 0 115 frame 2288 bytes 31616 drop 0
+MOONPACKET room 0 116 frame 2289 bytes 31376 drop 0
+MOONPACKET room 0 117 frame 2290 bytes 31576 drop 0
+MOONPACKET room 0 118 frame 2291 bytes 31860 drop 0
+MOONPACKET room 0 119 frame 2292 bytes 31848 drop 0
+MOONPACKET room 0 120 frame 2293 bytes 31840 drop 0
+MOONPACKET room 0 121 frame 2294 bytes 32140 drop 0
+MOONPACKET room 0 122 frame 2295 bytes 31976 drop 0
+MOONPACKET room 0 123 frame 2296 bytes 31848 drop 0
+MOONPACKET room 0 124 frame 2297 bytes 32132 drop 0
+MOONPACKET room 0 125 frame 2298 bytes 32316 drop 0
+MOONPACKET room 0 126 frame 2299 bytes 32560 drop 0
+MOONPACKET room 0 127 frame 2300 bytes 32884 drop 0
+MOONPACKET room 0 128 frame 2301 bytes 32900 drop 0
+MOONCORRIDOR room-orbit-0-8 frame 2301 root -1150 0 700 yaw 3040 heading 3072 zoom 0 hp 4 walls 6 lands 0 zone 2 overflow 0 polys 326
+MOONPACKETSUMMARY room 0 peak 43272 overflow 0
+MOONPACKET room 1 1 frame 2308 bytes 29992 drop 0
+MOONPACKET room 1 2 frame 2309 bytes 29852 drop 0
+MOONPACKET room 1 3 frame 2310 bytes 30164 drop 0
+MOONPACKET room 1 4 frame 2311 bytes 30116 drop 0
+MOONPACKET room 1 5 frame 2312 bytes 30208 drop 0
+MOONPACKET room 1 6 frame 2313 bytes 29992 drop 0
+MOONPACKET room 1 7 frame 2314 bytes 30600 drop 0
+MOONPACKET room 1 8 frame 2315 bytes 30828 drop 0
+MOONPACKET room 1 9 frame 2316 bytes 31304 drop 0
+MOONPACKET room 1 10 frame 2317 bytes 30976 drop 0
+MOONPACKET room 1 11 frame 2318 bytes 31324 drop 0
+MOONPACKET room 1 12 frame 2319 bytes 31668 drop 0
+MOONPACKET room 1 13 frame 2320 bytes 32476 drop 0
+MOONPACKET room 1 14 frame 2321 bytes 33212 drop 0
+MOONPACKET room 1 15 frame 2322 bytes 33860 drop 0
+MOONPACKET room 1 16 frame 2323 bytes 34616 drop 0
+MOONCORRIDOR room-orbit-1-1 frame 2323 root -1150 0 700 yaw 3552 heading 3072 zoom 1 hp 4 walls 6 lands 0 zone 2 overflow 0 polys 406
+MOONPACKET room 1 17 frame 2324 bytes 36164 drop 0
+MOONPACKET room 1 18 frame 2325 bytes 37620 drop 0
+MOONPACKET room 1 19 frame 2326 bytes 38072 drop 0
+MOONPACKET room 1 20 frame 2327 bytes 37944 drop 0
+MOONPACKET room 1 21 frame 2328 bytes 38024 drop 0
+MOONPACKET room 1 22 frame 2329 bytes 37660 drop 0
+MOONPACKET room 1 23 frame 2330 bytes 37516 drop 0
+MOONPACKET room 1 24 frame 2331 bytes 37500 drop 0
+MOONPACKET room 1 25 frame 2332 bytes 37196 drop 0
+MOONPACKET room 1 26 frame 2333 bytes 36920 drop 0
+MOONPACKET room 1 27 frame 2334 bytes 36504 drop 0
+MOONPACKET room 1 28 frame 2335 bytes 36308 drop 0
+MOONPACKET room 1 29 frame 2336 bytes 35988 drop 0
+MOONPACKET room 1 30 frame 2337 bytes 36296 drop 0
+MOONPACKET room 1 31 frame 2338 bytes 36140 drop 0
+MOONPACKET room 1 32 frame 2339 bytes 35940 drop 0
+MOONCORRIDOR room-orbit-1-2 frame 2339 root -1150 0 700 yaw 4064 heading 3072 zoom 1 hp 4 walls 6 lands 0 zone 2 overflow 0 polys 375
+MOONPACKET room 1 33 frame 2340 bytes 35352 drop 0
+MOONPACKET room 1 34 frame 2341 bytes 35320 drop 0
+MOONPACKET room 1 35 frame 2342 bytes 35348 drop 0
+MOONPACKET room 1 36 frame 2343 bytes 35664 drop 0
+MOONPACKET room 1 37 frame 2344 bytes 35456 drop 0
+MOONPACKET room 1 38 frame 2345 bytes 35208 drop 0
+MOONPACKET room 1 39 frame 2346 bytes 35040 drop 0
+MOONPACKET room 1 40 frame 2347 bytes 35400 drop 0
+MOONPACKET room 1 41 frame 2348 bytes 35408 drop 0
+MOONPACKET room 1 42 frame 2349 bytes 35640 drop 0
+MOONPACKET room 1 43 frame 2350 bytes 35760 drop 0
+MOONPACKET room 1 44 frame 2351 bytes 35224 drop 0
+MOONPACKET room 1 45 frame 2352 bytes 34580 drop 0
+MOONPACKET room 1 46 frame 2353 bytes 34116 drop 0
+MOONPACKET room 1 47 frame 2354 bytes 33528 drop 0
+MOONPACKET room 1 48 frame 2355 bytes 32776 drop 0
+MOONCORRIDOR room-orbit-1-3 frame 2355 root -1150 0 700 yaw 480 heading 3072 zoom 1 hp 4 walls 6 lands 0 zone 2 overflow 0 polys 270
+MOONPACKET room 1 49 frame 2356 bytes 33212 drop 0
+MOONPACKET room 1 50 frame 2357 bytes 33780 drop 0
+MOONPACKET room 1 51 frame 2358 bytes 33844 drop 0
+MOONPACKET room 1 52 frame 2359 bytes 33380 drop 0
+MOONPACKET room 1 53 frame 2360 bytes 33792 drop 0
+MOONPACKET room 1 54 frame 2361 bytes 34284 drop 0
+MOONPACKET room 1 55 frame 2362 bytes 34688 drop 0
+MOONPACKET room 1 56 frame 2363 bytes 34632 drop 0
+MOONPACKET room 1 57 frame 2364 bytes 35240 drop 0
+MOONPACKET room 1 58 frame 2365 bytes 35160 drop 0
+MOONPACKET room 1 59 frame 2366 bytes 35640 drop 0
+MOONPACKET room 1 60 frame 2367 bytes 35336 drop 0
+MOONPACKET room 1 61 frame 2368 bytes 35848 drop 0
+MOONPACKET room 1 62 frame 2369 bytes 36276 drop 0
+MOONPACKET room 1 63 frame 2370 bytes 36608 drop 0
+MOONPACKET room 1 64 frame 2371 bytes 36808 drop 0
+MOONCORRIDOR room-orbit-1-4 frame 2371 root -1150 0 700 yaw 992 heading 3072 zoom 1 hp 4 walls 6 lands 0 zone 2 overflow 0 polys 405
+MOONPACKET room 1 65 frame 2372 bytes 36996 drop 0
+MOONPACKET room 1 66 frame 2373 bytes 37296 drop 0
+MOONPACKET room 1 67 frame 2374 bytes 37484 drop 0
+MOONPACKET room 1 68 frame 2375 bytes 37652 drop 0
+MOONPACKET room 1 69 frame 2376 bytes 37720 drop 0
+MOONPACKET room 1 70 frame 2377 bytes 37652 drop 0
+MOONPACKET room 1 71 frame 2378 bytes 38036 drop 0
+MOONPACKET room 1 72 frame 2379 bytes 37872 drop 0
+MOONPACKET room 1 73 frame 2380 bytes 37828 drop 0
+MOONPACKET room 1 74 frame 2381 bytes 37888 drop 0
+MOONPACKET room 1 75 frame 2382 bytes 37588 drop 0
+MOONPACKET room 1 76 frame 2383 bytes 37720 drop 0
+MOONPACKET room 1 77 frame 2384 bytes 36500 drop 0
+MOONPACKET room 1 78 frame 2385 bytes 36400 drop 0
+MOONPACKET room 1 79 frame 2386 bytes 35816 drop 0
+MOONPACKET room 1 80 frame 2387 bytes 35840 drop 0
+MOONCORRIDOR room-orbit-1-5 frame 2387 root -1150 0 700 yaw 1504 heading 3072 zoom 1 hp 4 walls 6 lands 0 zone 2 overflow 0 polys 388
+MOONPACKET room 1 81 frame 2388 bytes 35568 drop 0
+MOONPACKET room 1 82 frame 2389 bytes 34264 drop 0
+MOONPACKET room 1 83 frame 2390 bytes 33128 drop 0
+MOONPACKET room 1 84 frame 2391 bytes 32956 drop 0
+MOONPACKET room 1 85 frame 2392 bytes 32788 drop 0
+MOONPACKET room 1 86 frame 2393 bytes 32412 drop 0
+MOONPACKET room 1 87 frame 2394 bytes 32380 drop 0
+MOONPACKET room 1 88 frame 2395 bytes 31832 drop 0
+MOONPACKET room 1 89 frame 2396 bytes 31460 drop 0
+MOONPACKET room 1 90 frame 2397 bytes 30784 drop 0
+MOONPACKET room 1 91 frame 2398 bytes 30340 drop 0
+MOONPACKET room 1 92 frame 2399 bytes 30104 drop 0
+MOONPACKET room 1 93 frame 2400 bytes 29720 drop 0
+MOONPACKET room 1 94 frame 2401 bytes 29224 drop 0
+MOONPACKET room 1 95 frame 2402 bytes 28872 drop 0
+MOONPACKET room 1 96 frame 2403 bytes 28384 drop 0
+MOONCORRIDOR room-orbit-1-6 frame 2403 root -1150 0 700 yaw 2016 heading 3072 zoom 1 hp 4 walls 6 lands 0 zone 2 overflow 0 polys 210
+MOONPACKET room 1 97 frame 2404 bytes 28152 drop 0
+MOONPACKET room 1 98 frame 2405 bytes 27912 drop 0
+MOONPACKET room 1 99 frame 2406 bytes 27468 drop 0
+MOONPACKET room 1 100 frame 2407 bytes 27332 drop 0
+MOONPACKET room 1 101 frame 2408 bytes 27472 drop 0
+MOONPACKET room 1 102 frame 2409 bytes 27560 drop 0
+MOONPACKET room 1 103 frame 2410 bytes 28116 drop 0
+MOONPACKET room 1 104 frame 2411 bytes 28464 drop 0
+MOONPACKET room 1 105 frame 2412 bytes 28700 drop 0
+MOONPACKET room 1 106 frame 2413 bytes 29200 drop 0
+MOONPACKET room 1 107 frame 2414 bytes 29084 drop 0
+MOONPACKET room 1 108 frame 2415 bytes 29312 drop 0
+MOONPACKET room 1 109 frame 2416 bytes 29568 drop 0
+MOONPACKET room 1 110 frame 2417 bytes 29476 drop 0
+MOONPACKET room 1 111 frame 2418 bytes 29736 drop 0
+MOONPACKET room 1 112 frame 2419 bytes 29336 drop 0
+MOONCORRIDOR room-orbit-1-7 frame 2419 root -1150 0 700 yaw 2528 heading 3072 zoom 1 hp 4 walls 6 lands 0 zone 2 overflow 0 polys 250
+MOONPACKET room 1 113 frame 2420 bytes 29368 drop 0
+MOONPACKET room 1 114 frame 2421 bytes 29560 drop 0
+MOONPACKET room 1 115 frame 2422 bytes 29368 drop 0
+MOONPACKET room 1 116 frame 2423 bytes 29416 drop 0
+MOONPACKET room 1 117 frame 2424 bytes 29460 drop 0
+MOONPACKET room 1 118 frame 2425 bytes 29412 drop 0
+MOONPACKET room 1 119 frame 2426 bytes 29304 drop 0
+MOONPACKET room 1 120 frame 2427 bytes 29308 drop 0
+MOONPACKET room 1 121 frame 2428 bytes 29308 drop 0
+MOONPACKET room 1 122 frame 2429 bytes 29344 drop 0
+MOONPACKET room 1 123 frame 2430 bytes 29504 drop 0
+MOONPACKET room 1 124 frame 2431 bytes 29412 drop 0
+MOONPACKET room 1 125 frame 2432 bytes 29632 drop 0
+MOONPACKET room 1 126 frame 2433 bytes 29728 drop 0
+MOONPACKET room 1 127 frame 2434 bytes 30064 drop 0
+MOONPACKET room 1 128 frame 2435 bytes 29912 drop 0
+MOONCORRIDOR room-orbit-1-8 frame 2435 root -1150 0 700 yaw 3040 heading 3072 zoom 1 hp 4 walls 6 lands 0 zone 2 overflow 0 polys 240
+MOONPACKETSUMMARY room 1 peak 38072 overflow 0
+MOONBENCH room 600 VBlanks updates 150 max polygons 1132 overflow 0
+MOONCORRIDOR side frame 2703 root -1280 0 1090 yaw 0 heading 0 zoom 0 hp 4 walls 29 lands 0 zone 3 overflow 0 polys 345
+MOONPACKET side 0 1 frame 2704 bytes 33924 drop 0
+MOONPACKET side 0 2 frame 2705 bytes 34376 drop 0
+MOONPACKET side 0 3 frame 2706 bytes 34416 drop 0
+MOONPACKET side 0 4 frame 2707 bytes 34192 drop 0
+MOONPACKET side 0 5 frame 2708 bytes 34420 drop 0
+MOONPACKET side 0 6 frame 2709 bytes 34696 drop 0
+MOONPACKET side 0 7 frame 2710 bytes 34432 drop 0
+MOONPACKET side 0 8 frame 2711 bytes 34488 drop 0
+MOONPACKET side 0 9 frame 2712 bytes 34548 drop 0
+MOONPACKET side 0 10 frame 2713 bytes 34412 drop 0
+MOONPACKET side 0 11 frame 2714 bytes 34448 drop 0
+MOONPACKET side 0 12 frame 2715 bytes 34392 drop 0
+MOONPACKET side 0 13 frame 2716 bytes 34564 drop 0
+MOONPACKET side 0 14 frame 2717 bytes 34712 drop 0
+MOONPACKET side 0 15 frame 2718 bytes 34612 drop 0
+MOONPACKET side 0 16 frame 2719 bytes 33912 drop 0
+MOONCORRIDOR side-orbit-0-1 frame 2719 root -1280 0 1090 yaw 480 heading 0 zoom 0 hp 4 walls 29 lands 0 zone 3 overflow 0 polys 291
+MOONPACKET side 0 17 frame 2720 bytes 33136 drop 0
+MOONPACKET side 0 18 frame 2721 bytes 32532 drop 0
+MOONPACKET side 0 19 frame 2722 bytes 32704 drop 0
+MOONPACKET side 0 20 frame 2723 bytes 32068 drop 0
+MOONPACKET side 0 21 frame 2724 bytes 32412 drop 0
+MOONPACKET side 0 22 frame 2725 bytes 32424 drop 0
+MOONPACKET side 0 23 frame 2726 bytes 32744 drop 0
+MOONPACKET side 0 24 frame 2727 bytes 34280 drop 0
+MOONPACKET side 0 25 frame 2728 bytes 35468 drop 0
+MOONPACKET side 0 26 frame 2729 bytes 35296 drop 0
+MOONPACKET side 0 27 frame 2730 bytes 35160 drop 0
+MOONPACKET side 0 28 frame 2731 bytes 35968 drop 0
+MOONPACKET side 0 29 frame 2732 bytes 36428 drop 0
+MOONPACKET side 0 30 frame 2733 bytes 37328 drop 0
+MOONPACKET side 0 31 frame 2734 bytes 37616 drop 0
+MOONPACKET side 0 32 frame 2735 bytes 37796 drop 0
+MOONCORRIDOR side-orbit-0-2 frame 2735 root -1280 0 1090 yaw 992 heading 0 zoom 0 hp 4 walls 29 lands 0 zone 3 overflow 0 polys 432
+MOONPACKET side 0 33 frame 2736 bytes 38068 drop 0
+MOONPACKET side 0 34 frame 2737 bytes 38484 drop 0
+MOONPACKET side 0 35 frame 2738 bytes 39048 drop 0
+MOONPACKET side 0 36 frame 2739 bytes 39656 drop 0
+MOONPACKET side 0 37 frame 2740 bytes 40060 drop 0
+MOONPACKET side 0 38 frame 2741 bytes 40380 drop 0
+MOONPACKET side 0 39 frame 2742 bytes 40736 drop 0
+MOONPACKET side 0 40 frame 2743 bytes 40972 drop 0
+MOONPACKET side 0 41 frame 2744 bytes 40628 drop 0
+MOONPACKET side 0 42 frame 2745 bytes 40880 drop 0
+MOONPACKET side 0 43 frame 2746 bytes 41260 drop 0
+MOONPACKET side 0 44 frame 2747 bytes 41412 drop 0
+MOONPACKET side 0 45 frame 2748 bytes 41584 drop 0
+MOONPACKET side 0 46 frame 2749 bytes 41984 drop 0
+MOONPACKET side 0 47 frame 2750 bytes 42468 drop 0
+MOONPACKET side 0 48 frame 2751 bytes 42628 drop 0
+MOONCORRIDOR side-orbit-0-3 frame 2751 root -1280 0 1090 yaw 1504 heading 0 zoom 0 hp 4 walls 29 lands 0 zone 3 overflow 0 polys 552
+MOONPACKET side 0 49 frame 2752 bytes 42944 drop 0
+MOONPACKET side 0 50 frame 2753 bytes 43396 drop 0
+MOONPACKET side 0 51 frame 2754 bytes 45080 drop 0
+MOONPACKET side 0 52 frame 2755 bytes 45368 drop 0
+MOONPACKET side 0 53 frame 2756 bytes 45204 drop 0
+MOONPACKET side 0 54 frame 2757 bytes 44600 drop 0
+MOONPACKET side 0 55 frame 2758 bytes 44064 drop 0
+MOONPACKET side 0 56 frame 2759 bytes 43684 drop 0
+MOONPACKET side 0 57 frame 2760 bytes 42728 drop 0
+MOONPACKET side 0 58 frame 2761 bytes 40592 drop 0
+MOONPACKET side 0 59 frame 2762 bytes 40124 drop 0
+MOONPACKET side 0 60 frame 2763 bytes 39496 drop 0
+MOONPACKET side 0 61 frame 2764 bytes 38880 drop 0
+MOONPACKET side 0 62 frame 2765 bytes 38324 drop 0
+MOONPACKET side 0 63 frame 2766 bytes 37644 drop 0
+MOONPACKET side 0 64 frame 2767 bytes 37384 drop 0
+MOONCORRIDOR side-orbit-0-4 frame 2767 root -1280 0 1090 yaw 2016 heading 0 zoom 0 hp 4 walls 29 lands 0 zone 3 overflow 0 polys 409
+MOONPACKET side 0 65 frame 2768 bytes 36288 drop 0
+MOONPACKET side 0 66 frame 2769 bytes 35800 drop 0
+MOONPACKET side 0 67 frame 2770 bytes 34792 drop 0
+MOONPACKET side 0 68 frame 2771 bytes 34212 drop 0
+MOONPACKET side 0 69 frame 2772 bytes 33908 drop 0
+MOONPACKET side 0 70 frame 2773 bytes 33144 drop 0
+MOONPACKET side 0 71 frame 2774 bytes 32912 drop 0
+MOONPACKET side 0 72 frame 2775 bytes 32592 drop 0
+MOONPACKET side 0 73 frame 2776 bytes 32704 drop 0
+MOONPACKET side 0 74 frame 2777 bytes 32704 drop 0
+MOONPACKET side 0 75 frame 2778 bytes 32752 drop 0
+MOONPACKET side 0 76 frame 2779 bytes 32636 drop 0
+MOONPACKET side 0 77 frame 2780 bytes 32368 drop 0
+MOONPACKET side 0 78 frame 2781 bytes 32368 drop 0
+MOONPACKET side 0 79 frame 2782 bytes 32472 drop 0
+MOONPACKET side 0 80 frame 2783 bytes 32284 drop 0
+MOONCORRIDOR side-orbit-0-5 frame 2783 root -1280 0 1090 yaw 2528 heading 0 zoom 0 hp 4 walls 29 lands 0 zone 3 overflow 0 polys 364
+MOONPACKET side 0 81 frame 2784 bytes 32048 drop 0
+MOONPACKET side 0 82 frame 2785 bytes 31688 drop 0
+MOONPACKET side 0 83 frame 2786 bytes 31900 drop 0
+MOONPACKET side 0 84 frame 2787 bytes 31536 drop 0
+MOONPACKET side 0 85 frame 2788 bytes 31548 drop 0
+MOONPACKET side 0 86 frame 2789 bytes 31312 drop 0
+MOONPACKET side 0 87 frame 2790 bytes 31160 drop 0
+MOONPACKET side 0 88 frame 2791 bytes 31124 drop 0
+MOONPACKET side 0 89 frame 2792 bytes 30764 drop 0
+MOONPACKET side 0 90 frame 2793 bytes 30652 drop 0
+MOONPACKET side 0 91 frame 2794 bytes 30432 drop 0
+MOONPACKET side 0 92 frame 2795 bytes 30376 drop 0
+MOONPACKET side 0 93 frame 2796 bytes 30140 drop 0
+MOONPACKET side 0 94 frame 2797 bytes 30012 drop 0
+MOONPACKET side 0 95 frame 2798 bytes 29980 drop 0
+MOONPACKET side 0 96 frame 2799 bytes 29764 drop 0
+MOONCORRIDOR side-orbit-0-6 frame 2799 root -1280 0 1090 yaw 3040 heading 0 zoom 0 hp 4 walls 29 lands 0 zone 3 overflow 0 polys 258
+MOONPACKET side 0 97 frame 2800 bytes 29148 drop 0
+MOONPACKET side 0 98 frame 2801 bytes 28968 drop 0
+MOONPACKET side 0 99 frame 2802 bytes 28884 drop 0
+MOONPACKET side 0 100 frame 2803 bytes 28784 drop 0
+MOONPACKET side 0 101 frame 2804 bytes 28616 drop 0
+MOONPACKET side 0 102 frame 2805 bytes 28520 drop 0
+MOONPACKET side 0 103 frame 2806 bytes 28544 drop 0
+MOONPACKET side 0 104 frame 2807 bytes 28108 drop 0
+MOONPACKET side 0 105 frame 2808 bytes 28376 drop 0
+MOONPACKET side 0 106 frame 2809 bytes 28644 drop 0
+MOONPACKET side 0 107 frame 2810 bytes 28724 drop 0
+MOONPACKET side 0 108 frame 2811 bytes 29240 drop 0
+MOONPACKET side 0 109 frame 2812 bytes 29660 drop 0
+MOONPACKET side 0 110 frame 2813 bytes 30112 drop 0
+MOONPACKET side 0 111 frame 2814 bytes 30056 drop 0
+MOONPACKET side 0 112 frame 2815 bytes 31132 drop 0
+MOONCORRIDOR side-orbit-0-7 frame 2815 root -1280 0 1090 yaw 3552 heading 0 zoom 0 hp 4 walls 29 lands 0 zone 3 overflow 0 polys 290
+MOONPACKET side 0 113 frame 2816 bytes 32256 drop 0
+MOONPACKET side 0 114 frame 2817 bytes 33544 drop 0
+MOONPACKET side 0 115 frame 2818 bytes 34152 drop 0
+MOONPACKET side 0 116 frame 2819 bytes 33932 drop 0
+MOONPACKET side 0 117 frame 2820 bytes 33760 drop 0
+MOONPACKET side 0 118 frame 2821 bytes 34376 drop 0
+MOONPACKET side 0 119 frame 2822 bytes 34268 drop 0
+MOONPACKET side 0 120 frame 2823 bytes 34204 drop 0
+MOONPACKET side 0 121 frame 2824 bytes 34024 drop 0
+MOONPACKET side 0 122 frame 2825 bytes 33852 drop 0
+MOONPACKET side 0 123 frame 2826 bytes 34176 drop 0
+MOONPACKET side 0 124 frame 2827 bytes 34096 drop 0
+MOONPACKET side 0 125 frame 2828 bytes 34148 drop 0
+MOONPACKET side 0 126 frame 2829 bytes 33960 drop 0
+MOONPACKET side 0 127 frame 2830 bytes 34040 drop 0
+MOONPACKET side 0 128 frame 2831 bytes 34036 drop 0
+MOONCORRIDOR side-orbit-0-8 frame 2831 root -1280 0 1090 yaw 4064 heading 0 zoom 0 hp 4 walls 29 lands 0 zone 3 overflow 0 polys 345
+MOONPACKETSUMMARY side 0 peak 45368 overflow 0
+MOONPACKET side 1 1 frame 2838 bytes 33620 drop 0
+MOONPACKET side 1 2 frame 2839 bytes 33504 drop 0
+MOONPACKET side 1 3 frame 2840 bytes 33620 drop 0
+MOONPACKET side 1 4 frame 2841 bytes 33600 drop 0
+MOONPACKET side 1 5 frame 2842 bytes 33712 drop 0
+MOONPACKET side 1 6 frame 2843 bytes 33356 drop 0
+MOONPACKET side 1 7 frame 2844 bytes 33484 drop 0
+MOONPACKET side 1 8 frame 2845 bytes 33692 drop 0
+MOONPACKET side 1 9 frame 2846 bytes 33772 drop 0
+MOONPACKET side 1 10 frame 2847 bytes 33744 drop 0
+MOONPACKET side 1 11 frame 2848 bytes 33568 drop 0
+MOONPACKET side 1 12 frame 2849 bytes 33760 drop 0
+MOONPACKET side 1 13 frame 2850 bytes 33728 drop 0
+MOONPACKET side 1 14 frame 2851 bytes 33648 drop 0
+MOONPACKET side 1 15 frame 2852 bytes 32508 drop 0
+MOONPACKET side 1 16 frame 2853 bytes 31684 drop 0
+MOONCORRIDOR side-orbit-1-1 frame 2853 root -1280 0 1090 yaw 480 heading 0 zoom 1 hp 4 walls 29 lands 0 zone 3 overflow 0 polys 226
+MOONPACKET side 1 17 frame 2854 bytes 30836 drop 0
+MOONPACKET side 1 18 frame 2855 bytes 29980 drop 0
+MOONPACKET side 1 19 frame 2856 bytes 30424 drop 0
+MOONPACKET side 1 20 frame 2857 bytes 31256 drop 0
+MOONPACKET side 1 21 frame 2858 bytes 31048 drop 0
+MOONPACKET side 1 22 frame 2859 bytes 31024 drop 0
+MOONPACKET side 1 23 frame 2860 bytes 31104 drop 0
+MOONPACKET side 1 24 frame 2861 bytes 31116 drop 0
+MOONPACKET side 1 25 frame 2862 bytes 32496 drop 0
+MOONPACKET side 1 26 frame 2863 bytes 33876 drop 0
+MOONPACKET side 1 27 frame 2864 bytes 33764 drop 0
+MOONPACKET side 1 28 frame 2865 bytes 34636 drop 0
+MOONPACKET side 1 29 frame 2866 bytes 34876 drop 0
+MOONPACKET side 1 30 frame 2867 bytes 35340 drop 0
+MOONPACKET side 1 31 frame 2868 bytes 35876 drop 0
+MOONPACKET side 1 32 frame 2869 bytes 36504 drop 0
+MOONCORRIDOR side-orbit-1-2 frame 2869 root -1280 0 1090 yaw 992 heading 0 zoom 1 hp 4 walls 29 lands 0 zone 3 overflow 0 polys 401
+MOONPACKET side 1 33 frame 2870 bytes 36692 drop 0
+MOONPACKET side 1 34 frame 2871 bytes 37436 drop 0
+MOONPACKET side 1 35 frame 2872 bytes 37808 drop 0
+MOONPACKET side 1 36 frame 2873 bytes 38372 drop 0
+MOONPACKET side 1 37 frame 2874 bytes 38712 drop 0
+MOONPACKET side 1 38 frame 2875 bytes 38804 drop 0
+MOONPACKET side 1 39 frame 2876 bytes 39004 drop 0
+MOONPACKET side 1 40 frame 2877 bytes 39092 drop 0
+MOONPACKET side 1 41 frame 2878 bytes 39472 drop 0
+MOONPACKET side 1 42 frame 2879 bytes 39468 drop 0
+MOONPACKET side 1 43 frame 2880 bytes 39788 drop 0
+MOONPACKET side 1 44 frame 2881 bytes 40092 drop 0
+MOONPACKET side 1 45 frame 2882 bytes 40092 drop 0
+MOONPACKET side 1 46 frame 2883 bytes 40468 drop 0
+MOONPACKET side 1 47 frame 2884 bytes 40644 drop 0
+MOONPACKET side 1 48 frame 2885 bytes 40924 drop 0
+MOONCORRIDOR side-orbit-1-3 frame 2885 root -1280 0 1090 yaw 1504 heading 0 zoom 1 hp 4 walls 29 lands 0 zone 3 overflow 0 polys 524
+MOONPACKET side 1 49 frame 2886 bytes 41420 drop 0
+MOONPACKET side 1 50 frame 2887 bytes 41656 drop 0
+MOONPACKET side 1 51 frame 2888 bytes 41324 drop 0
+MOONPACKET side 1 52 frame 2889 bytes 41104 drop 0
+MOONPACKET side 1 53 frame 2890 bytes 42084 drop 0
+MOONPACKET side 1 54 frame 2891 bytes 43052 drop 0
+MOONPACKET side 1 55 frame 2892 bytes 43048 drop 0
+MOONPACKET side 1 56 frame 2893 bytes 41840 drop 0
+MOONPACKET side 1 57 frame 2894 bytes 39984 drop 0
+MOONPACKET side 1 58 frame 2895 bytes 39540 drop 0
+MOONPACKET side 1 59 frame 2896 bytes 38784 drop 0
+MOONPACKET side 1 60 frame 2897 bytes 38616 drop 0
+MOONPACKET side 1 61 frame 2898 bytes 37540 drop 0
+MOONPACKET side 1 62 frame 2899 bytes 37116 drop 0
+MOONPACKET side 1 63 frame 2900 bytes 36340 drop 0
+MOONPACKET side 1 64 frame 2901 bytes 35608 drop 0
+MOONCORRIDOR side-orbit-1-4 frame 2901 root -1280 0 1090 yaw 2016 heading 0 zoom 1 hp 4 walls 29 lands 0 zone 3 overflow 0 polys 391
+MOONPACKET side 1 65 frame 2902 bytes 34928 drop 0
+MOONPACKET side 1 66 frame 2903 bytes 34028 drop 0
+MOONPACKET side 1 67 frame 2904 bytes 33064 drop 0
+MOONPACKET side 1 68 frame 2905 bytes 32568 drop 0
+MOONPACKET side 1 69 frame 2906 bytes 32296 drop 0
+MOONPACKET side 1 70 frame 2907 bytes 31780 drop 0
+MOONPACKET side 1 71 frame 2908 bytes 31832 drop 0
+MOONPACKET side 1 72 frame 2909 bytes 32032 drop 0
+MOONPACKET side 1 73 frame 2910 bytes 31684 drop 0
+MOONPACKET side 1 74 frame 2911 bytes 31672 drop 0
+MOONPACKET side 1 75 frame 2912 bytes 31584 drop 0
+MOONPACKET side 1 76 frame 2913 bytes 31828 drop 0
+MOONPACKET side 1 77 frame 2914 bytes 31756 drop 0
+MOONPACKET side 1 78 frame 2915 bytes 32000 drop 0
+MOONPACKET side 1 79 frame 2916 bytes 31396 drop 0
+MOONPACKET side 1 80 frame 2917 bytes 31156 drop 0
+MOONCORRIDOR side-orbit-1-5 frame 2917 root -1280 0 1090 yaw 2528 heading 0 zoom 1 hp 4 walls 29 lands 0 zone 3 overflow 0 polys 356
+MOONPACKET side 1 81 frame 2918 bytes 31076 drop 0
+MOONPACKET side 1 82 frame 2919 bytes 30800 drop 0
+MOONPACKET side 1 83 frame 2920 bytes 30812 drop 0
+MOONPACKET side 1 84 frame 2921 bytes 30428 drop 0
+MOONPACKET side 1 85 frame 2922 bytes 30128 drop 0
+MOONPACKET side 1 86 frame 2923 bytes 30252 drop 0
+MOONPACKET side 1 87 frame 2924 bytes 29932 drop 0
+MOONPACKET side 1 88 frame 2925 bytes 29736 drop 0
+MOONPACKET side 1 89 frame 2926 bytes 29184 drop 0
+MOONPACKET side 1 90 frame 2927 bytes 29144 drop 0
+MOONPACKET side 1 91 frame 2928 bytes 28952 drop 0
+MOONPACKET side 1 92 frame 2929 bytes 28788 drop 0
+MOONPACKET side 1 93 frame 2930 bytes 28816 drop 0
+MOONPACKET side 1 94 frame 2931 bytes 28360 drop 0
+MOONPACKET side 1 95 frame 2932 bytes 28052 drop 0
+MOONPACKET side 1 96 frame 2933 bytes 27444 drop 0
+MOONCORRIDOR side-orbit-1-6 frame 2933 root -1280 0 1090 yaw 3040 heading 0 zoom 1 hp 4 walls 29 lands 0 zone 3 overflow 0 polys 191
+MOONPACKET side 1 97 frame 2934 bytes 27196 drop 0
+MOONPACKET side 1 98 frame 2935 bytes 26760 drop 0
+MOONPACKET side 1 99 frame 2936 bytes 26852 drop 0
+MOONPACKET side 1 100 frame 2937 bytes 26268 drop 0
+MOONPACKET side 1 101 frame 2938 bytes 26808 drop 0
+MOONPACKET side 1 102 frame 2939 bytes 27168 drop 0
+MOONPACKET side 1 103 frame 2940 bytes 26884 drop 0
+MOONPACKET side 1 104 frame 2941 bytes 26740 drop 0
+MOONPACKET side 1 105 frame 2942 bytes 27196 drop 0
+MOONPACKET side 1 106 frame 2943 bytes 27084 drop 0
+MOONPACKET side 1 107 frame 2944 bytes 27300 drop 0
+MOONPACKET side 1 108 frame 2945 bytes 27496 drop 0
+MOONPACKET side 1 109 frame 2946 bytes 28412 drop 0
+MOONPACKET side 1 110 frame 2947 bytes 28668 drop 0
+MOONPACKET side 1 111 frame 2948 bytes 29352 drop 0
+MOONPACKET side 1 112 frame 2949 bytes 29456 drop 0
+MOONCORRIDOR side-orbit-1-7 frame 2949 root -1280 0 1090 yaw 3552 heading 0 zoom 1 hp 4 walls 29 lands 0 zone 3 overflow 0 polys 243
+MOONPACKET side 1 113 frame 2950 bytes 30340 drop 0
+MOONPACKET side 1 114 frame 2951 bytes 31768 drop 0
+MOONPACKET side 1 115 frame 2952 bytes 32496 drop 0
+MOONPACKET side 1 116 frame 2953 bytes 33684 drop 0
+MOONPACKET side 1 117 frame 2954 bytes 33684 drop 0
+MOONPACKET side 1 118 frame 2955 bytes 33684 drop 0
+MOONPACKET side 1 119 frame 2956 bytes 33628 drop 0
+MOONPACKET side 1 120 frame 2957 bytes 33388 drop 0
+MOONPACKET side 1 121 frame 2958 bytes 33624 drop 0
+MOONPACKET side 1 122 frame 2959 bytes 33220 drop 0
+MOONPACKET side 1 123 frame 2960 bytes 33400 drop 0
+MOONPACKET side 1 124 frame 2961 bytes 33396 drop 0
+MOONPACKET side 1 125 frame 2962 bytes 33288 drop 0
+MOONPACKET side 1 126 frame 2963 bytes 33296 drop 0
+MOONPACKET side 1 127 frame 2964 bytes 33328 drop 0
+MOONPACKET side 1 128 frame 2965 bytes 33476 drop 0
+MOONCORRIDOR side-orbit-1-8 frame 2965 root -1280 0 1090 yaw 4064 heading 0 zoom 1 hp 4 walls 29 lands 0 zone 3 overflow 0 polys 334
+MOONPACKETSUMMARY side 1 peak 43052 overflow 0
+MOONBENCH side 600 VBlanks updates 150 max polygons 1151 overflow 0
+MOONCORRIDOR gold frame 3167 root -1280 0 1530 yaw 0 heading 0 zoom 0 hp 4 walls 29 lands 0 zone 3 overflow 0 polys 385
+MOONCORRIDOR relief frame 3270 root -1280 0 2370 yaw 0 heading 0 zoom 0 hp 4 walls 45 lands 0 zone 3 overflow 0 polys 190
+MOONCORRIDOR third-relief frame 3543 root 920 -55 2370 yaw 1024 heading 1024 zoom 0 hp 4 walls 80 lands 2 zone 4 overflow 0 polys 216
+MOONPACKET third-relief 0 1 frame 3544 bytes 44996 drop 0
+MOONPACKET third-relief 0 2 frame 3545 bytes 45052 drop 0
+MOONPACKET third-relief 0 3 frame 3546 bytes 45424 drop 0
+MOONPACKET third-relief 0 4 frame 3547 bytes 45076 drop 0
+MOONPACKET third-relief 0 5 frame 3548 bytes 45060 drop 0
+MOONPACKET third-relief 0 6 frame 3549 bytes 45308 drop 0
+MOONPACKET third-relief 0 7 frame 3550 bytes 45640 drop 0
+MOONPACKET third-relief 0 8 frame 3551 bytes 45324 drop 0
+MOONPACKET third-relief 0 9 frame 3552 bytes 45660 drop 0
+MOONPACKET third-relief 0 10 frame 3553 bytes 45200 drop 0
+MOONPACKET third-relief 0 11 frame 3554 bytes 45428 drop 0
+MOONPACKET third-relief 0 12 frame 3555 bytes 45244 drop 0
+MOONPACKET third-relief 0 13 frame 3556 bytes 45376 drop 0
+MOONPACKET third-relief 0 14 frame 3557 bytes 45252 drop 0
+MOONPACKET third-relief 0 15 frame 3558 bytes 45604 drop 0
+MOONPACKET third-relief 0 16 frame 3559 bytes 45256 drop 0
+MOONCORRIDOR third-relief-orbit-0-1 frame 3559 root 920 -55 2370 yaw 1504 heading 1024 zoom 0 hp 4 walls 80 lands 2 zone 4 overflow 0 polys 254
+MOONPACKET third-relief 0 17 frame 3560 bytes 45152 drop 0
+MOONPACKET third-relief 0 18 frame 3561 bytes 44920 drop 0
+MOONPACKET third-relief 0 19 frame 3562 bytes 44456 drop 0
+MOONPACKET third-relief 0 20 frame 3563 bytes 43808 drop 0
+MOONPACKET third-relief 0 21 frame 3564 bytes 43256 drop 0
+MOONPACKET third-relief 0 22 frame 3565 bytes 42752 drop 0
+MOONPACKET third-relief 0 23 frame 3566 bytes 43316 drop 0
+MOONPACKET third-relief 0 24 frame 3567 bytes 44592 drop 0
+MOONPACKET third-relief 0 25 frame 3568 bytes 45664 drop 0
+MOONPACKET third-relief 0 26 frame 3569 bytes 46100 drop 0
+MOONPACKET third-relief 0 27 frame 3570 bytes 46892 drop 0
+MOONPACKET third-relief 0 28 frame 3571 bytes 47772 drop 0
+MOONPACKET third-relief 0 29 frame 3572 bytes 47748 drop 0
+MOONPACKET third-relief 0 30 frame 3573 bytes 50872 drop 0
+MOONPACKET third-relief 0 31 frame 3574 bytes 51220 drop 0
+MOONPACKET third-relief 0 32 frame 3575 bytes 51316 drop 0
+MOONCORRIDOR third-relief-orbit-0-2 frame 3575 root 920 -55 2370 yaw 2016 heading 1024 zoom 0 hp 4 walls 80 lands 2 zone 4 overflow 0 polys 457
+MOONPACKET third-relief 0 33 frame 3576 bytes 51684 drop 0
+MOONPACKET third-relief 0 34 frame 3577 bytes 51748 drop 0
+MOONPACKET third-relief 0 35 frame 3578 bytes 52848 drop 0
+MOONPACKET third-relief 0 36 frame 3579 bytes 54124 drop 0
+MOONPACKET third-relief 0 37 frame 3580 bytes 54916 drop 0
+MOONPACKET third-relief 0 38 frame 3581 bytes 57632 drop 0
+MOONPACKET third-relief 0 39 frame 3582 bytes 58988 drop 0
+MOONPACKET third-relief 0 40 frame 3583 bytes 60456 drop 0
+MOONPACKET third-relief 0 41 frame 3584 bytes 61516 drop 0
+MOONPACKET third-relief 0 42 frame 3585 bytes 61892 drop 0
+MOONPACKET third-relief 0 43 frame 3586 bytes 62732 drop 0
+MOONPACKET third-relief 0 44 frame 3587 bytes 63428 drop 0
+MOONPACKET third-relief 0 45 frame 3588 bytes 64632 drop 0
+MOONPACKET third-relief 0 46 frame 3589 bytes 65540 drop 0
+MOONPACKET third-relief 0 47 frame 3590 bytes 66640 drop 0
+MOONPACKET third-relief 0 48 frame 3591 bytes 68520 drop 0
+MOONCORRIDOR third-relief-orbit-0-3 frame 3591 root 920 -55 2370 yaw 2528 heading 1024 zoom 0 hp 4 walls 80 lands 2 zone 4 overflow 0 polys 612
+MOONPACKET third-relief 0 49 frame 3592 bytes 69292 drop 0
+MOONPACKET third-relief 0 50 frame 3593 bytes 69308 drop 0
+MOONPACKET third-relief 0 51 frame 3594 bytes 69204 drop 0
+MOONPACKET third-relief 0 52 frame 3595 bytes 69636 drop 0
+MOONPACKET third-relief 0 53 frame 3596 bytes 69384 drop 0
+MOONPACKET third-relief 0 54 frame 3597 bytes 68432 drop 0
+MOONPACKET third-relief 0 55 frame 3598 bytes 67244 drop 0
+MOONPACKET third-relief 0 56 frame 3599 bytes 66456 drop 0
+MOONPACKET third-relief 0 57 frame 3600 bytes 65412 drop 0
+MOONPACKET third-relief 0 58 frame 3601 bytes 63728 drop 0
+MOONPACKET third-relief 0 59 frame 3602 bytes 63192 drop 0
+MOONPACKET third-relief 0 60 frame 3603 bytes 62460 drop 0
+MOONPACKET third-relief 0 61 frame 3604 bytes 59968 drop 0
+MOONPACKET third-relief 0 62 frame 3605 bytes 58820 drop 0
+MOONPACKET third-relief 0 63 frame 3606 bytes 58572 drop 0
+MOONPACKET third-relief 0 64 frame 3607 bytes 57612 drop 0
+MOONCORRIDOR third-relief-orbit-0-4 frame 3607 root 920 -55 2370 yaw 3040 heading 1024 zoom 0 hp 4 walls 80 lands 2 zone 4 overflow 0 polys 546
+MOONPACKET third-relief 0 65 frame 3608 bytes 56360 drop 0
+MOONPACKET third-relief 0 66 frame 3609 bytes 55192 drop 0
+MOONPACKET third-relief 0 67 frame 3610 bytes 53548 drop 0
+MOONPACKET third-relief 0 68 frame 3611 bytes 50168 drop 0
+MOONPACKET third-relief 0 69 frame 3612 bytes 49004 drop 0
+MOONPACKET third-relief 0 70 frame 3613 bytes 47892 drop 0
+MOONPACKET third-relief 0 71 frame 3614 bytes 47440 drop 0
+MOONPACKET third-relief 0 72 frame 3615 bytes 46708 drop 0
+MOONPACKET third-relief 0 73 frame 3616 bytes 46552 drop 0
+MOONPACKET third-relief 0 74 frame 3617 bytes 46032 drop 0
+MOONPACKET third-relief 0 75 frame 3618 bytes 45700 drop 0
+MOONPACKET third-relief 0 76 frame 3619 bytes 45712 drop 0
+MOONPACKET third-relief 0 77 frame 3620 bytes 44904 drop 0
+MOONPACKET third-relief 0 78 frame 3621 bytes 43676 drop 0
+MOONPACKET third-relief 0 79 frame 3622 bytes 42000 drop 0
+MOONPACKET third-relief 0 80 frame 3623 bytes 40492 drop 0
+MOONCORRIDOR third-relief-orbit-0-5 frame 3623 root 920 -55 2370 yaw 3552 heading 1024 zoom 0 hp 4 walls 80 lands 2 zone 4 overflow 0 polys 455
+MOONPACKET third-relief 0 81 frame 3624 bytes 39784 drop 0
+MOONPACKET third-relief 0 82 frame 3625 bytes 38408 drop 0
+MOONPACKET third-relief 0 83 frame 3626 bytes 37092 drop 0
+MOONPACKET third-relief 0 84 frame 3627 bytes 35748 drop 0
+MOONPACKET third-relief 0 85 frame 3628 bytes 35044 drop 0
+MOONPACKET third-relief 0 86 frame 3629 bytes 34328 drop 0
+MOONPACKET third-relief 0 87 frame 3630 bytes 33864 drop 0
+MOONPACKET third-relief 0 88 frame 3631 bytes 34216 drop 0
+MOONPACKET third-relief 0 89 frame 3632 bytes 33736 drop 0
+MOONPACKET third-relief 0 90 frame 3633 bytes 33680 drop 0
+MOONPACKET third-relief 0 91 frame 3634 bytes 33632 drop 0
+MOONPACKET third-relief 0 92 frame 3635 bytes 32984 drop 0
+MOONPACKET third-relief 0 93 frame 3636 bytes 32936 drop 0
+MOONPACKET third-relief 0 94 frame 3637 bytes 32872 drop 0
+MOONPACKET third-relief 0 95 frame 3638 bytes 33348 drop 0
+MOONPACKET third-relief 0 96 frame 3639 bytes 33236 drop 0
+MOONCORRIDOR third-relief-orbit-0-6 frame 3639 root 920 -55 2370 yaw 4064 heading 1024 zoom 0 hp 4 walls 80 lands 2 zone 4 overflow 0 polys 283
+MOONPACKET third-relief 0 97 frame 3640 bytes 33204 drop 0
+MOONPACKET third-relief 0 98 frame 3641 bytes 33460 drop 0
+MOONPACKET third-relief 0 99 frame 3642 bytes 33676 drop 0
+MOONPACKET third-relief 0 100 frame 3643 bytes 34604 drop 0
+MOONPACKET third-relief 0 101 frame 3644 bytes 35108 drop 0
+MOONPACKET third-relief 0 102 frame 3645 bytes 35432 drop 0
+MOONPACKET third-relief 0 103 frame 3646 bytes 36352 drop 0
+MOONPACKET third-relief 0 104 frame 3647 bytes 37096 drop 0
+MOONPACKET third-relief 0 105 frame 3648 bytes 38176 drop 0
+MOONPACKET third-relief 0 106 frame 3649 bytes 38680 drop 0
+MOONPACKET third-relief 0 107 frame 3650 bytes 38844 drop 0
+MOONPACKET third-relief 0 108 frame 3651 bytes 39360 drop 0
+MOONPACKET third-relief 0 109 frame 3652 bytes 39572 drop 0
+MOONPACKET third-relief 0 110 frame 3653 bytes 40424 drop 0
+MOONPACKET third-relief 0 111 frame 3654 bytes 41080 drop 0
+MOONPACKET third-relief 0 112 frame 3655 bytes 41500 drop 0
+MOONCORRIDOR third-relief-orbit-0-7 frame 3655 root 920 -55 2370 yaw 480 heading 1024 zoom 0 hp 4 walls 80 lands 2 zone 4 overflow 0 polys 233
+MOONPACKET third-relief 0 113 frame 3656 bytes 41412 drop 0
+MOONPACKET third-relief 0 114 frame 3657 bytes 41680 drop 0
+MOONPACKET third-relief 0 115 frame 3658 bytes 42028 drop 0
+MOONPACKET third-relief 0 116 frame 3659 bytes 42724 drop 0
+MOONPACKET third-relief 0 117 frame 3660 bytes 42916 drop 0
+MOONPACKET third-relief 0 118 frame 3661 bytes 43400 drop 0
+MOONPACKET third-relief 0 119 frame 3662 bytes 43640 drop 0
+MOONPACKET third-relief 0 120 frame 3663 bytes 44440 drop 0
+MOONPACKET third-relief 0 121 frame 3664 bytes 44548 drop 0
+MOONPACKET third-relief 0 122 frame 3665 bytes 44676 drop 0
+MOONPACKET third-relief 0 123 frame 3666 bytes 44892 drop 0
+MOONPACKET third-relief 0 124 frame 3667 bytes 44836 drop 0
+MOONPACKET third-relief 0 125 frame 3668 bytes 44880 drop 0
+MOONPACKET third-relief 0 126 frame 3669 bytes 44908 drop 0
+MOONPACKET third-relief 0 127 frame 3670 bytes 45184 drop 0
+MOONPACKET third-relief 0 128 frame 3671 bytes 45332 drop 0
+MOONCORRIDOR third-relief-orbit-0-8 frame 3671 root 920 -55 2370 yaw 992 heading 1024 zoom 0 hp 4 walls 80 lands 2 zone 4 overflow 0 polys 216
+MOONPACKETSUMMARY third-relief 0 peak 69636 overflow 0
+MOONPACKET third-relief 1 1 frame 3678 bytes 43528 drop 0
+MOONPACKET third-relief 1 2 frame 3679 bytes 43652 drop 0
+MOONPACKET third-relief 1 3 frame 3680 bytes 43752 drop 0
+MOONPACKET third-relief 1 4 frame 3681 bytes 43676 drop 0
+MOONPACKET third-relief 1 5 frame 3682 bytes 43704 drop 0
+MOONPACKET third-relief 1 6 frame 3683 bytes 43972 drop 0
+MOONPACKET third-relief 1 7 frame 3684 bytes 44176 drop 0
+MOONPACKET third-relief 1 8 frame 3685 bytes 44300 drop 0
+MOONPACKET third-relief 1 9 frame 3686 bytes 44152 drop 0
+MOONPACKET third-relief 1 10 frame 3687 bytes 44352 drop 0
+MOONPACKET third-relief 1 11 frame 3688 bytes 44352 drop 0
+MOONPACKET third-relief 1 12 frame 3689 bytes 43988 drop 0
+MOONPACKET third-relief 1 13 frame 3690 bytes 43508 drop 0
+MOONPACKET third-relief 1 14 frame 3691 bytes 42984 drop 0
+MOONPACKET third-relief 1 15 frame 3692 bytes 42464 drop 0
+MOONPACKET third-relief 1 16 frame 3693 bytes 42252 drop 0
+MOONCORRIDOR third-relief-orbit-1-1 frame 3693 root 920 -55 2370 yaw 1504 heading 1024 zoom 1 hp 4 walls 80 lands 2 zone 4 overflow 0 polys 231
+MOONPACKET third-relief 1 17 frame 3694 bytes 41744 drop 0
+MOONPACKET third-relief 1 18 frame 3695 bytes 40956 drop 0
+MOONPACKET third-relief 1 19 frame 3696 bytes 40696 drop 0
+MOONPACKET third-relief 1 20 frame 3697 bytes 40140 drop 0
+MOONPACKET third-relief 1 21 frame 3698 bytes 40276 drop 0
+MOONPACKET third-relief 1 22 frame 3699 bytes 39728 drop 0
+MOONPACKET third-relief 1 23 frame 3700 bytes 39668 drop 0
+MOONPACKET third-relief 1 24 frame 3701 bytes 40100 drop 0
+MOONPACKET third-relief 1 25 frame 3702 bytes 41604 drop 0
+MOONPACKET third-relief 1 26 frame 3703 bytes 41968 drop 0
+MOONPACKET third-relief 1 27 frame 3704 bytes 42804 drop 0
+MOONPACKET third-relief 1 28 frame 3705 bytes 43448 drop 0
+MOONPACKET third-relief 1 29 frame 3706 bytes 43588 drop 0
+MOONPACKET third-relief 1 30 frame 3707 bytes 43440 drop 0
+MOONPACKET third-relief 1 31 frame 3708 bytes 45672 drop 0
+MOONPACKET third-relief 1 32 frame 3709 bytes 45464 drop 0
+MOONCORRIDOR third-relief-orbit-1-2 frame 3709 root 920 -55 2370 yaw 2016 heading 1024 zoom 1 hp 4 walls 80 lands 2 zone 4 overflow 0 polys 436
+MOONPACKET third-relief 1 33 frame 3710 bytes 46352 drop 0
+MOONPACKET third-relief 1 34 frame 3711 bytes 46596 drop 0
+MOONPACKET third-relief 1 35 frame 3712 bytes 47140 drop 0
+MOONPACKET third-relief 1 36 frame 3713 bytes 48632 drop 0
+MOONPACKET third-relief 1 37 frame 3714 bytes 49980 drop 0
+MOONPACKET third-relief 1 38 frame 3715 bytes 50528 drop 0
+MOONPACKET third-relief 1 39 frame 3716 bytes 53696 drop 0
+MOONPACKET third-relief 1 40 frame 3717 bytes 54348 drop 0
+MOONPACKET third-relief 1 41 frame 3718 bytes 55388 drop 0
+MOONPACKET third-relief 1 42 frame 3719 bytes 56316 drop 0
+MOONPACKET third-relief 1 43 frame 3720 bytes 57656 drop 0
+MOONPACKET third-relief 1 44 frame 3721 bytes 58572 drop 0
+MOONPACKET third-relief 1 45 frame 3722 bytes 59512 drop 0
+MOONPACKET third-relief 1 46 frame 3723 bytes 61136 drop 0
+MOONPACKET third-relief 1 47 frame 3724 bytes 62600 drop 0
+MOONPACKET third-relief 1 48 frame 3725 bytes 63144 drop 0
+MOONCORRIDOR third-relief-orbit-1-3 frame 3725 root 920 -55 2370 yaw 2528 heading 1024 zoom 1 hp 4 walls 80 lands 2 zone 4 overflow 0 polys 609
+MOONPACKET third-relief 1 49 frame 3726 bytes 64184 drop 0
+MOONPACKET third-relief 1 50 frame 3727 bytes 65920 drop 0
+MOONPACKET third-relief 1 51 frame 3728 bytes 66868 drop 0
+MOONPACKET third-relief 1 52 frame 3729 bytes 67072 drop 0
+MOONPACKET third-relief 1 53 frame 3730 bytes 66192 drop 0
+MOONPACKET third-relief 1 54 frame 3731 bytes 65240 drop 0
+MOONPACKET third-relief 1 55 frame 3732 bytes 64496 drop 0
+MOONPACKET third-relief 1 56 frame 3733 bytes 63020 drop 0
+MOONPACKET third-relief 1 57 frame 3734 bytes 61908 drop 0
+MOONPACKET third-relief 1 58 frame 3735 bytes 61280 drop 0
+MOONPACKET third-relief 1 59 frame 3736 bytes 59828 drop 0
+MOONPACKET third-relief 1 60 frame 3737 bytes 57268 drop 0
+MOONPACKET third-relief 1 61 frame 3738 bytes 56780 drop 0
+MOONPACKET third-relief 1 62 frame 3739 bytes 56128 drop 0
+MOONPACKET third-relief 1 63 frame 3740 bytes 55276 drop 0
+MOONPACKET third-relief 1 64 frame 3741 bytes 54024 drop 0
+MOONCORRIDOR third-relief-orbit-1-4 frame 3741 root 920 -55 2370 yaw 3040 heading 1024 zoom 1 hp 4 walls 80 lands 2 zone 4 overflow 0 polys 545
+MOONPACKET third-relief 1 65 frame 3742 bytes 52932 drop 0
+MOONPACKET third-relief 1 66 frame 3743 bytes 51520 drop 0
+MOONPACKET third-relief 1 67 frame 3744 bytes 48356 drop 0
+MOONPACKET third-relief 1 68 frame 3745 bytes 46736 drop 0
+MOONPACKET third-relief 1 69 frame 3746 bytes 46088 drop 0
+MOONPACKET third-relief 1 70 frame 3747 bytes 45240 drop 0
+MOONPACKET third-relief 1 71 frame 3748 bytes 44568 drop 0
+MOONPACKET third-relief 1 72 frame 3749 bytes 43972 drop 0
+MOONPACKET third-relief 1 73 frame 3750 bytes 43708 drop 0
+MOONPACKET third-relief 1 74 frame 3751 bytes 42624 drop 0
+MOONPACKET third-relief 1 75 frame 3752 bytes 42100 drop 0
+MOONPACKET third-relief 1 76 frame 3753 bytes 40896 drop 0
+MOONPACKET third-relief 1 77 frame 3754 bytes 38424 drop 0
+MOONPACKET third-relief 1 78 frame 3755 bytes 37748 drop 0
+MOONPACKET third-relief 1 79 frame 3756 bytes 36352 drop 0
+MOONPACKET third-relief 1 80 frame 3757 bytes 35620 drop 0
+MOONCORRIDOR third-relief-orbit-1-5 frame 3757 root 920 -55 2370 yaw 3552 heading 1024 zoom 1 hp 4 walls 80 lands 2 zone 4 overflow 0 polys 355
+MOONPACKET third-relief 1 81 frame 3758 bytes 34304 drop 0
+MOONPACKET third-relief 1 82 frame 3759 bytes 32604 drop 0
+MOONPACKET third-relief 1 83 frame 3760 bytes 31432 drop 0
+MOONPACKET third-relief 1 84 frame 3761 bytes 31008 drop 0
+MOONPACKET third-relief 1 85 frame 3762 bytes 30608 drop 0
+MOONPACKET third-relief 1 86 frame 3763 bytes 30288 drop 0
+MOONPACKET third-relief 1 87 frame 3764 bytes 29620 drop 0
+MOONPACKET third-relief 1 88 frame 3765 bytes 29584 drop 0
+MOONPACKET third-relief 1 89 frame 3766 bytes 29260 drop 0
+MOONPACKET third-relief 1 90 frame 3767 bytes 29012 drop 0
+MOONPACKET third-relief 1 91 frame 3768 bytes 28636 drop 0
+MOONPACKET third-relief 1 92 frame 3769 bytes 28632 drop 0
+MOONPACKET third-relief 1 93 frame 3770 bytes 28648 drop 0
+MOONPACKET third-relief 1 94 frame 3771 bytes 28552 drop 0
+MOONPACKET third-relief 1 95 frame 3772 bytes 28760 drop 0
+MOONPACKET third-relief 1 96 frame 3773 bytes 28376 drop 0
+MOONCORRIDOR third-relief-orbit-1-6 frame 3773 root 920 -55 2370 yaw 4064 heading 1024 zoom 1 hp 4 walls 80 lands 2 zone 4 overflow 0 polys 134
+MOONPACKET third-relief 1 97 frame 3774 bytes 28496 drop 0
+MOONPACKET third-relief 1 98 frame 3775 bytes 28552 drop 0
+MOONPACKET third-relief 1 99 frame 3776 bytes 28888 drop 0
+MOONPACKET third-relief 1 100 frame 3777 bytes 28892 drop 0
+MOONPACKET third-relief 1 101 frame 3778 bytes 29112 drop 0
+MOONPACKET third-relief 1 102 frame 3779 bytes 29308 drop 0
+MOONPACKET third-relief 1 103 frame 3780 bytes 29196 drop 0
+MOONPACKET third-relief 1 104 frame 3781 bytes 29964 drop 0
+MOONPACKET third-relief 1 105 frame 3782 bytes 30592 drop 0
+MOONPACKET third-relief 1 106 frame 3783 bytes 31472 drop 0
+MOONPACKET third-relief 1 107 frame 3784 bytes 32360 drop 0
+MOONPACKET third-relief 1 108 frame 3785 bytes 33036 drop 0
+MOONPACKET third-relief 1 109 frame 3786 bytes 33520 drop 0
+MOONPACKET third-relief 1 110 frame 3787 bytes 33768 drop 0
+MOONPACKET third-relief 1 111 frame 3788 bytes 34432 drop 0
+MOONPACKET third-relief 1 112 frame 3789 bytes 35060 drop 0
+MOONCORRIDOR third-relief-orbit-1-7 frame 3789 root 920 -55 2370 yaw 480 heading 1024 zoom 1 hp 4 walls 80 lands 2 zone 4 overflow 0 polys 160
+MOONPACKET third-relief 1 113 frame 3790 bytes 35484 drop 0
+MOONPACKET third-relief 1 114 frame 3791 bytes 36136 drop 0
+MOONPACKET third-relief 1 115 frame 3792 bytes 36784 drop 0
+MOONPACKET third-relief 1 116 frame 3793 bytes 37676 drop 0
+MOONPACKET third-relief 1 117 frame 3794 bytes 37748 drop 0
+MOONPACKET third-relief 1 118 frame 3795 bytes 38056 drop 0
+MOONPACKET third-relief 1 119 frame 3796 bytes 38564 drop 0
+MOONPACKET third-relief 1 120 frame 3797 bytes 39148 drop 0
+MOONPACKET third-relief 1 121 frame 3798 bytes 39812 drop 0
+MOONPACKET third-relief 1 122 frame 3799 bytes 40780 drop 0
+MOONPACKET third-relief 1 123 frame 3800 bytes 41292 drop 0
+MOONPACKET third-relief 1 124 frame 3801 bytes 41524 drop 0
+MOONPACKET third-relief 1 125 frame 3802 bytes 42024 drop 0
+MOONPACKET third-relief 1 126 frame 3803 bytes 42784 drop 0
+MOONPACKET third-relief 1 127 frame 3804 bytes 43236 drop 0
+MOONPACKET third-relief 1 128 frame 3805 bytes 43332 drop 0
+MOONCORRIDOR third-relief-orbit-1-8 frame 3805 root 920 -55 2370 yaw 992 heading 1024 zoom 1 hp 4 walls 80 lands 2 zone 4 overflow 0 polys 193
+MOONPACKETSUMMARY third-relief 1 peak 67072 overflow 0
+MOONBENCH third-relief 600 VBlanks updates 120 max polygons 1634 overflow 0
+PASS MOONRELIEF third site reached via two actual gaps, 256 orbit updates
+PASS MOONCORRIDOR actual route, 768 orbit updates and three benchmarks
+Lightrec RAM usage: IR 153 KiB, CODE 664 KiB, MIPS 131 KiB, TOTAL 3654 KiB, avg. IPI 5.072291

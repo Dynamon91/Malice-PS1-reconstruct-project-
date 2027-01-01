@@ -525,7 +525,7 @@ static void moon_corridor(void){
  if(sh!=MOON_VOID)for(int i=0;i<8;i++){int a=i*512,b=(i+1)*512;tri((Pos){player.x,sh-2,player.z},(Pos){player.x+mul(30,icos(a)),sh-2,player.z+mul(25,isin(a))},(Pos){player.x+mul(30,icos(b)),sh-2,player.z+mul(25,isin(b))},0x101911);}
  // Source C1504--1548: actor crosses warm pools and deep shadow.
  unsigned al=moon_lighting(player.x,player.z);
- int ar=clamp(35+((al>>16)&255)*95/255,0,130),ag=clamp(38+((al>>8)&255)*95/255,0,133),ab=clamp(40+(al&255)*105/255,0,145);
+ int ar=clamp(68+((al>>16)&255)*62/255,0,130),ag=clamp(60+((al>>8)&255)*73/255,0,133),ab=clamp(72+(al&255)*73/255,0,145);
  alice_draw_lit((ar<<16)|(ag<<8)|ab);day_health_hud();
 }
 static void moon_death_fade(void){

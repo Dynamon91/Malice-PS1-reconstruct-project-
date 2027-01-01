@@ -1,0 +1,15 @@
+moon_local_light 330 changed nodes of 1804
+moon_local_wall_light 147 changed nodes of 1804
+PASS only the two independently generated local light fields and actor-light formula change; geometry, relief/materials, collisions, gameplay and harness exact
+PASS exe: 73 matched native views, 68 changed / 2142227 pixels within fixed-update neutral lighting support; opaque HUD exact; 1024 orbit states, four benchmarks, load/reload tags, eight non-corridor load snapshots, 240 controls and bird traces exact
+PASS cue: 73 matched native views, 68 changed / 2142227 pixels within fixed-update neutral lighting support; opaque HUD exact; 1024 orbit states, four benchmarks, load/reload tags, eight non-corridor load snapshots, 240 controls and bird traces exact
+PASS local source quartile distance entry (70, 178, 132, 238) 725 to 220
+PASS local source quartile distance entry (12, 25, 70, 95) 162 to 162
+PASS local source quartile distance entry (248, 25, 309, 95) 211 to 211
+PASS local source quartile distance bend (63, 183, 120, 239) 298 to 171
+PASS local source quartile distance side (60, 175, 125, 235) 519 to 333
+PASS local source quartile distance side (246, 38, 309, 95) 355 to 283
+PASS local source quartile distance gold (65, 185, 124, 235) 454 to 122
+PASS local source quartile distance relief (245, 45, 300, 100) 151 to 149
+PASS local source quartile distance room (110, 18, 210, 65) 212 to 212
+PASS 320 full controller-suite images: 27 local lunar lighting changes, 452842 pixels, 293 byte-identical; EXE/CUE exact; sampled damage-flash red pixels exact

@@ -40,16 +40,59 @@ def wall_light(x,z):
  shadow=max(0,1-math.hypot((x+1280)/520,(z-1430)/530))**.5
  rgb=[max(8,int(c*(1-k*shadow))) for c,k in zip(rgb,(.68,.22,.11))]
  return (rgb[0]<<16)|(rgb[1]<<8)|rgb[2]
+# C1504/1508/1518 and C1540/1544: broad unlit brown floor
+# between warm pools and concentrated cyan/green wall light. The gold
+# chamber pool is retained. The position mapping is the local reconstruction.
+def smooth(t):
+ t=max(0.,min(1.,t))
+ return t*t*(3-2*t)
+def side_weight(x,z):
+ return smooth((z-1050)/125)*smooth((x+1590)/130)*smooth((-1000-x)/130)
+def entrance_weight(x,z):
+ return smooth((x+300)/130)*smooth((300-x)/130)*smooth((690-z)/220)
+def middle_weight(x,z):
+ return smooth((-x-90)/220)*smooth((x+1110)/230)*smooth((z-420)/140)*smooth((1050-z)/140)
+def unpack(q):return [(q>>16)&255,(q>>8)&255,q&255]
+def pack(v):
+ q=[max(2,min(255,round(c)))for c in v]
+ return (q[0]<<16)|(q[1]<<8)|q[2]
+def blend(a,b,t):return [u*(1-t)+v*t for u,v in zip(a,b)]
+def floor_revised(x,z):
+ rgb=unpack(light(x,z))
+ en=entrance_weight(x,z)
+ # A mottled cool/warm shadow band across the near tiled approach,
+ # without flattening the brighter wall pool.
+ phase=.5+.5*math.sin(x*.019+z*.014)
+ rgb=blend(rgb,[rgb[0]*.63,rgb[1]*.61,rgb[2]*.49],en*(.64+.36*phase))
+ # Near-camera floor in C1504 is much dimmer than the gold pool ahead.
+ # Preserve the far bright center, taper the extra shadow by world z.
+ near=en*(1-smooth((z+40)/300))
+ rgb=blend(rgb,[rgb[0]*.38,rgb[1]*.41,rgb[2]*.30],near)
+ m=middle_weight(x,z)
+ rgb=blend(rgb,[rgb[0]*.53,rgb[1]*.48,rgb[2]*.43],m)
+ w=side_weight(x,z)
+ pool=math.exp(-((z-2320)/180)**2)
+ lum=.30*rgb[0]+.60*rgb[1]+.10*rgb[2]
+ dark=[lum*.48,lum*.30,lum*.11]
+ lit=[rgb[0]*.82,rgb[1]*.70,rgb[2]*.50]
+ return pack(blend(rgb,blend(dark,lit,pool),w))
+def wall_revised(x,z):
+ rgb=unpack(wall_light(x,z))
+ w=side_weight(x,z)
+ pool=math.exp(-((z-2400)/180)**2)
+ dark=[rgb[0]*.51,rgb[1]*.52,rgb[2]*.67]
+ lit=[rgb[0]+rgb[1]*.26,rgb[1]*.87,rgb[2]*.53]
+ return pack(blend(rgb,blend(dark,lit,pool),w))
 with Path('src/moon_light_field.h').open('w') as f:
  f.write('/* Independent generated C 6/1/15 local warm/cool light field. */\n')
  f.write(f'#define MOON_LX0 ({X0})\n#define MOON_LZ0 ({Z0})\n#define MOON_LSTEP {STEP}\n#define MOON_LNX {NX}\n#define MOON_LNZ {NZ}\n')
  f.write('static const unsigned int moon_local_light[MOON_LNX*MOON_LNZ]={\n')
  for j in range(NZ):
   for i in range(0,NX,11):
-   f.write(','.join('0x%06x'%light(X0+k*STEP,Z0+j*STEP) for k in range(i,min(i+11,NX)))+',\n')
+   f.write(','.join('0x%06x'%floor_revised(X0+k*STEP,Z0+j*STEP) for k in range(i,min(i+11,NX)))+',\n')
  f.write('};\n')
  f.write('static const unsigned int moon_local_wall_light[MOON_LNX*MOON_LNZ]={\n')
  for j in range(NZ):
   for i in range(0,NX,11):
-   f.write(','.join('0x%06x'%wall_light(X0+k*STEP,Z0+j*STEP) for k in range(i,min(i+11,NX)))+',\n')
+   f.write(','.join('0x%06x'%wall_revised(X0+k*STEP,Z0+j*STEP) for k in range(i,min(i+11,NX)))+',\n')
  f.write('};\n')
