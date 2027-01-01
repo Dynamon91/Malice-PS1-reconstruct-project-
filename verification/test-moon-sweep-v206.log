@@ -1,0 +1,14 @@
+PASS only the sweep rendering helper changes; core, texture, timing, physics, hit and end logic exactly preserved
+exe full PASS exact normalized trace; 320 native views; 6 changed; 2283 pixels within actual sweep omission footprint
+exe moonhazard 144 safe sweep +128 orbit +20 contact +2 ending state records exact; peak 38328
+exe moonhazard PASS exact normalized trace; 40 native views; 21 changed; 15145 pixels within actual sweep omission footprint
+exe moonhazardclose 144 safe sweep +128 orbit +20 contact +2 ending state records exact; peak 51100
+exe moonhazardclose PASS exact normalized trace; 40 native views; 30 changed; 85116 pixels within actual sweep omission footprint
+cue full PASS exact normalized trace; 320 native views; 6 changed; 2283 pixels within actual sweep omission footprint
+cue moonhazard 144 safe sweep +128 orbit +20 contact +2 ending state records exact; peak 38328
+cue moonhazard PASS exact normalized trace; 40 native views; 21 changed; 15145 pixels within actual sweep omission footprint
+cue moonhazardclose 144 safe sweep +128 orbit +20 contact +2 ending state records exact; peak 51100
+cue moonhazardclose PASS exact normalized trace; 40 native views; 30 changed; 85116 pixels within actual sweep omission footprint
+full EXE/CUE exact 320
+moonhazard EXE/CUE exact 40
+moonhazardclose EXE/CUE exact 40

@@ -547,15 +547,34 @@ static __attribute__((noinline)) void moon_hazard_core(int x,int y,int z,int a){
  }
  texture_tint=ot;tpage=old;cull_back=oc;
 }
+/* C1628 and C1631 show a broad warm streak with a pale bright
+ * center and soft edges, separate from the faceted orange core.
+ * The existing sweep center/clock and all contact rules are unchanged. */
+static void moon_sweep_blend_tri(Pos a,Pos b,Pos c,unsigned ca,unsigned cb,unsigned cc){
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ if(next+sizeof(POLY_G3)+sizeof(DR_TPAGE)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_G3*p=(POLY_G3*)next;setPolyG3(p);setSemiTrans(p,1);
+ setRGB0(p,ca>>16,(ca>>8)&255,ca&255);setRGB1(p,cb>>16,(cb>>8)&255,cb&255);setRGB2(p,cc>>16,(cc>>8)&255,cc&255);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);
+ unsigned bucket=clamp(z,1,OT_LEN-1);addPrim(db[active].ot+bucket,p);next+=sizeof(*p);
+ DR_TPAGE*m=(DR_TPAGE*)next;setDrawTPage(m,0,1,getTPage(0,1,0,0));addPrim(db[active].ot+bucket,m);next+=sizeof(*m);g_trace.polys++;
+}
+static __attribute__((noinline)) void moon_sweep_glow(int x,int zs){
+ enum{N=12};Pos outer[N],inner[N];const Pos center={x,-100,zs};
+ for(int k=0;k<N;k++){int a=k*4096/N,cs=icos(a),sn=isin(a);
+  outer[k]=(Pos){x+mul(120,cs),-100+mul(30,sn),zs+mul(36,sn)};
+  inner[k]=(Pos){x+mul(88,cs),-100+mul(20,sn),zs+mul(24,sn)};
+ }
+ for(int k=0;k<N;k++){int n=(k+1)%N;unsigned edge=0xe6a918;
+  moon_sweep_blend_tri(outer[k],outer[n],inner[k],0,0,edge);
+  moon_sweep_blend_tri(inner[k],outer[n],inner[n],edge,0,edge);
+  moon_sweep_blend_tri(center,inner[k],inner[n],0xffffb0,edge,edge);
+ }
+}
 static void moon_hazard_draw(void){
  int x=MOON_HAZARD_X,z=MOON_HAZARD_Z,y=-140+mul(10,isin(g_trace.frames*170));
- int a=g_trace.frames*53;
- moon_hazard_core(x,y,z,a);
- int t=moon_sweep_tick,zs=1980+t*530/144;
- Pos left={x-120,-96,zs},right={x+120,-96,zs},u={x,-130,zs-36},d={x,-72,zs+36};
- tri(left,u,right,0xffce52);tri(left,right,d,0xffa11d);
- tri((Pos){x-65,-100,zs},(Pos){x,-117,zs-21},(Pos){x+65,-100,zs},0xffffc5);
- tri((Pos){x-65,-100,zs},(Pos){x+65,-100,zs},(Pos){x,-84,zs+21},0xffea87);
+ int a=g_trace.frames*53;moon_hazard_core(x,y,z,a);
+ int t=moon_sweep_tick,zs=1980+t*530/144;moon_sweep_glow(x,zs);
 }
 static void moon_final_room(void){
  // Gold objects also appear in the corridor before the chamber.
