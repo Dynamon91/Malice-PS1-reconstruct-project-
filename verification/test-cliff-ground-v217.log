@@ -1,0 +1,18 @@
+PASS exact source diff: only new soil upload and texture choice on the existing floor cells; unchanged ground vertices, physics, collision and other assets
+exe full PASS exact state trace (VBlank changes separately checked); 320 native views; 5 changed; 11474 pixels within actual selected floor marker
+exe eight orbit VBlank pace old -> new: [('approach', 0, 673, 673), ('approach', 1, 668, 667), ('land1', 0, 672, 672), ('land1', 1, 651, 651), ('land2', 0, 740, 740), ('land2', 1, 674, 674), ('land3', 0, 769, 769), ('land3', 1, 745, 744)]
+exe cliffpalette PASS exact state trace (VBlank changes separately checked); 96 native views; 89 changed; 241540 pixels within actual selected floor marker
+exe PASS actual three day scene loads, 4096 new and 12288 neighboring VRAM words exact, hash 10b8d49b, unchanged retail load pace
+cue full PASS exact state trace (VBlank changes separately checked); 320 native views; 5 changed; 11474 pixels within actual selected floor marker
+cue eight orbit VBlank pace old -> new: [('approach', 0, 673, 673), ('approach', 1, 668, 667), ('land1', 0, 672, 672), ('land1', 1, 651, 651), ('land2', 0, 740, 740), ('land2', 1, 674, 674), ('land3', 0, 769, 769), ('land3', 1, 745, 744)]
+cue cliffpalette PASS exact state trace (VBlank changes separately checked); 96 native views; 89 changed; 241540 pixels within actual selected floor marker
+cue PASS actual three day scene loads, 4096 new and 12288 neighboring VRAM words exact, hash 10b8d49b, unchanged retail load pace
+full EXE/CUE exact 320
+cliffpalette EXE/CUE exact 96
+C725 warm day-cliff-approach.ppm: matching local hue percentile L1 distance 717.0 -> 33.0
+C725 cool day-cliff-approach.ppm: matching local hue percentile L1 distance 492.0 -> 57.0
+C725 warm day-cliff-cap1.ppm: matching local hue percentile L1 distance 717.0 -> 33.0
+C725 cool day-cliff-cap1.ppm: matching local hue percentile L1 distance 492.0 -> 60.0
+C725 warm day-cliff-cap2.ppm: matching local hue percentile L1 distance 717.0 -> 33.0
+C725 cool day-cliff-cap2.ppm: matching local hue percentile L1 distance 492.0 -> 60.0
+PASS all six matched local color comparisons improve, NOT a global fidelity score

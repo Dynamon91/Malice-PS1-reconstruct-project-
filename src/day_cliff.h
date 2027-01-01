@@ -7,7 +7,15 @@ static void day_cliff_decor(void){
  // Low shoreline with darker grass, exact outline uncertain.
  for(int z=4460;z<5320;z+=215)for(int x=710;x<1470;x+=190){
   int ze=clamp(z+215,4460,5320);
-  f_texquad((Pos){x,0,z},(Pos){x+190,0,z},(Pos){x,0,ze},(Pos){x+190,0,ze},0,0,63,63);
+  // C725: broad irregular moss/earth patches either side of the cap route.
+  // Local placement/shape are visual approximations; same support geometry.
+  int warm=x==710&&(z==4675||z==4890),cool=x==1090&&z==4890;
+  if(warm||cool){
+   tpage=day_cliff_soil_page;texture_tint=0x808080;
+   int u=cool?64:0,v=cool?224:(z==4675?224:240),v2=cool?255:(z==4675?239:255);
+   f_texquad((Pos){x,0,z},(Pos){x+190,0,z},(Pos){x,0,ze},(Pos){x+190,0,ze},u,v,u+63,v2);
+   tpage=groundpage;texture_tint=0x466f56;
+  }else f_texquad((Pos){x,0,z},(Pos){x+190,0,z},(Pos){x,0,ze},(Pos){x+190,0,ze},0,0,63,63);
  }
  // Upper terrace matching collision plane.
  for(int z=5320;z<5830;z+=170)for(int x=710;x<1470;x+=190){
