@@ -1,4 +1,8 @@
 """Lossless native cat atlas and deterministic disc proof."""
+
+if not __debug__:
+    raise SystemExit("Verification requires Python assertions; remove -O and PYTHONOPTIMIZE.")
+
 from pathlib import Path
 import argparse,hashlib,re,struct,subprocess,tempfile
 from PIL import Image

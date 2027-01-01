@@ -1,0 +1,11 @@
+PASS optimized verification refused: tools/verify_disc_rebuild.py -O
+PASS optimized verification refused: tools/verify_disc_rebuild.py PYTHONOPTIMIZE=1
+PASS optimized verification refused: tools/verify_retail_ram.py -O
+PASS optimized verification refused: tools/verify_retail_ram.py PYTHONOPTIMIZE=1
+PASS optimized verification refused: tests/check_dialog_rle.py -O
+PASS optimized verification refused: tests/check_dialog_rle.py PYTHONOPTIMIZE=1
+PASS optimized verification refused: tests/check_cat_ground_indexed_v167.py -O
+PASS optimized verification refused: tests/check_cat_ground_indexed_v167.py PYTHONOPTIMIZE=1
+PASS optimized verification refused: tests/check_wing_fold_v168.py -O
+PASS optimized verification refused: tests/check_wing_fold_v168.py PYTHONOPTIMIZE=1
+PASS incomplete build rejected normally

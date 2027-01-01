@@ -1,0 +1,13 @@
+# v0.169 — Crimson and gold fold material
+
+The user-supplied original PS1 recording C at 180, 185 and 195 seconds shows dark crimson distal blades, a stronger red inner fold and irregular gold highlights rather than an even orange stripe. A new independently authored opaque 64×64 RGB555 tile changes all 4,096 local words; the other 12,288 atlas words are exactly preserved. Four selected local red/gold RGB percentile distances decrease: 94→50, 132→92, 214→190 and 139→101 on the held-out C190 view. These samples have different viewpoints and approximate phase matching, not an overall fidelity percentage.
+
+The first brighter-red trial worsened the selected local metrics. The second contrast trial improved the early views but degraded one previously studied late-airborne palette comparison. The final version retains the existing exact 4,096-word airborne tile in a non-overlapping local GPU slot (896,320), selecting it only during the established red airborne phase. All seven sampled red airborne screenshots remain byte-identical to v0.168. No original footage pixels were copied. The same geometry, lighting math, root, tether, controls and collision source are retained.
+
+Per format, 135 native paired views and their actual guest states, packet and benchmark records match. Of these, 126 change by 741,931 material-local pixels. Both actual omitted-appendage diagnostic backgrounds are exact. Idle pace stays at 200 updates per 600 VBlanks, the late 329 updates retain 1,094 VBlanks, and zero GPU packets are rejected. Both formats pass all 240 controls and six bird records. Among 320 ordinary full-suite screenshots, 21 wing-only frames change by 108,666 pixels and 299 are byte-identical; EXE and CUE agree.
+
+Verification reliability: five critical assertion-based Python checks now explicitly reject optimized execution instead of silently skipping assertions. Eleven negative regression tests pass. The dialogue checker defaults to the existing preserved v0.69 RGB555 golden, reflecting the intentional font refinement; the historical v0.17 golden remains selectable. All 17 pages and five malformed input cases pass. This does not alter native gameplay or the preserved earlier builds.
+
+Independent clean EXE/BIN/CUE byte-identical across different source modification times and timezones; 798 matching disc sectors. Native highest allocated address 0x801e0e64 leaves a 127,372-byte geometric gap to the configured stack, not measured runtime free RAM. Tested in PCSX-ReARMed HLE, not physical PS1.
+
+Reproduce with `tools/make_wing_fold_material.py`, `tools/test_wing_fold_material_v169.sh` and `tests/check_wing_fold_material_v169.py`. [Proof](../verification/test-wing-material-v169.log).

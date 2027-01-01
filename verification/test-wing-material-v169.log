@@ -1,0 +1,16 @@
+red-gold tile 4096 words, unchanged 4096 other lower words, palette 178
+PASS independently regenerated new material: 4096/4096 local opaque RGB555 words changed; other 12288 atlas words exact and original airborne tile exact
+PASS only the local material, non-overlapping 896,320 texture slot and red-airborne page selection change; geometry, shading math, collision, controls and all other source exact
+PASS exe wingmodel: 67 paired frames and all actual packet/state/benchmark lines exact; 67 material-local changed frames (413807 pixels); both omitted backgrounds exact
+PASS exe winglate: 68 paired frames and all actual packet/state/benchmark lines exact; 59 material-local changed frames (328124 pixels); both omitted backgrounds exact
+PASS exe: all 7 observed red-airborne route frames byte-identical
+PASS cue wingmodel: 67 paired frames and all actual packet/state/benchmark lines exact; 67 material-local changed frames (413807 pixels); both omitted backgrounds exact
+PASS cue winglate: 68 paired frames and all actual packet/state/benchmark lines exact; 59 material-local changed frames (328124 pixels); both omitted backgrounds exact
+PASS cue: all 7 observed red-airborne route frames byte-identical
+PASS C180 selected local red/gold RGB distance 94→50
+PASS C185 selected local red/gold RGB distance 132→92
+PASS C195 selected local red/gold RGB distance 214→190
+PASS C190 selected local red/gold RGB distance 139→101 (held-out)
+PASS exe: all 240 controls and six bird records exact
+PASS cue: all 240 controls and six bird records exact
+PASS full suite: 320 frames, 21 wing-only changed (108666 pixels), 299 byte-identical; EXE/CUE exact

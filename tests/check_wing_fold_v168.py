@@ -1,4 +1,8 @@
 """Actual native 6/1/1 folded appendage regression, not source-pixel imitation."""
+
+if not __debug__:
+    raise SystemExit("Verification requires Python assertions; remove -O and PYTHONOPTIMIZE.")
+
 import argparse, hashlib
 from collections import Counter
 from pathlib import Path

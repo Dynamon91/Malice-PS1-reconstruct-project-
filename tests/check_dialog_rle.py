@@ -1,10 +1,15 @@
 """Verify every compressed page with the same C decoder used on PS1.
-Golden hashes were captured from uncompressed RGB555 words in v0.17.
+The default hashes are the preserved v0.69 font refinement.
+Use --gold tests/dialog-rgb555-v017.json for the original v0.17 archive.
 """
+
+if not __debug__:
+    raise SystemExit("Verification requires Python assertions; remove -O and PYTHONOPTIMIZE.")
+
 from pathlib import Path
 import tempfile,subprocess,re,hashlib,struct,json,argparse
 ROOT=Path(__file__).resolve().parents[1]
-p=argparse.ArgumentParser();p.add_argument('--source-root',type=Path,default=ROOT/'src');p.add_argument('--gold',type=Path,default=ROOT/'tests/dialog-rgb555-v017.json');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--source-root',type=Path,default=ROOT/'src');p.add_argument('--gold',type=Path,default=ROOT/'tests/dialog-rgb555-v069.json');a=p.parse_args()
 GOLD=json.loads(a.gold.read_text())
 with tempfile.TemporaryDirectory() as td:
     t=Path(td)

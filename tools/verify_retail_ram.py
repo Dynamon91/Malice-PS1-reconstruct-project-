@@ -1,4 +1,8 @@
 """Read-only retail 2 MiB layout gate; no stack/runtime-margin claim."""
+
+if not __debug__:
+    raise SystemExit("Verification requires Python assertions; remove -O and PYTHONOPTIMIZE.")
+
 from pathlib import Path
 import argparse,struct,re
 p=argparse.ArgumentParser();p.add_argument('roots',nargs='+',type=Path);a=p.parse_args()

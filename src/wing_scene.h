@@ -39,6 +39,9 @@ static void wing_load(void){
  RECT gold={960,256,64,64};dialog_upload(&gold,(PackedTexture)PACKED_TEXTURE(wing_gold_floor_tex));wing_gold_floor_page=getTPage(2,0,960,256);
  RECT stump={768,320,64,64};dialog_upload(&stump,(PackedTexture)PACKED_TEXTURE(wing_stump_tex));
  RECT warm={832,320,64,64};dialog_upload_indexed(&warm,(IndexedTexture)INDEXED_TEXTURE(wing_warm_bark_tex));
+ // Reserved local slot between dust and blink; keep the observed
+ // saturated red airborne study unchanged while refining the ground material.
+ RECT air={896,320,64,64};dialog_upload_indexed(&air,(IndexedTexture)INDEXED_TEXTURE(wing_fold_air_tex));
  day_alice_load();day_combat_load();wing_reset();
 }
 static void wing_step(unsigned keys,unsigned pressed){
@@ -298,6 +301,7 @@ static void wing_appendage_draw(int side,int bob){
  }
  static const short uv[]={0,17,42,63},vv[]={64,94,127};
  int red=player.z>3300&&player.z<6600?rise:0;
+ if(red)tpage=wing_dust_page;
  unsigned front=((162+red*77/256)<<16)|((162-red*94/256)<<8)|(139-red*106/256);
  unsigned rear=((139+red*80/256)<<16)|((120-red*84/256)<<8)|(100-red*74/256);
  unsigned edge0=((116+red*82/256)<<16)|((35-red*26/256)<<8)|(24-red*18/256);

@@ -1,0 +1,6 @@
+build
+PASS retail alloc/load: ELF highest allocated 801e0e64; PT_LOAD end 801e0e64; EXE padded end 80192800; exact EXE embedded in BIN
+PASS boot metadata: entry 80077d80; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 127372 bytes (not runtime free memory)
+../malice-ps1-v169-wing-material-airhold-clean/build
+PASS retail alloc/load: ELF highest allocated 801e0e64; PT_LOAD end 801e0e64; EXE padded end 80192800; exact EXE embedded in BIN
+PASS boot metadata: entry 80077d80; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 127372 bytes (not runtime free memory)

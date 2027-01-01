@@ -2,6 +2,10 @@
 The ISO directory/PVD timestamps and their dependent EDC/ECC vary by build time.
 All other bytes must agree; the exact EXE and CUE must also agree.
 """
+
+if not __debug__:
+    raise SystemExit("Verification requires Python assertions; remove -O and PYTHONOPTIMIZE.")
+
 from pathlib import Path
 import sys
 a,b=map(Path,sys.argv[1:3])
