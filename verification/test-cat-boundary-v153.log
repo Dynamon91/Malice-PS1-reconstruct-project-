@@ -1,0 +1,4 @@
+PASS 71669971 clamp positions: 40490623 supported, 31179348 blocked; complete pawn-square coverage and continuous z5950 side route
+PASS exe: actual old walk/jump outside floor; new 117-unit margin, 51/27 blocked updates; apex, retreat/reset retained; unchanged 64 prior views and 512 native states; 240 each
+PASS cue: actual old walk/jump outside floor; new 117-unit margin, 51/27 blocked updates; apex, retreat/reset retained; unchanged 64 prior views and 512 native states; 240 each
+PASS all 320 fresh controller-suite images byte-identical; only cat_scene.h guest changes

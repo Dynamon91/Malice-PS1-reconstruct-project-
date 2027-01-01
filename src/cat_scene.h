@@ -80,7 +80,22 @@ static void cat_load_ground(void){
  RECT bark={704,64,64,64};dialog_upload(&bark,(PackedTexture)PACKED_TEXTURE(cat_bark_tex_rle));
  RECT r={640,256,256,256},s={896,256,128,256},n={896,192,64,64},c={640,128,256,40};DrawSync(0);LoadImage(&r,(const uint32_t*)cat_ground_tex);DrawSync(0);LoadImage(&s,(const uint32_t*)cat_ground2_tex);DrawSync(0);LoadImage(&n,(const uint32_t*)cat_nest_tex);DrawSync(0);LoadImage(&c,(const uint32_t*)cat_caption_tex);DrawSync(0);witch_load();pond_load();
 }
+/* Known local rendered floor union:
+ * [-1536,1536] x [-768,5376] forest, [-2304,1536] x [5376,7872]
+ * witch clearing and [-8064,-2304] x [4032,7872] side route/pond.
+ * Retain a supported 112-unit paw square even at the concave join.
+ * This is a conservative boundary of the recreated geometry, not an
+ * inferred original invisible wall. Applies to movement on ground/air. */
+static int cat_floor_supported(int x,int z){
+ const int r=112;
+ int lx=x-r,hx=x+r,lz=z-r,hz=z+r;
+ if(lz<-768||hz>7872||lx<-8064||hx>1536)return 0;
+ if(lz>=5376)return 1;
+ if(lx>=-1536)return 1;
+ return lz>=4032&&hx<=-2304;
+}
 static int cat_solid(int x,int z){
+ if(!cat_floor_supported(x,z))return 1;
  for(int i=0;i<CAT_NTRUNKS;i++){int dx=x-cat_trunks[i].x,dz=z-cat_trunks[i].z,r=cat_trunks[i].r+38;
   if(dx*dx+dz*dz<r*r)return 1;
  }
