@@ -1,0 +1,47 @@
+--- a/src/day_scene.h
++++ b/src/day_scene.h
+@@ -1048,13 +1048,13 @@
+   capunder[i]=day_creature_p(x,y,z,ang,43,capy+4);
+  }
+  Pos top={x,y+capy-15+alert*3/128,z},under={x,y+capy+8,z};
+- unsigned pale=day_creature_colour(0xa6c0bf,0x0963b4,alert),shade=day_creature_colour(0x536d78,0x055894,alert);
++ unsigned pale=day_creature_colour(0xa6c0bf,0x175fa9,alert),shade=day_creature_colour(0x536d78,0x153b79,alert);
+  for(int i=0;i<8;i++){
+   int k=(i+1)&7;
+   unsigned base=(i&1)?shade:pale;
+-  quad(bodytop[i],bodytop[k],bodywaist[i],bodywaist[k],tint(base,242));
+-  quad(bodywaist[i],bodywaist[k],bodybell[i],bodybell[k],base);
+-  quad(bodybell[i],bodybell[k],bodybase[i],bodybase[k],tint(base,225));
++  quad(bodytop[i],bodytop[k],bodywaist[i],bodywaist[k],0xff00ff);
++  quad(bodywaist[i],bodywaist[k],bodybell[i],bodybell[k],0xff00ff);
++  quad(bodybell[i],bodybell[k],bodybase[i],bodybase[k],0xff00ff);
+   day_creature_cap_face(top,capcrown[i],capcrown[k],x,z);
+   day_creature_cap_face(capcrown[i],capcrown[k],caprim[i],x,z);
+   day_creature_cap_face(capcrown[k],caprim[k],caprim[i],x,z);
+@@ -1070,11 +1070,11 @@
+    Pos p={x+mul(rr,sn)+mul(side*sign,cs),yy,z+mul(rr,cs)-mul(side*sign,sn)};
+    Pos a={p.x-mul(5,cs),p.y-6,p.z+mul(5,sn)},b={p.x+mul(5,cs),p.y-6,p.z-mul(5,sn)};
+    Pos c={p.x-mul(4,cs),p.y+5,p.z+mul(4,sn)},d={p.x+mul(4,cs),p.y+5,p.z-mul(4,sn)};
+-   quad(a,b,c,d,0x101b2a);
++   quad(a,b,c,d,0xff00ff);
+   }
+   int mouthr=rr+clamp(14*(39+alert/32+12+alert/32-(27+alert/32))/(h*2/5),0,24);
+   Pos p={x+mul(mouthr,sn),yy+14,z+mul(mouthr,cs)};
+-  quad((Pos){p.x-mul(9,cs),p.y-2,p.z+mul(9,sn)},(Pos){p.x+mul(9,cs),p.y-2,p.z-mul(9,sn)},(Pos){p.x-mul(6,cs),p.y+3,p.z+mul(6,sn)},(Pos){p.x+mul(6,cs),p.y+3,p.z-mul(6,sn)},0x192a3a);
++  quad((Pos){p.x-mul(9,cs),p.y-2,p.z+mul(9,sn)},(Pos){p.x+mul(9,cs),p.y-2,p.z-mul(9,sn)},(Pos){p.x-mul(6,cs),p.y+3,p.z+mul(6,sn)},(Pos){p.x+mul(6,cs),p.y+3,p.z-mul(6,sn)},0xff00ff);
+  }
+  /* C590.5/591 dark appendages bend at a narrow joint and finish in
+   * broad angular paddles. The rise, sway, low-alert retraction and
+@@ -1091,9 +1091,9 @@
+       f=day_creature_p(x,y,z,ang+235,spread-6,h2+2),
+       g=day_creature_p(x,y,z,ang-105,spread+5,h2+6),
+       j=day_creature_p(x,y,z,ang+105,spread+5,h2+6);
+-  quad(a,b,c,d,0x080f1b);
+-  quad(c,d,e,f,0x111d2a);
+-  quad(e,f,g,j,0x090d18);
++  quad(a,b,c,d,0xff00ff);
++  quad(c,d,e,f,0xff00ff);
++  quad(e,f,g,j,0xff00ff);
+  }
+  if(day_enemy)day_contact_flash(x,y,z,age);
+ }

@@ -1,0 +1,33 @@
+--- a/src/day_scene.h
++++ b/src/day_scene.h
+@@ -1046,7 +1046,7 @@
+  unsigned pale=day_creature_colour(0xa6c0bf,0x235f9b,alert),shade=day_creature_colour(0x536d78,0x163758,alert);
+  for(int i=0;i<8;i++){
+   int k=(i+1)&7;
+-  quad(bodytop[i],bodytop[k],bodybase[i],bodybase[k],(i&1)?shade:pale);
++  quad(bodytop[i],bodytop[k],bodybase[i],bodybase[k],0xff00ff);
+   day_creature_cap_face(top,capcrown[i],capcrown[k],x,z);
+   day_creature_cap_face(capcrown[i],capcrown[k],caprim[i],x,z);
+   day_creature_cap_face(capcrown[k],caprim[k],caprim[i],x,z);
+@@ -1062,10 +1062,10 @@
+    Pos p={x+mul(rr,sn)+mul(side*sign,cs),yy,z+mul(rr,cs)-mul(side*sign,sn)};
+    Pos a={p.x-mul(5,cs),p.y-6,p.z+mul(5,sn)},b={p.x+mul(5,cs),p.y-6,p.z-mul(5,sn)};
+    Pos c={p.x-mul(4,cs),p.y+5,p.z+mul(4,sn)},d={p.x+mul(4,cs),p.y+5,p.z-mul(4,sn)};
+-   quad(a,b,c,d,0x101b2a);
++   quad(a,b,c,d,0xff00ff);
+   }
+   Pos p={x+mul(rr+2,sn),yy+14,z+mul(rr+2,cs)};
+-  quad((Pos){p.x-mul(9,cs),p.y-2,p.z+mul(9,sn)},(Pos){p.x+mul(9,cs),p.y-2,p.z-mul(9,sn)},(Pos){p.x-mul(6,cs),p.y+3,p.z+mul(6,sn)},(Pos){p.x+mul(6,cs),p.y+3,p.z-mul(6,sn)},0x192a3a);
++  quad((Pos){p.x-mul(9,cs),p.y-2,p.z+mul(9,sn)},(Pos){p.x+mul(9,cs),p.y-2,p.z-mul(9,sn)},(Pos){p.x-mul(6,cs),p.y+3,p.z+mul(6,sn)},(Pos){p.x+mul(6,cs),p.y+3,p.z-mul(6,sn)},0xff00ff);
+  }
+  for(int i=0;i<4;i++){
+   int ang=face+512+i*1024,spread=26+alert*75/128;
+@@ -1075,7 +1075,7 @@
+       c=day_creature_p(x,y,z,ang-220,spread-6,h2),
+       d=day_creature_p(x,y,z,ang+220,spread-6,h2),
+       e=day_creature_p(x,y,z,ang,spread+5,h2+4);
+-  quad(a,b,c,d,0x101821);tri(c,d,e,0x142127);
++  quad(a,b,c,d,0xff00ff);tri(c,d,e,0xff00ff);
+  }
+  if(day_enemy)day_contact_flash(x,y,z,age);
+ }

@@ -1,0 +1,16 @@
+--- a/tests/day_creature_orbit_harness.c
++++ b/tests/day_creature_orbit_harness.c
+@@ -86,11 +86,12 @@
+ 
+  #define SNAP(tag,j) do{char f[96];snprintf(f,sizeof f,"build/creature-%s-%03d.ppm",tag,j);shot(f);printf("CREATURE %s %d frame %u root %d %d %d heading %d page %u hit %u slash %u quake %u enemy %u hp %u packetbytes %u drop %u\n",tag,j,t->frames,t->x,t->y,t->z,t->heading,t->daypage,t->dayhits,t->dayslashes,t->dayquakes,t->dayenemy,t->dayhp,t->packetbytes,t->packetdrops);assert(!t->overflow&&!t->packetdrops);}while(0)
+ 
++ if(argc>4&&!strcmp(argv[4],"close")){TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);assert(t->zoom);}
+  SNAP("idle",0);
+  keys=U;TICKS(23);keys=0;TICKS(3);SNAP("near-idle",0);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;
+  for(int j=1;j<=128;j++){TICKS(1);if(j%16==0)SNAP("orbit-idle",j);}keys=0;TICKS(2);
+- TAP(START);PAGES();keys=U;TICKS(38);keys=0;TICKS(2);SNAP("awake",0);
++ TAP(START);PAGES();if(argc>4&&!strcmp(argv[4],"close")){TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);assert(t->zoom);}keys=U;TICKS(38);keys=0;TICKS(2);SNAP("awake",0);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;
+  for(int j=1;j<=128;j++){TICKS(1);if(j%16==0)SNAP("orbit-awake",j);}keys=0;TICKS(2);
+  printf("PASS CREATURE actual camera orbits around idle and awake poses\n");retro_unload_game();retro_deinit();dlclose(h);return 0;

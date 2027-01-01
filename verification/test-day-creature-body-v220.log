@@ -1,0 +1,13 @@
+PASS exact source diff restricted to near creature body, face placement, shading and bent paddles; cap, response, attacks, collisions and all other assets unchanged
+exe full PASS exact state records (local render packet size normalized); 320 views; 9 changed; 827 pixels only within union of actual old/new creature body/paddle markers
+exe direct PASS exact state records (local render packet size normalized); 42 views; 14 changed; 2859 pixels only within union of actual old/new creature body/paddle markers
+exe orbit PASS exact state records (local render packet size normalized); 19 views; 18 changed; 6549 pixels only within union of actual old/new creature body/paddle markers
+exe close PASS exact state records (local render packet size normalized); 19 views; 16 changed; 12457 pixels only within union of actual old/new creature body/paddle markers
+cue full PASS exact state records (local render packet size normalized); 320 views; 9 changed; 827 pixels only within union of actual old/new creature body/paddle markers
+cue direct PASS exact state records (local render packet size normalized); 42 views; 14 changed; 2859 pixels only within union of actual old/new creature body/paddle markers
+cue orbit PASS exact state records (local render packet size normalized); 19 views; 18 changed; 6549 pixels only within union of actual old/new creature body/paddle markers
+cue close PASS exact state records (local render packet size normalized); 19 views; 16 changed; 12457 pixels only within union of actual old/new creature body/paddle markers
+full EXE/CUE exact 320
+direct EXE/CUE exact 42
+orbit EXE/CUE exact 19
+close EXE/CUE exact 19

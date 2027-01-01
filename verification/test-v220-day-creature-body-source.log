@@ -1,0 +1,10 @@
+C590.5 creature-orbit-awake-032.ppm: local percentile L1 182 -> 89; blue body max row span 31 -> 43 native pixels
+C590.5 creature-orbit-awake-080.ppm: local percentile L1 182 -> 129; blue body max row span 42 -> 56 native pixels
+C590.5 creature-orbit-awake-096.ppm: local percentile L1 230 -> 89; blue body max row span 36 -> 48 native pixels
+C591 creature-orbit-awake-032.ppm: local percentile L1 178 -> 97; blue body max row span 31 -> 43 native pixels
+C591 creature-orbit-awake-080.ppm: local percentile L1 178 -> 137; blue body max row span 42 -> 56 native pixels
+C591 creature-orbit-awake-096.ppm: local percentile L1 222 -> 97; blue body max row span 36 -> 48 native pixels
+C732 creature-orbit-awake-032.ppm: local percentile L1 285 -> 114; blue body max row span 31 -> 43 native pixels
+C732 creature-orbit-awake-080.ppm: local percentile L1 285 -> 96; blue body max row span 42 -> 56 native pixels
+C732 creature-orbit-awake-096.ppm: local percentile L1 369 -> 114; blue body max row span 36 -> 48 native pixels
+PASS nine local color comparisons improve, including held-out C732; wider blue bell visible in three actual close views. Not a global fidelity score or species identification.

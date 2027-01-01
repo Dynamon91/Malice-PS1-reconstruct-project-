@@ -1,0 +1,50 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v220-creature-body4/build/malice-calibration.exe[+cue] (1638400 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:74
+End 00:12:74 (sector 974)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+CREATURE idle 0 frame 662 root 0 0 -170 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 51660 drop 0
+CREATURE near-idle 0 frame 688 root 0 0 83 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 57708 drop 0
+CREATURE orbit-idle 16 frame 704 root 0 0 83 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 56976 drop 0
+CREATURE orbit-idle 32 frame 720 root 0 0 83 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 47144 drop 0
+CREATURE orbit-idle 48 frame 736 root 0 0 83 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 45628 drop 0
+CREATURE orbit-idle 64 frame 752 root 0 0 83 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 57264 drop 0
+CREATURE orbit-idle 80 frame 768 root 0 0 83 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 35748 drop 0
+CREATURE orbit-idle 96 frame 784 root 0 0 83 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 38768 drop 0
+CREATURE orbit-idle 112 frame 800 root 0 0 83 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 48888 drop 0
+CREATURE orbit-idle 128 frame 816 root 0 0 83 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 57504 drop 0
+CREATURE awake 0 frame 1009 root 0 0 248 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 55492 drop 0
+CREATURE orbit-awake 16 frame 1025 root 0 0 248 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 57096 drop 0
+CREATURE orbit-awake 32 frame 1041 root 0 0 248 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 49412 drop 0
+CREATURE orbit-awake 48 frame 1057 root 0 0 248 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 49412 drop 0
+CREATURE orbit-awake 64 frame 1073 root 0 0 248 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 49060 drop 0
+CREATURE orbit-awake 80 frame 1089 root 0 0 248 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 37428 drop 0
+CREATURE orbit-awake 96 frame 1105 root 0 0 248 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 39308 drop 0
+CREATURE orbit-awake 112 frame 1121 root 0 0 248 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 49524 drop 0
+CREATURE orbit-awake 128 frame 1137 root 0 0 248 heading 0 page 0 hit 0 slash 0 quake 0 enemy 0 hp 5 packetbytes 54992 drop 0
+PASS CREATURE actual camera orbits around idle and awake poses
+Lightrec RAM usage: IR 209 KiB, CODE 1031 KiB, MIPS 202 KiB, TOTAL 4148 KiB, avg. IPI 5.082246

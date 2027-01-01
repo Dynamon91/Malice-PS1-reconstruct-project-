@@ -1033,20 +1033,28 @@ static __attribute__((noinline)) void day_creature_near(void){
  int alert=day_enemy?128:clamp((260-abs_i(dx)-abs_i(dz))*128/150,0,128);
  int face=abs_i(dx)*2<abs_i(dz)?(dz>=0?0:2048):abs_i(dz)*2<abs_i(dx)?(dx>=0?1024:3072):(dx>=0?(dz>=0?512:1536):(dz>=0?3584:2560));
  int h=34+alert*64/128,capy=-h;
- Pos bodytop[8],bodybase[8],capcrown[8],caprim[8],capunder[8];
+ Pos bodytop[8],bodywaist[8],bodybell[8],bodybase[8],capcrown[8],caprim[8],capunder[8];
  for(int i=0;i<8;i++){
   int ang=i*512;
-  bodytop[i]=day_creature_p(x,y,z,ang,25,capy);
-  bodybase[i]=day_creature_p(x,y,z,ang,39+alert/32,-4);
+  /* C590.5: narrow upper shaft, rounded shoulder and flared lower bell.
+   * Keep the original root and height; the bottom narrows under the flare. */
+  int wide=39+alert/32;
+  bodytop[i]=day_creature_p(x,y,z,ang,23,capy);
+  bodywaist[i]=day_creature_p(x,y,z,ang,27+alert/32,-h*3/5);
+  bodybell[i]=day_creature_p(x,y,z,ang,wide+12+alert/32,-h/5);
+  bodybase[i]=day_creature_p(x,y,z,ang,wide-10,-4);
   capcrown[i]=day_creature_p(x,y,z,ang,30,capy-13+alert*3/128);
   caprim[i]=day_creature_p(x,y,z,ang,56,capy-6);
   capunder[i]=day_creature_p(x,y,z,ang,43,capy+4);
  }
  Pos top={x,y+capy-15+alert*3/128,z},under={x,y+capy+8,z};
- unsigned pale=day_creature_colour(0xa6c0bf,0x235f9b,alert),shade=day_creature_colour(0x536d78,0x163758,alert);
+ unsigned pale=day_creature_colour(0xa6c0bf,0x0963b4,alert),shade=day_creature_colour(0x536d78,0x055894,alert);
  for(int i=0;i<8;i++){
   int k=(i+1)&7;
-  quad(bodytop[i],bodytop[k],bodybase[i],bodybase[k],(i&1)?shade:pale);
+  unsigned base=(i&1)?shade:pale;
+  quad(bodytop[i],bodytop[k],bodywaist[i],bodywaist[k],tint(base,242));
+  quad(bodywaist[i],bodywaist[k],bodybell[i],bodybell[k],base);
+  quad(bodybell[i],bodybell[k],bodybase[i],bodybase[k],tint(base,225));
   day_creature_cap_face(top,capcrown[i],capcrown[k],x,z);
   day_creature_cap_face(capcrown[i],capcrown[k],caprim[i],x,z);
   day_creature_cap_face(capcrown[k],caprim[k],caprim[i],x,z);
@@ -1056,7 +1064,7 @@ static __attribute__((noinline)) void day_creature_near(void){
  if(alert>=20){
   // Dark face markings on the blue body; camera-facing side follows
   // the existing centre and not an independent collision entity.
-  int rr=35+alert/40,side=12,yy=y-h*3/5;
+  int rr=29+alert/32,side=10,yy=y-h*3/5;
   int cs=icos(face),sn=isin(face);
   for(int sign=-1;sign<=1;sign+=2){
    Pos p={x+mul(rr,sn)+mul(side*sign,cs),yy,z+mul(rr,cs)-mul(side*sign,sn)};
@@ -1064,18 +1072,28 @@ static __attribute__((noinline)) void day_creature_near(void){
    Pos c={p.x-mul(4,cs),p.y+5,p.z+mul(4,sn)},d={p.x+mul(4,cs),p.y+5,p.z-mul(4,sn)};
    quad(a,b,c,d,0x101b2a);
   }
-  Pos p={x+mul(rr+2,sn),yy+14,z+mul(rr+2,cs)};
+  int mouthr=rr+clamp(14*(39+alert/32+12+alert/32-(27+alert/32))/(h*2/5),0,24);
+  Pos p={x+mul(mouthr,sn),yy+14,z+mul(mouthr,cs)};
   quad((Pos){p.x-mul(9,cs),p.y-2,p.z+mul(9,sn)},(Pos){p.x+mul(9,cs),p.y-2,p.z-mul(9,sn)},(Pos){p.x-mul(6,cs),p.y+3,p.z+mul(6,sn)},(Pos){p.x+mul(6,cs),p.y+3,p.z-mul(6,sn)},0x192a3a);
  }
+ /* C590.5/591 dark appendages bend at a narrow joint and finish in
+  * broad angular paddles. The rise, sway, low-alert retraction and
+  * maximum extent are still independently estimated visual motion. */
  for(int i=0;i<4;i++){
   int ang=face+512+i*1024,spread=26+alert*75/128;
   int sway=mul(alert/10,isin(g_trace.frames*150+i*713)),h2=-7-alert*22/128+sway;
+  int bend=alert*18/128,elbow=(29+spread)/2;
   Pos a=day_creature_p(x,y,z,ang-100,29,-h/4),
       b=day_creature_p(x,y,z,ang+100,29,-h/4),
-      c=day_creature_p(x,y,z,ang-220,spread-6,h2),
-      d=day_creature_p(x,y,z,ang+220,spread-6,h2),
-      e=day_creature_p(x,y,z,ang,spread+5,h2+4);
-  quad(a,b,c,d,0x101821);tri(c,d,e,0x142127);
+      c=day_creature_p(x,y,z,ang-145,elbow,h2-bend),
+      d=day_creature_p(x,y,z,ang+145,elbow,h2-bend),
+      e=day_creature_p(x,y,z,ang-235,spread-6,h2+2),
+      f=day_creature_p(x,y,z,ang+235,spread-6,h2+2),
+      g=day_creature_p(x,y,z,ang-105,spread+5,h2+6),
+      j=day_creature_p(x,y,z,ang+105,spread+5,h2+6);
+  quad(a,b,c,d,0x080f1b);
+  quad(c,d,e,f,0x111d2a);
+  quad(e,f,g,j,0x090d18);
  }
  if(day_enemy)day_contact_flash(x,y,z,age);
 }
