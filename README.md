@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.159`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.160`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.159 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.159/malice-calibration.exe) |
-| v0.159 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.159/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.159/malice-calibration.cue) |
+| v0.160 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.160/malice-calibration.exe) |
+| v0.160 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.160/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.160/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.159/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.160/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.159 feline eye proof](verification/test-cat-eye-v159.log) verifies 106 matched native views against a face-only GPU marker and confirms correct texture re-entry. [Clean build comparison](verification/verify-v159-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata. Prior verified versions and evidence remain available.
+**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.160 witch-house collision proof](verification/test-witch-side-v160.log) verifies the corrected side approach, jump and retreat and preserves all 320 fresh controller-suite images. [Clean build comparison](verification/verify-v160-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata. Prior verified versions and evidence remain available.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -38,7 +38,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 | Recorded selector | Location | Reconstruction status |
 |---|---|---|
 | 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation; refined rider appendages and head and local illumination, bark and forest floor materials, sculpted trunks and roots, round luminous orb and separate leading form; refined six tutorial pages and late tunnel geometry/material/flame opening/illumination, golden ground motif red heart and warning signs, outdoor flame arches and stumps; lossless atlas memory optimization and late exterior green lighting, golden bark material and side branch, broader airborne appendage animation and red rider lighting and bent green-crowned stalk and gold crystals |
-| 6 / 1 / 2 | Feline woods, witch, nest, lily pond | Partial playable native recreation; refined feline head and elongated green eyes, body, elongated curved brush silhouette and pond; corrected unsupported floor movement and stationary blocked gait; witch silhouette and hands refined |
+| 6 / 1 / 2 | Feline woods, witch, nest, lily pond | Partial playable native recreation; refined feline head and elongated green eyes, body, elongated curved brush silhouette and pond; corrected unsupported floor movement and stationary blocked gait; witch silhouette and hands refined; corrected witch-house side collision |
 | 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight and muted emerald terrain and late folded leaf clumps; flared opponent mallet with integrated cross, tapered opponent shell with elongated sockets and blue-rim cap; revised human Alice, elongated green eyes, pale angular hands and cuffs, compact ponytails and separated forehead locks, olive Bat shaft and silver relief, boots, riddle speaker skull, robe, collar and upright form, hut and flanking scenic cliffs |
 | 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation; sculpted orange-green plant and early ochre floor/shadows and layered rocks, bark, late floor lighting and flank refined; solid flared trunk bases and corrected blocked gait/footprints; lossless texture memory optimization |
 | 6 / 1 / 9 | Fiery interior | Partial playable native recreation; corridor materials, boundary, rings, wedge, scenic forms and lighting refined |
@@ -47,7 +47,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.159, elongated green feline eyes):** Re-examination of later PS1 footage C at 460.75 and 462.00 seconds informs taller dark eye sockets, more vertical green irises and the pale lateral facial mask. Native geometry, animation and gameplay are retained. [Evidence notes](docs/cat-eye-v159.md).
+**Latest milestone (v0.160, witch-house side collision):** The feline root no longer enters the tapered side wall during a lateral approach. The actual facade dimensions now define a conservative clearance envelope; the prior doorway, jump, retreat and render geometry are retained. [Evidence notes](docs/witch-side-v160.md).
 
 **Next:** verify blocked movement in other areas and collision behavior, and continue evidence-guided character, scene and interface refinement. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 

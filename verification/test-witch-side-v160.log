@@ -1,0 +1,7 @@
+PASS only cat_witch.h guest changes, shared original facade ring values and renderer exact
+PASS independent radial-clearance coverage: 652143 reachable local integer centers,417474 unsafe within112 of low trapezoids; old local door guard accepted125336, new0
+PASS exe: identical approach x462 z6955; old walk x275/head penetrates wall, new x407/35 blocked; jump apex-132/30 blocked exact, retreat132 retained
+PASS exe: 186 prior model/witch/day views plus10 sand collision views and all tagged states exact; feline gait state exact; 240 control checks
+PASS cue: identical approach x462 z6955; old walk x275/head penetrates wall, new x407/35 blocked; jump apex-132/30 blocked exact, retreat132 retained
+PASS cue: 186 prior model/witch/day views plus10 sand collision views and all tagged states exact; feline gait state exact; 240 control checks
+PASS all 320 fresh controller-suite images byte-identical to v0.159

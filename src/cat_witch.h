@@ -1,6 +1,11 @@
 /* C 319–354s: estimated local stone approach and facade, supported by
  * user-01 still. Independent geometry/materials; not a recovered map. */
 enum {WITCH_Z=6820,WITCH_PAGES=12,WITCH_MAIN_END=11};
+/* Shared existing facade ring dimensions. Low three rings supply a
+ * conservative root-clearance envelope, not recovered collision data. */
+static const short witch_house_y[]={0,-210,-430,-625,-805},
+ witch_house_w[]={235,275,315,470,580},witch_house_depth[]={300,320,350,380,390};
+
 static unsigned witch_spores,witch_mushrooms,witch_repeat,witch_repeat_armed;
 static const PackedTexture witch_text[WITCH_PAGES]={
  PACKED_TEXTURE(cat_witch_dialog0_tex),PACKED_TEXTURE(cat_witch_dialog1_tex),PACKED_TEXTURE(cat_witch_dialog2_tex),PACKED_TEXTURE(cat_witch_dialog3_tex),
@@ -95,6 +100,16 @@ static void witch_mushroom_draw(void){
 }
 static int witch_solid(int x,int z){
  if(z>WITCH_Z-140&&abs_i(x)<270)return 1;
+ // Preserve the established doorway guard. Expand the low facade's
+ // tapered trapezoids along their planes by the feline root clearance:
+ // 112 front/back; 115 horizontal covers the shallow sloped side.
+ int dz=z-WITCH_Z;
+ if(dz>=-112&&dz<=witch_house_depth[2]+112){
+  for(int j=0;j<3;j++){
+   int w=witch_house_w[j],d=witch_house_depth[j];
+   if(dz<=d+112&&4*d*abs_i(x)+w*dz<4*d*(w+115))return 1;
+  }
+ }
  int a=x+510,b=z-(WITCH_Z-180);if(a*a+b*b<265*265)return 1;
  a=x-710;b=z-(WITCH_Z-50);if(a*a+b*b<195*195)return 1;
  return 0;
@@ -310,9 +325,8 @@ static void witch_architecture(void){
  int z=WITCH_Z;
  // Curving tapered front: broader at eaves, smaller at base.
  // Front ring dimensions follow high-resolution user still; unseen sides approximate.
- static const short yy[]={0,-210,-430,-625,-805},ww[]={235,275,315,470,580},depths[]={300,320,350,380,390};
  for(int j=0;j<4;j++){
-  int y0=yy[j],y1=yy[j+1],w0=ww[j],w1=ww[j+1],d0=depths[j],d1=depths[j+1];
+  int y0=witch_house_y[j],y1=witch_house_y[j+1],w0=witch_house_w[j],w1=witch_house_w[j+1],d0=witch_house_depth[j],d1=witch_house_depth[j+1];
   // vertical dark doorway cut from lower front centre; opening rendered as black recess.
   if(j==0){
    witch_stonequad((Pos){-w0,y0,z},(Pos){-128,y0,z},(Pos){-w1,y1,z},(Pos){-137,y1,z},0,32,30,63);
