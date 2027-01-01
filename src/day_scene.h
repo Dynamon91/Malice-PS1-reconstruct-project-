@@ -1817,6 +1817,7 @@ static __attribute__((noinline)) void day_key_contact_shadow(void){
 static void day_render(void){
  day_clip_count=day_clip_ground=day_clip_emit=day_screen_clip=day_horizon_packets=0;day_haze_columns=day_haze_tiles=day_haze_cutoff=0;day_far_islets=day_fern_mask=day_fern_polys=0;day_haze=day_haze_level();
  if(day_intro_tick&&day_intro_tick<840){day_intro_render();return;}
+ day_early_hair_update(!day_invited);
  if(!day_bark_ready)day_tree_material_load();
  day_sky();day_terrain();day_waterfall();day_haze_backdrop();day_haze_forms();day_leaf_border();day_tree();day_mush();day_nest_render();day_mound();day_skull_ground();day_bone_render();day_skull_render();day_cliff_decor();for(int i=0;i<3;i++)day_cliff_cap(i);day_cliff_marker();day_bird_draw();day_exit_draw();
  // Distant visual elements only, no traversable floating island topology yet.

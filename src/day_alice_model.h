@@ -6,7 +6,22 @@
 #include "day_alice_hair_texture.h"
 #include "day_alice_clothing_texture.h"
 static uint16_t day_alice_facepage,day_alice_blinkpage,day_bat_woodpage,day_bat_metalpage,day_alice_hairpage,day_alice_clothingpage;
+/* Independent early daylight palette changes, at the same original
+ * hair VRAM coordinates. The later route and all other forms retain
+ * their original texture and local shade. */
+static unsigned day_hair_material_level;
+static __attribute__((noinline)) void day_early_hair_update(int allowed){
+ unsigned level=0;
+ if(allowed&&day_mode&&!day_riding&&!day_hurt_timer){
+  level=player.z<1560?2:player.z<1800?1:0;
+ }
+ if(level==day_hair_material_level)return;
+ RECT r={960,448,64,64};
+ const uint16_t *src=level==2?day_alice_hair_warm:level==1?day_alice_hair_half:day_alice_hair;
+ DrawSync(0);LoadImage(&r,(const uint32_t*)src);DrawSync(0);day_hair_material_level=level;
+}
 static void day_alice_load(void){
+ day_hair_material_level=0;
  RECT f={832,448,64,64},b={896,448,64,64},w={640,448,64,64},m={704,448,64,64},h={960,448,64,64},c={960,320,64,64};
  DrawSync(0);LoadImage(&f,(const uint32_t*)day_alice_face);DrawSync(0);
  LoadImage(&b,(const uint32_t*)day_alice_blink);DrawSync(0);

@@ -1,0 +1,10 @@
+C590.5 local orbit 0: RGB percentile L1 280 -> 239, 3420 changed pixels only within actual hair texture support
+C590.5 local orbit 1: RGB percentile L1 256 -> 215, 2725 changed pixels only within actual hair texture support
+C590.5 local orbit 7: RGB percentile L1 248 -> 191, 2869 changed pixels only within actual hair texture support
+C591 local orbit 0: RGB percentile L1 287 -> 228, 3420 changed pixels only within actual hair texture support
+C591 local orbit 1: RGB percentile L1 263 -> 204, 2725 changed pixels only within actual hair texture support
+C591 local orbit 7: RGB percentile L1 263 -> 180, 2869 changed pixels only within actual hair texture support
+C730 local orbit 3: RGB percentile L1 134 -> 66, 1653 changed pixels only within actual hair texture support
+C730 local orbit 4: RGB percentile L1 136 -> 91, 1607 changed pixels only within actual hair texture support
+C730 local orbit 5: RGB percentile L1 146 -> 74, 1687 changed pixels only within actual hair texture support
+PASS nine selected local color comparisons improve, C730 held out; not a global fidelity score or exact light rig.

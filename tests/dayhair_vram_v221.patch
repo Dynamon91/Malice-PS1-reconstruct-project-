@@ -1,0 +1,32 @@
+--- a/src/day_alice_model.h
++++ b/src/day_alice_model.h
+@@ -9,6 +9,20 @@
+ /* Independent early daylight palette changes, at the same original
+  * hair VRAM coordinates. The later route and all other forms retain
+  * their original texture and local shade. */
++/* Diagnostic readback only: real texture levels and unchanged adjacent
++ * face, blink and clothing words after each native upload. */
++static volatile uint32_t hairvram[8];
++static uint16_t hairread[4096] __attribute__((aligned(4)));
++static void day_hair_material_check(unsigned level,const uint16_t*src){
++ RECT h={960,448,64,64},f={832,448,64,64},b={896,448,64,64},c={960,320,64,64};
++ uint32_t hash=2166136261u,bad=0,adj=0;
++ DrawSync(0);StoreImage(&h,(uint32_t*)hairread);DrawSync(0);
++ for(unsigned i=0;i<4096;i++){uint16_t v=hairread[i];bad+=v!=src[i];hash=(hash^(v&255))*16777619u;hash=(hash^(v>>8))*16777619u;}
++ StoreImage(&f,(uint32_t*)hairread);DrawSync(0);for(unsigned i=0;i<4096;i++)adj+=hairread[i]!=day_alice_face[i];
++ StoreImage(&b,(uint32_t*)hairread);DrawSync(0);for(unsigned i=0;i<4096;i++)adj+=hairread[i]!=day_alice_blink[i];
++ StoreImage(&c,(uint32_t*)hairread);DrawSync(0);for(unsigned i=0;i<4096;i++)adj+=hairread[i]!=day_alice_clothing[i];
++ hairvram[level]++;hairvram[3+level]=hash;hairvram[6]+=bad;hairvram[7]+=adj;
++}
+ static unsigned day_hair_material_level;
+ static __attribute__((noinline)) void day_early_hair_update(int allowed){
+  unsigned level=0;
+@@ -18,7 +32,7 @@
+  if(level==day_hair_material_level)return;
+  RECT r={960,448,64,64};
+  const uint16_t *src=level==2?day_alice_hair_warm:level==1?day_alice_hair_half:day_alice_hair;
+- DrawSync(0);LoadImage(&r,(const uint32_t*)src);DrawSync(0);day_hair_material_level=level;
++ DrawSync(0);LoadImage(&r,(const uint32_t*)src);DrawSync(0);day_hair_material_level=level;day_hair_material_check(level,src);
+ }
+ static void day_alice_load(void){
+  day_hair_material_level=0;

@@ -1,0 +1,12 @@
+PASS exact source diff only independent local hair material levels and upload state; original atlas, geometry, animation, collision and other assets unchanged
+exe full PASS exact state records; 320 views; 51 changed; 84959 pixels only within actual hair texture marker
+exe short PASS exact state records; 38 views; 38 changed; 76572 pixels only within actual hair texture marker
+exe boundary PASS exact state records; 5 views; 4 changed; 4285 pixels only within actual hair texture marker
+cue full PASS exact state records; 320 views; 51 changed; 84959 pixels only within actual hair texture marker
+cue short PASS exact state records; 38 views; 38 changed; 76572 pixels only within actual hair texture marker
+cue boundary PASS exact state records; 5 views; 4 changed; 4285 pixels only within actual hair texture marker
+full EXE/CUE exact 320
+short EXE/CUE exact 38
+boundary EXE/CUE exact 5
+exe PASS five actual uploads across all three levels and return; 4096 material words + 12288 adjacent face/blink/clothing words exact each; hashes 4f78c373 2359fb48 35a1002f
+cue PASS five actual uploads across all three levels and return; 4096 material words + 12288 adjacent face/blink/clothing words exact each; hashes 4f78c373 2359fb48 35a1002f
