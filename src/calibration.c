@@ -189,6 +189,7 @@ static int moon_cam_sqrt(int n){
  while(b>x)b>>=2;while(b){if(x>=r+b){x-=r+b;r=(r>>1)+b;}else r>>=1;b>>=2;}return (int)r;
 }
 static int day_haze_level(void);
+static int day_cap_camera_weight(void);
 static void camera(void){
  int cs=icos(yaw),sn=isin(yaw),cp=forest_mode?3473:3790,sp=forest_mode?2171:1550;
  if(forest_mode&&b_controls){cp=icos(364+look_pitch);sp=isin(364+look_pitch);}
@@ -239,6 +240,18 @@ static void camera(void){
    h+=mul((ride?800:closeup?460:500)-h,f);
    cp+=mul((ride?3100:3030)-cp,f);sp+=mul((ride?2684:2756)-sp,f);
    e=(Pos){player.x-mul(sn,d),player.y-h,player.z-mul(cs,d)};
+  }
+ }
+ // C602–606: low cap invitation framing, easing into the existing
+ // high flight camera. Visual interpolation only: movement, jump and
+ // ride-state timing are deliberately untouched.
+ if(day_mode){
+  int w=day_cap_camera_weight();
+  if(w){
+   cp+=mul(4076-cp,w);sp+=mul(-400-sp,w);
+   int loweye=day_riding?player.y-290:-308;
+   if(loweye>-308)loweye=-308;
+   e.y+=mul(loweye-e.y,w);
   }
  }
  int moon_camera_focal=210;moon_camera_blocked=0;

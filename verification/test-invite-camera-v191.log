@@ -1,0 +1,16 @@
+PASS only camera presentation and panorama height changed; movement, caption, jump, ride, collision, original timing untouched
+exe invite PASS 367 exact control records, zero drops; 258 matched views, 116 changed 7417565 pixels; full ride views after tick 100 exact
+exe PASS cap orbit 128 actual yaw records, min trunk center clearance 408.0 (trunk radius 280)
+exe orbit PASS 495 exact control records, zero drops; 386 matched views, 244 changed 15903326 pixels; full ride views after tick 100 exact
+exe native timing PASS C daylight 600 VBlanks updates 120 max polygons 1470 overflow 0 -> PASS C daylight 600 VBlanks updates 120 max polygons 1343 overflow 0
+exe PASS 240 controls, six bird records; three relevant views changed 196363 pixels, other 317 exact
+cue invite PASS 367 exact control records, zero drops; 258 matched views, 116 changed 7417565 pixels; full ride views after tick 100 exact
+cue PASS cap orbit 128 actual yaw records, min trunk center clearance 408.0 (trunk radius 280)
+cue orbit PASS 495 exact control records, zero drops; 386 matched views, 244 changed 15903326 pixels; full ride views after tick 100 exact
+cue native timing PASS C daylight 600 VBlanks updates 120 max polygons 1470 overflow 0 -> PASS C daylight 600 VBlanks updates 120 max polygons 1343 overflow 0
+cue PASS 240 controls, six bird records; three relevant views changed 196363 pixels, other 317 exact
+invite-camera3 EXE/CUE 258 matched native images, all exact
+invite-orbit EXE/CUE 386 matched native images, all exact
+full3 EXE/CUE 320 matched native images, all exact
+Source-local cap silhouette comparison (320x240 supplied video C605, C606.25, C606.5, threshold r>1.6*g+10, r+b>2.5*g+25, r>30, largest connected component in x86–274/y146–239): centroid y219.1/211.8/197.5. Native stationary dismissal matched shot old centroid y172.7 and revised y207.1, bounds old x128..190/y153..189, new x121..197/y193..220. Different camera positions, video compression, unresolved geometry and no global fidelity score.
+PS1 Museum technical account (https://www.playstationmuseum.com/malice.html) describes level-specific gravity settings but supplies no values. No alteration to jump dynamics is inferred from cut footage, and current input lock and ride route remain reconstruction choices.

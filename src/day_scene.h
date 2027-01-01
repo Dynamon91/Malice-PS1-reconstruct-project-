@@ -595,6 +595,14 @@ static int day_haze_level(void){
  if(z<x)x=z;if(end<x)x=end;
  return mul(mul(x,x),3*4096-2*x);
 }
+/* Presentation-only blend; no assumption about unseen source inputs
+ * or exact gravity. Once ride haze begins it also reduces the low view. */
+static int day_cap_camera_weight(void){
+ if(!day_flycam)return 0;
+ int w=day_riding?4096-clamp(day_ride_tick*4096/100,0,4096):4096;
+ if(day_riding)w=mul(w,4096-day_haze_level());
+ return w;
+}
 static unsigned day_haze,day_haze_cutoff,day_haze_columns,day_haze_tiles;
 static unsigned day_water_fade_strips;
 static void day_water_fades(int xl,int xr,int zl,int zr,int haze){
@@ -1325,7 +1333,7 @@ static void day_sky(void){
   int x0=done*320/112,x1=(done+span)*320/112;
   if(next+sizeof(POLY_FT4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
   POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);
-  int sy=-mul(96,day_haze);setXY4(p,x0,sy,x1,sy,x0,120+sy,x1,120+sy);setUV4(p,local,0,local+span-1,0,local,63,local+span-1,63);
+  int sy=-mul(96,day_haze),bottom=120+mul(25,day_cap_camera_weight());setXY4(p,x0,sy,x1,sy,x0,bottom+sy,x1,bottom+sy);setUV4(p,local,0,local+span-1,0,local,63,local+span-1,63);
   p->tpage=day_horizon_pages[page];p->clut=day_horizon_palette;addPrim(db[active].ot+OT_LEN-1,p);next+=sizeof(*p);
   day_horizon_packets++;done+=span;u=(u+span)&511;
  }
