@@ -887,3 +887,14 @@ The native version replaces the orange ellipsoid and protruding round eyes with 
 Both native formats pass all 240 existing controller checks under PCSX-ReARMed HLE. A matched two-zoom orbit yields 32 native frames per format: 26 differ (15,557 local changed pixels), the common shell-omitted guest is used to inspect each region, and 256 normalized native state records match exactly with zero GPU rejects. Peak workload is 66,816 / 59,056 packet bytes. All 45 separate late-leaf, cat boundary and blocked sand gait/footprint captures per format and their tagged state records remain exact. The 320 fresh controller-suite images have 10 opponent-local changes (2,905 pixels) and 310 byte-identical images; no global fidelity percentage is implied. Clean rebuilt EXE/CUE are byte-identical; 837 disc sectors match outside generated timestamp/EDC/ECC fields. The native highest allocated address is 0x801f4af0, leaving a 46,336-byte geometric gap, not measured runtime free RAM. Real PS1 hardware remains untested.
 
 See [evidence notes](day-foe-mask-v156.md).
+
+
+### v0.157 grounded feline locomotion
+
+When the feline root is stationary against a solid boundary, directional input previously advanced the running animation and step counter. Movement now advances the feline gait only with actual grounded displacement; airborne motion, the initial jump input and intended facing are retained. The non-feline paths sharing the update routine preserve their prior behavior. No collision dimensions, models, textures or gameplay route are changed.
+
+A real native controller probe walks to x=-1419,z=-173 in the cat forest, then holds left for another 35 collision updates. The previous guest records 35 active gait samples and 35 extra steps while stationary; the corrected guest records 35 idle samples and no extra steps. Heading 3072 and actual collision count remain exact. A direction-held jump still reaches apex -132 with 27 collision updates and 22 sampled airborne gait states, and a retreat moves 330 units with 30 actual steps, heading 1024 and no collision; release returns to idle. Both EXE and CUE produce matching probe images and state. Of six paired target views, five contain 8,350 local gait-phase pixel differences; the final retreat view is identical. The comparisons were visually inspected.
+
+Both native formats pass all 240 controls. All 74 earlier foe/leaf/sand captures and tagged state records per format remain exact. The 320 fresh controller-suite images have two feline gait-related visual changes (2,437 pixels) and 318 byte-identical images. Clean EXE/CUE identical; 838 disc sectors match outside generated timestamp/EDC/ECC fields. Native highest allocated address 0x801f4d70 leaves a 45,696-byte geometric gap, not measured runtime free RAM. Tested in PCSX-ReARMed HLE, not physical PS1.
+
+See [evidence notes](cat-gait-v157.md).

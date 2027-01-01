@@ -1,0 +1,5 @@
+PASS exe: 35 stationary collisions unchanged, gait and steps 35→0; orientation retained, jump apex -132/27 collisions/22 airborne samples, retreat330 with30 actual steps, release idle; 6 native views/5 changed8350 pixels
+PASS exe: 74 earlier foe/leaf/sand captures and all tagged states byte-exact, 240 controls
+PASS cue: 35 stationary collisions unchanged, gait and steps 35→0; orientation retained, jump apex -132/27 collisions/22 airborne samples, retreat330 with30 actual steps, release idle; 6 native views/5 changed8350 pixels
+PASS cue: 74 earlier foe/leaf/sand captures and all tagged states byte-exact, 240 controls
+PASS 320 full controller-suite images: 2 feline gait phase changes, 2437 local pixels, 318 byte-identical

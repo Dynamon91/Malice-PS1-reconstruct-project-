@@ -318,12 +318,16 @@ static void step(unsigned keys){
   if(pressed&PAD_CIRCLE){cat_startle_timer=20;cat_swipe_timer=0;cat_startles++;}
   if(pressed&PAD_SQUARE){cat_swipe_timer=16;cat_startle_timer=0;cat_swipes++;}
  }
+ int oldx=player.x,oldz=player.z;
  int cs=icos(yaw),sn=isin(yaw);
  int nx=player.x+mul(cs,dx*11)+mul(sn,dz*11),nz=player.z-mul(sn,dx*11)+mul(cs,dz*11);
  nx=clamp(nx,cat_mode?-7650:forest_mode?-1170:-1000,cat_mode?1420:forest_mode?1170:1000);nz=clamp(nz,forest_mode?-650:-120,cat_mode?7250:forest_mode?1580:2000);
  if(!solid(nx,nz)||(!forest_mode&&player.y<-100)){player.x=nx;player.z=nz;}else g_trace.collisions++;
- alice_motion=!!(dx||dz);
- if(dx||dz){steps++;int target=dz>0?(dx>0?512:dx<0?-512:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(target+yaw)&4095;}
+ // In feline areas, a stationary grounded root must not advance running
+ // poses; retain intended facing and the normal airborne animation.
+ int moved=player.x!=oldx||player.z!=oldz;
+ alice_motion=!!(dx||dz)&&(!cat_mode||!grounded||moved||(pressed&PAD_CROSS&&!cam_mod));
+ if(dx||dz){if(alice_motion)steps++;int target=dz>0?(dx>0?512:dx<0?-512:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(target+yaw)&4095;}
  if(cat_mode&&grounded&&(witch_floor(player.x,player.z,player.y)<pond_floor(player.x,player.z,player.y)?witch_floor(player.x,player.z,player.y):pond_floor(player.x,player.z,player.y))>player.y){cat_raised_pond_air=player.x<-4300&&player.y<0;grounded=0;vy=0;jump_age=0;}
  if(pressed&PAD_SELECT)closeup^=1;
  if(!cam_mod&&(pressed&PAD_CROSS)){
