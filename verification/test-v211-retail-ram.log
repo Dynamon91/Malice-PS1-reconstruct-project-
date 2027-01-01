@@ -1,0 +1,6 @@
+malice-ps1-v211-health-glyphs2/build
+PASS retail alloc/load: ELF highest allocated 801e60bc; PT_LOAD end 801e60bc; EXE padded end 80197800; exact EXE embedded in BIN
+PASS boot metadata: entry 800864d0; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 106292 bytes (not runtime free memory)
+malice-ps1-v211-clean/build
+PASS retail alloc/load: ELF highest allocated 801e60bc; PT_LOAD end 801e60bc; EXE padded end 80197800; exact EXE embedded in BIN
+PASS boot metadata: entry 800864d0; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 106292 bytes (not runtime free memory)

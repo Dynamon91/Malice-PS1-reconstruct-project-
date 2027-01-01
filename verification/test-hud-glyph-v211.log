@@ -1,0 +1,24 @@
+PASS 6 unique health states, 2768 changed glyph words only, all 5760 heart words exactly unchanged; other sources exact
+exe full PASS exact trace, 320 views; 231 changed; 115478 pixels only in glyph HUD rectangle
+exe moonhazard-pace PASS exact trace, 40 views; 39 changed; 18554 pixels only in glyph HUD rectangle
+exe moonhazardclose-pace PASS exact trace, 40 views; 39 changed; 18551 pixels only in glyph HUD rectangle
+exe actual rendered numeral 0 best matching state, margin 28.6
+exe actual rendered numeral 1 best matching state, margin 46.34
+exe actual rendered numeral 2 best matching state, margin 29.76
+exe actual rendered numeral 3 best matching state, margin 41.67
+exe actual rendered numeral 4 best matching state, margin 30.41
+exe actual rendered numeral 5 best matching state, margin 26.93
+exe PASS full 12288 HUD VRAM word readback on each of 3 actual loads; hash b9d2cec2
+cue full PASS exact trace, 320 views; 231 changed; 115478 pixels only in glyph HUD rectangle
+cue moonhazard-pace PASS exact trace, 40 views; 39 changed; 18554 pixels only in glyph HUD rectangle
+cue moonhazardclose-pace PASS exact trace, 40 views; 39 changed; 18551 pixels only in glyph HUD rectangle
+cue actual rendered numeral 0 best matching state, margin 28.6
+cue actual rendered numeral 1 best matching state, margin 46.34
+cue actual rendered numeral 2 best matching state, margin 29.76
+cue actual rendered numeral 3 best matching state, margin 41.67
+cue actual rendered numeral 4 best matching state, margin 30.41
+cue actual rendered numeral 5 best matching state, margin 26.93
+cue PASS full 12288 HUD VRAM word readback on each of 3 actual loads; hash b9d2cec2
+full EXE/CUE exact 320
+moonhazard-pace EXE/CUE exact 40
+moonhazardclose-pace EXE/CUE exact 40
