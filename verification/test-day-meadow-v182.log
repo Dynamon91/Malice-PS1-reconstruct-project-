@@ -1,0 +1,13 @@
+PASS local rows only, cached green factors, prior shade evaluation and exact z1450 boundary; all other source, geometry and physics unchanged
+PASS exe: 23 camera views, 19 green-only changes, 435852 pixels; neutral actual rendering exactly equals prior build
+PASS exe: 380 real root-route records byte identical, camera/state trace exact
+PASS exe: all 240 controls, six bird records, and daylight pace 120/600 exact
+PASS cue: 23 camera views, 19 green-only changes, 435852 pixels; neutral actual rendering exactly equals prior build
+PASS cue: 380 real root-route records byte identical, camera/state trace exact
+PASS cue: all 240 controls, six bird records, and daylight pace 120/600 exact
+PASS full suite: 320 frames, 54 day-only green changes 1771712 pixels; remaining byte-identical; EXE/CUE exact
+PASS local root-start-000 (20, 165, 85, 220): RGB percentile distance 192 → 32 (different viewpoints)
+PASS local root-start-000 (190, 170, 255, 225): RGB percentile distance 279 → 58 (different viewpoints)
+PASS local root-climb-008 (20, 165, 85, 220): RGB percentile distance 162 → 62 (different viewpoints)
+PASS local root-climb-008 (190, 170, 255, 225): RGB percentile distance 343 → 117 (different viewpoints)
+PASS local root-side-008 (190, 170, 255, 225): RGB percentile distance 374 → 138 (different viewpoints)

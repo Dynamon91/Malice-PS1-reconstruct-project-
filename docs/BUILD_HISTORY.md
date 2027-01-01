@@ -1198,3 +1198,13 @@ An exhaustive 722,704-point integer lattice outside the solid trunk now matches 
 Both formats preserve all 240 controls and six bird records. Near-tree orbit x/z and 110 corrected angles remain exact, with the player and camera supported eight units higher; departure restores y0. Among 320 ordinary native screenshots, 16 daytime views change by 108,922 pixels; 304 remain byte-identical, and EXE/CUE agree. Independent clean EXE/BIN/CUE byte-identical (825 sectors). Highest allocated 0x801eea78, geometric linked gap 71,032 bytes to configured stack, not runtime free memory. Tested under PCSX-ReARMed HLE, not physical PS1.
 
 See [evidence notes](day-root-v181.md).
+
+## v0.182 — Day meadow emerald illumination
+
+The supplied C590/C592/C596 views and archived still show bright emerald grass with a softer shadow beside the large tree; the previous native meadow was dark green/teal. Independently calibrated green vertex modulation for the six early longitudinal rows retains the original texture, geometry, red/blue modulation and shading calculation. The blend tapers to the exact former values at z=1450. A first cached-light trial increased the native update rate and shifted unrelated animation frames, so it was rejected. The final implementation retains the previous shading evaluation and measured 120 updates/600 VBlanks.
+
+Actual matched native neutral-colour probes reproduce every baseline camera image exactly. In both formats, 23 camera views show 19 green-only changes (435,852 pixels); the 380 real root-route records, 240 controls, all six bird records, and camera traces remain exact. Across 320 ordinary native screenshots, 54 day-only views change by 1,771,712 pixels, exclusively in the green channel; other 266 views are byte identical. Five selected local RGB percentile comparisons (different source/native viewpoints, not overall fidelity metrics) improve 192→32, 279→58, 162→62, 343→117 and 374→138.
+
+An independent clean build yields byte-identical EXE/BIN/CUE (826 sectors); highest native allocation 0x801eef58 leaves geometric gap 69,784 bytes to the configured stack, not runtime free memory. Tested under PCSX-ReARMed HLE, not physical PS1.
+
+See [evidence notes](day-meadow-v182.md).

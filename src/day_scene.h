@@ -615,6 +615,34 @@ static void day_water_fades(int xl,int xr,int zl,int zr,int haze){
  }
  tpage=old;ground_pass=1;
 }
+/* Independently calibrated local meadow illumination from C590,
+ * C592/C596 and the archived still: emerald foreground and a softer
+ * tree-side shadow. Static native RGB modulation, no new geometry or
+ * texture pixels. Rows taper to the exact old colour at z=1450. */
+static const uint32_t day_meadow_light[7][6]={
+ {0x95c283,0xa0d38d,0x97ca84,0x88c977,0x88e177,0x93ec81},
+ {0x88ad77,0x8eb67c,0x7da16d,0x78b368,0x89e878,0x9aec87},
+ {0xa0d38d,0x98c585,0x87b676,0x88d077,0x95ec83,0x90ec7e},
+ {0x8ab179,0x6c815d,0x6b8f5c,0x8ad879,0x98ec85,0x90ec7e},
+ {0x89af78,0x667958,0x6b8e5c,0x8dd87b,0x95ec83,0x83e672},
+ {0x708265,0x6a7a60,0x7b9a70,0x8bbc7f,0x8ec882,0x86c57a},
+ {0x797979,0x818181,0x868686,0x858585,0x7c7c7c,0x717171}
+};
+static const uint32_t day_meadow_bank[7][2]={
+ {0x6f9162,0x6eb160},
+ {0x668159,0x73b165},
+ {0x789e69,0x6cb15e},
+ {0x67845a,0x6cb15e},
+ {0x66835a,0x62ac55},
+ {0x54614b,0x64935b},
+ {0x5a5a5a,0x545454}
+};
+/* Keep the existing per-vertex shading evaluation: the reconstructed
+ * simulation has frame-based animations, so avoid changing its cadence
+ * just to optimize the local green light. The table affects green only. */
+static inline unsigned day_meadow_tint(unsigned old,unsigned color){
+ return (old<<16)|(color&0xff00)|old;
+}
 static void day_terrain(void){
  uint16_t old=tpage;tpage=groundpage;
  // Tiled native water lower than the grassy bank, independent world-space mesh.
@@ -642,13 +670,22 @@ static void day_terrain(void){
  for(int i=0;i<DAY_NROWS-1;i++){
   int z=day_rows[i][0],z2=day_rows[i+1][0],l=day_rows[i][1],r=day_rows[i][2],l2=day_rows[i+1][1],r2=day_rows[i+1][2];
   if(abs_i((z+z2)/2-player.z)>2000)continue;
+  if(i<6){
+   day_lit_quad((Pos){l,0,z},(Pos){l+90,0,z},(Pos){l2,0,z2},(Pos){l2+90,0,z2},64,0,127,63,139,day_meadow_tint(day_grass_light(l+90,z)*3/4,day_meadow_bank[i][0]),139,day_meadow_tint(day_grass_light(l2+90,z2)*3/4,day_meadow_bank[i+1][0]));
+   day_lit_quad((Pos){r-135,0,z},(Pos){r,0,z},(Pos){r2-135,0,z2},(Pos){r2,0,z2},64,0,127,63,day_meadow_tint(day_grass_light(r-135,z)*3/4,day_meadow_bank[i][1]),139,day_meadow_tint(day_grass_light(r2-135,z2)*3/4,day_meadow_bank[i+1][1]),139);
+  }else{
   day_lit_quad((Pos){l,0,z},(Pos){l+90,0,z},(Pos){l2,0,z2},(Pos){l2+90,0,z2},64,0,127,63,139,day_grass_light(l+90,z)*3/4,139,day_grass_light(l2+90,z2)*3/4);
   day_lit_quad((Pos){r-135,0,z},(Pos){r,0,z},(Pos){r2-135,0,z2},(Pos){r2,0,z2},64,0,127,63,day_grass_light(r-135,z)*3/4,139,day_grass_light(r2-135,z2)*3/4,139);
+  }
   int divs=(i>=7&&abs_i((z+z2)/2-player.z)>1150)?2:5;
   for(int j=0;j<divs;j++){
    int a=l+90+(r-l-225)*j/divs,b=l+90+(r-l-225)*(j+1)/divs,c=l2+90+(r2-l2-225)*j/divs,d=l2+90+(r2-l2-225)*(j+1)/divs;
+   if(i<6)day_lit_quad((Pos){a,0,z},(Pos){b,0,z},(Pos){c,0,z2},(Pos){d,0,z2},0,0,63,63,
+    day_meadow_tint(day_grass_light(a,z),day_meadow_light[i][j]),day_meadow_tint(day_grass_light(b,z),day_meadow_light[i][j+1]),day_meadow_tint(day_grass_light(c,z2),day_meadow_light[i+1][j]),day_meadow_tint(day_grass_light(d,z2),day_meadow_light[i+1][j+1]));
+   else{
    day_lit_quad((Pos){a,0,z},(Pos){b,0,z},(Pos){c,0,z2},(Pos){d,0,z2},0,0,63,63,
     day_grass_light(a,z),day_grass_light(b,z),day_grass_light(c,z2),day_grass_light(d,z2));
+   }
   }
   ground_pass=0;
   day_lit_quad((Pos){l,0,z},(Pos){l2,0,z2},(Pos){l+40,170,z},(Pos){l2+40,170,z2},64,0,127,63,139,139,60,60);
