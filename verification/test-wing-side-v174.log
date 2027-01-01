@@ -1,0 +1,23 @@
+malice-ps1-v174-side-tree-probes/baseline-left/trace.log 562 roots inside 234 unique trunks 13 swept segments entering 247 min clearance 0 min swept 0 final hp/jumps/lands 5 0 0
+malice-ps1-v174-side-tree-balanced/build/edge-left-exe/trace.log 562 roots inside 0 unique trunks 0 swept segments entering 0 min clearance 33.0 min swept 33.0 final hp/jumps/lands 5 0 0
+PASS exe left: 234 penetrating roots → 0; 247 sampled swept segments → 0; same 562 updates
+malice-ps1-v174-side-tree-probes/baseline-right/trace.log 562 roots inside 125 unique trunks 10 swept segments entering 137 min clearance 0 min swept 0 final hp/jumps/lands 5 0 0
+malice-ps1-v174-side-tree-balanced/build/edge-right-exe/trace.log 562 roots inside 0 unique trunks 0 swept segments entering 0 min clearance 32.47 min swept 32.47 final hp/jumps/lands 5 0 0
+PASS exe right: 125 penetrating roots → 0; 137 sampled swept segments → 0; same 562 updates
+malice-ps1-v174-side-tree-probes/baseline-jump/trace.log 562 roots inside 232 unique trunks 13 swept segments entering 245 min clearance 0 min swept 0 final hp/jumps/lands 5 3 3
+malice-ps1-v174-side-tree-balanced/build/edge-jump-exe/trace.log 562 roots inside 0 unique trunks 0 swept segments entering 0 min clearance 33.0 min swept 33.0 final hp/jumps/lands 5 3 3
+PASS exe jump: 232 penetrating roots → 0; 245 sampled swept segments → 0; same 562 updates
+malice-ps1-v174-side-tree-probes/baseline-left-cue/trace.log 562 roots inside 234 unique trunks 13 swept segments entering 247 min clearance 0 min swept 0 final hp/jumps/lands 5 0 0
+malice-ps1-v174-side-tree-balanced/build/edge-left-cue/trace.log 562 roots inside 0 unique trunks 0 swept segments entering 0 min clearance 33.0 min swept 33.0 final hp/jumps/lands 5 0 0
+PASS cue left: 234 penetrating roots → 0; 247 sampled swept segments → 0; same 562 updates
+malice-ps1-v174-side-tree-probes/baseline-right-cue/trace.log 562 roots inside 125 unique trunks 10 swept segments entering 137 min clearance 0 min swept 0 final hp/jumps/lands 5 0 0
+malice-ps1-v174-side-tree-balanced/build/edge-right-cue/trace.log 562 roots inside 0 unique trunks 0 swept segments entering 0 min clearance 32.47 min swept 32.47 final hp/jumps/lands 5 0 0
+PASS cue right: 125 penetrating roots → 0; 137 sampled swept segments → 0; same 562 updates
+malice-ps1-v174-side-tree-probes/baseline-jump-cue/trace.log 562 roots inside 232 unique trunks 13 swept segments entering 245 min clearance 0 min swept 0 final hp/jumps/lands 5 3 3
+malice-ps1-v174-side-tree-balanced/build/edge-jump-cue/trace.log 562 roots inside 0 unique trunks 0 swept segments entering 0 min clearance 33.0 min swept 33.0 final hp/jumps/lands 5 3 3
+PASS cue jump: 232 penetrating roots → 0; 245 sampled swept segments → 0; same 562 updates
+PASS exe: 215 standard wing views, target route and packet records, 240 controls + six bird records unchanged
+PASS cue: 215 standard wing views, target route and packet records, 240 controls + six bird records unchanged
+PASS exe: all 320 ordinary native screenshots byte-identical
+PASS cue: all 320 ordinary native screenshots byte-identical
+PASS total 1182 baseline penetrating roots vs zero; sampled swept minimum 32.47 units; max lateral step 18; both formats

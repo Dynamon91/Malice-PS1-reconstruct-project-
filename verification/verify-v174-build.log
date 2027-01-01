@@ -1,0 +1,5 @@
+PASS clean rebuilt EXE byte-identical
+PASS clean rebuilt CUE byte-identical
+PASS 804 matching disc sectors outside timestamp fields and dependent EDC/ECC; changed metadata sectors: []
+PASS complete BIN byte-identical across independent clean build/timezone
+PASS complete disc identical after changed source SYSTEM.CNF timestamp and second timezone

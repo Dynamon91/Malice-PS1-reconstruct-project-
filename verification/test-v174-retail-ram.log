@@ -1,0 +1,3 @@
+malice-ps1-v174-side-tree-balanced/build
+PASS retail alloc/load: ELF highest allocated 801e3ef4; PT_LOAD end 801e3ef4; EXE padded end 80195800; exact EXE embedded in BIN
+PASS boot metadata: entry 8007ad88; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 114940 bytes (not runtime free memory)

@@ -23,6 +23,72 @@ static const WingTree wing_trees[]={
  {550,5880,110,1250},{-450,6200,160,1190},{495,6470,130,1280},{-430,6750,120,1280},
  {530,7490,145,1250},{-500,7700,155,1200},{505,8050,100,1250}
 };
+/* Shared rendered trunk rings. The side-lane support follows the actual
+ * low stem and buttress silhouette rather than the old hazard markers.
+ * The clearance is a local reconstructed rider-footprint envelope, not
+ * an assertion about the unreleased prototype's original collision code. */
+static inline Pos wing_tree_ring_point(WingTree t,int j,int i){
+ static const short rim[]={107,94,112,97,102,92,109,96};
+ int seed=(abs_i(t.x)+t.z/13)&7,a=i*512;
+ int rr=(t.r+(j==0?25:0)-j*12)*rim[(i+seed+j)&7]/100;
+ int yy=j==0?0:j==1?-t.h/7:j==2?-t.h*2/5:-t.h;
+ return (Pos){t.x+mul(rr,icos(a))+j*(4+(seed&3)),yy,t.z+mul(rr,isin(a))+j*((seed&3)-1)*6};
+}
+static inline Pos wing_tree_root_tip(WingTree t,int k){
+ int a=k*512+256;
+ return (Pos){t.x+mul(t.r+60,icos(a)),0,t.z+mul(t.r+60,isin(a))};
+}
+enum {WING_SIDE_X_MARGIN=32,WING_SIDE_Z_MARGIN=28,WING_SIDE_LOOKAHEAD=128};
+static inline int wing_max(int a,int b){return a>b?a:b;}
+/* Anticipate the upcoming low trunk profile with a gently tapered
+ * forward envelope. Without this, a short diagonal buttress could push
+ * the rider sideways by several ordinary steering steps at once. */
+static inline int wing_side_sample(Pos a,Pos b,int u,int d,int hi,int sign){
+ int x=a.x*sign+(b.x-a.x)*sign*u/d;
+ int future=wing_max(0,a.z+u-hi);
+ return x+1-future*5/4;
+}
+static inline int wing_side_extent(Pos a,Pos b,int lo,int hi,int sign,int high){
+ if(a.z>b.z){Pos q=a;a=b;b=q;}
+ if(b.z<lo||a.z>hi+WING_SIDE_LOOKAHEAD)return high;
+ int x0=a.x*sign,x1=b.x*sign,d=b.z-a.z;
+ if(!d)return wing_max(high,wing_max(x0,x1)-wing_max(0,a.z-hi)*5/4);
+ int u=clamp(lo-a.z,0,d),v=clamp(hi+WING_SIDE_LOOKAHEAD-a.z,0,d),w=clamp(hi-a.z,u,v);
+ high=wing_max(high,wing_side_sample(a,b,u,d,hi,sign));
+ high=wing_max(high,wing_side_sample(a,b,v,d,hi,sign));
+ return wing_max(high,wing_side_sample(a,b,w,d,hi,sign));
+}
+static __attribute__((noinline)) int wing_side_clear(int x,int z){
+ // Central route and its documented interior knockdown objects are untouched.
+ if(abs_i(x)<170)return x;
+ int sign=x<0?1:-1,limit=x*sign;
+ for(unsigned i=0;i<sizeof wing_trees/sizeof wing_trees[0];i++){
+  WingTree t=wing_trees[i];
+  if(t.x*sign>=-370||z-t.z>t.r+60+WING_SIDE_Z_MARGIN||t.z-z>t.r+60+WING_SIDE_Z_MARGIN+WING_SIDE_LOOKAHEAD)continue;
+  if(t.x*sign+t.r+60+WING_SIDE_X_MARGIN<limit)continue;
+  Pos p[8],q[8];int seed=(abs_i(t.x)+t.z/13)&7;
+  int lo=z-WING_SIDE_Z_MARGIN,hi=z+WING_SIDE_Z_MARGIN,high=-32768;
+  for(int j=0;j<8;j++){p[j]=wing_tree_ring_point(t,0,j);q[j]=wing_tree_ring_point(t,1,j);}
+  for(int j=0;j<8;j++){
+   int n=(j+1)&7;
+   high=wing_side_extent(p[j],p[n],lo,hi,sign,high);
+   high=wing_side_extent(q[j],q[n],lo,hi,sign,high);
+   high=wing_side_extent(p[j],q[j],lo,hi,sign,high);
+  }
+  for(int j=0;j<5;j++){
+   int k=(j*8/5+seed)&7,n=(k+1)&7;
+   Pos tip=wing_tree_root_tip(t,k);
+   Pos ridge={(q[k].x+q[n].x)/2,-t.h/9,(q[k].z+q[n].z)/2};
+   high=wing_side_extent(p[k],tip,lo,hi,sign,high);
+   high=wing_side_extent(tip,p[n],lo,hi,sign,high);
+   high=wing_side_extent(tip,ridge,lo,hi,sign,high);
+   high=wing_side_extent(p[k],ridge,lo,hi,sign,high);
+   high=wing_side_extent(p[n],ridge,lo,hi,sign,high);
+  }
+  if(high!=-32768)limit=wing_max(limit,high+WING_SIDE_X_MARGIN);
+ }
+ return clamp(limit*sign,-370,370);
+}
 static const short wing_ox[]={0,180,-180,-180,0,180,-170},wing_oz[]={800,1500,2350,3800,4400,5200,6000},wing_or[]={85,133,126,126,95,126,95};
 static void wing_dialog_load(void){
  static const PackedTexture pages[]={PACKED_TEXTURE(wing_handwritten_1_tex),PACKED_TEXTURE(wing_handwritten_2_tex),PACKED_TEXTURE(wing_handwritten_3_tex),PACKED_TEXTURE(wing_handwritten_4_tex),PACKED_TEXTURE(wing_handwritten_5_tex),PACKED_TEXTURE(wing_handwritten_6_tex)};
@@ -63,7 +129,7 @@ static void wing_step(unsigned keys,unsigned pressed){
  if(!dx&&abs_i(wing_analog)>28){dx=wing_analog>0?1:-1;steer=wing_analog*(wing_down?6:13)/127;} // digital fallback plus DualShock left X
  int speed=wing_down?8:14;
  player.x=clamp(player.x+steer,-370,370);
- int prevz=player.z;player.z+=speed;if(prevz<3300&&player.z>=3300)player.z=3300;wing_run++;steps++;alice_motion=1;
+ int prevz=player.z;player.z+=speed;if(prevz<3300&&player.z>=3300)player.z=3300;player.x=wing_side_clear(player.x,player.z);wing_run++;steps++;alice_motion=1;
  alice_heading=dx*100;wing_lead_x+=clamp(player.x-wing_lead_x,-8,8);
  if(wing_down){
   if(pressed&PAD_CROSS){if(wing_tap){wing_down=0;wing_tap=0;wing_recoveries++;}else wing_tap=24;}
@@ -149,12 +215,7 @@ static void wing_tree_draw(WingTree t){
  // Irregular flared stem/shoulder profile, preserving the existing
  // tree center, gameplay hazard radius and supported local path.
  Pos r[4][8];int seed=(abs_i(t.x)+t.z/13)&7;
- static const short rim[]={107,94,112,97,102,92,109,96};
- for(int j=0;j<4;j++)for(int i=0;i<8;i++){
-  int a=i*512,rr=(t.r+(j==0?25:0)-j*12)*rim[(i+seed+j)&7]/100;
-  int yy=j==0?0:j==1?-t.h/7:j==2?-t.h*2/5:-t.h;
-  r[j][i]=(Pos){t.x+mul(rr,icos(a))+j*(4+(seed&3)),yy,t.z+mul(rr,isin(a))+j*((seed&3)-1)*6};
- }
+ for(int j=0;j<4;j++)for(int i=0;i<8;i++)r[j][i]=wing_tree_ring_point(t,j,i);
  int warm=t.x>0&&t.z==4690;
  uint16_t old=tpage;tpage=warm?wing_late_page:wing_page;unsigned light[4][8];
  int v0=warm?64:0,v1=warm?127:63;
@@ -171,7 +232,7 @@ static void wing_tree_draw(WingTree t){
  // root panels, with a textured dark side and taper into the floor.
  for(int i=0;i<5;i++){
   int k=(i*8/5+seed)&7,n=(k+1)&7,a=k*512+256;
-  Pos tip={t.x+mul(t.r+60,icos(a)),0,t.z+mul(t.r+60,isin(a))};
+  Pos tip=wing_tree_root_tip(t,k);
   Pos ridge={(r[1][k].x+r[1][n].x)/2,-t.h/9,(r[1][k].z+r[1][n].z)/2};
   unsigned tl=wing_local_light(tip.x,tip.y,tip.z,1);
   unsigned rl=wing_local_light(ridge.x,ridge.y,ridge.z,1);
