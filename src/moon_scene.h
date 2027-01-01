@@ -125,11 +125,16 @@ static void moon_step(unsigned keys,unsigned pressed){
  // Local corridor-camera axis follows the bend, not an asserted original control scheme.
  if(keys&PAD_L1)yaw=(yaw-32)&4095;if(keys&PAD_R1)yaw=(yaw+32)&4095;
  int dx=!!(keys&PAD_RIGHT)-!!(keys&PAD_LEFT),dz=!!(keys&PAD_UP)-!!(keys&PAD_DOWN);
+ int oldx=player.x,oldz=player.z;
  int nx=player.x+mul(icos(yaw),dx*10)+mul(isin(yaw),dz*10),nz=player.z-mul(isin(yaw),dx*10)+mul(icos(yaw),dz*10);
  int nh=moon_height_at(nx,nz);
  if((nh!=MOON_VOID&&(!grounded||abs_i(nh-player.y)<=22))||(!grounded&&moon_gap(nx,nz))){player.x=nx;player.z=nz;if(grounded)player.y=nh;}
  else if(dx||dz){moon_walls++;g_trace.collisions++;}
- alice_motion=!!(dx||dz);if(alice_motion){steps++;int a=dz>0?(dx>0?512:dx<0?3584:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(a+yaw)&4095;}
+ // Motion follows accepted displacement while grounded, but intended
+ // facing and directional airborne poses are retained.
+ int moved=player.x!=oldx||player.z!=oldz;
+ alice_motion=!!(dx||dz)&&(!grounded||moved||(pressed&PAD_CROSS));
+ if(dx||dz){if(alice_motion)steps++;int a=dz>0?(dx>0?512:dx<0?3584:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(a+yaw)&4095;}
  if(!moon_zone&&player.x<-240){moon_zone=1;yaw=3072;}
  if(moon_zone&&moon_zone<4&&player.x>-190){moon_zone=0;yaw=0;}
  if(player.x>1090&&player.z>=1950&&player.z<=2560){if(moon_zone!=5)yaw=1024;moon_zone=5;}

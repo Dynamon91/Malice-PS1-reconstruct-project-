@@ -48,12 +48,17 @@ static void fire_step(unsigned keys,unsigned pressed){
  if(keys&PAD_L1)yaw=(yaw-32)&4095;if(keys&PAD_R1)yaw=(yaw+32)&4095;
  int dx=!!(keys&PAD_RIGHT)-!!(keys&PAD_LEFT),dz=!!(keys&PAD_UP)-!!(keys&PAD_DOWN);
  if((pressed&PAD_CROSS)&&grounded){grounded=0;vy=-21;jump_age=0;g_trace.jumps++;if(!day_hp)fire_zero_jumps++;}
+ int oldx=player.x,oldz=player.z;
  int nx=player.x+mul(icos(yaw),dx*10)+mul(isin(yaw),dz*10),nz=player.z-mul(isin(yaw),dx*10)+mul(icos(yaw),dz*10);
  int h=fire_height(nx,nz);
  if(h!=9999&&((grounded&&abs_i(h-player.y)<=7)||(!grounded&&player.y<=h+1))){
   if(!day_hp&&(nx!=player.x||nz!=player.z))fire_zero_moves++;player.x=nx;player.z=nz;if(grounded)player.y=h;
  }else if(dx||dz){fire_walls++;g_trace.collisions++;}
- alice_motion=!!(dx||dz);if(alice_motion){steps++;int a=dz>0?(dx>0?512:dx<0?3584:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(a+yaw)&4095;}
+ // Motion follows accepted displacement while grounded, but intended
+ // facing and directional airborne poses are retained.
+ int moved=player.x!=oldx||player.z!=oldz;
+ alice_motion=!!(dx||dz)&&(!grounded||moved);
+ if(dx||dz){if(alice_motion)steps++;int a=dz>0?(dx>0?512:dx<0?3584:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(a+yaw)&4095;}
  if(!grounded){player.y+=vy;vy+=2;jump_age++;if(-player.y>peak)peak=-player.y;
   h=fire_height(player.x,player.z);
   if(player.y>=h&&vy>0){player.y=h;vy=0;grounded=1;fire_lands++;g_trace.landings++;if(h==-85)fire_shelf_seen=1;if(h==-80)fire_late_shelf=1;}

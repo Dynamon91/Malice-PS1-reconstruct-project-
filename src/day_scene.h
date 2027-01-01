@@ -285,10 +285,15 @@ static void day_step(unsigned keys,unsigned pressed){
  int dx=!!(keys&PAD_RIGHT)-!!(keys&PAD_LEFT),dz=!!(keys&PAD_UP)-!!(keys&PAD_DOWN);
  if(pressed&PAD_SELECT)closeup^=1;
  int cs=icos(yaw),sn=isin(yaw);
+ int oldx=player.x,oldz=player.z;
  int nx=clamp(player.x+mul(cs,dx*11)+mul(sn,dz*11),-1700,2700);
  int nz=clamp(player.z-mul(sn,dx*11)+mul(cs,dz*11),-1250,6210);
  if(!day_tree_solid(nx,nz)&&!day_skull_solid(nx,nz)&&!day_exit_solid(nx,nz,player.y)&&!((day_cliff_upper(nx,nz)||day_bird_ground(nx,nz))&&player.y>DAY_CLIFF_Y+8)){player.x=nx;player.z=nz;}else g_trace.collisions++;
- alice_motion=!!(dx||dz);if(alice_motion){steps++;int target=dz>0?(dx>0?512:dx<0?-512:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(target+yaw)&4095;}
+ // Motion follows accepted displacement while grounded, but intended
+ // facing and directional airborne poses are retained.
+ int moved=player.x!=oldx||player.z!=oldz;
+ alice_motion=!!(dx||dz)&&(!grounded||moved||(pressed&PAD_CROSS));
+ if(dx||dz){if(alice_motion)steps++;int target=dz>0?(dx>0?512:dx<0?-512:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(target+yaw)&4095;}
  if(grounded){
   int floor=day_surface(player.x,player.z,player.y);
   if(day_on_land(player.x,player.z)&&floor==day_ground_height(player.x,player.z)&&abs_i(floor-player.y)<=18)player.y=floor;

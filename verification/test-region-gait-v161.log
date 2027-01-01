@@ -1,0 +1,12 @@
+PASS only the four grounded locomotion flags and step increments change; existing collision, position, facing, jump, rendering and harness source exact
+PASS exe area 6/1/5: stationary35 collisions retained; gait/steps35→0; orientation and12 retreat steps exact;28 jump state records, apex-132, airborne21 and post-jump position exact
+PASS exe area 6/1/9: stationary35 collisions retained; gait/steps35→0; orientation and12 retreat steps exact;28 jump state records, apex-121, airborne21 and post-jump position exact
+PASS exe area 6/1/13: stationary35 collisions retained; gait/steps35→0; orientation and12 retreat steps exact;28 jump state records, apex-121, airborne19 and post-jump position exact
+PASS exe area 6/1/15: stationary35 collisions retained; gait/steps35→0; orientation and12 retreat steps exact;28 jump state records, apex-100, airborne19 and post-jump position exact
+PASS exe: all240 full PASS lines exact;206 earlier model/witch/day/collision views and tagged native states exact; no change to five measured update rates
+PASS cue area 6/1/5: stationary35 collisions retained; gait/steps35→0; orientation and12 retreat steps exact;28 jump state records, apex-132, airborne21 and post-jump position exact
+PASS cue area 6/1/9: stationary35 collisions retained; gait/steps35→0; orientation and12 retreat steps exact;28 jump state records, apex-121, airborne21 and post-jump position exact
+PASS cue area 6/1/13: stationary35 collisions retained; gait/steps35→0; orientation and12 retreat steps exact;28 jump state records, apex-121, airborne19 and post-jump position exact
+PASS cue area 6/1/15: stationary35 collisions retained; gait/steps35→0; orientation and12 retreat steps exact;28 jump state records, apex-100, airborne19 and post-jump position exact
+PASS cue: all240 full PASS lines exact;206 earlier model/witch/day/collision views and tagged native states exact; no change to five measured update rates
+PASS 320 full controller-suite images: 24 inspected actor-local gait/phase changes,46138 pixels,296 byte-identical; targeted 20 held/retreat views 12 changed54146, 24 jump views7 post-landing changes28849
