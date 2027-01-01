@@ -1,0 +1,7 @@
+PASS 705 actual RGB555 face words changed; rows 22–44; blink and bat materials exact
+PASS full 250 actual native records equal
+PASS full 320 views / format; 80 changed; 11811 pixels all within actual eye marker union; EXE / CUE exact
+PASS short 40 actual native records equal
+PASS short 38 views / format; 35 changed; 7138 pixels all within actual eye marker union; EXE / CUE exact
+PASS exe: five real material upload checks; 4096 face words and 8192 adjacent blink/clothing words exact each time, 4096 hair words exact; expected face FNV-1a 4ae4044e
+PASS cue: five real material upload checks; 4096 face words and 8192 adjacent blink/clothing words exact each time, 4096 hair words exact; expected face FNV-1a 4ae4044e

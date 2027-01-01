@@ -1,0 +1,69 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v224-eye-study3/build/malice-calibration.exe[+cue] (1656832 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:11:08
+End 00:13:08 (sector 983)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+HAIR orbit 0 frame 2000 root 0 0 -170 yaw 0 heading 0 hair 10 blink 0 hp 5 packetbytes 49128 drop 0
+HAIR orbit 1 frame 2100 root 0 0 -170 yaw 512 heading 0 hair -7 blink 0 hp 5 packetbytes 47768 drop 0
+HAIR orbit 2 frame 2200 root 0 0 -170 yaw 1024 heading 0 hair -12 blink 0 hp 5 packetbytes 37600 drop 0
+HAIR orbit 3 frame 2300 root 0 0 -170 yaw 1536 heading 0 hair 5 blink 1 hp 5 packetbytes 32924 drop 0
+HAIR orbit 4 frame 2400 root 0 0 -170 yaw 2048 heading 0 hair 12 blink 0 hp 5 packetbytes 30892 drop 0
+HAIR orbit 5 frame 2500 root 0 0 -170 yaw 2560 heading 0 hair -4 blink 0 hp 5 packetbytes 28516 drop 0
+HAIR orbit 6 frame 2600 root 0 0 -170 yaw 3072 heading 0 hair -13 blink 0 hp 5 packetbytes 31592 drop 0
+HAIR orbit 7 frame 2700 root 0 0 -170 yaw 3584 heading 0 hair 1 blink 0 hp 5 packetbytes 41160 drop 0
+HAIR stride 1 frame 2701 root 0 0 -170 yaw 3584 heading 0 hair -2 blink 0 hp 5 packetbytes 41160 drop 0
+HAIR stride 2 frame 2702 root 7 0 -162 yaw 3584 heading 512 hair -5 blink 0 hp 5 packetbytes 41160 drop 0
+HAIR stride 3 frame 2703 root 14 0 -154 yaw 3584 heading 512 hair -7 blink 0 hp 5 packetbytes 40788 drop 0
+HAIR stride 4 frame 2704 root 21 0 -146 yaw 3584 heading 512 hair -10 blink 0 hp 5 packetbytes 41048 drop 0
+HAIR stride 5 frame 2705 root 28 0 -138 yaw 3584 heading 512 hair -12 blink 0 hp 5 packetbytes 40996 drop 0
+HAIR stride 6 frame 2706 root 35 0 -130 yaw 3584 heading 512 hair -13 blink 0 hp 5 packetbytes 41092 drop 0
+HAIR stride 7 frame 2707 root 42 0 -122 yaw 3584 heading 512 hair -13 blink 0 hp 5 packetbytes 41500 drop 0
+HAIR stride 8 frame 2708 root 49 0 -114 yaw 3584 heading 512 hair -13 blink 0 hp 5 packetbytes 41888 drop 0
+HAIR stride 9 frame 2709 root 56 0 -106 yaw 3584 heading 512 hair -12 blink 0 hp 5 packetbytes 41712 drop 0
+HAIR stride 10 frame 2710 root 63 0 -98 yaw 3584 heading 512 hair -11 blink 0 hp 5 packetbytes 48664 drop 0
+HAIR stride 11 frame 2711 root 70 0 -90 yaw 3584 heading 512 hair -9 blink 0 hp 5 packetbytes 48548 drop 0
+HAIR stride 12 frame 2712 root 77 0 -82 yaw 3584 heading 512 hair -6 blink 0 hp 5 packetbytes 48520 drop 0
+HAIR stride 13 frame 2713 root 84 0 -74 yaw 3584 heading 512 hair -3 blink 0 hp 5 packetbytes 49336 drop 0
+HAIR stride 14 frame 2714 root 91 0 -66 yaw 3584 heading 512 hair 0 blink 0 hp 5 packetbytes 49016 drop 0
+HAIR stride 15 frame 2715 root 98 0 -58 yaw 3584 heading 512 hair 3 blink 0 hp 5 packetbytes 49552 drop 0
+HAIR stride 16 frame 2716 root 105 0 -50 yaw 3584 heading 512 hair 6 blink 0 hp 5 packetbytes 49260 drop 0
+HAIR stop 0 frame 2726 root 112 0 -42 yaw 3584 heading 512 hair 3 blink 0 hp 5 packetbytes 49236 drop 0
+HAIR jump 1 frame 2727 root 112 0 -42 yaw 3584 heading 512 hair 0 blink 0 hp 5 packetbytes 49236 drop 0
+HAIR jump 2 frame 2728 root 119 -22 -34 yaw 3584 heading 512 hair -3 blink 0 hp 5 packetbytes 49704 drop 0
+HAIR jump 3 frame 2729 root 126 -42 -26 yaw 3584 heading 512 hair -6 blink 0 hp 5 packetbytes 49712 drop 0
+HAIR jump 4 frame 2730 root 133 -60 -18 yaw 3584 heading 512 hair -8 blink 0 hp 5 packetbytes 50092 drop 0
+HAIR jump 5 frame 2731 root 140 -76 -10 yaw 3584 heading 512 hair -11 blink 0 hp 5 packetbytes 50196 drop 0
+HAIR jump 6 frame 2732 root 147 -90 -2 yaw 3584 heading 512 hair -12 blink 0 hp 5 packetbytes 50156 drop 0
+HAIR jump 7 frame 2733 root 154 -102 6 yaw 3584 heading 512 hair -13 blink 0 hp 5 packetbytes 50692 drop 0
+HAIR jump 8 frame 2734 root 161 -112 14 yaw 3584 heading 512 hair -13 blink 0 hp 5 packetbytes 51508 drop 0
+HAIR jump 9 frame 2735 root 168 -120 22 yaw 3584 heading 512 hair -13 blink 0 hp 5 packetbytes 51368 drop 0
+HAIR jump 10 frame 2736 root 175 -126 30 yaw 3584 heading 512 hair -12 blink 0 hp 5 packetbytes 51912 drop 0
+HAIR jump 11 frame 2737 root 182 -130 38 yaw 3584 heading 512 hair -10 blink 0 hp 5 packetbytes 52540 drop 0
+HAIR jump 12 frame 2738 root 189 -132 46 yaw 3584 heading 512 hair -8 blink 0 hp 5 packetbytes 52896 drop 0
+HAIR land 0 frame 2783 root 196 0 54 yaw 3584 heading 512 hair -8 blink 0 hp 5 packetbytes 51944 drop 0
+PASS HAIR eight actual orbit angles plus normal stride and jump
+Lightrec RAM usage: IR 215 KiB, CODE 1044 KiB, MIPS 205 KiB, TOTAL 4170 KiB, avg. IPI 5.072761
