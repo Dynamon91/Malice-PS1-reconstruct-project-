@@ -1,0 +1,138 @@
+--- a/tests/psx_harness.c
++++ b/tests/psx_harness.c
+@@ -1098,8 +1098,8 @@
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(28);keys=0;TICKS(2);assert(t->z==2780&&t->dayhp==0&&t->firezeromoves>=28&&(t->firemask&32));FL_SHOT("late-move-zero");printf("PASS C continued movement and gold contact at zero HUD, no inferred end\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(2);assert(t->x==250&&t->fireleaf&&t->dayhp==0);FL_SHOT("late-leaf");printf("PASS C green leaf form approached without invented reward or attack\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(45);keys=0;TICKS(2);assert(t->x==-200);
+- keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert((t->z==3080||t->z==3000)&&t->y==0);
+- int wedge_extra=(3080-t->z)/10;keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16+wedge_extra);keys=0;TICKS(18-wedge_extra);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
++ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert(t->z==3080&&t->y==0);
++ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16);keys=0;TICKS(18);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==3310&&t->y==-80);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");FL_BENCH("late");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==3880&&t->dayhp==0&&!t->overflow);FL_SHOT("old-late-limit");printf("PASS C narrow continuation from previous local boundary\n");
+@@ -1158,8 +1158,8 @@
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(28);keys=0;TICKS(2);assert(t->z==2780&&t->dayhp==0&&t->firezeromoves>=28&&(t->firemask&32));FL_SHOT("late-move-zero");printf("PASS C continued movement and gold contact at zero HUD, no inferred end\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(2);assert(t->x==250&&t->fireleaf&&t->dayhp==0);FL_SHOT("late-leaf");printf("PASS C green leaf form approached without invented reward or attack\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(45);keys=0;TICKS(2);assert(t->x==-200);
+- keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert((t->z==3080||t->z==3000)&&t->y==0);
+- int wedge_extra=(3080-t->z)/10;keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16+wedge_extra);keys=0;TICKS(18-wedge_extra);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
++ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert(t->z==3080&&t->y==0);
++ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16);keys=0;TICKS(18);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==3310&&t->y==-80);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
+ 
+@@ -1255,8 +1255,8 @@
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(28);keys=0;TICKS(2);assert(t->z==2780&&t->dayhp==0&&t->firezeromoves>=28&&(t->firemask&32));FL_SHOT("late-move-zero");printf("PASS C continued movement and gold contact at zero HUD, no inferred end\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(2);assert(t->x==250&&t->fireleaf&&t->dayhp==0);FL_SHOT("late-leaf");printf("PASS C green leaf form approached without invented reward or attack\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(45);keys=0;TICKS(2);assert(t->x==-200);
+- keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert((t->z==3080||t->z==3000)&&t->y==0);
+- int wedge_extra=(3080-t->z)/10;keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16+wedge_extra);keys=0;TICKS(18-wedge_extra);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
++ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert(t->z==3080&&t->y==0);
++ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16);keys=0;TICKS(18);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==3310&&t->y==-80);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==3880&&t->dayhp==0&&!t->overflow);FL_SHOT("old-late-limit");printf("PASS C narrow continuation from previous local boundary\n");
+@@ -1273,7 +1273,7 @@
+  #undef EA_TAP
+  }
+ 
+- if(argc>4&&(!strcmp(argv[4],"moonpinkfast")||!strcmp(argv[4],"moonpinknear")||!strcmp(argv[4],"moonpinkcenter")||!strcmp(argv[4],"moonhazard")||!strcmp(argv[4],"moonhazardclose"))){
++ if(argc>4&&(!strcmp(argv[4],"moonfinalpillar")||!strcmp(argv[4],"moonpinkfast")||!strcmp(argv[4],"moonpinknear")||!strcmp(argv[4],"moonpinkcenter")||!strcmp(argv[4],"moonhazard")||!strcmp(argv[4],"moonhazardclose"))){
+   #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+   EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+   EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
+@@ -1316,6 +1316,38 @@
+   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT,7);
+   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_UP,6);assert(t->x==1260&&t->z==2010&&t->moonpurple&&t->dayhp==4);
+   #define PK_SHOT(label,k) do{char file[80];snprintf(file,sizeof file,"build/moonpink-%s-%03d.ppm",label,k);shot(file);printf("MOONPINK %s %d frame %u root %d %d %d yaw %d heading %d zoom %u hp %u gems %x jumps %u drop %u\n",label,k,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->dayhp,t->moongemmask,t->moonpurplejumps,t->packetdrops);}while(0)
++
++  if(!strcmp(argv[4],"moonfinalpillar")){
++   #define FP_REC(label,k) do{char file[96];snprintf(file,sizeof file,"build/finalpillar-%s-%03d.ppm",label,k);shot(file);printf("FINALPILLAR %s %d frame %u root %d %d %d yaw %d heading %d hp %u walls %u motionp %u drop %u\n",label,k,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->dayhp,t->moonwalls,t->polys,t->packetdrops);assert(t->dayhp==4&&!t->overflow&&!t->packetdrops);}while(0)
++   #define FP_TO(mask,tx,tz) do{int n=(abs(t->x-(tx))+abs(t->z-(tz)))/10;printf("retreat start root %d %d yaw %d steps %d to %d %d\n",t->x,t->z,t->yaw,n,tx,tz);if(n)PK_MOVE(mask,n);printf("retreat end root %d %d yaw %d\n",t->x,t->z,t->yaw);assert(t->x==(tx)&&t->z==(tz));}while(0)
++   #define FP_PRESS(label,mask) do{for(int j=1;j<=35;j++){keys=mask;TICKS(1);FP_REC(label,j);}keys=0;TICKS(3);FP_REC(label,0);assert(t->dayhp==4);int ox=t->x,oz=t->z;for(int j=1;j<=24;j++){keys=(mask)|(j==1?(1u<<RETRO_DEVICE_ID_JOYPAD_B):0);TICKS(1);FP_REC(label "-jump",j);}keys=0;TICKS(16);FP_REC(label "-jump",0);assert(t->x==ox&&t->z==oz&&t->y==-55&&t->dayhp==4);}while(0)
++   #define FP_ORBIT(label) do{for(int zoom=0;zoom<2;zoom++){for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(k%16==0)FP_REC(label,zoom*128+k);}keys=0;TICKS(2);assert(t->yaw==1024);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);}}while(0)
++   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN,6);assert(t->x==1200);PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT,23);assert(t->x==1200&&t->z==2240);
++   FP_PRESS("one-west",1u<<RETRO_DEVICE_ID_JOYPAD_UP);FP_ORBIT("one-west-orbit");
++   // Retreat to a fixed proven route coordinate (movement accepted, not position injection).
++   FP_TO(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN,1200,2240);
++   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT,16);assert(t->z==2080);
++   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_UP,17);assert(t->x==1370);
++   FP_PRESS("one-north",1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);FP_ORBIT("one-north-orbit");
++   FP_TO(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT,1370,2080);
++   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN,17);assert(t->x==1200);
++   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT,44);assert(t->z==2520);
++   FP_PRESS("two-west",1u<<RETRO_DEVICE_ID_JOYPAD_UP);FP_ORBIT("two-west-orbit");
++   FP_TO(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN,1200,2520);
++   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT,44);assert(t->z==2080);
++   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_UP,52);assert(t->x==1720&&t->dayhp==4);
++   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT,31);assert(t->z==2390&&t->dayhp==4);
++   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN,9);assert(t->x==1630&&t->dayhp==4);
++   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT,5);assert(t->z==2340&&t->dayhp==4);
++   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN,8);assert(t->x==1550&&t->dayhp==4);
++   FP_PRESS("two-north",1u<<RETRO_DEVICE_ID_JOYPAD_LEFT);FP_ORBIT("two-north-orbit");
++   FP_TO(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT,1550,2340);
++   printf("PASS FINALPILLAR four independent approaches, camera orbits, and real retreat\n");retro_unload_game();retro_deinit();dlclose(h);return 0;
++   #undef FP_REC
++   #undef FP_TO
++   #undef FP_PRESS
++   #undef FP_ORBIT
++  }
+   if(!strcmp(argv[4],"moonhazard")||!strcmp(argv[4],"moonhazardclose")){
+    keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(33);assert(t->y==-55&&t->dayhp==4&&t->moonpurplejumps==1);
+    PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_UP,27);assert(t->x==1530&&(t->moongemmask&32));
+@@ -1632,8 +1664,8 @@
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(28);keys=0;TICKS(2);assert(t->z==2780&&t->dayhp==0&&t->firezeromoves>=28&&(t->firemask&32));FL_SHOT("late-move-zero");printf("PASS C continued movement and gold contact at zero HUD, no inferred end\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(2);assert(t->x==250&&t->fireleaf&&t->dayhp==0);FL_SHOT("late-leaf");printf("PASS C green leaf form approached without invented reward or attack\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(45);keys=0;TICKS(2);assert(t->x==-200);
+- keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert((t->z==3080||t->z==3000)&&t->y==0);
+- int wedge_extra=(3080-t->z)/10;keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16+wedge_extra);keys=0;TICKS(18-wedge_extra);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
++ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert(t->z==3080&&t->y==0);
++ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16);keys=0;TICKS(18);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==3310&&t->y==-80);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");FL_BENCH("late");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==3880&&t->dayhp==0&&!t->overflow);FL_SHOT("old-late-limit");printf("PASS C narrow continuation from previous local boundary\n");
+@@ -1692,8 +1724,8 @@
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(28);keys=0;TICKS(2);assert(t->z==2780&&t->dayhp==0&&t->firezeromoves>=28&&(t->firemask&32));FL_SHOT("late-move-zero");printf("PASS C continued movement and gold contact at zero HUD, no inferred end\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(2);assert(t->x==250&&t->fireleaf&&t->dayhp==0);FL_SHOT("late-leaf");printf("PASS C green leaf form approached without invented reward or attack\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(45);keys=0;TICKS(2);assert(t->x==-200);
+- keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert((t->z==3080||t->z==3000)&&t->y==0);
+- int wedge_extra=(3080-t->z)/10;keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16+wedge_extra);keys=0;TICKS(18-wedge_extra);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
++ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert(t->z==3080&&t->y==0);
++ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16);keys=0;TICKS(18);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==3310&&t->y==-80);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
+ 
+@@ -1789,8 +1821,8 @@
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(28);keys=0;TICKS(2);assert(t->z==2780&&t->dayhp==0&&t->firezeromoves>=28&&(t->firemask&32));FL_SHOT("late-move-zero");printf("PASS C continued movement and gold contact at zero HUD, no inferred end\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(2);assert(t->x==250&&t->fireleaf&&t->dayhp==0);FL_SHOT("late-leaf");printf("PASS C green leaf form approached without invented reward or attack\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(45);keys=0;TICKS(2);assert(t->x==-200);
+- keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert((t->z==3080||t->z==3000)&&t->y==0);
+- int wedge_extra=(3080-t->z)/10;keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16+wedge_extra);keys=0;TICKS(18-wedge_extra);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
++ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert(t->z==3080&&t->y==0);
++ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16);keys=0;TICKS(18);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==3310&&t->y==-80);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==3880&&t->dayhp==0&&!t->overflow);FL_SHOT("old-late-limit");printf("PASS C narrow continuation from previous local boundary\n");
+@@ -2902,8 +2934,8 @@
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(13);keys=0;TICKS(3);assert(t->x==970&&t->z==2240&&(t->moongemmask&4)&&t->dayhp==4);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(21);keys=0;TICKS(3);assert(t->x==760&&t->moongemmask==7&&t->dayhp==4);shot("build/moon-final-gems.ppm");printf("PASS C three corridor gold objects and no inferred HUD reward\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(36);keys=0;TICKS(3);assert(t->x==1120&&t->moonzone==5&&t->moonfinal&&t->moongemmask==15);shot("build/moon-final-entry.ppm");printf("PASS C distinct chamber and first local gold object\n");
+- keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(40);keys=0;TICKS(3);assert(t->x==1210&&t->dayhp==4);shot("build/moon-final-pillar.ppm");printf("PASS C central carved pillar blocks movement\n");
+- keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(9);keys=0;TICKS(10);assert(t->x==1120);
++ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(40);keys=0;TICKS(3);assert(t->x==1290&&t->dayhp==4);shot("build/moon-final-pillar.ppm");printf("PASS C central carved pillar blocks movement\n");
++ keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(17);keys=0;TICKS(2);assert(t->x==1120);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(16);keys=0;TICKS(2);assert(t->z==2080);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(8);keys=0;TICKS(2);assert(t->x==1200&&(t->moongemmask&16));
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(7);keys=0;TICKS(2);
+@@ -3034,8 +3066,8 @@
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(28);keys=0;TICKS(2);assert(t->z==2780&&t->dayhp==0&&t->firezeromoves>=28&&(t->firemask&32));shot("build/fire-late-move-zero.ppm");printf("PASS C continued movement and gold contact at zero HUD, no inferred end\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(2);assert(t->x==250&&t->fireleaf&&t->dayhp==0);shot("build/fire-late-leaf.ppm");printf("PASS C green leaf form approached without invented reward or attack\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(45);keys=0;TICKS(2);assert(t->x==-200);
+- keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert((t->z==3080||t->z==3000)&&t->y==0);
+- int wedge_extra=(3080-t->z)/10;keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16+wedge_extra);keys=0;TICKS(18-wedge_extra);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);shot("build/fire-late-wedge.ppm");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
++ keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert(t->z==3080&&t->y==0);
++ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16);keys=0;TICKS(18);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);shot("build/fire-late-wedge.ppm");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==3310&&t->y==-80);
+  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);shot("build/fire-late-rings.ppm");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==3880&&t->dayhp==0&&!t->overflow);shot("build/fire-old-late-limit.ppm");printf("PASS C narrow continuation from previous local boundary\n");

@@ -88,9 +88,14 @@ static void day_a_head_pose(int bob,int lean){
  Pos ring[R][N],top={0,-207-bob,-3+lean},chin={0,-119-bob,12+lean};
  for(int j=0;j<R;j++)for(int i=0;i<N;i++){
   int ang=i*4096/N,front=isin(ang),zp=mul(rz[j],front)+zc[j];
-  // Small nose ridge and fuller forward cheek, not a separate billboard.
-  if(j==5&&i==4)zp+=7;
-  if(j==6&&(i==3||i==4||i==5))zp+=4;
+  // C729.8–730.2: slightly stronger central bridge and tip, gently
+  // projecting the nearby brow and cheek planes without a separate nose
+  // primitive. Keep the existing closed 16-sided low-poly shell and UVs.
+  if(j==4&&i==4)zp+=2;
+  if(j==4&&(i==3||i==5))zp+=1;
+  if(j==5&&i==4)zp+=11;
+  if(j==5&&(i==3||i==5))zp+=3;
+  if(j==6&&(i==3||i==4||i==5))zp+=6;
   ring[j][i]=(Pos){mul(rx[j],icos(ang)),yy[j]-bob,zp+lean};
  }
  for(int i=0;i<N;i++){

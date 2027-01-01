@@ -1,0 +1,18 @@
+PASS only facial shell source changed; all texture and collision source words exact
+PASS full 250 native records equal after normalizing render-only packet/polygon counts
+PASS full 320 views / format; 77 changed; 10227 pixels all within actual face marker union; EXE / CUE exact
+PASS phase 226 native records equal after normalizing render-only packet/polygon counts
+phase packet changes 98 range -160 64 zero drops
+PASS phase 224 views / format; 154 changed; 38513 pixels all within actual face marker union; EXE / CUE exact
+exe PASS wedge 148 poses/146 active, 500196 repeated vertex calls, zero strict interior; all routes normalized exact
+exe old unsampled pose ('two-west-orbit', 224) rechecked at nearby angle ('two-west-orbit', 227) 3732 calls, zero inside
+exe old unsampled pose ('two-west-orbit', 240) rechecked at nearby angle ('two-west-orbit', 246) 3732 calls, zero inside
+exe new unsampled pose ('two-west-orbit', 224) rechecked at nearby angle ('two-west-orbit', 227) 3732 calls, zero inside
+exe new unsampled pose ('two-west-orbit', 240) rechecked at nearby angle ('two-west-orbit', 246) 3732 calls, zero inside
+exe PASS pillar 308 direct poses (306 active), 353 supplementary poses, no strict interior; actual retail and diagnostic state records match
+cue PASS wedge 148 poses/146 active, 500196 repeated vertex calls, zero strict interior; all routes normalized exact
+cue old unsampled pose ('two-west-orbit', 224) rechecked at nearby angle ('two-west-orbit', 227) 3732 calls, zero inside
+cue old unsampled pose ('two-west-orbit', 240) rechecked at nearby angle ('two-west-orbit', 246) 3732 calls, zero inside
+cue new unsampled pose ('two-west-orbit', 224) rechecked at nearby angle ('two-west-orbit', 227) 3732 calls, zero inside
+cue new unsampled pose ('two-west-orbit', 240) rechecked at nearby angle ('two-west-orbit', 246) 3732 calls, zero inside
+cue PASS pillar 308 direct poses (306 active), 353 supplementary poses, no strict interior; actual retail and diagnostic state records match
