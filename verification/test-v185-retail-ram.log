@@ -1,0 +1,6 @@
+malice-ps1-v185-day-rosettes/build
+PASS retail alloc/load: ELF highest allocated 801f19dc; PT_LOAD end 801f19dc; EXE padded end 801a3000; exact EXE embedded in BIN
+PASS boot metadata: entry 80080c08; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 58900 bytes (not runtime free memory)
+malice-ps1-v185-rosettes-clean/build
+PASS retail alloc/load: ELF highest allocated 801f19dc; PT_LOAD end 801f19dc; EXE padded end 801a3000; exact EXE embedded in BIN
+PASS boot metadata: entry 80080c08; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 58900 bytes (not runtime free memory)

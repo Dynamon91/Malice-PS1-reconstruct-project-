@@ -1272,6 +1272,24 @@ static void day_late_leaf_clump(int x,int z,int scale,int seed){
   day_frond(x,z,ang,len,scale*(18+(j%3)*3)/100,scale*(12+(j%3)*4)/100,(seed+j)%3!=0);
  }
 }
+/* C590--595: broad low green radial plants beside the large
+ * tree. Preserve the earlier anchor estimates. The mesh follows the
+ * established reconstructed root/ground surface; visual decoration only. */
+#include "day_rosette_mesh.h"
+static __attribute__((noinline)) void day_rosette(int id){
+ int x=id?DAY_TREE_X+420:DAY_TREE_X+330,z=id?DAY_TREE_Z-94:DAY_TREE_Z-240;
+ if(!day_on_land(x,z)||!coarse_visible(x,z,135))return;
+ for(int j=0;j<6;j++){
+  const Pos*v=day_rosette_leaves[id][j];
+  unsigned root=0x123315,edge=0x15491c,mid=(j%3)?0x317f32:0x479f42,tip=(j%2)?0x276d29:0x368a32;
+  day_leaf_tri(v[0],v[1],v[6],root,edge,mid);
+  day_leaf_tri(v[1],v[2],v[6],edge,tip,mid);
+  day_leaf_tri(v[2],v[3],v[6],tip,tip,mid);
+  day_leaf_tri(v[3],v[4],v[6],tip,0x236925,mid);
+  day_leaf_tri(v[4],v[5],v[6],0x236925,0x103b17,mid);
+  day_leaf_tri(v[5],v[0],v[6],0x103b17,root,mid);
+ }
+}
 static void day_leaf_border(void){
  static const short clusters[][3]={{-630,175,84},{-410,245,106},{-210,160,91},{40,250,120},{265,156,98},{430,215,111},{653,165,83},{905,230,110},{1120,165,89},{1390,225,98}};
  for(int i=0;i<(int)(sizeof clusters/sizeof *clusters);i++){
@@ -1279,8 +1297,11 @@ static void day_leaf_border(void){
   day_leaf_clump(x,z,clusters[i][2],i+4);
  }
  // Small broad plants visible close to the rooted trunk in C 590–595.
+ if(player.z<=1600){day_rosette(0);day_rosette(1);}
+ else{
  day_leaf_clump(DAY_TREE_X+330,DAY_TREE_Z-240,48,17);
  day_leaf_clump(DAY_TREE_X+420,DAY_TREE_Z-94,42,19);
+ }
  day_leaf_clump(DAY_TREE_X-325,DAY_TREE_Z-166,68,23);
  if(player.z>3500){
   day_late_leaf_clump(815,4150,80,31);

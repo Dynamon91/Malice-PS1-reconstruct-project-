@@ -1,0 +1,7 @@
+exe PASS 380 exact root states, no packet drops; 51 matched views, 51 changes 19802 pixels exclusively rosettes, omitted backgrounds exact
+exe PASS 240 controls and bird records exact
+exe PASS 54 camera checks exact
+cue PASS 380 exact root states, no packet drops; 51 matched views, 51 changes 19802 pixels exclusively rosettes, omitted backgrounds exact
+cue PASS 240 controls and bird records exact
+cue PASS 54 camera checks exact
+PASS 320 ordinary native views; 11 day-area only changed 2557 pixels; 309 exact
