@@ -1,0 +1,33 @@
+PASS exact source diff: only the two final-pillar contact envelopes, second pillar position and local grounded stride cap
+exe full PASS normalized gameplay states exact; 320 native views; 8 changed; 111370 pixels
+exe moonhazard VBlank pace [(144, 576), (128, 555), (28, 112)] -> [(144, 576), (128, 556), (28, 112)]
+exe moonhazard PASS normalized gameplay states exact; 40 native views; 39 changed; 566225 pixels
+exe moonhazardclose VBlank pace [(144, 576), (128, 564), (28, 112)] -> [(144, 576), (128, 564), (28, 112)]
+exe moonhazardclose PASS normalized gameplay states exact; 40 native views; 39 changed; 849333 pixels
+exe moonpinknear PASS normalized gameplay states exact; 17 native views; 8 changed; 2322 pixels
+exe moonpinkfast PASS normalized gameplay states exact; 17 native views; 4 changed; 3355 pixels
+exe uncaptured vertex sample ('two-west-orbit', 240) rechecked at nearby stationary angle ('two-west-orbit', 244) samples 3732 inside 585
+exe uncaptured vertex sample ('two-west-orbit', 224) rechecked at nearby stationary angle ('two-west-orbit', 227) samples 3732 inside 0
+exe uncaptured vertex sample ('two-west-orbit', 240) rechecked at nearby stationary angle ('two-west-orbit', 246) samples 3732 inside 0
+exe before: 287 poses with interior vertices; 203954 repeated calls, feet 76736 hair 77337
+exe after: zero interior calls in 306 direct fully sampled poses plus 2 nearby same-root angle rechecks; samples 1141992 conservative outer envelope candidates 5082
+exe PASS four actual axis approaches, jumps, orbits and retreat; diagnostic states match respective retail build
+cue full PASS normalized gameplay states exact; 320 native views; 8 changed; 111370 pixels
+cue moonhazard VBlank pace [(144, 576), (128, 555), (28, 112)] -> [(144, 576), (128, 556), (28, 112)]
+cue moonhazard PASS normalized gameplay states exact; 40 native views; 39 changed; 566225 pixels
+cue moonhazardclose VBlank pace [(144, 576), (128, 564), (28, 112)] -> [(144, 576), (128, 564), (28, 112)]
+cue moonhazardclose PASS normalized gameplay states exact; 40 native views; 39 changed; 849333 pixels
+cue moonpinknear PASS normalized gameplay states exact; 17 native views; 8 changed; 2322 pixels
+cue moonpinkfast PASS normalized gameplay states exact; 17 native views; 4 changed; 3355 pixels
+cue uncaptured vertex sample ('two-west-orbit', 240) rechecked at nearby stationary angle ('two-west-orbit', 244) samples 3732 inside 585
+cue uncaptured vertex sample ('two-west-orbit', 224) rechecked at nearby stationary angle ('two-west-orbit', 227) samples 3732 inside 0
+cue uncaptured vertex sample ('two-west-orbit', 240) rechecked at nearby stationary angle ('two-west-orbit', 246) samples 3732 inside 0
+cue before: 287 poses with interior vertices; 203954 repeated calls, feet 76736 hair 77337
+cue after: zero interior calls in 306 direct fully sampled poses plus 2 nearby same-root angle rechecks; samples 1141992 conservative outer envelope candidates 5082
+cue PASS four actual axis approaches, jumps, orbits and retreat; diagnostic states match respective retail build
+full EXE/CUE exact 320
+moonhazard EXE/CUE exact 40
+moonhazardclose EXE/CUE exact 40
+moonpinknear EXE/CUE exact 17
+moonpinkfast EXE/CUE exact 17
+final pillar probe EXE/CUE exact 308

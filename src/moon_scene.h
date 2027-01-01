@@ -53,8 +53,9 @@ static int moon_platform_at(int x,int z){
  if(x>=430&&x<=970&&z>=2150&&z<=2370)return 4;
  if(x>=970&&x<=1100&&z>=2150&&z<=2290)return 5;
  if(x>=1100&&x<=1720&&z>=1950&&z<=2560){
-  int dx=x-1370,dz=z-2240,ex=x-1550,ez=z-2490;
-  if(dx*dx+dz*dz<80*80||ex*ex+ez*ez<65*65)return 0;
+  int dx=x-1370,dz=z-2240,ex=x-1550,ez=z-2520;
+  /* Final chamber: allow clearance for the actor body, not only its root. */
+  if(dx*dx+dz*dz<160*160||ex*ex+ez*ez<145*145)return 0;
   return 5;
  }
  return 0;
@@ -645,7 +646,7 @@ static void moon_final_room(void){
   moon_final_floor_quad(x,z,xx,zz,lights[ix][iz],lights[ix+1][iz],lights[ix][iz+1],lights[ix+1][iz+1]);
  }
  ground_pass=0;texture_tint=0;tpage=old;
- moon_twisted_pillar(1370,2240,71);moon_twisted_pillar(1550,2490,59);
+ moon_twisted_pillar(1370,2240,71);moon_twisted_pillar(1550,2520,59);
  moon_pink_draw();moon_hazard_draw();
 }
 static void moon_corridor(void){

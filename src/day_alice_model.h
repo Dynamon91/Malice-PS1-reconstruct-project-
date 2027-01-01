@@ -387,6 +387,13 @@ static void day_a_body(int walk,int bob,int hair){
  int active_walk=grounded&&alice_motion&&day_riding!=1;
  int phase=steps*140;
  int stride=active_walk?mul(20,isin(phase)):walk;
+ // Narrow passage at the second twisted lunar pillar: shorten the
+ // visual stride as the body approaches its existing contact envelope.
+ // Movement speed, step count, airborne animation and collision stay intact.
+ if(active_walk&&moon_mode&&player.x>1100&&player.z>1950){
+  int dx=player.x-1550,dz=player.z-2520,d2=dx*dx+dz*dz;
+  if(d2<180*180){int lim=d2<165*165?10:15;stride=clamp(stride,-lim,lim);}
+ }
  int swing=active_walk?mul(13,icos(phase)):0;
  int lean=active_walk?12:(!grounded&&day_riding!=1?8:0);
  day_a_head_pose(bob,lean);

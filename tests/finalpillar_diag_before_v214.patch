@@ -1,0 +1,81 @@
+--- a/src/calibration.c
++++ b/src/calibration.c
+@@ -35,7 +35,7 @@
+ static MATRIX view;
+ typedef struct {int x,y,z;} Pos;
+ static Pos camera_eye;
+-typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower,dayexitseen,dayexitentered,dayexitland,dayhp,daydamage,dayinvuln,dayfoehp,dayfoehits,dayfoestate,dayfoephase,moonphase,moontick,moonzone,moonreached,moonwalls,moonlands,moonorbstate,moonorbhits,moonflash,moongold,moongoldflash,moonside,moonplatformmask,moonplatformlands,moonvoidreturns,moonlater,moonfinal,moongemmask,moongemflash,moonpurple,moonpurplejumps,moonsweep,moonend,moonendtick,wingpage,wingpages,wingrun,winghits,wingdown,wingcrouch,wingjumps,wingrecoveries,wingfinish,wingmask,winglate,winggems,winggemflash,wingheart,wingtunnel,wingtunnelexit,wingendtick,sandmask,sandflash,sandramp,sandrocks,sandplant,sandwalls,sandlands,sandlate,sandlamp,sandpale,sandshelf,sandlatelands,sandfeet,firemask,fireflash,firering,fireroom,fireshelf,firelands,firewalls,firedamage,firelate,firelatedamage,firepuff,firezeromoves,firezerojumps,fireleaf,firelateshelf,firelatering,firerecover,firereturnring,fireportal,fireportaltick,firereturns,firereturnhit,firebranch,escortroot,escortpillar,escorttiers,escortlands,escortwalls,escortdialog,escortseen,escortactive,escortmoves,escortnpcx,escortnpcz,escortlate,escortvoids,escortgold,escortgoldflash,escortfoestage,escortfoecontacts,escortfoehits,escortfoeflash,escortfoex,escortfoez,escortflowers,escortstone,escortinner,escortgreen,escortstem,escortlower,escortupper,escortnewlands,escortleafseen,escortlastlower,escortlastupper,escortlaststem,escortreturn,escortreturntick;int camx,camy,camz,camangle,camblocked,modelhair,modelblink;uint32_t dayclip,daylandclip,dayclipemit,dayscreenclip,dayhorizon,dayhorizonpackets,waterfadehash[4],waterfadestrips,islandsidehash,islandsupport,hazelevel,hazecutoff,hazecolumns,hazetiles,columnhash,flyhash,flypolys,flywings;int flyphase,flytip,flyspan,flygrip;uint32_t fernmask,fernpolys,farislets,packetbytes,packetpolys,packetdrops;} Trace;
++typedef struct {uint32_t magic,frames;int x,y,z,vy,yaw;uint32_t polys,jumps,landings,collisions,pad,overflow,scene,warning,clipped,bmode,doublejumps,kicks,look,zoom,heading,first_age,peak,menustate,menurow,menusub,menulevel,menuarea,menuchoice,catmask,catpickups,catflips,nesttick,nestseen,nestreturns,witchpage,witchseen,witchdone,witchdemo,mushrooms,mushroomlandings,catstartles,catswipes,witchrepeat,pondseen,pondwet,watercontacts,lilylandings,daypage,daygems,dayhits,dayslashes,dayquakes,daymushlands,dayfalls,dayenemy,titlephase,titleelapsed,titlelabel,titleroute,dayinvited,dayriding,dayridetick,dayrides,dayislandlands,dayboosts,daykeys,daykeypickups,dayisland,dayneststate,daynesttick,daynestlands,daynestclears,dayhillseen,daykeymask,daybonelands,dayskullseen,dayintrotick,dayintroseen,dayclifflands,daycliffmask,daycliffseen,daybirdlands,daybirdseen,daybirdlower,dayexitseen,dayexitentered,dayexitland,dayhp,daydamage,dayinvuln,dayfoehp,dayfoehits,dayfoestate,dayfoephase,moonphase,moontick,moonzone,moonreached,moonwalls,moonlands,moonorbstate,moonorbhits,moonflash,moongold,moongoldflash,moonside,moonplatformmask,moonplatformlands,moonvoidreturns,moonlater,moonfinal,moongemmask,moongemflash,moonpurple,moonpurplejumps,moonsweep,moonend,moonendtick,wingpage,wingpages,wingrun,winghits,wingdown,wingcrouch,wingjumps,wingrecoveries,wingfinish,wingmask,winglate,winggems,winggemflash,wingheart,wingtunnel,wingtunnelexit,wingendtick,sandmask,sandflash,sandramp,sandrocks,sandplant,sandwalls,sandlands,sandlate,sandlamp,sandpale,sandshelf,sandlatelands,sandfeet,firemask,fireflash,firering,fireroom,fireshelf,firelands,firewalls,firedamage,firelate,firelatedamage,firepuff,firezeromoves,firezerojumps,fireleaf,firelateshelf,firelatering,firerecover,firereturnring,fireportal,fireportaltick,firereturns,firereturnhit,firebranch,escortroot,escortpillar,escorttiers,escortlands,escortwalls,escortdialog,escortseen,escortactive,escortmoves,escortnpcx,escortnpcz,escortlate,escortvoids,escortgold,escortgoldflash,escortfoestage,escortfoecontacts,escortfoehits,escortfoeflash,escortfoex,escortfoez,escortflowers,escortstone,escortinner,escortgreen,escortstem,escortlower,escortupper,escortnewlands,escortleafseen,escortlastlower,escortlastupper,escortlaststem,escortreturn,escortreturntick;int camx,camy,camz,camangle,camblocked,modelhair,modelblink;uint32_t dayclip,daylandclip,dayclipemit,dayscreenclip,dayhorizon,dayhorizonpackets,waterfadehash[4],waterfadestrips,islandsidehash,islandsupport,hazelevel,hazecutoff,hazecolumns,hazetiles,columnhash,flyhash,flypolys,flywings;int flyphase,flytip,flyspan,flygrip;uint32_t fernmask,fernpolys,farislets,packetbytes,packetpolys,packetdrops,fpinside,fpfeet,fphair,fpouter,fpdepth,fpsamples;} Trace;
+ volatile Trace g_trace;
+ static Pos player={0,0,-115};static int vy,grounded=1,heading=0,yaw=0,steps,closeup;
+ static int forest_mode=1,forest_sign,forest_compare,forest_dialog_id,cal_font_id,menu_notice_id,cat_mode,cat_compare;
+--- a/src/alice_model.h
++++ b/src/alice_model.h
+@@ -5,11 +5,58 @@
+  * Coordinates are local units; y increases downwards; +z is forward.
+  */
+ static int alice_heading=0,alice_motion,alice_cs,alice_sn,alice_blink;
++
++/* Diagnostic only. Interior volume uses slice of the same twisted
++ * octagonal triangular side mesh; count repeated transformed vertex calls.
++ * Outer envelope includes protruding edge strips conservatively. */
++static Pos fp_ring[2][4][8];
++static int fp_enabled;
++static void fp_prepare(void){
++ fp_enabled=moon_mode&&player.x>1100&&player.z>1900;
++ g_trace.fpinside=g_trace.fpfeet=g_trace.fphair=g_trace.fpouter=g_trace.fpdepth=g_trace.fpsamples=0;
++ if(!fp_enabled)return;
++ for(int k=0;k<2;k++)for(int j=0;j<4;j++)for(int i=0;i<8;i++){
++  int x=k?1550:1370,z=k?2490:2240,r=k?59:71,a=i*512+j*200,rr=r+(j==0?13:j==3?6:0);
++  fp_ring[k][j][i]=(Pos){x+mul(rr,icos(a)),-55-j*122,z+mul(rr,isin(a))};
++ }
++}
++static void fp_probe(Pos v,int y){
++ if(!fp_enabled)return;
++ g_trace.fpsamples++;
++ if(v.y>=-55||v.y<=-421)return;
++ int h=-55-v.y,j=h/122,t=h%122;
++ if(j>2)return;
++ for(int k=0;k<2;k++){
++  int x=k?1550:1370,z=k?2490:2240,dx=v.x-x,dz=v.z-z,rr=k?84:96;
++  if(dx*dx+dz*dz>=rr*rr)continue;
++  g_trace.fpouter++;
++  // Cross section intersects each two-triangle quad at its diagonal.
++  // Compute scaled coordinates to keep the surface interpolation precise.
++  int px[16],pz[16];
++  for(int i=0;i<8;i++){
++   int n=(i+1)&7;Pos a=fp_ring[k][j][i],b=fp_ring[k][j+1][i],d=fp_ring[k][j+1][n];
++   px[i*2]=(a.x-x)*(122-t)+(b.x-x)*t;pz[i*2]=(a.z-z)*(122-t)+(b.z-z)*t;
++   px[i*2+1]=(a.x-x)*(122-t)+(d.x-x)*t;pz[i*2+1]=(a.z-z)*(122-t)+(d.z-z)*t;
++  }
++  int inside=0,vx=dx*122,vz=dz*122;
++  for(int i=0;i<16;i++){
++   int n=(i+1)&15,z0=pz[i],z1=pz[n];
++   if((z0>vz)==(z1>vz))continue;
++   int edge=(px[n]-px[i])*(vz-z0)-(vx-px[i])*(z1-z0);
++   if((z1>z0&&edge>0)||(z1<z0&&edge<0))inside^=1;
++  }
++  if(inside){
++   g_trace.fpinside++;if(y>=-42)g_trace.fpfeet++;if(y<=-135)g_trace.fphair++;
++   int rad=k?50:60,dist=dx*dx+dz*dz;
++   for(int q=rad;q>0;q--)if(dist<q*q){unsigned depth=rad-q+1; if(depth>g_trace.fpdepth)g_trace.fpdepth=depth;}
++  }
++ }
++}
+ static Pos alice_local(int x,int y,int z){
+  int c=alice_cs,s=alice_sn;
+  if(wing_mode&&wing_down){int yy=y;y=-25+x/5;x=-yy;}else if(wing_mode&&wing_crouch)y=y*3/4;
+  if(forest_mode){x=x*5/4;y=y*5/4;z=z*5/4;}
+- return (Pos){player.x+mul(c,x)+mul(s,z),player.y+y,player.z-mul(s,x)+mul(c,z)};
++ Pos v={player.x+mul(c,x)+mul(s,z),player.y+y,player.z-mul(s,x)+mul(c,z)};fp_probe(v,y);return v;
+ }
+ static unsigned tint(unsigned rgb,int light){
+  return ((((rgb>>16)&255)*light/256)<<16)|((((rgb>>8)&255)*light/256)<<8)|((rgb&255)*light/256);
+@@ -116,6 +163,7 @@
+ }
+ #include "day_alice_model.h"
+ static void alice_draw(void){
++ fp_prepare();
+  alice_blink=(g_trace.frames%115>=109)?64:0;
+  int render_heading=day_mode&&day_riding==1?alice_heading-768:alice_heading;
+  alice_cs=icos(render_heading);alice_sn=isin(render_heading);

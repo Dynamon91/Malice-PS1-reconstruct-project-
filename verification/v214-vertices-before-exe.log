@@ -1,0 +1,655 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v214-finalpillar-diag-before-samples/build/malice-calibration.exe[+cue] (1626112 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:68
+End 00:12:68 (sector 968)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys496 video 320x240
+FINALPILLAR one-west 1 frame 2558 root 1220 -55 2240 yaw 1024 heading 0 hp 4 walls 100 motionp 430 drop 0
+FPCONTACT one-west 1 inside 18 feet 0 hair 6 outer 122 depth 0 samples 3732
+FINALPILLAR one-west 2 frame 2559 root 1230 -55 2240 yaw 1024 heading 1024 hp 4 walls 100 motionp 431 drop 0
+FPCONTACT one-west 2 inside 74 feet 74 hair 0 outer 253 depth 9 samples 3732
+FINALPILLAR one-west 3 frame 2560 root 1240 -55 2240 yaw 1024 heading 1024 hp 4 walls 100 motionp 438 drop 0
+FPCONTACT one-west 3 inside 85 feet 79 hair 6 outer 444 depth 11 samples 3732
+FINALPILLAR one-west 4 frame 2561 root 1250 -55 2240 yaw 1024 heading 1024 hp 4 walls 100 motionp 438 drop 0
+FPCONTACT one-west 4 inside 109 feet 79 hair 30 outer 695 depth 14 samples 3732
+FINALPILLAR one-west 5 frame 2562 root 1260 -55 2240 yaw 1024 heading 1024 hp 4 walls 100 motionp 443 drop 0
+FPCONTACT one-west 5 inside 215 feet 79 hair 121 outer 1149 depth 18 samples 3732
+FINALPILLAR one-west 6 frame 2563 root 1270 -55 2240 yaw 1024 heading 1024 hp 4 walls 100 motionp 442 drop 0
+FPCONTACT one-west 6 inside 384 feet 136 hair 188 outer 1726 depth 28 samples 3732
+FINALPILLAR one-west 7 frame 2564 root 1280 -55 2240 yaw 1024 heading 1024 hp 4 walls 100 motionp 445 drop 0
+FPCONTACT one-west 7 inside 630 feet 176 hair 313 outer 2436 depth 38 samples 3732
+FINALPILLAR one-west 8 frame 2565 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 100 motionp 445 drop 0
+FPCONTACT one-west 8 inside 1111 feet 303 hair 449 outer 2901 depth 48 samples 3732
+FINALPILLAR one-west 9 frame 2566 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 101 motionp 447 drop 0
+FPCONTACT one-west 9 inside 698 feet 298 hair 250 outer 2490 depth 33 samples 3732
+FINALPILLAR one-west 10 frame 2567 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 102 motionp 446 drop 0
+FPCONTACT one-west 10 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west 11 frame 2568 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 103 motionp 448 drop 0
+FPCONTACT one-west 11 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west 12 frame 2569 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 104 motionp 449 drop 0
+FPCONTACT one-west 12 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west 13 frame 2570 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 105 motionp 446 drop 0
+FPCONTACT one-west 13 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west 14 frame 2571 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 106 motionp 449 drop 0
+FPCONTACT one-west 14 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west 15 frame 2572 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 107 motionp 449 drop 0
+FPCONTACT one-west 15 inside 698 feet 298 hair 250 outer 2502 depth 33 samples 3732
+FINALPILLAR one-west 16 frame 2573 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 108 motionp 451 drop 0
+FPCONTACT one-west 16 inside 698 feet 298 hair 250 outer 2502 depth 33 samples 3732
+FINALPILLAR one-west 17 frame 2574 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 109 motionp 450 drop 0
+FPCONTACT one-west 17 inside 698 feet 298 hair 250 outer 2502 depth 33 samples 3732
+FINALPILLAR one-west 18 frame 2575 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 110 motionp 452 drop 0
+FPCONTACT one-west 18 inside 698 feet 298 hair 250 outer 2502 depth 33 samples 3732
+FINALPILLAR one-west 19 frame 2576 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 111 motionp 453 drop 0
+FPCONTACT one-west 19 inside 698 feet 298 hair 250 outer 2502 depth 33 samples 3732
+FINALPILLAR one-west 20 frame 2577 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 112 motionp 452 drop 0
+FPCONTACT one-west 20 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west 21 frame 2578 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 113 motionp 452 drop 0
+FPCONTACT one-west 21 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west 22 frame 2579 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 114 motionp 454 drop 0
+FPCONTACT one-west 22 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west 23 frame 2580 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 115 motionp 454 drop 0
+FPCONTACT one-west 23 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west 24 frame 2581 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 116 motionp 452 drop 0
+FPCONTACT one-west 24 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west 25 frame 2582 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 117 motionp 455 drop 0
+FPCONTACT one-west 25 inside 698 feet 298 hair 250 outer 2490 depth 33 samples 3732
+FINALPILLAR one-west 26 frame 2583 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 118 motionp 456 drop 0
+FPCONTACT one-west 26 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west 27 frame 2584 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 119 motionp 456 drop 0
+FPCONTACT one-west 27 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west 28 frame 2585 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 120 motionp 457 drop 0
+FPCONTACT one-west 28 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west 29 frame 2586 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 121 motionp 457 drop 0
+FPCONTACT one-west 29 inside 698 feet 298 hair 250 outer 2502 depth 33 samples 3732
+FINALPILLAR one-west 30 frame 2587 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 122 motionp 457 drop 0
+FPCONTACT one-west 30 inside 698 feet 298 hair 250 outer 2502 depth 33 samples 3732
+FINALPILLAR one-west 31 frame 2588 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 123 motionp 457 drop 0
+FPCONTACT one-west 31 inside 698 feet 298 hair 250 outer 2502 depth 33 samples 3732
+FINALPILLAR one-west 32 frame 2589 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 124 motionp 457 drop 0
+FPCONTACT one-west 32 inside 698 feet 298 hair 250 outer 2502 depth 33 samples 3732
+FINALPILLAR one-west 33 frame 2590 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 125 motionp 457 drop 0
+FPCONTACT one-west 33 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west 34 frame 2591 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 126 motionp 457 drop 0
+FPCONTACT one-west 34 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west 35 frame 2592 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 127 motionp 457 drop 0
+FPCONTACT one-west 35 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west 0 frame 2595 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 128 motionp 457 drop 0
+FPCONTACT one-west 0 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west-jump 1 frame 2596 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 128 motionp 462 drop 0
+FPCONTACT one-west-jump 1 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west-jump 2 frame 2597 root 1290 -74 2240 yaw 1024 heading 1024 hp 4 walls 129 motionp 469 drop 0
+FPCONTACT one-west-jump 2 inside 1136 feet 390 hair 370 outer 2681 depth 52 samples 3732
+FINALPILLAR one-west-jump 3 frame 2598 root 1290 -91 2240 yaw 1024 heading 1024 hp 4 walls 130 motionp 469 drop 0
+FPCONTACT one-west-jump 3 inside 1085 feet 352 hair 392 outer 2681 depth 52 samples 3732
+FINALPILLAR one-west-jump 4 frame 2599 root 1290 -106 2240 yaw 1024 heading 1024 hp 4 walls 131 motionp 467 drop 0
+FPCONTACT one-west-jump 4 inside 1027 feet 330 hair 371 outer 2681 depth 52 samples 3732
+FINALPILLAR one-west-jump 5 frame 2600 root 1290 -119 2240 yaw 1024 heading 1024 hp 4 walls 132 motionp 469 drop 0
+FPCONTACT one-west-jump 5 inside 1008 feet 330 hair 374 outer 2681 depth 52 samples 3732
+FINALPILLAR one-west-jump 6 frame 2601 root 1290 -130 2240 yaw 1024 heading 1024 hp 4 walls 133 motionp 469 drop 0
+FPCONTACT one-west-jump 6 inside 1012 feet 336 hair 373 outer 2675 depth 52 samples 3732
+FINALPILLAR one-west-jump 7 frame 2602 root 1290 -139 2240 yaw 1024 heading 1024 hp 4 walls 134 motionp 467 drop 0
+FPCONTACT one-west-jump 7 inside 1046 feet 342 hair 390 outer 2657 depth 52 samples 3732
+FINALPILLAR one-west-jump 8 frame 2603 root 1290 -146 2240 yaw 1024 heading 1024 hp 4 walls 135 motionp 466 drop 0
+FPCONTACT one-west-jump 8 inside 1071 feet 284 hair 415 outer 2645 depth 52 samples 3732
+FINALPILLAR one-west-jump 9 frame 2604 root 1290 -151 2240 yaw 1024 heading 1024 hp 4 walls 136 motionp 465 drop 0
+FPCONTACT one-west-jump 9 inside 1079 feet 284 hair 433 outer 2645 depth 52 samples 3732
+FINALPILLAR one-west-jump 10 frame 2605 root 1290 -154 2240 yaw 1024 heading 1024 hp 4 walls 137 motionp 464 drop 0
+FPCONTACT one-west-jump 10 inside 1076 feet 278 hair 439 outer 2645 depth 52 samples 3732
+FINALPILLAR one-west-jump 11 frame 2606 root 1290 -155 2240 yaw 1024 heading 1024 hp 4 walls 138 motionp 465 drop 0
+FPCONTACT one-west-jump 11 inside 1076 feet 278 hair 439 outer 2645 depth 52 samples 3732
+FINALPILLAR one-west-jump 12 frame 2607 root 1290 -154 2240 yaw 1024 heading 1024 hp 4 walls 139 motionp 465 drop 0
+FPCONTACT one-west-jump 12 inside 1076 feet 278 hair 439 outer 2645 depth 52 samples 3732
+FINALPILLAR one-west-jump 13 frame 2608 root 1290 -151 2240 yaw 1024 heading 1024 hp 4 walls 140 motionp 461 drop 0
+FPCONTACT one-west-jump 13 inside 1079 feet 284 hair 433 outer 2645 depth 52 samples 3732
+FINALPILLAR one-west-jump 14 frame 2609 root 1290 -146 2240 yaw 1024 heading 1024 hp 4 walls 141 motionp 462 drop 0
+FPCONTACT one-west-jump 14 inside 1071 feet 336 hair 415 outer 2645 depth 52 samples 3732
+FINALPILLAR one-west-jump 15 frame 2610 root 1290 -139 2240 yaw 1024 heading 1024 hp 4 walls 142 motionp 464 drop 0
+FPCONTACT one-west-jump 15 inside 1046 feet 342 hair 390 outer 2657 depth 52 samples 3732
+FINALPILLAR one-west-jump 16 frame 2611 root 1290 -130 2240 yaw 1024 heading 1024 hp 4 walls 143 motionp 461 drop 0
+FPCONTACT one-west-jump 16 inside 1012 feet 336 hair 373 outer 2675 depth 52 samples 3732
+FINALPILLAR one-west-jump 17 frame 2612 root 1290 -119 2240 yaw 1024 heading 1024 hp 4 walls 144 motionp 459 drop 0
+FPCONTACT one-west-jump 17 inside 1008 feet 330 hair 374 outer 2681 depth 52 samples 3732
+FINALPILLAR one-west-jump 18 frame 2613 root 1290 -106 2240 yaw 1024 heading 1024 hp 4 walls 145 motionp 461 drop 0
+FPCONTACT one-west-jump 18 inside 1027 feet 330 hair 371 outer 2681 depth 52 samples 3732
+FINALPILLAR one-west-jump 19 frame 2614 root 1290 -91 2240 yaw 1024 heading 1024 hp 4 walls 146 motionp 451 drop 0
+FPCONTACT one-west-jump 19 inside 1085 feet 352 hair 392 outer 2681 depth 52 samples 3732
+FINALPILLAR one-west-jump 20 frame 2615 root 1290 -74 2240 yaw 1024 heading 1024 hp 4 walls 147 motionp 445 drop 0
+FPCONTACT one-west-jump 20 inside 1136 feet 390 hair 370 outer 2681 depth 52 samples 3732
+FINALPILLAR one-west-jump 21 frame 2616 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 148 motionp 443 drop 0
+FPCONTACT one-west-jump 21 inside 1301 feet 420 hair 531 outer 2764 depth 58 samples 3732
+FINALPILLAR one-west-jump 22 frame 2617 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 149 motionp 442 drop 0
+FPCONTACT one-west-jump 22 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west-jump 23 frame 2618 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 150 motionp 441 drop 0
+FPCONTACT one-west-jump 23 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west-jump 24 frame 2619 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 151 motionp 441 drop 0
+FPCONTACT one-west-jump 24 inside 698 feet 298 hair 250 outer 2490 depth 33 samples 3732
+FINALPILLAR one-west-jump 0 frame 2635 root 1290 -55 2240 yaw 1024 heading 1024 hp 4 walls 152 motionp 443 drop 0
+FPCONTACT one-west-jump 0 inside 698 feet 298 hair 250 outer 2490 depth 33 samples 3732
+FINALPILLAR one-west-orbit 16 frame 2651 root 1290 -55 2240 yaw 1504 heading 1024 hp 4 walls 152 motionp 424 drop 0
+FPCONTACT one-west-orbit 16 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west-orbit 32 frame 2667 root 1290 -55 2240 yaw 2016 heading 1024 hp 4 walls 152 motionp 409 drop 0
+FPCONTACT one-west-orbit 32 inside 698 feet 298 hair 250 outer 2502 depth 33 samples 3732
+FINALPILLAR one-west-orbit 48 frame 2683 root 1290 -55 2240 yaw 2528 heading 1024 hp 4 walls 152 motionp 48 drop 0
+FPCONTACT one-west-orbit 48 inside 698 feet 298 hair 250 outer 2502 depth 33 samples 3732
+FINALPILLAR one-west-orbit 64 frame 2699 root 1290 -55 2240 yaw 3040 heading 1024 hp 4 walls 152 motionp 90 drop 0
+FPCONTACT one-west-orbit 64 inside 698 feet 298 hair 250 outer 2490 depth 33 samples 3732
+FINALPILLAR one-west-orbit 80 frame 2715 root 1290 -55 2240 yaw 3552 heading 1024 hp 4 walls 152 motionp 337 drop 0
+FPCONTACT one-west-orbit 80 inside 698 feet 298 hair 250 outer 2490 depth 33 samples 3732
+FINALPILLAR one-west-orbit 96 frame 2731 root 1290 -55 2240 yaw 4064 heading 1024 hp 4 walls 152 motionp 415 drop 0
+FPCONTACT one-west-orbit 96 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west-orbit 112 frame 2747 root 1290 -55 2240 yaw 480 heading 1024 hp 4 walls 152 motionp 429 drop 0
+FPCONTACT one-west-orbit 112 inside 698 feet 298 hair 250 outer 2502 depth 33 samples 3732
+FINALPILLAR one-west-orbit 128 frame 2763 root 1290 -55 2240 yaw 992 heading 1024 hp 4 walls 152 motionp 449 drop 0
+FPCONTACT one-west-orbit 128 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west-orbit 144 frame 2785 root 1290 -55 2240 yaw 1504 heading 1024 hp 4 walls 152 motionp 309 drop 0
+FPCONTACT one-west-orbit 144 inside 698 feet 298 hair 250 outer 2502 depth 33 samples 3732
+FINALPILLAR one-west-orbit 160 frame 2801 root 1290 -55 2240 yaw 2016 heading 1024 hp 4 walls 152 motionp 391 drop 0
+FPCONTACT one-west-orbit 160 inside 698 feet 298 hair 250 outer 2502 depth 33 samples 3732
+FINALPILLAR one-west-orbit 176 frame 2817 root 1290 -55 2240 yaw 2528 heading 1024 hp 4 walls 152 motionp 600 drop 0
+FPCONTACT one-west-orbit 176 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west-orbit 192 frame 2833 root 1290 -55 2240 yaw 3040 heading 1024 hp 4 walls 152 motionp 507 drop 0
+FPCONTACT one-west-orbit 192 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west-orbit 208 frame 2849 root 1290 -55 2240 yaw 3552 heading 1024 hp 4 walls 152 motionp 194 drop 0
+FPCONTACT one-west-orbit 208 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+FINALPILLAR one-west-orbit 224 frame 2865 root 1290 -55 2240 yaw 4064 heading 1024 hp 4 walls 152 motionp 321 drop 0
+FPCONTACT one-west-orbit 224 inside 698 feet 298 hair 250 outer 2502 depth 33 samples 3732
+FINALPILLAR one-west-orbit 240 frame 2881 root 1290 -55 2240 yaw 480 heading 1024 hp 4 walls 152 motionp 367 drop 0
+FPCONTACT one-west-orbit 240 inside 698 feet 298 hair 250 outer 2502 depth 33 samples 3732
+FINALPILLAR one-west-orbit 256 frame 2897 root 1290 -55 2240 yaw 992 heading 1024 hp 4 walls 152 motionp 419 drop 0
+FPCONTACT one-west-orbit 256 inside 698 feet 298 hair 250 outer 2496 depth 33 samples 3732
+retreat start root 1290 2240 yaw 1024 steps 7 to 1220 2240
+retreat end root 1220 2240 yaw 1024
+FINALPILLAR one-north 1 frame 2951 root 1370 -55 2080 yaw 1024 heading 1024 hp 4 walls 152 motionp 426 drop 0
+FPCONTACT one-north 1 inside 0 feet 0 hair 0 outer 12 depth 0 samples 3732
+FINALPILLAR one-north 2 frame 2952 root 1370 -55 2090 yaw 1024 heading 0 hp 4 walls 152 motionp 427 drop 0
+FPCONTACT one-north 2 inside 0 feet 0 hair 0 outer 105 depth 0 samples 3732
+FINALPILLAR one-north 3 frame 2953 root 1370 -55 2100 yaw 1024 heading 0 hp 4 walls 152 motionp 430 drop 0
+FPCONTACT one-north 3 inside 40 feet 40 hair 0 outer 211 depth 0 samples 3732
+FINALPILLAR one-north 4 frame 2954 root 1370 -55 2110 yaw 1024 heading 0 hp 4 walls 152 motionp 432 drop 0
+FPCONTACT one-north 4 inside 80 feet 69 hair 6 outer 480 depth 15 samples 3732
+FINALPILLAR one-north 5 frame 2955 root 1370 -55 2120 yaw 1024 heading 0 hp 4 walls 152 motionp 431 drop 0
+FPCONTACT one-north 5 inside 213 feet 168 hair 30 outer 788 depth 31 samples 3732
+FINALPILLAR one-north 6 frame 2956 root 1370 -55 2130 yaw 1024 heading 0 hp 4 walls 152 motionp 434 drop 0
+FPCONTACT one-north 6 inside 398 feet 234 hair 121 outer 1189 depth 42 samples 3732
+FINALPILLAR one-north 7 frame 2957 root 1370 -55 2140 yaw 1024 heading 0 hp 4 walls 152 motionp 434 drop 0
+FPCONTACT one-north 7 inside 620 feet 368 hair 204 outer 1664 depth 49 samples 3732
+FINALPILLAR one-north 8 frame 2958 root 1370 -55 2150 yaw 1024 heading 0 hp 4 walls 152 motionp 434 drop 0
+FPCONTACT one-north 8 inside 837 feet 400 hair 350 outer 2224 depth 55 samples 3732
+FINALPILLAR one-north 9 frame 2959 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 152 motionp 434 drop 0
+FPCONTACT one-north 9 inside 1143 feet 420 hair 536 outer 2719 depth 55 samples 3732
+FINALPILLAR one-north 10 frame 2960 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 153 motionp 437 drop 0
+FPCONTACT one-north 10 inside 704 feet 298 hair 256 outer 2502 depth 33 samples 3732
+FINALPILLAR one-north 11 frame 2961 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 154 motionp 437 drop 0
+FPCONTACT one-north 11 inside 704 feet 298 hair 256 outer 2502 depth 33 samples 3732
+FINALPILLAR one-north 12 frame 2962 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 155 motionp 437 drop 0
+FPCONTACT one-north 12 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north 13 frame 2963 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 156 motionp 437 drop 0
+FPCONTACT one-north 13 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north 14 frame 2964 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 157 motionp 438 drop 0
+FPCONTACT one-north 14 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north 15 frame 2965 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 158 motionp 437 drop 0
+FPCONTACT one-north 15 inside 704 feet 298 hair 256 outer 2490 depth 33 samples 3732
+FINALPILLAR one-north 16 frame 2966 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 159 motionp 437 drop 0
+FPCONTACT one-north 16 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north 17 frame 2967 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 160 motionp 434 drop 0
+FPCONTACT one-north 17 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north 18 frame 2968 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 161 motionp 434 drop 0
+FPCONTACT one-north 18 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north 19 frame 2969 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 162 motionp 438 drop 0
+FPCONTACT one-north 19 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north 20 frame 2970 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 163 motionp 436 drop 0
+FPCONTACT one-north 20 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north 21 frame 2971 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 164 motionp 439 drop 0
+FPCONTACT one-north 21 inside 704 feet 298 hair 256 outer 2502 depth 33 samples 3732
+FINALPILLAR one-north 22 frame 2972 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 165 motionp 438 drop 0
+FPCONTACT one-north 22 inside 704 feet 298 hair 256 outer 2502 depth 33 samples 3732
+FINALPILLAR one-north 23 frame 2973 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 166 motionp 437 drop 0
+FPCONTACT one-north 23 inside 704 feet 298 hair 256 outer 2502 depth 33 samples 3732
+FINALPILLAR one-north 24 frame 2974 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 167 motionp 434 drop 0
+FPCONTACT one-north 24 inside 704 feet 298 hair 256 outer 2502 depth 33 samples 3732
+FINALPILLAR one-north 25 frame 2975 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 168 motionp 435 drop 0
+FPCONTACT one-north 25 inside 704 feet 298 hair 256 outer 2502 depth 33 samples 3732
+FINALPILLAR one-north 26 frame 2976 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 169 motionp 438 drop 0
+FPCONTACT one-north 26 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north 27 frame 2977 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 170 motionp 439 drop 0
+FPCONTACT one-north 27 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north 28 frame 2978 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 171 motionp 432 drop 0
+FPCONTACT one-north 28 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north 29 frame 2979 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 172 motionp 433 drop 0
+FPCONTACT one-north 29 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north 30 frame 2980 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 173 motionp 432 drop 0
+FPCONTACT one-north 30 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north 31 frame 2981 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 174 motionp 433 drop 0
+FPCONTACT one-north 31 inside 704 feet 298 hair 256 outer 2490 depth 33 samples 3732
+FINALPILLAR one-north 32 frame 2982 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 175 motionp 433 drop 0
+FPCONTACT one-north 32 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north 33 frame 2983 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 176 motionp 433 drop 0
+FPCONTACT one-north 33 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north 34 frame 2984 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 177 motionp 432 drop 0
+FPCONTACT one-north 34 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north 35 frame 2985 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 178 motionp 433 drop 0
+FPCONTACT one-north 35 inside 704 feet 298 hair 256 outer 2502 depth 33 samples 3732
+FINALPILLAR one-north 0 frame 2988 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 179 motionp 430 drop 0
+FPCONTACT one-north 0 inside 704 feet 298 hair 256 outer 2502 depth 33 samples 3732
+FINALPILLAR one-north-jump 1 frame 2989 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 179 motionp 440 drop 0
+FPCONTACT one-north-jump 1 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north-jump 2 frame 2990 root 1370 -74 2160 yaw 1024 heading 0 hp 4 walls 180 motionp 440 drop 0
+FPCONTACT one-north-jump 2 inside 1152 feet 396 hair 381 outer 2681 depth 52 samples 3732
+FINALPILLAR one-north-jump 3 frame 2991 root 1370 -91 2160 yaw 1024 heading 0 hp 4 walls 181 motionp 444 drop 0
+FPCONTACT one-north-jump 3 inside 1071 feet 352 hair 370 outer 2681 depth 52 samples 3732
+FINALPILLAR one-north-jump 4 frame 2992 root 1370 -106 2160 yaw 1024 heading 0 hp 4 walls 182 motionp 444 drop 0
+FPCONTACT one-north-jump 4 inside 1027 feet 330 hair 376 outer 2681 depth 52 samples 3732
+FINALPILLAR one-north-jump 5 frame 2993 root 1370 -119 2160 yaw 1024 heading 0 hp 4 walls 183 motionp 442 drop 0
+FPCONTACT one-north-jump 5 inside 1019 feet 330 hair 371 outer 2681 depth 52 samples 3732
+FINALPILLAR one-north-jump 6 frame 2994 root 1370 -130 2160 yaw 1024 heading 0 hp 4 walls 184 motionp 444 drop 0
+FPCONTACT one-north-jump 6 inside 1018 feet 330 hair 384 outer 2675 depth 52 samples 3732
+FINALPILLAR one-north-jump 7 frame 2995 root 1370 -139 2160 yaw 1024 heading 0 hp 4 walls 185 motionp 440 drop 0
+FPCONTACT one-north-jump 7 inside 1034 feet 336 hair 395 outer 2657 depth 52 samples 3732
+FINALPILLAR one-north-jump 8 frame 2996 root 1370 -146 2160 yaw 1024 heading 0 hp 4 walls 186 motionp 440 drop 0
+FPCONTACT one-north-jump 8 inside 1040 feet 278 hair 398 outer 2645 depth 52 samples 3732
+FINALPILLAR one-north-jump 9 frame 2997 root 1370 -151 2160 yaw 1024 heading 0 hp 4 walls 187 motionp 442 drop 0
+FPCONTACT one-north-jump 9 inside 1076 feet 278 hair 428 outer 2645 depth 52 samples 3732
+FINALPILLAR one-north-jump 10 frame 2998 root 1370 -154 2160 yaw 1024 heading 0 hp 4 walls 188 motionp 440 drop 0
+FPCONTACT one-north-jump 10 inside 1073 feet 278 hair 428 outer 2645 depth 52 samples 3732
+FINALPILLAR one-north-jump 11 frame 2999 root 1370 -155 2160 yaw 1024 heading 0 hp 4 walls 189 motionp 443 drop 0
+FPCONTACT one-north-jump 11 inside 1075 feet 278 hair 433 outer 2645 depth 52 samples 3732
+FINALPILLAR one-north-jump 12 frame 3000 root 1370 -154 2160 yaw 1024 heading 0 hp 4 walls 190 motionp 439 drop 0
+FPCONTACT one-north-jump 12 inside 1073 feet 278 hair 428 outer 2645 depth 52 samples 3732
+FINALPILLAR one-north-jump 13 frame 3001 root 1370 -151 2160 yaw 1024 heading 0 hp 4 walls 191 motionp 442 drop 0
+FPCONTACT one-north-jump 13 inside 1076 feet 278 hair 428 outer 2645 depth 52 samples 3732
+FINALPILLAR one-north-jump 14 frame 3002 root 1370 -146 2160 yaw 1024 heading 0 hp 4 walls 192 motionp 441 drop 0
+FPCONTACT one-north-jump 14 inside 1040 feet 330 hair 398 outer 2645 depth 52 samples 3732
+FINALPILLAR one-north-jump 15 frame 3003 root 1370 -139 2160 yaw 1024 heading 0 hp 4 walls 193 motionp 440 drop 0
+FPCONTACT one-north-jump 15 inside 1034 feet 336 hair 395 outer 2657 depth 52 samples 3732
+FINALPILLAR one-north-jump 16 frame 3004 root 1370 -130 2160 yaw 1024 heading 0 hp 4 walls 194 motionp 436 drop 0
+FPCONTACT one-north-jump 16 inside 1018 feet 330 hair 384 outer 2675 depth 52 samples 3732
+FINALPILLAR one-north-jump 17 frame 3005 root 1370 -119 2160 yaw 1024 heading 0 hp 4 walls 195 motionp 437 drop 0
+FPCONTACT one-north-jump 17 inside 1019 feet 330 hair 371 outer 2681 depth 52 samples 3732
+FINALPILLAR one-north-jump 18 frame 3006 root 1370 -106 2160 yaw 1024 heading 0 hp 4 walls 196 motionp 432 drop 0
+FPCONTACT one-north-jump 18 inside 1027 feet 330 hair 376 outer 2681 depth 52 samples 3732
+FINALPILLAR one-north-jump 19 frame 3007 root 1370 -91 2160 yaw 1024 heading 0 hp 4 walls 197 motionp 429 drop 0
+FPCONTACT one-north-jump 19 inside 1071 feet 352 hair 370 outer 2681 depth 52 samples 3732
+FINALPILLAR one-north-jump 20 frame 3008 root 1370 -74 2160 yaw 1024 heading 0 hp 4 walls 198 motionp 422 drop 0
+FPCONTACT one-north-jump 20 inside 1152 feet 396 hair 381 outer 2681 depth 52 samples 3732
+FINALPILLAR one-north-jump 21 frame 3009 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 199 motionp 422 drop 0
+FPCONTACT one-north-jump 21 inside 1110 feet 308 hair 449 outer 3002 depth 48 samples 3732
+FINALPILLAR one-north-jump 22 frame 3010 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 200 motionp 426 drop 0
+FPCONTACT one-north-jump 22 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north-jump 23 frame 3011 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 201 motionp 422 drop 0
+FPCONTACT one-north-jump 23 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north-jump 24 frame 3012 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 202 motionp 424 drop 0
+FPCONTACT one-north-jump 24 inside 704 feet 298 hair 256 outer 2502 depth 33 samples 3732
+FINALPILLAR one-north-jump 0 frame 3028 root 1370 -55 2160 yaw 1024 heading 0 hp 4 walls 203 motionp 429 drop 0
+FPCONTACT one-north-jump 0 inside 704 feet 298 hair 256 outer 2502 depth 33 samples 3732
+FINALPILLAR one-north-orbit 16 frame 3044 root 1370 -55 2160 yaw 1504 heading 0 hp 4 walls 203 motionp 368 drop 0
+FPCONTACT one-north-orbit 16 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north-orbit 32 frame 3060 root 1370 -55 2160 yaw 2016 heading 0 hp 4 walls 203 motionp 251 drop 0
+FPCONTACT one-north-orbit 32 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north-orbit 48 frame 3076 root 1370 -55 2160 yaw 2528 heading 0 hp 4 walls 203 motionp 38 drop 0
+FPCONTACT one-north-orbit 48 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north-orbit 64 frame 3092 root 1370 -55 2160 yaw 3040 heading 0 hp 4 walls 203 motionp 550 drop 0
+FPCONTACT one-north-orbit 64 inside 704 feet 298 hair 256 outer 2502 depth 33 samples 3732
+FINALPILLAR one-north-orbit 80 frame 3108 root 1370 -55 2160 yaw 3552 heading 0 hp 4 walls 203 motionp 397 drop 0
+FPCONTACT one-north-orbit 80 inside 704 feet 298 hair 256 outer 2502 depth 33 samples 3732
+FINALPILLAR one-north-orbit 96 frame 3124 root 1370 -55 2160 yaw 4064 heading 0 hp 4 walls 203 motionp 441 drop 0
+FPCONTACT one-north-orbit 96 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north-orbit 112 frame 3140 root 1370 -55 2160 yaw 480 heading 0 hp 4 walls 203 motionp 455 drop 0
+FPCONTACT one-north-orbit 112 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north-orbit 128 frame 3156 root 1370 -55 2160 yaw 992 heading 0 hp 4 walls 203 motionp 423 drop 0
+FPCONTACT one-north-orbit 128 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north-orbit 144 frame 3178 root 1370 -55 2160 yaw 1504 heading 0 hp 4 walls 203 motionp 265 drop 0
+FPCONTACT one-north-orbit 144 inside 704 feet 298 hair 256 outer 2490 depth 33 samples 3732
+FINALPILLAR one-north-orbit 160 frame 3194 root 1370 -55 2160 yaw 2016 heading 0 hp 4 walls 203 motionp 311 drop 0
+FPCONTACT one-north-orbit 160 inside 704 feet 298 hair 256 outer 2490 depth 33 samples 3732
+FINALPILLAR one-north-orbit 176 frame 3210 root 1370 -55 2160 yaw 2528 heading 0 hp 4 walls 203 motionp 592 drop 0
+FPCONTACT one-north-orbit 176 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north-orbit 192 frame 3226 root 1370 -55 2160 yaw 3040 heading 0 hp 4 walls 203 motionp 519 drop 0
+FPCONTACT one-north-orbit 192 inside 704 feet 298 hair 256 outer 2502 depth 33 samples 3732
+FINALPILLAR one-north-orbit 208 frame 3242 root 1370 -55 2160 yaw 3552 heading 0 hp 4 walls 203 motionp 252 drop 0
+FPCONTACT one-north-orbit 208 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+FINALPILLAR one-north-orbit 224 frame 3258 root 1370 -55 2160 yaw 4064 heading 0 hp 4 walls 203 motionp 400 drop 0
+FPCONTACT one-north-orbit 224 inside 704 feet 298 hair 256 outer 2490 depth 33 samples 3732
+FINALPILLAR one-north-orbit 240 frame 3274 root 1370 -55 2160 yaw 480 heading 0 hp 4 walls 203 motionp 393 drop 0
+FPCONTACT one-north-orbit 240 inside 704 feet 298 hair 256 outer 2490 depth 33 samples 3732
+FINALPILLAR one-north-orbit 256 frame 3290 root 1370 -55 2160 yaw 992 heading 0 hp 4 walls 203 motionp 423 drop 0
+FPCONTACT one-north-orbit 256 inside 704 feet 298 hair 256 outer 2496 depth 33 samples 3732
+retreat start root 1370 2160 yaw 1024 steps 8 to 1370 2080
+retreat end root 1370 2080 yaw 1024
+FINALPILLAR two-west 1 frame 3370 root 1220 -55 2490 yaw 1024 heading 0 hp 4 walls 203 motionp 387 drop 0
+FPCONTACT two-west 1 inside 0 feet 0 hair 0 outer 0 depth 0 samples 3732
+FINALPILLAR two-west 2 frame 3371 root 1230 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 385 drop 0
+FPCONTACT two-west 2 inside 0 feet 0 hair 0 outer 0 depth 0 samples 3732
+FINALPILLAR two-west 3 frame 3372 root 1240 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 388 drop 0
+FPCONTACT two-west 3 inside 0 feet 0 hair 0 outer 0 depth 0 samples 3732
+FINALPILLAR two-west 4 frame 3373 root 1250 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 390 drop 0
+FPCONTACT two-west 4 inside 0 feet 0 hair 0 outer 0 depth 0 samples 3732
+FINALPILLAR two-west 5 frame 3374 root 1260 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 389 drop 0
+FPCONTACT two-west 5 inside 0 feet 0 hair 0 outer 0 depth 0 samples 3732
+FINALPILLAR two-west 6 frame 3375 root 1270 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 391 drop 0
+FPCONTACT two-west 6 inside 0 feet 0 hair 0 outer 0 depth 0 samples 3732
+FINALPILLAR two-west 7 frame 3376 root 1280 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 392 drop 0
+FPCONTACT two-west 7 inside 0 feet 0 hair 0 outer 0 depth 0 samples 3732
+FINALPILLAR two-west 8 frame 3377 root 1290 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 391 drop 0
+FPCONTACT two-west 8 inside 0 feet 0 hair 0 outer 0 depth 0 samples 3732
+FINALPILLAR two-west 9 frame 3378 root 1300 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 387 drop 0
+FPCONTACT two-west 9 inside 0 feet 0 hair 0 outer 0 depth 0 samples 3732
+FINALPILLAR two-west 10 frame 3379 root 1310 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 387 drop 0
+FPCONTACT two-west 10 inside 0 feet 0 hair 0 outer 0 depth 0 samples 3732
+FINALPILLAR two-west 11 frame 3380 root 1320 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 389 drop 0
+FPCONTACT two-west 11 inside 0 feet 0 hair 0 outer 0 depth 0 samples 3732
+FINALPILLAR two-west 12 frame 3381 root 1330 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 384 drop 0
+FPCONTACT two-west 12 inside 0 feet 0 hair 0 outer 0 depth 0 samples 3732
+FINALPILLAR two-west 13 frame 3382 root 1340 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 385 drop 0
+FPCONTACT two-west 13 inside 0 feet 0 hair 0 outer 0 depth 0 samples 3732
+FINALPILLAR two-west 14 frame 3383 root 1350 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 387 drop 0
+FPCONTACT two-west 14 inside 0 feet 0 hair 0 outer 0 depth 0 samples 3732
+FINALPILLAR two-west 15 frame 3384 root 1360 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 383 drop 0
+FPCONTACT two-west 15 inside 0 feet 0 hair 0 outer 0 depth 0 samples 3732
+FINALPILLAR two-west 16 frame 3385 root 1370 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 383 drop 0
+FPCONTACT two-west 16 inside 0 feet 0 hair 0 outer 0 depth 0 samples 3732
+FINALPILLAR two-west 17 frame 3386 root 1380 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 374 drop 0
+FPCONTACT two-west 17 inside 0 feet 0 hair 0 outer 34 depth 0 samples 3732
+FINALPILLAR two-west 18 frame 3387 root 1390 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 370 drop 0
+FPCONTACT two-west 18 inside 17 feet 17 hair 0 outer 69 depth 0 samples 3732
+FINALPILLAR two-west 19 frame 3388 root 1400 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 368 drop 0
+FPCONTACT two-west 19 inside 46 feet 46 hair 0 outer 85 depth 0 samples 3732
+FINALPILLAR two-west 20 frame 3389 root 1410 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 368 drop 0
+FPCONTACT two-west 20 inside 57 feet 57 hair 0 outer 136 depth 1 samples 3732
+FINALPILLAR two-west 21 frame 3390 root 1420 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 368 drop 0
+FPCONTACT two-west 21 inside 69 feet 69 hair 0 outer 227 depth 6 samples 3732
+FINALPILLAR two-west 22 frame 3391 root 1430 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 366 drop 0
+FPCONTACT two-west 22 inside 80 feet 74 hair 6 outer 389 depth 9 samples 3732
+FINALPILLAR two-west 23 frame 3392 root 1440 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 365 drop 0
+FPCONTACT two-west 23 inside 104 feet 74 hair 30 outer 581 depth 9 samples 3732
+FINALPILLAR two-west 24 frame 3393 root 1450 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 363 drop 0
+FPCONTACT two-west 24 inside 190 feet 91 hair 99 outer 942 depth 18 samples 3732
+FINALPILLAR two-west 25 frame 3394 root 1460 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 361 drop 0
+FPCONTACT two-west 25 inside 367 feet 143 hair 178 outer 1545 depth 28 samples 3732
+FINALPILLAR two-west 26 frame 3395 root 1470 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 358 drop 0
+FPCONTACT two-west 26 inside 583 feet 194 hair 283 outer 2203 depth 38 samples 3732
+FINALPILLAR two-west 27 frame 3396 root 1480 -55 2490 yaw 1024 heading 1024 hp 4 walls 203 motionp 359 drop 0
+FPCONTACT two-west 27 inside 1027 feet 298 hair 495 outer 2802 depth 48 samples 3732
+FINALPILLAR two-west 28 frame 3397 root 1480 -55 2490 yaw 1024 heading 1024 hp 4 walls 204 motionp 357 drop 0
+FPCONTACT two-west 28 inside 585 feet 235 hair 233 outer 2358 depth 33 samples 3732
+FINALPILLAR two-west 29 frame 3398 root 1480 -55 2490 yaw 1024 heading 1024 hp 4 walls 205 motionp 359 drop 0
+FPCONTACT two-west 29 inside 585 feet 235 hair 233 outer 2358 depth 33 samples 3732
+FINALPILLAR two-west 30 frame 3399 root 1480 -55 2490 yaw 1024 heading 1024 hp 4 walls 206 motionp 359 drop 0
+FPCONTACT two-west 30 inside 585 feet 235 hair 233 outer 2358 depth 33 samples 3732
+FINALPILLAR two-west 31 frame 3400 root 1480 -55 2490 yaw 1024 heading 1024 hp 4 walls 207 motionp 359 drop 0
+FPCONTACT two-west 31 inside 585 feet 235 hair 233 outer 2358 depth 33 samples 3732
+FINALPILLAR two-west 32 frame 3401 root 1480 -55 2490 yaw 1024 heading 1024 hp 4 walls 208 motionp 360 drop 0
+FPCONTACT two-west 32 inside 585 feet 235 hair 233 outer 2358 depth 33 samples 3732
+FINALPILLAR two-west 33 frame 3402 root 1480 -55 2490 yaw 1024 heading 1024 hp 4 walls 209 motionp 358 drop 0
+FPCONTACT two-west 33 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west 34 frame 3403 root 1480 -55 2490 yaw 1024 heading 1024 hp 4 walls 210 motionp 359 drop 0
+FPCONTACT two-west 34 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west 35 frame 3404 root 1480 -55 2490 yaw 1024 heading 1024 hp 4 walls 211 motionp 358 drop 0
+FPCONTACT two-west 35 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west 0 frame 3407 root 1480 -55 2490 yaw 1024 heading 1024 hp 4 walls 212 motionp 357 drop 0
+FPCONTACT two-west 0 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west-jump 1 frame 3408 root 1480 -55 2490 yaw 1024 heading 1024 hp 4 walls 212 motionp 361 drop 0
+FPCONTACT two-west-jump 1 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west-jump 2 frame 3409 root 1480 -74 2490 yaw 1024 heading 1024 hp 4 walls 213 motionp 365 drop 0
+FPCONTACT two-west-jump 2 inside 1008 feet 369 hair 345 outer 2564 depth 48 samples 3732
+FINALPILLAR two-west-jump 3 frame 3410 root 1480 -91 2490 yaw 1024 heading 1024 hp 4 walls 214 motionp 368 drop 0
+FPCONTACT two-west-jump 3 inside 939 feet 332 hair 337 outer 2564 depth 48 samples 3732
+FINALPILLAR two-west-jump 4 frame 3411 root 1480 -106 2490 yaw 1024 heading 1024 hp 4 walls 215 motionp 368 drop 0
+FPCONTACT two-west-jump 4 inside 909 feet 309 hair 337 outer 2564 depth 48 samples 3732
+FINALPILLAR two-west-jump 5 frame 3412 root 1480 -119 2490 yaw 1024 heading 1024 hp 4 walls 216 motionp 369 drop 0
+FPCONTACT two-west-jump 5 inside 918 feet 309 hair 345 outer 2564 depth 48 samples 3732
+FINALPILLAR two-west-jump 6 frame 3413 root 1480 -130 2490 yaw 1024 heading 1024 hp 4 walls 217 motionp 380 drop 0
+FPCONTACT two-west-jump 6 inside 905 feet 309 hair 347 outer 2558 depth 48 samples 3732
+FINALPILLAR two-west-jump 7 frame 3414 root 1480 -139 2490 yaw 1024 heading 1024 hp 4 walls 218 motionp 378 drop 0
+FPCONTACT two-west-jump 7 inside 921 feet 309 hair 357 outer 2546 depth 48 samples 3732
+FINALPILLAR two-west-jump 8 frame 3415 root 1480 -146 2490 yaw 1024 heading 1024 hp 4 walls 219 motionp 379 drop 0
+FPCONTACT two-west-jump 8 inside 938 feet 267 hair 370 outer 2546 depth 48 samples 3732
+FINALPILLAR two-west-jump 9 frame 3416 root 1480 -151 2490 yaw 1024 heading 1024 hp 4 walls 220 motionp 381 drop 0
+FPCONTACT two-west-jump 9 inside 952 feet 261 hair 387 outer 2546 depth 48 samples 3732
+FINALPILLAR two-west-jump 10 frame 3417 root 1480 -154 2490 yaw 1024 heading 1024 hp 4 walls 221 motionp 382 drop 0
+FPCONTACT two-west-jump 10 inside 943 feet 261 hair 382 outer 2546 depth 48 samples 3732
+FINALPILLAR two-west-jump 11 frame 3418 root 1480 -155 2490 yaw 1024 heading 1024 hp 4 walls 222 motionp 381 drop 0
+FPCONTACT two-west-jump 11 inside 954 feet 261 hair 382 outer 2546 depth 48 samples 3732
+FINALPILLAR two-west-jump 12 frame 3419 root 1480 -154 2490 yaw 1024 heading 1024 hp 4 walls 223 motionp 378 drop 0
+FPCONTACT two-west-jump 12 inside 943 feet 261 hair 382 outer 2546 depth 48 samples 3732
+FINALPILLAR two-west-jump 13 frame 3420 root 1480 -151 2490 yaw 1024 heading 1024 hp 4 walls 224 motionp 378 drop 0
+FPCONTACT two-west-jump 13 inside 952 feet 261 hair 387 outer 2546 depth 48 samples 3732
+FINALPILLAR two-west-jump 14 frame 3421 root 1480 -146 2490 yaw 1024 heading 1024 hp 4 walls 225 motionp 378 drop 0
+FPCONTACT two-west-jump 14 inside 938 feet 309 hair 370 outer 2546 depth 48 samples 3732
+FINALPILLAR two-west-jump 15 frame 3422 root 1480 -139 2490 yaw 1024 heading 1024 hp 4 walls 226 motionp 370 drop 0
+FPCONTACT two-west-jump 15 inside 921 feet 309 hair 357 outer 2546 depth 48 samples 3732
+FINALPILLAR two-west-jump 16 frame 3423 root 1480 -130 2490 yaw 1024 heading 1024 hp 4 walls 227 motionp 368 drop 0
+FPCONTACT two-west-jump 16 inside 905 feet 309 hair 347 outer 2558 depth 48 samples 3732
+FINALPILLAR two-west-jump 17 frame 3424 root 1480 -119 2490 yaw 1024 heading 1024 hp 4 walls 228 motionp 367 drop 0
+FPCONTACT two-west-jump 17 inside 918 feet 309 hair 345 outer 2564 depth 48 samples 3732
+FINALPILLAR two-west-jump 18 frame 3425 root 1480 -106 2490 yaw 1024 heading 1024 hp 4 walls 229 motionp 365 drop 0
+FPCONTACT two-west-jump 18 inside 909 feet 309 hair 337 outer 2564 depth 48 samples 3732
+FINALPILLAR two-west-jump 19 frame 3426 root 1480 -91 2490 yaw 1024 heading 1024 hp 4 walls 230 motionp 363 drop 0
+FPCONTACT two-west-jump 19 inside 939 feet 332 hair 337 outer 2564 depth 48 samples 3732
+FINALPILLAR two-west-jump 20 frame 3427 root 1480 -74 2490 yaw 1024 heading 1024 hp 4 walls 231 motionp 359 drop 0
+FPCONTACT two-west-jump 20 inside 1008 feet 369 hair 345 outer 2564 depth 48 samples 3732
+FINALPILLAR two-west-jump 21 frame 3428 root 1480 -55 2490 yaw 1024 heading 1024 hp 4 walls 232 motionp 361 drop 0
+FPCONTACT two-west-jump 21 inside 1216 feet 420 hair 501 outer 2649 depth 48 samples 3732
+FINALPILLAR two-west-jump 22 frame 3429 root 1480 -55 2490 yaw 1024 heading 1024 hp 4 walls 233 motionp 361 drop 0
+FPCONTACT two-west-jump 22 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west-jump 23 frame 3430 root 1480 -55 2490 yaw 1024 heading 1024 hp 4 walls 234 motionp 359 drop 0
+FPCONTACT two-west-jump 23 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west-jump 24 frame 3431 root 1480 -55 2490 yaw 1024 heading 1024 hp 4 walls 235 motionp 359 drop 0
+FPCONTACT two-west-jump 24 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west-jump 0 frame 3447 root 1480 -55 2490 yaw 1024 heading 1024 hp 4 walls 236 motionp 359 drop 0
+FPCONTACT two-west-jump 0 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west-orbit 16 frame 3463 root 1480 -55 2490 yaw 1504 heading 1024 hp 4 walls 236 motionp 432 drop 0
+FPCONTACT two-west-orbit 16 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west-orbit 32 frame 3479 root 1480 -55 2490 yaw 2016 heading 1024 hp 4 walls 236 motionp 275 drop 0
+FPCONTACT two-west-orbit 32 inside 585 feet 235 hair 233 outer 2358 depth 33 samples 3732
+FINALPILLAR two-west-orbit 48 frame 3495 root 1480 -55 2490 yaw 2528 heading 1024 hp 4 walls 236 motionp 0 drop 0
+FPCONTACT two-west-orbit 48 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west-orbit 64 frame 3511 root 1480 -55 2490 yaw 3040 heading 1024 hp 4 walls 236 motionp 111 drop 0
+FPCONTACT two-west-orbit 64 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west-orbit 80 frame 3527 root 1480 -55 2490 yaw 3552 heading 1024 hp 4 walls 236 motionp 327 drop 0
+FPCONTACT two-west-orbit 80 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west-orbit 96 frame 3543 root 1480 -55 2490 yaw 4064 heading 1024 hp 4 walls 236 motionp 304 drop 0
+FPCONTACT two-west-orbit 96 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west-orbit 112 frame 3559 root 1480 -55 2490 yaw 480 heading 1024 hp 4 walls 236 motionp 318 drop 0
+FPCONTACT two-west-orbit 112 inside 585 feet 235 hair 233 outer 2358 depth 33 samples 3732
+FINALPILLAR two-west-orbit 128 frame 3575 root 1480 -55 2490 yaw 992 heading 1024 hp 4 walls 236 motionp 357 drop 0
+FPCONTACT two-west-orbit 128 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west-orbit 144 frame 3597 root 1480 -55 2490 yaw 1504 heading 1024 hp 4 walls 236 motionp 387 drop 0
+FPCONTACT two-west-orbit 144 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west-orbit 160 frame 3613 root 1480 -55 2490 yaw 2016 heading 1024 hp 4 walls 236 motionp 252 drop 0
+FPCONTACT two-west-orbit 160 inside 585 feet 235 hair 233 outer 2358 depth 33 samples 3732
+FINALPILLAR two-west-orbit 176 frame 3629 root 1480 -55 2490 yaw 2528 heading 1024 hp 4 walls 236 motionp 0 drop 0
+FPCONTACT two-west-orbit 176 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west-orbit 192 frame 3645 root 1480 -55 2490 yaw 3040 heading 1024 hp 4 walls 236 motionp 529 drop 0
+FPCONTACT two-west-orbit 192 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west-orbit 208 frame 3661 root 1480 -55 2490 yaw 3552 heading 1024 hp 4 walls 236 motionp 153 drop 0
+FPCONTACT two-west-orbit 208 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west-orbit 224 frame 3677 root 1480 -55 2490 yaw 4064 heading 1024 hp 4 walls 236 motionp 175 drop 0
+FPCONTACT two-west-orbit 224 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+FINALPILLAR two-west-orbit 240 frame 3693 root 1480 -55 2490 yaw 480 heading 1024 hp 4 walls 236 motionp 190 drop 0
+FPCONTACT two-west-orbit 240 inside 0 feet 0 hair 0 outer 0 depth 0 samples 0
+FINALPILLAR two-west-orbit 256 frame 3709 root 1480 -55 2490 yaw 992 heading 1024 hp 4 walls 236 motionp 236 drop 0
+FPCONTACT two-west-orbit 256 inside 585 feet 235 hair 233 outer 2352 depth 33 samples 3732
+retreat start root 1480 2490 yaw 1024 steps 26 to 1220 2490
+retreat end root 1220 2490 yaw 1024
+FINALPILLAR two-north 1 frame 3805 root 1550 -55 2340 yaw 1024 heading 1024 hp 4 walls 236 motionp 385 drop 0
+FPCONTACT two-north 1 inside 0 feet 0 hair 0 outer 12 depth 0 samples 3732
+FINALPILLAR two-north 2 frame 3806 root 1550 -55 2350 yaw 1024 heading 0 hp 4 walls 236 motionp 384 drop 0
+FPCONTACT two-north 2 inside 69 feet 69 hair 0 outer 159 depth 5 samples 3732
+FINALPILLAR two-north 3 frame 3807 root 1550 -55 2360 yaw 1024 heading 0 hp 4 walls 236 motionp 384 drop 0
+FPCONTACT two-north 3 inside 74 feet 74 hair 0 outer 232 depth 10 samples 3732
+FINALPILLAR two-north 4 frame 3808 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 236 motionp 375 drop 0
+FPCONTACT two-north 4 inside 80 feet 74 hair 6 outer 397 depth 12 samples 3732
+FINALPILLAR two-north 5 frame 3809 root 1550 -55 2380 yaw 1024 heading 0 hp 4 walls 236 motionp 373 drop 0
+FPCONTACT two-north 5 inside 109 feet 79 hair 30 outer 587 depth 14 samples 3732
+FINALPILLAR two-north 6 frame 3810 root 1550 -55 2390 yaw 1024 heading 0 hp 4 walls 236 motionp 365 drop 0
+FPCONTACT two-north 6 inside 172 feet 79 hair 93 outer 931 depth 18 samples 3732
+FINALPILLAR two-north 7 frame 3811 root 1550 -55 2400 yaw 1024 heading 0 hp 4 walls 236 motionp 362 drop 0
+FPCONTACT two-north 7 inside 349 feet 125 hair 178 outer 1523 depth 28 samples 3732
+FINALPILLAR two-north 8 frame 3812 root 1550 -55 2410 yaw 1024 heading 0 hp 4 walls 236 motionp 357 drop 0
+FPCONTACT two-north 8 inside 563 feet 170 hair 272 outer 2247 depth 38 samples 3732
+FINALPILLAR two-north 9 frame 3813 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 236 motionp 357 drop 0
+FPCONTACT two-north 9 inside 1085 feet 277 hair 431 outer 2831 depth 48 samples 3732
+FINALPILLAR two-north 10 frame 3814 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 237 motionp 358 drop 0
+FPCONTACT two-north 10 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 11 frame 3815 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 238 motionp 361 drop 0
+FPCONTACT two-north 11 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 12 frame 3816 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 239 motionp 360 drop 0
+FPCONTACT two-north 12 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 13 frame 3817 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 240 motionp 359 drop 0
+FPCONTACT two-north 13 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 14 frame 3818 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 241 motionp 357 drop 0
+FPCONTACT two-north 14 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 15 frame 3819 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 242 motionp 359 drop 0
+FPCONTACT two-north 15 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 16 frame 3820 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 243 motionp 358 drop 0
+FPCONTACT two-north 16 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 17 frame 3821 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 244 motionp 358 drop 0
+FPCONTACT two-north 17 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 18 frame 3822 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 245 motionp 357 drop 0
+FPCONTACT two-north 18 inside 571 feet 229 hair 228 outer 2358 depth 33 samples 3732
+FINALPILLAR two-north 19 frame 3823 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 246 motionp 358 drop 0
+FPCONTACT two-north 19 inside 571 feet 229 hair 228 outer 2358 depth 33 samples 3732
+FINALPILLAR two-north 20 frame 3824 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 247 motionp 359 drop 0
+FPCONTACT two-north 20 inside 571 feet 229 hair 228 outer 2358 depth 33 samples 3732
+FINALPILLAR two-north 21 frame 3825 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 248 motionp 360 drop 0
+FPCONTACT two-north 21 inside 571 feet 229 hair 228 outer 2358 depth 33 samples 3732
+FINALPILLAR two-north 22 frame 3826 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 249 motionp 358 drop 0
+FPCONTACT two-north 22 inside 571 feet 229 hair 228 outer 2358 depth 33 samples 3732
+FINALPILLAR two-north 23 frame 3827 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 250 motionp 360 drop 0
+FPCONTACT two-north 23 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 24 frame 3828 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 251 motionp 359 drop 0
+FPCONTACT two-north 24 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 25 frame 3829 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 252 motionp 358 drop 0
+FPCONTACT two-north 25 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 26 frame 3830 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 253 motionp 359 drop 0
+FPCONTACT two-north 26 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 27 frame 3831 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 254 motionp 360 drop 0
+FPCONTACT two-north 27 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 28 frame 3832 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 255 motionp 354 drop 0
+FPCONTACT two-north 28 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 29 frame 3833 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 256 motionp 356 drop 0
+FPCONTACT two-north 29 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 30 frame 3834 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 257 motionp 360 drop 0
+FPCONTACT two-north 30 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 31 frame 3835 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 258 motionp 359 drop 0
+FPCONTACT two-north 31 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 32 frame 3836 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 259 motionp 356 drop 0
+FPCONTACT two-north 32 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 33 frame 3837 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 260 motionp 358 drop 0
+FPCONTACT two-north 33 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 34 frame 3838 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 261 motionp 361 drop 0
+FPCONTACT two-north 34 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 35 frame 3839 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 262 motionp 359 drop 0
+FPCONTACT two-north 35 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north 0 frame 3842 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 263 motionp 357 drop 0
+FPCONTACT two-north 0 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north-jump 1 frame 3843 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 263 motionp 362 drop 0
+FPCONTACT two-north-jump 1 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north-jump 2 frame 3844 root 1550 -74 2420 yaw 1024 heading 0 hp 4 walls 264 motionp 366 drop 0
+FPCONTACT two-north-jump 2 inside 1008 feet 369 hair 339 outer 2564 depth 48 samples 3732
+FINALPILLAR two-north-jump 3 frame 3845 root 1550 -91 2420 yaw 1024 heading 0 hp 4 walls 265 motionp 368 drop 0
+FPCONTACT two-north-jump 3 inside 928 feet 326 hair 340 outer 2564 depth 48 samples 3732
+FINALPILLAR two-north-jump 4 frame 3846 root 1550 -106 2420 yaw 1024 heading 0 hp 4 walls 266 motionp 370 drop 0
+FPCONTACT two-north-jump 4 inside 907 feet 309 hair 337 outer 2564 depth 48 samples 3732
+FINALPILLAR two-north-jump 5 frame 3847 root 1550 -119 2420 yaw 1024 heading 0 hp 4 walls 267 motionp 376 drop 0
+FPCONTACT two-north-jump 5 inside 910 feet 309 hair 342 outer 2564 depth 48 samples 3732
+FINALPILLAR two-north-jump 6 frame 3848 root 1550 -130 2420 yaw 1024 heading 0 hp 4 walls 268 motionp 377 drop 0
+FPCONTACT two-north-jump 6 inside 902 feet 309 hair 342 outer 2558 depth 48 samples 3732
+FINALPILLAR two-north-jump 7 frame 3849 root 1550 -139 2420 yaw 1024 heading 0 hp 4 walls 269 motionp 379 drop 0
+FPCONTACT two-north-jump 7 inside 926 feet 309 hair 362 outer 2546 depth 48 samples 3732
+FINALPILLAR two-north-jump 8 frame 3850 root 1550 -146 2420 yaw 1024 heading 0 hp 4 walls 270 motionp 379 drop 0
+FPCONTACT two-north-jump 8 inside 946 feet 261 hair 377 outer 2546 depth 48 samples 3732
+FINALPILLAR two-north-jump 9 frame 3851 root 1550 -151 2420 yaw 1024 heading 0 hp 4 walls 271 motionp 381 drop 0
+FPCONTACT two-north-jump 9 inside 949 feet 261 hair 383 outer 2546 depth 48 samples 3732
+FINALPILLAR two-north-jump 10 frame 3852 root 1550 -154 2420 yaw 1024 heading 0 hp 4 walls 272 motionp 379 drop 0
+FPCONTACT two-north-jump 10 inside 949 feet 261 hair 387 outer 2546 depth 48 samples 3732
+FINALPILLAR two-north-jump 11 frame 3853 root 1550 -155 2420 yaw 1024 heading 0 hp 4 walls 273 motionp 382 drop 0
+FPCONTACT two-north-jump 11 inside 949 feet 261 hair 387 outer 2546 depth 48 samples 3732
+FINALPILLAR two-north-jump 12 frame 3854 root 1550 -154 2420 yaw 1024 heading 0 hp 4 walls 274 motionp 380 drop 0
+FPCONTACT two-north-jump 12 inside 949 feet 261 hair 387 outer 2546 depth 48 samples 3732
+FINALPILLAR two-north-jump 13 frame 3855 root 1550 -151 2420 yaw 1024 heading 0 hp 4 walls 275 motionp 379 drop 0
+FPCONTACT two-north-jump 13 inside 949 feet 261 hair 383 outer 2546 depth 48 samples 3732
+FINALPILLAR two-north-jump 14 frame 3856 root 1550 -146 2420 yaw 1024 heading 0 hp 4 walls 276 motionp 377 drop 0
+FPCONTACT two-north-jump 14 inside 946 feet 303 hair 377 outer 2546 depth 48 samples 3732
+FINALPILLAR two-north-jump 15 frame 3857 root 1550 -139 2420 yaw 1024 heading 0 hp 4 walls 277 motionp 374 drop 0
+FPCONTACT two-north-jump 15 inside 926 feet 309 hair 362 outer 2546 depth 48 samples 3732
+FINALPILLAR two-north-jump 16 frame 3858 root 1550 -130 2420 yaw 1024 heading 0 hp 4 walls 278 motionp 370 drop 0
+FPCONTACT two-north-jump 16 inside 902 feet 309 hair 342 outer 2558 depth 48 samples 3732
+FINALPILLAR two-north-jump 17 frame 3859 root 1550 -119 2420 yaw 1024 heading 0 hp 4 walls 279 motionp 368 drop 0
+FPCONTACT two-north-jump 17 inside 910 feet 309 hair 342 outer 2564 depth 48 samples 3732
+FINALPILLAR two-north-jump 18 frame 3860 root 1550 -106 2420 yaw 1024 heading 0 hp 4 walls 280 motionp 367 drop 0
+FPCONTACT two-north-jump 18 inside 907 feet 309 hair 337 outer 2564 depth 48 samples 3732
+FINALPILLAR two-north-jump 19 frame 3861 root 1550 -91 2420 yaw 1024 heading 0 hp 4 walls 281 motionp 361 drop 0
+FPCONTACT two-north-jump 19 inside 934 feet 332 hair 340 outer 2564 depth 48 samples 3732
+FINALPILLAR two-north-jump 20 frame 3862 root 1550 -74 2420 yaw 1024 heading 0 hp 4 walls 282 motionp 358 drop 0
+FPCONTACT two-north-jump 20 inside 1008 feet 369 hair 339 outer 2564 depth 48 samples 3732
+FINALPILLAR two-north-jump 21 frame 3863 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 283 motionp 362 drop 0
+FPCONTACT two-north-jump 21 inside 1086 feet 420 hair 507 outer 2585 depth 48 samples 3732
+FINALPILLAR two-north-jump 22 frame 3864 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 284 motionp 360 drop 0
+FPCONTACT two-north-jump 22 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north-jump 23 frame 3865 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 285 motionp 357 drop 0
+FPCONTACT two-north-jump 23 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north-jump 24 frame 3866 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 286 motionp 360 drop 0
+FPCONTACT two-north-jump 24 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north-jump 0 frame 3882 root 1550 -55 2420 yaw 1024 heading 0 hp 4 walls 287 motionp 359 drop 0
+FPCONTACT two-north-jump 0 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north-orbit 16 frame 3898 root 1550 -55 2420 yaw 1504 heading 0 hp 4 walls 287 motionp 434 drop 0
+FPCONTACT two-north-orbit 16 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north-orbit 32 frame 3914 root 1550 -55 2420 yaw 2016 heading 0 hp 4 walls 287 motionp 277 drop 0
+FPCONTACT two-north-orbit 32 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north-orbit 48 frame 3930 root 1550 -55 2420 yaw 2528 heading 0 hp 4 walls 287 motionp 0 drop 0
+FPCONTACT two-north-orbit 48 inside 571 feet 229 hair 228 outer 2358 depth 33 samples 3732
+FINALPILLAR two-north-orbit 64 frame 3946 root 1550 -55 2420 yaw 3040 heading 0 hp 4 walls 287 motionp 97 drop 0
+FPCONTACT two-north-orbit 64 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north-orbit 80 frame 3962 root 1550 -55 2420 yaw 3552 heading 0 hp 4 walls 287 motionp 359 drop 0
+FPCONTACT two-north-orbit 80 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north-orbit 96 frame 3978 root 1550 -55 2420 yaw 4064 heading 0 hp 4 walls 287 motionp 332 drop 0
+FPCONTACT two-north-orbit 96 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north-orbit 112 frame 3994 root 1550 -55 2420 yaw 480 heading 0 hp 4 walls 287 motionp 340 drop 0
+FPCONTACT two-north-orbit 112 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north-orbit 128 frame 4010 root 1550 -55 2420 yaw 992 heading 0 hp 4 walls 287 motionp 358 drop 0
+FPCONTACT two-north-orbit 128 inside 571 feet 229 hair 228 outer 2358 depth 33 samples 3732
+FINALPILLAR two-north-orbit 144 frame 4032 root 1550 -55 2420 yaw 1504 heading 0 hp 4 walls 287 motionp 378 drop 0
+FPCONTACT two-north-orbit 144 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north-orbit 160 frame 4048 root 1550 -55 2420 yaw 2016 heading 0 hp 4 walls 287 motionp 266 drop 0
+FPCONTACT two-north-orbit 160 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north-orbit 176 frame 4064 root 1550 -55 2420 yaw 2528 heading 0 hp 4 walls 287 motionp 452 drop 0
+FPCONTACT two-north-orbit 176 inside 571 feet 229 hair 228 outer 2358 depth 33 samples 3732
+FINALPILLAR two-north-orbit 192 frame 4080 root 1550 -55 2420 yaw 3040 heading 0 hp 4 walls 287 motionp 172 drop 0
+FPCONTACT two-north-orbit 192 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north-orbit 208 frame 4096 root 1550 -55 2420 yaw 3552 heading 0 hp 4 walls 287 motionp 343 drop 0
+FPCONTACT two-north-orbit 208 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north-orbit 224 frame 4112 root 1550 -55 2420 yaw 4064 heading 0 hp 4 walls 287 motionp 200 drop 0
+FPCONTACT two-north-orbit 224 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north-orbit 240 frame 4128 root 1550 -55 2420 yaw 480 heading 0 hp 4 walls 287 motionp 230 drop 0
+FPCONTACT two-north-orbit 240 inside 571 feet 229 hair 228 outer 2352 depth 33 samples 3732
+FINALPILLAR two-north-orbit 256 frame 4144 root 1550 -55 2420 yaw 992 heading 0 hp 4 walls 287 motionp 227 drop 0
+FPCONTACT two-north-orbit 256 inside 571 feet 229 hair 228 outer 2358 depth 33 samples 3732
+retreat start root 1550 2420 yaw 1024 steps 8 to 1550 2340
+retreat end root 1550 2340 yaw 1024
+PASS FINALPILLAR four independent approaches, camera orbits, and real retreat
+Lightrec RAM usage: IR 168 KiB, CODE 757 KiB, MIPS 149 KiB, TOTAL 3780 KiB, avg. IPI 5.057889

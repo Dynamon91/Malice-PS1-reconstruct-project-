@@ -1,0 +1,11 @@
+--- a/tests/psx_harness.c
++++ b/tests/psx_harness.c
+@@ -1321,7 +1321,7 @@
+    #define FP_REC(label,k) do{char file[96];snprintf(file,sizeof file,"build/finalpillar-%s-%03d.ppm",label,k);shot(file);printf("FINALPILLAR %s %d frame %u root %d %d %d yaw %d heading %d hp %u walls %u motionp %u drop %u\n",label,k,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->dayhp,t->moonwalls,t->polys,t->packetdrops);printf("FPCONTACT %s %d inside %u feet %u hair %u outer %u depth %u samples %u\n",label,k,t->fpinside,t->fpfeet,t->fphair,t->fpouter,t->fpdepth,t->fpsamples);assert(t->dayhp==4&&!t->overflow&&!t->packetdrops);}while(0)
+    #define FP_TO(mask,tx,tz) do{int n=(abs(t->x-(tx))+abs(t->z-(tz)))/10;printf("retreat start root %d %d yaw %d steps %d to %d %d\n",t->x,t->z,t->yaw,n,tx,tz);if(n)PK_MOVE(mask,n);printf("retreat end root %d %d yaw %d\n",t->x,t->z,t->yaw);assert(t->x==(tx)&&t->z==(tz));}while(0)
+    #define FP_PRESS(label,mask) do{for(int j=1;j<=35;j++){keys=mask;TICKS(1);FP_REC(label,j);}keys=0;TICKS(3);FP_REC(label,0);assert(t->dayhp==4);int ox=t->x,oz=t->z;for(int j=1;j<=24;j++){keys=(mask)|(j==1?(1u<<RETRO_DEVICE_ID_JOYPAD_B):0);TICKS(1);FP_REC(label "-jump",j);}keys=0;TICKS(16);FP_REC(label "-jump",0);assert(t->x==ox&&t->z==oz&&t->y==-55&&t->dayhp==4);}while(0)
+-   #define FP_ORBIT(label) do{for(int zoom=0;zoom<2;zoom++){for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(k%16==0)FP_REC(label,zoom*128+k);}keys=0;TICKS(2);assert(t->yaw==1024);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);}}while(0)
++   #define FP_ORBIT(label) do{for(int zoom=0;zoom<2;zoom++){for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(k%16==0||(!strcmp(label,"two-west-orbit")&&zoom==1&&k>=80))FP_REC(label,zoom*128+k);}keys=0;TICKS(2);assert(t->yaw==1024);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);}}while(0)
+    PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN,4);assert(t->x==1220);PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT,23);assert(t->x==1220&&t->z==2240);
+    FP_PRESS("one-west",1u<<RETRO_DEVICE_ID_JOYPAD_UP);FP_ORBIT("one-west-orbit");
+    // Retreat to a fixed proven route coordinate (movement accepted, not position injection).
