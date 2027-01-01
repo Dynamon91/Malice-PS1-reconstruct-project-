@@ -1273,7 +1273,7 @@ printf("PASS C pink faceted blooms reached beyond dark foliage\n");
  #undef EA_TAP
  }
 
- if(argc>4&&(!strcmp(argv[4],"moonpinkfast")||!strcmp(argv[4],"moonpinknear")||!strcmp(argv[4],"moonpinkcenter"))){
+ if(argc>4&&(!strcmp(argv[4],"moonpinkfast")||!strcmp(argv[4],"moonpinknear")||!strcmp(argv[4],"moonpinkcenter")||!strcmp(argv[4],"moonhazard")||!strcmp(argv[4],"moonhazardclose"))){
   #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
   EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
   EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_UP);
@@ -1316,6 +1316,26 @@ printf("PASS C pink faceted blooms reached beyond dark foliage\n");
   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT,7);
   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_UP,6);assert(t->x==1260&&t->z==2010&&t->moonpurple&&t->dayhp==4);
   #define PK_SHOT(label,k) do{char file[80];snprintf(file,sizeof file,"build/moonpink-%s-%03d.ppm",label,k);shot(file);printf("MOONPINK %s %d frame %u root %d %d %d yaw %d heading %d zoom %u hp %u gems %x jumps %u drop %u\n",label,k,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->dayhp,t->moongemmask,t->moonpurplejumps,t->packetdrops);}while(0)
+  if(!strcmp(argv[4],"moonhazard")||!strcmp(argv[4],"moonhazardclose")){
+   keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;TICKS(33);assert(t->y==-55&&t->dayhp==4&&t->moonpurplejumps==1);
+   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_UP,27);assert(t->x==1530&&(t->moongemmask&32));
+   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT,6);assert(t->z==2070&&(t->moongemmask&64));
+   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_UP,19);assert(t->x==1720);
+   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_LEFT,32);assert(t->z==2390&&t->dayhp==4);
+   PK_MOVE(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN,9);assert(t->x==1630&&t->moongemmask==255&&t->dayhp==4);
+   #define HAZARD_STATE(tag,k) printf("HAZARD %s %d frame %u root %d %d %d yaw %d hp %u sweep %u end %u gems %x damage %u bytes %u drop %u\n",tag,k,t->frames,t->x,t->y,t->z,t->yaw,t->dayhp,t->moonsweep,t->moonend,t->moongemmask,t->daydamage,t->packetbytes,t->packetdrops)
+   #define HAZARD_SHOT(tag,k) do{char file[80];snprintf(file,sizeof file,"build/hazard-%s-%03d.ppm",tag,k);shot(file);}while(0)
+   if(!strcmp(argv[4],"moonhazardclose"))EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);
+   for(int k=0;k<144;k++){keys=0;TICKS(1);HAZARD_STATE("sweep-safe",k);assert(t->dayhp==4&&!t->moonend&&!t->overflow);if(k%12==0)HAZARD_SHOT("sweep-safe",k);}
+   for(int k=0;k<128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);HAZARD_STATE("orbit",k);if(k%8==0)HAZARD_SHOT("orbit",k);}
+   keys=0;TICKS(3);assert(t->yaw==1024&&t->dayhp==4);
+   for(int k=0;k<20;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(1);HAZARD_STATE("contact",k);if(k%2==0)HAZARD_SHOT("contact",k);}
+   keys=0;TICKS(5);assert(!t->dayhp&&t->moonend==1&&t->daydamage==5);HAZARD_SHOT("zero",0);HAZARD_STATE("zero",0);
+   TICKS(75);assert(t->moonend==2&&!t->dayhp&&!t->overflow);HAZARD_SHOT("black",0);HAZARD_STATE("black",0);
+   printf("PASS MOONHAZARD full sweep at safe root and unchanged terminal contact\n");retro_unload_game();retro_deinit();dlclose(h);return 0;
+   #undef HAZARD_STATE
+   #undef HAZARD_SHOT
+  }
   if(!strcmp(argv[4],"moonpinkcenter")){
    #define PK_STATE(tag,k) printf("PINKCENTER %s %d frame %u root %d %d %d yaw %d hp %u gems %x jumps %u seen %u drop %u\n",tag,k,t->frames,t->x,t->y,t->z,t->yaw,t->dayhp,t->moongemmask,t->moonpurplejumps,t->moonpurple,t->packetdrops)
    for(int pass=0;pass<2;pass++){

@@ -529,13 +529,28 @@ static __attribute__((noinline)) void moon_pink_draw(void){
  }
  tpage=old;texture_tint=ot;cull_back=oc;
 }
+/* C1630/C1631: square-faceted glowing core with bright branching veins.
+ * Same center, animation clock and approximate original hit envelope.
+ * The separate luminous sweep below is deliberately unchanged. */
+static __attribute__((noinline)) void moon_hazard_core(int x,int y,int z,int a){
+ const int rr[4]={25,28,28,25},dy[4]={-36,-29,29,36},vv[4]={32,35,60,63};
+ const int xx[8]={2,3,3,2,-2,-3,-3,-2},zz[8]={-3,-2,2,3,3,2,-2,-3};
+ Pos p[4][8];int cs=icos(a),sn=isin(a);
+ for(int j=0;j<4;j++)for(int k=0;k<8;k++){int dx=rr[j]*xx[k]/3,dz=rr[j]*zz[k]/3;
+  p[j][k]=(Pos){x+mul(dx,cs)-mul(dz,sn),y+dy[j],z+mul(dx,sn)+mul(dz,cs)};}
+ uint16_t old=tpage;int ot=texture_tint,oc=cull_back;tpage=moon_relief_page;cull_back=1;
+ Pos top={x,y-36,z},bot={x,y+36,z};
+ for(int k=0;k<8;k++){int n=(k+1)%8;texture_tint=(k&1)?0x80776d:0x808080;
+  ttri(top,p[0][n],p[0][k],16,48,0,32,31,32);
+  for(int j=0;j<3;j++)f_texquad(p[j][k],p[j][n],p[j+1][k],p[j+1][n],0,vv[j],31,vv[j+1]);
+  ttri(bot,p[3][k],p[3][n],16,48,0,63,31,63);
+ }
+ texture_tint=ot;tpage=old;cull_back=oc;
+}
 static void moon_hazard_draw(void){
  int x=MOON_HAZARD_X,z=MOON_HAZARD_Z,y=-140+mul(10,isin(g_trace.frames*170));
  int a=g_trace.frames*53;
- moon_gem_draw(x,y,z,37,a,0xffdc37,0xf55113,0xe82f06);
- // Yellow-orange edges on rotating luminous faceted core.
- for(int i=0;i<6;i++){int u=a+i*683,v=u+683;Pos p={x+mul(38,icos(u)),y-6,z+mul(38,isin(u))},q={x+mul(38,icos(v)),y+7,z+mul(38,isin(v))};
- tri(p,q,(Pos){x+mul(38,icos(u+100)),y-12,z+mul(38,isin(u+100))},0xffed54);}
+ moon_hazard_core(x,y,z,a);
  int t=moon_sweep_tick,zs=1980+t*530/144;
  Pos left={x-120,-96,zs},right={x+120,-96,zs},u={x,-130,zs-36},d={x,-72,zs+36};
  tri(left,u,right,0xffce52);tri(left,right,d,0xffa11d);

@@ -1,0 +1,16 @@
+PASS only the core draw and 1024 unused RGB555 atlas words change; other 3072 words, sweep, physics and hit/ending code exactly preserved
+exe full PASS exact normalized trace; 320 native views; 4 changed; 1962 pixels within actual core omission footprint
+exe moonhazard 144 safe sweep +128 orbit +20 contact +2 ending state records exact; peak 37112
+exe moonhazard PASS exact normalized trace; 40 native views; 30 changed; 20788 pixels within actual core omission footprint
+exe moonhazardclose 144 safe sweep +128 orbit +20 contact +2 ending state records exact; peak 49884
+exe moonhazardclose PASS exact normalized trace; 40 native views; 36 changed; 91341 pixels within actual core omission footprint
+exe PASS actual atlas and 8192 neighboring VRAM words exact on all 3 reads 9eac505f
+cue full PASS exact normalized trace; 320 native views; 4 changed; 1962 pixels within actual core omission footprint
+cue moonhazard 144 safe sweep +128 orbit +20 contact +2 ending state records exact; peak 37112
+cue moonhazard PASS exact normalized trace; 40 native views; 30 changed; 20788 pixels within actual core omission footprint
+cue moonhazardclose 144 safe sweep +128 orbit +20 contact +2 ending state records exact; peak 49884
+cue moonhazardclose PASS exact normalized trace; 40 native views; 36 changed; 91341 pixels within actual core omission footprint
+cue PASS actual atlas and 8192 neighboring VRAM words exact on all 3 reads 9eac505f
+full EXE/CUE exact 320
+moonhazard EXE/CUE exact 40
+moonhazardclose EXE/CUE exact 40
