@@ -1,0 +1,20 @@
+--- a/src/day_cliff.h
++++ b/src/day_cliff.h
+@@ -35,7 +35,7 @@
+  }
+  for(int z=4460;z<5830;z+=170){
+   int ze=clamp(z+170,4460,5830), y=z<5320?0:DAY_CLIFF_Y;
+-  if(z<5320)day_lit_quad((Pos){710,-900,z},(Pos){710,-900,ze},(Pos){710,y,z},(Pos){710,y,ze},0,64,63,127,0x808080,0x808080,day_cliff_lower_light(z),day_cliff_lower_light(ze));
++  if(z<5320)quad((Pos){710,-900,z},(Pos){710,-900,ze},(Pos){710,y,z},(Pos){710,y,ze},0xff00ff);
+   else f_texquad((Pos){710,-900,z},(Pos){710,-900,ze},(Pos){710,y,z},(Pos){710,y,ze},0,64,63,127);
+   f_texquad((Pos){1470,y,z},(Pos){1470,y,ze},(Pos){1470,y+280,z},(Pos){1470,y+280,ze},0,64,63,127);
+  }
+@@ -73,7 +73,7 @@
+   if(!coarse_visible(fringe_center[j][0],fringe_center[j][1],90))continue;
+   for(int k=0;k<3;k++){
+    const short *v=fringe_leaf[j][k];
+-   tri((Pos){v[0],0,v[1]},(Pos){v[2],0,v[3]},(Pos){v[4],v[5],v[6]},k==1?0x216c49:k==2?0x124b37:0x0d402b);
++   tri((Pos){v[0],0,v[1]},(Pos){v[2],0,v[3]},(Pos){v[4],v[5],v[6]},0xff00ff);
+   }
+  }
+ }

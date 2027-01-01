@@ -1,0 +1,1196 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v219-cliff-wall-light/build/malice-calibration.cue[+cue] (1933344 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:72
+End 00:12:72 (sector 972)
+CheckCdrom: missing lic sector?
+CD-ROM Label: MALICE_CALIBRATION              
+CD-ROM ID: MALICEEXE
+CD-ROM EXE Name: MALICE.EXE;1
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+manual booting 'MALICE.EXE;1' pc=800872ec
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+PASS V2 native title route traverses pillar, bridge, ramp, orb and beam
+PASS V2 24-second title phase and blinking upper demo label
+PASS V2 attract loops to New Game with no packet overflow
+PASS C selector shows 6 observed subcontinent values, 4 type/level examples, 16 area values
+PASS C title attract, selector row and observed code, unavailable guard, Continue preview
+move z 240 -> 680 pad=0 frames 2906 polys 455
+jump y -130 jumps 1 vy -2
+PASS jump/landing and orbit yaw 960, frames 2986, overflow 0
+PASS obstacle collision x 319 z 790 blocked 25 ticks
+PASS 600 emulated VBlanks, game ticks 300 max polygons 755, packet overflow 0
+PASS zoom and 3 model angles, yaw 2048
+PASS held-out camera view at player x187 z226
+PASS forest close-trunk approach and turn, x374 z292 clip events13499 polys438 overflow0
+PASS forest stability 600 VBlanks, updates 200 max polygons1070 overflow0
+warning approach x1001 z1106 flag1
+PASS striped barrier collision and warning at x1001 z1326
+PASS B double jump: quick tap peak 282, late tap peak 202
+PASS B L1 camera behind heading 1024
+PASS B R2 modifier: square/circle orbit, X distance, triangle lookaround
+PASS B square kick pose (no mushroom enemy yet)
+PASS B normal face blink frame 4483
+PASS B mode returns to separate A controls
+PASS A sandbox returns to C UI preview
+PASS C selector 6/1/2 loads partial cat forest
+PASS C cat flip lands; 5/5 distinct crystals collected mask 1f x-528 z883
+PASS C cat 600 VBlanks 600 ticks max 424 polys overflow 0
+PASS C cat reset restores five crystals
+PASS C cutaway duration 510 emulated VBlanks
+PASS C nest camera, caption, bird silhouette, freeze and return x0 z2500 mask 26, max 565 polys
+PASS C later clearing crystal collected, x176 z3501 mask 66, one nest visit
+witch path x176 z5415 mask 3e6
+PASS C witch 600 VBlanks, updates 300 max polygons 1315 overflow 0
+PASS C spore and mushroom cutaway 540 VBlanks, page9 auto return, player frozen
+PASS C eleven observed main dialogue pages, input freeze, return x0 z6108 mask 7e6
+PASS C circle startle and square swipe distinct edge-triggered actions
+PASS C witch doorway solid, no repeated dialogue at door x0 z6680
+PASS C witch revisit missing-ingredients response, quest not invented
+mushroom launch x-638 z6097 y0
+mushroom first x-836 z6097 y-80 landings 1
+mushroom second x-1056 z6097 y-155 landings 2
+mushroom third x-1221 z6207 y-225 landings 3
+PASS C three ascending mushroom landings (-80,-155,-225), walk off to ground
+side route x-4268 z5954 mask1ffe6
+PASS C side route, ivy arch and six additional pickups
+pond first x-4587 z5954 y-18 landings 1
+pond second x-4972 z5954 y-18 landings 2
+pond cluster x-5214 z5954 y-18
+pond cap x-5423 z5954 y-108 landings 3
+PASS C pond edge contact, two lily pads, and raised blue platform
+PASS C pond 600 VBlanks, updates 300 max polygons 929 overflow 0
+PASS C reset clears extension gems, nest script and witch pages
+PASS C trunk collision and camera turn x-561 z850
+PASS C return to title then A restores terrain atlas
+PASS C selector 6/1/5 loads riddle intro
+PASS C intro first riddle caption and normal-input lock
+PASS C intro second riddle caption and camera pullback
+PASS C timed cinematic returns to normal tutorial without extra game state
+PASS C three observed Bat tutorial pages and input freeze
+PASS C Square slash misses behind Alice
+PASS C Square forward hit on provisional creature
+PASS C Circle proximity quake reaches behind Alice
+day gem x-165 z611 mask1
+CAM gem yaw=0 angle=3264 eye=343,-498,457 blocked=1
+PASS C daylight gem and tree collision
+day cap x781 z611 y-68 landings1
+PASS C jump onto red cap from shore
+PASS C ride invitation and input lock on cap
+PASS C daylight 600 VBlanks updates 120 max polygons 1377 overflow 0
+PASS C boosted cap jump catches flying creature
+HAZE early tick=108 level=43 cutoff=2620 columns=0 tiles=41
+FLY pose 3 phase=2044 tip=114 span=436 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 4 phase=2469 tip=-136 span=510 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 5 phase=2894 tip=-280 span=206 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 6 phase=3319 tip=-290 span=64 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 7 phase=3744 tip=-260 span=270 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 0 phase=73 tip=-78 span=556 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 1 phase=923 tip=235 span=26 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 2 phase=1348 tip=215 span=48 polys=74 grip=0 wings=3 hash=b85f9dfc
+FLY 74 distinct update samples, eight phase bins, tip -293..236 span 4..570 max polygons 82, exact grip
+HAZE transition 47 updates maximum step 127 of 4096, max polygons 1272
+HAZE flight tick=400 level=4096 cutoff=720 columns=3 tiles=1
+PASS C attached flight toward islands under normal input
+PASS C release above first island
+FERNS landing mask=f polys=126 far=0 camera=1560,-730,1320
+PASS C first island touchdown and fourth crystal
+key island x2214 z1600 y-180 index2 keys1 lands2
+PASS C jump across gap to adjacent key island
+PASS C unique local key pickup and HUD count
+return island x1939 z1600 y-230 index1 lands3
+PASS C return jump to first island retains key
+west island x1466 z1721 y-270 index4 lands4
+PASS C westward jump to third local cap
+PASS C local void safety reset (provisional)
+PASS C ride state resets with stage
+day ledge x-110 z963 y-55 nest0
+PASS C jump onto branch-side ledge behind tree
+PASS C landing on red lobes triggers local effect
+nest clear x-231 z963 y-85 state2 lands2 clears1
+PASS C white crescent effect and empty wicker opening
+PASS C empty nest persists during camera orbit
+hill center x319 z2250 y-129 mask34 seen1
+hill end x440 z2371 y-96 mask74
+PASS C behind-tree route and three yellow mound crystals
+bone x440 z3339 y-30 keys1 mask2 land1 page5
+PASS C cold shore-to-bone key collection count 1
+skull bank x440 z3581 y0 key1 seen1
+PASS C key caption permits moving and jump to skull bank
+PASS C attempted eye approach leaves unverified socket key untouched
+grass key x1001 z4120 y0 keys2 mask6 pickups2
+PASS C second observed grass key and no duplicate on idle
+PASS C meadow opponent winds up with keys retained
+PASS C one damage per enemy swing and immunity, HUD 4/5
+PASS C one damage per enemy swing and immunity, HUD 3/5
+PASS C one damage per enemy swing and immunity, HUD 2/5
+PASS C side-facing slash misses meadow opponent
+PASS C Circle proximity hit interrupts attack
+PASS C forward Square hit defeats local foe with fragments
+PASS C cleared opponent cannot deal more damage or duplicate keys
+CAPORBIT approach 0 1 frame 13506 root 1001 0 4494 yaw 0 mask 0 lands 0 hp 2 keys 6 bytes 40076 drop 0
+CAPORBIT approach 0 2 frame 13507 root 1001 0 4494 yaw 32 mask 0 lands 0 hp 2 keys 6 bytes 40096 drop 0
+CAPORBIT approach 0 3 frame 13508 root 1001 0 4494 yaw 64 mask 0 lands 0 hp 2 keys 6 bytes 39956 drop 0
+CAPORBIT approach 0 4 frame 13509 root 1001 0 4494 yaw 96 mask 0 lands 0 hp 2 keys 6 bytes 40020 drop 0
+CAPORBIT approach 0 5 frame 13510 root 1001 0 4494 yaw 128 mask 0 lands 0 hp 2 keys 6 bytes 39816 drop 0
+CAPORBIT approach 0 6 frame 13511 root 1001 0 4494 yaw 160 mask 0 lands 0 hp 2 keys 6 bytes 39816 drop 0
+CAPORBIT approach 0 7 frame 13512 root 1001 0 4494 yaw 192 mask 0 lands 0 hp 2 keys 6 bytes 39908 drop 0
+CAPORBIT approach 0 8 frame 13513 root 1001 0 4494 yaw 224 mask 0 lands 0 hp 2 keys 6 bytes 39872 drop 0
+CAPORBIT approach 0 9 frame 13514 root 1001 0 4494 yaw 256 mask 0 lands 0 hp 2 keys 6 bytes 40076 drop 0
+CAPORBIT approach 0 10 frame 13515 root 1001 0 4494 yaw 288 mask 0 lands 0 hp 2 keys 6 bytes 39720 drop 0
+CAPORBIT approach 0 11 frame 13516 root 1001 0 4494 yaw 320 mask 0 lands 0 hp 2 keys 6 bytes 39792 drop 0
+CAPORBIT approach 0 12 frame 13517 root 1001 0 4494 yaw 352 mask 0 lands 0 hp 2 keys 6 bytes 39868 drop 0
+CAPORBIT approach 0 13 frame 13518 root 1001 0 4494 yaw 384 mask 0 lands 0 hp 2 keys 6 bytes 39592 drop 0
+CAPORBIT approach 0 14 frame 13519 root 1001 0 4494 yaw 416 mask 0 lands 0 hp 2 keys 6 bytes 39732 drop 0
+CAPORBIT approach 0 15 frame 13520 root 1001 0 4494 yaw 448 mask 0 lands 0 hp 2 keys 6 bytes 39620 drop 0
+CAPORBIT approach 0 16 frame 13521 root 1001 0 4494 yaw 480 mask 0 lands 0 hp 2 keys 6 bytes 39388 drop 0
+CAPORBIT approach 0 17 frame 13522 root 1001 0 4494 yaw 512 mask 0 lands 0 hp 2 keys 6 bytes 38776 drop 0
+CAPORBIT approach 0 18 frame 13523 root 1001 0 4494 yaw 544 mask 0 lands 0 hp 2 keys 6 bytes 39224 drop 0
+CAPORBIT approach 0 19 frame 13524 root 1001 0 4494 yaw 576 mask 0 lands 0 hp 2 keys 6 bytes 38960 drop 0
+CAPORBIT approach 0 20 frame 13525 root 1001 0 4494 yaw 608 mask 0 lands 0 hp 2 keys 6 bytes 39156 drop 0
+CAPORBIT approach 0 21 frame 13526 root 1001 0 4494 yaw 640 mask 0 lands 0 hp 2 keys 6 bytes 39084 drop 0
+CAPORBIT approach 0 22 frame 13527 root 1001 0 4494 yaw 672 mask 0 lands 0 hp 2 keys 6 bytes 38700 drop 0
+CAPORBIT approach 0 23 frame 13528 root 1001 0 4494 yaw 704 mask 0 lands 0 hp 2 keys 6 bytes 38220 drop 0
+CAPORBIT approach 0 24 frame 13529 root 1001 0 4494 yaw 736 mask 0 lands 0 hp 2 keys 6 bytes 37932 drop 0
+CAPORBIT approach 0 25 frame 13530 root 1001 0 4494 yaw 768 mask 0 lands 0 hp 2 keys 6 bytes 37768 drop 0
+CAPORBIT approach 0 26 frame 13531 root 1001 0 4494 yaw 800 mask 0 lands 0 hp 2 keys 6 bytes 37388 drop 0
+CAPORBIT approach 0 27 frame 13532 root 1001 0 4494 yaw 832 mask 0 lands 0 hp 2 keys 6 bytes 36888 drop 0
+CAPORBIT approach 0 28 frame 13533 root 1001 0 4494 yaw 864 mask 0 lands 0 hp 2 keys 6 bytes 36144 drop 0
+CAPORBIT approach 0 29 frame 13534 root 1001 0 4494 yaw 896 mask 0 lands 0 hp 2 keys 6 bytes 35900 drop 0
+CAPORBIT approach 0 30 frame 13535 root 1001 0 4494 yaw 928 mask 0 lands 0 hp 2 keys 6 bytes 36488 drop 0
+CAPORBIT approach 0 31 frame 13536 root 1001 0 4494 yaw 960 mask 0 lands 0 hp 2 keys 6 bytes 35900 drop 0
+CAPORBIT approach 0 32 frame 13537 root 1001 0 4494 yaw 992 mask 0 lands 0 hp 2 keys 6 bytes 35828 drop 0
+CAPORBIT approach 0 33 frame 13538 root 1001 0 4494 yaw 1024 mask 0 lands 0 hp 2 keys 6 bytes 35760 drop 0
+CAPORBIT approach 0 34 frame 13539 root 1001 0 4494 yaw 1056 mask 0 lands 0 hp 2 keys 6 bytes 35700 drop 0
+CAPORBIT approach 0 35 frame 13540 root 1001 0 4494 yaw 1088 mask 0 lands 0 hp 2 keys 6 bytes 35524 drop 0
+CAPORBIT approach 0 36 frame 13541 root 1001 0 4494 yaw 1120 mask 0 lands 0 hp 2 keys 6 bytes 35328 drop 0
+CAPORBIT approach 0 37 frame 13542 root 1001 0 4494 yaw 1152 mask 0 lands 0 hp 2 keys 6 bytes 35252 drop 0
+CAPORBIT approach 0 38 frame 13543 root 1001 0 4494 yaw 1184 mask 0 lands 0 hp 2 keys 6 bytes 35212 drop 0
+CAPORBIT approach 0 39 frame 13544 root 1001 0 4494 yaw 1216 mask 0 lands 0 hp 2 keys 6 bytes 35276 drop 0
+CAPORBIT approach 0 40 frame 13545 root 1001 0 4494 yaw 1248 mask 0 lands 0 hp 2 keys 6 bytes 34908 drop 0
+CAPORBIT approach 0 41 frame 13546 root 1001 0 4494 yaw 1280 mask 0 lands 0 hp 2 keys 6 bytes 34976 drop 0
+CAPORBIT approach 0 42 frame 13547 root 1001 0 4494 yaw 1312 mask 0 lands 0 hp 2 keys 6 bytes 35724 drop 0
+CAPORBIT approach 0 43 frame 13548 root 1001 0 4494 yaw 1344 mask 0 lands 0 hp 2 keys 6 bytes 36044 drop 0
+CAPORBIT approach 0 44 frame 13549 root 1001 0 4494 yaw 1376 mask 0 lands 0 hp 2 keys 6 bytes 36948 drop 0
+CAPORBIT approach 0 45 frame 13550 root 1001 0 4494 yaw 1408 mask 0 lands 0 hp 2 keys 6 bytes 37348 drop 0
+CAPORBIT approach 0 46 frame 13551 root 1001 0 4494 yaw 1440 mask 0 lands 0 hp 2 keys 6 bytes 37380 drop 0
+CAPORBIT approach 0 47 frame 13552 root 1001 0 4494 yaw 1472 mask 0 lands 0 hp 2 keys 6 bytes 37772 drop 0
+CAPORBIT approach 0 48 frame 13553 root 1001 0 4494 yaw 1504 mask 0 lands 0 hp 2 keys 6 bytes 37656 drop 0
+CAPORBIT approach 0 49 frame 13554 root 1001 0 4494 yaw 1536 mask 0 lands 0 hp 2 keys 6 bytes 37920 drop 0
+CAPORBIT approach 0 50 frame 13555 root 1001 0 4494 yaw 1568 mask 0 lands 0 hp 2 keys 6 bytes 38504 drop 0
+CAPORBIT approach 0 51 frame 13556 root 1001 0 4494 yaw 1600 mask 0 lands 0 hp 2 keys 6 bytes 39460 drop 0
+CAPORBIT approach 0 52 frame 13557 root 1001 0 4494 yaw 1632 mask 0 lands 0 hp 2 keys 6 bytes 40496 drop 0
+CAPORBIT approach 0 53 frame 13558 root 1001 0 4494 yaw 1664 mask 0 lands 0 hp 2 keys 6 bytes 41416 drop 0
+CAPORBIT approach 0 54 frame 13559 root 1001 0 4494 yaw 1696 mask 0 lands 0 hp 2 keys 6 bytes 46060 drop 0
+CAPORBIT approach 0 55 frame 13560 root 1001 0 4494 yaw 1728 mask 0 lands 0 hp 2 keys 6 bytes 49140 drop 0
+CAPORBIT approach 0 56 frame 13561 root 1001 0 4494 yaw 1760 mask 0 lands 0 hp 2 keys 6 bytes 52040 drop 0
+CAPORBIT approach 0 57 frame 13562 root 1001 0 4494 yaw 1792 mask 0 lands 0 hp 2 keys 6 bytes 55148 drop 0
+CAPORBIT approach 0 58 frame 13563 root 1001 0 4494 yaw 1824 mask 0 lands 0 hp 2 keys 6 bytes 56484 drop 0
+CAPORBIT approach 0 59 frame 13564 root 1001 0 4494 yaw 1856 mask 0 lands 0 hp 2 keys 6 bytes 57424 drop 0
+CAPORBIT approach 0 60 frame 13565 root 1001 0 4494 yaw 1888 mask 0 lands 0 hp 2 keys 6 bytes 59348 drop 0
+CAPORBIT approach 0 61 frame 13566 root 1001 0 4494 yaw 1920 mask 0 lands 0 hp 2 keys 6 bytes 59960 drop 0
+CAPORBIT approach 0 62 frame 13567 root 1001 0 4494 yaw 1952 mask 0 lands 0 hp 2 keys 6 bytes 60436 drop 0
+CAPORBIT approach 0 63 frame 13568 root 1001 0 4494 yaw 1984 mask 0 lands 0 hp 2 keys 6 bytes 61096 drop 0
+CAPORBIT approach 0 64 frame 13569 root 1001 0 4494 yaw 2016 mask 0 lands 0 hp 2 keys 6 bytes 61600 drop 0
+CAPORBIT approach 0 65 frame 13570 root 1001 0 4494 yaw 2048 mask 0 lands 0 hp 2 keys 6 bytes 61244 drop 0
+CAPORBIT approach 0 66 frame 13571 root 1001 0 4494 yaw 2080 mask 0 lands 0 hp 2 keys 6 bytes 62364 drop 0
+CAPORBIT approach 0 67 frame 13572 root 1001 0 4494 yaw 2112 mask 0 lands 0 hp 2 keys 6 bytes 62316 drop 0
+CAPORBIT approach 0 68 frame 13573 root 1001 0 4494 yaw 2144 mask 0 lands 0 hp 2 keys 6 bytes 62636 drop 0
+CAPORBIT approach 0 69 frame 13574 root 1001 0 4494 yaw 2176 mask 0 lands 0 hp 2 keys 6 bytes 63020 drop 0
+CAPORBIT approach 0 70 frame 13575 root 1001 0 4494 yaw 2208 mask 0 lands 0 hp 2 keys 6 bytes 63316 drop 0
+CAPORBIT approach 0 71 frame 13576 root 1001 0 4494 yaw 2240 mask 0 lands 0 hp 2 keys 6 bytes 62492 drop 0
+CAPORBIT approach 0 72 frame 13577 root 1001 0 4494 yaw 2272 mask 0 lands 0 hp 2 keys 6 bytes 62588 drop 0
+CAPORBIT approach 0 73 frame 13578 root 1001 0 4494 yaw 2304 mask 0 lands 0 hp 2 keys 6 bytes 62576 drop 0
+CAPORBIT approach 0 74 frame 13579 root 1001 0 4494 yaw 2336 mask 0 lands 0 hp 2 keys 6 bytes 62044 drop 0
+CAPORBIT approach 0 75 frame 13580 root 1001 0 4494 yaw 2368 mask 0 lands 0 hp 2 keys 6 bytes 61776 drop 0
+CAPORBIT approach 0 76 frame 13581 root 1001 0 4494 yaw 2400 mask 0 lands 0 hp 2 keys 6 bytes 61528 drop 0
+CAPORBIT approach 0 77 frame 13582 root 1001 0 4494 yaw 2432 mask 0 lands 0 hp 2 keys 6 bytes 61836 drop 0
+CAPORBIT approach 0 78 frame 13583 root 1001 0 4494 yaw 2464 mask 0 lands 0 hp 2 keys 6 bytes 62068 drop 0
+CAPORBIT approach 0 79 frame 13584 root 1001 0 4494 yaw 2496 mask 0 lands 0 hp 2 keys 6 bytes 62336 drop 0
+CAPORBIT approach 0 80 frame 13585 root 1001 0 4494 yaw 2528 mask 0 lands 0 hp 2 keys 6 bytes 62020 drop 0
+CAPORBIT approach 0 81 frame 13586 root 1001 0 4494 yaw 2560 mask 0 lands 0 hp 2 keys 6 bytes 60168 drop 0
+CAPORBIT approach 0 82 frame 13587 root 1001 0 4494 yaw 2592 mask 0 lands 0 hp 2 keys 6 bytes 57548 drop 0
+CAPORBIT approach 0 83 frame 13588 root 1001 0 4494 yaw 2624 mask 0 lands 0 hp 2 keys 6 bytes 56772 drop 0
+CAPORBIT approach 0 84 frame 13589 root 1001 0 4494 yaw 2656 mask 0 lands 0 hp 2 keys 6 bytes 54620 drop 0
+CAPORBIT approach 0 85 frame 13590 root 1001 0 4494 yaw 2688 mask 0 lands 0 hp 2 keys 6 bytes 53280 drop 0
+CAPORBIT approach 0 86 frame 13591 root 1001 0 4494 yaw 2720 mask 0 lands 0 hp 2 keys 6 bytes 51780 drop 0
+CAPORBIT approach 0 87 frame 13592 root 1001 0 4494 yaw 2752 mask 0 lands 0 hp 2 keys 6 bytes 50504 drop 0
+CAPORBIT approach 0 88 frame 13593 root 1001 0 4494 yaw 2784 mask 0 lands 0 hp 2 keys 6 bytes 48504 drop 0
+CAPORBIT approach 0 89 frame 13594 root 1001 0 4494 yaw 2816 mask 0 lands 0 hp 2 keys 6 bytes 47648 drop 0
+CAPORBIT approach 0 90 frame 13595 root 1001 0 4494 yaw 2848 mask 0 lands 0 hp 2 keys 6 bytes 47464 drop 0
+CAPORBIT approach 0 91 frame 13596 root 1001 0 4494 yaw 2880 mask 0 lands 0 hp 2 keys 6 bytes 47008 drop 0
+CAPORBIT approach 0 92 frame 13597 root 1001 0 4494 yaw 2912 mask 0 lands 0 hp 2 keys 6 bytes 46720 drop 0
+CAPORBIT approach 0 93 frame 13598 root 1001 0 4494 yaw 2944 mask 0 lands 0 hp 2 keys 6 bytes 45988 drop 0
+CAPORBIT approach 0 94 frame 13599 root 1001 0 4494 yaw 2976 mask 0 lands 0 hp 2 keys 6 bytes 45172 drop 0
+CAPORBIT approach 0 95 frame 13600 root 1001 0 4494 yaw 3008 mask 0 lands 0 hp 2 keys 6 bytes 43616 drop 0
+CAPORBIT approach 0 96 frame 13601 root 1001 0 4494 yaw 3040 mask 0 lands 0 hp 2 keys 6 bytes 42380 drop 0
+CAPORBIT approach 0 97 frame 13602 root 1001 0 4494 yaw 3072 mask 0 lands 0 hp 2 keys 6 bytes 42160 drop 0
+CAPORBIT approach 0 98 frame 13603 root 1001 0 4494 yaw 3104 mask 0 lands 0 hp 2 keys 6 bytes 41784 drop 0
+CAPORBIT approach 0 99 frame 13604 root 1001 0 4494 yaw 3136 mask 0 lands 0 hp 2 keys 6 bytes 41572 drop 0
+CAPORBIT approach 0 100 frame 13605 root 1001 0 4494 yaw 3168 mask 0 lands 0 hp 2 keys 6 bytes 41140 drop 0
+CAPORBIT approach 0 101 frame 13606 root 1001 0 4494 yaw 3200 mask 0 lands 0 hp 2 keys 6 bytes 40024 drop 0
+CAPORBIT approach 0 102 frame 13607 root 1001 0 4494 yaw 3232 mask 0 lands 0 hp 2 keys 6 bytes 39288 drop 0
+CAPORBIT approach 0 103 frame 13608 root 1001 0 4494 yaw 3264 mask 0 lands 0 hp 2 keys 6 bytes 39180 drop 0
+CAPORBIT approach 0 104 frame 13609 root 1001 0 4494 yaw 3296 mask 0 lands 0 hp 2 keys 6 bytes 39288 drop 0
+CAPORBIT approach 0 105 frame 13610 root 1001 0 4494 yaw 3328 mask 0 lands 0 hp 2 keys 6 bytes 39580 drop 0
+CAPORBIT approach 0 106 frame 13611 root 1001 0 4494 yaw 3360 mask 0 lands 0 hp 2 keys 6 bytes 40124 drop 0
+CAPORBIT approach 0 107 frame 13612 root 1001 0 4494 yaw 3392 mask 0 lands 0 hp 2 keys 6 bytes 39768 drop 0
+CAPORBIT approach 0 108 frame 13613 root 1001 0 4494 yaw 3424 mask 0 lands 0 hp 2 keys 6 bytes 39728 drop 0
+CAPORBIT approach 0 109 frame 13614 root 1001 0 4494 yaw 3456 mask 0 lands 0 hp 2 keys 6 bytes 39128 drop 0
+CAPORBIT approach 0 110 frame 13615 root 1001 0 4494 yaw 3488 mask 0 lands 0 hp 2 keys 6 bytes 38416 drop 0
+CAPORBIT approach 0 111 frame 13616 root 1001 0 4494 yaw 3520 mask 0 lands 0 hp 2 keys 6 bytes 38640 drop 0
+CAPORBIT approach 0 112 frame 13617 root 1001 0 4494 yaw 3552 mask 0 lands 0 hp 2 keys 6 bytes 39020 drop 0
+CAPORBIT approach 0 113 frame 13618 root 1001 0 4494 yaw 3584 mask 0 lands 0 hp 2 keys 6 bytes 39148 drop 0
+CAPORBIT approach 0 114 frame 13619 root 1001 0 4494 yaw 3616 mask 0 lands 0 hp 2 keys 6 bytes 38872 drop 0
+CAPORBIT approach 0 115 frame 13620 root 1001 0 4494 yaw 3648 mask 0 lands 0 hp 2 keys 6 bytes 39440 drop 0
+CAPORBIT approach 0 116 frame 13621 root 1001 0 4494 yaw 3680 mask 0 lands 0 hp 2 keys 6 bytes 39664 drop 0
+CAPORBIT approach 0 117 frame 13622 root 1001 0 4494 yaw 3712 mask 0 lands 0 hp 2 keys 6 bytes 40016 drop 0
+CAPORBIT approach 0 118 frame 13623 root 1001 0 4494 yaw 3744 mask 0 lands 0 hp 2 keys 6 bytes 40240 drop 0
+CAPORBIT approach 0 119 frame 13624 root 1001 0 4494 yaw 3776 mask 0 lands 0 hp 2 keys 6 bytes 40500 drop 0
+CAPORBIT approach 0 120 frame 13625 root 1001 0 4494 yaw 3808 mask 0 lands 0 hp 2 keys 6 bytes 40512 drop 0
+CAPORBIT approach 0 121 frame 13626 root 1001 0 4494 yaw 3840 mask 0 lands 0 hp 2 keys 6 bytes 40452 drop 0
+CAPORBIT approach 0 122 frame 13627 root 1001 0 4494 yaw 3872 mask 0 lands 0 hp 2 keys 6 bytes 40132 drop 0
+CAPORBIT approach 0 123 frame 13628 root 1001 0 4494 yaw 3904 mask 0 lands 0 hp 2 keys 6 bytes 40060 drop 0
+CAPORBIT approach 0 124 frame 13629 root 1001 0 4494 yaw 3936 mask 0 lands 0 hp 2 keys 6 bytes 40300 drop 0
+CAPORBIT approach 0 125 frame 13630 root 1001 0 4494 yaw 3968 mask 0 lands 0 hp 2 keys 6 bytes 39904 drop 0
+CAPORBIT approach 0 126 frame 13631 root 1001 0 4494 yaw 4000 mask 0 lands 0 hp 2 keys 6 bytes 39840 drop 0
+CAPORBIT approach 0 127 frame 13632 root 1001 0 4494 yaw 4032 mask 0 lands 0 hp 2 keys 6 bytes 39900 drop 0
+CAPORBIT approach 0 128 frame 13633 root 1001 0 4494 yaw 4064 mask 0 lands 0 hp 2 keys 6 bytes 39944 drop 0
+CAPORBITPACE approach 0 peak 63316 VBlanks 675
+CAPORBIT approach 1 1 frame 13639 root 1001 0 4494 yaw 0 mask 0 lands 0 hp 2 keys 6 bytes 39300 drop 0
+CAPORBIT approach 1 2 frame 13640 root 1001 0 4494 yaw 32 mask 0 lands 0 hp 2 keys 6 bytes 39156 drop 0
+CAPORBIT approach 1 3 frame 13641 root 1001 0 4494 yaw 64 mask 0 lands 0 hp 2 keys 6 bytes 39252 drop 0
+CAPORBIT approach 1 4 frame 13642 root 1001 0 4494 yaw 96 mask 0 lands 0 hp 2 keys 6 bytes 39092 drop 0
+CAPORBIT approach 1 5 frame 13643 root 1001 0 4494 yaw 128 mask 0 lands 0 hp 2 keys 6 bytes 38896 drop 0
+CAPORBIT approach 1 6 frame 13644 root 1001 0 4494 yaw 160 mask 0 lands 0 hp 2 keys 6 bytes 38772 drop 0
+CAPORBIT approach 1 7 frame 13645 root 1001 0 4494 yaw 192 mask 0 lands 0 hp 2 keys 6 bytes 39320 drop 0
+CAPORBIT approach 1 8 frame 13646 root 1001 0 4494 yaw 224 mask 0 lands 0 hp 2 keys 6 bytes 39344 drop 0
+CAPORBIT approach 1 9 frame 13647 root 1001 0 4494 yaw 256 mask 0 lands 0 hp 2 keys 6 bytes 39120 drop 0
+CAPORBIT approach 1 10 frame 13648 root 1001 0 4494 yaw 288 mask 0 lands 0 hp 2 keys 6 bytes 38968 drop 0
+CAPORBIT approach 1 11 frame 13649 root 1001 0 4494 yaw 320 mask 0 lands 0 hp 2 keys 6 bytes 39552 drop 0
+CAPORBIT approach 1 12 frame 13650 root 1001 0 4494 yaw 352 mask 0 lands 0 hp 2 keys 6 bytes 39100 drop 0
+CAPORBIT approach 1 13 frame 13651 root 1001 0 4494 yaw 384 mask 0 lands 0 hp 2 keys 6 bytes 39168 drop 0
+CAPORBIT approach 1 14 frame 13652 root 1001 0 4494 yaw 416 mask 0 lands 0 hp 2 keys 6 bytes 38700 drop 0
+CAPORBIT approach 1 15 frame 13653 root 1001 0 4494 yaw 448 mask 0 lands 0 hp 2 keys 6 bytes 38368 drop 0
+CAPORBIT approach 1 16 frame 13654 root 1001 0 4494 yaw 480 mask 0 lands 0 hp 2 keys 6 bytes 38104 drop 0
+CAPORBIT approach 1 17 frame 13655 root 1001 0 4494 yaw 512 mask 0 lands 0 hp 2 keys 6 bytes 37904 drop 0
+CAPORBIT approach 1 18 frame 13656 root 1001 0 4494 yaw 544 mask 0 lands 0 hp 2 keys 6 bytes 37764 drop 0
+CAPORBIT approach 1 19 frame 13657 root 1001 0 4494 yaw 576 mask 0 lands 0 hp 2 keys 6 bytes 36908 drop 0
+CAPORBIT approach 1 20 frame 13658 root 1001 0 4494 yaw 608 mask 0 lands 0 hp 2 keys 6 bytes 36924 drop 0
+CAPORBIT approach 1 21 frame 13659 root 1001 0 4494 yaw 640 mask 0 lands 0 hp 2 keys 6 bytes 36236 drop 0
+CAPORBIT approach 1 22 frame 13660 root 1001 0 4494 yaw 672 mask 0 lands 0 hp 2 keys 6 bytes 35720 drop 0
+CAPORBIT approach 1 23 frame 13661 root 1001 0 4494 yaw 704 mask 0 lands 0 hp 2 keys 6 bytes 35716 drop 0
+CAPORBIT approach 1 24 frame 13662 root 1001 0 4494 yaw 736 mask 0 lands 0 hp 2 keys 6 bytes 35056 drop 0
+CAPORBIT approach 1 25 frame 13663 root 1001 0 4494 yaw 768 mask 0 lands 0 hp 2 keys 6 bytes 34608 drop 0
+CAPORBIT approach 1 26 frame 13664 root 1001 0 4494 yaw 800 mask 0 lands 0 hp 2 keys 6 bytes 34252 drop 0
+CAPORBIT approach 1 27 frame 13665 root 1001 0 4494 yaw 832 mask 0 lands 0 hp 2 keys 6 bytes 33804 drop 0
+CAPORBIT approach 1 28 frame 13666 root 1001 0 4494 yaw 864 mask 0 lands 0 hp 2 keys 6 bytes 33912 drop 0
+CAPORBIT approach 1 29 frame 13667 root 1001 0 4494 yaw 896 mask 0 lands 0 hp 2 keys 6 bytes 33476 drop 0
+CAPORBIT approach 1 30 frame 13668 root 1001 0 4494 yaw 928 mask 0 lands 0 hp 2 keys 6 bytes 33624 drop 0
+CAPORBIT approach 1 31 frame 13669 root 1001 0 4494 yaw 960 mask 0 lands 0 hp 2 keys 6 bytes 33472 drop 0
+CAPORBIT approach 1 32 frame 13670 root 1001 0 4494 yaw 992 mask 0 lands 0 hp 2 keys 6 bytes 33088 drop 0
+CAPORBIT approach 1 33 frame 13671 root 1001 0 4494 yaw 1024 mask 0 lands 0 hp 2 keys 6 bytes 32720 drop 0
+CAPORBIT approach 1 34 frame 13672 root 1001 0 4494 yaw 1056 mask 0 lands 0 hp 2 keys 6 bytes 32944 drop 0
+CAPORBIT approach 1 35 frame 13673 root 1001 0 4494 yaw 1088 mask 0 lands 0 hp 2 keys 6 bytes 32740 drop 0
+CAPORBIT approach 1 36 frame 13674 root 1001 0 4494 yaw 1120 mask 0 lands 0 hp 2 keys 6 bytes 32612 drop 0
+CAPORBIT approach 1 37 frame 13675 root 1001 0 4494 yaw 1152 mask 0 lands 0 hp 2 keys 6 bytes 32008 drop 0
+CAPORBIT approach 1 38 frame 13676 root 1001 0 4494 yaw 1184 mask 0 lands 0 hp 2 keys 6 bytes 32096 drop 0
+CAPORBIT approach 1 39 frame 13677 root 1001 0 4494 yaw 1216 mask 0 lands 0 hp 2 keys 6 bytes 32080 drop 0
+CAPORBIT approach 1 40 frame 13678 root 1001 0 4494 yaw 1248 mask 0 lands 0 hp 2 keys 6 bytes 32116 drop 0
+CAPORBIT approach 1 41 frame 13679 root 1001 0 4494 yaw 1280 mask 0 lands 0 hp 2 keys 6 bytes 32348 drop 0
+CAPORBIT approach 1 42 frame 13680 root 1001 0 4494 yaw 1312 mask 0 lands 0 hp 2 keys 6 bytes 32344 drop 0
+CAPORBIT approach 1 43 frame 13681 root 1001 0 4494 yaw 1344 mask 0 lands 0 hp 2 keys 6 bytes 32820 drop 0
+CAPORBIT approach 1 44 frame 13682 root 1001 0 4494 yaw 1376 mask 0 lands 0 hp 2 keys 6 bytes 33020 drop 0
+CAPORBIT approach 1 45 frame 13683 root 1001 0 4494 yaw 1408 mask 0 lands 0 hp 2 keys 6 bytes 33756 drop 0
+CAPORBIT approach 1 46 frame 13684 root 1001 0 4494 yaw 1440 mask 0 lands 0 hp 2 keys 6 bytes 34352 drop 0
+CAPORBIT approach 1 47 frame 13685 root 1001 0 4494 yaw 1472 mask 0 lands 0 hp 2 keys 6 bytes 34624 drop 0
+CAPORBIT approach 1 48 frame 13686 root 1001 0 4494 yaw 1504 mask 0 lands 0 hp 2 keys 6 bytes 35008 drop 0
+CAPORBIT approach 1 49 frame 13687 root 1001 0 4494 yaw 1536 mask 0 lands 0 hp 2 keys 6 bytes 35368 drop 0
+CAPORBIT approach 1 50 frame 13688 root 1001 0 4494 yaw 1568 mask 0 lands 0 hp 2 keys 6 bytes 35620 drop 0
+CAPORBIT approach 1 51 frame 13689 root 1001 0 4494 yaw 1600 mask 0 lands 0 hp 2 keys 6 bytes 35644 drop 0
+CAPORBIT approach 1 52 frame 13690 root 1001 0 4494 yaw 1632 mask 0 lands 0 hp 2 keys 6 bytes 35752 drop 0
+CAPORBIT approach 1 53 frame 13691 root 1001 0 4494 yaw 1664 mask 0 lands 0 hp 2 keys 6 bytes 37684 drop 0
+CAPORBIT approach 1 54 frame 13692 root 1001 0 4494 yaw 1696 mask 0 lands 0 hp 2 keys 6 bytes 39676 drop 0
+CAPORBIT approach 1 55 frame 13693 root 1001 0 4494 yaw 1728 mask 0 lands 0 hp 2 keys 6 bytes 42212 drop 0
+CAPORBIT approach 1 56 frame 13694 root 1001 0 4494 yaw 1760 mask 0 lands 0 hp 2 keys 6 bytes 44476 drop 0
+CAPORBIT approach 1 57 frame 13695 root 1001 0 4494 yaw 1792 mask 0 lands 0 hp 2 keys 6 bytes 48672 drop 0
+CAPORBIT approach 1 58 frame 13696 root 1001 0 4494 yaw 1824 mask 0 lands 0 hp 2 keys 6 bytes 51296 drop 0
+CAPORBIT approach 1 59 frame 13697 root 1001 0 4494 yaw 1856 mask 0 lands 0 hp 2 keys 6 bytes 53036 drop 0
+CAPORBIT approach 1 60 frame 13698 root 1001 0 4494 yaw 1888 mask 0 lands 0 hp 2 keys 6 bytes 53404 drop 0
+CAPORBIT approach 1 61 frame 13699 root 1001 0 4494 yaw 1920 mask 0 lands 0 hp 2 keys 6 bytes 55496 drop 0
+CAPORBIT approach 1 62 frame 13700 root 1001 0 4494 yaw 1952 mask 0 lands 0 hp 2 keys 6 bytes 55764 drop 0
+CAPORBIT approach 1 63 frame 13701 root 1001 0 4494 yaw 1984 mask 0 lands 0 hp 2 keys 6 bytes 56708 drop 0
+CAPORBIT approach 1 64 frame 13702 root 1001 0 4494 yaw 2016 mask 0 lands 0 hp 2 keys 6 bytes 56524 drop 0
+CAPORBIT approach 1 65 frame 13703 root 1001 0 4494 yaw 2048 mask 0 lands 0 hp 2 keys 6 bytes 56912 drop 0
+CAPORBIT approach 1 66 frame 13704 root 1001 0 4494 yaw 2080 mask 0 lands 0 hp 2 keys 6 bytes 57324 drop 0
+CAPORBIT approach 1 67 frame 13705 root 1001 0 4494 yaw 2112 mask 0 lands 0 hp 2 keys 6 bytes 57836 drop 0
+CAPORBIT approach 1 68 frame 13706 root 1001 0 4494 yaw 2144 mask 0 lands 0 hp 2 keys 6 bytes 57932 drop 0
+CAPORBIT approach 1 69 frame 13707 root 1001 0 4494 yaw 2176 mask 0 lands 0 hp 2 keys 6 bytes 58204 drop 0
+CAPORBIT approach 1 70 frame 13708 root 1001 0 4494 yaw 2208 mask 0 lands 0 hp 2 keys 6 bytes 57856 drop 0
+CAPORBIT approach 1 71 frame 13709 root 1001 0 4494 yaw 2240 mask 0 lands 0 hp 2 keys 6 bytes 57684 drop 0
+CAPORBIT approach 1 72 frame 13710 root 1001 0 4494 yaw 2272 mask 0 lands 0 hp 2 keys 6 bytes 57780 drop 0
+CAPORBIT approach 1 73 frame 13711 root 1001 0 4494 yaw 2304 mask 0 lands 0 hp 2 keys 6 bytes 57900 drop 0
+CAPORBIT approach 1 74 frame 13712 root 1001 0 4494 yaw 2336 mask 0 lands 0 hp 2 keys 6 bytes 57516 drop 0
+CAPORBIT approach 1 75 frame 13713 root 1001 0 4494 yaw 2368 mask 0 lands 0 hp 2 keys 6 bytes 56744 drop 0
+CAPORBIT approach 1 76 frame 13714 root 1001 0 4494 yaw 2400 mask 0 lands 0 hp 2 keys 6 bytes 57040 drop 0
+CAPORBIT approach 1 77 frame 13715 root 1001 0 4494 yaw 2432 mask 0 lands 0 hp 2 keys 6 bytes 56712 drop 0
+CAPORBIT approach 1 78 frame 13716 root 1001 0 4494 yaw 2464 mask 0 lands 0 hp 2 keys 6 bytes 56564 drop 0
+CAPORBIT approach 1 79 frame 13717 root 1001 0 4494 yaw 2496 mask 0 lands 0 hp 2 keys 6 bytes 56600 drop 0
+CAPORBIT approach 1 80 frame 13718 root 1001 0 4494 yaw 2528 mask 0 lands 0 hp 2 keys 6 bytes 56132 drop 0
+CAPORBIT approach 1 81 frame 13719 root 1001 0 4494 yaw 2560 mask 0 lands 0 hp 2 keys 6 bytes 53012 drop 0
+CAPORBIT approach 1 82 frame 13720 root 1001 0 4494 yaw 2592 mask 0 lands 0 hp 2 keys 6 bytes 51920 drop 0
+CAPORBIT approach 1 83 frame 13721 root 1001 0 4494 yaw 2624 mask 0 lands 0 hp 2 keys 6 bytes 51140 drop 0
+CAPORBIT approach 1 84 frame 13722 root 1001 0 4494 yaw 2656 mask 0 lands 0 hp 2 keys 6 bytes 48500 drop 0
+CAPORBIT approach 1 85 frame 13723 root 1001 0 4494 yaw 2688 mask 0 lands 0 hp 2 keys 6 bytes 46124 drop 0
+CAPORBIT approach 1 86 frame 13724 root 1001 0 4494 yaw 2720 mask 0 lands 0 hp 2 keys 6 bytes 45748 drop 0
+CAPORBIT approach 1 87 frame 13725 root 1001 0 4494 yaw 2752 mask 0 lands 0 hp 2 keys 6 bytes 43928 drop 0
+CAPORBIT approach 1 88 frame 13726 root 1001 0 4494 yaw 2784 mask 0 lands 0 hp 2 keys 6 bytes 42708 drop 0
+CAPORBIT approach 1 89 frame 13727 root 1001 0 4494 yaw 2816 mask 0 lands 0 hp 2 keys 6 bytes 42384 drop 0
+CAPORBIT approach 1 90 frame 13728 root 1001 0 4494 yaw 2848 mask 0 lands 0 hp 2 keys 6 bytes 41924 drop 0
+CAPORBIT approach 1 91 frame 13729 root 1001 0 4494 yaw 2880 mask 0 lands 0 hp 2 keys 6 bytes 40852 drop 0
+CAPORBIT approach 1 92 frame 13730 root 1001 0 4494 yaw 2912 mask 0 lands 0 hp 2 keys 6 bytes 40372 drop 0
+CAPORBIT approach 1 93 frame 13731 root 1001 0 4494 yaw 2944 mask 0 lands 0 hp 2 keys 6 bytes 39872 drop 0
+CAPORBIT approach 1 94 frame 13732 root 1001 0 4494 yaw 2976 mask 0 lands 0 hp 2 keys 6 bytes 39212 drop 0
+CAPORBIT approach 1 95 frame 13733 root 1001 0 4494 yaw 3008 mask 0 lands 0 hp 2 keys 6 bytes 38752 drop 0
+CAPORBIT approach 1 96 frame 13734 root 1001 0 4494 yaw 3040 mask 0 lands 0 hp 2 keys 6 bytes 38544 drop 0
+CAPORBIT approach 1 97 frame 13735 root 1001 0 4494 yaw 3072 mask 0 lands 0 hp 2 keys 6 bytes 37960 drop 0
+CAPORBIT approach 1 98 frame 13736 root 1001 0 4494 yaw 3104 mask 0 lands 0 hp 2 keys 6 bytes 37640 drop 0
+CAPORBIT approach 1 99 frame 13737 root 1001 0 4494 yaw 3136 mask 0 lands 0 hp 2 keys 6 bytes 37320 drop 0
+CAPORBIT approach 1 100 frame 13738 root 1001 0 4494 yaw 3168 mask 0 lands 0 hp 2 keys 6 bytes 36724 drop 0
+CAPORBIT approach 1 101 frame 13739 root 1001 0 4494 yaw 3200 mask 0 lands 0 hp 2 keys 6 bytes 36148 drop 0
+CAPORBIT approach 1 102 frame 13740 root 1001 0 4494 yaw 3232 mask 0 lands 0 hp 2 keys 6 bytes 35828 drop 0
+CAPORBIT approach 1 103 frame 13741 root 1001 0 4494 yaw 3264 mask 0 lands 0 hp 2 keys 6 bytes 36352 drop 0
+CAPORBIT approach 1 104 frame 13742 root 1001 0 4494 yaw 3296 mask 0 lands 0 hp 2 keys 6 bytes 36020 drop 0
+CAPORBIT approach 1 105 frame 13743 root 1001 0 4494 yaw 3328 mask 0 lands 0 hp 2 keys 6 bytes 36160 drop 0
+CAPORBIT approach 1 106 frame 13744 root 1001 0 4494 yaw 3360 mask 0 lands 0 hp 2 keys 6 bytes 35684 drop 0
+CAPORBIT approach 1 107 frame 13745 root 1001 0 4494 yaw 3392 mask 0 lands 0 hp 2 keys 6 bytes 35804 drop 0
+CAPORBIT approach 1 108 frame 13746 root 1001 0 4494 yaw 3424 mask 0 lands 0 hp 2 keys 6 bytes 35328 drop 0
+CAPORBIT approach 1 109 frame 13747 root 1001 0 4494 yaw 3456 mask 0 lands 0 hp 2 keys 6 bytes 35696 drop 0
+CAPORBIT approach 1 110 frame 13748 root 1001 0 4494 yaw 3488 mask 0 lands 0 hp 2 keys 6 bytes 36320 drop 0
+CAPORBIT approach 1 111 frame 13749 root 1001 0 4494 yaw 3520 mask 0 lands 0 hp 2 keys 6 bytes 36488 drop 0
+CAPORBIT approach 1 112 frame 13750 root 1001 0 4494 yaw 3552 mask 0 lands 0 hp 2 keys 6 bytes 37040 drop 0
+CAPORBIT approach 1 113 frame 13751 root 1001 0 4494 yaw 3584 mask 0 lands 0 hp 2 keys 6 bytes 37208 drop 0
+CAPORBIT approach 1 114 frame 13752 root 1001 0 4494 yaw 3616 mask 0 lands 0 hp 2 keys 6 bytes 37344 drop 0
+CAPORBIT approach 1 115 frame 13753 root 1001 0 4494 yaw 3648 mask 0 lands 0 hp 2 keys 6 bytes 37436 drop 0
+CAPORBIT approach 1 116 frame 13754 root 1001 0 4494 yaw 3680 mask 0 lands 0 hp 2 keys 6 bytes 37772 drop 0
+CAPORBIT approach 1 117 frame 13755 root 1001 0 4494 yaw 3712 mask 0 lands 0 hp 2 keys 6 bytes 37628 drop 0
+CAPORBIT approach 1 118 frame 13756 root 1001 0 4494 yaw 3744 mask 0 lands 0 hp 2 keys 6 bytes 37760 drop 0
+CAPORBIT approach 1 119 frame 13757 root 1001 0 4494 yaw 3776 mask 0 lands 0 hp 2 keys 6 bytes 38120 drop 0
+CAPORBIT approach 1 120 frame 13758 root 1001 0 4494 yaw 3808 mask 0 lands 0 hp 2 keys 6 bytes 38664 drop 0
+CAPORBIT approach 1 121 frame 13759 root 1001 0 4494 yaw 3840 mask 0 lands 0 hp 2 keys 6 bytes 38648 drop 0
+CAPORBIT approach 1 122 frame 13760 root 1001 0 4494 yaw 3872 mask 0 lands 0 hp 2 keys 6 bytes 38636 drop 0
+CAPORBIT approach 1 123 frame 13761 root 1001 0 4494 yaw 3904 mask 0 lands 0 hp 2 keys 6 bytes 38900 drop 0
+CAPORBIT approach 1 124 frame 13762 root 1001 0 4494 yaw 3936 mask 0 lands 0 hp 2 keys 6 bytes 38604 drop 0
+CAPORBIT approach 1 125 frame 13763 root 1001 0 4494 yaw 3968 mask 0 lands 0 hp 2 keys 6 bytes 38536 drop 0
+CAPORBIT approach 1 126 frame 13764 root 1001 0 4494 yaw 4000 mask 0 lands 0 hp 2 keys 6 bytes 39016 drop 0
+CAPORBIT approach 1 127 frame 13765 root 1001 0 4494 yaw 4032 mask 0 lands 0 hp 2 keys 6 bytes 39048 drop 0
+CAPORBIT approach 1 128 frame 13766 root 1001 0 4494 yaw 4064 mask 0 lands 0 hp 2 keys 6 bytes 39180 drop 0
+CAPORBITPACE approach 1 peak 58204 VBlanks 668
+cliff cap1 x1001 z4659 y-60 mask1 lands1
+CAPORBIT land1 0 1 frame 13805 root 1001 -60 4659 yaw 0 mask 1 lands 1 hp 2 keys 6 bytes 38904 drop 0
+CAPORBIT land1 0 2 frame 13806 root 1001 -60 4659 yaw 32 mask 1 lands 1 hp 2 keys 6 bytes 39124 drop 0
+CAPORBIT land1 0 3 frame 13807 root 1001 -60 4659 yaw 64 mask 1 lands 1 hp 2 keys 6 bytes 39072 drop 0
+CAPORBIT land1 0 4 frame 13808 root 1001 -60 4659 yaw 96 mask 1 lands 1 hp 2 keys 6 bytes 38896 drop 0
+CAPORBIT land1 0 5 frame 13809 root 1001 -60 4659 yaw 128 mask 1 lands 1 hp 2 keys 6 bytes 39096 drop 0
+CAPORBIT land1 0 6 frame 13810 root 1001 -60 4659 yaw 160 mask 1 lands 1 hp 2 keys 6 bytes 39084 drop 0
+CAPORBIT land1 0 7 frame 13811 root 1001 -60 4659 yaw 192 mask 1 lands 1 hp 2 keys 6 bytes 39472 drop 0
+CAPORBIT land1 0 8 frame 13812 root 1001 -60 4659 yaw 224 mask 1 lands 1 hp 2 keys 6 bytes 39372 drop 0
+CAPORBIT land1 0 9 frame 13813 root 1001 -60 4659 yaw 256 mask 1 lands 1 hp 2 keys 6 bytes 39592 drop 0
+CAPORBIT land1 0 10 frame 13814 root 1001 -60 4659 yaw 288 mask 1 lands 1 hp 2 keys 6 bytes 39308 drop 0
+CAPORBIT land1 0 11 frame 13815 root 1001 -60 4659 yaw 320 mask 1 lands 1 hp 2 keys 6 bytes 39480 drop 0
+CAPORBIT land1 0 12 frame 13816 root 1001 -60 4659 yaw 352 mask 1 lands 1 hp 2 keys 6 bytes 39304 drop 0
+CAPORBIT land1 0 13 frame 13817 root 1001 -60 4659 yaw 384 mask 1 lands 1 hp 2 keys 6 bytes 39140 drop 0
+CAPORBIT land1 0 14 frame 13818 root 1001 -60 4659 yaw 416 mask 1 lands 1 hp 2 keys 6 bytes 39496 drop 0
+CAPORBIT land1 0 15 frame 13819 root 1001 -60 4659 yaw 448 mask 1 lands 1 hp 2 keys 6 bytes 39284 drop 0
+CAPORBIT land1 0 16 frame 13820 root 1001 -60 4659 yaw 480 mask 1 lands 1 hp 2 keys 6 bytes 38984 drop 0
+CAPORBIT land1 0 17 frame 13821 root 1001 -60 4659 yaw 512 mask 1 lands 1 hp 2 keys 6 bytes 38792 drop 0
+CAPORBIT land1 0 18 frame 13822 root 1001 -60 4659 yaw 544 mask 1 lands 1 hp 2 keys 6 bytes 38724 drop 0
+CAPORBIT land1 0 19 frame 13823 root 1001 -60 4659 yaw 576 mask 1 lands 1 hp 2 keys 6 bytes 38660 drop 0
+CAPORBIT land1 0 20 frame 13824 root 1001 -60 4659 yaw 608 mask 1 lands 1 hp 2 keys 6 bytes 38180 drop 0
+CAPORBIT land1 0 21 frame 13825 root 1001 -60 4659 yaw 640 mask 1 lands 1 hp 2 keys 6 bytes 38408 drop 0
+CAPORBIT land1 0 22 frame 13826 root 1001 -60 4659 yaw 672 mask 1 lands 1 hp 2 keys 6 bytes 37952 drop 0
+CAPORBIT land1 0 23 frame 13827 root 1001 -60 4659 yaw 704 mask 1 lands 1 hp 2 keys 6 bytes 38140 drop 0
+CAPORBIT land1 0 24 frame 13828 root 1001 -60 4659 yaw 736 mask 1 lands 1 hp 2 keys 6 bytes 38216 drop 0
+CAPORBIT land1 0 25 frame 13829 root 1001 -60 4659 yaw 768 mask 1 lands 1 hp 2 keys 6 bytes 38128 drop 0
+CAPORBIT land1 0 26 frame 13830 root 1001 -60 4659 yaw 800 mask 1 lands 1 hp 2 keys 6 bytes 37852 drop 0
+CAPORBIT land1 0 27 frame 13831 root 1001 -60 4659 yaw 832 mask 1 lands 1 hp 2 keys 6 bytes 38112 drop 0
+CAPORBIT land1 0 28 frame 13832 root 1001 -60 4659 yaw 864 mask 1 lands 1 hp 2 keys 6 bytes 37908 drop 0
+CAPORBIT land1 0 29 frame 13833 root 1001 -60 4659 yaw 896 mask 1 lands 1 hp 2 keys 6 bytes 37812 drop 0
+CAPORBIT land1 0 30 frame 13834 root 1001 -60 4659 yaw 928 mask 1 lands 1 hp 2 keys 6 bytes 37700 drop 0
+CAPORBIT land1 0 31 frame 13835 root 1001 -60 4659 yaw 960 mask 1 lands 1 hp 2 keys 6 bytes 37468 drop 0
+CAPORBIT land1 0 32 frame 13836 root 1001 -60 4659 yaw 992 mask 1 lands 1 hp 2 keys 6 bytes 36932 drop 0
+CAPORBIT land1 0 33 frame 13837 root 1001 -60 4659 yaw 1024 mask 1 lands 1 hp 2 keys 6 bytes 36840 drop 0
+CAPORBIT land1 0 34 frame 13838 root 1001 -60 4659 yaw 1056 mask 1 lands 1 hp 2 keys 6 bytes 36828 drop 0
+CAPORBIT land1 0 35 frame 13839 root 1001 -60 4659 yaw 1088 mask 1 lands 1 hp 2 keys 6 bytes 36572 drop 0
+CAPORBIT land1 0 36 frame 13840 root 1001 -60 4659 yaw 1120 mask 1 lands 1 hp 2 keys 6 bytes 36392 drop 0
+CAPORBIT land1 0 37 frame 13841 root 1001 -60 4659 yaw 1152 mask 1 lands 1 hp 2 keys 6 bytes 36388 drop 0
+CAPORBIT land1 0 38 frame 13842 root 1001 -60 4659 yaw 1184 mask 1 lands 1 hp 2 keys 6 bytes 36388 drop 0
+CAPORBIT land1 0 39 frame 13843 root 1001 -60 4659 yaw 1216 mask 1 lands 1 hp 2 keys 6 bytes 36292 drop 0
+CAPORBIT land1 0 40 frame 13844 root 1001 -60 4659 yaw 1248 mask 1 lands 1 hp 2 keys 6 bytes 36552 drop 0
+CAPORBIT land1 0 41 frame 13845 root 1001 -60 4659 yaw 1280 mask 1 lands 1 hp 2 keys 6 bytes 36648 drop 0
+CAPORBIT land1 0 42 frame 13846 root 1001 -60 4659 yaw 1312 mask 1 lands 1 hp 2 keys 6 bytes 36872 drop 0
+CAPORBIT land1 0 43 frame 13847 root 1001 -60 4659 yaw 1344 mask 1 lands 1 hp 2 keys 6 bytes 37652 drop 0
+CAPORBIT land1 0 44 frame 13848 root 1001 -60 4659 yaw 1376 mask 1 lands 1 hp 2 keys 6 bytes 38212 drop 0
+CAPORBIT land1 0 45 frame 13849 root 1001 -60 4659 yaw 1408 mask 1 lands 1 hp 2 keys 6 bytes 38736 drop 0
+CAPORBIT land1 0 46 frame 13850 root 1001 -60 4659 yaw 1440 mask 1 lands 1 hp 2 keys 6 bytes 39332 drop 0
+CAPORBIT land1 0 47 frame 13851 root 1001 -60 4659 yaw 1472 mask 1 lands 1 hp 2 keys 6 bytes 39800 drop 0
+CAPORBIT land1 0 48 frame 13852 root 1001 -60 4659 yaw 1504 mask 1 lands 1 hp 2 keys 6 bytes 40196 drop 0
+CAPORBIT land1 0 49 frame 13853 root 1001 -60 4659 yaw 1536 mask 1 lands 1 hp 2 keys 6 bytes 40220 drop 0
+CAPORBIT land1 0 50 frame 13854 root 1001 -60 4659 yaw 1568 mask 1 lands 1 hp 2 keys 6 bytes 40856 drop 0
+CAPORBIT land1 0 51 frame 13855 root 1001 -60 4659 yaw 1600 mask 1 lands 1 hp 2 keys 6 bytes 41772 drop 0
+CAPORBIT land1 0 52 frame 13856 root 1001 -60 4659 yaw 1632 mask 1 lands 1 hp 2 keys 6 bytes 42768 drop 0
+CAPORBIT land1 0 53 frame 13857 root 1001 -60 4659 yaw 1664 mask 1 lands 1 hp 2 keys 6 bytes 44232 drop 0
+CAPORBIT land1 0 54 frame 13858 root 1001 -60 4659 yaw 1696 mask 1 lands 1 hp 2 keys 6 bytes 49504 drop 0
+CAPORBIT land1 0 55 frame 13859 root 1001 -60 4659 yaw 1728 mask 1 lands 1 hp 2 keys 6 bytes 52404 drop 0
+CAPORBIT land1 0 56 frame 13860 root 1001 -60 4659 yaw 1760 mask 1 lands 1 hp 2 keys 6 bytes 55396 drop 0
+CAPORBIT land1 0 57 frame 13861 root 1001 -60 4659 yaw 1792 mask 1 lands 1 hp 2 keys 6 bytes 57952 drop 0
+CAPORBIT land1 0 58 frame 13862 root 1001 -60 4659 yaw 1824 mask 1 lands 1 hp 2 keys 6 bytes 59148 drop 0
+CAPORBIT land1 0 59 frame 13863 root 1001 -60 4659 yaw 1856 mask 1 lands 1 hp 2 keys 6 bytes 60196 drop 0
+CAPORBIT land1 0 60 frame 13864 root 1001 -60 4659 yaw 1888 mask 1 lands 1 hp 2 keys 6 bytes 62672 drop 0
+CAPORBIT land1 0 61 frame 13865 root 1001 -60 4659 yaw 1920 mask 1 lands 1 hp 2 keys 6 bytes 62632 drop 0
+CAPORBIT land1 0 62 frame 13866 root 1001 -60 4659 yaw 1952 mask 1 lands 1 hp 2 keys 6 bytes 63364 drop 0
+CAPORBIT land1 0 63 frame 13867 root 1001 -60 4659 yaw 1984 mask 1 lands 1 hp 2 keys 6 bytes 63952 drop 0
+CAPORBIT land1 0 64 frame 13868 root 1001 -60 4659 yaw 2016 mask 1 lands 1 hp 2 keys 6 bytes 64384 drop 0
+CAPORBIT land1 0 65 frame 13869 root 1001 -60 4659 yaw 2048 mask 1 lands 1 hp 2 keys 6 bytes 64424 drop 0
+CAPORBIT land1 0 66 frame 13870 root 1001 -60 4659 yaw 2080 mask 1 lands 1 hp 2 keys 6 bytes 64484 drop 0
+CAPORBIT land1 0 67 frame 13871 root 1001 -60 4659 yaw 2112 mask 1 lands 1 hp 2 keys 6 bytes 64912 drop 0
+CAPORBIT land1 0 68 frame 13872 root 1001 -60 4659 yaw 2144 mask 1 lands 1 hp 2 keys 6 bytes 64596 drop 0
+CAPORBIT land1 0 69 frame 13873 root 1001 -60 4659 yaw 2176 mask 1 lands 1 hp 2 keys 6 bytes 65388 drop 0
+CAPORBIT land1 0 70 frame 13874 root 1001 -60 4659 yaw 2208 mask 1 lands 1 hp 2 keys 6 bytes 65320 drop 0
+CAPORBIT land1 0 71 frame 13875 root 1001 -60 4659 yaw 2240 mask 1 lands 1 hp 2 keys 6 bytes 66012 drop 0
+CAPORBIT land1 0 72 frame 13876 root 1001 -60 4659 yaw 2272 mask 1 lands 1 hp 2 keys 6 bytes 65612 drop 0
+CAPORBIT land1 0 73 frame 13877 root 1001 -60 4659 yaw 2304 mask 1 lands 1 hp 2 keys 6 bytes 64824 drop 0
+CAPORBIT land1 0 74 frame 13878 root 1001 -60 4659 yaw 2336 mask 1 lands 1 hp 2 keys 6 bytes 64068 drop 0
+CAPORBIT land1 0 75 frame 13879 root 1001 -60 4659 yaw 2368 mask 1 lands 1 hp 2 keys 6 bytes 64548 drop 0
+CAPORBIT land1 0 76 frame 13880 root 1001 -60 4659 yaw 2400 mask 1 lands 1 hp 2 keys 6 bytes 64388 drop 0
+CAPORBIT land1 0 77 frame 13881 root 1001 -60 4659 yaw 2432 mask 1 lands 1 hp 2 keys 6 bytes 64408 drop 0
+CAPORBIT land1 0 78 frame 13882 root 1001 -60 4659 yaw 2464 mask 1 lands 1 hp 2 keys 6 bytes 64420 drop 0
+CAPORBIT land1 0 79 frame 13883 root 1001 -60 4659 yaw 2496 mask 1 lands 1 hp 2 keys 6 bytes 64280 drop 0
+CAPORBIT land1 0 80 frame 13884 root 1001 -60 4659 yaw 2528 mask 1 lands 1 hp 2 keys 6 bytes 64016 drop 0
+CAPORBIT land1 0 81 frame 13885 root 1001 -60 4659 yaw 2560 mask 1 lands 1 hp 2 keys 6 bytes 61344 drop 0
+CAPORBIT land1 0 82 frame 13886 root 1001 -60 4659 yaw 2592 mask 1 lands 1 hp 2 keys 6 bytes 59116 drop 0
+CAPORBIT land1 0 83 frame 13887 root 1001 -60 4659 yaw 2624 mask 1 lands 1 hp 2 keys 6 bytes 58560 drop 0
+CAPORBIT land1 0 84 frame 13888 root 1001 -60 4659 yaw 2656 mask 1 lands 1 hp 2 keys 6 bytes 56536 drop 0
+CAPORBIT land1 0 85 frame 13889 root 1001 -60 4659 yaw 2688 mask 1 lands 1 hp 2 keys 6 bytes 54208 drop 0
+CAPORBIT land1 0 86 frame 13890 root 1001 -60 4659 yaw 2720 mask 1 lands 1 hp 2 keys 6 bytes 52920 drop 0
+CAPORBIT land1 0 87 frame 13891 root 1001 -60 4659 yaw 2752 mask 1 lands 1 hp 2 keys 6 bytes 51756 drop 0
+CAPORBIT land1 0 88 frame 13892 root 1001 -60 4659 yaw 2784 mask 1 lands 1 hp 2 keys 6 bytes 49864 drop 0
+CAPORBIT land1 0 89 frame 13893 root 1001 -60 4659 yaw 2816 mask 1 lands 1 hp 2 keys 6 bytes 49364 drop 0
+CAPORBIT land1 0 90 frame 13894 root 1001 -60 4659 yaw 2848 mask 1 lands 1 hp 2 keys 6 bytes 48944 drop 0
+CAPORBIT land1 0 91 frame 13895 root 1001 -60 4659 yaw 2880 mask 1 lands 1 hp 2 keys 6 bytes 47628 drop 0
+CAPORBIT land1 0 92 frame 13896 root 1001 -60 4659 yaw 2912 mask 1 lands 1 hp 2 keys 6 bytes 46904 drop 0
+CAPORBIT land1 0 93 frame 13897 root 1001 -60 4659 yaw 2944 mask 1 lands 1 hp 2 keys 6 bytes 45532 drop 0
+CAPORBIT land1 0 94 frame 13898 root 1001 -60 4659 yaw 2976 mask 1 lands 1 hp 2 keys 6 bytes 44784 drop 0
+CAPORBIT land1 0 95 frame 13899 root 1001 -60 4659 yaw 3008 mask 1 lands 1 hp 2 keys 6 bytes 43832 drop 0
+CAPORBIT land1 0 96 frame 13900 root 1001 -60 4659 yaw 3040 mask 1 lands 1 hp 2 keys 6 bytes 43460 drop 0
+CAPORBIT land1 0 97 frame 13901 root 1001 -60 4659 yaw 3072 mask 1 lands 1 hp 2 keys 6 bytes 42852 drop 0
+CAPORBIT land1 0 98 frame 13902 root 1001 -60 4659 yaw 3104 mask 1 lands 1 hp 2 keys 6 bytes 42476 drop 0
+CAPORBIT land1 0 99 frame 13903 root 1001 -60 4659 yaw 3136 mask 1 lands 1 hp 2 keys 6 bytes 41268 drop 0
+CAPORBIT land1 0 100 frame 13904 root 1001 -60 4659 yaw 3168 mask 1 lands 1 hp 2 keys 6 bytes 40584 drop 0
+CAPORBIT land1 0 101 frame 13905 root 1001 -60 4659 yaw 3200 mask 1 lands 1 hp 2 keys 6 bytes 40252 drop 0
+CAPORBIT land1 0 102 frame 13906 root 1001 -60 4659 yaw 3232 mask 1 lands 1 hp 2 keys 6 bytes 39864 drop 0
+CAPORBIT land1 0 103 frame 13907 root 1001 -60 4659 yaw 3264 mask 1 lands 1 hp 2 keys 6 bytes 39756 drop 0
+CAPORBIT land1 0 104 frame 13908 root 1001 -60 4659 yaw 3296 mask 1 lands 1 hp 2 keys 6 bytes 39828 drop 0
+CAPORBIT land1 0 105 frame 13909 root 1001 -60 4659 yaw 3328 mask 1 lands 1 hp 2 keys 6 bytes 39180 drop 0
+CAPORBIT land1 0 106 frame 13910 root 1001 -60 4659 yaw 3360 mask 1 lands 1 hp 2 keys 6 bytes 38560 drop 0
+CAPORBIT land1 0 107 frame 13911 root 1001 -60 4659 yaw 3392 mask 1 lands 1 hp 2 keys 6 bytes 38428 drop 0
+CAPORBIT land1 0 108 frame 13912 root 1001 -60 4659 yaw 3424 mask 1 lands 1 hp 2 keys 6 bytes 37968 drop 0
+CAPORBIT land1 0 109 frame 13913 root 1001 -60 4659 yaw 3456 mask 1 lands 1 hp 2 keys 6 bytes 37940 drop 0
+CAPORBIT land1 0 110 frame 13914 root 1001 -60 4659 yaw 3488 mask 1 lands 1 hp 2 keys 6 bytes 38116 drop 0
+CAPORBIT land1 0 111 frame 13915 root 1001 -60 4659 yaw 3520 mask 1 lands 1 hp 2 keys 6 bytes 38004 drop 0
+CAPORBIT land1 0 112 frame 13916 root 1001 -60 4659 yaw 3552 mask 1 lands 1 hp 2 keys 6 bytes 38096 drop 0
+CAPORBIT land1 0 113 frame 13917 root 1001 -60 4659 yaw 3584 mask 1 lands 1 hp 2 keys 6 bytes 37992 drop 0
+CAPORBIT land1 0 114 frame 13918 root 1001 -60 4659 yaw 3616 mask 1 lands 1 hp 2 keys 6 bytes 38212 drop 0
+CAPORBIT land1 0 115 frame 13919 root 1001 -60 4659 yaw 3648 mask 1 lands 1 hp 2 keys 6 bytes 38536 drop 0
+CAPORBIT land1 0 116 frame 13920 root 1001 -60 4659 yaw 3680 mask 1 lands 1 hp 2 keys 6 bytes 38332 drop 0
+CAPORBIT land1 0 117 frame 13921 root 1001 -60 4659 yaw 3712 mask 1 lands 1 hp 2 keys 6 bytes 38856 drop 0
+CAPORBIT land1 0 118 frame 13922 root 1001 -60 4659 yaw 3744 mask 1 lands 1 hp 2 keys 6 bytes 39152 drop 0
+CAPORBIT land1 0 119 frame 13923 root 1001 -60 4659 yaw 3776 mask 1 lands 1 hp 2 keys 6 bytes 38972 drop 0
+CAPORBIT land1 0 120 frame 13924 root 1001 -60 4659 yaw 3808 mask 1 lands 1 hp 2 keys 6 bytes 39084 drop 0
+CAPORBIT land1 0 121 frame 13925 root 1001 -60 4659 yaw 3840 mask 1 lands 1 hp 2 keys 6 bytes 39072 drop 0
+CAPORBIT land1 0 122 frame 13926 root 1001 -60 4659 yaw 3872 mask 1 lands 1 hp 2 keys 6 bytes 38716 drop 0
+CAPORBIT land1 0 123 frame 13927 root 1001 -60 4659 yaw 3904 mask 1 lands 1 hp 2 keys 6 bytes 38720 drop 0
+CAPORBIT land1 0 124 frame 13928 root 1001 -60 4659 yaw 3936 mask 1 lands 1 hp 2 keys 6 bytes 38892 drop 0
+CAPORBIT land1 0 125 frame 13929 root 1001 -60 4659 yaw 3968 mask 1 lands 1 hp 2 keys 6 bytes 38828 drop 0
+CAPORBIT land1 0 126 frame 13930 root 1001 -60 4659 yaw 4000 mask 1 lands 1 hp 2 keys 6 bytes 38900 drop 0
+CAPORBIT land1 0 127 frame 13931 root 1001 -60 4659 yaw 4032 mask 1 lands 1 hp 2 keys 6 bytes 38780 drop 0
+CAPORBIT land1 0 128 frame 13932 root 1001 -60 4659 yaw 4064 mask 1 lands 1 hp 2 keys 6 bytes 39112 drop 0
+CAPORBITPACE land1 0 peak 66012 VBlanks 673
+CAPORBIT land1 1 1 frame 13938 root 1001 -60 4659 yaw 0 mask 1 lands 1 hp 2 keys 6 bytes 38564 drop 0
+CAPORBIT land1 1 2 frame 13939 root 1001 -60 4659 yaw 32 mask 1 lands 1 hp 2 keys 6 bytes 38492 drop 0
+CAPORBIT land1 1 3 frame 13940 root 1001 -60 4659 yaw 64 mask 1 lands 1 hp 2 keys 6 bytes 38320 drop 0
+CAPORBIT land1 1 4 frame 13941 root 1001 -60 4659 yaw 96 mask 1 lands 1 hp 2 keys 6 bytes 38304 drop 0
+CAPORBIT land1 1 5 frame 13942 root 1001 -60 4659 yaw 128 mask 1 lands 1 hp 2 keys 6 bytes 38212 drop 0
+CAPORBIT land1 1 6 frame 13943 root 1001 -60 4659 yaw 160 mask 1 lands 1 hp 2 keys 6 bytes 38564 drop 0
+CAPORBIT land1 1 7 frame 13944 root 1001 -60 4659 yaw 192 mask 1 lands 1 hp 2 keys 6 bytes 38368 drop 0
+CAPORBIT land1 1 8 frame 13945 root 1001 -60 4659 yaw 224 mask 1 lands 1 hp 2 keys 6 bytes 38432 drop 0
+CAPORBIT land1 1 9 frame 13946 root 1001 -60 4659 yaw 256 mask 1 lands 1 hp 2 keys 6 bytes 38352 drop 0
+CAPORBIT land1 1 10 frame 13947 root 1001 -60 4659 yaw 288 mask 1 lands 1 hp 2 keys 6 bytes 38280 drop 0
+CAPORBIT land1 1 11 frame 13948 root 1001 -60 4659 yaw 320 mask 1 lands 1 hp 2 keys 6 bytes 38440 drop 0
+CAPORBIT land1 1 12 frame 13949 root 1001 -60 4659 yaw 352 mask 1 lands 1 hp 2 keys 6 bytes 38160 drop 0
+CAPORBIT land1 1 13 frame 13950 root 1001 -60 4659 yaw 384 mask 1 lands 1 hp 2 keys 6 bytes 38152 drop 0
+CAPORBIT land1 1 14 frame 13951 root 1001 -60 4659 yaw 416 mask 1 lands 1 hp 2 keys 6 bytes 38112 drop 0
+CAPORBIT land1 1 15 frame 13952 root 1001 -60 4659 yaw 448 mask 1 lands 1 hp 2 keys 6 bytes 37912 drop 0
+CAPORBIT land1 1 16 frame 13953 root 1001 -60 4659 yaw 480 mask 1 lands 1 hp 2 keys 6 bytes 37444 drop 0
+CAPORBIT land1 1 17 frame 13954 root 1001 -60 4659 yaw 512 mask 1 lands 1 hp 2 keys 6 bytes 37296 drop 0
+CAPORBIT land1 1 18 frame 13955 root 1001 -60 4659 yaw 544 mask 1 lands 1 hp 2 keys 6 bytes 37228 drop 0
+CAPORBIT land1 1 19 frame 13956 root 1001 -60 4659 yaw 576 mask 1 lands 1 hp 2 keys 6 bytes 37160 drop 0
+CAPORBIT land1 1 20 frame 13957 root 1001 -60 4659 yaw 608 mask 1 lands 1 hp 2 keys 6 bytes 37424 drop 0
+CAPORBIT land1 1 21 frame 13958 root 1001 -60 4659 yaw 640 mask 1 lands 1 hp 2 keys 6 bytes 37324 drop 0
+CAPORBIT land1 1 22 frame 13959 root 1001 -60 4659 yaw 672 mask 1 lands 1 hp 2 keys 6 bytes 36692 drop 0
+CAPORBIT land1 1 23 frame 13960 root 1001 -60 4659 yaw 704 mask 1 lands 1 hp 2 keys 6 bytes 36600 drop 0
+CAPORBIT land1 1 24 frame 13961 root 1001 -60 4659 yaw 736 mask 1 lands 1 hp 2 keys 6 bytes 36336 drop 0
+CAPORBIT land1 1 25 frame 13962 root 1001 -60 4659 yaw 768 mask 1 lands 1 hp 2 keys 6 bytes 36172 drop 0
+CAPORBIT land1 1 26 frame 13963 root 1001 -60 4659 yaw 800 mask 1 lands 1 hp 2 keys 6 bytes 35504 drop 0
+CAPORBIT land1 1 27 frame 13964 root 1001 -60 4659 yaw 832 mask 1 lands 1 hp 2 keys 6 bytes 34688 drop 0
+CAPORBIT land1 1 28 frame 13965 root 1001 -60 4659 yaw 864 mask 1 lands 1 hp 2 keys 6 bytes 35068 drop 0
+CAPORBIT land1 1 29 frame 13966 root 1001 -60 4659 yaw 896 mask 1 lands 1 hp 2 keys 6 bytes 34512 drop 0
+CAPORBIT land1 1 30 frame 13967 root 1001 -60 4659 yaw 928 mask 1 lands 1 hp 2 keys 6 bytes 34620 drop 0
+CAPORBIT land1 1 31 frame 13968 root 1001 -60 4659 yaw 960 mask 1 lands 1 hp 2 keys 6 bytes 34464 drop 0
+CAPORBIT land1 1 32 frame 13969 root 1001 -60 4659 yaw 992 mask 1 lands 1 hp 2 keys 6 bytes 34340 drop 0
+CAPORBIT land1 1 33 frame 13970 root 1001 -60 4659 yaw 1024 mask 1 lands 1 hp 2 keys 6 bytes 34348 drop 0
+CAPORBIT land1 1 34 frame 13971 root 1001 -60 4659 yaw 1056 mask 1 lands 1 hp 2 keys 6 bytes 34688 drop 0
+CAPORBIT land1 1 35 frame 13972 root 1001 -60 4659 yaw 1088 mask 1 lands 1 hp 2 keys 6 bytes 34772 drop 0
+CAPORBIT land1 1 36 frame 13973 root 1001 -60 4659 yaw 1120 mask 1 lands 1 hp 2 keys 6 bytes 34788 drop 0
+CAPORBIT land1 1 37 frame 13974 root 1001 -60 4659 yaw 1152 mask 1 lands 1 hp 2 keys 6 bytes 34552 drop 0
+CAPORBIT land1 1 38 frame 13975 root 1001 -60 4659 yaw 1184 mask 1 lands 1 hp 2 keys 6 bytes 34800 drop 0
+CAPORBIT land1 1 39 frame 13976 root 1001 -60 4659 yaw 1216 mask 1 lands 1 hp 2 keys 6 bytes 34328 drop 0
+CAPORBIT land1 1 40 frame 13977 root 1001 -60 4659 yaw 1248 mask 1 lands 1 hp 2 keys 6 bytes 34416 drop 0
+CAPORBIT land1 1 41 frame 13978 root 1001 -60 4659 yaw 1280 mask 1 lands 1 hp 2 keys 6 bytes 34672 drop 0
+CAPORBIT land1 1 42 frame 13979 root 1001 -60 4659 yaw 1312 mask 1 lands 1 hp 2 keys 6 bytes 34556 drop 0
+CAPORBIT land1 1 43 frame 13980 root 1001 -60 4659 yaw 1344 mask 1 lands 1 hp 2 keys 6 bytes 35020 drop 0
+CAPORBIT land1 1 44 frame 13981 root 1001 -60 4659 yaw 1376 mask 1 lands 1 hp 2 keys 6 bytes 35780 drop 0
+CAPORBIT land1 1 45 frame 13982 root 1001 -60 4659 yaw 1408 mask 1 lands 1 hp 2 keys 6 bytes 36100 drop 0
+CAPORBIT land1 1 46 frame 13983 root 1001 -60 4659 yaw 1440 mask 1 lands 1 hp 2 keys 6 bytes 36744 drop 0
+CAPORBIT land1 1 47 frame 13984 root 1001 -60 4659 yaw 1472 mask 1 lands 1 hp 2 keys 6 bytes 37344 drop 0
+CAPORBIT land1 1 48 frame 13985 root 1001 -60 4659 yaw 1504 mask 1 lands 1 hp 2 keys 6 bytes 37528 drop 0
+CAPORBIT land1 1 49 frame 13986 root 1001 -60 4659 yaw 1536 mask 1 lands 1 hp 2 keys 6 bytes 38076 drop 0
+CAPORBIT land1 1 50 frame 13987 root 1001 -60 4659 yaw 1568 mask 1 lands 1 hp 2 keys 6 bytes 38376 drop 0
+CAPORBIT land1 1 51 frame 13988 root 1001 -60 4659 yaw 1600 mask 1 lands 1 hp 2 keys 6 bytes 38452 drop 0
+CAPORBIT land1 1 52 frame 13989 root 1001 -60 4659 yaw 1632 mask 1 lands 1 hp 2 keys 6 bytes 38280 drop 0
+CAPORBIT land1 1 53 frame 13990 root 1001 -60 4659 yaw 1664 mask 1 lands 1 hp 2 keys 6 bytes 40232 drop 0
+CAPORBIT land1 1 54 frame 13991 root 1001 -60 4659 yaw 1696 mask 1 lands 1 hp 2 keys 6 bytes 42584 drop 0
+CAPORBIT land1 1 55 frame 13992 root 1001 -60 4659 yaw 1728 mask 1 lands 1 hp 2 keys 6 bytes 45704 drop 0
+CAPORBIT land1 1 56 frame 13993 root 1001 -60 4659 yaw 1760 mask 1 lands 1 hp 2 keys 6 bytes 48860 drop 0
+CAPORBIT land1 1 57 frame 13994 root 1001 -60 4659 yaw 1792 mask 1 lands 1 hp 2 keys 6 bytes 52384 drop 0
+CAPORBIT land1 1 58 frame 13995 root 1001 -60 4659 yaw 1824 mask 1 lands 1 hp 2 keys 6 bytes 54920 drop 0
+CAPORBIT land1 1 59 frame 13996 root 1001 -60 4659 yaw 1856 mask 1 lands 1 hp 2 keys 6 bytes 56108 drop 0
+CAPORBIT land1 1 60 frame 13997 root 1001 -60 4659 yaw 1888 mask 1 lands 1 hp 2 keys 6 bytes 57892 drop 0
+CAPORBIT land1 1 61 frame 13998 root 1001 -60 4659 yaw 1920 mask 1 lands 1 hp 2 keys 6 bytes 58620 drop 0
+CAPORBIT land1 1 62 frame 13999 root 1001 -60 4659 yaw 1952 mask 1 lands 1 hp 2 keys 6 bytes 59152 drop 0
+CAPORBIT land1 1 63 frame 14000 root 1001 -60 4659 yaw 1984 mask 1 lands 1 hp 2 keys 6 bytes 59592 drop 0
+CAPORBIT land1 1 64 frame 14001 root 1001 -60 4659 yaw 2016 mask 1 lands 1 hp 2 keys 6 bytes 59752 drop 0
+CAPORBIT land1 1 65 frame 14002 root 1001 -60 4659 yaw 2048 mask 1 lands 1 hp 2 keys 6 bytes 60220 drop 0
+CAPORBIT land1 1 66 frame 14003 root 1001 -60 4659 yaw 2080 mask 1 lands 1 hp 2 keys 6 bytes 60436 drop 0
+CAPORBIT land1 1 67 frame 14004 root 1001 -60 4659 yaw 2112 mask 1 lands 1 hp 2 keys 6 bytes 60584 drop 0
+CAPORBIT land1 1 68 frame 14005 root 1001 -60 4659 yaw 2144 mask 1 lands 1 hp 2 keys 6 bytes 61044 drop 0
+CAPORBIT land1 1 69 frame 14006 root 1001 -60 4659 yaw 2176 mask 1 lands 1 hp 2 keys 6 bytes 60900 drop 0
+CAPORBIT land1 1 70 frame 14007 root 1001 -60 4659 yaw 2208 mask 1 lands 1 hp 2 keys 6 bytes 61732 drop 0
+CAPORBIT land1 1 71 frame 14008 root 1001 -60 4659 yaw 2240 mask 1 lands 1 hp 2 keys 6 bytes 60688 drop 0
+CAPORBIT land1 1 72 frame 14009 root 1001 -60 4659 yaw 2272 mask 1 lands 1 hp 2 keys 6 bytes 60756 drop 0
+CAPORBIT land1 1 73 frame 14010 root 1001 -60 4659 yaw 2304 mask 1 lands 1 hp 2 keys 6 bytes 61028 drop 0
+CAPORBIT land1 1 74 frame 14011 root 1001 -60 4659 yaw 2336 mask 1 lands 1 hp 2 keys 6 bytes 60336 drop 0
+CAPORBIT land1 1 75 frame 14012 root 1001 -60 4659 yaw 2368 mask 1 lands 1 hp 2 keys 6 bytes 60128 drop 0
+CAPORBIT land1 1 76 frame 14013 root 1001 -60 4659 yaw 2400 mask 1 lands 1 hp 2 keys 6 bytes 59528 drop 0
+CAPORBIT land1 1 77 frame 14014 root 1001 -60 4659 yaw 2432 mask 1 lands 1 hp 2 keys 6 bytes 59856 drop 0
+CAPORBIT land1 1 78 frame 14015 root 1001 -60 4659 yaw 2464 mask 1 lands 1 hp 2 keys 6 bytes 59864 drop 0
+CAPORBIT land1 1 79 frame 14016 root 1001 -60 4659 yaw 2496 mask 1 lands 1 hp 2 keys 6 bytes 59408 drop 0
+CAPORBIT land1 1 80 frame 14017 root 1001 -60 4659 yaw 2528 mask 1 lands 1 hp 2 keys 6 bytes 58720 drop 0
+CAPORBIT land1 1 81 frame 14018 root 1001 -60 4659 yaw 2560 mask 1 lands 1 hp 2 keys 6 bytes 55392 drop 0
+CAPORBIT land1 1 82 frame 14019 root 1001 -60 4659 yaw 2592 mask 1 lands 1 hp 2 keys 6 bytes 54624 drop 0
+CAPORBIT land1 1 83 frame 14020 root 1001 -60 4659 yaw 2624 mask 1 lands 1 hp 2 keys 6 bytes 53376 drop 0
+CAPORBIT land1 1 84 frame 14021 root 1001 -60 4659 yaw 2656 mask 1 lands 1 hp 2 keys 6 bytes 50688 drop 0
+CAPORBIT land1 1 85 frame 14022 root 1001 -60 4659 yaw 2688 mask 1 lands 1 hp 2 keys 6 bytes 49240 drop 0
+CAPORBIT land1 1 86 frame 14023 root 1001 -60 4659 yaw 2720 mask 1 lands 1 hp 2 keys 6 bytes 47944 drop 0
+CAPORBIT land1 1 87 frame 14024 root 1001 -60 4659 yaw 2752 mask 1 lands 1 hp 2 keys 6 bytes 46372 drop 0
+CAPORBIT land1 1 88 frame 14025 root 1001 -60 4659 yaw 2784 mask 1 lands 1 hp 2 keys 6 bytes 45228 drop 0
+CAPORBIT land1 1 89 frame 14026 root 1001 -60 4659 yaw 2816 mask 1 lands 1 hp 2 keys 6 bytes 44380 drop 0
+CAPORBIT land1 1 90 frame 14027 root 1001 -60 4659 yaw 2848 mask 1 lands 1 hp 2 keys 6 bytes 43212 drop 0
+CAPORBIT land1 1 91 frame 14028 root 1001 -60 4659 yaw 2880 mask 1 lands 1 hp 2 keys 6 bytes 42340 drop 0
+CAPORBIT land1 1 92 frame 14029 root 1001 -60 4659 yaw 2912 mask 1 lands 1 hp 2 keys 6 bytes 41740 drop 0
+CAPORBIT land1 1 93 frame 14030 root 1001 -60 4659 yaw 2944 mask 1 lands 1 hp 2 keys 6 bytes 41100 drop 0
+CAPORBIT land1 1 94 frame 14031 root 1001 -60 4659 yaw 2976 mask 1 lands 1 hp 2 keys 6 bytes 40512 drop 0
+CAPORBIT land1 1 95 frame 14032 root 1001 -60 4659 yaw 3008 mask 1 lands 1 hp 2 keys 6 bytes 40232 drop 0
+CAPORBIT land1 1 96 frame 14033 root 1001 -60 4659 yaw 3040 mask 1 lands 1 hp 2 keys 6 bytes 39604 drop 0
+CAPORBIT land1 1 97 frame 14034 root 1001 -60 4659 yaw 3072 mask 1 lands 1 hp 2 keys 6 bytes 38848 drop 0
+CAPORBIT land1 1 98 frame 14035 root 1001 -60 4659 yaw 3104 mask 1 lands 1 hp 2 keys 6 bytes 37688 drop 0
+CAPORBIT land1 1 99 frame 14036 root 1001 -60 4659 yaw 3136 mask 1 lands 1 hp 2 keys 6 bytes 37392 drop 0
+CAPORBIT land1 1 100 frame 14037 root 1001 -60 4659 yaw 3168 mask 1 lands 1 hp 2 keys 6 bytes 36652 drop 0
+CAPORBIT land1 1 101 frame 14038 root 1001 -60 4659 yaw 3200 mask 1 lands 1 hp 2 keys 6 bytes 36488 drop 0
+CAPORBIT land1 1 102 frame 14039 root 1001 -60 4659 yaw 3232 mask 1 lands 1 hp 2 keys 6 bytes 36372 drop 0
+CAPORBIT land1 1 103 frame 14040 root 1001 -60 4659 yaw 3264 mask 1 lands 1 hp 2 keys 6 bytes 36196 drop 0
+CAPORBIT land1 1 104 frame 14041 root 1001 -60 4659 yaw 3296 mask 1 lands 1 hp 2 keys 6 bytes 35888 drop 0
+CAPORBIT land1 1 105 frame 14042 root 1001 -60 4659 yaw 3328 mask 1 lands 1 hp 2 keys 6 bytes 36588 drop 0
+CAPORBIT land1 1 106 frame 14043 root 1001 -60 4659 yaw 3360 mask 1 lands 1 hp 2 keys 6 bytes 36284 drop 0
+CAPORBIT land1 1 107 frame 14044 root 1001 -60 4659 yaw 3392 mask 1 lands 1 hp 2 keys 6 bytes 36224 drop 0
+CAPORBIT land1 1 108 frame 14045 root 1001 -60 4659 yaw 3424 mask 1 lands 1 hp 2 keys 6 bytes 36244 drop 0
+CAPORBIT land1 1 109 frame 14046 root 1001 -60 4659 yaw 3456 mask 1 lands 1 hp 2 keys 6 bytes 36744 drop 0
+CAPORBIT land1 1 110 frame 14047 root 1001 -60 4659 yaw 3488 mask 1 lands 1 hp 2 keys 6 bytes 36796 drop 0
+CAPORBIT land1 1 111 frame 14048 root 1001 -60 4659 yaw 3520 mask 1 lands 1 hp 2 keys 6 bytes 37080 drop 0
+CAPORBIT land1 1 112 frame 14049 root 1001 -60 4659 yaw 3552 mask 1 lands 1 hp 2 keys 6 bytes 37004 drop 0
+CAPORBIT land1 1 113 frame 14050 root 1001 -60 4659 yaw 3584 mask 1 lands 1 hp 2 keys 6 bytes 37088 drop 0
+CAPORBIT land1 1 114 frame 14051 root 1001 -60 4659 yaw 3616 mask 1 lands 1 hp 2 keys 6 bytes 37060 drop 0
+CAPORBIT land1 1 115 frame 14052 root 1001 -60 4659 yaw 3648 mask 1 lands 1 hp 2 keys 6 bytes 37132 drop 0
+CAPORBIT land1 1 116 frame 14053 root 1001 -60 4659 yaw 3680 mask 1 lands 1 hp 2 keys 6 bytes 37684 drop 0
+CAPORBIT land1 1 117 frame 14054 root 1001 -60 4659 yaw 3712 mask 1 lands 1 hp 2 keys 6 bytes 37484 drop 0
+CAPORBIT land1 1 118 frame 14055 root 1001 -60 4659 yaw 3744 mask 1 lands 1 hp 2 keys 6 bytes 37604 drop 0
+CAPORBIT land1 1 119 frame 14056 root 1001 -60 4659 yaw 3776 mask 1 lands 1 hp 2 keys 6 bytes 37804 drop 0
+CAPORBIT land1 1 120 frame 14057 root 1001 -60 4659 yaw 3808 mask 1 lands 1 hp 2 keys 6 bytes 38068 drop 0
+CAPORBIT land1 1 121 frame 14058 root 1001 -60 4659 yaw 3840 mask 1 lands 1 hp 2 keys 6 bytes 38164 drop 0
+CAPORBIT land1 1 122 frame 14059 root 1001 -60 4659 yaw 3872 mask 1 lands 1 hp 2 keys 6 bytes 38320 drop 0
+CAPORBIT land1 1 123 frame 14060 root 1001 -60 4659 yaw 3904 mask 1 lands 1 hp 2 keys 6 bytes 38320 drop 0
+CAPORBIT land1 1 124 frame 14061 root 1001 -60 4659 yaw 3936 mask 1 lands 1 hp 2 keys 6 bytes 38328 drop 0
+CAPORBIT land1 1 125 frame 14062 root 1001 -60 4659 yaw 3968 mask 1 lands 1 hp 2 keys 6 bytes 37848 drop 0
+CAPORBIT land1 1 126 frame 14063 root 1001 -60 4659 yaw 4000 mask 1 lands 1 hp 2 keys 6 bytes 38092 drop 0
+CAPORBIT land1 1 127 frame 14064 root 1001 -60 4659 yaw 4032 mask 1 lands 1 hp 2 keys 6 bytes 37992 drop 0
+CAPORBIT land1 1 128 frame 14065 root 1001 -60 4659 yaw 4064 mask 1 lands 1 hp 2 keys 6 bytes 38192 drop 0
+CAPORBITPACE land1 1 peak 61732 VBlanks 651
+PASS C first red cap landing after skull route
+cliff cap2 x1001 z4901 y-145 mask3 lands2
+CAPORBIT land2 0 1 frame 14103 root 1001 -145 4901 yaw 0 mask 3 lands 2 hp 2 keys 6 bytes 46508 drop 0
+CAPORBIT land2 0 2 frame 14104 root 1001 -145 4901 yaw 32 mask 3 lands 2 hp 2 keys 6 bytes 47868 drop 0
+CAPORBIT land2 0 3 frame 14105 root 1001 -145 4901 yaw 64 mask 3 lands 2 hp 2 keys 6 bytes 49104 drop 0
+CAPORBIT land2 0 4 frame 14106 root 1001 -145 4901 yaw 96 mask 3 lands 2 hp 2 keys 6 bytes 50960 drop 0
+CAPORBIT land2 0 5 frame 14107 root 1001 -145 4901 yaw 128 mask 3 lands 2 hp 2 keys 6 bytes 52152 drop 0
+CAPORBIT land2 0 6 frame 14108 root 1001 -145 4901 yaw 160 mask 3 lands 2 hp 2 keys 6 bytes 54096 drop 0
+CAPORBIT land2 0 7 frame 14109 root 1001 -145 4901 yaw 192 mask 3 lands 2 hp 2 keys 6 bytes 55952 drop 0
+CAPORBIT land2 0 8 frame 14110 root 1001 -145 4901 yaw 224 mask 3 lands 2 hp 2 keys 6 bytes 56392 drop 0
+CAPORBIT land2 0 9 frame 14111 root 1001 -145 4901 yaw 256 mask 3 lands 2 hp 2 keys 6 bytes 56752 drop 0
+CAPORBIT land2 0 10 frame 14112 root 1001 -145 4901 yaw 288 mask 3 lands 2 hp 2 keys 6 bytes 56136 drop 0
+CAPORBIT land2 0 11 frame 14113 root 1001 -145 4901 yaw 320 mask 3 lands 2 hp 2 keys 6 bytes 56844 drop 0
+CAPORBIT land2 0 12 frame 14114 root 1001 -145 4901 yaw 352 mask 3 lands 2 hp 2 keys 6 bytes 56456 drop 0
+CAPORBIT land2 0 13 frame 14115 root 1001 -145 4901 yaw 384 mask 3 lands 2 hp 2 keys 6 bytes 56084 drop 0
+CAPORBIT land2 0 14 frame 14116 root 1001 -145 4901 yaw 416 mask 3 lands 2 hp 2 keys 6 bytes 55996 drop 0
+CAPORBIT land2 0 15 frame 14117 root 1001 -145 4901 yaw 448 mask 3 lands 2 hp 2 keys 6 bytes 56016 drop 0
+CAPORBIT land2 0 16 frame 14118 root 1001 -145 4901 yaw 480 mask 3 lands 2 hp 2 keys 6 bytes 55952 drop 0
+CAPORBIT land2 0 17 frame 14119 root 1001 -145 4901 yaw 512 mask 3 lands 2 hp 2 keys 6 bytes 55892 drop 0
+CAPORBIT land2 0 18 frame 14120 root 1001 -145 4901 yaw 544 mask 3 lands 2 hp 2 keys 6 bytes 55648 drop 0
+CAPORBIT land2 0 19 frame 14121 root 1001 -145 4901 yaw 576 mask 3 lands 2 hp 2 keys 6 bytes 55852 drop 0
+CAPORBIT land2 0 20 frame 14122 root 1001 -145 4901 yaw 608 mask 3 lands 2 hp 2 keys 6 bytes 55564 drop 0
+CAPORBIT land2 0 21 frame 14123 root 1001 -145 4901 yaw 640 mask 3 lands 2 hp 2 keys 6 bytes 55960 drop 0
+CAPORBIT land2 0 22 frame 14124 root 1001 -145 4901 yaw 672 mask 3 lands 2 hp 2 keys 6 bytes 55792 drop 0
+CAPORBIT land2 0 23 frame 14125 root 1001 -145 4901 yaw 704 mask 3 lands 2 hp 2 keys 6 bytes 56260 drop 0
+CAPORBIT land2 0 24 frame 14126 root 1001 -145 4901 yaw 736 mask 3 lands 2 hp 2 keys 6 bytes 56084 drop 0
+CAPORBIT land2 0 25 frame 14127 root 1001 -145 4901 yaw 768 mask 3 lands 2 hp 2 keys 6 bytes 56328 drop 0
+CAPORBIT land2 0 26 frame 14128 root 1001 -145 4901 yaw 800 mask 3 lands 2 hp 2 keys 6 bytes 56484 drop 0
+CAPORBIT land2 0 27 frame 14129 root 1001 -145 4901 yaw 832 mask 3 lands 2 hp 2 keys 6 bytes 56252 drop 0
+CAPORBIT land2 0 28 frame 14130 root 1001 -145 4901 yaw 864 mask 3 lands 2 hp 2 keys 6 bytes 55848 drop 0
+CAPORBIT land2 0 29 frame 14131 root 1001 -145 4901 yaw 896 mask 3 lands 2 hp 2 keys 6 bytes 55852 drop 0
+CAPORBIT land2 0 30 frame 14132 root 1001 -145 4901 yaw 928 mask 3 lands 2 hp 2 keys 6 bytes 56144 drop 0
+CAPORBIT land2 0 31 frame 14133 root 1001 -145 4901 yaw 960 mask 3 lands 2 hp 2 keys 6 bytes 55864 drop 0
+CAPORBIT land2 0 32 frame 14134 root 1001 -145 4901 yaw 992 mask 3 lands 2 hp 2 keys 6 bytes 55784 drop 0
+CAPORBIT land2 0 33 frame 14135 root 1001 -145 4901 yaw 1024 mask 3 lands 2 hp 2 keys 6 bytes 56140 drop 0
+CAPORBIT land2 0 34 frame 14136 root 1001 -145 4901 yaw 1056 mask 3 lands 2 hp 2 keys 6 bytes 55692 drop 0
+CAPORBIT land2 0 35 frame 14137 root 1001 -145 4901 yaw 1088 mask 3 lands 2 hp 2 keys 6 bytes 55228 drop 0
+CAPORBIT land2 0 36 frame 14138 root 1001 -145 4901 yaw 1120 mask 3 lands 2 hp 2 keys 6 bytes 54364 drop 0
+CAPORBIT land2 0 37 frame 14139 root 1001 -145 4901 yaw 1152 mask 3 lands 2 hp 2 keys 6 bytes 52744 drop 0
+CAPORBIT land2 0 38 frame 14140 root 1001 -145 4901 yaw 1184 mask 3 lands 2 hp 2 keys 6 bytes 50700 drop 0
+CAPORBIT land2 0 39 frame 14141 root 1001 -145 4901 yaw 1216 mask 3 lands 2 hp 2 keys 6 bytes 47760 drop 0
+CAPORBIT land2 0 40 frame 14142 root 1001 -145 4901 yaw 1248 mask 3 lands 2 hp 2 keys 6 bytes 43900 drop 0
+CAPORBIT land2 0 41 frame 14143 root 1001 -145 4901 yaw 1280 mask 3 lands 2 hp 2 keys 6 bytes 41220 drop 0
+CAPORBIT land2 0 42 frame 14144 root 1001 -145 4901 yaw 1312 mask 3 lands 2 hp 2 keys 6 bytes 39896 drop 0
+CAPORBIT land2 0 43 frame 14145 root 1001 -145 4901 yaw 1344 mask 3 lands 2 hp 2 keys 6 bytes 39680 drop 0
+CAPORBIT land2 0 44 frame 14146 root 1001 -145 4901 yaw 1376 mask 3 lands 2 hp 2 keys 6 bytes 40488 drop 0
+CAPORBIT land2 0 45 frame 14147 root 1001 -145 4901 yaw 1408 mask 3 lands 2 hp 2 keys 6 bytes 40580 drop 0
+CAPORBIT land2 0 46 frame 14148 root 1001 -145 4901 yaw 1440 mask 3 lands 2 hp 2 keys 6 bytes 41436 drop 0
+CAPORBIT land2 0 47 frame 14149 root 1001 -145 4901 yaw 1472 mask 3 lands 2 hp 2 keys 6 bytes 41884 drop 0
+CAPORBIT land2 0 48 frame 14150 root 1001 -145 4901 yaw 1504 mask 3 lands 2 hp 2 keys 6 bytes 42640 drop 0
+CAPORBIT land2 0 49 frame 14151 root 1001 -145 4901 yaw 1536 mask 3 lands 2 hp 2 keys 6 bytes 42604 drop 0
+CAPORBIT land2 0 50 frame 14152 root 1001 -145 4901 yaw 1568 mask 3 lands 2 hp 2 keys 6 bytes 43088 drop 0
+CAPORBIT land2 0 51 frame 14153 root 1001 -145 4901 yaw 1600 mask 3 lands 2 hp 2 keys 6 bytes 43956 drop 0
+CAPORBIT land2 0 52 frame 14154 root 1001 -145 4901 yaw 1632 mask 3 lands 2 hp 2 keys 6 bytes 45436 drop 0
+CAPORBIT land2 0 53 frame 14155 root 1001 -145 4901 yaw 1664 mask 3 lands 2 hp 2 keys 6 bytes 47680 drop 0
+CAPORBIT land2 0 54 frame 14156 root 1001 -145 4901 yaw 1696 mask 3 lands 2 hp 2 keys 6 bytes 53272 drop 0
+CAPORBIT land2 0 55 frame 14157 root 1001 -145 4901 yaw 1728 mask 3 lands 2 hp 2 keys 6 bytes 56512 drop 0
+CAPORBIT land2 0 56 frame 14158 root 1001 -145 4901 yaw 1760 mask 3 lands 2 hp 2 keys 6 bytes 60004 drop 0
+CAPORBIT land2 0 57 frame 14159 root 1001 -145 4901 yaw 1792 mask 3 lands 2 hp 2 keys 6 bytes 62200 drop 0
+CAPORBIT land2 0 58 frame 14160 root 1001 -145 4901 yaw 1824 mask 3 lands 2 hp 2 keys 6 bytes 62856 drop 0
+CAPORBIT land2 0 59 frame 14161 root 1001 -145 4901 yaw 1856 mask 3 lands 2 hp 2 keys 6 bytes 64952 drop 0
+CAPORBIT land2 0 60 frame 14162 root 1001 -145 4901 yaw 1888 mask 3 lands 2 hp 2 keys 6 bytes 66988 drop 0
+CAPORBIT land2 0 61 frame 14163 root 1001 -145 4901 yaw 1920 mask 3 lands 2 hp 2 keys 6 bytes 67324 drop 0
+CAPORBIT land2 0 62 frame 14164 root 1001 -145 4901 yaw 1952 mask 3 lands 2 hp 2 keys 6 bytes 68220 drop 0
+CAPORBIT land2 0 63 frame 14165 root 1001 -145 4901 yaw 1984 mask 3 lands 2 hp 2 keys 6 bytes 69024 drop 0
+CAPORBIT land2 0 64 frame 14166 root 1001 -145 4901 yaw 2016 mask 3 lands 2 hp 2 keys 6 bytes 68924 drop 0
+CAPORBIT land2 0 65 frame 14167 root 1001 -145 4901 yaw 2048 mask 3 lands 2 hp 2 keys 6 bytes 68756 drop 0
+CAPORBIT land2 0 66 frame 14168 root 1001 -145 4901 yaw 2080 mask 3 lands 2 hp 2 keys 6 bytes 69068 drop 0
+CAPORBIT land2 0 67 frame 14169 root 1001 -145 4901 yaw 2112 mask 3 lands 2 hp 2 keys 6 bytes 68720 drop 0
+CAPORBIT land2 0 68 frame 14170 root 1001 -145 4901 yaw 2144 mask 3 lands 2 hp 2 keys 6 bytes 68824 drop 0
+CAPORBIT land2 0 69 frame 14171 root 1001 -145 4901 yaw 2176 mask 3 lands 2 hp 2 keys 6 bytes 69316 drop 0
+CAPORBIT land2 0 70 frame 14172 root 1001 -145 4901 yaw 2208 mask 3 lands 2 hp 2 keys 6 bytes 69252 drop 0
+CAPORBIT land2 0 71 frame 14173 root 1001 -145 4901 yaw 2240 mask 3 lands 2 hp 2 keys 6 bytes 69020 drop 0
+CAPORBIT land2 0 72 frame 14174 root 1001 -145 4901 yaw 2272 mask 3 lands 2 hp 2 keys 6 bytes 68532 drop 0
+CAPORBIT land2 0 73 frame 14175 root 1001 -145 4901 yaw 2304 mask 3 lands 2 hp 2 keys 6 bytes 68736 drop 0
+CAPORBIT land2 0 74 frame 14176 root 1001 -145 4901 yaw 2336 mask 3 lands 2 hp 2 keys 6 bytes 68804 drop 0
+CAPORBIT land2 0 75 frame 14177 root 1001 -145 4901 yaw 2368 mask 3 lands 2 hp 2 keys 6 bytes 68552 drop 0
+CAPORBIT land2 0 76 frame 14178 root 1001 -145 4901 yaw 2400 mask 3 lands 2 hp 2 keys 6 bytes 68200 drop 0
+CAPORBIT land2 0 77 frame 14179 root 1001 -145 4901 yaw 2432 mask 3 lands 2 hp 2 keys 6 bytes 67852 drop 0
+CAPORBIT land2 0 78 frame 14180 root 1001 -145 4901 yaw 2464 mask 3 lands 2 hp 2 keys 6 bytes 67796 drop 0
+CAPORBIT land2 0 79 frame 14181 root 1001 -145 4901 yaw 2496 mask 3 lands 2 hp 2 keys 6 bytes 67552 drop 0
+CAPORBIT land2 0 80 frame 14182 root 1001 -145 4901 yaw 2528 mask 3 lands 2 hp 2 keys 6 bytes 67304 drop 0
+CAPORBIT land2 0 81 frame 14183 root 1001 -145 4901 yaw 2560 mask 3 lands 2 hp 2 keys 6 bytes 64068 drop 0
+CAPORBIT land2 0 82 frame 14184 root 1001 -145 4901 yaw 2592 mask 3 lands 2 hp 2 keys 6 bytes 61744 drop 0
+CAPORBIT land2 0 83 frame 14185 root 1001 -145 4901 yaw 2624 mask 3 lands 2 hp 2 keys 6 bytes 60820 drop 0
+CAPORBIT land2 0 84 frame 14186 root 1001 -145 4901 yaw 2656 mask 3 lands 2 hp 2 keys 6 bytes 58644 drop 0
+CAPORBIT land2 0 85 frame 14187 root 1001 -145 4901 yaw 2688 mask 3 lands 2 hp 2 keys 6 bytes 55972 drop 0
+CAPORBIT land2 0 86 frame 14188 root 1001 -145 4901 yaw 2720 mask 3 lands 2 hp 2 keys 6 bytes 54792 drop 0
+CAPORBIT land2 0 87 frame 14189 root 1001 -145 4901 yaw 2752 mask 3 lands 2 hp 2 keys 6 bytes 53016 drop 0
+CAPORBIT land2 0 88 frame 14190 root 1001 -145 4901 yaw 2784 mask 3 lands 2 hp 2 keys 6 bytes 51548 drop 0
+CAPORBIT land2 0 89 frame 14191 root 1001 -145 4901 yaw 2816 mask 3 lands 2 hp 2 keys 6 bytes 50492 drop 0
+CAPORBIT land2 0 90 frame 14192 root 1001 -145 4901 yaw 2848 mask 3 lands 2 hp 2 keys 6 bytes 49184 drop 0
+CAPORBIT land2 0 91 frame 14193 root 1001 -145 4901 yaw 2880 mask 3 lands 2 hp 2 keys 6 bytes 47764 drop 0
+CAPORBIT land2 0 92 frame 14194 root 1001 -145 4901 yaw 2912 mask 3 lands 2 hp 2 keys 6 bytes 46560 drop 0
+CAPORBIT land2 0 93 frame 14195 root 1001 -145 4901 yaw 2944 mask 3 lands 2 hp 2 keys 6 bytes 45404 drop 0
+CAPORBIT land2 0 94 frame 14196 root 1001 -145 4901 yaw 2976 mask 3 lands 2 hp 2 keys 6 bytes 45056 drop 0
+CAPORBIT land2 0 95 frame 14197 root 1001 -145 4901 yaw 3008 mask 3 lands 2 hp 2 keys 6 bytes 43972 drop 0
+CAPORBIT land2 0 96 frame 14198 root 1001 -145 4901 yaw 3040 mask 3 lands 2 hp 2 keys 6 bytes 42448 drop 0
+CAPORBIT land2 0 97 frame 14199 root 1001 -145 4901 yaw 3072 mask 3 lands 2 hp 2 keys 6 bytes 41020 drop 0
+CAPORBIT land2 0 98 frame 14200 root 1001 -145 4901 yaw 3104 mask 3 lands 2 hp 2 keys 6 bytes 40208 drop 0
+CAPORBIT land2 0 99 frame 14201 root 1001 -145 4901 yaw 3136 mask 3 lands 2 hp 2 keys 6 bytes 39768 drop 0
+CAPORBIT land2 0 100 frame 14202 root 1001 -145 4901 yaw 3168 mask 3 lands 2 hp 2 keys 6 bytes 39332 drop 0
+CAPORBIT land2 0 101 frame 14203 root 1001 -145 4901 yaw 3200 mask 3 lands 2 hp 2 keys 6 bytes 38852 drop 0
+CAPORBIT land2 0 102 frame 14204 root 1001 -145 4901 yaw 3232 mask 3 lands 2 hp 2 keys 6 bytes 38836 drop 0
+CAPORBIT land2 0 103 frame 14205 root 1001 -145 4901 yaw 3264 mask 3 lands 2 hp 2 keys 6 bytes 39248 drop 0
+CAPORBIT land2 0 104 frame 14206 root 1001 -145 4901 yaw 3296 mask 3 lands 2 hp 2 keys 6 bytes 39312 drop 0
+CAPORBIT land2 0 105 frame 14207 root 1001 -145 4901 yaw 3328 mask 3 lands 2 hp 2 keys 6 bytes 38928 drop 0
+CAPORBIT land2 0 106 frame 14208 root 1001 -145 4901 yaw 3360 mask 3 lands 2 hp 2 keys 6 bytes 38508 drop 0
+CAPORBIT land2 0 107 frame 14209 root 1001 -145 4901 yaw 3392 mask 3 lands 2 hp 2 keys 6 bytes 38488 drop 0
+CAPORBIT land2 0 108 frame 14210 root 1001 -145 4901 yaw 3424 mask 3 lands 2 hp 2 keys 6 bytes 38348 drop 0
+CAPORBIT land2 0 109 frame 14211 root 1001 -145 4901 yaw 3456 mask 3 lands 2 hp 2 keys 6 bytes 38340 drop 0
+CAPORBIT land2 0 110 frame 14212 root 1001 -145 4901 yaw 3488 mask 3 lands 2 hp 2 keys 6 bytes 38432 drop 0
+CAPORBIT land2 0 111 frame 14213 root 1001 -145 4901 yaw 3520 mask 3 lands 2 hp 2 keys 6 bytes 38012 drop 0
+CAPORBIT land2 0 112 frame 14214 root 1001 -145 4901 yaw 3552 mask 3 lands 2 hp 2 keys 6 bytes 37972 drop 0
+CAPORBIT land2 0 113 frame 14215 root 1001 -145 4901 yaw 3584 mask 3 lands 2 hp 2 keys 6 bytes 38604 drop 0
+CAPORBIT land2 0 114 frame 14216 root 1001 -145 4901 yaw 3616 mask 3 lands 2 hp 2 keys 6 bytes 38360 drop 0
+CAPORBIT land2 0 115 frame 14217 root 1001 -145 4901 yaw 3648 mask 3 lands 2 hp 2 keys 6 bytes 38956 drop 0
+CAPORBIT land2 0 116 frame 14218 root 1001 -145 4901 yaw 3680 mask 3 lands 2 hp 2 keys 6 bytes 38780 drop 0
+CAPORBIT land2 0 117 frame 14219 root 1001 -145 4901 yaw 3712 mask 3 lands 2 hp 2 keys 6 bytes 39512 drop 0
+CAPORBIT land2 0 118 frame 14220 root 1001 -145 4901 yaw 3744 mask 3 lands 2 hp 2 keys 6 bytes 39332 drop 0
+CAPORBIT land2 0 119 frame 14221 root 1001 -145 4901 yaw 3776 mask 3 lands 2 hp 2 keys 6 bytes 39308 drop 0
+CAPORBIT land2 0 120 frame 14222 root 1001 -145 4901 yaw 3808 mask 3 lands 2 hp 2 keys 6 bytes 39484 drop 0
+CAPORBIT land2 0 121 frame 14223 root 1001 -145 4901 yaw 3840 mask 3 lands 2 hp 2 keys 6 bytes 40044 drop 0
+CAPORBIT land2 0 122 frame 14224 root 1001 -145 4901 yaw 3872 mask 3 lands 2 hp 2 keys 6 bytes 40172 drop 0
+CAPORBIT land2 0 123 frame 14225 root 1001 -145 4901 yaw 3904 mask 3 lands 2 hp 2 keys 6 bytes 40628 drop 0
+CAPORBIT land2 0 124 frame 14226 root 1001 -145 4901 yaw 3936 mask 3 lands 2 hp 2 keys 6 bytes 42100 drop 0
+CAPORBIT land2 0 125 frame 14227 root 1001 -145 4901 yaw 3968 mask 3 lands 2 hp 2 keys 6 bytes 42840 drop 0
+CAPORBIT land2 0 126 frame 14228 root 1001 -145 4901 yaw 4000 mask 3 lands 2 hp 2 keys 6 bytes 43664 drop 0
+CAPORBIT land2 0 127 frame 14229 root 1001 -145 4901 yaw 4032 mask 3 lands 2 hp 2 keys 6 bytes 44620 drop 0
+CAPORBIT land2 0 128 frame 14230 root 1001 -145 4901 yaw 4064 mask 3 lands 2 hp 2 keys 6 bytes 45664 drop 0
+CAPORBITPACE land2 0 peak 69316 VBlanks 741
+CAPORBIT land2 1 1 frame 14236 root 1001 -145 4901 yaw 0 mask 3 lands 2 hp 2 keys 6 bytes 41272 drop 0
+CAPORBIT land2 1 2 frame 14237 root 1001 -145 4901 yaw 32 mask 3 lands 2 hp 2 keys 6 bytes 42176 drop 0
+CAPORBIT land2 1 3 frame 14238 root 1001 -145 4901 yaw 64 mask 3 lands 2 hp 2 keys 6 bytes 42760 drop 0
+CAPORBIT land2 1 4 frame 14239 root 1001 -145 4901 yaw 96 mask 3 lands 2 hp 2 keys 6 bytes 43412 drop 0
+CAPORBIT land2 1 5 frame 14240 root 1001 -145 4901 yaw 128 mask 3 lands 2 hp 2 keys 6 bytes 44504 drop 0
+CAPORBIT land2 1 6 frame 14241 root 1001 -145 4901 yaw 160 mask 3 lands 2 hp 2 keys 6 bytes 45992 drop 0
+CAPORBIT land2 1 7 frame 14242 root 1001 -145 4901 yaw 192 mask 3 lands 2 hp 2 keys 6 bytes 46992 drop 0
+CAPORBIT land2 1 8 frame 14243 root 1001 -145 4901 yaw 224 mask 3 lands 2 hp 2 keys 6 bytes 48516 drop 0
+CAPORBIT land2 1 9 frame 14244 root 1001 -145 4901 yaw 256 mask 3 lands 2 hp 2 keys 6 bytes 48752 drop 0
+CAPORBIT land2 1 10 frame 14245 root 1001 -145 4901 yaw 288 mask 3 lands 2 hp 2 keys 6 bytes 48988 drop 0
+CAPORBIT land2 1 11 frame 14246 root 1001 -145 4901 yaw 320 mask 3 lands 2 hp 2 keys 6 bytes 49432 drop 0
+CAPORBIT land2 1 12 frame 14247 root 1001 -145 4901 yaw 352 mask 3 lands 2 hp 2 keys 6 bytes 49316 drop 0
+CAPORBIT land2 1 13 frame 14248 root 1001 -145 4901 yaw 384 mask 3 lands 2 hp 2 keys 6 bytes 49488 drop 0
+CAPORBIT land2 1 14 frame 14249 root 1001 -145 4901 yaw 416 mask 3 lands 2 hp 2 keys 6 bytes 49364 drop 0
+CAPORBIT land2 1 15 frame 14250 root 1001 -145 4901 yaw 448 mask 3 lands 2 hp 2 keys 6 bytes 48960 drop 0
+CAPORBIT land2 1 16 frame 14251 root 1001 -145 4901 yaw 480 mask 3 lands 2 hp 2 keys 6 bytes 48992 drop 0
+CAPORBIT land2 1 17 frame 14252 root 1001 -145 4901 yaw 512 mask 3 lands 2 hp 2 keys 6 bytes 48816 drop 0
+CAPORBIT land2 1 18 frame 14253 root 1001 -145 4901 yaw 544 mask 3 lands 2 hp 2 keys 6 bytes 48548 drop 0
+CAPORBIT land2 1 19 frame 14254 root 1001 -145 4901 yaw 576 mask 3 lands 2 hp 2 keys 6 bytes 48620 drop 0
+CAPORBIT land2 1 20 frame 14255 root 1001 -145 4901 yaw 608 mask 3 lands 2 hp 2 keys 6 bytes 48896 drop 0
+CAPORBIT land2 1 21 frame 14256 root 1001 -145 4901 yaw 640 mask 3 lands 2 hp 2 keys 6 bytes 49052 drop 0
+CAPORBIT land2 1 22 frame 14257 root 1001 -145 4901 yaw 672 mask 3 lands 2 hp 2 keys 6 bytes 48632 drop 0
+CAPORBIT land2 1 23 frame 14258 root 1001 -145 4901 yaw 704 mask 3 lands 2 hp 2 keys 6 bytes 48376 drop 0
+CAPORBIT land2 1 24 frame 14259 root 1001 -145 4901 yaw 736 mask 3 lands 2 hp 2 keys 6 bytes 48572 drop 0
+CAPORBIT land2 1 25 frame 14260 root 1001 -145 4901 yaw 768 mask 3 lands 2 hp 2 keys 6 bytes 48660 drop 0
+CAPORBIT land2 1 26 frame 14261 root 1001 -145 4901 yaw 800 mask 3 lands 2 hp 2 keys 6 bytes 48396 drop 0
+CAPORBIT land2 1 27 frame 14262 root 1001 -145 4901 yaw 832 mask 3 lands 2 hp 2 keys 6 bytes 48428 drop 0
+CAPORBIT land2 1 28 frame 14263 root 1001 -145 4901 yaw 864 mask 3 lands 2 hp 2 keys 6 bytes 48532 drop 0
+CAPORBIT land2 1 29 frame 14264 root 1001 -145 4901 yaw 896 mask 3 lands 2 hp 2 keys 6 bytes 48072 drop 0
+CAPORBIT land2 1 30 frame 14265 root 1001 -145 4901 yaw 928 mask 3 lands 2 hp 2 keys 6 bytes 48284 drop 0
+CAPORBIT land2 1 31 frame 14266 root 1001 -145 4901 yaw 960 mask 3 lands 2 hp 2 keys 6 bytes 47892 drop 0
+CAPORBIT land2 1 32 frame 14267 root 1001 -145 4901 yaw 992 mask 3 lands 2 hp 2 keys 6 bytes 47540 drop 0
+CAPORBIT land2 1 33 frame 14268 root 1001 -145 4901 yaw 1024 mask 3 lands 2 hp 2 keys 6 bytes 46840 drop 0
+CAPORBIT land2 1 34 frame 14269 root 1001 -145 4901 yaw 1056 mask 3 lands 2 hp 2 keys 6 bytes 46684 drop 0
+CAPORBIT land2 1 35 frame 14270 root 1001 -145 4901 yaw 1088 mask 3 lands 2 hp 2 keys 6 bytes 46096 drop 0
+CAPORBIT land2 1 36 frame 14271 root 1001 -145 4901 yaw 1120 mask 3 lands 2 hp 2 keys 6 bytes 45516 drop 0
+CAPORBIT land2 1 37 frame 14272 root 1001 -145 4901 yaw 1152 mask 3 lands 2 hp 2 keys 6 bytes 43236 drop 0
+CAPORBIT land2 1 38 frame 14273 root 1001 -145 4901 yaw 1184 mask 3 lands 2 hp 2 keys 6 bytes 41888 drop 0
+CAPORBIT land2 1 39 frame 14274 root 1001 -145 4901 yaw 1216 mask 3 lands 2 hp 2 keys 6 bytes 39152 drop 0
+CAPORBIT land2 1 40 frame 14275 root 1001 -145 4901 yaw 1248 mask 3 lands 2 hp 2 keys 6 bytes 38212 drop 0
+CAPORBIT land2 1 41 frame 14276 root 1001 -145 4901 yaw 1280 mask 3 lands 2 hp 2 keys 6 bytes 37632 drop 0
+CAPORBIT land2 1 42 frame 14277 root 1001 -145 4901 yaw 1312 mask 3 lands 2 hp 2 keys 6 bytes 37360 drop 0
+CAPORBIT land2 1 43 frame 14278 root 1001 -145 4901 yaw 1344 mask 3 lands 2 hp 2 keys 6 bytes 37136 drop 0
+CAPORBIT land2 1 44 frame 14279 root 1001 -145 4901 yaw 1376 mask 3 lands 2 hp 2 keys 6 bytes 38344 drop 0
+CAPORBIT land2 1 45 frame 14280 root 1001 -145 4901 yaw 1408 mask 3 lands 2 hp 2 keys 6 bytes 38404 drop 0
+CAPORBIT land2 1 46 frame 14281 root 1001 -145 4901 yaw 1440 mask 3 lands 2 hp 2 keys 6 bytes 39444 drop 0
+CAPORBIT land2 1 47 frame 14282 root 1001 -145 4901 yaw 1472 mask 3 lands 2 hp 2 keys 6 bytes 40164 drop 0
+CAPORBIT land2 1 48 frame 14283 root 1001 -145 4901 yaw 1504 mask 3 lands 2 hp 2 keys 6 bytes 40652 drop 0
+CAPORBIT land2 1 49 frame 14284 root 1001 -145 4901 yaw 1536 mask 3 lands 2 hp 2 keys 6 bytes 41132 drop 0
+CAPORBIT land2 1 50 frame 14285 root 1001 -145 4901 yaw 1568 mask 3 lands 2 hp 2 keys 6 bytes 41468 drop 0
+CAPORBIT land2 1 51 frame 14286 root 1001 -145 4901 yaw 1600 mask 3 lands 2 hp 2 keys 6 bytes 41568 drop 0
+CAPORBIT land2 1 52 frame 14287 root 1001 -145 4901 yaw 1632 mask 3 lands 2 hp 2 keys 6 bytes 42084 drop 0
+CAPORBIT land2 1 53 frame 14288 root 1001 -145 4901 yaw 1664 mask 3 lands 2 hp 2 keys 6 bytes 43688 drop 0
+CAPORBIT land2 1 54 frame 14289 root 1001 -145 4901 yaw 1696 mask 3 lands 2 hp 2 keys 6 bytes 47624 drop 0
+CAPORBIT land2 1 55 frame 14290 root 1001 -145 4901 yaw 1728 mask 3 lands 2 hp 2 keys 6 bytes 51036 drop 0
+CAPORBIT land2 1 56 frame 14291 root 1001 -145 4901 yaw 1760 mask 3 lands 2 hp 2 keys 6 bytes 54248 drop 0
+CAPORBIT land2 1 57 frame 14292 root 1001 -145 4901 yaw 1792 mask 3 lands 2 hp 2 keys 6 bytes 58148 drop 0
+CAPORBIT land2 1 58 frame 14293 root 1001 -145 4901 yaw 1824 mask 3 lands 2 hp 2 keys 6 bytes 59584 drop 0
+CAPORBIT land2 1 59 frame 14294 root 1001 -145 4901 yaw 1856 mask 3 lands 2 hp 2 keys 6 bytes 60288 drop 0
+CAPORBIT land2 1 60 frame 14295 root 1001 -145 4901 yaw 1888 mask 3 lands 2 hp 2 keys 6 bytes 63080 drop 0
+CAPORBIT land2 1 61 frame 14296 root 1001 -145 4901 yaw 1920 mask 3 lands 2 hp 2 keys 6 bytes 63644 drop 0
+CAPORBIT land2 1 62 frame 14297 root 1001 -145 4901 yaw 1952 mask 3 lands 2 hp 2 keys 6 bytes 64272 drop 0
+CAPORBIT land2 1 63 frame 14298 root 1001 -145 4901 yaw 1984 mask 3 lands 2 hp 2 keys 6 bytes 64504 drop 0
+CAPORBIT land2 1 64 frame 14299 root 1001 -145 4901 yaw 2016 mask 3 lands 2 hp 2 keys 6 bytes 65084 drop 0
+CAPORBIT land2 1 65 frame 14300 root 1001 -145 4901 yaw 2048 mask 3 lands 2 hp 2 keys 6 bytes 65584 drop 0
+CAPORBIT land2 1 66 frame 14301 root 1001 -145 4901 yaw 2080 mask 3 lands 2 hp 2 keys 6 bytes 65328 drop 0
+CAPORBIT land2 1 67 frame 14302 root 1001 -145 4901 yaw 2112 mask 3 lands 2 hp 2 keys 6 bytes 65244 drop 0
+CAPORBIT land2 1 68 frame 14303 root 1001 -145 4901 yaw 2144 mask 3 lands 2 hp 2 keys 6 bytes 65256 drop 0
+CAPORBIT land2 1 69 frame 14304 root 1001 -145 4901 yaw 2176 mask 3 lands 2 hp 2 keys 6 bytes 65492 drop 0
+CAPORBIT land2 1 70 frame 14305 root 1001 -145 4901 yaw 2208 mask 3 lands 2 hp 2 keys 6 bytes 65408 drop 0
+CAPORBIT land2 1 71 frame 14306 root 1001 -145 4901 yaw 2240 mask 3 lands 2 hp 2 keys 6 bytes 66096 drop 0
+CAPORBIT land2 1 72 frame 14307 root 1001 -145 4901 yaw 2272 mask 3 lands 2 hp 2 keys 6 bytes 65312 drop 0
+CAPORBIT land2 1 73 frame 14308 root 1001 -145 4901 yaw 2304 mask 3 lands 2 hp 2 keys 6 bytes 65396 drop 0
+CAPORBIT land2 1 74 frame 14309 root 1001 -145 4901 yaw 2336 mask 3 lands 2 hp 2 keys 6 bytes 64556 drop 0
+CAPORBIT land2 1 75 frame 14310 root 1001 -145 4901 yaw 2368 mask 3 lands 2 hp 2 keys 6 bytes 64464 drop 0
+CAPORBIT land2 1 76 frame 14311 root 1001 -145 4901 yaw 2400 mask 3 lands 2 hp 2 keys 6 bytes 64596 drop 0
+CAPORBIT land2 1 77 frame 14312 root 1001 -145 4901 yaw 2432 mask 3 lands 2 hp 2 keys 6 bytes 64140 drop 0
+CAPORBIT land2 1 78 frame 14313 root 1001 -145 4901 yaw 2464 mask 3 lands 2 hp 2 keys 6 bytes 63980 drop 0
+CAPORBIT land2 1 79 frame 14314 root 1001 -145 4901 yaw 2496 mask 3 lands 2 hp 2 keys 6 bytes 63356 drop 0
+CAPORBIT land2 1 80 frame 14315 root 1001 -145 4901 yaw 2528 mask 3 lands 2 hp 2 keys 6 bytes 62528 drop 0
+CAPORBIT land2 1 81 frame 14316 root 1001 -145 4901 yaw 2560 mask 3 lands 2 hp 2 keys 6 bytes 59164 drop 0
+CAPORBIT land2 1 82 frame 14317 root 1001 -145 4901 yaw 2592 mask 3 lands 2 hp 2 keys 6 bytes 57956 drop 0
+CAPORBIT land2 1 83 frame 14318 root 1001 -145 4901 yaw 2624 mask 3 lands 2 hp 2 keys 6 bytes 56356 drop 0
+CAPORBIT land2 1 84 frame 14319 root 1001 -145 4901 yaw 2656 mask 3 lands 2 hp 2 keys 6 bytes 53152 drop 0
+CAPORBIT land2 1 85 frame 14320 root 1001 -145 4901 yaw 2688 mask 3 lands 2 hp 2 keys 6 bytes 51816 drop 0
+CAPORBIT land2 1 86 frame 14321 root 1001 -145 4901 yaw 2720 mask 3 lands 2 hp 2 keys 6 bytes 50532 drop 0
+CAPORBIT land2 1 87 frame 14322 root 1001 -145 4901 yaw 2752 mask 3 lands 2 hp 2 keys 6 bytes 48480 drop 0
+CAPORBIT land2 1 88 frame 14323 root 1001 -145 4901 yaw 2784 mask 3 lands 2 hp 2 keys 6 bytes 47284 drop 0
+CAPORBIT land2 1 89 frame 14324 root 1001 -145 4901 yaw 2816 mask 3 lands 2 hp 2 keys 6 bytes 45804 drop 0
+CAPORBIT land2 1 90 frame 14325 root 1001 -145 4901 yaw 2848 mask 3 lands 2 hp 2 keys 6 bytes 44492 drop 0
+CAPORBIT land2 1 91 frame 14326 root 1001 -145 4901 yaw 2880 mask 3 lands 2 hp 2 keys 6 bytes 43368 drop 0
+CAPORBIT land2 1 92 frame 14327 root 1001 -145 4901 yaw 2912 mask 3 lands 2 hp 2 keys 6 bytes 42740 drop 0
+CAPORBIT land2 1 93 frame 14328 root 1001 -145 4901 yaw 2944 mask 3 lands 2 hp 2 keys 6 bytes 41508 drop 0
+CAPORBIT land2 1 94 frame 14329 root 1001 -145 4901 yaw 2976 mask 3 lands 2 hp 2 keys 6 bytes 40960 drop 0
+CAPORBIT land2 1 95 frame 14330 root 1001 -145 4901 yaw 3008 mask 3 lands 2 hp 2 keys 6 bytes 40200 drop 0
+CAPORBIT land2 1 96 frame 14331 root 1001 -145 4901 yaw 3040 mask 3 lands 2 hp 2 keys 6 bytes 38884 drop 0
+CAPORBIT land2 1 97 frame 14332 root 1001 -145 4901 yaw 3072 mask 3 lands 2 hp 2 keys 6 bytes 38656 drop 0
+CAPORBIT land2 1 98 frame 14333 root 1001 -145 4901 yaw 3104 mask 3 lands 2 hp 2 keys 6 bytes 38168 drop 0
+CAPORBIT land2 1 99 frame 14334 root 1001 -145 4901 yaw 3136 mask 3 lands 2 hp 2 keys 6 bytes 37860 drop 0
+CAPORBIT land2 1 100 frame 14335 root 1001 -145 4901 yaw 3168 mask 3 lands 2 hp 2 keys 6 bytes 36992 drop 0
+CAPORBIT land2 1 101 frame 14336 root 1001 -145 4901 yaw 3200 mask 3 lands 2 hp 2 keys 6 bytes 36912 drop 0
+CAPORBIT land2 1 102 frame 14337 root 1001 -145 4901 yaw 3232 mask 3 lands 2 hp 2 keys 6 bytes 37076 drop 0
+CAPORBIT land2 1 103 frame 14338 root 1001 -145 4901 yaw 3264 mask 3 lands 2 hp 2 keys 6 bytes 37020 drop 0
+CAPORBIT land2 1 104 frame 14339 root 1001 -145 4901 yaw 3296 mask 3 lands 2 hp 2 keys 6 bytes 36728 drop 0
+CAPORBIT land2 1 105 frame 14340 root 1001 -145 4901 yaw 3328 mask 3 lands 2 hp 2 keys 6 bytes 36840 drop 0
+CAPORBIT land2 1 106 frame 14341 root 1001 -145 4901 yaw 3360 mask 3 lands 2 hp 2 keys 6 bytes 36672 drop 0
+CAPORBIT land2 1 107 frame 14342 root 1001 -145 4901 yaw 3392 mask 3 lands 2 hp 2 keys 6 bytes 36536 drop 0
+CAPORBIT land2 1 108 frame 14343 root 1001 -145 4901 yaw 3424 mask 3 lands 2 hp 2 keys 6 bytes 36704 drop 0
+CAPORBIT land2 1 109 frame 14344 root 1001 -145 4901 yaw 3456 mask 3 lands 2 hp 2 keys 6 bytes 37032 drop 0
+CAPORBIT land2 1 110 frame 14345 root 1001 -145 4901 yaw 3488 mask 3 lands 2 hp 2 keys 6 bytes 36156 drop 0
+CAPORBIT land2 1 111 frame 14346 root 1001 -145 4901 yaw 3520 mask 3 lands 2 hp 2 keys 6 bytes 36316 drop 0
+CAPORBIT land2 1 112 frame 14347 root 1001 -145 4901 yaw 3552 mask 3 lands 2 hp 2 keys 6 bytes 36576 drop 0
+CAPORBIT land2 1 113 frame 14348 root 1001 -145 4901 yaw 3584 mask 3 lands 2 hp 2 keys 6 bytes 36532 drop 0
+CAPORBIT land2 1 114 frame 14349 root 1001 -145 4901 yaw 3616 mask 3 lands 2 hp 2 keys 6 bytes 36264 drop 0
+CAPORBIT land2 1 115 frame 14350 root 1001 -145 4901 yaw 3648 mask 3 lands 2 hp 2 keys 6 bytes 36372 drop 0
+CAPORBIT land2 1 116 frame 14351 root 1001 -145 4901 yaw 3680 mask 3 lands 2 hp 2 keys 6 bytes 36576 drop 0
+CAPORBIT land2 1 117 frame 14352 root 1001 -145 4901 yaw 3712 mask 3 lands 2 hp 2 keys 6 bytes 36188 drop 0
+CAPORBIT land2 1 118 frame 14353 root 1001 -145 4901 yaw 3744 mask 3 lands 2 hp 2 keys 6 bytes 36668 drop 0
+CAPORBIT land2 1 119 frame 14354 root 1001 -145 4901 yaw 3776 mask 3 lands 2 hp 2 keys 6 bytes 37252 drop 0
+CAPORBIT land2 1 120 frame 14355 root 1001 -145 4901 yaw 3808 mask 3 lands 2 hp 2 keys 6 bytes 37616 drop 0
+CAPORBIT land2 1 121 frame 14356 root 1001 -145 4901 yaw 3840 mask 3 lands 2 hp 2 keys 6 bytes 37600 drop 0
+CAPORBIT land2 1 122 frame 14357 root 1001 -145 4901 yaw 3872 mask 3 lands 2 hp 2 keys 6 bytes 37668 drop 0
+CAPORBIT land2 1 123 frame 14358 root 1001 -145 4901 yaw 3904 mask 3 lands 2 hp 2 keys 6 bytes 37728 drop 0
+CAPORBIT land2 1 124 frame 14359 root 1001 -145 4901 yaw 3936 mask 3 lands 2 hp 2 keys 6 bytes 37980 drop 0
+CAPORBIT land2 1 125 frame 14360 root 1001 -145 4901 yaw 3968 mask 3 lands 2 hp 2 keys 6 bytes 38464 drop 0
+CAPORBIT land2 1 126 frame 14361 root 1001 -145 4901 yaw 4000 mask 3 lands 2 hp 2 keys 6 bytes 38808 drop 0
+CAPORBIT land2 1 127 frame 14362 root 1001 -145 4901 yaw 4032 mask 3 lands 2 hp 2 keys 6 bytes 39788 drop 0
+CAPORBIT land2 1 128 frame 14363 root 1001 -145 4901 yaw 4064 mask 3 lands 2 hp 2 keys 6 bytes 40344 drop 0
+CAPORBITPACE land2 1 peak 66096 VBlanks 676
+PASS C second glowing cap landing
+cliff cap3 x1001 z5143 y-235 mask7 lands3
+CAPORBIT land3 0 1 frame 14401 root 1001 -235 5143 yaw 0 mask 7 lands 3 hp 2 keys 6 bytes 45848 drop 0
+CAPORBIT land3 0 2 frame 14402 root 1001 -235 5143 yaw 32 mask 7 lands 3 hp 2 keys 6 bytes 46764 drop 0
+CAPORBIT land3 0 3 frame 14403 root 1001 -235 5143 yaw 64 mask 7 lands 3 hp 2 keys 6 bytes 47480 drop 0
+CAPORBIT land3 0 4 frame 14404 root 1001 -235 5143 yaw 96 mask 7 lands 3 hp 2 keys 6 bytes 48728 drop 0
+CAPORBIT land3 0 5 frame 14405 root 1001 -235 5143 yaw 128 mask 7 lands 3 hp 2 keys 6 bytes 50624 drop 0
+CAPORBIT land3 0 6 frame 14406 root 1001 -235 5143 yaw 160 mask 7 lands 3 hp 2 keys 6 bytes 53004 drop 0
+CAPORBIT land3 0 7 frame 14407 root 1001 -235 5143 yaw 192 mask 7 lands 3 hp 2 keys 6 bytes 55040 drop 0
+CAPORBIT land3 0 8 frame 14408 root 1001 -235 5143 yaw 224 mask 7 lands 3 hp 2 keys 6 bytes 56824 drop 0
+CAPORBIT land3 0 9 frame 14409 root 1001 -235 5143 yaw 256 mask 7 lands 3 hp 2 keys 6 bytes 58776 drop 0
+CAPORBIT land3 0 10 frame 14410 root 1001 -235 5143 yaw 288 mask 7 lands 3 hp 2 keys 6 bytes 60904 drop 0
+CAPORBIT land3 0 11 frame 14411 root 1001 -235 5143 yaw 320 mask 7 lands 3 hp 2 keys 6 bytes 61596 drop 0
+CAPORBIT land3 0 12 frame 14412 root 1001 -235 5143 yaw 352 mask 7 lands 3 hp 2 keys 6 bytes 61568 drop 0
+CAPORBIT land3 0 13 frame 14413 root 1001 -235 5143 yaw 384 mask 7 lands 3 hp 2 keys 6 bytes 61624 drop 0
+CAPORBIT land3 0 14 frame 14414 root 1001 -235 5143 yaw 416 mask 7 lands 3 hp 2 keys 6 bytes 62120 drop 0
+CAPORBIT land3 0 15 frame 14415 root 1001 -235 5143 yaw 448 mask 7 lands 3 hp 2 keys 6 bytes 62072 drop 0
+CAPORBIT land3 0 16 frame 14416 root 1001 -235 5143 yaw 480 mask 7 lands 3 hp 2 keys 6 bytes 61968 drop 0
+CAPORBIT land3 0 17 frame 14417 root 1001 -235 5143 yaw 512 mask 7 lands 3 hp 2 keys 6 bytes 61972 drop 0
+CAPORBIT land3 0 18 frame 14418 root 1001 -235 5143 yaw 544 mask 7 lands 3 hp 2 keys 6 bytes 61956 drop 0
+CAPORBIT land3 0 19 frame 14419 root 1001 -235 5143 yaw 576 mask 7 lands 3 hp 2 keys 6 bytes 62096 drop 0
+CAPORBIT land3 0 20 frame 14420 root 1001 -235 5143 yaw 608 mask 7 lands 3 hp 2 keys 6 bytes 61888 drop 0
+CAPORBIT land3 0 21 frame 14421 root 1001 -235 5143 yaw 640 mask 7 lands 3 hp 2 keys 6 bytes 62312 drop 0
+CAPORBIT land3 0 22 frame 14422 root 1001 -235 5143 yaw 672 mask 7 lands 3 hp 2 keys 6 bytes 62580 drop 0
+CAPORBIT land3 0 23 frame 14423 root 1001 -235 5143 yaw 704 mask 7 lands 3 hp 2 keys 6 bytes 62844 drop 0
+CAPORBIT land3 0 24 frame 14424 root 1001 -235 5143 yaw 736 mask 7 lands 3 hp 2 keys 6 bytes 62552 drop 0
+CAPORBIT land3 0 25 frame 14425 root 1001 -235 5143 yaw 768 mask 7 lands 3 hp 2 keys 6 bytes 62024 drop 0
+CAPORBIT land3 0 26 frame 14426 root 1001 -235 5143 yaw 800 mask 7 lands 3 hp 2 keys 6 bytes 62372 drop 0
+CAPORBIT land3 0 27 frame 14427 root 1001 -235 5143 yaw 832 mask 7 lands 3 hp 2 keys 6 bytes 62800 drop 0
+CAPORBIT land3 0 28 frame 14428 root 1001 -235 5143 yaw 864 mask 7 lands 3 hp 2 keys 6 bytes 62812 drop 0
+CAPORBIT land3 0 29 frame 14429 root 1001 -235 5143 yaw 896 mask 7 lands 3 hp 2 keys 6 bytes 62880 drop 0
+CAPORBIT land3 0 30 frame 14430 root 1001 -235 5143 yaw 928 mask 7 lands 3 hp 2 keys 6 bytes 63092 drop 0
+CAPORBIT land3 0 31 frame 14431 root 1001 -235 5143 yaw 960 mask 7 lands 3 hp 2 keys 6 bytes 63068 drop 0
+CAPORBIT land3 0 32 frame 14432 root 1001 -235 5143 yaw 992 mask 7 lands 3 hp 2 keys 6 bytes 63428 drop 0
+CAPORBIT land3 0 33 frame 14433 root 1001 -235 5143 yaw 1024 mask 7 lands 3 hp 2 keys 6 bytes 63452 drop 0
+CAPORBIT land3 0 34 frame 14434 root 1001 -235 5143 yaw 1056 mask 7 lands 3 hp 2 keys 6 bytes 63480 drop 0
+CAPORBIT land3 0 35 frame 14435 root 1001 -235 5143 yaw 1088 mask 7 lands 3 hp 2 keys 6 bytes 63488 drop 0
+CAPORBIT land3 0 36 frame 14436 root 1001 -235 5143 yaw 1120 mask 7 lands 3 hp 2 keys 6 bytes 63892 drop 0
+CAPORBIT land3 0 37 frame 14437 root 1001 -235 5143 yaw 1152 mask 7 lands 3 hp 2 keys 6 bytes 64376 drop 0
+CAPORBIT land3 0 38 frame 14438 root 1001 -235 5143 yaw 1184 mask 7 lands 3 hp 2 keys 6 bytes 63936 drop 0
+CAPORBIT land3 0 39 frame 14439 root 1001 -235 5143 yaw 1216 mask 7 lands 3 hp 2 keys 6 bytes 63780 drop 0
+CAPORBIT land3 0 40 frame 14440 root 1001 -235 5143 yaw 1248 mask 7 lands 3 hp 2 keys 6 bytes 63748 drop 0
+CAPORBIT land3 0 41 frame 14441 root 1001 -235 5143 yaw 1280 mask 7 lands 3 hp 2 keys 6 bytes 62680 drop 0
+CAPORBIT land3 0 42 frame 14442 root 1001 -235 5143 yaw 1312 mask 7 lands 3 hp 2 keys 6 bytes 61068 drop 0
+CAPORBIT land3 0 43 frame 14443 root 1001 -235 5143 yaw 1344 mask 7 lands 3 hp 2 keys 6 bytes 57180 drop 0
+CAPORBIT land3 0 44 frame 14444 root 1001 -235 5143 yaw 1376 mask 7 lands 3 hp 2 keys 6 bytes 53628 drop 0
+CAPORBIT land3 0 45 frame 14445 root 1001 -235 5143 yaw 1408 mask 7 lands 3 hp 2 keys 6 bytes 48176 drop 0
+CAPORBIT land3 0 46 frame 14446 root 1001 -235 5143 yaw 1440 mask 7 lands 3 hp 2 keys 6 bytes 47964 drop 0
+CAPORBIT land3 0 47 frame 14447 root 1001 -235 5143 yaw 1472 mask 7 lands 3 hp 2 keys 6 bytes 46620 drop 0
+CAPORBIT land3 0 48 frame 14448 root 1001 -235 5143 yaw 1504 mask 7 lands 3 hp 2 keys 6 bytes 46284 drop 0
+CAPORBIT land3 0 49 frame 14449 root 1001 -235 5143 yaw 1536 mask 7 lands 3 hp 2 keys 6 bytes 45932 drop 0
+CAPORBIT land3 0 50 frame 14450 root 1001 -235 5143 yaw 1568 mask 7 lands 3 hp 2 keys 6 bytes 45900 drop 0
+CAPORBIT land3 0 51 frame 14451 root 1001 -235 5143 yaw 1600 mask 7 lands 3 hp 2 keys 6 bytes 46684 drop 0
+CAPORBIT land3 0 52 frame 14452 root 1001 -235 5143 yaw 1632 mask 7 lands 3 hp 2 keys 6 bytes 48592 drop 0
+CAPORBIT land3 0 53 frame 14453 root 1001 -235 5143 yaw 1664 mask 7 lands 3 hp 2 keys 6 bytes 51144 drop 0
+CAPORBIT land3 0 54 frame 14454 root 1001 -235 5143 yaw 1696 mask 7 lands 3 hp 2 keys 6 bytes 57416 drop 0
+CAPORBIT land3 0 55 frame 14455 root 1001 -235 5143 yaw 1728 mask 7 lands 3 hp 2 keys 6 bytes 60516 drop 0
+CAPORBIT land3 0 56 frame 14456 root 1001 -235 5143 yaw 1760 mask 7 lands 3 hp 2 keys 6 bytes 64204 drop 0
+CAPORBIT land3 0 57 frame 14457 root 1001 -235 5143 yaw 1792 mask 7 lands 3 hp 2 keys 6 bytes 65988 drop 0
+CAPORBIT land3 0 58 frame 14458 root 1001 -235 5143 yaw 1824 mask 7 lands 3 hp 2 keys 6 bytes 67352 drop 0
+CAPORBIT land3 0 59 frame 14459 root 1001 -235 5143 yaw 1856 mask 7 lands 3 hp 2 keys 6 bytes 69648 drop 0
+CAPORBIT land3 0 60 frame 14460 root 1001 -235 5143 yaw 1888 mask 7 lands 3 hp 2 keys 6 bytes 70680 drop 0
+CAPORBIT land3 0 61 frame 14461 root 1001 -235 5143 yaw 1920 mask 7 lands 3 hp 2 keys 6 bytes 71204 drop 0
+CAPORBIT land3 0 62 frame 14462 root 1001 -235 5143 yaw 1952 mask 7 lands 3 hp 2 keys 6 bytes 72160 drop 0
+CAPORBIT land3 0 63 frame 14463 root 1001 -235 5143 yaw 1984 mask 7 lands 3 hp 2 keys 6 bytes 72180 drop 0
+CAPORBIT land3 0 64 frame 14464 root 1001 -235 5143 yaw 2016 mask 7 lands 3 hp 2 keys 6 bytes 72508 drop 0
+CAPORBIT land3 0 65 frame 14465 root 1001 -235 5143 yaw 2048 mask 7 lands 3 hp 2 keys 6 bytes 72532 drop 0
+CAPORBIT land3 0 66 frame 14466 root 1001 -235 5143 yaw 2080 mask 7 lands 3 hp 2 keys 6 bytes 72112 drop 0
+CAPORBIT land3 0 67 frame 14467 root 1001 -235 5143 yaw 2112 mask 7 lands 3 hp 2 keys 6 bytes 72248 drop 0
+CAPORBIT land3 0 68 frame 14468 root 1001 -235 5143 yaw 2144 mask 7 lands 3 hp 2 keys 6 bytes 72508 drop 0
+CAPORBIT land3 0 69 frame 14469 root 1001 -235 5143 yaw 2176 mask 7 lands 3 hp 2 keys 6 bytes 73112 drop 0
+CAPORBIT land3 0 70 frame 14470 root 1001 -235 5143 yaw 2208 mask 7 lands 3 hp 2 keys 6 bytes 72920 drop 0
+CAPORBIT land3 0 71 frame 14471 root 1001 -235 5143 yaw 2240 mask 7 lands 3 hp 2 keys 6 bytes 72064 drop 0
+CAPORBIT land3 0 72 frame 14472 root 1001 -235 5143 yaw 2272 mask 7 lands 3 hp 2 keys 6 bytes 72020 drop 0
+CAPORBIT land3 0 73 frame 14473 root 1001 -235 5143 yaw 2304 mask 7 lands 3 hp 2 keys 6 bytes 71812 drop 0
+CAPORBIT land3 0 74 frame 14474 root 1001 -235 5143 yaw 2336 mask 7 lands 3 hp 2 keys 6 bytes 72284 drop 0
+CAPORBIT land3 0 75 frame 14475 root 1001 -235 5143 yaw 2368 mask 7 lands 3 hp 2 keys 6 bytes 71276 drop 0
+CAPORBIT land3 0 76 frame 14476 root 1001 -235 5143 yaw 2400 mask 7 lands 3 hp 2 keys 6 bytes 70928 drop 0
+CAPORBIT land3 0 77 frame 14477 root 1001 -235 5143 yaw 2432 mask 7 lands 3 hp 2 keys 6 bytes 70688 drop 0
+CAPORBIT land3 0 78 frame 14478 root 1001 -235 5143 yaw 2464 mask 7 lands 3 hp 2 keys 6 bytes 70084 drop 0
+CAPORBIT land3 0 79 frame 14479 root 1001 -235 5143 yaw 2496 mask 7 lands 3 hp 2 keys 6 bytes 70264 drop 0
+CAPORBIT land3 0 80 frame 14480 root 1001 -235 5143 yaw 2528 mask 7 lands 3 hp 2 keys 6 bytes 69500 drop 0
+CAPORBIT land3 0 81 frame 14481 root 1001 -235 5143 yaw 2560 mask 7 lands 3 hp 2 keys 6 bytes 66000 drop 0
+CAPORBIT land3 0 82 frame 14482 root 1001 -235 5143 yaw 2592 mask 7 lands 3 hp 2 keys 6 bytes 63764 drop 0
+CAPORBIT land3 0 83 frame 14483 root 1001 -235 5143 yaw 2624 mask 7 lands 3 hp 2 keys 6 bytes 62884 drop 0
+CAPORBIT land3 0 84 frame 14484 root 1001 -235 5143 yaw 2656 mask 7 lands 3 hp 2 keys 6 bytes 59576 drop 0
+CAPORBIT land3 0 85 frame 14485 root 1001 -235 5143 yaw 2688 mask 7 lands 3 hp 2 keys 6 bytes 58056 drop 0
+CAPORBIT land3 0 86 frame 14486 root 1001 -235 5143 yaw 2720 mask 7 lands 3 hp 2 keys 6 bytes 56316 drop 0
+CAPORBIT land3 0 87 frame 14487 root 1001 -235 5143 yaw 2752 mask 7 lands 3 hp 2 keys 6 bytes 53728 drop 0
+CAPORBIT land3 0 88 frame 14488 root 1001 -235 5143 yaw 2784 mask 7 lands 3 hp 2 keys 6 bytes 52360 drop 0
+CAPORBIT land3 0 89 frame 14489 root 1001 -235 5143 yaw 2816 mask 7 lands 3 hp 2 keys 6 bytes 49936 drop 0
+CAPORBIT land3 0 90 frame 14490 root 1001 -235 5143 yaw 2848 mask 7 lands 3 hp 2 keys 6 bytes 47976 drop 0
+CAPORBIT land3 0 91 frame 14491 root 1001 -235 5143 yaw 2880 mask 7 lands 3 hp 2 keys 6 bytes 46816 drop 0
+CAPORBIT land3 0 92 frame 14492 root 1001 -235 5143 yaw 2912 mask 7 lands 3 hp 2 keys 6 bytes 46180 drop 0
+CAPORBIT land3 0 93 frame 14493 root 1001 -235 5143 yaw 2944 mask 7 lands 3 hp 2 keys 6 bytes 44064 drop 0
+CAPORBIT land3 0 94 frame 14494 root 1001 -235 5143 yaw 2976 mask 7 lands 3 hp 2 keys 6 bytes 43692 drop 0
+CAPORBIT land3 0 95 frame 14495 root 1001 -235 5143 yaw 3008 mask 7 lands 3 hp 2 keys 6 bytes 42068 drop 0
+CAPORBIT land3 0 96 frame 14496 root 1001 -235 5143 yaw 3040 mask 7 lands 3 hp 2 keys 6 bytes 41536 drop 0
+CAPORBIT land3 0 97 frame 14497 root 1001 -235 5143 yaw 3072 mask 7 lands 3 hp 2 keys 6 bytes 41064 drop 0
+CAPORBIT land3 0 98 frame 14498 root 1001 -235 5143 yaw 3104 mask 7 lands 3 hp 2 keys 6 bytes 40396 drop 0
+CAPORBIT land3 0 99 frame 14499 root 1001 -235 5143 yaw 3136 mask 7 lands 3 hp 2 keys 6 bytes 39132 drop 0
+CAPORBIT land3 0 100 frame 14500 root 1001 -235 5143 yaw 3168 mask 7 lands 3 hp 2 keys 6 bytes 39136 drop 0
+CAPORBIT land3 0 101 frame 14501 root 1001 -235 5143 yaw 3200 mask 7 lands 3 hp 2 keys 6 bytes 38900 drop 0
+CAPORBIT land3 0 102 frame 14502 root 1001 -235 5143 yaw 3232 mask 7 lands 3 hp 2 keys 6 bytes 38220 drop 0
+CAPORBIT land3 0 103 frame 14503 root 1001 -235 5143 yaw 3264 mask 7 lands 3 hp 2 keys 6 bytes 38604 drop 0
+CAPORBIT land3 0 104 frame 14504 root 1001 -235 5143 yaw 3296 mask 7 lands 3 hp 2 keys 6 bytes 38068 drop 0
+CAPORBIT land3 0 105 frame 14505 root 1001 -235 5143 yaw 3328 mask 7 lands 3 hp 2 keys 6 bytes 37312 drop 0
+CAPORBIT land3 0 106 frame 14506 root 1001 -235 5143 yaw 3360 mask 7 lands 3 hp 2 keys 6 bytes 37168 drop 0
+CAPORBIT land3 0 107 frame 14507 root 1001 -235 5143 yaw 3392 mask 7 lands 3 hp 2 keys 6 bytes 36872 drop 0
+CAPORBIT land3 0 108 frame 14508 root 1001 -235 5143 yaw 3424 mask 7 lands 3 hp 2 keys 6 bytes 36992 drop 0
+CAPORBIT land3 0 109 frame 14509 root 1001 -235 5143 yaw 3456 mask 7 lands 3 hp 2 keys 6 bytes 36540 drop 0
+CAPORBIT land3 0 110 frame 14510 root 1001 -235 5143 yaw 3488 mask 7 lands 3 hp 2 keys 6 bytes 36756 drop 0
+CAPORBIT land3 0 111 frame 14511 root 1001 -235 5143 yaw 3520 mask 7 lands 3 hp 2 keys 6 bytes 36464 drop 0
+CAPORBIT land3 0 112 frame 14512 root 1001 -235 5143 yaw 3552 mask 7 lands 3 hp 2 keys 6 bytes 36584 drop 0
+CAPORBIT land3 0 113 frame 14513 root 1001 -235 5143 yaw 3584 mask 7 lands 3 hp 2 keys 6 bytes 36720 drop 0
+CAPORBIT land3 0 114 frame 14514 root 1001 -235 5143 yaw 3616 mask 7 lands 3 hp 2 keys 6 bytes 36760 drop 0
+CAPORBIT land3 0 115 frame 14515 root 1001 -235 5143 yaw 3648 mask 7 lands 3 hp 2 keys 6 bytes 36584 drop 0
+CAPORBIT land3 0 116 frame 14516 root 1001 -235 5143 yaw 3680 mask 7 lands 3 hp 2 keys 6 bytes 36860 drop 0
+CAPORBIT land3 0 117 frame 14517 root 1001 -235 5143 yaw 3712 mask 7 lands 3 hp 2 keys 6 bytes 37136 drop 0
+CAPORBIT land3 0 118 frame 14518 root 1001 -235 5143 yaw 3744 mask 7 lands 3 hp 2 keys 6 bytes 36732 drop 0
+CAPORBIT land3 0 119 frame 14519 root 1001 -235 5143 yaw 3776 mask 7 lands 3 hp 2 keys 6 bytes 37036 drop 0
+CAPORBIT land3 0 120 frame 14520 root 1001 -235 5143 yaw 3808 mask 7 lands 3 hp 2 keys 6 bytes 37104 drop 0
+CAPORBIT land3 0 121 frame 14521 root 1001 -235 5143 yaw 3840 mask 7 lands 3 hp 2 keys 6 bytes 37976 drop 0
+CAPORBIT land3 0 122 frame 14522 root 1001 -235 5143 yaw 3872 mask 7 lands 3 hp 2 keys 6 bytes 38160 drop 0
+CAPORBIT land3 0 123 frame 14523 root 1001 -235 5143 yaw 3904 mask 7 lands 3 hp 2 keys 6 bytes 39012 drop 0
+CAPORBIT land3 0 124 frame 14524 root 1001 -235 5143 yaw 3936 mask 7 lands 3 hp 2 keys 6 bytes 39748 drop 0
+CAPORBIT land3 0 125 frame 14525 root 1001 -235 5143 yaw 3968 mask 7 lands 3 hp 2 keys 6 bytes 40356 drop 0
+CAPORBIT land3 0 126 frame 14526 root 1001 -235 5143 yaw 4000 mask 7 lands 3 hp 2 keys 6 bytes 42044 drop 0
+CAPORBIT land3 0 127 frame 14527 root 1001 -235 5143 yaw 4032 mask 7 lands 3 hp 2 keys 6 bytes 43032 drop 0
+CAPORBIT land3 0 128 frame 14528 root 1001 -235 5143 yaw 4064 mask 7 lands 3 hp 2 keys 6 bytes 44296 drop 0
+CAPORBITPACE land3 0 peak 73112 VBlanks 772
+CAPORBIT land3 1 1 frame 14534 root 1001 -235 5143 yaw 0 mask 7 lands 3 hp 2 keys 6 bytes 37752 drop 0
+CAPORBIT land3 1 2 frame 14535 root 1001 -235 5143 yaw 32 mask 7 lands 3 hp 2 keys 6 bytes 38396 drop 0
+CAPORBIT land3 1 3 frame 14536 root 1001 -235 5143 yaw 64 mask 7 lands 3 hp 2 keys 6 bytes 39236 drop 0
+CAPORBIT land3 1 4 frame 14537 root 1001 -235 5143 yaw 96 mask 7 lands 3 hp 2 keys 6 bytes 40020 drop 0
+CAPORBIT land3 1 5 frame 14538 root 1001 -235 5143 yaw 128 mask 7 lands 3 hp 2 keys 6 bytes 41080 drop 0
+CAPORBIT land3 1 6 frame 14539 root 1001 -235 5143 yaw 160 mask 7 lands 3 hp 2 keys 6 bytes 41992 drop 0
+CAPORBIT land3 1 7 frame 14540 root 1001 -235 5143 yaw 192 mask 7 lands 3 hp 2 keys 6 bytes 43684 drop 0
+CAPORBIT land3 1 8 frame 14541 root 1001 -235 5143 yaw 224 mask 7 lands 3 hp 2 keys 6 bytes 45544 drop 0
+CAPORBIT land3 1 9 frame 14542 root 1001 -235 5143 yaw 256 mask 7 lands 3 hp 2 keys 6 bytes 46908 drop 0
+CAPORBIT land3 1 10 frame 14543 root 1001 -235 5143 yaw 288 mask 7 lands 3 hp 2 keys 6 bytes 48528 drop 0
+CAPORBIT land3 1 11 frame 14544 root 1001 -235 5143 yaw 320 mask 7 lands 3 hp 2 keys 6 bytes 50612 drop 0
+CAPORBIT land3 1 12 frame 14545 root 1001 -235 5143 yaw 352 mask 7 lands 3 hp 2 keys 6 bytes 51156 drop 0
+CAPORBIT land3 1 13 frame 14546 root 1001 -235 5143 yaw 384 mask 7 lands 3 hp 2 keys 6 bytes 51464 drop 0
+CAPORBIT land3 1 14 frame 14547 root 1001 -235 5143 yaw 416 mask 7 lands 3 hp 2 keys 6 bytes 51700 drop 0
+CAPORBIT land3 1 15 frame 14548 root 1001 -235 5143 yaw 448 mask 7 lands 3 hp 2 keys 6 bytes 51420 drop 0
+CAPORBIT land3 1 16 frame 14549 root 1001 -235 5143 yaw 480 mask 7 lands 3 hp 2 keys 6 bytes 51364 drop 0
+CAPORBIT land3 1 17 frame 14550 root 1001 -235 5143 yaw 512 mask 7 lands 3 hp 2 keys 6 bytes 51468 drop 0
+CAPORBIT land3 1 18 frame 14551 root 1001 -235 5143 yaw 544 mask 7 lands 3 hp 2 keys 6 bytes 50972 drop 0
+CAPORBIT land3 1 19 frame 14552 root 1001 -235 5143 yaw 576 mask 7 lands 3 hp 2 keys 6 bytes 51080 drop 0
+CAPORBIT land3 1 20 frame 14553 root 1001 -235 5143 yaw 608 mask 7 lands 3 hp 2 keys 6 bytes 51136 drop 0
+CAPORBIT land3 1 21 frame 14554 root 1001 -235 5143 yaw 640 mask 7 lands 3 hp 2 keys 6 bytes 51264 drop 0
+CAPORBIT land3 1 22 frame 14555 root 1001 -235 5143 yaw 672 mask 7 lands 3 hp 2 keys 6 bytes 51368 drop 0
+CAPORBIT land3 1 23 frame 14556 root 1001 -235 5143 yaw 704 mask 7 lands 3 hp 2 keys 6 bytes 51256 drop 0
+CAPORBIT land3 1 24 frame 14557 root 1001 -235 5143 yaw 736 mask 7 lands 3 hp 2 keys 6 bytes 51288 drop 0
+CAPORBIT land3 1 25 frame 14558 root 1001 -235 5143 yaw 768 mask 7 lands 3 hp 2 keys 6 bytes 51900 drop 0
+CAPORBIT land3 1 26 frame 14559 root 1001 -235 5143 yaw 800 mask 7 lands 3 hp 2 keys 6 bytes 52164 drop 0
+CAPORBIT land3 1 27 frame 14560 root 1001 -235 5143 yaw 832 mask 7 lands 3 hp 2 keys 6 bytes 52228 drop 0
+CAPORBIT land3 1 28 frame 14561 root 1001 -235 5143 yaw 864 mask 7 lands 3 hp 2 keys 6 bytes 52300 drop 0
+CAPORBIT land3 1 29 frame 14562 root 1001 -235 5143 yaw 896 mask 7 lands 3 hp 2 keys 6 bytes 52816 drop 0
+CAPORBIT land3 1 30 frame 14563 root 1001 -235 5143 yaw 928 mask 7 lands 3 hp 2 keys 6 bytes 52856 drop 0
+CAPORBIT land3 1 31 frame 14564 root 1001 -235 5143 yaw 960 mask 7 lands 3 hp 2 keys 6 bytes 52640 drop 0
+CAPORBIT land3 1 32 frame 14565 root 1001 -235 5143 yaw 992 mask 7 lands 3 hp 2 keys 6 bytes 52848 drop 0
+CAPORBIT land3 1 33 frame 14566 root 1001 -235 5143 yaw 1024 mask 7 lands 3 hp 2 keys 6 bytes 52796 drop 0
+CAPORBIT land3 1 34 frame 14567 root 1001 -235 5143 yaw 1056 mask 7 lands 3 hp 2 keys 6 bytes 53080 drop 0
+CAPORBIT land3 1 35 frame 14568 root 1001 -235 5143 yaw 1088 mask 7 lands 3 hp 2 keys 6 bytes 53844 drop 0
+CAPORBIT land3 1 36 frame 14569 root 1001 -235 5143 yaw 1120 mask 7 lands 3 hp 2 keys 6 bytes 54120 drop 0
+CAPORBIT land3 1 37 frame 14570 root 1001 -235 5143 yaw 1152 mask 7 lands 3 hp 2 keys 6 bytes 53580 drop 0
+CAPORBIT land3 1 38 frame 14571 root 1001 -235 5143 yaw 1184 mask 7 lands 3 hp 2 keys 6 bytes 53696 drop 0
+CAPORBIT land3 1 39 frame 14572 root 1001 -235 5143 yaw 1216 mask 7 lands 3 hp 2 keys 6 bytes 52908 drop 0
+CAPORBIT land3 1 40 frame 14573 root 1001 -235 5143 yaw 1248 mask 7 lands 3 hp 2 keys 6 bytes 52008 drop 0
+CAPORBIT land3 1 41 frame 14574 root 1001 -235 5143 yaw 1280 mask 7 lands 3 hp 2 keys 6 bytes 49672 drop 0
+CAPORBIT land3 1 42 frame 14575 root 1001 -235 5143 yaw 1312 mask 7 lands 3 hp 2 keys 6 bytes 45952 drop 0
+CAPORBIT land3 1 43 frame 14576 root 1001 -235 5143 yaw 1344 mask 7 lands 3 hp 2 keys 6 bytes 42532 drop 0
+CAPORBIT land3 1 44 frame 14577 root 1001 -235 5143 yaw 1376 mask 7 lands 3 hp 2 keys 6 bytes 41340 drop 0
+CAPORBIT land3 1 45 frame 14578 root 1001 -235 5143 yaw 1408 mask 7 lands 3 hp 2 keys 6 bytes 41252 drop 0
+CAPORBIT land3 1 46 frame 14579 root 1001 -235 5143 yaw 1440 mask 7 lands 3 hp 2 keys 6 bytes 41364 drop 0
+CAPORBIT land3 1 47 frame 14580 root 1001 -235 5143 yaw 1472 mask 7 lands 3 hp 2 keys 6 bytes 42092 drop 0
+CAPORBIT land3 1 48 frame 14581 root 1001 -235 5143 yaw 1504 mask 7 lands 3 hp 2 keys 6 bytes 42604 drop 0
+CAPORBIT land3 1 49 frame 14582 root 1001 -235 5143 yaw 1536 mask 7 lands 3 hp 2 keys 6 bytes 43844 drop 0
+CAPORBIT land3 1 50 frame 14583 root 1001 -235 5143 yaw 1568 mask 7 lands 3 hp 2 keys 6 bytes 43932 drop 0
+CAPORBIT land3 1 51 frame 14584 root 1001 -235 5143 yaw 1600 mask 7 lands 3 hp 2 keys 6 bytes 43764 drop 0
+CAPORBIT land3 1 52 frame 14585 root 1001 -235 5143 yaw 1632 mask 7 lands 3 hp 2 keys 6 bytes 44672 drop 0
+CAPORBIT land3 1 53 frame 14586 root 1001 -235 5143 yaw 1664 mask 7 lands 3 hp 2 keys 6 bytes 46048 drop 0
+CAPORBIT land3 1 54 frame 14587 root 1001 -235 5143 yaw 1696 mask 7 lands 3 hp 2 keys 6 bytes 51120 drop 0
+CAPORBIT land3 1 55 frame 14588 root 1001 -235 5143 yaw 1728 mask 7 lands 3 hp 2 keys 6 bytes 55284 drop 0
+CAPORBIT land3 1 56 frame 14589 root 1001 -235 5143 yaw 1760 mask 7 lands 3 hp 2 keys 6 bytes 59180 drop 0
+CAPORBIT land3 1 57 frame 14590 root 1001 -235 5143 yaw 1792 mask 7 lands 3 hp 2 keys 6 bytes 62484 drop 0
+CAPORBIT land3 1 58 frame 14591 root 1001 -235 5143 yaw 1824 mask 7 lands 3 hp 2 keys 6 bytes 63860 drop 0
+CAPORBIT land3 1 59 frame 14592 root 1001 -235 5143 yaw 1856 mask 7 lands 3 hp 2 keys 6 bytes 65244 drop 0
+CAPORBIT land3 1 60 frame 14593 root 1001 -235 5143 yaw 1888 mask 7 lands 3 hp 2 keys 6 bytes 67196 drop 0
+CAPORBIT land3 1 61 frame 14594 root 1001 -235 5143 yaw 1920 mask 7 lands 3 hp 2 keys 6 bytes 68068 drop 0
+CAPORBIT land3 1 62 frame 14595 root 1001 -235 5143 yaw 1952 mask 7 lands 3 hp 2 keys 6 bytes 69148 drop 0
+CAPORBIT land3 1 63 frame 14596 root 1001 -235 5143 yaw 1984 mask 7 lands 3 hp 2 keys 6 bytes 69796 drop 0
+CAPORBIT land3 1 64 frame 14597 root 1001 -235 5143 yaw 2016 mask 7 lands 3 hp 2 keys 6 bytes 70232 drop 0
+CAPORBIT land3 1 65 frame 14598 root 1001 -235 5143 yaw 2048 mask 7 lands 3 hp 2 keys 6 bytes 70260 drop 0
+CAPORBIT land3 1 66 frame 14599 root 1001 -235 5143 yaw 2080 mask 7 lands 3 hp 2 keys 6 bytes 69664 drop 0
+CAPORBIT land3 1 67 frame 14600 root 1001 -235 5143 yaw 2112 mask 7 lands 3 hp 2 keys 6 bytes 69560 drop 0
+CAPORBIT land3 1 68 frame 14601 root 1001 -235 5143 yaw 2144 mask 7 lands 3 hp 2 keys 6 bytes 69992 drop 0
+CAPORBIT land3 1 69 frame 14602 root 1001 -235 5143 yaw 2176 mask 7 lands 3 hp 2 keys 6 bytes 69452 drop 0
+CAPORBIT land3 1 70 frame 14603 root 1001 -235 5143 yaw 2208 mask 7 lands 3 hp 2 keys 6 bytes 70056 drop 0
+CAPORBIT land3 1 71 frame 14604 root 1001 -235 5143 yaw 2240 mask 7 lands 3 hp 2 keys 6 bytes 69788 drop 0
+CAPORBIT land3 1 72 frame 14605 root 1001 -235 5143 yaw 2272 mask 7 lands 3 hp 2 keys 6 bytes 69284 drop 0
+CAPORBIT land3 1 73 frame 14606 root 1001 -235 5143 yaw 2304 mask 7 lands 3 hp 2 keys 6 bytes 68936 drop 0
+CAPORBIT land3 1 74 frame 14607 root 1001 -235 5143 yaw 2336 mask 7 lands 3 hp 2 keys 6 bytes 68388 drop 0
+CAPORBIT land3 1 75 frame 14608 root 1001 -235 5143 yaw 2368 mask 7 lands 3 hp 2 keys 6 bytes 68084 drop 0
+CAPORBIT land3 1 76 frame 14609 root 1001 -235 5143 yaw 2400 mask 7 lands 3 hp 2 keys 6 bytes 68040 drop 0
+CAPORBIT land3 1 77 frame 14610 root 1001 -235 5143 yaw 2432 mask 7 lands 3 hp 2 keys 6 bytes 67716 drop 0
+CAPORBIT land3 1 78 frame 14611 root 1001 -235 5143 yaw 2464 mask 7 lands 3 hp 2 keys 6 bytes 67196 drop 0
+CAPORBIT land3 1 79 frame 14612 root 1001 -235 5143 yaw 2496 mask 7 lands 3 hp 2 keys 6 bytes 66504 drop 0
+CAPORBIT land3 1 80 frame 14613 root 1001 -235 5143 yaw 2528 mask 7 lands 3 hp 2 keys 6 bytes 65588 drop 0
+CAPORBIT land3 1 81 frame 14614 root 1001 -235 5143 yaw 2560 mask 7 lands 3 hp 2 keys 6 bytes 61420 drop 0
+CAPORBIT land3 1 82 frame 14615 root 1001 -235 5143 yaw 2592 mask 7 lands 3 hp 2 keys 6 bytes 60708 drop 0
+CAPORBIT land3 1 83 frame 14616 root 1001 -235 5143 yaw 2624 mask 7 lands 3 hp 2 keys 6 bytes 58472 drop 0
+CAPORBIT land3 1 84 frame 14617 root 1001 -235 5143 yaw 2656 mask 7 lands 3 hp 2 keys 6 bytes 55108 drop 0
+CAPORBIT land3 1 85 frame 14618 root 1001 -235 5143 yaw 2688 mask 7 lands 3 hp 2 keys 6 bytes 53716 drop 0
+CAPORBIT land3 1 86 frame 14619 root 1001 -235 5143 yaw 2720 mask 7 lands 3 hp 2 keys 6 bytes 51940 drop 0
+CAPORBIT land3 1 87 frame 14620 root 1001 -235 5143 yaw 2752 mask 7 lands 3 hp 2 keys 6 bytes 48684 drop 0
+CAPORBIT land3 1 88 frame 14621 root 1001 -235 5143 yaw 2784 mask 7 lands 3 hp 2 keys 6 bytes 46920 drop 0
+CAPORBIT land3 1 89 frame 14622 root 1001 -235 5143 yaw 2816 mask 7 lands 3 hp 2 keys 6 bytes 45184 drop 0
+CAPORBIT land3 1 90 frame 14623 root 1001 -235 5143 yaw 2848 mask 7 lands 3 hp 2 keys 6 bytes 44040 drop 0
+CAPORBIT land3 1 91 frame 14624 root 1001 -235 5143 yaw 2880 mask 7 lands 3 hp 2 keys 6 bytes 42780 drop 0
+CAPORBIT land3 1 92 frame 14625 root 1001 -235 5143 yaw 2912 mask 7 lands 3 hp 2 keys 6 bytes 41704 drop 0
+CAPORBIT land3 1 93 frame 14626 root 1001 -235 5143 yaw 2944 mask 7 lands 3 hp 2 keys 6 bytes 40576 drop 0
+CAPORBIT land3 1 94 frame 14627 root 1001 -235 5143 yaw 2976 mask 7 lands 3 hp 2 keys 6 bytes 39480 drop 0
+CAPORBIT land3 1 95 frame 14628 root 1001 -235 5143 yaw 3008 mask 7 lands 3 hp 2 keys 6 bytes 38872 drop 0
+CAPORBIT land3 1 96 frame 14629 root 1001 -235 5143 yaw 3040 mask 7 lands 3 hp 2 keys 6 bytes 38384 drop 0
+CAPORBIT land3 1 97 frame 14630 root 1001 -235 5143 yaw 3072 mask 7 lands 3 hp 2 keys 6 bytes 37304 drop 0
+CAPORBIT land3 1 98 frame 14631 root 1001 -235 5143 yaw 3104 mask 7 lands 3 hp 2 keys 6 bytes 37252 drop 0
+CAPORBIT land3 1 99 frame 14632 root 1001 -235 5143 yaw 3136 mask 7 lands 3 hp 2 keys 6 bytes 36604 drop 0
+CAPORBIT land3 1 100 frame 14633 root 1001 -235 5143 yaw 3168 mask 7 lands 3 hp 2 keys 6 bytes 36868 drop 0
+CAPORBIT land3 1 101 frame 14634 root 1001 -235 5143 yaw 3200 mask 7 lands 3 hp 2 keys 6 bytes 36812 drop 0
+CAPORBIT land3 1 102 frame 14635 root 1001 -235 5143 yaw 3232 mask 7 lands 3 hp 2 keys 6 bytes 36532 drop 0
+CAPORBIT land3 1 103 frame 14636 root 1001 -235 5143 yaw 3264 mask 7 lands 3 hp 2 keys 6 bytes 36180 drop 0
+CAPORBIT land3 1 104 frame 14637 root 1001 -235 5143 yaw 3296 mask 7 lands 3 hp 2 keys 6 bytes 35428 drop 0
+CAPORBIT land3 1 105 frame 14638 root 1001 -235 5143 yaw 3328 mask 7 lands 3 hp 2 keys 6 bytes 35052 drop 0
+CAPORBIT land3 1 106 frame 14639 root 1001 -235 5143 yaw 3360 mask 7 lands 3 hp 2 keys 6 bytes 35112 drop 0
+CAPORBIT land3 1 107 frame 14640 root 1001 -235 5143 yaw 3392 mask 7 lands 3 hp 2 keys 6 bytes 34788 drop 0
+CAPORBIT land3 1 108 frame 14641 root 1001 -235 5143 yaw 3424 mask 7 lands 3 hp 2 keys 6 bytes 34116 drop 0
+CAPORBIT land3 1 109 frame 14642 root 1001 -235 5143 yaw 3456 mask 7 lands 3 hp 2 keys 6 bytes 34168 drop 0
+CAPORBIT land3 1 110 frame 14643 root 1001 -235 5143 yaw 3488 mask 7 lands 3 hp 2 keys 6 bytes 34068 drop 0
+CAPORBIT land3 1 111 frame 14644 root 1001 -235 5143 yaw 3520 mask 7 lands 3 hp 2 keys 6 bytes 33928 drop 0
+CAPORBIT land3 1 112 frame 14645 root 1001 -235 5143 yaw 3552 mask 7 lands 3 hp 2 keys 6 bytes 34084 drop 0
+CAPORBIT land3 1 113 frame 14646 root 1001 -235 5143 yaw 3584 mask 7 lands 3 hp 2 keys 6 bytes 33856 drop 0
+CAPORBIT land3 1 114 frame 14647 root 1001 -235 5143 yaw 3616 mask 7 lands 3 hp 2 keys 6 bytes 33504 drop 0
+CAPORBIT land3 1 115 frame 14648 root 1001 -235 5143 yaw 3648 mask 7 lands 3 hp 2 keys 6 bytes 33672 drop 0
+CAPORBIT land3 1 116 frame 14649 root 1001 -235 5143 yaw 3680 mask 7 lands 3 hp 2 keys 6 bytes 33884 drop 0
+CAPORBIT land3 1 117 frame 14650 root 1001 -235 5143 yaw 3712 mask 7 lands 3 hp 2 keys 6 bytes 33892 drop 0
+CAPORBIT land3 1 118 frame 14651 root 1001 -235 5143 yaw 3744 mask 7 lands 3 hp 2 keys 6 bytes 33792 drop 0
+CAPORBIT land3 1 119 frame 14652 root 1001 -235 5143 yaw 3776 mask 7 lands 3 hp 2 keys 6 bytes 34012 drop 0
+CAPORBIT land3 1 120 frame 14653 root 1001 -235 5143 yaw 3808 mask 7 lands 3 hp 2 keys 6 bytes 34212 drop 0
+CAPORBIT land3 1 121 frame 14654 root 1001 -235 5143 yaw 3840 mask 7 lands 3 hp 2 keys 6 bytes 34468 drop 0
+CAPORBIT land3 1 122 frame 14655 root 1001 -235 5143 yaw 3872 mask 7 lands 3 hp 2 keys 6 bytes 34416 drop 0
+CAPORBIT land3 1 123 frame 14656 root 1001 -235 5143 yaw 3904 mask 7 lands 3 hp 2 keys 6 bytes 34172 drop 0
+CAPORBIT land3 1 124 frame 14657 root 1001 -235 5143 yaw 3936 mask 7 lands 3 hp 2 keys 6 bytes 34192 drop 0
+CAPORBIT land3 1 125 frame 14658 root 1001 -235 5143 yaw 3968 mask 7 lands 3 hp 2 keys 6 bytes 34148 drop 0
+CAPORBIT land3 1 126 frame 14659 root 1001 -235 5143 yaw 4000 mask 7 lands 3 hp 2 keys 6 bytes 35136 drop 0
+CAPORBIT land3 1 127 frame 14660 root 1001 -235 5143 yaw 4032 mask 7 lands 3 hp 2 keys 6 bytes 35868 drop 0
+CAPORBIT land3 1 128 frame 14661 root 1001 -235 5143 yaw 4064 mask 7 lands 3 hp 2 keys 6 bytes 36604 drop 0
+CAPORBITPACE land3 1 peak 70260 VBlanks 747
+PASS C third cap landing above blue cliff
+cliff terrace x1001 z5385 y-310 seen1
+PASS C jump from upper cap to elevated key terrace
+cliff key x1001 z5495 y-310 keys3 maske
+PASS C third observed key and unique pickup on high terrace
+PASS CLIFFPALETTE all three landings and third unique key after eight actual orbits
+Lightrec RAM usage: IR 420 KiB, CODE 2234 KiB, MIPS 434 KiB, TOTAL 5794 KiB, avg. IPI 5.143091

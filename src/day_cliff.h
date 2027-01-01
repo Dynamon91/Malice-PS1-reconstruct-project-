@@ -1,5 +1,12 @@
 /* C 723–730s: accessible sequence of glowing red caps and raised ledge.
  * Local model and collision elevations estimated from observed jumps. */
+/* C725: cool blue light on the lower high cliff face adjacent to the
+ * blue water, falling off toward the upper dark cliff (C735).
+ * A local inferred light field only; unchanged wall/support geometry. */
+static unsigned day_cliff_lower_light(int z){
+ int f=clamp(256-abs_i(z-4890)*256/430,0,256);
+ return (128<<16)|((128+f*104/256)<<8)|(128+f*127/256);
+}
 static void day_cliff_decor(void){
  if(player.z<3810)return;
  uint16_t old=tpage;tpage=groundpage;
@@ -28,7 +35,8 @@ static void day_cliff_decor(void){
  }
  for(int z=4460;z<5830;z+=170){
   int ze=clamp(z+170,4460,5830), y=z<5320?0:DAY_CLIFF_Y;
-  f_texquad((Pos){710,-900,z},(Pos){710,-900,ze},(Pos){710,y,z},(Pos){710,y,ze},0,64,63,127);
+  if(z<5320)day_lit_quad((Pos){710,-900,z},(Pos){710,-900,ze},(Pos){710,y,z},(Pos){710,y,ze},0,64,63,127,0x808080,0x808080,day_cliff_lower_light(z),day_cliff_lower_light(ze));
+  else f_texquad((Pos){710,-900,z},(Pos){710,-900,ze},(Pos){710,y,z},(Pos){710,y,ze},0,64,63,127);
   f_texquad((Pos){1470,y,z},(Pos){1470,y,ze},(Pos){1470,y+280,z},(Pos){1470,y+280,ze},0,64,63,127);
  }
  tpage=old;
@@ -42,6 +50,31 @@ static void day_cliff_decor(void){
  for(int j=0;j<18;j++){
   int x=1340+(j%3)*22,z=4480+j*43;
   tri((Pos){x-14,0,z},(Pos){x+17,0,z+4},(Pos){x+9,-21,z-9},0x155637);
+ }
+ /* C725: serrated low leaf clusters at the edges of the two bare
+  * patches. Retain the shoreline rim and add the localized leaf clusters, keeping
+  * the foliage non-colliding and the grass support unchanged. */
+ static const short fringe_center[12][2]={{861,5010},{851,5058},{795,5086},{744,4930},{737,4742},{750,4695},{821,4708},{869,4795},{1246,5054},{1137,5051},{1121,5011},{1239,4931}};
+ /* Fixed local leaf vertices avoid per-frame trigonometric overhead. */
+ static const short fringe_leaf[12][3][7]={
+{{857,5000,865,5020,822,-19,5027},{864,4997,858,5023,809,-26,4998},{869,5003,853,5017,832,-33,4975}},
+{{855,5048,847,5068,805,-22,5040},{862,5051,840,5065,820,-29,5007},{862,5059,840,5057,856,-19,5006}},
+{{805,5082,785,5090,773,-25,5035},{808,5089,782,5083,806,-32,5039},{802,5094,788,5078,840,-22,5048}},
+{{754,4934,734,4926,760,-28,4889},{751,4941,737,4919,791,-35,4901},{743,4941,745,4919,791,-25,4934}},
+{{741,4752,733,4732,784,-31,4722},{734,4755,740,4729,779,-21,4752},{729,4749,745,4735,771,-28,4784}},
+{{746,4705,754,4685,804,-34,4716},{739,4702,761,4688,776,-24,4738},{739,4694,761,4696,746,-31,4737}},
+{{811,4712,831,4704,839,-20,4750},{808,4705,834,4711,808,-27,4763},{814,4700,828,4716,783,-34,4739}},
+{{859,4791,879,4799,849,-23,4844},{862,4784,876,4806,831,-30,4818},{870,4784,868,4806,813,-20,4790}},
+{{1244,5043,1248,5065,1187,-26,5064},{1252,5042,1240,5066,1200,-33,5030},{1256,5049,1236,5059,1227,-23,5014}},
+{{1148,5049,1126,5053,1129,-29,5004},{1149,5057,1125,5045,1164,-19,4998},{1142,5061,1132,5041,1183,-26,5029}},
+{{1123,5022,1119,5000,1175,-32,5002},{1115,5023,1127,4999,1163,-22,5032},{1111,5016,1131,5006,1147,-29,5063}},
+{{1228,4933,1250,4929,1246,-35,4973},{1227,4925,1251,4937,1214,-25,4979},{1234,4921,1244,4941,1198,-32,4951}}};
+ for(int j=0;j<12;j++){
+  if(!coarse_visible(fringe_center[j][0],fringe_center[j][1],90))continue;
+  for(int k=0;k<3;k++){
+   const short *v=fringe_leaf[j][k];
+   tri((Pos){v[0],0,v[1]},(Pos){v[2],0,v[3]},(Pos){v[4],v[5],v[6]},k==1?0x216c49:k==2?0x124b37:0x0d402b);
+  }
  }
 }
 static void day_cliff_cap(int idx){

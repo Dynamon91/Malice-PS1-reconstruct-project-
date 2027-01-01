@@ -1,0 +1,9 @@
+PASS exact source diff: only decorative low leaf groups and cool light on the existing high wall; all collision/support/other assets unchanged
+exe full PASS exact state trace (render-only counters normalized on direct orbits); 320 native views; 7 changed; 52004 pixels within actual shrub/wall marker
+exe eight orbit VBlank pace old -> new: [('approach', 0, 673, 675), ('approach', 1, 667, 668), ('land1', 0, 672, 673), ('land1', 1, 651, 651), ('land2', 0, 740, 741), ('land2', 1, 674, 676), ('land3', 0, 769, 772), ('land3', 1, 744, 747)]
+exe cliffpalette PASS exact state trace (render-only counters normalized on direct orbits); 96 native views; 96 changed; 880193 pixels within actual shrub/wall marker
+cue full PASS exact state trace (render-only counters normalized on direct orbits); 320 native views; 7 changed; 52004 pixels within actual shrub/wall marker
+cue eight orbit VBlank pace old -> new: [('approach', 0, 673, 675), ('approach', 1, 667, 668), ('land1', 0, 672, 673), ('land1', 1, 651, 651), ('land2', 0, 740, 741), ('land2', 1, 674, 676), ('land3', 0, 769, 772), ('land3', 1, 744, 747)]
+cue cliffpalette PASS exact state trace (render-only counters normalized on direct orbits); 96 native views; 96 changed; 880193 pixels within actual shrub/wall marker
+full EXE/CUE exact 320
+cliffpalette EXE/CUE exact 96

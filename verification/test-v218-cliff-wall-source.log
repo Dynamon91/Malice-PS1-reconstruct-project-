@@ -1,0 +1,5 @@
+C725 day-cliff-approach.ppm: matching local blue wall percentile L1 distance 218.0 -> 152.0
+C725 day-cliff-cap1.ppm: matching local blue wall percentile L1 distance 218.0 -> 136.0
+C725 day-cliff-cap2.ppm: matching local blue wall percentile L1 distance 218.0 -> 120.0
+C725 day-cliff-cap3.ppm: matching local blue wall percentile L1 distance 218.0 -> 144.0
+PASS four local color comparisons improve, NOT a global fidelity score
