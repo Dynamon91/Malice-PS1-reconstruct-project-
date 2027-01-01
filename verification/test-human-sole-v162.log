@@ -1,0 +1,6 @@
+PASS only the two intermediate shoe ring heights change; materials/UVs/ankle/ground contact/joints/gameplay source exact; common shoe omission exact
+PASS exe: 72 matched fixed/orbit views,70 changed9655 local shoe-omission footprint pixels; 520 normalized guest records exact; pale sole counts improve all8 fixed angles; 240 controls and bird-route timings/positions exact
+PASS exe: 122 previous feline/witch frames byte-exact and native states exact; all four region gait/jump and both sand collision native traces exact, 54 views only shoe-local changes
+PASS cue: 72 matched fixed/orbit views,70 changed9655 local shoe-omission footprint pixels; 520 normalized guest records exact; pale sole counts improve all8 fixed angles; 240 controls and bird-route timings/positions exact
+PASS cue: 122 previous feline/witch frames byte-exact and native states exact; all four region gait/jump and both sand collision native traces exact, 54 views only shoe-local changes
+PASS 320 full controller-suite images:194 inspected shoe-local changes16223 pixels,126 byte-identical; EXE/CUE exact

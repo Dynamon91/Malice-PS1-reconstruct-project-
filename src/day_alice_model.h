@@ -278,7 +278,9 @@ static void day_a_shoe(Pos ankle,int side){
  enum {N=8,R=5};
  const int xx[N]={-10,10,17,18,11,-11,-18,-17};
  const int zz[N]={-13,-13,-5,28,40,40,28,-5};
- const int yy[R]={10,5,0,-8,-14};
+ // User still 10: a substantially thicker pale side sole beneath
+ // the blue toe; retain the existing upper and ground-contact rings.
+ const int yy[R]={10,2,-1,-8,-14};
  const int sx[R]={100,100,100,96,76},sz[R]={100,100,98,87,56};
  int turn=side*(day_riding==1?80:150),cs=icos(turn),sn=isin(turn);
  Pos r[R][N];

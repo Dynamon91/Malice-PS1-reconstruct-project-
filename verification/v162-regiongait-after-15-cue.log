@@ -1,0 +1,39 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v162-human-sole-final/build/malice-calibration.cue[+cue] (1970976 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:11:13
+End 00:13:13 (sector 988)
+CheckCdrom: missing lic sector?
+CD-ROM Label: MALICE_CALIBRATION              
+CD-ROM ID: MALICEEXE
+CD-ROM EXE Name: MALICE.EXE;1
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+manual booting 'MALICE.EXE;1' pc=80075cb0
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 33 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+REGIONGAIT 15 touch x 190 y 0 z 0 yaw 0
+REGIONGAIT 15 held x 190 y 0 z 0 collisions 35 moving 0 idle 35 steps 0 heading 1024 released 0
+REGIONGAIT 15 retreat x 70 y 0 z 0 steps 12 collisions 0 heading 3072 idle 1
+PASS REGIONGAIT 15 actual blocked locomotion and retreat
+Lightrec RAM usage: IR 127 KiB, CODE 547 KiB, MIPS 108 KiB, TOTAL 3488 KiB, avg. IPI 5.026035

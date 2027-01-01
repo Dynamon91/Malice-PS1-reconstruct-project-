@@ -1,0 +1,66 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v162-human-sole-final/build/malice-calibration.cue[+cue] (1970976 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:11:13
+End 00:13:13 (sector 988)
+CheckCdrom: missing lic sector?
+CD-ROM Label: MALICE_CALIBRATION              
+CD-ROM ID: MALICEEXE
+CD-ROM EXE Name: MALICE.EXE;1
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+manual booting 'MALICE.EXE;1' pc=80075cb0
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 33 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+REGIONGAIT 5 touch x -495 y 0 z 259 yaw 0
+REGIONJUMP 5 0 frame 765 root -495 0 259 vy 0 collisions 1 jumps 1 heading 0
+REGIONJUMP 5 1 frame 766 root -495 -22 259 vy -20 collisions 2 jumps 1 heading 0
+REGIONJUMP 5 2 frame 767 root -495 -42 259 vy -18 collisions 3 jumps 1 heading 0
+REGIONJUMP 5 3 frame 768 root -495 -60 259 vy -16 collisions 4 jumps 1 heading 0
+REGIONJUMP 5 4 frame 769 root -495 -76 259 vy -14 collisions 5 jumps 1 heading 0
+REGIONJUMP 5 5 frame 770 root -495 -90 259 vy -12 collisions 6 jumps 1 heading 0
+REGIONJUMP 5 6 frame 771 root -495 -102 259 vy -10 collisions 7 jumps 1 heading 0
+REGIONJUMP 5 7 frame 772 root -495 -112 259 vy -8 collisions 8 jumps 1 heading 0
+REGIONJUMP 5 8 frame 773 root -495 -120 259 vy -6 collisions 9 jumps 1 heading 0
+REGIONJUMP 5 9 frame 774 root -495 -126 259 vy -4 collisions 10 jumps 1 heading 0
+REGIONJUMP 5 10 frame 775 root -495 -130 259 vy -2 collisions 11 jumps 1 heading 0
+REGIONJUMP 5 11 frame 776 root -495 -132 259 vy 0 collisions 12 jumps 1 heading 0
+REGIONJUMP 5 12 frame 777 root -495 -132 259 vy 2 collisions 13 jumps 1 heading 0
+REGIONJUMP 5 13 frame 778 root -495 -130 259 vy 4 collisions 14 jumps 1 heading 0
+REGIONJUMP 5 14 frame 779 root -495 -126 259 vy 6 collisions 15 jumps 1 heading 0
+REGIONJUMP 5 15 frame 780 root -495 -120 259 vy 8 collisions 16 jumps 1 heading 0
+REGIONJUMP 5 16 frame 781 root -495 -112 259 vy 10 collisions 17 jumps 1 heading 0
+REGIONJUMP 5 17 frame 782 root -495 -102 259 vy 12 collisions 18 jumps 1 heading 0
+REGIONJUMP 5 18 frame 783 root -495 -90 259 vy 14 collisions 19 jumps 1 heading 0
+REGIONJUMP 5 19 frame 784 root -495 -76 259 vy 16 collisions 20 jumps 1 heading 0
+REGIONJUMP 5 20 frame 785 root -495 -60 259 vy 18 collisions 21 jumps 1 heading 0
+REGIONJUMP 5 21 frame 786 root -495 -42 259 vy 20 collisions 22 jumps 1 heading 0
+REGIONJUMP 5 22 frame 787 root -495 -22 259 vy 22 collisions 23 jumps 1 heading 0
+REGIONJUMP 5 23 frame 788 root -495 0 259 vy 0 collisions 24 jumps 1 heading 0
+REGIONJUMP 5 24 frame 789 root -495 0 259 vy 0 collisions 25 jumps 1 heading 0
+REGIONJUMP 5 25 frame 790 root -495 0 259 vy 0 collisions 26 jumps 1 heading 0
+REGIONJUMP 5 26 frame 791 root -495 0 259 vy 0 collisions 27 jumps 1 heading 0
+REGIONJUMP 5 27 frame 792 root -495 0 259 vy 0 collisions 28 jumps 1 heading 0
+REGIONJUMPEND 5 root -495 0 259 apex -132 airborne 21 collisions 28
+PASS REGIONJUMP 5 actual directional jump
+Lightrec RAM usage: IR 209 KiB, CODE 916 KiB, MIPS 183 KiB, TOTAL 4014 KiB, avg. IPI 5.005278
