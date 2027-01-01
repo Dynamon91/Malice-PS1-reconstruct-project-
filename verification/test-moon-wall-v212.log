@@ -1,0 +1,60 @@
+PASS only the final chamber wall draw/material and atlas upload change; all physics, collision, actor, floor and hazard logic preserved
+exe full PASS exact retail trace; 320 native views; 10 changed; 116697 pixels; changed pixels equal to old wall-omission raster: 15089
+exe moonhazard-pace retail VBlank timing [(144, 576), (128, 554), (28, 112)] -> [(144, 576), (128, 555), (28, 112)]
+exe moonhazard-pace 294 direct states exact; peak 38184
+exe moonhazard-pace PASS exact retail trace; 40 native views; 39 changed; 890981 pixels; changed pixels equal to old wall-omission raster: 118667
+exe moonhazardclose-pace retail VBlank timing [(144, 576), (128, 564), (28, 112)] -> [(144, 576), (128, 564), (28, 112)]
+exe moonhazardclose-pace 294 direct states exact; peak 50988
+exe moonhazardclose-pace PASS exact retail trace; 40 native views; 39 changed; 943174 pixels; changed pixels equal to old wall-omission raster: 105561
+exe moonpinknear PASS exact retail trace; 17 native views; 17 changed; 276475 pixels; changed pixels equal to old wall-omission raster: 33602
+exe moonpinkfast PASS exact retail trace; 17 native views; 17 changed; 215111 pixels; changed pixels equal to old wall-omission raster: 25143
+cue full PASS exact retail trace; 320 native views; 10 changed; 116697 pixels; changed pixels equal to old wall-omission raster: 15089
+cue moonhazard-pace retail VBlank timing [(144, 576), (128, 554), (28, 112)] -> [(144, 576), (128, 555), (28, 112)]
+cue moonhazard-pace 294 direct states exact; peak 38184
+cue moonhazard-pace PASS exact retail trace; 40 native views; 39 changed; 890981 pixels; changed pixels equal to old wall-omission raster: 118667
+cue moonhazardclose-pace retail VBlank timing [(144, 576), (128, 564), (28, 112)] -> [(144, 576), (128, 564), (28, 112)]
+cue moonhazardclose-pace 294 direct states exact; peak 50988
+cue moonhazardclose-pace PASS exact retail trace; 40 native views; 39 changed; 943174 pixels; changed pixels equal to old wall-omission raster: 105561
+cue moonpinknear PASS exact retail trace; 17 native views; 17 changed; 276475 pixels; changed pixels equal to old wall-omission raster: 33602
+cue moonpinkfast PASS exact retail trace; 17 native views; 17 changed; 215111 pixels; changed pixels equal to old wall-omission raster: 25143
+full EXE/CUE exact 320
+moonhazard-pace EXE/CUE exact 40
+moonhazardclose-pace EXE/CUE exact 40
+moonpinknear EXE/CUE exact 17
+moonpinkfast EXE/CUE exact 17
+full PASS all 116697 retail changed pixels inside visible wall-marker support
+moonhazard-pace PASS all 890981 retail changed pixels inside visible wall-marker support
+moonhazardclose-pace PASS all 943174 retail changed pixels inside visible wall-marker support
+moonpinknear PASS all 276475 retail changed pixels inside visible wall-marker support
+moonpinkfast PASS all 215111 retail changed pixels inside visible wall-marker support
+MOONLOAD cold state 4 VBlanks next 1 frame 109 root 0 0 0 tick 1
+PINKVRAM cold count 1 hash bfda99f5 bad 0 adjacent 0
+MOONLOAD reload-1 state 4 VBlanks next 1 frame 1441 root 0 0 0 tick 1
+PINKVRAM reload-1 count 2 hash bfda99f5 bad 0 adjacent 0
+MOONLOAD reload-2 state 4 VBlanks next 1 frame 1452 root 0 0 0 tick 1
+PINKVRAM reload-2 count 3 hash bfda99f5 bad 0 adjacent 0
+PASS MOONLOAD three actual area transitions
+MOONLOAD cold state 4 VBlanks next 1 frame 109 root 0 0 0 tick 1
+PINKVRAM cold count 1 hash bfda99f5 bad 0 adjacent 0
+MOONLOAD reload-1 state 4 VBlanks next 1 frame 1441 root 0 0 0 tick 1
+PINKVRAM reload-1 count 2 hash bfda99f5 bad 0 adjacent 0
+MOONLOAD reload-2 state 4 VBlanks next 1 frame 1452 root 0 0 0 tick 1
+PINKVRAM reload-2 count 3 hash bfda99f5 bad 0 adjacent 0
+PASS MOONLOAD three actual area transitions
+MOONLOAD cold state 3 VBlanks next 1 frame 109 root 0 0 0 tick 1
+MOONLOAD reload-1 state 3 VBlanks next 1 frame 1441 root 0 0 0 tick 1
+MOONLOAD reload-2 state 3 VBlanks next 1 frame 1452 root 0 0 0 tick 1
+PASS MOONLOAD three actual area transitions
+MOONLOAD cold state 3 VBlanks next 1 frame 109 root 0 0 0 tick 1
+MOONLOAD reload-1 state 3 VBlanks next 1 frame 1441 root 0 0 0 tick 1
+MOONLOAD reload-2 state 3 VBlanks next 1 frame 1452 root 0 0 0 tick 1
+PASS MOONLOAD three actual area transitions
+moonhazard-pace-exe/hazard-sweep-safe-000.ppm C1630: local percentile L1 distance 64.0 -> 38.0
+moonhazard-pace-exe/hazard-sweep-safe-000.ppm C1631: local percentile L1 distance 61.0 -> 41.0
+moonhazard-pace-exe/hazard-orbit-096.ppm C1630: local percentile L1 distance 86.0 -> 44.0
+moonhazard-pace-exe/hazard-orbit-096.ppm C1631: local percentile L1 distance 85.0 -> 45.0
+moonhazardclose-pace-exe/hazard-orbit-000.ppm C1630: local percentile L1 distance 94.0 -> 50.0
+moonhazardclose-pace-exe/hazard-orbit-000.ppm C1631: local percentile L1 distance 93.0 -> 57.0
+full-exe/moon-final-sweep.ppm C1630: local percentile L1 distance 64.0 -> 36.0
+full-exe/moon-final-sweep.ppm C1631: local percentile L1 distance 61.0 -> 41.0
+PASS all eight local color comparisons improve; NOT a global fidelity score

@@ -1,0 +1,9 @@
+moonhazard-pace-exe/hazard-sweep-safe-000.ppm C1630: local percentile L1 distance 64.0 -> 38.0
+moonhazard-pace-exe/hazard-sweep-safe-000.ppm C1631: local percentile L1 distance 61.0 -> 41.0
+moonhazard-pace-exe/hazard-orbit-096.ppm C1630: local percentile L1 distance 86.0 -> 44.0
+moonhazard-pace-exe/hazard-orbit-096.ppm C1631: local percentile L1 distance 85.0 -> 45.0
+moonhazardclose-pace-exe/hazard-orbit-000.ppm C1630: local percentile L1 distance 94.0 -> 50.0
+moonhazardclose-pace-exe/hazard-orbit-000.ppm C1631: local percentile L1 distance 93.0 -> 57.0
+full-exe/moon-final-sweep.ppm C1630: local percentile L1 distance 64.0 -> 36.0
+full-exe/moon-final-sweep.ppm C1631: local percentile L1 distance 61.0 -> 41.0
+PASS all eight local color comparisons improve; NOT a global fidelity score

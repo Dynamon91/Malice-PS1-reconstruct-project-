@@ -6,6 +6,7 @@
 #include "moon_platform_textures.h"
 #include "moon_chamber_texture.h"
 #include "moon_relief_texture.h"
+#include "moon_final_wall_texture.h"
 static uint16_t moon_page,moon_platform_page,moon_chamber_page,moon_relief_page;
 static unsigned moon_final_seen,moon_gem_mask,moon_gem_flash,moon_gem_last,moon_purple_seen,moon_purple_jumps,moon_sweep_tick,moon_end_state,moon_end_tick;
 enum {MOON_GEMS=8,MOON_PINK_X=1260,MOON_PINK_Z=2010,MOON_HAZARD_X=1620,MOON_HAZARD_Z=2250};
@@ -33,7 +34,7 @@ static void moon_load(void){
  dialog_upload_indexed(&r0,(IndexedTexture)INDEXED_TEXTURE(moon_atlas_stone));
  dialog_upload_indexed(&r1,(IndexedTexture)INDEXED_TEXTURE(moon_atlas_cloud));
  dialog_upload(&r2,(PackedTexture)PACKED_TEXTURE(moon_atlas_celestial_rle));
- moon_page=getTPage(2,0,640,256);RECT p={768,256,128,64};LoadImage(&p,(const uint32_t*)moon_platform_tex);DrawSync(0);moon_platform_page=getTPage(2,0,768,256);RECT q={896,256,64,64};LoadImage(&q,(const uint32_t*)moon_chamber_tex);DrawSync(0);moon_chamber_page=getTPage(2,0,896,256);RECT r={960,256,64,64};LoadImage(&r,(const uint32_t*)moon_relief_pink_tex);DrawSync(0);moon_relief_page=getTPage(2,0,960,256);day_alice_load();day_combat_load();moon_reset();
+ moon_page=getTPage(2,0,640,256);RECT p={768,256,128,64};LoadImage(&p,(const uint32_t*)moon_platform_tex);DrawSync(0);moon_platform_page=getTPage(2,0,768,256);RECT q={896,256,64,64};LoadImage(&q,(const uint32_t*)moon_chamber_tex);DrawSync(0);moon_chamber_page=getTPage(2,0,896,256);RECT r={960,256,64,64};LoadImage(&r,(const uint32_t*)moon_relief_pink_tex);DrawSync(0);moon_relief_page=getTPage(2,0,960,256);RECT wall={768,320,64,64};LoadImage(&wall,(const uint32_t*)moon_final_wall_tex);DrawSync(0);day_alice_load();day_combat_load();moon_reset();
 }
 static int moon_old_floor(int x,int z){
  return (x>=-190&&x<=190&&z>=-340&&z<=900)||
@@ -595,6 +596,32 @@ static __attribute__((noinline)) void moon_final_floor_quad(int x,int z,int xx,i
  moon_gouraud_tri(a,b,c,0,0,63,0,0,63,ca,cb,cc);
  moon_gouraud_tri(b,d,c,63,0,63,63,0,63,cb,cd,cc);
 }
+/* The final chamber walls show dark teal carved rectangular bands
+ * in supplied C1628/C1630/C1631. Same wall planes and decorative bead,
+ * an independent material, no changed world support or collision. */
+static unsigned moon_final_wall_light(int x,int z){
+ unsigned c=moon_light_node_kind(x,z,1);
+ return (clamp(((c>>16)&255)*3/4,0,255)<<16)|(clamp(((c>>8)&255)*5/4,0,255)<<8)|clamp((c&255)*7/4,0,255);
+}
+static void moon_final_wall_quad(Pos a,Pos b,Pos c,Pos d,int u0,int v0,int u1,int v1,int h){
+ unsigned a0=moon_final_wall_light(a.x,a.z),b0=moon_final_wall_light(b.x,b.z);
+ moon_gouraud_tri(a,b,c,u0,v0,u1,v0,u0,v1,moon_wall_color(a0,a.y,h),moon_wall_color(b0,b.y,h),moon_wall_color(a0,c.y,h));
+ moon_gouraud_tri(b,d,c,u1,v0,u1,v1,u0,v1,moon_wall_color(b0,b.y,h),moon_wall_color(b0,d.y,h),moon_wall_color(a0,c.y,h));
+}
+static __attribute__((noinline)) void moon_final_wall_y(int x0,int z0,int x1,int z1,int h){
+ int len=abs_i(x1-x0)+abs_i(z1-z0);if(!len)return;
+ uint16_t old=tpage;tpage=moon_platform_page;
+ for(int k=0;k<len;k+=160){
+  int b=clamp(k+160,0,len),x=x0+(x1-x0)*k/len,z=z0+(z1-z0)*k/len,xx=x0+(x1-x0)*b/len,zz=z0+(z1-z0)*b/len;
+  if(!coarse_visible((x+xx)/2,(z+zz)/2,200))continue;
+  texture_tint=moon_final_wall_light((x+xx)/2,(z+zz)/2);
+  int panel=((k/160)^(x0/160)^(z0/160))&1,u0=panel?63:0,u1=panel?0:63;
+  moon_final_wall_quad((Pos){x,h-104,z},(Pos){xx,h-104,zz},(Pos){x,h,z},(Pos){xx,h,zz},u0,100,u1,127,h);
+  moon_final_wall_quad((Pos){x,h-385,z},(Pos){xx,h-385,zz},(Pos){x,h-104,z},(Pos){xx,h-104,zz},u0,64,u1,99,h);
+  quad((Pos){x,h-108,z},(Pos){xx,h-108,zz},(Pos){x,h-115,z},(Pos){xx,h-115,zz},tint(texture_tint,150));
+ }
+ tpage=old;
+}
 static void moon_final_room(void){
  // Gold objects also appear in the corridor before the chamber.
  for(int i=0;i<MOON_GEMS;i++)if(!(moon_gem_mask&(1u<<i))&&coarse_visible(moon_gem_x[i],moon_gem_z[i],100)&&abs_i(player.x-moon_gem_x[i])<1100)
@@ -604,8 +631,8 @@ static void moon_final_room(void){
  uint16_t old=tpage;tpage=moon_page;
  moon_floor_y(1020,2150,1100,2290,-55);
  moon_wall_y(1020,2150,1100,2150,-55);moon_wall_y(1020,2290,1100,2290,-55);
- moon_wall_y(1100,1910,1760,1910,-55);moon_wall_y(1100,2600,1760,2600,-55);moon_wall_y(1760,1910,1760,2600,-55);
- if(moon_zone!=5){moon_wall_y(1100,1910,1100,2150,-55);moon_wall_y(1100,2290,1100,2600,-55);}
+ moon_final_wall_y(1100,1910,1760,1910,-55);moon_final_wall_y(1100,2600,1760,2600,-55);moon_final_wall_y(1760,1910,1760,2600,-55);
+ if(moon_zone!=5){moon_final_wall_y(1100,1910,1100,2150,-55);moon_final_wall_y(1100,2290,1100,2600,-55);}
  // Mottled colored stone floor, not the video pixels.
  tpage=moon_chamber_page;ground_pass=1;
  unsigned lights[6][6];for(int ix=0;ix<=5;ix++)for(int iz=0;iz<=5;iz++)lights[ix][iz]=moon_final_floor_light(1100+ix*132,1910+iz*138);
