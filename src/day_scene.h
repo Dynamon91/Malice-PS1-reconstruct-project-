@@ -90,6 +90,52 @@ static int day_skull_bank(int x,int z){
  return 0;
 }
 static int day_skull_solid(int x,int z){return abs_i(x-DAY_SKULL_X)<445&&z>=DAY_SKULL_Z-18&&z<=DAY_SKULL_Z+410;}
+/* Local root study from C590/C596 and 2013 still. One curved,
+ * pointed buttress is independently estimated; level topology is not
+ * claimed. Lower ring coordinates are shared exactly with walk support. */
+static const short day_root_xz[4][12][2]={
+ {{456,0},{283,163},{212,366},{0,319},{-232,401},{-290,167},{-398,0},{-283,-163},{-236,-407},{0,-337},{194,-338},{484,-281}},
+ {{310,0},{268,154},{155,268},{0,310},{-155,268},{-269,155},{-310,0},{-269,-155},{-156,-269},{0,-310},{154,-269},{393,-228}},
+ {{292,0},{246,141},{145,250},{0,280},{-147,254},{-245,141},{-290,0},{-245,-141},{-149,-257},{0,-285},{144,-252},{320,-186}},
+ {{275,0},{238,137},{137,238},{0,275},{-138,238},{-239,137},{-275,0},{-239,-138},{-138,-239},{0,-275},{137,-239},{238,-138}}
+};
+static const short day_root_y[4]={0,-10,-86,-235};
+static int day_root_triangle_y(int x,int z,const short*a,const short*b,const short*c,int ya,int yb,int yc){
+ int det=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ if(!det)return 0;
+ int wb=(x-a[0])*(c[1]-a[1])-(z-a[1])*(c[0]-a[0]);
+ int wc=(b[0]-a[0])*(z-a[1])-(b[1]-a[1])*(x-a[0]);
+ int wa=det-wb-wc;
+ if(det<0){det=-det;wa=-wa;wb=-wb;wc=-wc;}
+ if(wa<0||wb<0||wc<0)return 0;
+ return (wa*ya+wb*yb+wc*yc)/det;
+}
+static __attribute__((noinline)) int day_tree_root_height(int x,int z){
+ x-=DAY_TREE_X;z-=DAY_TREE_Z;
+ if(x*x+z*z>=570*570)return 0;
+ // Find only the radial sector containing the point. All lower rings
+ // lie on the same twelve rays, allowing a bounded six triangles.
+ int h=0;
+ for(int i=0;i<12;i++){
+  int k=(i+1)%12;
+  const short*a=day_root_xz[0][i],*b=day_root_xz[0][k];
+  // The rounded integer rays can differ by one unit between rings.
+  // Overlap adjacent sectors conservatively; the triangle test remains exact.
+  if(a[0]*z-a[1]*x < -512||x*b[1]-z*b[0] < -512)continue;
+  for(int j=0;j<3;j++){
+   const short*c=day_root_xz[j+1][i],*d=day_root_xz[j+1][k];
+   a=day_root_xz[j][i];b=day_root_xz[j][k];
+   int q=day_root_triangle_y(x,z,c,d,a,day_root_y[j+1],day_root_y[j+1],day_root_y[j]);
+   if(q<h)h=q;
+   q=day_root_triangle_y(x,z,d,b,a,day_root_y[j+1],day_root_y[j],day_root_y[j]);if(q<h)h=q;
+  }
+ }
+ return h;
+}
+static int day_walk_surface(int x,int z){
+ int hill=day_ground_height(x,z),root=day_tree_root_height(x,z);
+ return root<hill?root:hill;
+}
 static int day_surface(int x,int z,int y){
  if(day_exit_ground(x,z)&&y<=DAY_EXIT_Y+8)return DAY_EXIT_Y;
  int bi=day_bird_head_at(x,z);if(bi>=0&&y<=day_bird_head(bi)+8)return day_bird_head(bi);
@@ -104,7 +150,7 @@ static int day_surface(int x,int z,int y){
  int top=day_nest_state==2?DAY_NEST_RIM:DAY_NEST_TOP;
  if(day_nest_here(x,z)&&y<=top+8)return top;
  if(day_ledge_here(x,z)&&y<=DAY_LEDGE_Y+8)return DAY_LEDGE_Y;
- return day_on_land(x,z)?day_ground_height(x,z):day_skull_bank(x,z)?0:900;
+ return day_on_land(x,z)?day_walk_surface(x,z):day_skull_bank(x,z)?0:900;
 }
 static int day_tree_solid(int x,int z){int dx=x-DAY_TREE_X,dz=z-DAY_TREE_Z;return dx*dx+dz*dz<(DAY_TREE_R+28)*(DAY_TREE_R+28);}
 static void day_dialog_load(void){
@@ -297,7 +343,8 @@ static void day_step(unsigned keys,unsigned pressed){
  int oldx=player.x,oldz=player.z;
  int nx=clamp(player.x+mul(cs,dx*11)+mul(sn,dz*11),-1700,2700);
  int nz=clamp(player.z-mul(sn,dx*11)+mul(cs,dz*11),-1250,6210);
- if(!day_tree_solid(nx,nz)&&!day_skull_solid(nx,nz)&&!day_exit_solid(nx,nz,player.y)&&!((day_cliff_upper(nx,nz)||day_bird_ground(nx,nz))&&player.y>DAY_CLIFF_Y+8)){player.x=nx;player.z=nz;}else g_trace.collisions++;
+ int rootfloor=day_tree_root_height(nx,nz),rootblock=rootfloor<0&&rootfloor<player.y-(grounded?18:8)&&rootfloor<day_tree_root_height(player.x,player.z);
+ if(!rootblock&&!day_tree_solid(nx,nz)&&!day_skull_solid(nx,nz)&&!day_exit_solid(nx,nz,player.y)&&!((day_cliff_upper(nx,nz)||day_bird_ground(nx,nz))&&player.y>DAY_CLIFF_Y+8)){player.x=nx;player.z=nz;}else g_trace.collisions++;
  // Motion follows accepted displacement while grounded, but intended
  // facing and directional airborne poses are retained.
  int moved=player.x!=oldx||player.z!=oldz;
@@ -305,7 +352,7 @@ static void day_step(unsigned keys,unsigned pressed){
  if(dx||dz){if(alice_motion)steps++;int target=dz>0?(dx>0?512:dx<0?-512:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(target+yaw)&4095;}
  if(grounded){
   int floor=day_surface(player.x,player.z,player.y);
-  if(day_on_land(player.x,player.z)&&floor==day_ground_height(player.x,player.z)&&abs_i(floor-player.y)<=18)player.y=floor;
+  if(day_on_land(player.x,player.z)&&floor==day_walk_surface(player.x,player.z)&&abs_i(floor-player.y)<=18)player.y=floor;
   else if(floor>player.y){grounded=0;vy=0;jump_age=0;}
  }
  if((pressed&PAD_CROSS)&&grounded){
@@ -686,11 +733,10 @@ static __attribute__((noinline)) void day_tree_near(void){
  enum {N=12,RINGS=6};
  Pos a[RINGS][N];
  static const short ys[]={0,-10,-86,-235,-700,-1500};
- static const short base[N]={456,327,424,319,463,334,398,326,470,337,418,328};
- static const short flare[N]={292,284,290,280,294,283,290,282,296,285,290,282};
  uint16_t old=tpage;tpage=getTPage(2,0,960,0);cull_back=1;
  for(int j=0;j<RINGS;j++)for(int i=0;i<N;i++){
-  int ang=i*4096/N,rr=j==0?base[i]:j==1?310:j==2?flare[i]:j==3?275:j==4?250:208;
+  if(j<4){a[j][i]=(Pos){DAY_TREE_X+day_root_xz[j][i][0],day_root_y[j],DAY_TREE_Z+day_root_xz[j][i][1]};continue;}
+  int ang=i*4096/N,rr=j==4?250:208;
   int bend=j==5?-26:j==4?-8:0;
   a[j][i]=(Pos){DAY_TREE_X+bend+mul(rr,icos(ang)),ys[j],DAY_TREE_Z+mul(rr,isin(ang))};
  }

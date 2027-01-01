@@ -1,0 +1,6 @@
+malice-ps1-v181-day-root-final/build
+PASS retail alloc/load: ELF highest allocated 801eea78; PT_LOAD end 801eea78; EXE padded end 801a0000; exact EXE embedded in BIN
+PASS boot metadata: entry 8007e178; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 71032 bytes (not runtime free memory)
+malice-ps1-v181-final-clean/build
+PASS retail alloc/load: ELF highest allocated 801eea78; PT_LOAD end 801eea78; EXE padded end 801a0000; exact EXE embedded in BIN
+PASS boot metadata: entry 8007e178; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 71032 bytes (not runtime free memory)

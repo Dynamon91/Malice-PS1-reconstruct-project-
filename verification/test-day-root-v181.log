@@ -1,0 +1,8 @@
+PASS 722704 integer positions outside solid core, 160551 supported above ground, overlapping sector query equals exhaustive 72-triangle support everywhere
+PASS exe: 380 real controller samples; old 64 root penetrations >1 unit, new 0; 151 actual above-ground root contacts, climb/jump landing y=-84, max grounded step 11, retreat to y0, HP5 and zero drops
+PASS exe: all 240 controls and six bird records exact
+PASS exe: same near-tree orbit and retreat x/z, player and camera supported eight units higher; grounded departure restored y0
+PASS cue: 380 real controller samples; old 64 root penetrations >1 unit, new 0; 151 actual above-ground root contacts, climb/jump landing y=-84, max grounded step 11, retreat to y0, HP5 and zero drops
+PASS cue: all 240 controls and six bird records exact
+PASS cue: same near-tree orbit and retreat x/z, player and camera supported eight units higher; grounded departure restored y0
+PASS full suite: 320 frames, 16 day-only changes 108922 pixels; remaining byte-identical; EXE/CUE exact
