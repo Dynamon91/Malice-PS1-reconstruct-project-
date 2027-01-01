@@ -1,0 +1,633 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v208-glove-shape3/build/malice-calibration.exe[+cue] (1601536 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:56
+End 00:12:56 (sector 956)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+FIRECORRIDOR entry frame 87 root 0 0 0 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 mask 0 portal 0 overflow 0 polys 366
+FIREBENCH entry 600 VBlanks updates 100 max polygons 2095 overflow 0
+FIREPACKET entry 0 1 frame 268 bytes 67440 drop 0
+FIREPACKET entry 0 2 frame 269 bytes 67696 drop 0
+FIREPACKET entry 0 3 frame 270 bytes 67696 drop 0
+FIREPACKET entry 0 4 frame 271 bytes 67284 drop 0
+FIREPACKET entry 0 5 frame 272 bytes 67304 drop 0
+FIREPACKET entry 0 6 frame 273 bytes 66940 drop 0
+FIREPACKET entry 0 7 frame 274 bytes 66712 drop 0
+FIREPACKET entry 0 8 frame 275 bytes 66860 drop 0
+FIREPACKET entry 0 9 frame 276 bytes 66544 drop 0
+FIREPACKET entry 0 10 frame 277 bytes 66032 drop 0
+FIREPACKET entry 0 11 frame 278 bytes 64288 drop 0
+FIREPACKET entry 0 12 frame 279 bytes 61580 drop 0
+FIREPACKET entry 0 13 frame 280 bytes 58764 drop 0
+FIREPACKET entry 0 14 frame 281 bytes 55876 drop 0
+FIREPACKET entry 0 15 frame 282 bytes 52860 drop 0
+FIREPACKET entry 0 16 frame 283 bytes 49340 drop 0
+FIRECORRIDOR entry-orbit-0-1 frame 283 root 0 0 0 yaw 480 heading 0 zoom 0 lands 0 walls 0 hp 5 mask 0 portal 0 overflow 0 polys 296
+FIREPACKET entry 0 17 frame 284 bytes 46168 drop 0
+FIREPACKET entry 0 18 frame 285 bytes 43736 drop 0
+FIREPACKET entry 0 19 frame 286 bytes 41304 drop 0
+FIREPACKET entry 0 20 frame 287 bytes 38524 drop 0
+FIREPACKET entry 0 21 frame 288 bytes 36996 drop 0
+FIREPACKET entry 0 22 frame 289 bytes 35436 drop 0
+FIREPACKET entry 0 23 frame 290 bytes 33536 drop 0
+FIREPACKET entry 0 24 frame 291 bytes 32636 drop 0
+FIREPACKET entry 0 25 frame 292 bytes 31896 drop 0
+FIREPACKET entry 0 26 frame 293 bytes 31136 drop 0
+FIREPACKET entry 0 27 frame 294 bytes 30484 drop 0
+FIREPACKET entry 0 28 frame 295 bytes 28748 drop 0
+FIREPACKET entry 0 29 frame 296 bytes 27832 drop 0
+FIREPACKET entry 0 30 frame 297 bytes 27396 drop 0
+FIREPACKET entry 0 31 frame 298 bytes 27104 drop 0
+FIREPACKET entry 0 32 frame 299 bytes 26712 drop 0
+FIRECORRIDOR entry-orbit-0-2 frame 299 root 0 0 0 yaw 992 heading 0 zoom 0 lands 0 walls 0 hp 5 mask 0 portal 0 overflow 0 polys 118
+FIREPACKET entry 0 33 frame 300 bytes 26248 drop 0
+FIREPACKET entry 0 34 frame 301 bytes 25932 drop 0
+FIREPACKET entry 0 35 frame 302 bytes 25628 drop 0
+FIREPACKET entry 0 36 frame 303 bytes 25476 drop 0
+FIREPACKET entry 0 37 frame 304 bytes 24884 drop 0
+FIREPACKET entry 0 38 frame 305 bytes 24736 drop 0
+FIREPACKET entry 0 39 frame 306 bytes 24616 drop 0
+FIREPACKET entry 0 40 frame 307 bytes 24804 drop 0
+FIREPACKET entry 0 41 frame 308 bytes 24196 drop 0
+FIREPACKET entry 0 42 frame 309 bytes 24064 drop 0
+FIREPACKET entry 0 43 frame 310 bytes 24024 drop 0
+FIREPACKET entry 0 44 frame 311 bytes 24408 drop 0
+FIREPACKET entry 0 45 frame 312 bytes 24260 drop 0
+FIREPACKET entry 0 46 frame 313 bytes 24336 drop 0
+FIREPACKET entry 0 47 frame 314 bytes 24032 drop 0
+FIREPACKET entry 0 48 frame 315 bytes 24256 drop 0
+FIRECORRIDOR entry-orbit-0-3 frame 315 root 0 0 0 yaw 1504 heading 0 zoom 0 lands 0 walls 0 hp 5 mask 0 portal 0 overflow 0 polys 65
+FIREPACKET entry 0 49 frame 316 bytes 24180 drop 0
+FIREPACKET entry 0 50 frame 317 bytes 24208 drop 0
+FIREPACKET entry 0 51 frame 318 bytes 23980 drop 0
+FIREPACKET entry 0 52 frame 319 bytes 24120 drop 0
+FIREPACKET entry 0 53 frame 320 bytes 24280 drop 0
+FIREPACKET entry 0 54 frame 321 bytes 24324 drop 0
+FIREPACKET entry 0 55 frame 322 bytes 24436 drop 0
+FIREPACKET entry 0 56 frame 323 bytes 24296 drop 0
+FIREPACKET entry 0 57 frame 324 bytes 24056 drop 0
+FIREPACKET entry 0 58 frame 325 bytes 24072 drop 0
+FIREPACKET entry 0 59 frame 326 bytes 23980 drop 0
+FIREPACKET entry 0 60 frame 327 bytes 23976 drop 0
+FIREPACKET entry 0 61 frame 328 bytes 24096 drop 0
+FIREPACKET entry 0 62 frame 329 bytes 24012 drop 0
+FIREPACKET entry 0 63 frame 330 bytes 24092 drop 0
+FIREPACKET entry 0 64 frame 331 bytes 24012 drop 0
+FIRECORRIDOR entry-orbit-0-4 frame 331 root 0 0 0 yaw 2016 heading 0 zoom 0 lands 0 walls 0 hp 5 mask 0 portal 0 overflow 0 polys 62
+FIREPACKET entry 0 65 frame 332 bytes 24040 drop 0
+FIREPACKET entry 0 66 frame 333 bytes 23836 drop 0
+FIREPACKET entry 0 67 frame 334 bytes 24012 drop 0
+FIREPACKET entry 0 68 frame 335 bytes 23884 drop 0
+FIREPACKET entry 0 69 frame 336 bytes 23828 drop 0
+FIREPACKET entry 0 70 frame 337 bytes 23840 drop 0
+FIREPACKET entry 0 71 frame 338 bytes 23948 drop 0
+FIREPACKET entry 0 72 frame 339 bytes 23764 drop 0
+FIREPACKET entry 0 73 frame 340 bytes 23668 drop 0
+FIREPACKET entry 0 74 frame 341 bytes 23844 drop 0
+FIREPACKET entry 0 75 frame 342 bytes 24196 drop 0
+FIREPACKET entry 0 76 frame 343 bytes 24140 drop 0
+FIREPACKET entry 0 77 frame 344 bytes 24536 drop 0
+FIREPACKET entry 0 78 frame 345 bytes 24396 drop 0
+FIREPACKET entry 0 79 frame 346 bytes 24208 drop 0
+FIREPACKET entry 0 80 frame 347 bytes 24088 drop 0
+FIRECORRIDOR entry-orbit-0-5 frame 347 root 0 0 0 yaw 2528 heading 0 zoom 0 lands 0 walls 0 hp 5 mask 0 portal 0 overflow 0 polys 72
+FIREPACKET entry 0 81 frame 348 bytes 24136 drop 0
+FIREPACKET entry 0 82 frame 349 bytes 24204 drop 0
+FIREPACKET entry 0 83 frame 350 bytes 24376 drop 0
+FIREPACKET entry 0 84 frame 351 bytes 24388 drop 0
+FIREPACKET entry 0 85 frame 352 bytes 24284 drop 0
+FIREPACKET entry 0 86 frame 353 bytes 24380 drop 0
+FIREPACKET entry 0 87 frame 354 bytes 24484 drop 0
+FIREPACKET entry 0 88 frame 355 bytes 24512 drop 0
+FIREPACKET entry 0 89 frame 356 bytes 24652 drop 0
+FIREPACKET entry 0 90 frame 357 bytes 24844 drop 0
+FIREPACKET entry 0 91 frame 358 bytes 24956 drop 0
+FIREPACKET entry 0 92 frame 359 bytes 24948 drop 0
+FIREPACKET entry 0 93 frame 360 bytes 25224 drop 0
+FIREPACKET entry 0 94 frame 361 bytes 25812 drop 0
+FIREPACKET entry 0 95 frame 362 bytes 25820 drop 0
+FIREPACKET entry 0 96 frame 363 bytes 26208 drop 0
+FIRECORRIDOR entry-orbit-0-6 frame 363 root 0 0 0 yaw 3040 heading 0 zoom 0 lands 0 walls 0 hp 5 mask 0 portal 0 overflow 0 polys 123
+FIREPACKET entry 0 97 frame 364 bytes 26376 drop 0
+FIREPACKET entry 0 98 frame 365 bytes 26864 drop 0
+FIREPACKET entry 0 99 frame 366 bytes 26968 drop 0
+FIREPACKET entry 0 100 frame 367 bytes 27436 drop 0
+FIREPACKET entry 0 101 frame 368 bytes 28476 drop 0
+FIREPACKET entry 0 102 frame 369 bytes 28920 drop 0
+FIREPACKET entry 0 103 frame 370 bytes 30020 drop 0
+FIREPACKET entry 0 104 frame 371 bytes 30304 drop 0
+FIREPACKET entry 0 105 frame 372 bytes 31184 drop 0
+FIREPACKET entry 0 106 frame 373 bytes 31272 drop 0
+FIREPACKET entry 0 107 frame 374 bytes 33492 drop 0
+FIREPACKET entry 0 108 frame 375 bytes 35808 drop 0
+FIREPACKET entry 0 109 frame 376 bytes 37096 drop 0
+FIREPACKET entry 0 110 frame 377 bytes 38188 drop 0
+FIREPACKET entry 0 111 frame 378 bytes 40212 drop 0
+FIREPACKET entry 0 112 frame 379 bytes 42596 drop 0
+FIRECORRIDOR entry-orbit-0-7 frame 379 root 0 0 0 yaw 3552 heading 0 zoom 0 lands 0 walls 0 hp 5 mask 0 portal 0 overflow 0 polys 297
+FIREPACKET entry 0 113 frame 380 bytes 45360 drop 0
+FIREPACKET entry 0 114 frame 381 bytes 49444 drop 0
+FIREPACKET entry 0 115 frame 382 bytes 54480 drop 0
+FIREPACKET entry 0 116 frame 383 bytes 56900 drop 0
+FIREPACKET entry 0 117 frame 384 bytes 58904 drop 0
+FIREPACKET entry 0 118 frame 385 bytes 61592 drop 0
+FIREPACKET entry 0 119 frame 386 bytes 64176 drop 0
+FIREPACKET entry 0 120 frame 387 bytes 65972 drop 0
+FIREPACKET entry 0 121 frame 388 bytes 66464 drop 0
+FIREPACKET entry 0 122 frame 389 bytes 66724 drop 0
+FIREPACKET entry 0 123 frame 390 bytes 67216 drop 0
+FIREPACKET entry 0 124 frame 391 bytes 67268 drop 0
+FIREPACKET entry 0 125 frame 392 bytes 67264 drop 0
+FIREPACKET entry 0 126 frame 393 bytes 67420 drop 0
+FIREPACKET entry 0 127 frame 394 bytes 67292 drop 0
+FIREPACKET entry 0 128 frame 395 bytes 67292 drop 0
+FIRECORRIDOR entry-orbit-0-8 frame 395 root 0 0 0 yaw 4064 heading 0 zoom 0 lands 0 walls 0 hp 5 mask 0 portal 0 overflow 0 polys 366
+FIREPACKETSUMMARY entry 0 peak 67696 overflow 0
+FIREPACKET entry 1 1 frame 402 bytes 61560 drop 0
+FIREPACKET entry 1 2 frame 403 bytes 61636 drop 0
+FIREPACKET entry 1 3 frame 404 bytes 61460 drop 0
+FIREPACKET entry 1 4 frame 405 bytes 61236 drop 0
+FIREPACKET entry 1 5 frame 406 bytes 61292 drop 0
+FIREPACKET entry 1 6 frame 407 bytes 61072 drop 0
+FIREPACKET entry 1 7 frame 408 bytes 60652 drop 0
+FIREPACKET entry 1 8 frame 409 bytes 60248 drop 0
+FIREPACKET entry 1 9 frame 410 bytes 59752 drop 0
+FIREPACKET entry 1 10 frame 411 bytes 58636 drop 0
+FIREPACKET entry 1 11 frame 412 bytes 56344 drop 0
+FIREPACKET entry 1 12 frame 413 bytes 53440 drop 0
+FIREPACKET entry 1 13 frame 414 bytes 51320 drop 0
+FIREPACKET entry 1 14 frame 415 bytes 48964 drop 0
+FIREPACKET entry 1 15 frame 416 bytes 45576 drop 0
+FIREPACKET entry 1 16 frame 417 bytes 42588 drop 0
+FIRECORRIDOR entry-orbit-1-1 frame 417 root 0 0 0 yaw 480 heading 0 zoom 1 lands 0 walls 0 hp 5 mask 0 portal 0 overflow 0 polys 257
+FIREPACKET entry 1 17 frame 418 bytes 39212 drop 0
+FIREPACKET entry 1 18 frame 419 bytes 36724 drop 0
+FIREPACKET entry 1 19 frame 420 bytes 34372 drop 0
+FIREPACKET entry 1 20 frame 421 bytes 32572 drop 0
+FIREPACKET entry 1 21 frame 422 bytes 30800 drop 0
+FIREPACKET entry 1 22 frame 423 bytes 29568 drop 0
+FIREPACKET entry 1 23 frame 424 bytes 29068 drop 0
+FIREPACKET entry 1 24 frame 425 bytes 28580 drop 0
+FIREPACKET entry 1 25 frame 426 bytes 27580 drop 0
+FIREPACKET entry 1 26 frame 427 bytes 26640 drop 0
+FIREPACKET entry 1 27 frame 428 bytes 26388 drop 0
+FIREPACKET entry 1 28 frame 429 bytes 25492 drop 0
+FIREPACKET entry 1 29 frame 430 bytes 25692 drop 0
+FIREPACKET entry 1 30 frame 431 bytes 25468 drop 0
+FIREPACKET entry 1 31 frame 432 bytes 25040 drop 0
+FIREPACKET entry 1 32 frame 433 bytes 25072 drop 0
+FIRECORRIDOR entry-orbit-1-2 frame 433 root 0 0 0 yaw 992 heading 0 zoom 1 lands 0 walls 0 hp 5 mask 0 portal 0 overflow 0 polys 75
+FIREPACKET entry 1 33 frame 434 bytes 24584 drop 0
+FIREPACKET entry 1 34 frame 435 bytes 24216 drop 0
+FIREPACKET entry 1 35 frame 436 bytes 24052 drop 0
+FIREPACKET entry 1 36 frame 437 bytes 24092 drop 0
+FIREPACKET entry 1 37 frame 438 bytes 23784 drop 0
+FIREPACKET entry 1 38 frame 439 bytes 23608 drop 0
+FIREPACKET entry 1 39 frame 440 bytes 23664 drop 0
+FIREPACKET entry 1 40 frame 441 bytes 23324 drop 0
+FIREPACKET entry 1 41 frame 442 bytes 23200 drop 0
+FIREPACKET entry 1 42 frame 443 bytes 23592 drop 0
+FIREPACKET entry 1 43 frame 444 bytes 23396 drop 0
+FIREPACKET entry 1 44 frame 445 bytes 23196 drop 0
+FIREPACKET entry 1 45 frame 446 bytes 23364 drop 0
+FIREPACKET entry 1 46 frame 447 bytes 23360 drop 0
+FIREPACKET entry 1 47 frame 448 bytes 23128 drop 0
+FIREPACKET entry 1 48 frame 449 bytes 23288 drop 0
+FIRECORRIDOR entry-orbit-1-3 frame 449 root 0 0 0 yaw 1504 heading 0 zoom 1 lands 0 walls 0 hp 5 mask 0 portal 0 overflow 0 polys 47
+FIREPACKET entry 1 49 frame 450 bytes 23444 drop 0
+FIREPACKET entry 1 50 frame 451 bytes 23376 drop 0
+FIREPACKET entry 1 51 frame 452 bytes 23520 drop 0
+FIREPACKET entry 1 52 frame 453 bytes 23632 drop 0
+FIREPACKET entry 1 53 frame 454 bytes 23248 drop 0
+FIREPACKET entry 1 54 frame 455 bytes 23384 drop 0
+FIREPACKET entry 1 55 frame 456 bytes 23352 drop 0
+FIREPACKET entry 1 56 frame 457 bytes 23164 drop 0
+FIREPACKET entry 1 57 frame 458 bytes 23404 drop 0
+FIREPACKET entry 1 58 frame 459 bytes 23080 drop 0
+FIREPACKET entry 1 59 frame 460 bytes 23088 drop 0
+FIREPACKET entry 1 60 frame 461 bytes 23032 drop 0
+FIREPACKET entry 1 61 frame 462 bytes 23000 drop 0
+FIREPACKET entry 1 62 frame 463 bytes 23040 drop 0
+FIREPACKET entry 1 63 frame 464 bytes 23276 drop 0
+FIREPACKET entry 1 64 frame 465 bytes 23132 drop 0
+FIRECORRIDOR entry-orbit-1-4 frame 465 root 0 0 0 yaw 2016 heading 0 zoom 1 lands 0 walls 0 hp 5 mask 0 portal 0 overflow 0 polys 37
+FIREPACKET entry 1 65 frame 466 bytes 23152 drop 0
+FIREPACKET entry 1 66 frame 467 bytes 23096 drop 0
+FIREPACKET entry 1 67 frame 468 bytes 23012 drop 0
+FIREPACKET entry 1 68 frame 469 bytes 22708 drop 0
+FIREPACKET entry 1 69 frame 470 bytes 22608 drop 0
+FIREPACKET entry 1 70 frame 471 bytes 22716 drop 0
+FIREPACKET entry 1 71 frame 472 bytes 22820 drop 0
+FIREPACKET entry 1 72 frame 473 bytes 22712 drop 0
+FIREPACKET entry 1 73 frame 474 bytes 22676 drop 0
+FIREPACKET entry 1 74 frame 475 bytes 22572 drop 0
+FIREPACKET entry 1 75 frame 476 bytes 22888 drop 0
+FIREPACKET entry 1 76 frame 477 bytes 22772 drop 0
+FIREPACKET entry 1 77 frame 478 bytes 23072 drop 0
+FIREPACKET entry 1 78 frame 479 bytes 22752 drop 0
+FIREPACKET entry 1 79 frame 480 bytes 22944 drop 0
+FIREPACKET entry 1 80 frame 481 bytes 22992 drop 0
+FIRECORRIDOR entry-orbit-1-5 frame 481 root 0 0 0 yaw 2528 heading 0 zoom 1 lands 0 walls 0 hp 5 mask 0 portal 0 overflow 0 polys 43
+FIREPACKET entry 1 81 frame 482 bytes 22876 drop 0
+FIREPACKET entry 1 82 frame 483 bytes 22912 drop 0
+FIREPACKET entry 1 83 frame 484 bytes 23184 drop 0
+FIREPACKET entry 1 84 frame 485 bytes 23200 drop 0
+FIREPACKET entry 1 85 frame 486 bytes 23228 drop 0
+FIREPACKET entry 1 86 frame 487 bytes 23524 drop 0
+FIREPACKET entry 1 87 frame 488 bytes 23484 drop 0
+FIREPACKET entry 1 88 frame 489 bytes 23748 drop 0
+FIREPACKET entry 1 89 frame 490 bytes 24056 drop 0
+FIREPACKET entry 1 90 frame 491 bytes 23944 drop 0
+FIREPACKET entry 1 91 frame 492 bytes 23816 drop 0
+FIREPACKET entry 1 92 frame 493 bytes 24064 drop 0
+FIREPACKET entry 1 93 frame 494 bytes 24172 drop 0
+FIREPACKET entry 1 94 frame 495 bytes 24392 drop 0
+FIREPACKET entry 1 95 frame 496 bytes 24412 drop 0
+FIREPACKET entry 1 96 frame 497 bytes 24580 drop 0
+FIRECORRIDOR entry-orbit-1-6 frame 497 root 0 0 0 yaw 3040 heading 0 zoom 1 lands 0 walls 0 hp 5 mask 0 portal 0 overflow 0 polys 93
+FIREPACKET entry 1 97 frame 498 bytes 25084 drop 0
+FIREPACKET entry 1 98 frame 499 bytes 25536 drop 0
+FIREPACKET entry 1 99 frame 500 bytes 25664 drop 0
+FIREPACKET entry 1 100 frame 501 bytes 25640 drop 0
+FIREPACKET entry 1 101 frame 502 bytes 26072 drop 0
+FIREPACKET entry 1 102 frame 503 bytes 26520 drop 0
+FIREPACKET entry 1 103 frame 504 bytes 26940 drop 0
+FIREPACKET entry 1 104 frame 505 bytes 27484 drop 0
+FIREPACKET entry 1 105 frame 506 bytes 28424 drop 0
+FIREPACKET entry 1 106 frame 507 bytes 28800 drop 0
+FIREPACKET entry 1 107 frame 508 bytes 29716 drop 0
+FIREPACKET entry 1 108 frame 509 bytes 30068 drop 0
+FIREPACKET entry 1 109 frame 510 bytes 31548 drop 0
+FIREPACKET entry 1 110 frame 511 bytes 33032 drop 0
+FIREPACKET entry 1 111 frame 512 bytes 34508 drop 0
+FIREPACKET entry 1 112 frame 513 bytes 36632 drop 0
+FIRECORRIDOR entry-orbit-1-7 frame 513 root 0 0 0 yaw 3552 heading 0 zoom 1 lands 0 walls 0 hp 5 mask 0 portal 0 overflow 0 polys 253
+FIREPACKET entry 1 113 frame 514 bytes 39240 drop 0
+FIREPACKET entry 1 114 frame 515 bytes 42348 drop 0
+FIREPACKET entry 1 115 frame 516 bytes 45788 drop 0
+FIREPACKET entry 1 116 frame 517 bytes 49684 drop 0
+FIREPACKET entry 1 117 frame 518 bytes 52672 drop 0
+FIREPACKET entry 1 118 frame 519 bytes 54264 drop 0
+FIREPACKET entry 1 119 frame 520 bytes 56788 drop 0
+FIREPACKET entry 1 120 frame 521 bytes 58712 drop 0
+FIREPACKET entry 1 121 frame 522 bytes 59828 drop 0
+FIREPACKET entry 1 122 frame 523 bytes 60056 drop 0
+FIREPACKET entry 1 123 frame 524 bytes 60220 drop 0
+FIREPACKET entry 1 124 frame 525 bytes 60604 drop 0
+FIREPACKET entry 1 125 frame 526 bytes 61008 drop 0
+FIREPACKET entry 1 126 frame 527 bytes 61128 drop 0
+FIREPACKET entry 1 127 frame 528 bytes 61408 drop 0
+FIREPACKET entry 1 128 frame 529 bytes 61460 drop 0
+FIRECORRIDOR entry-orbit-1-8 frame 529 root 0 0 0 yaw 4064 heading 0 zoom 1 lands 0 walls 0 hp 5 mask 0 portal 0 overflow 0 polys 362
+FIREPACKETSUMMARY entry 1 peak 61636 overflow 0
+PASS C selector 6/1/9 opens distinct warm inner corridor
+FIRECORRIDOR rings frame 585 root 0 0 480 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 mask 0 portal 0 overflow 0 polys 342
+PASS C red concentric pad reached from opening
+FIRECORRIDOR gold frame 627 root -180 0 680 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 mask 1 portal 0 overflow 0 polys 336
+PASS C first local gold object and spark, HP retained
+FIRECORRIDOR yellow frame 671 root 0 0 900 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 mask 3 portal 0 overflow 0 polys 328
+PASS C yellow side opening and second local gold contact
+FIRECORRIDOR room frame 710 root 0 0 1270 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 mask 3 portal 0 overflow 0 polys 304
+PASS C red chamber approached through dark inner route
+FIRECORRIDOR damage frame 717 root 0 0 1310 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 4 mask 3 portal 0 overflow 0 polys 296
+PASS C observed 5/5 to 4/5 sequence with provisional local trigger
+FIRECORRIDOR health4 frame 782 root 0 0 1310 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 4 mask 3 portal 0 overflow 0 polys 296
+FIREBENCH red 600 VBlanks updates 100 max polygons 1563 overflow 0
+FIREPACKET red 0 1 frame 963 bytes 51092 drop 0
+FIREPACKET red 0 2 frame 964 bytes 50644 drop 0
+FIREPACKET red 0 3 frame 965 bytes 51116 drop 0
+FIREPACKET red 0 4 frame 966 bytes 50784 drop 0
+FIREPACKET red 0 5 frame 967 bytes 50608 drop 0
+FIREPACKET red 0 6 frame 968 bytes 50380 drop 0
+FIREPACKET red 0 7 frame 969 bytes 50380 drop 0
+FIREPACKET red 0 8 frame 970 bytes 50180 drop 0
+FIREPACKET red 0 9 frame 971 bytes 50128 drop 0
+FIREPACKET red 0 10 frame 972 bytes 49476 drop 0
+FIREPACKET red 0 11 frame 973 bytes 48420 drop 0
+FIREPACKET red 0 12 frame 974 bytes 47520 drop 0
+FIREPACKET red 0 13 frame 975 bytes 46828 drop 0
+FIREPACKET red 0 14 frame 976 bytes 45900 drop 0
+FIREPACKET red 0 15 frame 977 bytes 44480 drop 0
+FIREPACKET red 0 16 frame 978 bytes 43408 drop 0
+FIRECORRIDOR red-orbit-0-1 frame 978 root 0 0 1310 yaw 480 heading 0 zoom 0 lands 0 walls 0 hp 4 mask 3 portal 0 overflow 0 polys 237
+FIREPACKET red 0 17 frame 979 bytes 42000 drop 0
+FIREPACKET red 0 18 frame 980 bytes 40456 drop 0
+FIREPACKET red 0 19 frame 981 bytes 38388 drop 0
+FIREPACKET red 0 20 frame 982 bytes 36872 drop 0
+FIREPACKET red 0 21 frame 983 bytes 36380 drop 0
+FIREPACKET red 0 22 frame 984 bytes 35596 drop 0
+FIREPACKET red 0 23 frame 985 bytes 34768 drop 0
+FIREPACKET red 0 24 frame 986 bytes 34732 drop 0
+FIREPACKET red 0 25 frame 987 bytes 33964 drop 0
+FIREPACKET red 0 26 frame 988 bytes 32980 drop 0
+FIREPACKET red 0 27 frame 989 bytes 32372 drop 0
+FIREPACKET red 0 28 frame 990 bytes 32740 drop 0
+FIREPACKET red 0 29 frame 991 bytes 32316 drop 0
+FIREPACKET red 0 30 frame 992 bytes 32008 drop 0
+FIREPACKET red 0 31 frame 993 bytes 31272 drop 0
+FIREPACKET red 0 32 frame 994 bytes 31532 drop 0
+FIRECORRIDOR red-orbit-0-2 frame 994 root 0 0 1310 yaw 992 heading 0 zoom 0 lands 0 walls 0 hp 4 mask 3 portal 0 overflow 0 polys 203
+FIREPACKET red 0 33 frame 995 bytes 31528 drop 0
+FIREPACKET red 0 34 frame 996 bytes 32276 drop 0
+FIREPACKET red 0 35 frame 997 bytes 32672 drop 0
+FIREPACKET red 0 36 frame 998 bytes 32332 drop 0
+FIREPACKET red 0 37 frame 999 bytes 32432 drop 0
+FIREPACKET red 0 38 frame 1000 bytes 32756 drop 0
+FIREPACKET red 0 39 frame 1001 bytes 33028 drop 0
+FIREPACKET red 0 40 frame 1002 bytes 33024 drop 0
+FIREPACKET red 0 41 frame 1003 bytes 33192 drop 0
+FIREPACKET red 0 42 frame 1004 bytes 33832 drop 0
+FIREPACKET red 0 43 frame 1005 bytes 34436 drop 0
+FIREPACKET red 0 44 frame 1006 bytes 34700 drop 0
+FIREPACKET red 0 45 frame 1007 bytes 35016 drop 0
+FIREPACKET red 0 46 frame 1008 bytes 35076 drop 0
+FIREPACKET red 0 47 frame 1009 bytes 35572 drop 0
+FIREPACKET red 0 48 frame 1010 bytes 36076 drop 0
+FIRECORRIDOR red-orbit-0-3 frame 1010 root 0 0 1310 yaw 1504 heading 0 zoom 0 lands 0 walls 0 hp 4 mask 3 portal 0 overflow 0 polys 243
+FIREPACKET red 0 49 frame 1011 bytes 36452 drop 0
+FIREPACKET red 0 50 frame 1012 bytes 37288 drop 0
+FIREPACKET red 0 51 frame 1013 bytes 37404 drop 0
+FIREPACKET red 0 52 frame 1014 bytes 37432 drop 0
+FIREPACKET red 0 53 frame 1015 bytes 38392 drop 0
+FIREPACKET red 0 54 frame 1016 bytes 38944 drop 0
+FIREPACKET red 0 55 frame 1017 bytes 39220 drop 0
+FIREPACKET red 0 56 frame 1018 bytes 39496 drop 0
+FIREPACKET red 0 57 frame 1019 bytes 39804 drop 0
+FIREPACKET red 0 58 frame 1020 bytes 39188 drop 0
+FIREPACKET red 0 59 frame 1021 bytes 39528 drop 0
+FIREPACKET red 0 60 frame 1022 bytes 39592 drop 0
+FIREPACKET red 0 61 frame 1023 bytes 39816 drop 0
+FIREPACKET red 0 62 frame 1024 bytes 39824 drop 0
+FIREPACKET red 0 63 frame 1025 bytes 40064 drop 0
+FIREPACKET red 0 64 frame 1026 bytes 39632 drop 0
+FIRECORRIDOR red-orbit-0-4 frame 1026 root 0 0 1310 yaw 2016 heading 0 zoom 0 lands 0 walls 0 hp 4 mask 3 portal 0 overflow 0 polys 276
+FIREPACKET red 0 65 frame 1027 bytes 39532 drop 0
+FIREPACKET red 0 66 frame 1028 bytes 39472 drop 0
+FIREPACKET red 0 67 frame 1029 bytes 39556 drop 0
+FIREPACKET red 0 68 frame 1030 bytes 39496 drop 0
+FIREPACKET red 0 69 frame 1031 bytes 39324 drop 0
+FIREPACKET red 0 70 frame 1032 bytes 39128 drop 0
+FIREPACKET red 0 71 frame 1033 bytes 39092 drop 0
+FIREPACKET red 0 72 frame 1034 bytes 39048 drop 0
+FIREPACKET red 0 73 frame 1035 bytes 39040 drop 0
+FIREPACKET red 0 74 frame 1036 bytes 39280 drop 0
+FIREPACKET red 0 75 frame 1037 bytes 38616 drop 0
+FIREPACKET red 0 76 frame 1038 bytes 38748 drop 0
+FIREPACKET red 0 77 frame 1039 bytes 37932 drop 0
+FIREPACKET red 0 78 frame 1040 bytes 36632 drop 0
+FIREPACKET red 0 79 frame 1041 bytes 35580 drop 0
+FIREPACKET red 0 80 frame 1042 bytes 35588 drop 0
+FIRECORRIDOR red-orbit-0-5 frame 1042 root 0 0 1310 yaw 2528 heading 0 zoom 0 lands 0 walls 0 hp 4 mask 3 portal 0 overflow 0 polys 247
+FIREPACKET red 0 81 frame 1043 bytes 35196 drop 0
+FIREPACKET red 0 82 frame 1044 bytes 35352 drop 0
+FIREPACKET red 0 83 frame 1045 bytes 35184 drop 0
+FIREPACKET red 0 84 frame 1046 bytes 34832 drop 0
+FIREPACKET red 0 85 frame 1047 bytes 34604 drop 0
+FIREPACKET red 0 86 frame 1048 bytes 34668 drop 0
+FIREPACKET red 0 87 frame 1049 bytes 34404 drop 0
+FIREPACKET red 0 88 frame 1050 bytes 33768 drop 0
+FIREPACKET red 0 89 frame 1051 bytes 32668 drop 0
+FIREPACKET red 0 90 frame 1052 bytes 32424 drop 0
+FIREPACKET red 0 91 frame 1053 bytes 32392 drop 0
+FIREPACKET red 0 92 frame 1054 bytes 31944 drop 0
+FIREPACKET red 0 93 frame 1055 bytes 31604 drop 0
+FIREPACKET red 0 94 frame 1056 bytes 31292 drop 0
+FIREPACKET red 0 95 frame 1057 bytes 31544 drop 0
+FIREPACKET red 0 96 frame 1058 bytes 31604 drop 0
+FIRECORRIDOR red-orbit-0-6 frame 1058 root 0 0 1310 yaw 3040 heading 0 zoom 0 lands 0 walls 0 hp 4 mask 3 portal 0 overflow 0 polys 199
+FIREPACKET red 0 97 frame 1059 bytes 31556 drop 0
+FIREPACKET red 0 98 frame 1060 bytes 32088 drop 0
+FIREPACKET red 0 99 frame 1061 bytes 31696 drop 0
+FIREPACKET red 0 100 frame 1062 bytes 31808 drop 0
+FIREPACKET red 0 101 frame 1063 bytes 32192 drop 0
+FIREPACKET red 0 102 frame 1064 bytes 32700 drop 0
+FIREPACKET red 0 103 frame 1065 bytes 32980 drop 0
+FIREPACKET red 0 104 frame 1066 bytes 33308 drop 0
+FIREPACKET red 0 105 frame 1067 bytes 34008 drop 0
+FIREPACKET red 0 106 frame 1068 bytes 34236 drop 0
+FIREPACKET red 0 107 frame 1069 bytes 34896 drop 0
+FIREPACKET red 0 108 frame 1070 bytes 35808 drop 0
+FIREPACKET red 0 109 frame 1071 bytes 37084 drop 0
+FIREPACKET red 0 110 frame 1072 bytes 37548 drop 0
+FIREPACKET red 0 111 frame 1073 bytes 39416 drop 0
+FIREPACKET red 0 112 frame 1074 bytes 41712 drop 0
+FIRECORRIDOR red-orbit-0-7 frame 1074 root 0 0 1310 yaw 3552 heading 0 zoom 0 lands 0 walls 0 hp 4 mask 3 portal 0 overflow 0 polys 238
+FIREPACKET red 0 113 frame 1075 bytes 43428 drop 0
+FIREPACKET red 0 114 frame 1076 bytes 45040 drop 0
+FIREPACKET red 0 115 frame 1077 bytes 46172 drop 0
+FIREPACKET red 0 116 frame 1078 bytes 46728 drop 0
+FIREPACKET red 0 117 frame 1079 bytes 47136 drop 0
+FIREPACKET red 0 118 frame 1080 bytes 47768 drop 0
+FIREPACKET red 0 119 frame 1081 bytes 48604 drop 0
+FIREPACKET red 0 120 frame 1082 bytes 49364 drop 0
+FIREPACKET red 0 121 frame 1083 bytes 49976 drop 0
+FIREPACKET red 0 122 frame 1084 bytes 50084 drop 0
+FIREPACKET red 0 123 frame 1085 bytes 50676 drop 0
+FIREPACKET red 0 124 frame 1086 bytes 50624 drop 0
+FIREPACKET red 0 125 frame 1087 bytes 50960 drop 0
+FIREPACKET red 0 126 frame 1088 bytes 50760 drop 0
+FIREPACKET red 0 127 frame 1089 bytes 50936 drop 0
+FIREPACKET red 0 128 frame 1090 bytes 50976 drop 0
+FIRECORRIDOR red-orbit-0-8 frame 1090 root 0 0 1310 yaw 4064 heading 0 zoom 0 lands 0 walls 0 hp 4 mask 3 portal 0 overflow 0 polys 296
+FIREPACKETSUMMARY red 0 peak 51116 overflow 0
+FIREPACKET red 1 1 frame 1097 bytes 45928 drop 0
+FIREPACKET red 1 2 frame 1098 bytes 46280 drop 0
+FIREPACKET red 1 3 frame 1099 bytes 46220 drop 0
+FIREPACKET red 1 4 frame 1100 bytes 45740 drop 0
+FIREPACKET red 1 5 frame 1101 bytes 45600 drop 0
+FIREPACKET red 1 6 frame 1102 bytes 46016 drop 0
+FIREPACKET red 1 7 frame 1103 bytes 45492 drop 0
+FIREPACKET red 1 8 frame 1104 bytes 45204 drop 0
+FIREPACKET red 1 9 frame 1105 bytes 44548 drop 0
+FIREPACKET red 1 10 frame 1106 bytes 43932 drop 0
+FIREPACKET red 1 11 frame 1107 bytes 43232 drop 0
+FIREPACKET red 1 12 frame 1108 bytes 42728 drop 0
+FIREPACKET red 1 13 frame 1109 bytes 41812 drop 0
+FIREPACKET red 1 14 frame 1110 bytes 40484 drop 0
+FIREPACKET red 1 15 frame 1111 bytes 38616 drop 0
+FIREPACKET red 1 16 frame 1112 bytes 37104 drop 0
+FIRECORRIDOR red-orbit-1-1 frame 1112 root 0 0 1310 yaw 480 heading 0 zoom 1 lands 0 walls 0 hp 4 mask 3 portal 0 overflow 0 polys 212
+FIREPACKET red 1 17 frame 1113 bytes 35424 drop 0
+FIREPACKET red 1 18 frame 1114 bytes 33704 drop 0
+FIREPACKET red 1 19 frame 1115 bytes 32856 drop 0
+FIREPACKET red 1 20 frame 1116 bytes 32336 drop 0
+FIREPACKET red 1 21 frame 1117 bytes 31356 drop 0
+FIREPACKET red 1 22 frame 1118 bytes 30888 drop 0
+FIREPACKET red 1 23 frame 1119 bytes 30372 drop 0
+FIREPACKET red 1 24 frame 1120 bytes 29972 drop 0
+FIREPACKET red 1 25 frame 1121 bytes 30036 drop 0
+FIREPACKET red 1 26 frame 1122 bytes 29268 drop 0
+FIREPACKET red 1 27 frame 1123 bytes 28868 drop 0
+FIREPACKET red 1 28 frame 1124 bytes 28876 drop 0
+FIREPACKET red 1 29 frame 1125 bytes 28640 drop 0
+FIREPACKET red 1 30 frame 1126 bytes 28584 drop 0
+FIREPACKET red 1 31 frame 1127 bytes 28592 drop 0
+FIREPACKET red 1 32 frame 1128 bytes 28284 drop 0
+FIRECORRIDOR red-orbit-1-2 frame 1128 root 0 0 1310 yaw 992 heading 0 zoom 1 lands 0 walls 0 hp 4 mask 3 portal 0 overflow 0 polys 143
+FIREPACKET red 1 33 frame 1129 bytes 28000 drop 0
+FIREPACKET red 1 34 frame 1130 bytes 28048 drop 0
+FIREPACKET red 1 35 frame 1131 bytes 27696 drop 0
+FIREPACKET red 1 36 frame 1132 bytes 27732 drop 0
+FIREPACKET red 1 37 frame 1133 bytes 28116 drop 0
+FIREPACKET red 1 38 frame 1134 bytes 28152 drop 0
+FIREPACKET red 1 39 frame 1135 bytes 28328 drop 0
+FIREPACKET red 1 40 frame 1136 bytes 28664 drop 0
+FIREPACKET red 1 41 frame 1137 bytes 29120 drop 0
+FIREPACKET red 1 42 frame 1138 bytes 29128 drop 0
+FIREPACKET red 1 43 frame 1139 bytes 29192 drop 0
+FIREPACKET red 1 44 frame 1140 bytes 29816 drop 0
+FIREPACKET red 1 45 frame 1141 bytes 30228 drop 0
+FIREPACKET red 1 46 frame 1142 bytes 30432 drop 0
+FIREPACKET red 1 47 frame 1143 bytes 30908 drop 0
+FIREPACKET red 1 48 frame 1144 bytes 31220 drop 0
+FIRECORRIDOR red-orbit-1-3 frame 1144 root 0 0 1310 yaw 1504 heading 0 zoom 1 lands 0 walls 0 hp 4 mask 3 portal 0 overflow 0 polys 192
+FIREPACKET red 1 49 frame 1145 bytes 31332 drop 0
+FIREPACKET red 1 50 frame 1146 bytes 31888 drop 0
+FIREPACKET red 1 51 frame 1147 bytes 32320 drop 0
+FIREPACKET red 1 52 frame 1148 bytes 32676 drop 0
+FIREPACKET red 1 53 frame 1149 bytes 32560 drop 0
+FIREPACKET red 1 54 frame 1150 bytes 33104 drop 0
+FIREPACKET red 1 55 frame 1151 bytes 33588 drop 0
+FIREPACKET red 1 56 frame 1152 bytes 33548 drop 0
+FIREPACKET red 1 57 frame 1153 bytes 33904 drop 0
+FIREPACKET red 1 58 frame 1154 bytes 33816 drop 0
+FIREPACKET red 1 59 frame 1155 bytes 34552 drop 0
+FIREPACKET red 1 60 frame 1156 bytes 34524 drop 0
+FIREPACKET red 1 61 frame 1157 bytes 34816 drop 0
+FIREPACKET red 1 62 frame 1158 bytes 35132 drop 0
+FIREPACKET red 1 63 frame 1159 bytes 35036 drop 0
+FIREPACKET red 1 64 frame 1160 bytes 35440 drop 0
+FIRECORRIDOR red-orbit-1-4 frame 1160 root 0 0 1310 yaw 2016 heading 0 zoom 1 lands 0 walls 0 hp 4 mask 3 portal 0 overflow 0 polys 241
+FIREPACKET red 1 65 frame 1161 bytes 35440 drop 0
+FIREPACKET red 1 66 frame 1162 bytes 35148 drop 0
+FIREPACKET red 1 67 frame 1163 bytes 35000 drop 0
+FIREPACKET red 1 68 frame 1164 bytes 34644 drop 0
+FIREPACKET red 1 69 frame 1165 bytes 34512 drop 0
+FIREPACKET red 1 70 frame 1166 bytes 34488 drop 0
+FIREPACKET red 1 71 frame 1167 bytes 34260 drop 0
+FIREPACKET red 1 72 frame 1168 bytes 34088 drop 0
+FIREPACKET red 1 73 frame 1169 bytes 33884 drop 0
+FIREPACKET red 1 74 frame 1170 bytes 33144 drop 0
+FIREPACKET red 1 75 frame 1171 bytes 32624 drop 0
+FIREPACKET red 1 76 frame 1172 bytes 32480 drop 0
+FIREPACKET red 1 77 frame 1173 bytes 32412 drop 0
+FIREPACKET red 1 78 frame 1174 bytes 32256 drop 0
+FIREPACKET red 1 79 frame 1175 bytes 32000 drop 0
+FIREPACKET red 1 80 frame 1176 bytes 31816 drop 0
+FIRECORRIDOR red-orbit-1-5 frame 1176 root 0 0 1310 yaw 2528 heading 0 zoom 1 lands 0 walls 0 hp 4 mask 3 portal 0 overflow 0 polys 216
+FIREPACKET red 1 81 frame 1177 bytes 31624 drop 0
+FIREPACKET red 1 82 frame 1178 bytes 31252 drop 0
+FIREPACKET red 1 83 frame 1179 bytes 31692 drop 0
+FIREPACKET red 1 84 frame 1180 bytes 31148 drop 0
+FIREPACKET red 1 85 frame 1181 bytes 30980 drop 0
+FIREPACKET red 1 86 frame 1182 bytes 30568 drop 0
+FIREPACKET red 1 87 frame 1183 bytes 29804 drop 0
+FIREPACKET red 1 88 frame 1184 bytes 29240 drop 0
+FIREPACKET red 1 89 frame 1185 bytes 28696 drop 0
+FIREPACKET red 1 90 frame 1186 bytes 28480 drop 0
+FIREPACKET red 1 91 frame 1187 bytes 28136 drop 0
+FIREPACKET red 1 92 frame 1188 bytes 28072 drop 0
+FIREPACKET red 1 93 frame 1189 bytes 28160 drop 0
+FIREPACKET red 1 94 frame 1190 bytes 28080 drop 0
+FIREPACKET red 1 95 frame 1191 bytes 27916 drop 0
+FIREPACKET red 1 96 frame 1192 bytes 28116 drop 0
+FIRECORRIDOR red-orbit-1-6 frame 1192 root 0 0 1310 yaw 3040 heading 0 zoom 1 lands 0 walls 0 hp 4 mask 3 portal 0 overflow 0 polys 132
+FIREPACKET red 1 97 frame 1193 bytes 27728 drop 0
+FIREPACKET red 1 98 frame 1194 bytes 28248 drop 0
+FIREPACKET red 1 99 frame 1195 bytes 28528 drop 0
+FIREPACKET red 1 100 frame 1196 bytes 28424 drop 0
+FIREPACKET red 1 101 frame 1197 bytes 28088 drop 0
+FIREPACKET red 1 102 frame 1198 bytes 28504 drop 0
+FIREPACKET red 1 103 frame 1199 bytes 28748 drop 0
+FIREPACKET red 1 104 frame 1200 bytes 29148 drop 0
+FIREPACKET red 1 105 frame 1201 bytes 29264 drop 0
+FIREPACKET red 1 106 frame 1202 bytes 29488 drop 0
+FIREPACKET red 1 107 frame 1203 bytes 30116 drop 0
+FIREPACKET red 1 108 frame 1204 bytes 30292 drop 0
+FIREPACKET red 1 109 frame 1205 bytes 30512 drop 0
+FIREPACKET red 1 110 frame 1206 bytes 31136 drop 0
+FIREPACKET red 1 111 frame 1207 bytes 31692 drop 0
+FIREPACKET red 1 112 frame 1208 bytes 32384 drop 0
+FIRECORRIDOR red-orbit-1-7 frame 1208 root 0 0 1310 yaw 3552 heading 0 zoom 1 lands 0 walls 0 hp 4 mask 3 portal 0 overflow 0 polys 207
+FIREPACKET red 1 113 frame 1209 bytes 34624 drop 0
+FIREPACKET red 1 114 frame 1210 bytes 36484 drop 0
+FIREPACKET red 1 115 frame 1211 bytes 38316 drop 0
+FIREPACKET red 1 116 frame 1212 bytes 40236 drop 0
+FIREPACKET red 1 117 frame 1213 bytes 40872 drop 0
+FIREPACKET red 1 118 frame 1214 bytes 42016 drop 0
+FIREPACKET red 1 119 frame 1215 bytes 42564 drop 0
+FIREPACKET red 1 120 frame 1216 bytes 43016 drop 0
+FIREPACKET red 1 121 frame 1217 bytes 43532 drop 0
+FIREPACKET red 1 122 frame 1218 bytes 44176 drop 0
+FIREPACKET red 1 123 frame 1219 bytes 44756 drop 0
+FIREPACKET red 1 124 frame 1220 bytes 44736 drop 0
+FIREPACKET red 1 125 frame 1221 bytes 45108 drop 0
+FIREPACKET red 1 126 frame 1222 bytes 45244 drop 0
+FIREPACKET red 1 127 frame 1223 bytes 45988 drop 0
+FIREPACKET red 1 128 frame 1224 bytes 45916 drop 0
+FIRECORRIDOR red-orbit-1-8 frame 1224 root 0 0 1310 yaw 4064 heading 0 zoom 1 lands 0 walls 0 hp 4 mask 3 portal 0 overflow 0 polys 288
+FIREPACKETSUMMARY red 1 peak 46280 overflow 0
+PASS C no repeated damage after provisional one-time contact
+FIRECORRIDOR shelf-edge frame 1280 root 160 0 1500 yaw 0 heading 0 zoom 0 lands 0 walls 11 hp 4 mask 3 portal 0 overflow 0 polys 277
+PASS C purple raised shelf blocks grounded walk
+FIRECORRIDOR shelf frame 1318 root 160 -85 1650 yaw 0 heading 0 zoom 0 lands 1 walls 16 hp 4 mask 11 portal 0 overflow 0 polys 263
+PASS C jump lands on violet shelf and gold sparkle
+FIRECORRIDOR old-limit frame 1394 root 160 0 2080 yaw 0 heading 0 zoom 0 lands 2 walls 42 hp 4 mask 11 portal 0 overflow 0 polys 263
+PASS C previous boundary reaches later dark interior
+FIRECORRIDOR late-puff frame 1413 root 160 0 2250 yaw 0 heading 0 zoom 0 lands 2 walls 42 hp 3 mask 27 portal 0 overflow 0 polys 255
+PASS C pale puff and observed 4/5 to 3/5 sequence
+FIRECORRIDOR late-health3 frame 1457 root 160 0 2250 yaw 0 heading 0 zoom 0 lands 2 walls 42 hp 3 mask 27 portal 0 overflow 0 polys 255
+FIRECORRIDOR late-zero frame 1502 root 0 0 2500 yaw 0 heading 0 zoom 0 lands 2 walls 42 hp 0 mask 27 portal 0 overflow 0 polys 248
+PASS C observed 3/5 to 0/5 remains in playable scene
+FIRECORRIDOR late-move-zero frame 1532 root 0 0 2780 yaw 0 heading 0 zoom 0 lands 2 walls 42 hp 0 mask 59 portal 0 overflow 0 polys 250
+PASS C continued movement and gold contact at zero HUD, no inferred end
+FIRECORRIDOR late-leaf frame 1559 root 250 0 2780 yaw 0 heading 1024 zoom 0 lands 2 walls 42 hp 0 mask 59 portal 0 overflow 0 polys 262
+PASS C green leaf form approached without invented reward or attack
+FIRECORRIDOR late-wedge frame 1687 root -200 -80 3190 yaw 0 heading 0 zoom 0 lands 3 walls 62 hp 0 mask 123 portal 0 overflow 0 polys 256
+PASS C jump at 0/5 lands on local triangular purple ledge
+FIRECORRIDOR late-rings frame 1748 root -200 0 3550 yaw 0 heading 0 zoom 0 lands 4 walls 70 hp 0 mask 123 portal 0 overflow 0 polys 250
+FIREBENCH late 600 VBlanks updates 100 max polygons 1480 overflow 0
+PASS C later red concentric pad and hanging forms reachable at 0/5
+FIRECORRIDOR old-late-limit frame 1964 root -200 0 3880 yaw 0 heading 0 zoom 0 lands 4 walls 70 hp 0 mask 123 portal 0 overflow 0 polys 189
+PASS C narrow continuation from previous local boundary
+FIRECORRIDOR final-health1 frame 2000 root -200 0 4210 yaw 0 heading 0 zoom 0 lands 4 walls 70 hp 1 mask 123 portal 0 overflow 0 polys 125
+PASS C observed zero to one HUD recovery with provisional trigger
+FIRECORRIDOR final-cluster frame 2058 root -200 0 4660 yaw 0 heading 0 zoom 0 lands 4 walls 80 hp 1 mask 123 portal 0 overflow 0 polys 55
+PASS C overhead violet cluster and local narrow passage boundary
+FIRECORRIDOR final-ring-return frame 2171 root -200 0 3550 yaw 0 heading 2048 zoom 0 lands 4 walls 80 hp 1 mask 123 portal 0 overflow 0 polys 250
+PASS C return to concentric pad and pale puff, HP retained
+FIRECORRIDOR final-yellow frame 2289 root 950 0 3550 yaw 0 heading 1024 zoom 0 lands 4 walls 80 hp 1 mask 251 portal 0 overflow 0 polys 23
+PASS C lateral route to bright yellow polygon
+FIRECORRIDOR final-enter frame 2306 root 1100 0 3550 yaw 0 heading 1024 zoom 0 lands 4 walls 80 hp 1 mask 251 portal 1 overflow 0 polys 0
+PASS C bright opening reached; no original destination asserted
+FIRECORRIDOR final-black frame 2326 root 1100 0 3550 yaw 0 heading 1024 zoom 0 lands 4 walls 80 hp 1 mask 251 portal 2 overflow 0 polys 0
+PASS C black transition consistent with recording
+FIRECORRIDOR final-return frame 2416 root 0 0 0 yaw 0 heading 0 zoom 0 lands 4 walls 80 hp 1 mask 251 portal 3 overflow 0 polys 366
+PASS C local replay of observed interior return retaining 1/5; skipped unverified exterior
+FIRECORRIDOR limit frame 2467 root 0 0 480 yaw 0 heading 0 zoom 0 lands 4 walls 80 hp 0 mask 251 portal 3 overflow 0 polys 342
+PASS C observed 1/5 to 0/5 reaction after return, no invented ending
+PASS FIRECORRIDOR actual area route and two orbit groups
+Lightrec RAM usage: IR 137 KiB, CODE 615 KiB, MIPS 121 KiB, TOTAL 3579 KiB, avg. IPI 5.046166

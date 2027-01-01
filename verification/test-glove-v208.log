@@ -1,0 +1,35 @@
+PASS only the free glove draw changes; the previous gripping hand, wrist, animation, textures, and physics source are exact
+exe humanphaseexact PASS exact state; actual free-glove marker-local support; 8 views; 6 changed; 334 pixels; maximum support 130
+exe humanwalk PASS exact state; actual free-glove marker-local support; 31 views; 27 changed; 364 pixels; maximum support 77
+exe pale glove angle 3 (np.int64(93), np.int64(13), np.int64(12), np.int64(123), np.int64(17), np.int64(13))
+exe pale glove angle 4 (np.int64(67), np.int64(10), np.int64(10), np.int64(101), np.int64(14), np.int64(12))
+exe pale glove angle 5 (np.int64(71), np.int64(11), np.int64(11), np.int64(74), np.int64(12), np.int64(11))
+exe full PASS 240 controls, bird/flyer records exact except render counters; 320 images; 183 changed, 5550 pixels, maximum 85 per image. The targeted actual marker independently proves support.
+exe escortpacket2 2816 actual packet/state records; peak 101688 zero drops; benchmark timing identical
+exe sandplant 256 actual packet/state records; peak 61148 zero drops; benchmark timing identical
+exe firecorridor 512 actual packet/state records; peak 67696 zero drops; benchmark timing identical
+exe moonhazard-pace exact tested contact/damage sequence and only +1 normal orbit VBlank (close unchanged): [('144', '576'), ('128', '554'), ('28', '112')] [('144', '576'), ('128', '555'), ('28', '112')]
+exe moonhazardclose-pace exact tested contact/damage sequence and only +1 normal orbit VBlank (close unchanged): [('144', '576'), ('128', '564'), ('28', '112')] [('144', '576'), ('128', '564'), ('28', '112')]
+exe moonpillarallfast 72/72 no interior vertex contacts, >=5 plane separation; 2 absent envelope samples rechecked
+exe moonpillarallnearangle 72/72 no contacts, all actual envelope samples
+cue humanphaseexact PASS exact state; actual free-glove marker-local support; 8 views; 6 changed; 334 pixels; maximum support 130
+cue humanwalk PASS exact state; actual free-glove marker-local support; 31 views; 27 changed; 364 pixels; maximum support 77
+cue pale glove angle 3 (np.int64(93), np.int64(13), np.int64(12), np.int64(123), np.int64(17), np.int64(13))
+cue pale glove angle 4 (np.int64(67), np.int64(10), np.int64(10), np.int64(101), np.int64(14), np.int64(12))
+cue pale glove angle 5 (np.int64(71), np.int64(11), np.int64(11), np.int64(74), np.int64(12), np.int64(11))
+cue full PASS 240 controls, bird/flyer records exact except render counters; 320 images; 183 changed, 5550 pixels, maximum 85 per image. The targeted actual marker independently proves support.
+cue escortpacket2 2816 actual packet/state records; peak 101688 zero drops; benchmark timing identical
+cue sandplant 256 actual packet/state records; peak 61148 zero drops; benchmark timing identical
+cue firecorridor 512 actual packet/state records; peak 67696 zero drops; benchmark timing identical
+cue moonhazard-pace exact tested contact/damage sequence and only +1 normal orbit VBlank (close unchanged): [('144', '576'), ('128', '554'), ('28', '112')] [('144', '576'), ('128', '555'), ('28', '112')]
+cue moonhazardclose-pace exact tested contact/damage sequence and only +1 normal orbit VBlank (close unchanged): [('144', '576'), ('128', '564'), ('28', '112')] [('144', '576'), ('128', '564'), ('28', '112')]
+cue moonpillarallfast 72/72 no interior vertex contacts, >=5 plane separation; 2 absent envelope samples rechecked
+cue moonpillarallnearangle 72/72 no contacts, all actual envelope samples
+full EXE/CUE exact 320
+humanphaseexact EXE/CUE exact 8
+humanwalk EXE/CUE exact 31
+escortpacket2 EXE/CUE exact 352
+sandplant EXE/CUE exact 23
+firecorridor EXE/CUE exact 58
+moonhazard-pace EXE/CUE exact 40
+moonhazardclose-pace EXE/CUE exact 40

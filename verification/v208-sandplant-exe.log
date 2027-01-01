@@ -1,0 +1,319 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v208-glove-shape3/build/malice-calibration.exe[+cue] (1601536 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:56
+End 00:12:56 (sector 956)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+SANDPLANT entry frame 79 root 0 133 0 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 mask 0 plant 0 overflow 0 polys 543
+PASS C selector 6/1/7 distinct dark sandy area
+SANDPLANT clearing frame 146 root 0 0 650 yaw 0 heading 0 zoom 0 lands 0 walls 0 hp 5 mask 1 plant 0 overflow 0 polys 496
+PASS C slope to ochre clearing, golden contact without health change
+PASS C raised mossy rock blocks grounded movement
+PASS C jump lands on rock and contacts second route gold object
+PASS C jump off raised rock onto ramp base
+SANDPLANT ramp frame 340 root 0 -113 1860 yaw 0 heading 0 zoom 0 lands 2 walls 10 hp 5 mask 13 plant 0 overflow 0 polys 418
+PASS C traversable violet ramp, local gold spark
+SANDPLANT approach frame 372 root 0 -213 2160 yaw 0 heading 0 zoom 0 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 427
+PASS C orange-green plant approach, no unverified damage or reward
+SANDPLANT approach-close frame 376 root 0 -213 2160 yaw 0 heading 0 zoom 1 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 394
+SANDPLANT side frame 392 root -100 -213 2160 yaw 0 heading 3072 zoom 0 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 419
+SANDPLANT side-close frame 396 root -100 -213 2160 yaw 0 heading 3072 zoom 1 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 393
+SANDPACKET 0 1 frame 401 bytes 60460 drop 0
+SANDPACKET 0 2 frame 402 bytes 61100 drop 0
+SANDPACKET 0 3 frame 403 bytes 60940 drop 0
+SANDPACKET 0 4 frame 404 bytes 61148 drop 0
+SANDPACKET 0 5 frame 405 bytes 61040 drop 0
+SANDPACKET 0 6 frame 406 bytes 60856 drop 0
+SANDPACKET 0 7 frame 407 bytes 61048 drop 0
+SANDPACKET 0 8 frame 408 bytes 60772 drop 0
+SANDPACKET 0 9 frame 409 bytes 60876 drop 0
+SANDPACKET 0 10 frame 410 bytes 60180 drop 0
+SANDPACKET 0 11 frame 411 bytes 59384 drop 0
+SANDPACKET 0 12 frame 412 bytes 58324 drop 0
+SANDPACKET 0 13 frame 413 bytes 58580 drop 0
+SANDPACKET 0 14 frame 414 bytes 57728 drop 0
+SANDPACKET 0 15 frame 415 bytes 56804 drop 0
+SANDPACKET 0 16 frame 416 bytes 54880 drop 0
+SANDPLANT orbit-0-1 frame 416 root -100 -213 2160 yaw 480 heading 3072 zoom 0 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 449
+SANDPACKET 0 17 frame 417 bytes 52776 drop 0
+SANDPACKET 0 18 frame 418 bytes 51124 drop 0
+SANDPACKET 0 19 frame 419 bytes 48080 drop 0
+SANDPACKET 0 20 frame 420 bytes 46504 drop 0
+SANDPACKET 0 21 frame 421 bytes 44524 drop 0
+SANDPACKET 0 22 frame 422 bytes 42320 drop 0
+SANDPACKET 0 23 frame 423 bytes 41236 drop 0
+SANDPACKET 0 24 frame 424 bytes 39384 drop 0
+SANDPACKET 0 25 frame 425 bytes 39004 drop 0
+SANDPACKET 0 26 frame 426 bytes 38256 drop 0
+SANDPACKET 0 27 frame 427 bytes 37352 drop 0
+SANDPACKET 0 28 frame 428 bytes 36916 drop 0
+SANDPACKET 0 29 frame 429 bytes 36364 drop 0
+SANDPACKET 0 30 frame 430 bytes 36248 drop 0
+SANDPACKET 0 31 frame 431 bytes 35956 drop 0
+SANDPACKET 0 32 frame 432 bytes 35700 drop 0
+SANDPLANT orbit-0-2 frame 432 root -100 -213 2160 yaw 992 heading 3072 zoom 0 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 422
+SANDPACKET 0 33 frame 433 bytes 36040 drop 0
+SANDPACKET 0 34 frame 434 bytes 35692 drop 0
+SANDPACKET 0 35 frame 435 bytes 35580 drop 0
+SANDPACKET 0 36 frame 436 bytes 35436 drop 0
+SANDPACKET 0 37 frame 437 bytes 35820 drop 0
+SANDPACKET 0 38 frame 438 bytes 36636 drop 0
+SANDPACKET 0 39 frame 439 bytes 36728 drop 0
+SANDPACKET 0 40 frame 440 bytes 37016 drop 0
+SANDPACKET 0 41 frame 441 bytes 37188 drop 0
+SANDPACKET 0 42 frame 442 bytes 38356 drop 0
+SANDPACKET 0 43 frame 443 bytes 38036 drop 0
+SANDPACKET 0 44 frame 444 bytes 38628 drop 0
+SANDPACKET 0 45 frame 445 bytes 39472 drop 0
+SANDPACKET 0 46 frame 446 bytes 40092 drop 0
+SANDPACKET 0 47 frame 447 bytes 40124 drop 0
+SANDPACKET 0 48 frame 448 bytes 40820 drop 0
+SANDPLANT orbit-0-3 frame 448 root -100 -213 2160 yaw 1504 heading 3072 zoom 0 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 496
+SANDPACKET 0 49 frame 449 bytes 41428 drop 0
+SANDPACKET 0 50 frame 450 bytes 41796 drop 0
+SANDPACKET 0 51 frame 451 bytes 41984 drop 0
+SANDPACKET 0 52 frame 452 bytes 42636 drop 0
+SANDPACKET 0 53 frame 453 bytes 42856 drop 0
+SANDPACKET 0 54 frame 454 bytes 42456 drop 0
+SANDPACKET 0 55 frame 455 bytes 42612 drop 0
+SANDPACKET 0 56 frame 456 bytes 43168 drop 0
+SANDPACKET 0 57 frame 457 bytes 43276 drop 0
+SANDPACKET 0 58 frame 458 bytes 43304 drop 0
+SANDPACKET 0 59 frame 459 bytes 43176 drop 0
+SANDPACKET 0 60 frame 460 bytes 42976 drop 0
+SANDPACKET 0 61 frame 461 bytes 43544 drop 0
+SANDPACKET 0 62 frame 462 bytes 43276 drop 0
+SANDPACKET 0 63 frame 463 bytes 43640 drop 0
+SANDPACKET 0 64 frame 464 bytes 43768 drop 0
+SANDPLANT orbit-0-4 frame 464 root -100 -213 2160 yaw 2016 heading 3072 zoom 0 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 478
+SANDPACKET 0 65 frame 465 bytes 43320 drop 0
+SANDPACKET 0 66 frame 466 bytes 43464 drop 0
+SANDPACKET 0 67 frame 467 bytes 43096 drop 0
+SANDPACKET 0 68 frame 468 bytes 43300 drop 0
+SANDPACKET 0 69 frame 469 bytes 43020 drop 0
+SANDPACKET 0 70 frame 470 bytes 42616 drop 0
+SANDPACKET 0 71 frame 471 bytes 42240 drop 0
+SANDPACKET 0 72 frame 472 bytes 42196 drop 0
+SANDPACKET 0 73 frame 473 bytes 41876 drop 0
+SANDPACKET 0 74 frame 474 bytes 41776 drop 0
+SANDPACKET 0 75 frame 475 bytes 41560 drop 0
+SANDPACKET 0 76 frame 476 bytes 40912 drop 0
+SANDPACKET 0 77 frame 477 bytes 40548 drop 0
+SANDPACKET 0 78 frame 478 bytes 39692 drop 0
+SANDPACKET 0 79 frame 479 bytes 39532 drop 0
+SANDPACKET 0 80 frame 480 bytes 38804 drop 0
+SANDPLANT orbit-0-5 frame 480 root -100 -213 2160 yaw 2528 heading 3072 zoom 0 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 451
+SANDPACKET 0 81 frame 481 bytes 38484 drop 0
+SANDPACKET 0 82 frame 482 bytes 37424 drop 0
+SANDPACKET 0 83 frame 483 bytes 37052 drop 0
+SANDPACKET 0 84 frame 484 bytes 36384 drop 0
+SANDPACKET 0 85 frame 485 bytes 36136 drop 0
+SANDPACKET 0 86 frame 486 bytes 35168 drop 0
+SANDPACKET 0 87 frame 487 bytes 34608 drop 0
+SANDPACKET 0 88 frame 488 bytes 33708 drop 0
+SANDPACKET 0 89 frame 489 bytes 33300 drop 0
+SANDPACKET 0 90 frame 490 bytes 32748 drop 0
+SANDPACKET 0 91 frame 491 bytes 32312 drop 0
+SANDPACKET 0 92 frame 492 bytes 32256 drop 0
+SANDPACKET 0 93 frame 493 bytes 32324 drop 0
+SANDPACKET 0 94 frame 494 bytes 32380 drop 0
+SANDPACKET 0 95 frame 495 bytes 32320 drop 0
+SANDPACKET 0 96 frame 496 bytes 31880 drop 0
+SANDPLANT orbit-0-6 frame 496 root -100 -213 2160 yaw 3040 heading 3072 zoom 0 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 364
+SANDPACKET 0 97 frame 497 bytes 31912 drop 0
+SANDPACKET 0 98 frame 498 bytes 32220 drop 0
+SANDPACKET 0 99 frame 499 bytes 32596 drop 0
+SANDPACKET 0 100 frame 500 bytes 32564 drop 0
+SANDPACKET 0 101 frame 501 bytes 33340 drop 0
+SANDPACKET 0 102 frame 502 bytes 33396 drop 0
+SANDPACKET 0 103 frame 503 bytes 33768 drop 0
+SANDPACKET 0 104 frame 504 bytes 33960 drop 0
+SANDPACKET 0 105 frame 505 bytes 34408 drop 0
+SANDPACKET 0 106 frame 506 bytes 35432 drop 0
+SANDPACKET 0 107 frame 507 bytes 36460 drop 0
+SANDPACKET 0 108 frame 508 bytes 37980 drop 0
+SANDPACKET 0 109 frame 509 bytes 39280 drop 0
+SANDPACKET 0 110 frame 510 bytes 40312 drop 0
+SANDPACKET 0 111 frame 511 bytes 42280 drop 0
+SANDPACKET 0 112 frame 512 bytes 43988 drop 0
+SANDPLANT orbit-0-7 frame 512 root -100 -213 2160 yaw 3552 heading 3072 zoom 0 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 423
+SANDPACKET 0 113 frame 513 bytes 45796 drop 0
+SANDPACKET 0 114 frame 514 bytes 48876 drop 0
+SANDPACKET 0 115 frame 515 bytes 50740 drop 0
+SANDPACKET 0 116 frame 516 bytes 53168 drop 0
+SANDPACKET 0 117 frame 517 bytes 54492 drop 0
+SANDPACKET 0 118 frame 518 bytes 55708 drop 0
+SANDPACKET 0 119 frame 519 bytes 57120 drop 0
+SANDPACKET 0 120 frame 520 bytes 58424 drop 0
+SANDPACKET 0 121 frame 521 bytes 59072 drop 0
+SANDPACKET 0 122 frame 522 bytes 59260 drop 0
+SANDPACKET 0 123 frame 523 bytes 59420 drop 0
+SANDPACKET 0 124 frame 524 bytes 60104 drop 0
+SANDPACKET 0 125 frame 525 bytes 60148 drop 0
+SANDPACKET 0 126 frame 526 bytes 60664 drop 0
+SANDPACKET 0 127 frame 527 bytes 60968 drop 0
+SANDPACKET 0 128 frame 528 bytes 60536 drop 0
+SANDPLANT orbit-0-8 frame 528 root -100 -213 2160 yaw 4064 heading 3072 zoom 0 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 419
+SANDPACKETSUMMARY 0 peak 61148 overflow 0
+SANDPACKET 1 1 frame 535 bytes 58500 drop 0
+SANDPACKET 1 2 frame 536 bytes 58668 drop 0
+SANDPACKET 1 3 frame 537 bytes 58752 drop 0
+SANDPACKET 1 4 frame 538 bytes 58504 drop 0
+SANDPACKET 1 5 frame 539 bytes 58432 drop 0
+SANDPACKET 1 6 frame 540 bytes 58328 drop 0
+SANDPACKET 1 7 frame 541 bytes 58100 drop 0
+SANDPACKET 1 8 frame 542 bytes 58396 drop 0
+SANDPACKET 1 9 frame 543 bytes 58036 drop 0
+SANDPACKET 1 10 frame 544 bytes 57308 drop 0
+SANDPACKET 1 11 frame 545 bytes 56396 drop 0
+SANDPACKET 1 12 frame 546 bytes 55892 drop 0
+SANDPACKET 1 13 frame 547 bytes 53980 drop 0
+SANDPACKET 1 14 frame 548 bytes 53800 drop 0
+SANDPACKET 1 15 frame 549 bytes 51932 drop 0
+SANDPACKET 1 16 frame 550 bytes 50276 drop 0
+SANDPLANT orbit-1-1 frame 550 root -100 -213 2160 yaw 480 heading 3072 zoom 1 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 453
+SANDPACKET 1 17 frame 551 bytes 48584 drop 0
+SANDPACKET 1 18 frame 552 bytes 45624 drop 0
+SANDPACKET 1 19 frame 553 bytes 44128 drop 0
+SANDPACKET 1 20 frame 554 bytes 41800 drop 0
+SANDPACKET 1 21 frame 555 bytes 39780 drop 0
+SANDPACKET 1 22 frame 556 bytes 38372 drop 0
+SANDPACKET 1 23 frame 557 bytes 37004 drop 0
+SANDPACKET 1 24 frame 558 bytes 36504 drop 0
+SANDPACKET 1 25 frame 559 bytes 35252 drop 0
+SANDPACKET 1 26 frame 560 bytes 34812 drop 0
+SANDPACKET 1 27 frame 561 bytes 34196 drop 0
+SANDPACKET 1 28 frame 562 bytes 33816 drop 0
+SANDPACKET 1 29 frame 563 bytes 33304 drop 0
+SANDPACKET 1 30 frame 564 bytes 33392 drop 0
+SANDPACKET 1 31 frame 565 bytes 33536 drop 0
+SANDPACKET 1 32 frame 566 bytes 33384 drop 0
+SANDPLANT orbit-1-2 frame 566 root -100 -213 2160 yaw 992 heading 3072 zoom 1 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 395
+SANDPACKET 1 33 frame 567 bytes 33064 drop 0
+SANDPACKET 1 34 frame 568 bytes 32708 drop 0
+SANDPACKET 1 35 frame 569 bytes 32532 drop 0
+SANDPACKET 1 36 frame 570 bytes 32616 drop 0
+SANDPACKET 1 37 frame 571 bytes 32332 drop 0
+SANDPACKET 1 38 frame 572 bytes 32512 drop 0
+SANDPACKET 1 39 frame 573 bytes 32764 drop 0
+SANDPACKET 1 40 frame 574 bytes 33300 drop 0
+SANDPACKET 1 41 frame 575 bytes 34096 drop 0
+SANDPACKET 1 42 frame 576 bytes 35424 drop 0
+SANDPACKET 1 43 frame 577 bytes 35440 drop 0
+SANDPACKET 1 44 frame 578 bytes 35688 drop 0
+SANDPACKET 1 45 frame 579 bytes 36072 drop 0
+SANDPACKET 1 46 frame 580 bytes 36584 drop 0
+SANDPACKET 1 47 frame 581 bytes 37136 drop 0
+SANDPACKET 1 48 frame 582 bytes 37444 drop 0
+SANDPLANT orbit-1-3 frame 582 root -100 -213 2160 yaw 1504 heading 3072 zoom 1 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 457
+SANDPACKET 1 49 frame 583 bytes 38256 drop 0
+SANDPACKET 1 50 frame 584 bytes 39292 drop 0
+SANDPACKET 1 51 frame 585 bytes 39612 drop 0
+SANDPACKET 1 52 frame 586 bytes 39568 drop 0
+SANDPACKET 1 53 frame 587 bytes 39648 drop 0
+SANDPACKET 1 54 frame 588 bytes 40564 drop 0
+SANDPACKET 1 55 frame 589 bytes 41088 drop 0
+SANDPACKET 1 56 frame 590 bytes 40684 drop 0
+SANDPACKET 1 57 frame 591 bytes 40868 drop 0
+SANDPACKET 1 58 frame 592 bytes 40956 drop 0
+SANDPACKET 1 59 frame 593 bytes 40888 drop 0
+SANDPACKET 1 60 frame 594 bytes 40832 drop 0
+SANDPACKET 1 61 frame 595 bytes 40784 drop 0
+SANDPACKET 1 62 frame 596 bytes 40936 drop 0
+SANDPACKET 1 63 frame 597 bytes 40844 drop 0
+SANDPACKET 1 64 frame 598 bytes 40592 drop 0
+SANDPLANT orbit-1-4 frame 598 root -100 -213 2160 yaw 2016 heading 3072 zoom 1 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 462
+SANDPACKET 1 65 frame 599 bytes 40764 drop 0
+SANDPACKET 1 66 frame 600 bytes 40948 drop 0
+SANDPACKET 1 67 frame 601 bytes 40808 drop 0
+SANDPACKET 1 68 frame 602 bytes 40712 drop 0
+SANDPACKET 1 69 frame 603 bytes 40208 drop 0
+SANDPACKET 1 70 frame 604 bytes 40120 drop 0
+SANDPACKET 1 71 frame 605 bytes 39672 drop 0
+SANDPACKET 1 72 frame 606 bytes 39332 drop 0
+SANDPACKET 1 73 frame 607 bytes 39388 drop 0
+SANDPACKET 1 74 frame 608 bytes 38840 drop 0
+SANDPACKET 1 75 frame 609 bytes 38948 drop 0
+SANDPACKET 1 76 frame 610 bytes 37964 drop 0
+SANDPACKET 1 77 frame 611 bytes 36988 drop 0
+SANDPACKET 1 78 frame 612 bytes 36664 drop 0
+SANDPACKET 1 79 frame 613 bytes 36104 drop 0
+SANDPACKET 1 80 frame 614 bytes 35528 drop 0
+SANDPLANT orbit-1-5 frame 614 root -100 -213 2160 yaw 2528 heading 3072 zoom 1 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 386
+SANDPACKET 1 81 frame 615 bytes 35096 drop 0
+SANDPACKET 1 82 frame 616 bytes 34600 drop 0
+SANDPACKET 1 83 frame 617 bytes 33900 drop 0
+SANDPACKET 1 84 frame 618 bytes 33140 drop 0
+SANDPACKET 1 85 frame 619 bytes 31872 drop 0
+SANDPACKET 1 86 frame 620 bytes 31092 drop 0
+SANDPACKET 1 87 frame 621 bytes 31068 drop 0
+SANDPACKET 1 88 frame 622 bytes 30360 drop 0
+SANDPACKET 1 89 frame 623 bytes 30092 drop 0
+SANDPACKET 1 90 frame 624 bytes 29824 drop 0
+SANDPACKET 1 91 frame 625 bytes 29788 drop 0
+SANDPACKET 1 92 frame 626 bytes 29592 drop 0
+SANDPACKET 1 93 frame 627 bytes 29560 drop 0
+SANDPACKET 1 94 frame 628 bytes 29756 drop 0
+SANDPACKET 1 95 frame 629 bytes 29652 drop 0
+SANDPACKET 1 96 frame 630 bytes 29680 drop 0
+SANDPLANT orbit-1-6 frame 630 root -100 -213 2160 yaw 3040 heading 3072 zoom 1 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 275
+SANDPACKET 1 97 frame 631 bytes 29612 drop 0
+SANDPACKET 1 98 frame 632 bytes 29512 drop 0
+SANDPACKET 1 99 frame 633 bytes 29108 drop 0
+SANDPACKET 1 100 frame 634 bytes 29580 drop 0
+SANDPACKET 1 101 frame 635 bytes 29712 drop 0
+SANDPACKET 1 102 frame 636 bytes 29468 drop 0
+SANDPACKET 1 103 frame 637 bytes 29892 drop 0
+SANDPACKET 1 104 frame 638 bytes 30068 drop 0
+SANDPACKET 1 105 frame 639 bytes 30704 drop 0
+SANDPACKET 1 106 frame 640 bytes 30644 drop 0
+SANDPACKET 1 107 frame 641 bytes 31556 drop 0
+SANDPACKET 1 108 frame 642 bytes 32320 drop 0
+SANDPACKET 1 109 frame 643 bytes 34100 drop 0
+SANDPACKET 1 110 frame 644 bytes 35716 drop 0
+SANDPACKET 1 111 frame 645 bytes 36928 drop 0
+SANDPACKET 1 112 frame 646 bytes 38144 drop 0
+SANDPLANT orbit-1-7 frame 646 root -100 -213 2160 yaw 3552 heading 3072 zoom 1 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 363
+SANDPACKET 1 113 frame 647 bytes 39804 drop 0
+SANDPACKET 1 114 frame 648 bytes 42380 drop 0
+SANDPACKET 1 115 frame 649 bytes 45200 drop 0
+SANDPACKET 1 116 frame 650 bytes 47928 drop 0
+SANDPACKET 1 117 frame 651 bytes 49436 drop 0
+SANDPACKET 1 118 frame 652 bytes 51556 drop 0
+SANDPACKET 1 119 frame 653 bytes 53740 drop 0
+SANDPACKET 1 120 frame 654 bytes 54936 drop 0
+SANDPACKET 1 121 frame 655 bytes 56032 drop 0
+SANDPACKET 1 122 frame 656 bytes 56752 drop 0
+SANDPACKET 1 123 frame 657 bytes 57044 drop 0
+SANDPACKET 1 124 frame 658 bytes 57648 drop 0
+SANDPACKET 1 125 frame 659 bytes 57976 drop 0
+SANDPACKET 1 126 frame 660 bytes 58620 drop 0
+SANDPACKET 1 127 frame 661 bytes 58428 drop 0
+SANDPACKET 1 128 frame 662 bytes 58752 drop 0
+SANDPLANT orbit-1-8 frame 662 root -100 -213 2160 yaw 4064 heading 3072 zoom 1 lands 2 walls 10 hp 5 mask 29 plant 1 overflow 0 polys 393
+SANDPACKETSUMMARY 1 peak 58752 overflow 0
+PASS SANDPLANT 600 VBlanks updates 120 max polygons 1968 overflow 0
+Lightrec RAM usage: IR 134 KiB, CODE 578 KiB, MIPS 112 KiB, TOTAL 3529 KiB, avg. IPI 5.143577

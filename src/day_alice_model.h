@@ -319,7 +319,28 @@ static void day_a_shoe(Pos ankle,int side){
 /* C730 and user-10/11: small pale angular hand with distinct
  * finger silhouettes; exact glove/skin material differs by lighting.
  * Retain the native wrist and Bat grip positions. */
+/* User still 10 shows a wider angular free ivory glove, with a
+ * compact palm and three flattened, staggered fingertips. Keep the
+ * wrist, free thumb envelope and the carried Bat grip unchanged. */
+static __attribute__((noinline)) void day_a_free_hand(Pos w,int side){
+ Pos p[4]={{w.x-8,w.y-5,w.z-6},{w.x+8,w.y-5,w.z-6},{w.x+8,w.y-5,w.z+6},{w.x-8,w.y-5,w.z+6}};
+ Pos q[4]={{w.x-13,w.y+10,w.z-7},{w.x+13,w.y+10,w.z-7},{w.x+13,w.y+10,w.z+7},{w.x-13,w.y+10,w.z+7}};
+ for(int k=0;k<4;k++){int n=(k+1)%4;unsigned col=k&1?0xd4ded1:0xf9f4dc;a_quad(p[k],p[n],q[k],q[n],col);}
+ a_quad(p[0],p[1],p[3],p[2],0xfff8e6);a_quad(q[0],q[1],q[3],q[2],0xe9ebd4);
+ // Closed tapered wedges, flat ends rather than three pointed spikes.
+ for(int i=-1;i<=1;i++){
+  int x=w.x+i*8,y=w.y+9,z=w.z+2,h=i==0?11:8;
+  Pos a={x-4,y,z-4},b={x+4,y,z+4};
+  Pos e={x-3,y+h,z},f={x+3,y+h,z};
+  // Four closed triangular faces, broad terminal edge; no extra
+  // primitive cost over the former pointed fingertip.
+  a_tri(a,b,e,0xfff8e6);a_tri(b,f,e,0xd3dccd);
+  a_tri(a,e,f,0xe3e9d8);a_tri(a,f,b,0xc3cdbf);
+ }
+ a_tri((Pos){w.x-side*11,w.y,w.z},(Pos){w.x-side*16,w.y+9,w.z+2},(Pos){w.x-side*9,w.y+11,w.z+5},0xf3efda);
+}
 static void day_a_hand(Pos w,int side,int gripping){
+ if(!gripping){day_a_free_hand(w,side);return;}
  int r=gripping?8:10,depth=7,top=gripping?8:7,end=gripping?6:11;
  Pos p[4]={{w.x-top,w.y-5,w.z-depth},{w.x+top,w.y-5,w.z-depth},{w.x+top,w.y-5,w.z+depth},{w.x-top,w.y-5,w.z+depth}};
  Pos q[4]={{w.x-r+1,w.y+end,w.z-depth},{w.x+r-1,w.y+end,w.z-depth},{w.x+r-1,w.y+end,w.z+depth},{w.x-r+1,w.y+end,w.z+depth}};
