@@ -12,6 +12,8 @@ typedef struct {DISPENV disp; DRAWENV draw; uint32_t ot[OT_LEN]; unsigned char p
 static Buff db[2];static int active;static unsigned char *next;
 static unsigned char pad[2][34] __attribute__((aligned(4)));static short tex[64*32] __attribute__((aligned(4)));
 static uint16_t tpage,facepage;
+/* Upper VRAM face tiles are reused by the cat and day scenes. */
+static unsigned forest_face_dirty;
 #include "alice_face_texture.h"
 static MATRIX view;
 typedef struct {int x,y,z;} Pos;

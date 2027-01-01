@@ -5,10 +5,12 @@ proportions and colours (capped trunks, leaning weathered spires, blue haze,
 rounded pale clouds). The placements are a visual approximation.
 """
 from pathlib import Path
+import re,sys
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter
 W,H=512,64
+local_mask=np.zeros((H,W),dtype=bool)
 rng=np.random.default_rng(52615730)
 y,x=np.mgrid[0:H,0:W]
 def noise(sig,amp):
@@ -49,7 +51,17 @@ def spire(cx,h,w,lean,base=56,far=False):
          (-w*.20+lean*.42,base-h*.72),(lean,base-h),
          (lean+w*.18,base-h*.76),(w*.24+lean*.44,base-h*.52),
          (w*.39,base-h*.22),(w*.60,base)]
+    if not far:
+        local_mask[:]|=periodic_shape(cx,pts)>0
+        # C607: sharper uneven golden ridges and broader irregular
+        # lower shoulders, silhouette still approximate.
+        pts=[(-w*.68,base),(-w*.57,base-3),(-w*.45,base-h*.19),
+             (-w*.32,base-h*.43),(-w*.14+lean*.42,base-h*.70),
+             (lean,base-h),(lean+w*.14,base-h*.84),
+             (w*.30+lean*.35,base-h*.51),(w*.50,base-h*.24),
+             (w*.62,base)]
     mask=periodic_shape(cx,pts)
+    if not far:local_mask[:]|=mask>0
     dx=((x-cx+W/2)%W)-W/2
     t=np.clip((base-y)/h,0,1);center=lean*t
     side=np.clip((dx-center)/max(w,1),-.6,.6)
@@ -57,6 +69,10 @@ def spire(cx,h,w,lean,base=56,far=False):
     g=noise(1.0,3)+np.sin(y*.7+dx*.5)*3
     c=np.stack([20+lit*79+g,29+lit*62+g,22+lit*21+g*.3],axis=2)
     if far:c=c*.67+np.array([2,35,67])*.33
+    else:
+        # Sunlit ochre facets with dark blue-brown shadow, source C607.
+        ridge=np.clip(lit*(.84+.16*np.sin(t*7+dx*.17)),0,1)
+        c=np.stack([20+ridge*151+g,22+ridge*130+g,20+ridge*77+g*.3],axis=2)
     paint(mask,c)
 # Multiple hand-arranged clusters, with smaller, muted silhouettes behind.
 for cx in [4,23,37,56,71,91,112,135,162,183,203,225,249,265,281,300,322,346,363,384,404,420,451,476,493]:
@@ -69,16 +85,18 @@ def stump(cx,h,w,base=57):
          (-w*.52,top+2),(-w*.52,top),(w*.52,top),
          (w*.49,top+4),(w*.37,top+9),(w*.40,base-4),(w*.48,base)]
     mask=periodic_shape(cx,pts)
+    local_mask[:]|=mask>0
     dx=((x-cx+W/2)%W)-W/2
-    curved=np.exp(-((dx+w*.10)/(w*.32))**2)
+    curved=np.exp(-((dx+w*.10)/(w*.26))**2)
     grooves=3*np.sin(dx*.95+np.sin(y*.22))+noise(1.0,2.1)
-    rings=6*np.sin((y-top)*.37)
-    c=np.stack([23+curved*70+grooves+rings,12+curved*39+grooves+rings*.45,12+curved*20+grooves*.5],2)
+    rings=9*np.sin((y-top)*.37)+5*np.sin((y-top)*.16+1.6)
+    c=np.stack([12+curved*113+grooves+rings,5+curved*58+grooves+rings*.45,6+curved*32+grooves*.5],2)
     paint(mask,c)
     grass=[(-w*.57,top+1),(-w*.55,top-2),(-w*.40,top-3),(-w*.24,top-2),
            (-w*.04,top-4),(w*.11,top-3),(w*.31,top-4),(w*.49,top-2),(w*.57,top),
            (w*.47,top+2),(w*.26,top+3),(-w*.27,top+2)]
     mask=periodic_shape(cx,grass)
+    local_mask[:]|=mask>0
     c=np.stack([9+curved*15,38+curved*62+noise(1,3),19+curved*18],2)
     paint(mask,c)
 # Broad, flat green-topped warm trunks are distinctive in C 605/730.
@@ -94,24 +112,93 @@ sky=sky*(1-mist[:,:,None])+(np.array([7,117,185]))*mist[:,:,None]
 blend=np.clip((y-57)/6,0,1)
 sky=sky*(1-blend[:,:,None])+np.array([8,66,182])*blend[:,:,None]
 im=Image.fromarray(np.uint8(np.clip(sky,0,255)),'RGB')
-# Native 8-bit palette; no transparent zero palette entries.
-q=im.quantize(colors=256,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE)
-idx=np.asarray(q,dtype=np.uint8)
-pal=np.asarray(q.getpalette(),dtype=np.uint16).reshape(256,3)
-v=(pal[:,0]>>3)|((pal[:,1]>>3)<<5)|((pal[:,2]>>3)<<10)
-v[v==0]=0x0400
-p=idx[:,0::2].astype(np.uint16)|(idx[:,1::2].astype(np.uint16)<<8)
+# Retain exact prior native 16-bit words outside the edited silhouette
+# support. Reuse its distinct RGB555 values and allocate the remaining
+# palette entries only to independently authored local rocks.
+base=Path(sys.argv[1]).read_text()
+def words(name):
+ t=base.split(name+'[')[1].split('};')[0]
+ return [int(v,16) for v in re.findall(r'0x[0-9a-f]{4}',t)]
+def unpack(name):
+ x=words(name);out=[];i=0
+ while i<len(x):
+  n=x[i];i+=1
+  if n&0x8000:out.extend([x[i]]*(n&32767));i+=1
+  else:out.extend(x[i:i+n]);i+=n
+ assert len(out)==8192
+ return np.asarray(out,dtype=np.uint16).reshape(64,128)
+oldp=np.concatenate((unpack('day_horizon_page0_rle'),unpack('day_horizon_page1_rle')),axis=1)
+oldidx=np.empty((64,512),dtype=np.uint8);oldidx[:,0::2]=oldp&255;oldidx[:,1::2]=oldp>>8
+oldpal=np.asarray(words('day_horizon_clut'),dtype=np.uint16);old=oldpal[oldidx]
+pal=list(dict.fromkeys(map(int,oldpal)));n0=len(pal)
+raw=np.asarray(im,dtype=np.uint16)
+want=((raw[:,:,0]>>3)|((raw[:,:,1]>>3)<<5)|((raw[:,:,2]>>3)<<10))
+want[want==0]=0x0400
+# Quantize local source-guided RGB values into remaining distinct colors.
+part=Image.fromarray(np.uint8(raw[local_mask][None,:,:]),'RGB').quantize(colors=256-n0,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE)
+cl=np.asarray(part.getpalette(),dtype=np.uint16).reshape(-1,3)
+for c in cl[:256-n0]:
+ v0=int((c[0]>>3)|((c[1]>>3)<<5)|((c[2]>>3)<<10)) or 0x0400
+ if v0 not in pal:pal.append(v0)
+assert len(pal)<=256
+def rgb(v):return (v&31,(v>>5)&31,(v>>10)&31)
+lookup={c:i for i,c in enumerate(pal)}
+idx=np.empty_like(oldidx)
+for c in set(map(int,old.ravel())):idx[old==c]=lookup[c]
+pa=np.asarray([rgb(c) for c in pal],dtype=np.int16)
+for c in set(map(int,want[local_mask])):
+ k=int(np.argmin(np.sum((pa-np.asarray(rgb(c)))**2,axis=1)))
+ idx[local_mask&(want==c)]=k
+v=np.asarray(pal+[pal[-1]]*(256-len(pal)),dtype=np.uint16)
+assert np.all(v[idx][~local_mask]==old[~local_mask])
+print('Rocks changed words',np.sum(v[idx]!=old),'exact nonlocal',np.sum(~local_mask),'unique palette',len(pal))
+# Retain the exact previous native packet segmentation and packet
+# counts to avoid changing stage-load timing. Literal packets can
+# use any new indices. For repeated words choose one palette index
+# for each byte: an unchanged pixel constrains its color, otherwise
+# minimize aggregate RGB555 distance over that repeated run.
+def structured(name,page):
+ cols=slice(page*256,(page+1)*256)
+ wanted=want[:,cols].reshape(-1,2)
+ before=old[:,cols].reshape(-1,2)
+ mask=local_mask[:,cols].reshape(-1,2)
+ indices=idx[:,cols].reshape(-1,2).copy()
+ packets=words(name);out=[];i=pos=0
+ while i<len(packets):
+  n=packets[i];i+=1;out.append(n)
+  if n&0x8000:
+   count=n&32767;i+=1
+   pair=[]
+   for byte in range(2):
+    if not mask[pos:pos+count,byte].all():
+     c=int(before[pos,byte]);assert np.all(before[pos:pos+count,byte]==c)
+     k=lookup[c]
+    else:
+     pix=np.asarray([rgb(int(c)) for c in wanted[pos:pos+count,byte]])
+     mean=pix.mean(axis=0);k=int(np.argmin(np.sum((pa-mean)**2,axis=1)))
+    pair.append(k)
+   indices[pos:pos+count,:]=pair
+   out.append(pair[0]|(pair[1]<<8));pos+=count
+  else:
+   out.extend(int(a)|(int(b)<<8) for a,b in indices[pos:pos+n]);i+=n;pos+=n
+ assert pos==8192 and len(out)==len(packets)
+ idx[:,cols]=indices.reshape(H,256)
+ return np.asarray(out,dtype=np.uint16)
+r0=structured('day_horizon_page0_rle',0);r1=structured('day_horizon_page1_rle',1)
+assert np.all(v[idx][~local_mask]==old[~local_mask])
+print('Structured rocks changed words',np.sum(v[idx]!=old),'exact nonlocal',np.sum(~local_mask),'packet lengths',len(r0),len(r1))
 def emit(f,name,val):
     flat=val.ravel()
     f.write(f'static const uint16_t {name}[{flat.size}] __attribute__((aligned(4)))={{\n')
     for i in range(0,len(flat),16):f.write(','.join(f'0x{x:04x}' for x in flat[i:i+16])+',\n')
     f.write('};\n')
 with open('src/day_horizon_texture.h','w') as f:
-    f.write('/* Independent C 6/1/5 panorama; native 8-bit indexed texture and RGB555 CLUT. */\n')
-    from pack_texture import write_packed
-    write_packed(f,'day_horizon_page0_rle',p[:,:128].ravel())
-    write_packed(f,'day_horizon_page1_rle',p[:,128:].ravel())
+    f.write('/* Independent C 6/1/5 panorama; native 8-bit indexed texture and RGB555 CLUT. Original RLE packet structure retained. */\n')
+    emit(f,'day_horizon_page0_rle',r0)
+    emit(f,'day_horizon_page1_rle',r1)
     emit(f,'day_horizon_clut',v)
 Path('build').mkdir(exist_ok=True)
 rgb555=np.stack([(v&31)*255//31,((v>>5)&31)*255//31,((v>>10)&31)*255//31],axis=1).astype(np.uint8)
 Image.fromarray(rgb555[idx],'RGB').save('build/day-horizon-panorama.png')
+
+Image.fromarray(np.uint8(local_mask)*255,'L').save('build/day-horizon-local-mask.png')

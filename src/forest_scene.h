@@ -52,6 +52,16 @@ static void forest_reload_shared(void){
  LoadImage(&p,(const uint32_t*)forest_pod_tex);DrawSync(0);
  LoadImage(&h,(const uint32_t*)forest_hud_tex);DrawSync(0);
 }
+/* Restore only overwritten normal Alice face tiles when returning
+ * to the A study. The day horizon/fade pages share both slots; cat
+ * bark shares the blinking tile. Never reload while cat/day is active. */
+static __attribute__((noinline)) void forest_restore_face(void){
+ if(!forest_face_dirty)return;
+ RECT open={704,0,64,64},blink={704,64,64,64};
+ if(forest_face_dirty&1){DrawSync(0);LoadImage(&open,(const uint32_t*)alice_face_tex);DrawSync(0);}
+ if(forest_face_dirty&2){DrawSync(0);LoadImage(&blink,(const uint32_t*)alice_blink_tex);DrawSync(0);}
+ forest_face_dirty=0;
+}
 static void forest_mesh_init(void){
  static const short cs[8]={4096,2896,0,-2896,-4096,-2896,0,2896},sn[8]={0,2896,4096,2896,0,-2896,-4096,-2896};
  for(int k=0;k<TRUNK_COUNT;k++){

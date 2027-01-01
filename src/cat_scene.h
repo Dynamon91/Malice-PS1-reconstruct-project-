@@ -76,7 +76,7 @@ static void cat_load_model(void){
  dialog_upload(&c,(PackedTexture)PACKED_TEXTURE(cat_crown_tex_rle));
 }
 static void cat_load_ground(void){
- cat_load_model();forest_reload_shared();
+ forest_face_dirty|=2;cat_load_model();forest_reload_shared();
  RECT bark={704,64,64,64};dialog_upload(&bark,(PackedTexture)PACKED_TEXTURE(cat_bark_tex_rle));
  RECT r={640,256,256,256},s={896,256,128,256},n={896,192,64,64},c={640,128,256,40};dialog_upload_indexed_strips(&r,(IndexedTexture)INDEXED_TEXTURE(cat_ground_tex));dialog_upload_indexed_strips(&s,(IndexedTexture)INDEXED_TEXTURE(cat_ground2_tex));LoadImage(&n,(const uint32_t*)cat_nest_tex);DrawSync(0);LoadImage(&c,(const uint32_t*)cat_caption_tex);DrawSync(0);witch_load();pond_load();
 }

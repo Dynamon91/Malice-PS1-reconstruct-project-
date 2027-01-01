@@ -1,0 +1,14 @@
+PASS source modifications limited to horizon texture and explicit dirty normal-face VRAM restoration
+PASS exact original two RLE packet sequences and compressed lengths: (5913, 6109)
+PASS independent foreground rock refinement: 6271 changed RGB555 words; 25340 non-local words exactly preserved, 223 unique palette words
+exe horizon PASS 108 matched views, 37 horizon-only changes 145598 pixels; all horizon differences y<120; control records exact
+exe full PASS 320 matched views, 100 horizon-only changes 331737 pixels; all horizon differences y<120; control records exact
+exe PASS five previously corrupted normal-face return captures corrected, 133 face-only pixels each; four equal known intact open face, fifth is intended blink
+cue horizon PASS 108 matched views, 37 horizon-only changes 145598 pixels; all horizon differences y<120; control records exact
+cue full PASS 320 matched views, 100 horizon-only changes 331737 pixels; all horizon differences y<120; control records exact
+cue PASS five previously corrupted normal-face return captures corrected, 133 face-only pixels each; four equal known intact open face, fifth is intended blink
+PASS all EXE and CUE native images exact
+exe PASS actual GPU StoreImage readback: cat blink 4096 corrupt words -> 0; day open/blink 4096 4096 corrupt words -> 0 each (separate diagnostic build)
+cue PASS actual GPU StoreImage readback: cat blink 4096 corrupt words -> 0; day open/blink 4096 4096 corrupt words -> 0 each (separate diagnostic build)
+PASS regenerated constrained horizon header exactly SHA256 b0b258f50d4f78e7c8ca7b3ce742d75d3d940237d6abf4a302ede62903c1213d. Structured packet lengths and repeat/literal headers equal prior, not merely packet count.
+Local palette comparison C607 source and day-ride-catch native views, RGB p10/25/50/75/90 L1 distances restricted to warm mask R>1.1*B and R>20: source trunk x195..301/y275..429 vs native x2..31/y49..92, 141 -> 132; source spire x490..569/y325..429 vs native x52..86/y54..99, 390 -> 88; source other spire x448..467/y352..417 vs same native crop, 433 ->123. Different viewpoints and compression, not a global metric.
