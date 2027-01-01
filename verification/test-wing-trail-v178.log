@@ -1,0 +1,18 @@
+PASS only local trail texture, centre-floor tint and entry/exit render selection added; all other source, original floor geometry, camera and collision unchanged
+PASS two independent opaque RGB555 indexed pages of 8192 words each; green entry row and both 4-pixel borders exact, transition seam at most 2 five-bit channel levels
+PASS exe wingcrest: 80 matched actual views, 0 trail-only changes (0 pixels), both actual omission backgrounds identical and guest states exact
+PASS exe wingmodel: 67 matched actual views, 23 trail-only changes (200155 pixels), both actual omission backgrounds identical and guest states exact
+PASS exe winglate: 68 matched actual views, 0 trail-only changes (0 pixels), both actual omission backgrounds identical and guest states exact
+PASS exe: all 80 tutorial and 68 late screenshots exact; idle 200/600, late 329 updates 931→940 VBlanks, zero dropped packets
+PASS exe: 1686 actual lateral route updates exact, collision correction retained
+PASS cue wingcrest: 80 matched actual views, 0 trail-only changes (0 pixels), both actual omission backgrounds identical and guest states exact
+PASS cue wingmodel: 67 matched actual views, 23 trail-only changes (200155 pixels), both actual omission backgrounds identical and guest states exact
+PASS cue winglate: 68 matched actual views, 0 trail-only changes (0 pixels), both actual omission backgrounds identical and guest states exact
+PASS cue: all 80 tutorial and 68 late screenshots exact; idle 200/600, late 329 updates 931→940 VBlanks, zero dropped packets
+PASS cue: 1686 actual lateral route updates exact, collision correction retained
+PASS 056: local source RGB distance 181→161; warm pixel fraction 0.000→0.151
+PASS 064: local source RGB distance 306→44; warm pixel fraction 0.000→0.591
+PASS 096: local source RGB distance 237→72; warm pixel fraction 0.107→0.765
+PASS exe: all 240 controls and six bird records exact
+PASS cue: all 240 controls and six bird records exact
+PASS full suite: 320 frames, 6 wing-only changes 60188 pixels; remaining byte-identical; EXE/CUE exact

@@ -1,0 +1,6 @@
+malice-ps1-v178-woodland-trail-ochre/build
+PASS retail alloc/load: ELF highest allocated 801eb484; PT_LOAD end 801eb484; EXE padded end 8019d000; exact EXE embedded in BIN
+PASS boot metadata: entry 8007ceb0; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 84844 bytes (not runtime free memory)
+malice-ps1-v178-woodland-trail-ochre-clean/build
+PASS retail alloc/load: ELF highest allocated 801eb484; PT_LOAD end 801eb484; EXE padded end 8019d000; exact EXE embedded in BIN
+PASS boot metadata: entry 8007ceb0; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 84844 bytes (not runtime free memory)

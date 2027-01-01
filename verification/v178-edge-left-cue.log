@@ -1,0 +1,651 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v178-woodland-trail-ochre/build/malice-calibration.cue[+cue] (1926288 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:69
+End 00:12:69 (sector 969)
+CheckCdrom: missing lic sector?
+CD-ROM Label: MALICE_CALIBRATION              
+CD-ROM ID: MALICEEXE
+CD-ROM EXE Name: MALICE.EXE;1
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+manual booting 'MALICE.EXE;1' pc=8007ceb0
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 33 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+WINGEDGE page-2 frame 250 root 0 0 0 page 2 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40352 drop 0
+WINGEDGE page-3 frame 316 root 0 0 0 page 3 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40340 drop 0
+WINGEDGE page-4 frame 382 root 0 0 0 page 4 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40300 drop 0
+WINGEDGE page-5 frame 448 root 0 0 0 page 5 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40352 drop 0
+WINGEDGE page-6 frame 514 root 0 0 0 page 6 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40312 drop 0
+EDGE 0 root 0 0 56 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading 0 run 5 mask 0
+WINGEDGE 0000 frame 520 root 0 0 56 page 0 heading 0 run 5 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 41480 drop 0
+EDGE 1 root -13 0 70 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 6 mask 0
+EDGE 2 root -26 0 84 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 7 mask 0
+EDGE 3 root -39 0 98 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 8 mask 0
+EDGE 4 root -52 0 112 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 9 mask 0
+EDGE 5 root -65 0 126 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 10 mask 0
+EDGE 6 root -78 0 140 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 11 mask 0
+EDGE 7 root -91 0 154 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 12 mask 0
+EDGE 8 root -104 0 168 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 13 mask 0
+EDGE 9 root -117 0 182 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 14 mask 0
+EDGE 10 root -130 0 196 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 15 mask 0
+EDGE 11 root -143 0 210 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 16 mask 0
+EDGE 12 root -156 0 224 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 17 mask 0
+EDGE 13 root -169 0 238 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 18 mask 0
+EDGE 14 root -182 0 252 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 19 mask 0
+EDGE 15 root -195 0 266 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 20 mask 0
+WINGEDGE 0015 frame 535 root -195 0 266 page 0 heading -100 run 20 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 42340 drop 0
+EDGE 16 root -208 0 280 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 21 mask 0
+EDGE 17 root -221 0 294 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 22 mask 0
+EDGE 18 root -234 0 308 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 23 mask 0
+EDGE 19 root -247 0 322 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 24 mask 0
+EDGE 20 root -260 0 336 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 25 mask 0
+EDGE 21 root -273 0 350 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 26 mask 0
+EDGE 22 root -279 0 364 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 27 mask 0
+EDGE 23 root -275 0 378 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 28 mask 0
+EDGE 24 root -271 0 392 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 29 mask 0
+EDGE 25 root -266 0 406 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 30 mask 0
+WINGEDGE 0025 frame 545 root -266 0 406 page 0 heading -100 run 30 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 39348 drop 0
+EDGE 26 root -259 0 420 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 31 mask 0
+WINGEDGE 0026 frame 546 root -259 0 420 page 0 heading -100 run 31 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 39360 drop 0
+EDGE 27 root -252 0 434 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 32 mask 0
+WINGEDGE 0027 frame 547 root -252 0 434 page 0 heading -100 run 32 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 39452 drop 0
+EDGE 28 root -244 0 448 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 33 mask 0
+WINGEDGE 0028 frame 548 root -244 0 448 page 0 heading -100 run 33 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 39432 drop 0
+EDGE 29 root -237 0 462 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 34 mask 0
+WINGEDGE 0029 frame 549 root -237 0 462 page 0 heading -100 run 34 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 41212 drop 0
+EDGE 30 root -235 0 476 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 35 mask 0
+WINGEDGE 0030 frame 550 root -235 0 476 page 0 heading -100 run 35 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 41172 drop 0
+EDGE 31 root -235 0 490 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 36 mask 0
+WINGEDGE 0031 frame 551 root -235 0 490 page 0 heading -100 run 36 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 43008 drop 0
+EDGE 32 root -235 0 504 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 37 mask 0
+WINGEDGE 0032 frame 552 root -235 0 504 page 0 heading -100 run 37 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 42868 drop 0
+EDGE 33 root -235 0 518 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 38 mask 0
+WINGEDGE 0033 frame 553 root -235 0 518 page 0 heading -100 run 38 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 42608 drop 0
+EDGE 34 root -248 0 532 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 39 mask 0
+WINGEDGE 0034 frame 554 root -248 0 532 page 0 heading -100 run 39 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40520 drop 0
+EDGE 35 root -261 0 546 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 40 mask 0
+WINGEDGE 0035 frame 555 root -261 0 546 page 0 heading -100 run 40 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40168 drop 0
+EDGE 36 root -274 0 560 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 41 mask 0
+EDGE 37 root -287 0 574 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 42 mask 0
+EDGE 38 root -300 0 588 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 43 mask 0
+EDGE 39 root -313 0 602 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 44 mask 0
+EDGE 40 root -326 0 616 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 45 mask 0
+EDGE 41 root -339 0 630 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 46 mask 0
+EDGE 42 root -352 0 644 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 47 mask 0
+EDGE 43 root -365 0 658 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 48 mask 0
+EDGE 44 root -363 0 672 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 49 mask 0
+EDGE 45 root -346 0 686 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 50 mask 0
+WINGEDGE 0045 frame 565 root -346 0 686 page 0 heading -100 run 50 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 41176 drop 0
+EDGE 46 root -328 0 700 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 51 mask 0
+EDGE 47 root -311 0 714 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 52 mask 0
+EDGE 48 root -295 0 728 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 53 mask 0
+EDGE 49 root -278 0 742 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 54 mask 0
+EDGE 50 root -261 0 756 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 55 mask 0
+EDGE 51 root -244 0 770 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 56 mask 0
+EDGE 52 root -243 0 784 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 57 mask 0
+EDGE 53 root -243 0 798 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 58 mask 0
+EDGE 54 root -243 0 812 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 59 mask 0
+EDGE 55 root -243 0 826 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 60 mask 0
+EDGE 56 root -247 0 840 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 61 mask 0
+EDGE 57 root -253 0 854 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 62 mask 0
+EDGE 58 root -258 0 868 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 63 mask 0
+EDGE 59 root -263 0 882 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 64 mask 0
+EDGE 60 root -268 0 896 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 65 mask 0
+WINGEDGE 0060 frame 580 root -268 0 896 page 0 heading -100 run 65 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 38872 drop 0
+EDGE 61 root -273 0 910 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 66 mask 0
+EDGE 62 root -275 0 924 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 67 mask 0
+EDGE 63 root -278 0 938 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 68 mask 0
+EDGE 64 root -280 0 952 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 69 mask 0
+EDGE 65 root -283 0 966 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 70 mask 0
+EDGE 66 root -285 0 980 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 71 mask 0
+EDGE 67 root -288 0 994 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 72 mask 0
+EDGE 68 root -290 0 1008 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 73 mask 0
+EDGE 69 root -293 0 1022 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 74 mask 0
+EDGE 70 root -296 0 1036 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 75 mask 0
+EDGE 71 root -301 0 1050 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 76 mask 0
+EDGE 72 root -314 0 1064 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 77 mask 0
+EDGE 73 root -327 0 1078 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 78 mask 0
+EDGE 74 root -340 0 1092 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 79 mask 0
+EDGE 75 root -353 0 1106 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 80 mask 0
+WINGEDGE 0075 frame 595 root -353 0 1106 page 0 heading -100 run 80 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 38356 drop 0
+EDGE 76 root -366 0 1120 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 81 mask 0
+EDGE 77 root -370 0 1134 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 82 mask 0
+EDGE 78 root -370 0 1148 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 83 mask 0
+EDGE 79 root -370 0 1162 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 84 mask 0
+EDGE 80 root -370 0 1176 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 85 mask 0
+EDGE 81 root -370 0 1190 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 86 mask 0
+EDGE 82 root -370 0 1204 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 87 mask 0
+EDGE 83 root -367 0 1218 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 88 mask 0
+EDGE 84 root -349 0 1232 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 89 mask 0
+EDGE 85 root -332 0 1246 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 90 mask 0
+EDGE 86 root -314 0 1260 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 91 mask 0
+EDGE 87 root -297 0 1274 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 92 mask 0
+EDGE 88 root -292 0 1288 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 93 mask 0
+EDGE 89 root -292 0 1302 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 94 mask 0
+EDGE 90 root -292 0 1316 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 95 mask 0
+WINGEDGE 0090 frame 610 root -292 0 1316 page 0 heading -100 run 95 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 39624 drop 0
+EDGE 91 root -292 0 1330 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 96 mask 0
+EDGE 92 root -292 0 1344 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 97 mask 0
+EDGE 93 root -294 0 1358 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 98 mask 0
+EDGE 94 root -295 0 1372 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 99 mask 0
+EDGE 95 root -296 0 1386 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 100 mask 0
+EDGE 96 root -298 0 1400 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 101 mask 0
+EDGE 97 root -302 0 1414 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 102 mask 0
+EDGE 98 root -311 0 1428 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 103 mask 0
+EDGE 99 root -319 0 1442 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 104 mask 0
+EDGE 100 root -327 0 1456 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 105 mask 0
+EDGE 101 root -336 0 1470 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 106 mask 0
+EDGE 102 root -344 0 1484 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 107 mask 0
+EDGE 103 root -353 0 1498 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 108 mask 0
+EDGE 104 root -361 0 1512 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 109 mask 0
+EDGE 105 root -367 0 1526 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 110 mask 0
+WINGEDGE 0105 frame 625 root -367 0 1526 page 0 heading -100 run 110 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 35396 drop 0
+EDGE 106 root -370 0 1540 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 111 mask 0
+EDGE 107 root -370 0 1554 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 112 mask 0
+EDGE 108 root -370 0 1568 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 113 mask 0
+EDGE 109 root -370 0 1582 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 114 mask 0
+EDGE 110 root -370 0 1596 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 115 mask 0
+EDGE 111 root -370 0 1610 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 116 mask 0
+EDGE 112 root -370 0 1624 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 117 mask 0
+EDGE 113 root -370 0 1638 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 118 mask 0
+EDGE 114 root -370 0 1652 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 119 mask 0
+EDGE 115 root -370 0 1666 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 120 mask 0
+EDGE 116 root -370 0 1680 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 121 mask 0
+EDGE 117 root -370 0 1694 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 122 mask 0
+EDGE 118 root -370 0 1708 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 123 mask 0
+EDGE 119 root -370 0 1722 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 124 mask 0
+EDGE 120 root -370 0 1736 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 125 mask 0
+WINGEDGE 0120 frame 640 root -370 0 1736 page 0 heading -100 run 125 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 37172 drop 0
+EDGE 121 root -370 0 1750 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 126 mask 0
+EDGE 122 root -360 0 1764 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 127 mask 0
+EDGE 123 root -343 0 1778 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 128 mask 0
+EDGE 124 root -325 0 1792 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 129 mask 0
+EDGE 125 root -309 0 1806 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 130 mask 0
+EDGE 126 root -292 0 1820 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 131 mask 0
+EDGE 127 root -274 0 1834 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 132 mask 0
+EDGE 128 root -257 0 1848 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 133 mask 0
+EDGE 129 root -257 0 1862 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 134 mask 0
+EDGE 130 root -257 0 1876 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 135 mask 0
+EDGE 131 root -257 0 1890 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 136 mask 0
+EDGE 132 root -257 0 1904 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 137 mask 0
+EDGE 133 root -262 0 1918 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 138 mask 0
+EDGE 134 root -267 0 1932 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 139 mask 0
+EDGE 135 root -272 0 1946 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 140 mask 0
+WINGEDGE 0135 frame 655 root -272 0 1946 page 0 heading -100 run 140 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 38384 drop 0
+EDGE 136 root -270 0 1960 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 141 mask 0
+EDGE 137 root -265 0 1974 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 142 mask 0
+EDGE 138 root -260 0 1988 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 143 mask 0
+EDGE 139 root -257 0 2002 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 144 mask 0
+EDGE 140 root -257 0 2016 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 145 mask 0
+EDGE 141 root -257 0 2030 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 146 mask 0
+EDGE 142 root -257 0 2044 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 147 mask 0
+EDGE 143 root -266 0 2058 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 148 mask 0
+EDGE 144 root -279 0 2072 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 149 mask 0
+EDGE 145 root -292 0 2086 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 150 mask 0
+EDGE 146 root -305 0 2100 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 151 mask 0
+EDGE 147 root -318 0 2114 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 152 mask 0
+EDGE 148 root -331 0 2128 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 153 mask 0
+EDGE 149 root -344 0 2142 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 154 mask 0
+EDGE 150 root -357 0 2156 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 155 mask 0
+WINGEDGE 0150 frame 670 root -357 0 2156 page 0 heading -100 run 155 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 37216 drop 0
+EDGE 151 root -370 0 2170 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 156 mask 0
+EDGE 152 root -370 0 2184 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 157 mask 0
+EDGE 153 root -370 0 2198 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 158 mask 0
+EDGE 154 root -370 0 2212 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 159 mask 0
+EDGE 155 root -370 0 2226 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 160 mask 0
+EDGE 156 root -370 0 2240 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 161 mask 0
+EDGE 157 root -370 0 2254 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 162 mask 0
+EDGE 158 root -370 0 2268 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 163 mask 0
+EDGE 159 root -370 0 2282 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 164 mask 0
+EDGE 160 root -370 0 2296 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 165 mask 0
+EDGE 161 root -370 0 2310 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 166 mask 0
+EDGE 162 root -370 0 2324 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 167 mask 0
+EDGE 163 root -370 0 2338 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 168 mask 0
+EDGE 164 root -370 0 2352 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 169 mask 0
+EDGE 165 root -370 0 2366 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 170 mask 0
+WINGEDGE 0165 frame 685 root -370 0 2366 page 0 heading -100 run 170 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 38704 drop 0
+EDGE 166 root -370 0 2380 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 171 mask 0
+EDGE 167 root -370 0 2394 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 172 mask 0
+EDGE 168 root -370 0 2408 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 173 mask 0
+EDGE 169 root -370 0 2422 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 174 mask 0
+EDGE 170 root -370 0 2436 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 175 mask 0
+EDGE 171 root -370 0 2450 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 176 mask 0
+EDGE 172 root -370 0 2464 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 177 mask 0
+EDGE 173 root -370 0 2478 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 178 mask 0
+EDGE 174 root -370 0 2492 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 179 mask 0
+EDGE 175 root -370 0 2506 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 180 mask 0
+EDGE 176 root -370 0 2520 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 181 mask 0
+EDGE 177 root -370 0 2534 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 182 mask 0
+EDGE 178 root -370 0 2548 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 183 mask 0
+EDGE 179 root -370 0 2562 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 184 mask 0
+EDGE 180 root -370 0 2576 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 185 mask 0
+WINGEDGE 0180 frame 700 root -370 0 2576 page 0 heading -100 run 185 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 35672 drop 0
+EDGE 181 root -370 0 2590 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 186 mask 0
+EDGE 182 root -370 0 2604 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 187 mask 0
+EDGE 183 root -370 0 2618 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 188 mask 0
+EDGE 184 root -370 0 2632 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 189 mask 0
+EDGE 185 root -369 0 2646 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 190 mask 0
+EDGE 186 root -365 0 2660 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 191 mask 0
+EDGE 187 root -361 0 2674 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 192 mask 0
+EDGE 188 root -355 0 2688 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 193 mask 0
+EDGE 189 root -349 0 2702 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 194 mask 0
+EDGE 190 root -343 0 2716 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 195 mask 0
+EDGE 191 root -337 0 2730 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 196 mask 0
+EDGE 192 root -331 0 2744 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 197 mask 0
+EDGE 193 root -328 0 2758 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 198 mask 0
+EDGE 194 root -328 0 2772 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 199 mask 0
+EDGE 195 root -328 0 2786 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 200 mask 0
+WINGEDGE 0195 frame 715 root -328 0 2786 page 0 heading -100 run 200 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 38856 drop 0
+EDGE 196 root -328 0 2800 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 201 mask 0
+EDGE 197 root -336 0 2814 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 202 mask 0
+EDGE 198 root -349 0 2828 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 203 mask 0
+EDGE 199 root -362 0 2842 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 204 mask 0
+EDGE 200 root -370 0 2856 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 205 mask 0
+EDGE 201 root -370 0 2870 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 206 mask 0
+EDGE 202 root -370 0 2884 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 207 mask 0
+EDGE 203 root -370 0 2898 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 208 mask 0
+EDGE 204 root -370 0 2912 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 209 mask 0
+EDGE 205 root -370 0 2926 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 210 mask 0
+EDGE 206 root -370 0 2940 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 211 mask 0
+EDGE 207 root -370 0 2954 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 212 mask 0
+EDGE 208 root -370 0 2968 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 213 mask 0
+EDGE 209 root -370 0 2982 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 214 mask 0
+EDGE 210 root -370 0 2996 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 215 mask 0
+WINGEDGE 0210 frame 730 root -370 0 2996 page 0 heading -100 run 215 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 39456 drop 0
+EDGE 211 root -370 0 3010 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 216 mask 0
+EDGE 212 root -370 0 3024 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 217 mask 0
+EDGE 213 root -354 0 3038 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 218 mask 0
+EDGE 214 root -337 0 3052 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 219 mask 0
+EDGE 215 root -322 0 3066 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 220 mask 0
+EDGE 216 root -317 0 3080 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 221 mask 0
+EDGE 217 root -307 0 3094 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 222 mask 0
+EDGE 218 root -290 0 3108 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 223 mask 0
+EDGE 219 root -272 0 3122 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 224 mask 0
+EDGE 220 root -255 0 3136 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 225 mask 0
+EDGE 221 root -237 0 3150 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 226 mask 0
+EDGE 222 root -230 0 3164 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 227 mask 0
+EDGE 223 root -230 0 3178 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 228 mask 0
+EDGE 224 root -230 0 3192 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 229 mask 0
+EDGE 225 root -230 0 3206 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 230 mask 0
+WINGEDGE 0225 frame 745 root -230 0 3206 page 0 heading -100 run 230 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 42792 drop 0
+EDGE 226 root -231 0 3220 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 231 mask 0
+EDGE 227 root -233 0 3234 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 232 mask 0
+EDGE 228 root -235 0 3248 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 233 mask 0
+EDGE 229 root -237 0 3262 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 234 mask 0
+EDGE 230 root -239 0 3276 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 235 mask 0
+EDGE 231 root -247 0 3290 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 236 mask 0
+EDGE 232 root -253 0 3300 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 237 mask 0
+EDGE 233 root -262 0 3314 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 238 mask 0
+EDGE 234 root -270 0 3328 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 239 mask 0
+EDGE 235 root -279 0 3342 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 240 mask 0
+EDGE 236 root -288 0 3356 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 241 mask 0
+EDGE 237 root -296 0 3370 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 242 mask 0
+EDGE 238 root -301 0 3384 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 243 mask 0
+EDGE 239 root -307 0 3398 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 244 mask 0
+EDGE 240 root -312 0 3412 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 245 mask 0
+WINGEDGE 0240 frame 760 root -312 0 3412 page 0 heading -100 run 245 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 39164 drop 0
+EDGE 241 root -318 0 3426 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 246 mask 0
+EDGE 242 root -331 0 3440 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 247 mask 0
+EDGE 243 root -344 0 3454 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 248 mask 0
+EDGE 244 root -339 0 3468 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 249 mask 0
+EDGE 245 root -331 0 3482 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 250 mask 0
+EDGE 246 root -324 0 3496 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 251 mask 0
+EDGE 247 root -316 0 3510 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 252 mask 0
+EDGE 248 root -308 0 3524 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 253 mask 0
+EDGE 249 root -300 0 3538 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 254 mask 0
+EDGE 250 root -292 0 3552 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 255 mask 0
+EDGE 251 root -284 0 3566 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 256 mask 0
+EDGE 252 root -280 0 3580 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 257 mask 0
+EDGE 253 root -279 0 3594 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 258 mask 0
+EDGE 254 root -277 0 3608 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 259 mask 0
+EDGE 255 root -276 0 3622 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 260 mask 0
+WINGEDGE 0255 frame 775 root -276 0 3622 page 0 heading -100 run 260 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 37200 drop 0
+EDGE 256 root -275 0 3636 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 261 mask 0
+EDGE 257 root -274 0 3650 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 262 mask 0
+EDGE 258 root -273 0 3664 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 263 mask 0
+EDGE 259 root -273 0 3678 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 264 mask 0
+EDGE 260 root -273 0 3692 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 265 mask 0
+EDGE 261 root -273 0 3706 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 266 mask 0
+EDGE 262 root -286 0 3720 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 267 mask 0
+EDGE 263 root -299 0 3734 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 268 mask 0
+EDGE 264 root -312 0 3748 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 269 mask 0
+EDGE 265 root -325 0 3762 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 270 mask 0
+EDGE 266 root -338 0 3776 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 271 mask 0
+EDGE 267 root -351 0 3790 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 272 mask 0
+EDGE 268 root -364 0 3804 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 273 mask 0
+EDGE 269 root -370 0 3818 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 274 mask 0
+EDGE 270 root -370 0 3832 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 275 mask 0
+WINGEDGE 0270 frame 790 root -370 0 3832 page 0 heading -100 run 275 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 39832 drop 0
+EDGE 271 root -370 0 3846 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 276 mask 0
+EDGE 272 root -370 0 3860 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 277 mask 0
+EDGE 273 root -370 0 3874 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 278 mask 0
+EDGE 274 root -370 0 3888 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 279 mask 0
+EDGE 275 root -370 0 3902 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 280 mask 0
+EDGE 276 root -370 0 3916 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 281 mask 0
+EDGE 277 root -370 0 3930 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 282 mask 0
+EDGE 278 root -370 0 3944 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 283 mask 0
+EDGE 279 root -370 0 3958 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 284 mask 0
+EDGE 280 root -370 0 3972 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 285 mask 0
+EDGE 281 root -370 0 3986 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 286 mask 0
+EDGE 282 root -370 0 4000 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 287 mask 0
+EDGE 283 root -370 0 4014 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 288 mask 0
+EDGE 284 root -370 0 4028 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 289 mask 0
+EDGE 285 root -370 0 4042 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 290 mask 0
+WINGEDGE 0285 frame 805 root -370 0 4042 page 0 heading -100 run 290 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 39620 drop 0
+EDGE 286 root -353 0 4056 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 291 mask 0
+EDGE 287 root -335 0 4070 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 292 mask 0
+EDGE 288 root -324 0 4084 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 293 mask 0
+EDGE 289 root -318 0 4098 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 294 mask 0
+EDGE 290 root -311 0 4112 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 295 mask 0
+EDGE 291 root -305 0 4126 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 296 mask 0
+EDGE 292 root -298 0 4140 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 297 mask 0
+EDGE 293 root -292 0 4154 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 298 mask 0
+EDGE 294 root -283 0 4168 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 299 mask 0
+EDGE 295 root -273 0 4182 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 300 mask 0
+EDGE 296 root -263 0 4196 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 301 mask 0
+EDGE 297 root -254 0 4210 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 302 mask 0
+EDGE 298 root -244 0 4224 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 303 mask 0
+EDGE 299 root -235 0 4238 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 304 mask 0
+EDGE 300 root -225 0 4252 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 305 mask 0
+WINGEDGE 0300 frame 820 root -225 0 4252 page 0 heading -100 run 305 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 39248 drop 0
+EDGE 301 root -216 0 4266 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 306 mask 0
+EDGE 302 root -211 0 4280 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 307 mask 0
+EDGE 303 root -211 0 4294 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 308 mask 0
+EDGE 304 root -211 0 4308 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 309 mask 0
+EDGE 305 root -211 0 4322 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 310 mask 0
+EDGE 306 root -211 0 4336 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 311 mask 0
+EDGE 307 root -211 0 4350 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 312 mask 0
+EDGE 308 root -211 0 4364 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 313 mask 0
+EDGE 309 root -212 0 4378 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 314 mask 0
+EDGE 310 root -212 0 4392 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 315 mask 0
+EDGE 311 root -212 0 4406 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 316 mask 0
+EDGE 312 root -225 0 4420 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 317 mask 0
+EDGE 313 root -238 0 4434 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 318 mask 0
+EDGE 314 root -251 0 4448 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 319 mask 0
+EDGE 315 root -264 0 4462 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 320 mask 0
+WINGEDGE 0315 frame 835 root -264 0 4462 page 0 heading -100 run 320 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 37924 drop 0
+EDGE 316 root -277 0 4476 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 321 mask 0
+EDGE 317 root -290 0 4490 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 322 mask 0
+EDGE 318 root -303 0 4504 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 323 mask 0
+EDGE 319 root -316 0 4518 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 324 mask 0
+EDGE 320 root -329 0 4532 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 325 mask 0
+EDGE 321 root -342 0 4546 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 326 mask 0
+EDGE 322 root -355 0 4560 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 327 mask 0
+EDGE 323 root -368 0 4574 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 328 mask 0
+EDGE 324 root -370 0 4588 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 329 mask 0
+EDGE 325 root -370 0 4602 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 330 mask 0
+EDGE 326 root -370 0 4616 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 331 mask 0
+EDGE 327 root -370 0 4630 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 332 mask 0
+EDGE 328 root -370 0 4644 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 333 mask 0
+EDGE 329 root -352 0 4658 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 334 mask 0
+EDGE 330 root -335 0 4672 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 335 mask 0
+WINGEDGE 0330 frame 850 root -335 0 4672 page 0 heading -100 run 335 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 37876 drop 0
+EDGE 331 root -317 0 4686 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 336 mask 0
+EDGE 332 root -300 0 4700 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 337 mask 0
+EDGE 333 root -282 0 4714 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 338 mask 0
+EDGE 334 root -265 0 4728 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 339 mask 0
+EDGE 335 root -247 0 4742 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 340 mask 0
+EDGE 336 root -230 0 4756 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 341 mask 0
+EDGE 337 root -230 0 4770 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 342 mask 0
+EDGE 338 root -230 0 4784 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 343 mask 0
+EDGE 339 root -230 0 4798 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 344 mask 0
+EDGE 340 root -230 0 4812 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 345 mask 0
+EDGE 341 root -236 0 4826 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 346 mask 0
+EDGE 342 root -243 0 4840 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 347 mask 0
+EDGE 343 root -249 0 4854 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 348 mask 0
+EDGE 344 root -256 0 4868 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 349 mask 0
+EDGE 345 root -261 0 4882 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 350 mask 0
+WINGEDGE 0345 frame 865 root -261 0 4882 page 0 heading -100 run 350 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 37972 drop 0
+EDGE 346 root -264 0 4896 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 351 mask 0
+EDGE 347 root -266 0 4910 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 352 mask 0
+EDGE 348 root -269 0 4924 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 353 mask 0
+EDGE 349 root -271 0 4938 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 354 mask 0
+EDGE 350 root -274 0 4952 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 355 mask 0
+EDGE 351 root -276 0 4966 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 356 mask 0
+EDGE 352 root -279 0 4980 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 357 mask 0
+EDGE 353 root -287 0 4994 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 358 mask 0
+EDGE 354 root -299 0 5008 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 359 mask 0
+EDGE 355 root -311 0 5022 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 360 mask 0
+EDGE 356 root -324 0 5036 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 361 mask 0
+EDGE 357 root -337 0 5050 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 362 mask 0
+EDGE 358 root -350 0 5064 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 363 mask 0
+EDGE 359 root -363 0 5078 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 364 mask 0
+EDGE 360 root -370 0 5092 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 365 mask 0
+WINGEDGE 0360 frame 880 root -370 0 5092 page 0 heading -100 run 365 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 37064 drop 0
+EDGE 361 root -370 0 5106 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 366 mask 0
+EDGE 362 root -370 0 5120 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 367 mask 0
+EDGE 363 root -370 0 5134 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 368 mask 0
+EDGE 364 root -370 0 5148 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 369 mask 0
+EDGE 365 root -370 0 5162 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 370 mask 0
+EDGE 366 root -370 0 5176 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 371 mask 0
+EDGE 367 root -370 0 5190 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 372 mask 0
+EDGE 368 root -370 0 5204 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 373 mask 0
+EDGE 369 root -370 0 5218 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 374 mask 0
+EDGE 370 root -370 0 5232 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 375 mask 0
+EDGE 371 root -370 0 5246 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 376 mask 0
+EDGE 372 root -370 0 5260 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 377 mask 0
+EDGE 373 root -370 0 5274 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 378 mask 0
+EDGE 374 root -370 0 5288 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 379 mask 0
+EDGE 375 root -370 0 5302 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 380 mask 0
+WINGEDGE 0375 frame 895 root -370 0 5302 page 0 heading -100 run 380 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 35776 drop 0
+EDGE 376 root -370 0 5316 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 381 mask 0
+EDGE 377 root -367 0 5330 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 382 mask 0
+EDGE 378 root -350 0 5344 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 383 mask 0
+EDGE 379 root -332 0 5358 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 384 mask 0
+EDGE 380 root -315 0 5372 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 385 mask 0
+EDGE 381 root -297 0 5386 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 386 mask 0
+EDGE 382 root -294 0 5400 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 387 mask 0
+EDGE 383 root -294 0 5414 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 388 mask 0
+EDGE 384 root -294 0 5428 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 389 mask 0
+EDGE 385 root -294 0 5442 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 390 mask 0
+EDGE 386 root -295 0 5456 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 391 mask 0
+EDGE 387 root -298 0 5470 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 392 mask 0
+EDGE 388 root -301 0 5484 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 393 mask 0
+EDGE 389 root -303 0 5498 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 394 mask 0
+EDGE 390 root -302 0 5512 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 395 mask 0
+WINGEDGE 0390 frame 910 root -302 0 5512 page 0 heading -100 run 395 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 33576 drop 0
+EDGE 391 root -300 0 5526 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 396 mask 0
+EDGE 392 root -297 0 5540 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 397 mask 0
+EDGE 393 root -294 0 5554 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 398 mask 0
+EDGE 394 root -294 0 5568 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 399 mask 0
+EDGE 395 root -294 0 5582 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 400 mask 0
+EDGE 396 root -294 0 5596 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 401 mask 0
+EDGE 397 root -294 0 5610 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 402 mask 0
+EDGE 398 root -307 0 5624 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 403 mask 0
+EDGE 399 root -320 0 5638 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 404 mask 0
+EDGE 400 root -333 0 5652 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 405 mask 0
+EDGE 401 root -346 0 5666 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 406 mask 0
+EDGE 402 root -359 0 5680 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 407 mask 0
+EDGE 403 root -370 0 5694 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 408 mask 0
+EDGE 404 root -370 0 5708 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 409 mask 0
+EDGE 405 root -370 0 5722 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 410 mask 0
+WINGEDGE 0405 frame 925 root -370 0 5722 page 0 heading -100 run 410 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 32960 drop 0
+EDGE 406 root -370 0 5736 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 411 mask 0
+EDGE 407 root -370 0 5750 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 412 mask 0
+EDGE 408 root -370 0 5764 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 413 mask 0
+EDGE 409 root -370 0 5778 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 414 mask 0
+EDGE 410 root -370 0 5792 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 415 mask 0
+EDGE 411 root -370 0 5806 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 416 mask 0
+EDGE 412 root -370 0 5820 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 417 mask 0
+EDGE 413 root -370 0 5834 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 418 mask 0
+EDGE 414 root -370 0 5848 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 419 mask 0
+EDGE 415 root -370 0 5862 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 420 mask 0
+EDGE 416 root -370 0 5876 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 421 mask 0
+EDGE 417 root -370 0 5890 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 422 mask 0
+EDGE 418 root -370 0 5904 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 423 mask 0
+EDGE 419 root -370 0 5918 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 424 mask 0
+EDGE 420 root -370 0 5932 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 425 mask 0
+WINGEDGE 0420 frame 940 root -370 0 5932 page 0 heading -100 run 425 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 33464 drop 0
+EDGE 421 root -360 0 5946 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 426 mask 0
+EDGE 422 root -343 0 5960 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 427 mask 0
+EDGE 423 root -331 0 5974 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 428 mask 0
+EDGE 424 root -325 0 5988 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 429 mask 0
+EDGE 425 root -319 0 6002 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 430 mask 0
+EDGE 426 root -302 0 6016 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 431 mask 0
+EDGE 427 root -285 0 6030 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 432 mask 0
+EDGE 428 root -267 0 6044 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 433 mask 0
+EDGE 429 root -250 0 6058 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 434 mask 0
+EDGE 430 root -232 0 6072 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 435 mask 0
+EDGE 431 root -215 0 6086 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 436 mask 0
+EDGE 432 root -214 0 6100 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 437 mask 0
+EDGE 433 root -214 0 6114 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 438 mask 0
+EDGE 434 root -214 0 6128 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 439 mask 0
+EDGE 435 root -214 0 6142 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 440 mask 0
+WINGEDGE 0435 frame 955 root -214 0 6142 page 0 heading -100 run 440 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 38732 drop 0
+EDGE 436 root -214 0 6156 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 441 mask 0
+EDGE 437 root -214 0 6170 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 442 mask 0
+EDGE 438 root -214 0 6184 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 443 mask 0
+EDGE 439 root -215 0 6198 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 444 mask 0
+EDGE 440 root -215 0 6212 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 445 mask 0
+EDGE 441 root -215 0 6226 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 446 mask 0
+EDGE 442 root -223 0 6240 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 447 mask 0
+EDGE 443 root -231 0 6254 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 448 mask 0
+EDGE 444 root -240 0 6268 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 449 mask 0
+EDGE 445 root -248 0 6282 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 450 mask 0
+EDGE 446 root -257 0 6296 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 451 mask 0
+EDGE 447 root -265 0 6310 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 452 mask 0
+EDGE 448 root -274 0 6324 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 453 mask 0
+EDGE 449 root -282 0 6338 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 454 mask 0
+EDGE 450 root -291 0 6352 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 455 mask 0
+WINGEDGE 0450 frame 970 root -291 0 6352 page 0 heading -100 run 455 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 37644 drop 0
+EDGE 451 root -298 0 6366 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 456 mask 0
+EDGE 452 root -306 0 6380 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 457 mask 0
+EDGE 453 root -313 0 6394 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 458 mask 0
+EDGE 454 root -320 0 6408 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 459 mask 0
+EDGE 455 root -328 0 6422 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 460 mask 0
+EDGE 456 root -341 0 6436 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 461 mask 0
+EDGE 457 root -354 0 6450 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 462 mask 0
+EDGE 458 root -367 0 6464 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 463 mask 0
+EDGE 459 root -370 0 6478 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 464 mask 0
+EDGE 460 root -370 0 6492 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 465 mask 0
+EDGE 461 root -370 0 6506 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 466 mask 0
+EDGE 462 root -370 0 6520 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 467 mask 0
+EDGE 463 root -354 0 6534 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 468 mask 0
+EDGE 464 root -336 0 6548 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 469 mask 0
+EDGE 465 root -325 0 6562 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 470 mask 0
+WINGEDGE 0465 frame 985 root -325 0 6562 page 0 heading -100 run 470 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 36492 drop 0
+EDGE 466 root -317 0 6576 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 471 mask 0
+EDGE 467 root -309 0 6590 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 472 mask 0
+EDGE 468 root -301 0 6604 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 473 mask 0
+EDGE 469 root -293 0 6618 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 474 mask 0
+EDGE 470 root -289 0 6632 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 475 mask 0
+EDGE 471 root -285 0 6646 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 476 mask 0
+EDGE 472 root -282 0 6660 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 477 mask 0
+EDGE 473 root -278 0 6674 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 478 mask 0
+EDGE 474 root -274 0 6688 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 479 mask 0
+EDGE 475 root -270 0 6702 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 480 mask 0
+EDGE 476 root -266 0 6716 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 481 mask 0
+EDGE 477 root -261 0 6730 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 482 mask 0
+EDGE 478 root -254 0 6744 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 483 mask 0
+EDGE 479 root -247 0 6758 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 484 mask 0
+EDGE 480 root -241 0 6772 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 485 mask 0
+WINGEDGE 0480 frame 1000 root -241 0 6772 page 0 heading -100 run 485 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 33840 drop 0
+EDGE 481 root -234 0 6786 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 486 mask 0
+EDGE 482 root -231 0 6800 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 487 mask 0
+EDGE 483 root -231 0 6814 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 488 mask 0
+EDGE 484 root -231 0 6828 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 489 mask 0
+EDGE 485 root -231 0 6842 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 490 mask 0
+EDGE 486 root -242 0 6856 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 491 mask 0
+EDGE 487 root -255 0 6870 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 492 mask 0
+EDGE 488 root -268 0 6884 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 493 mask 0
+EDGE 489 root -281 0 6898 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 494 mask 0
+EDGE 490 root -294 0 6912 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 495 mask 0
+EDGE 491 root -307 0 6926 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 496 mask 0
+EDGE 492 root -320 0 6940 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 497 mask 0
+EDGE 493 root -333 0 6954 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 498 mask 0
+EDGE 494 root -346 0 6968 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 499 mask 0
+EDGE 495 root -359 0 6982 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 500 mask 0
+WINGEDGE 0495 frame 1015 root -359 0 6982 page 0 heading -100 run 500 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 28260 drop 0
+EDGE 496 root -370 0 6996 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 501 mask 0
+EDGE 497 root -370 0 7010 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 502 mask 0
+EDGE 498 root -370 0 7024 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 503 mask 0
+EDGE 499 root -370 0 7038 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 504 mask 0
+EDGE 500 root -370 0 7052 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 505 mask 0
+EDGE 501 root -370 0 7066 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 506 mask 0
+EDGE 502 root -370 0 7080 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 507 mask 0
+EDGE 503 root -370 0 7094 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 508 mask 0
+EDGE 504 root -370 0 7108 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 509 mask 0
+EDGE 505 root -370 0 7122 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 510 mask 0
+EDGE 506 root -370 0 7136 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 511 mask 0
+EDGE 507 root -370 0 7150 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 512 mask 0
+EDGE 508 root -370 0 7164 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 513 mask 0
+EDGE 509 root -370 0 7178 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 514 mask 0
+EDGE 510 root -370 0 7192 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 515 mask 0
+WINGEDGE 0510 frame 1030 root -370 0 7192 page 0 heading -100 run 515 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 26016 drop 0
+EDGE 511 root -370 0 7206 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 516 mask 0
+EDGE 512 root -370 0 7220 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 517 mask 0
+EDGE 513 root -370 0 7234 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 518 mask 0
+EDGE 514 root -370 0 7248 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 519 mask 0
+EDGE 515 root -370 0 7262 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 520 mask 0
+EDGE 516 root -370 0 7276 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 521 mask 0
+EDGE 517 root -370 0 7290 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 522 mask 0
+EDGE 518 root -370 0 7304 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 523 mask 0
+EDGE 519 root -370 0 7318 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 524 mask 0
+EDGE 520 root -370 0 7332 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 525 mask 0
+EDGE 521 root -370 0 7346 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 526 mask 0
+EDGE 522 root -370 0 7360 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 527 mask 0
+EDGE 523 root -370 0 7374 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 528 mask 0
+EDGE 524 root -370 0 7388 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 529 mask 0
+EDGE 525 root -370 0 7402 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 530 mask 0
+WINGEDGE 0525 frame 1045 root -370 0 7402 page 0 heading -100 run 530 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 24368 drop 0
+EDGE 526 root -370 0 7416 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 531 mask 0
+EDGE 527 root -370 0 7430 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 532 mask 0
+EDGE 528 root -370 0 7444 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 533 mask 0
+EDGE 529 root -370 0 7458 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 534 mask 0
+EDGE 530 root -370 0 7472 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 535 mask 0
+EDGE 531 root -370 0 7486 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 536 mask 0
+EDGE 532 root -370 0 7500 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 537 mask 0
+EDGE 533 root -362 0 7514 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 538 mask 0
+EDGE 534 root -345 0 7528 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 539 mask 0
+EDGE 535 root -327 0 7542 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 540 mask 0
+EDGE 536 root -310 0 7556 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 541 mask 0
+EDGE 537 root -292 0 7570 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 542 mask 0
+EDGE 538 root -275 0 7584 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 543 mask 0
+EDGE 539 root -269 0 7598 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 544 mask 0
+EDGE 540 root -269 0 7612 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 545 mask 0
+WINGEDGE 0540 frame 1060 root -269 0 7612 page 0 heading -100 run 545 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 26180 drop 0
+EDGE 541 root -269 0 7626 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 546 mask 0
+EDGE 542 root -269 0 7640 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 547 mask 0
+EDGE 543 root -270 0 7654 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 548 mask 0
+EDGE 544 root -273 0 7668 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 549 mask 0
+EDGE 545 root -275 0 7682 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 550 mask 0
+EDGE 546 root -278 0 7696 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 551 mask 0
+EDGE 547 root -278 0 7710 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 552 mask 0
+EDGE 548 root -275 0 7724 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 553 mask 0
+EDGE 549 root -272 0 7738 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 554 mask 0
+EDGE 550 root -270 0 7752 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 555 mask 0
+EDGE 551 root -269 0 7766 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 556 mask 0
+EDGE 552 root -269 0 7780 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 557 mask 0
+EDGE 553 root -269 0 7794 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 558 mask 0
+EDGE 554 root -269 0 7808 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 559 mask 0
+EDGE 555 root -282 0 7822 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 560 mask 0
+WINGEDGE 0555 frame 1075 root -282 0 7822 page 0 heading -100 run 560 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 22884 drop 0
+EDGE 556 root -295 0 7836 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 561 mask 0
+EDGE 557 root -308 0 7850 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 562 mask 0
+EDGE 558 root -321 0 7864 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 563 mask 0
+EDGE 559 root -334 0 7878 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 564 mask 0
+EDGE 560 root -347 0 7892 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 565 mask 0
+EDGE 561 root -360 0 7900 keys 64 collisions 0 hp 5 hit 0 down 0 jump 0 land 0 heading -100 run 566 mask 0
+EDGEBENCH 562 updates 1610 VBlanks peak 43460 hp 5 finish 1 z 7900
+Lightrec RAM usage: IR 157 KiB, CODE 752 KiB, MIPS 157 KiB, TOTAL 3772 KiB, avg. IPI 4.790427

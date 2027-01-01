@@ -1,0 +1,112 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v178-woodland-trail-ochre/build/malice-calibration.exe[+cue] (1628160 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:69
+End 00:12:69 (sector 969)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 33 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+WINGBENCH idle 600 VBlanks updates 200 peak 40464 overflow 0
+WINGCREST idle-00 frame 1000 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40412 drop 0
+WINGCREST idle-01 frame 1001 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40432 drop 0
+WINGCREST idle-02 frame 1002 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40412 drop 0
+WINGCREST idle-03 frame 1003 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40412 drop 0
+WINGCREST idle-04 frame 1004 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40420 drop 0
+WINGCREST idle-05 frame 1005 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40388 drop 0
+WINGCREST idle-06 frame 1006 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40320 drop 0
+WINGCREST idle-07 frame 1007 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40412 drop 0
+WINGCREST idle-08 frame 1008 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40372 drop 0
+WINGCREST idle-09 frame 1009 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40272 drop 0
+WINGCREST idle-10 frame 1010 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40312 drop 0
+WINGCREST idle-11 frame 1011 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40312 drop 0
+WINGCREST idle-12 frame 1012 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40332 drop 0
+WINGCREST idle-13 frame 1013 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40272 drop 0
+WINGCREST idle-14 frame 1014 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40392 drop 0
+WINGCREST idle-15 frame 1015 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40392 drop 0
+WINGCREST idle-16 frame 1016 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40372 drop 0
+WINGCREST idle-17 frame 1017 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40380 drop 0
+WINGCREST idle-18 frame 1018 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40204 drop 0
+WINGCREST idle-19 frame 1019 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40372 drop 0
+WINGCREST idle-20 frame 1020 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40340 drop 0
+WINGCREST idle-21 frame 1021 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40300 drop 0
+WINGCREST idle-22 frame 1022 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40352 drop 0
+WINGCREST idle-23 frame 1023 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40312 drop 0
+WINGCREST idle-24 frame 1024 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40352 drop 0
+WINGCREST idle-25 frame 1025 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40312 drop 0
+WINGCREST idle-26 frame 1026 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40352 drop 0
+WINGCREST idle-27 frame 1027 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40352 drop 0
+WINGCREST idle-28 frame 1028 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40332 drop 0
+WINGCREST idle-29 frame 1029 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40320 drop 0
+WINGCREST idle-30 frame 1030 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40288 drop 0
+WINGCREST idle-31 frame 1031 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40260 drop 0
+WINGCREST idle-32 frame 1032 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40412 drop 0
+WINGCREST idle-33 frame 1033 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40372 drop 0
+WINGCREST idle-34 frame 1034 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40372 drop 0
+WINGCREST idle-35 frame 1035 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40372 drop 0
+WINGCREST idle-36 frame 1036 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40412 drop 0
+WINGCREST idle-37 frame 1037 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40392 drop 0
+WINGCREST idle-38 frame 1038 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40432 drop 0
+WINGCREST idle-39 frame 1039 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40412 drop 0
+WINGCREST idle-40 frame 1040 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40420 drop 0
+WINGCREST idle-41 frame 1041 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40332 drop 0
+WINGCREST idle-42 frame 1042 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40288 drop 0
+WINGCREST idle-43 frame 1043 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40124 drop 0
+WINGCREST idle-44 frame 1044 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40312 drop 0
+WINGCREST idle-45 frame 1045 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40260 drop 0
+WINGCREST idle-46 frame 1046 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40272 drop 0
+WINGCREST idle-47 frame 1047 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40292 drop 0
+WINGCREST idle-48 frame 1048 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40332 drop 0
+WINGCREST idle-49 frame 1049 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40352 drop 0
+WINGCREST idle-50 frame 1050 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40372 drop 0
+WINGCREST idle-51 frame 1051 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40352 drop 0
+WINGCREST idle-52 frame 1052 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40352 drop 0
+WINGCREST idle-53 frame 1053 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40372 drop 0
+WINGCREST idle-54 frame 1054 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40412 drop 0
+WINGCREST idle-55 frame 1055 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40288 drop 0
+WINGCREST idle-56 frame 1056 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40240 drop 0
+WINGCREST idle-57 frame 1057 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40372 drop 0
+WINGCREST idle-58 frame 1058 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40260 drop 0
+WINGCREST idle-59 frame 1059 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40332 drop 0
+WINGCREST idle-60 frame 1060 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40312 drop 0
+WINGCREST idle-61 frame 1061 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40292 drop 0
+WINGCREST idle-62 frame 1062 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40312 drop 0
+WINGCREST idle-63 frame 1063 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40352 drop 0
+WINGCREST idle-64 frame 1064 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40432 drop 0
+WINGCREST idle-65 frame 1065 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40420 drop 0
+WINGCREST idle-66 frame 1066 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40380 drop 0
+WINGCREST idle-67 frame 1067 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40348 drop 0
+WINGCREST idle-68 frame 1068 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40204 drop 0
+WINGCREST idle-69 frame 1069 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40452 drop 0
+WINGCREST idle-70 frame 1070 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40320 drop 0
+WINGCREST idle-71 frame 1071 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40332 drop 0
+WINGCREST idle-72 frame 1072 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40372 drop 0
+WINGCREST idle-73 frame 1073 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40332 drop 0
+WINGCREST idle-74 frame 1074 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40352 drop 0
+WINGCREST idle-75 frame 1075 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40272 drop 0
+WINGCREST idle-76 frame 1076 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40352 drop 0
+WINGCREST idle-77 frame 1077 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40268 drop 0
+WINGCREST idle-78 frame 1078 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40300 drop 0
+WINGCREST idle-79 frame 1079 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40288 drop 0
+PASS WINGCREST 80 actual idle phases
+Lightrec RAM usage: IR 123 KiB, CODE 503 KiB, MIPS 101 KiB, TOTAL 3433 KiB, avg. IPI 4.936161

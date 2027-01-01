@@ -8,6 +8,7 @@
 #include "wing_stump_texture.h"
 #include "wing_warm_bark.h"
 #include "wing_head_texture.h"
+#include "wing_trail_texture.h"
 static uint16_t wing_page,wing_late_page,wing_dust_page,wing_gold_floor_page;
 static unsigned wing_late_seen,wing_gems,wing_gem_flash,wing_gem_last,wing_heart_seen,wing_tunnel_seen,wing_tunnel_exit,wing_end_tick;
 enum {WING_END_Z=7900,WING_GEMS=6,WING_HAZARDS=7};
@@ -110,6 +111,9 @@ static void wing_load(void){
  // saturated red airborne study unchanged while refining the ground material.
  RECT air={896,320,64,64};dialog_upload_indexed(&air,(IndexedTexture)INDEXED_TEXTURE(wing_fold_air_tex));
  RECT hair={960,384,64,64};dialog_upload_indexed(&hair,(IndexedTexture)INDEXED_TEXTURE(wing_head_hair));
+ RECT trail={640,384,128,64},trail_entry={768,384,128,64};
+ dialog_upload_indexed(&trail,(IndexedTexture)INDEXED_TEXTURE(wing_trail));
+ dialog_upload_indexed(&trail_entry,(IndexedTexture)INDEXED_TEXTURE(wing_trail_entry));
  day_alice_load();day_combat_load();wing_reset();
 }
 static void wing_step(unsigned keys,unsigned pressed){
@@ -195,7 +199,44 @@ static void wing_lit_quad(Pos a,Pos b,Pos c,Pos d,int u0,int v0,int u1,int v1,un
  wing_lit_tri(a,b,c,u0,v0,u1,v0,u0,v1,ca,cb,cc);
  wing_lit_tri(b,d,c,u1,v0,u1,v1,u0,v1,cb,cd,cc);
 }
+/* C207.5--208.5 and C212 show a warm, rutted woodland strip
+ * through the green banks. Its exact original map/coordinates are
+ * unknown. A local material study uses the existing floor quads,
+ * retaining the solid planar floor and the cyan lighting elsewhere. */
+static unsigned wing_trail_light(unsigned c,int weight,int z){
+ int r=(c>>16)&255,g=(c>>8)&255,b=c&255;
+ int mature=clamp(z-1050,0,850);
+ int nr=clamp((r+g*2/5+12)*(184+mature*72/850)/256,0,170),ng=clamp(g*(170+mature*86/850)/256+mature*24/850,0,180),nb=b/3;
+ return ((r+(nr-r)*weight/256)<<16)|((g+(ng-g)*weight/256)<<8)|(b+(nb-b)*weight/256);
+}
+static __attribute__((noinline)) void wing_floor_draw_path(void){
+ uint16_t old=tpage;tpage=wing_page;ground_pass=1;
+ int start=clamp(player.z-600,-480,WING_END_Z)/160*160;
+ unsigned last[7],nextrow[7];
+ for(int i=0;i<7;i++)last[i]=wing_local_light(-720+i*240,0,start,0);
+ for(int z=start;z<player.z+1650&&z<8300;z+=160){
+  for(int i=0;i<7;i++)nextrow[i]=wing_local_light(-720+i*240,0,z+160,0);
+  for(int i=0;i<6;i++){int x=-720+i*240;
+   if(!coarse_visible(x+120,z+80,160)||z>=6720&&z<7520)continue;
+   if(z>=640&&z<2400&&(i==2||i==3)){
+    int entry=z==640,exit=z==2240,v0=exit?191:128,v1=exit?128:191;
+    int a=entry?0:256,b=exit?0:256;
+    unsigned ca=last[i],cb=last[i+1],cc=nextrow[i],cd=nextrow[i+1];
+    if(i==2){cb=wing_trail_light(cb,a,z);cd=wing_trail_light(cd,b,z+160);}
+    else{ca=wing_trail_light(ca,a,z);cc=wing_trail_light(cc,b,z+160);}
+    tpage=entry||exit?wing_late_page:wing_page;
+    int u=(i-2)*64;
+    wing_lit_quad((Pos){x,0,z},(Pos){x+240,0,z},(Pos){x,0,z+160},(Pos){x+240,0,z+160},u,v0,u+63,v1,ca,cb,cc,cd);
+    tpage=wing_page;
+   }else
+    wing_lit_quad((Pos){x,0,z},(Pos){x+240,0,z},(Pos){x,0,z+160},(Pos){x+240,0,z+160},0,0,63,63,last[i],last[i+1],nextrow[i],nextrow[i+1]);
+  }
+  for(int i=0;i<7;i++)last[i]=nextrow[i];
+ }
+ texture_tint=0;ground_pass=0;tpage=old;
+}
 static void wing_floor_draw(void){
+ if(!wing_tutorial&&player.z<3000){wing_floor_draw_path();return;}
  uint16_t old=tpage;tpage=wing_page;ground_pass=1;
  int start=clamp(player.z-600,-480,WING_END_Z)/160*160;
  unsigned last[7],nextrow[7];
