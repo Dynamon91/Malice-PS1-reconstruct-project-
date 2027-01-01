@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.176`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.177`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.176 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.176/malice-calibration.exe) |
-| v0.176 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.176/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.176/malice-calibration.cue) |
+| v0.177 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.177/malice-calibration.exe) |
+| v0.177 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.177/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.177/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.176/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.177/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.176 leading form proof](verification/test-wing-leading-v176.log) confirms 215 paired actual native poses, exact route records, identical rider/airborne omission backgrounds and zero rejected GPU packets. [Clean build comparison](verification/verify-v176-build.log) confirms byte-identical EXE/BIN/CUE. [Verification guards](verification/v169-verification-guards.log) fail closed under optimized Python. Prior verified versions and evidence remain available.
+**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.177 tutorial motion proof](verification/test-wing-motion-v177.log) confirms 215 paired actual native poses, exact route records, all 68 late views unchanged and zero rejected GPU packets. [Clean build comparison](verification/verify-v177-build.log) confirms byte-identical EXE/BIN/CUE. [Verification guards](verification/v169-verification-guards.log) fail closed under optimized Python. Prior verified versions and evidence remain available.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -37,7 +37,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 
 | Recorded selector | Location | Reconstruction status |
 |---|---|---|
-| 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation; refined rider appendages, deep crimson hair, dark headband, sculpted pale lower crescent, side wisps, pale root bindings and local illumination, bark and forest floor materials, sculpted trunks and roots, round luminous orb and separate leading form with animated amber crest and a longer curved golden visual connection with raised and proportioned leading crest, refined wide stance, dark legs and sculpted red-brown boots, fitted cropped vest, pale waist, slender articulated arms and red gloves; corrected side-tree collision with tapered steering support; refined six tutorial pages and late tunnel geometry/material/flame opening/illumination, golden ground motif red heart and warning signs, outdoor flame arches and stumps; lossless atlas memory optimization and late exterior green lighting, golden bark material and side branch, broader airborne appendage animation, closed folded red-gold shell geometry, independently refined crimson/gold material and red rider lighting and bent green-crowned stalk and gold crystals |
+| 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation; refined rider appendages, deep crimson hair, dark headband, sculpted pale lower crescent, side wisps, pale root bindings and local illumination, bark and forest floor materials, sculpted trunks and roots, round luminous orb and separate leading form with animated amber crest and a longer curved golden visual connection with raised and proportioned leading crest, refined wide stance, dark legs and sculpted red-brown boots, fitted cropped vest, pale waist, slender articulated arms and red gloves; corrected side-tree collision with tapered steering support; refined six tutorial pages and late tunnel geometry/material/flame opening/illumination, golden ground motif red heart and warning signs, outdoor flame arches and stumps; lossless atlas memory optimization and late exterior green lighting, golden bark material and side branch, source-guided tutorial sweep/fold cadence with blended transition to the preserved airborne appendage animation, closed folded red-gold shell geometry, independently refined crimson/gold material and red rider lighting and bent green-crowned stalk and gold crystals |
 | 6 / 1 / 2 | Feline woods, witch, nest, lily pond | Partial playable native recreation; refined feline head and elongated green eyes, body, elongated curved brush silhouette and pond; corrected unsupported floor movement and stationary blocked gait; witch silhouette and hands refined; corrected witch-house side collision; both ground atlases now losslessly indexed |
 | 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight and muted emerald terrain and late folded leaf clumps; flared opponent mallet with integrated cross, tapered opponent shell with elongated sockets and blue-rim cap; revised human Alice, elongated green eyes, pale angular hands and cuffs, compact ponytails and separated forehead locks, olive Bat shaft and silver relief, boots, riddle speaker skull, robe, collar and upright form, hut and flanking scenic cliffs |
 | 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation; sculpted orange-green plant and early ochre floor/shadows and layered rocks, bark, late floor lighting and flank refined; solid flared trunk bases and corrected blocked gait/footprints; lossless texture memory optimization |
@@ -47,7 +47,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.176, leading form composition):** Relative crest position, scale and golden ribbon length follow the surviving PS1 tutorial evidence more closely. The orb, light field, rider, all collision and controls are kept unchanged. [Evidence notes](docs/wing-leading-v176.md).
+**Latest milestone (v0.177, tutorial appendage articulation):** The broader raised sweeps and tighter downward folds now repeat at the observed source cadence, transitioning back to the preserved running/airborne movement rig. All 68 late views, controls and tested collision routes remain unchanged. [Evidence notes](docs/wing-motion-v177.md).
 
 **Next:** verify blocked movement in other areas and collision behavior, and continue evidence-guided character, scene and interface refinement. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 

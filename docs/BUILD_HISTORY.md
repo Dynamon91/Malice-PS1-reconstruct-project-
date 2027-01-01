@@ -1146,3 +1146,15 @@ Per format, 215 matched actual poses have 213 leading-form/ribbon-local changes 
 An independent clean build with different source timestamps and timezone yields byte-identical EXE/BIN/CUE, 809 matching sectors. Highest allocated native address 0x801e63e4 leaves a geometric gap of 105,484 bytes to the configured stack, not measured runtime free RAM. Tested in PCSX-ReARMed HLE, not physical PS1.
 
 See [evidence notes](wing-leading-v176.md).
+
+## v0.177 — Tutorial appendage articulation and observed cycle
+
+Dense silent visual samples from source C180–185 at 24 fps (120 frames) and independent C195–199 (96 frames) show the red appendages alternating raised sweeps and narrow downward folds. The dominant first repeat is 15 source frames, about 0.625 s. The previous native idle cycle repeated every 27 updates at 20 fps (about 1.35 s). The new native trial uses a 328-step local phase and side offsets, measured at 12–13 updates (0.60–0.65 s; two-cycle lag 25 updates). The mid-section bends with a delayed phase and side-specific amplitude, while the existing closed folded-shell connectivity, texture and pale root bindings remain intact. The animation blends back to the already studied movement rig over the first 16 run updates, preserving the later gameplay and red-airborne poses. Exact original animation or rig data is not recovered.
+
+Selected red masks in source frames (normalized to 320×240, HUD and lower text region excluded) show median left/right vertical centroids 101/91 and 100/91 in the held-out sequence. Native centroids change from 123/124 to 101/93. Selected red area changes from 4,951/4,604 to 2,844/2,387 pixels versus source 2,618/2,567 (holdout 2,659/2,538). The source and native views differ, these local mask statistics include occlusion, and more extreme folds remain approximate. Three earlier variants were rejected for overly elongated or narrow silhouettes.
+
+Per format, 215 actual matched views have 119 appendage-local changes (1,387,710 pixels) confined to actual neutral shell-only omission support. All 68 late views remain byte-identical, including red airborne poses. Both formats retain 1,686 lateral-route updates, 240 controls and six bird records per format exactly. Among 320 ordinary native screenshots, seven wing-only views change by 74,564 pixels; 313 remain byte-identical. EXE/CUE agree. Idle pace remains 200 updates/600 VBlanks and the 329 late-moving updates remain 931 VBlanks, with zero dropped packets.
+
+An independent clean build with different source timestamps and timezone yields byte-identical EXE/BIN/CUE, 809 matching sectors. Highest allocated native address 0x801e6974 leaves a geometric gap of 104,060 bytes to the configured stack, not measured runtime free RAM. Tested in PCSX-ReARMed HLE, not physical PS1.
+
+See [evidence notes](wing-motion-v177.md).

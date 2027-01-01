@@ -1,0 +1,16 @@
+PASS only local tutorial appendage articulation and 16-update transition blend change; existing shell connectivity, root bindings, texture, rider, camera, collision, other gameplay exact
+PASS exe wingcrest: 80 matched actual views, 80 local articulation changes (936508 pixels), normalized actual route records exact
+PASS exe wingmodel: 67 matched actual views, 39 local articulation changes (451202 pixels), normalized actual route records exact
+PASS exe winglate: 68 matched actual views, 0 local articulation changes (0 pixels), normalized actual route records exact
+PASS exe: all 68 late screenshots byte-identical including red-airborne poses; idle 200/600 and late 329/931 VBlanks unchanged; zero dropped packets
+PASS exe: 1686 actual lateral route updates exact, collision correction retained
+PASS cue wingcrest: 80 matched actual views, 80 local articulation changes (936508 pixels), normalized actual route records exact
+PASS cue wingmodel: 67 matched actual views, 39 local articulation changes (451202 pixels), normalized actual route records exact
+PASS cue winglate: 68 matched actual views, 0 local articulation changes (0 pixels), normalized actual route records exact
+PASS cue: all 68 late screenshots byte-identical including red-airborne poses; idle 200/600 and late 329/931 VBlanks unchanged; zero dropped packets
+PASS cue: 1686 actual lateral route updates exact, collision correction retained
+PASS source-guided medians: left/right vertical centroids 123/124→101/93, source 101/91 and holdout100/91; warm red area 4951/4604→2844/2387, source2618/2567 and holdout2659/2538
+PASS source first repeat 15/24≈0.625 s; native old 27/20≈1.35 s, new 12–13/20≈0.6–0.65 s; two-cycle lag25/20≈1.25 s
+PASS exe: all 240 controls and six bird records exact
+PASS cue: all 240 controls and six bird records exact
+PASS full suite: 320 frames, 7 wing-only changes 74564 pixels; remaining byte-identical; EXE/CUE exact

@@ -343,6 +343,33 @@ static void wing_appendage_draw(int side,int bob){
  edge[3][0].y+=19*rest/256;
  edge[3][1].y+=27*rest/256;
  edge[3][1].x-=side*5*rest/256;
+ // C180--185 and independent C195--199 close-ups: the red
+ // appendages alternate broad raised sweeps with narrow, steeply
+ // folded down poses. The dense source sequence repeats near 1.6 Hz
+ // in the tutorial; preserve the separately observed raised jump rig.
+ int mix=wing_tutorial?256:clamp(16-(int)wing_run,0,16)*16;
+ if(mix){
+  int phase=wing_flap*328+side*540;
+  int wave=isin(phase);
+  int sw=mul(wave<0?(side<0?58:60):(side<0?48:114),wave);
+  int midwave=isin(phase-510),ms=mul(midwave<0?(side<0?48:52):(side<0?35:103),midwave);
+  int bk=mul(24,isin(phase-500));
+  int up=clamp(-sw,0,60),dn=clamp(sw,0,114);
+  int mid=(side<0?91:82)+up/16-dn/8;
+  int tip=(side<0?132:122)+(side<0?up/3:up/18)-dn*3/5;
+  int lift=side>0?-23:-5;
+  Pos study[4][2]={
+   {{side*23,-167-bob,-3},{side*27,-151-bob,-19}},
+   {{side*57,-196-bob+ms/4+lift,-22},{side*50,-163-bob+ms/4+lift,-44}},
+   {{side*mid,-194-bob+ms*2/3+bk/4+lift,-30+dn/10},{side*(mid-10),(side<0?-163:-148)-bob+ms*2/3+bk/3+lift,(side<0?-54:-64)+dn/10}},
+   {{side*tip,-184-bob+sw+bk/2+lift,-48+dn/5-up/12},{side*(tip-5),-175-bob+sw+bk/2+lift,-60+dn/5-up/12}}
+  };
+  for(int j=1;j<4;j++)for(int k=0;k<2;k++){
+   edge[j][k].x+=(study[j][k].x-edge[j][k].x)*mix/256;
+   edge[j][k].y+=(study[j][k].y-edge[j][k].y)*mix/256;
+   edge[j][k].z+=(study[j][k].z-edge[j][k].z)*mix/256;
+  }
+ }
  Pos face[4][3],back[4][3];
  static const short ridge[]={2,15,20,2};
  static const short droop[]={0,-4,5,0};
