@@ -190,6 +190,40 @@ static void intro_torch(int x,int z){
  Pos a={x-16,-130,z},b={x+16,-130,z},tip={x+s,-188,z};
  tri(a,b,tip,0xffc42a);tri((Pos){x-9,-133,z-5},(Pos){x+9,-133,z-5},(Pos){x+s/2,-169,z-5},0xfff48d);
 }
+/* C542/548: flanking thick rocky islands and dark green rims.
+ * Visual-only independent scenic meshes; no original world coordinates. */
+static const Pos intro_scenic_mesh[2][4][8]={
+{{{-568,-620,848},{-663,-611,1056},{-929,-602,1073},{-1192,-620,1015},{-1230,-611,790},{-1119,-602,592},{-862,-620,563},{-612,-611,633}},
+{{-567,-462,847},{-659,-462,1048},{-917,-462,1065},{-1173,-462,1010},{-1208,-462,791},{-1102,-462,599},{-852,-462,571},{-610,-462,638}},
+{{-609,-62,843},{-685,-62,1011},{-901,-62,1024},{-1114,-62,978},{-1144,-62,796},{-1055,-62,636},{-846,-62,612},{-645,-62,668}},
+{{-661,155,837},{-718,155,966},{-883,155,977},{-1046,155,941},{-1069,155,801},{-1001,155,679},{-842,155,661},{-687,155,704}}},
+{{{1505,-665,1241},{1308,-656,1469},{979,-647,1418},{682,-665,1278},{726,-656,995},{938,-647,784},{1262,-665,817},{1537,-656,968}},
+{{1505,-495,1238},{1314,-495,1458},{994,-495,1409},{705,-495,1274},{749,-495,999},{954,-495,794},{1269,-495,827},{1536,-495,972}},
+{{1454,-62,1218},{1294,-62,1402},{1027,-62,1361},{787,-62,1248},{822,-62,1019},{994,-62,848},{1257,-62,875},{1480,-62,997}},
+{{1391,165,1195},{1270,165,1335},{1065,165,1304},{881,165,1218},{909,165,1042},{1040,165,912},{1241,165,933},{1411,165,1025}}}
+};
+static const short intro_scenic_uv[2][8][2]={{{60,34},{49,54},{27,60},{7,49},{1,27},{12,7},{34,1},{54,12}},{{58,41},{43,58},{20,58},{3,43},{3,20},{18,3},{41,3},{58,18}}};
+static const unsigned intro_scenic_light[2][8]={{0x583f3b,0x493430,0x44302d,0x4c3632,0x5e433e,0x6d4e49,0x72524c,0x6a4c47},{0x656565,0x555555,0x545454,0x646464,0x7a7a7a,0x8a8a8a,0x8b8b8b,0x7b7b7b}};
+static void intro_scenic_cliff(int id){
+ static const short cx[]={-895,1120},cy[]={-620,-665},cz[]={820,1120},radius[]={350,440};
+ static const unsigned char v[]={128,138,165,191};
+ if(!coarse_visible(cx[id],cz[id],radius[id]+160))return;
+ const Pos (*ring)[8]=intro_scenic_mesh[id];const short (*uv)[2]=intro_scenic_uv[id];
+ unsigned old=tpage;tpage=groundpage;int oldcull=cull_back;cull_back=1;
+ texture_tint=0x6a9370;
+ if(camera_eye.y<cy[id]+20)for(int i=0;i<8;i++){int j=(i+1)&7;ttri((Pos){cx[id],cy[id],cz[id]},ring[0][i],ring[0][j],31,31,uv[i][0],uv[i][1],uv[j][0],uv[j][1]);}
+ tpage=getTPage(2,0,960,256);
+ for(int i=0;i<8;i++){
+  int j=(i+1)&7;
+  int mx=(ring[1][i].x+ring[1][j].x)/2,mz=(ring[1][i].z+ring[1][j].z)/2;
+  // Skip conservatively back-facing column strips before projecting
+  // their individual triangles; retain the boundary strips.
+  if((camera_eye.x-mx)*(mx-cx[id])+(camera_eye.z-mz)*(mz-cz[id]) < -120000)continue;
+  texture_tint=intro_scenic_light[id][i];
+  for(int k=0;k<3;k++)f_texquad(ring[k][i],ring[k][j],ring[k+1][i],ring[k+1][j],32,v[k],63,v[k+1]);
+ }
+ texture_tint=0;tpage=old;cull_back=oldcull;
+}
 static void day_intro_render(void){
  day_sky();
  uint16_t old=tpage;tpage=groundpage;ground_pass=1;
@@ -201,7 +235,7 @@ static void day_intro_render(void){
  // Stylized island panorama. The continuous filmed camera pass constrains
  // order, not original world coordinates. All meshes and textures native.
  day_float_island(0,0,180,560,1);
- day_islet(-860,1300,290,150);day_islet(850,1590,325,230);
+ intro_scenic_cliff(0);intro_scenic_cliff(1);
  day_float_island(-520,-35,2300,210,0);day_float_island(1280,-70,2400,300,0);
  day_float_island(720,10,300,190,0);day_float_island(1100,-40,-150,175,0);
  intro_hut(0,220);intro_cone(-68,-125,34,90,9);intro_cone(105,-125,34,94,-7);
