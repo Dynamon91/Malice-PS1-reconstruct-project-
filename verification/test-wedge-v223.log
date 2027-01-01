@@ -1,0 +1,12 @@
+PASS exe: 240 native route checks, flyer and front-face phase records exact
+PASS exe: delta -120, 84 actual route records match diagnostic; exact walk/jump/depart; zero strict interior calls
+PASS exe: delta 110, 84 actual route records match diagnostic; exact walk/jump/depart; zero strict interior calls
+PASS exe: delta -230, 84 actual route records match diagnostic; exact walk/jump/depart; zero strict interior calls
+PASS exe: delta 250, 84 actual route records match diagnostic; exact walk/jump/depart; zero strict interior calls
+PASS exe: 148 sampled poses, 146 active, 500196 repeated transformed vertex calls, zero strict interior (not exhaustive collision proof)
+PASS cue: 240 native route checks, flyer and front-face phase records exact
+PASS cue: delta -120, 84 actual route records match diagnostic; exact walk/jump/depart; zero strict interior calls
+PASS cue: delta 110, 84 actual route records match diagnostic; exact walk/jump/depart; zero strict interior calls
+PASS cue: delta -230, 84 actual route records match diagnostic; exact walk/jump/depart; zero strict interior calls
+PASS cue: delta 250, 84 actual route records match diagnostic; exact walk/jump/depart; zero strict interior calls
+PASS cue: 148 sampled poses, 146 active, 500196 repeated transformed vertex calls, zero strict interior (not exhaustive collision proof)

@@ -17,9 +17,21 @@ static int fire_height(int x,int z){
  if(x<-100&&x>=-285&&z>=250&&z<=410)return -45;
  // Large local violet formation has a walk-blocking raised top.
  if(x>=-420&&x<=-180&&z>=2380&&z<=2620)return -110;
- // Triangular violet shelf study: conservative inner rectangular collision.
- if(x>=-300&&x<=-105&&z>=3090&&z<=3310)return -80;
+ // The local violet wedge has a trapezoidal top. Match the visible
+ // top edges (not an inset rectangle); keep the tested rear departure
+ // at z3310. Geometry and support are independent estimates.
+ if(z>=3090&&z<=3310){
+  int t=z-3090;
+  if((x+360)*220>=30*t&&(x+45)*220<=-25*t)return -80;
+ }
  return 0;
+}
+/* Root clearance around the visible purple wedge, below its top.
+ * The support plane itself remains the exact trapezoid; a separate
+ * guard prevents feet and the lower body entering the sloped sides.
+ * Above the top, the existing jump/landing rules still apply. */
+static int fire_wedge_guard(int x,int z,int y){
+ return y>-80&&x>=-410&&x<=5&&z>=3010&&z<=3360;
 }
 static void fire_reset(void){
  player=(Pos){0,0,0};grounded=1;vy=0;yaw=0;alice_heading=0;alice_motion=0;steps=0;closeup=0;
@@ -51,7 +63,7 @@ static void fire_step(unsigned keys,unsigned pressed){
  int oldx=player.x,oldz=player.z;
  int nx=player.x+mul(icos(yaw),dx*10)+mul(isin(yaw),dz*10),nz=player.z-mul(isin(yaw),dx*10)+mul(icos(yaw),dz*10);
  int h=fire_height(nx,nz);
- if(h!=9999&&((grounded&&abs_i(h-player.y)<=7)||(!grounded&&player.y<=h+1))){
+ if(!fire_wedge_guard(nx,nz,player.y)&&h!=9999&&((grounded&&abs_i(h-player.y)<=7)||(!grounded&&player.y<=h+1))){
   if(!day_hp&&(nx!=player.x||nz!=player.z))fire_zero_moves++;player.x=nx;player.z=nz;if(grounded)player.y=h;
  }else if(dx||dz){fire_walls++;g_trace.collisions++;}
  // Motion follows accepted displacement while grounded, but intended
@@ -263,7 +275,7 @@ static void fire_late_shapes(void){
  fire_leaf_draw();
  // Local triangular ledge at C1225, raised center is used for collision.
  if(coarse_visible(-200,3200,230)){
-  Pos a={-360,-80,3090},b={-45,-80,3090},c={-70,-80,3325},d={-330,-80,3325},p={-190,70,3210};
+  Pos a={-360,-80,3090},b={-45,-80,3090},c={-70,-80,3310},d={-330,-80,3310},p={-190,70,3210};
   texture_shade=135;fire_quad(a,b,d,c,2);
   texture_shade=95;ttri(a,b,p,64,0,95,0,80,63);ttri(b,c,p,64,0,95,0,80,63);ttri(c,d,p,64,0,95,0,80,63);ttri(d,a,p,64,0,95,0,80,63);texture_shade=128;
  }

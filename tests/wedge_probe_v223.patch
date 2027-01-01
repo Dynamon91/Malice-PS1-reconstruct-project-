@@ -1,0 +1,65 @@
+--- a/tests/psx_harness.c
++++ b/tests/psx_harness.c
+@@ -1064,7 +1064,7 @@
+ 
+  if(argc>4&&!strcmp(argv[4],"firecorridor")){
+   #define EA_TAP(mask) do{keys=(mask);TICKS(2);keys=0;TICKS(2);}while(0)
+-  #define FL_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/firecorridor-%s.ppm",tag);shot(file);printf("FIRECORRIDOR %s frame %u root %d %d %d yaw %d heading %d zoom %u lands %u walls %u hp %u mask %u portal %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->firelands,t->firewalls,t->dayhp,t->firemask,t->fireportal,t->overflow,t->polys);}while(0)
++  #define FL_SHOT(tag) do{char file[96];snprintf(file,sizeof file,"build/firecorridor-%s.ppm",tag);shot(file);printf("FIRECORRIDOR %s frame %u root %d %d %d yaw %d heading %d zoom %u lands %u walls %u hp %u mask %u portal %u overflow %u polys %u\n",tag,t->frames,t->x,t->y,t->z,t->yaw,t->heading,t->zoom,t->firelands,t->firewalls,t->dayhp,t->firemask,t->fireportal,t->overflow,t->polys);if(argc>6&&!strncmp(tag,"flank-",6)){unsigned o=strtoul(argv[6],0,16)&0x1fffff;uint8_t*r=retro_get_memory_data(RETRO_MEMORY_SYSTEM_RAM);uint32_t w[4];assert(r&&o+16<=retro_get_memory_size(RETRO_MEMORY_SYSTEM_RAM));memcpy(w,r+o,16);printf("WEDGEVERT %s root %d %d %d samples %u inside %u feet %u hair %u\n",tag,t->x,t->y,t->z,w[0],w[1],w[2],w[3]);}}while(0)
+   #define FL_BENCH(tag) do{unsigned ef=t->frames,maxpoly=0;for(int v=0;v<600;v++){retro_run();if(t->polys>maxpoly)maxpoly=t->polys;}printf("FIREBENCH %s 600 VBlanks updates %u max polygons %u overflow %u\n",tag,t->frames-ef,maxpoly,t->overflow);assert(!t->overflow);unsigned elapsed=t->frames-ef;assert(elapsed<=180);if(elapsed<180)TICKS(180-elapsed);}while(0)
+   #define FL_ORBIT(label) do{for(int zm=0;zm<2;zm++){unsigned peak=0;for(int k=1;k<=128;k++){keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;TICKS(1);if(t->packetbytes>peak)peak=t->packetbytes;printf("FIREPACKET %s %d %d frame %u bytes %u drop %u\n",label,zm,k,t->frames,t->packetbytes,t->packetdrops);if(k%16==0){char tag[48];snprintf(tag,sizeof tag,"%s-orbit-%d-%d",label,zm,k/16);FL_SHOT(tag);}}keys=0;TICKS(2);assert(t->yaw==0&&!t->overflow);printf("FIREPACKETSUMMARY %s %d peak %u overflow %u\n",label,zm,peak,t->overflow);EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_SELECT);}}while(0)
+   EA_TAP(1u<<RETRO_DEVICE_ID_JOYPAD_B);assert(t->menustate==2);
+@@ -1099,9 +1099,43 @@
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_RIGHT;TICKS(25);keys=0;TICKS(2);assert(t->x==250&&t->fireleaf&&t->dayhp==0);FL_SHOT("late-leaf");printf("PASS C green leaf form approached without invented reward or attack\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_LEFT;TICKS(45);keys=0;TICKS(2);assert(t->x==-200);
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert((t->z==3080||t->z==3000)&&t->y==0);
++ if(argc>5){
++  int delta=atoi(argv[5]);int n=abs(delta)/10,lip=t->z;
++  keys=1u<<(delta<0?RETRO_DEVICE_ID_JOYPAD_LEFT:RETRO_DEVICE_ID_JOYPAD_RIGHT);TICKS(n);keys=0;TICKS(2);
++  assert(t->x==-200+delta&&t->z==lip&&t->y==0&&t->yaw==0);
++  FL_SHOT("flank-before");
++  unsigned walls=t->firewalls;
++  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;
++  for(int j=1;j<=((3120-lip)/10);j++){TICKS(1);char tag[48];snprintf(tag,sizeof tag,"flank-walk-%02d",j);FL_SHOT(tag);}
++  keys=0;TICKS(2);FL_SHOT("flank-walk-stop");
++  printf("FLANK walk delta %d root %d %d %d wall-delta %u hp %u mask %u\n",delta,t->x,t->y,t->z,t->firewalls-walls,t->dayhp,t->firemask);
++  // Record the actual stationary root during a full camera turn.
++  keys=1u<<RETRO_DEVICE_ID_JOYPAD_R;for(int j=1;j<=128;j++){TICKS(1);if(j%32==0){char tag[48];snprintf(tag,sizeof tag,"flank-walk-orbit-%03d",j);FL_SHOT(tag);}}keys=0;TICKS(2);
++  assert(t->yaw==0);
++  // Stationary jump at the exact accepted root exposes unsupported flanks.
++  keys=1u<<RETRO_DEVICE_ID_JOYPAD_B;TICKS(1);keys=0;
++  FL_SHOT("flank-jump-start");
++  for(int j=2;j<=26;j++){TICKS(1);if(j==4||j==8||j==12||j==16||j==18||j==22||j==24||j==26){char tag[48];snprintf(tag,sizeof tag,"flank-jump-%02d",j);FL_SHOT(tag);}}
++  TICKS(12);FL_SHOT("flank-jump-land");
++  printf("FLANK jump delta %d root %d %d %d lands %u hp %u mask %u\n",delta,t->x,t->y,t->z,t->firelands,t->dayhp,t->firemask);
++  int dz=t->z-lip;
++  if(dz>0){keys=1u<<RETRO_DEVICE_ID_JOYPAD_DOWN;TICKS(dz/10);keys=0;TICKS(2);}
++  FL_SHOT("flank-retreat");
++  printf("FLANK retreat delta %d root %d %d %d hp %u mask %u\n",delta,t->x,t->y,t->z,t->dayhp,t->firemask);
++  assert(t->z<=lip+10&&t->z>=lip-10);
++  // Real directional approach jump from before the lip.
++  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);
++  for(int j=1;j<=12+(3080-lip)/10;j++){TICKS(1);if(j%3==0){char tag[48];snprintf(tag,sizeof tag,"flank-approach-%02d",j);FL_SHOT(tag);}}
++  keys=0;TICKS(30);FL_SHOT("flank-approach-land");
++  printf("FLANK approach delta %d root %d %d %d lands %u hp %u mask %u\n",delta,t->x,t->y,t->z,t->firelands,t->dayhp,t->firemask);
++  keys=(1u<<RETRO_DEVICE_ID_JOYPAD_DOWN)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(20);keys=0;TICKS(30);FL_SHOT("flank-depart");
++  printf("FLANK depart delta %d root %d %d %d hp %u mask %u\n",delta,t->x,t->y,t->z,t->dayhp,t->firemask);
++  printf("PASS FLANK actual walk, jump, retreat and camera orbit\n");retro_unload_game();retro_deinit();dlclose(h);return 0;
++ }
++
+  int wedge_extra=(3080-t->z)/10;keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16+wedge_extra);keys=0;TICKS(18-wedge_extra);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==3310&&t->y==-80);
+- keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");FL_BENCH("late");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
++ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");FL_BENCH("late");FL_ORBIT("late");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==3880&&t->dayhp==0&&!t->overflow);FL_SHOT("old-late-limit");printf("PASS C narrow continuation from previous local boundary\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==4210&&t->dayhp==1&&t->firerecover&&t->daydamage==5);FL_SHOT("final-health1");printf("PASS C observed zero to one HUD recovery with provisional trigger\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(55);keys=0;TICKS(3);assert(t->z==4660&&t->dayhp==1);FL_SHOT("final-cluster");printf("PASS C overhead violet cluster and local narrow passage boundary\n");
+@@ -1635,7 +1669,7 @@
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(45);keys=0;TICKS(2);assert((t->z==3080||t->z==3000)&&t->y==0);
+  int wedge_extra=(3080-t->z)/10;keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(16+wedge_extra);keys=0;TICKS(18-wedge_extra);assert(t->z>=3190&&t->y==-80&&t->firelateshelf&&t->firezerojumps==1&&t->dayhp==0);FL_SHOT("late-wedge");printf("PASS C jump at 0/5 lands on local triangular purple ledge\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(20);keys=0;TICKS(2);assert(t->z==3310&&t->y==-80);
+- keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");FL_BENCH("late");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
++ keys=(1u<<RETRO_DEVICE_ID_JOYPAD_UP)|(1u<<RETRO_DEVICE_ID_JOYPAD_B);TICKS(24);keys=0;TICKS(15);assert(t->z==3550&&t->y==0&&t->firelatering&&t->dayhp==0);FL_SHOT("late-rings");FL_BENCH("late");FL_ORBIT("late");printf("PASS C later red concentric pad and hanging forms reachable at 0/5\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==3880&&t->dayhp==0&&!t->overflow);FL_SHOT("old-late-limit");printf("PASS C narrow continuation from previous local boundary\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(33);keys=0;TICKS(3);assert(t->z==4210&&t->dayhp==1&&t->firerecover&&t->daydamage==5);FL_SHOT("final-health1");printf("PASS C observed zero to one HUD recovery with provisional trigger\n");
+  keys=1u<<RETRO_DEVICE_ID_JOYPAD_UP;TICKS(55);keys=0;TICKS(3);assert(t->z==4660&&t->dayhp==1);FL_SHOT("final-cluster");printf("PASS C overhead violet cluster and local narrow passage boundary\n");

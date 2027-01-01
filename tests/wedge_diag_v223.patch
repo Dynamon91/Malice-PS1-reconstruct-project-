@@ -1,0 +1,46 @@
+--- a/src/alice_model.h
++++ b/src/alice_model.h
+@@ -5,11 +5,34 @@
+  * Coordinates are local units; y increases downwards; +z is forward.
+  */
+ static int alice_heading=0,alice_motion,alice_cs,alice_sn,alice_blink;
++/* Diagnostic only: true cross section of the closed drawn wedge,
++ * homothetic from the top quadrilateral to its lower apex.
++ * Count repeated actual transformed Alice vertex calls, not unique vertices. */
++static volatile uint32_t wedgeprobe[4];
++static int wedge_probe_enabled;
++static void wedge_probe_prepare(void){
++ wedge_probe_enabled=fire_mode&&player.z>=2980&&player.z<=3400;
++ for(int k=0;k<4;k++)wedgeprobe[k]=0;
++}
++static void wedge_probe_vertex(Pos v,int y){
++ if(!wedge_probe_enabled)return;
++ wedgeprobe[0]++;
++ if(v.y<=-80||v.y>=70||v.x<=-360||v.x>=-45||v.z<=3090||v.z>=3310)return;
++ static const short x[4]={-360,-45,-70,-330},z[4]={3090,3090,3310,3310};
++ int f=70-v.y,xx=(v.x+190)*150,zz=(v.z-3210)*150,sign=0;
++ for(int i=0;i<4;i++){
++  int k=(i+1)&3,ax=(x[i]+190)*f,az=(z[i]-3210)*f,bx=(x[k]+190)*f,bz=(z[k]-3210)*f;
++  int64_t cross=(int64_t)(bx-ax)*(zz-az)-(int64_t)(bz-az)*(xx-ax);
++  if(!cross)return;
++  int t=cross>0?1:-1;if(sign&&sign!=t)return;sign=t;
++ }
++ wedgeprobe[1]++;if(y>=-42)wedgeprobe[2]++;if(y<=-135)wedgeprobe[3]++;
++}
+ static Pos alice_local(int x,int y,int z){
+  int c=alice_cs,s=alice_sn;
+  if(wing_mode&&wing_down){int yy=y;y=-25+x/5;x=-yy;}else if(wing_mode&&wing_crouch)y=y*3/4;
+  if(forest_mode){x=x*5/4;y=y*5/4;z=z*5/4;}
+- return (Pos){player.x+mul(c,x)+mul(s,z),player.y+y,player.z-mul(s,x)+mul(c,z)};
++ Pos v={player.x+mul(c,x)+mul(s,z),player.y+y,player.z-mul(s,x)+mul(c,z)};wedge_probe_vertex(v,y);return v;
+ }
+ static unsigned tint(unsigned rgb,int light){
+  return ((((rgb>>16)&255)*light/256)<<16)|((((rgb>>8)&255)*light/256)<<8)|((rgb&255)*light/256);
+@@ -116,6 +139,7 @@
+ }
+ #include "day_alice_model.h"
+ static void alice_draw(void){
++ wedge_probe_prepare();
+  alice_blink=(g_trace.frames%115>=109)?64:0;
+  int render_heading=day_mode&&day_riding==1?alice_heading-768:alice_heading;
+  alice_cs=icos(render_heading);alice_sn=isin(render_heading);
