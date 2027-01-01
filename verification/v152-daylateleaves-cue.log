@@ -1,0 +1,412 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: <local workspace> (1963920 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:11:10
+End 00:13:10 (sector 985)
+CheckCdrom: missing lic sector?
+CD-ROM Label: MALICE_CALIBRATION              
+CD-ROM ID: MALICEEXE
+CD-ROM EXE Name: MALICE.EXE;1
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+manual booting 'MALICE.EXE;1' pc=8007438c
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 33 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+PASS V2 native title route traverses pillar, bridge, ramp, orb and beam
+PASS V2 24-second title phase and blinking upper demo label
+PASS V2 attract loops to New Game with no packet overflow
+PASS C selector shows 6 observed subcontinent values, 4 type/level examples, 16 area values
+PASS C title attract, selector row and observed code, unavailable guard, Continue preview
+move z 240 -> 680 pad=0 frames 2906 polys 455
+jump y -130 jumps 1 vy -2
+PASS jump/landing and orbit yaw 960, frames 2986, overflow 0
+PASS obstacle collision x 319 z 790 blocked 25 ticks
+PASS 600 emulated VBlanks, game ticks 300 max polygons 755, packet overflow 0
+PASS zoom and 3 model angles, yaw 2048
+PASS held-out camera view at player x187 z226
+PASS forest close-trunk approach and turn, x374 z292 clip events13499 polys438 overflow0
+PASS forest stability 600 VBlanks, updates 200 max polygons1070 overflow0
+warning approach x1001 z1106 flag1
+PASS striped barrier collision and warning at x1001 z1326
+PASS B double jump: quick tap peak 282, late tap peak 202
+PASS B L1 camera behind heading 1024
+PASS B R2 modifier: square/circle orbit, X distance, triangle lookaround
+PASS B square kick pose (no mushroom enemy yet)
+PASS B normal face blink frame 4483
+PASS B mode returns to separate A controls
+PASS A sandbox returns to C UI preview
+PASS C selector 6/1/2 loads partial cat forest
+PASS C cat flip lands; 5/5 distinct crystals collected mask 1f x-528 z883
+PASS C cat 600 VBlanks 600 ticks max 426 polys overflow 0
+PASS C cat reset restores five crystals
+PASS C cutaway duration 510 emulated VBlanks
+PASS C nest camera, caption, bird silhouette, freeze and return x0 z2500 mask 26, max 571 polys
+PASS C later clearing crystal collected, x176 z3501 mask 66, one nest visit
+witch path x176 z5415 mask 3e6
+PASS C witch 600 VBlanks, updates 300 max polygons 1319 overflow 0
+PASS C spore and mushroom cutaway 540 VBlanks, page9 auto return, player frozen
+PASS C eleven observed main dialogue pages, input freeze, return x0 z6108 mask 7e6
+PASS C circle startle and square swipe distinct edge-triggered actions
+PASS C witch doorway solid, no repeated dialogue at door x0 z6680
+PASS C witch revisit missing-ingredients response, quest not invented
+mushroom launch x-638 z6097 y0
+mushroom first x-836 z6097 y-80 landings 1
+mushroom second x-1056 z6097 y-155 landings 2
+mushroom third x-1221 z6207 y-225 landings 3
+PASS C three ascending mushroom landings (-80,-155,-225), walk off to ground
+side route x-4268 z5954 mask1ffe6
+PASS C side route, ivy arch and six additional pickups
+pond first x-4587 z5954 y-18 landings 1
+pond second x-4972 z5954 y-18 landings 2
+pond cluster x-5214 z5954 y-18
+pond cap x-5423 z5954 y-108 landings 3
+PASS C pond edge contact, two lily pads, and raised blue platform
+PASS C pond 600 VBlanks, updates 300 max polygons 934 overflow 0
+PASS C reset clears extension gems, nest script and witch pages
+PASS C trunk collision and camera turn x-561 z850
+PASS C return to title then A restores terrain atlas
+PASS C selector 6/1/5 loads riddle intro
+PASS C intro first riddle caption and normal-input lock
+PASS C intro second riddle caption and camera pullback
+PASS C timed cinematic returns to normal tutorial without extra game state
+PASS C three observed Bat tutorial pages and input freeze
+PASS C Square slash misses behind Alice
+PASS C Square forward hit on provisional creature
+PASS C Circle proximity quake reaches behind Alice
+day gem x-165 z611 mask1
+CAM gem yaw=0 angle=3264 eye=343,-490,457 blocked=1
+PASS C daylight gem and tree collision
+day cap x781 z611 y-68 landings1
+PASS C jump onto red cap from shore
+PASS C ride invitation and input lock on cap
+PASS C daylight 600 VBlanks updates 120 max polygons 1467 overflow 0
+PASS C boosted cap jump catches flying creature
+HAZE early tick=108 level=43 cutoff=2620 columns=0 tiles=41
+FLY pose 3 phase=2044 tip=114 span=436 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 4 phase=2469 tip=-136 span=510 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 5 phase=2894 tip=-280 span=206 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 6 phase=3319 tip=-290 span=64 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 7 phase=3744 tip=-260 span=270 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 0 phase=73 tip=-78 span=556 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 1 phase=923 tip=235 span=26 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY pose 2 phase=1348 tip=215 span=48 polys=48 grip=0 wings=3 hash=b85f9dfc
+FLY 74 distinct update samples, eight phase bins, tip -293..236 span 4..570 max polygons 52, exact grip
+HAZE transition 47 updates maximum step 127 of 4096, max polygons 1250
+HAZE flight tick=400 level=4096 cutoff=720 columns=3 tiles=1
+PASS C attached flight toward islands under normal input
+PASS C release above first island
+FERNS landing mask=f polys=126 far=0 camera=1560,-730,1320
+PASS C first island touchdown and fourth crystal
+key island x2214 z1600 y-180 index2 keys1 lands2
+PASS C jump across gap to adjacent key island
+PASS C unique local key pickup and HUD count
+return island x1939 z1600 y-230 index1 lands3
+PASS C return jump to first island retains key
+west island x1466 z1721 y-270 index4 lands4
+PASS C westward jump to third local cap
+PASS C local void safety reset (provisional)
+PASS C ride state resets with stage
+day ledge x-110 z963 y-55 nest0
+PASS C jump onto branch-side ledge behind tree
+PASS C landing on red lobes triggers local effect
+nest clear x-231 z963 y-85 state2 lands2 clears1
+PASS C white crescent effect and empty wicker opening
+PASS C empty nest persists during camera orbit
+hill center x319 z2250 y-129 mask34 seen1
+hill end x440 z2371 y-96 mask74
+PASS C behind-tree route and three yellow mound crystals
+bone x440 z3339 y-30 keys1 mask2 land1 page5
+PASS C cold shore-to-bone key collection count 1
+skull bank x440 z3581 y0 key1 seen1
+PASS C key caption permits moving and jump to skull bank
+PASS C attempted eye approach leaves unverified socket key untouched
+grass key x1001 z4120 y0 keys2 mask6 pickups2
+PASS C second observed grass key and no duplicate on idle
+PASS C meadow opponent winds up with keys retained
+PASS C one damage per enemy swing and immunity, HUD 4/5
+PASS C one damage per enemy swing and immunity, HUD 3/5
+PASS C one damage per enemy swing and immunity, HUD 2/5
+PASS C side-facing slash misses meadow opponent
+PASS C Circle proximity hit interrupts attack
+PASS C forward Square hit defeats local foe with fragments
+PASS C cleared opponent cannot deal more damage or duplicate keys
+DAYLATELEAVES 0 1 frame 15001 root 1243 0 4131 yaw 1024 zoom 0 hp 2 keys 2 bytes 29052 drop 0
+DAYLATELEAVES 0 2 frame 15002 root 1243 0 4131 yaw 1056 zoom 0 hp 2 keys 2 bytes 29140 drop 0
+DAYLATELEAVES 0 3 frame 15003 root 1243 0 4131 yaw 1088 zoom 0 hp 2 keys 2 bytes 29148 drop 0
+DAYLATELEAVES 0 4 frame 15004 root 1243 0 4131 yaw 1120 zoom 0 hp 2 keys 2 bytes 29276 drop 0
+DAYLATELEAVES 0 5 frame 15005 root 1243 0 4131 yaw 1152 zoom 0 hp 2 keys 2 bytes 29468 drop 0
+DAYLATELEAVES 0 6 frame 15006 root 1243 0 4131 yaw 1184 zoom 0 hp 2 keys 2 bytes 28884 drop 0
+DAYLATELEAVES 0 7 frame 15007 root 1243 0 4131 yaw 1216 zoom 0 hp 2 keys 2 bytes 28912 drop 0
+DAYLATELEAVES 0 8 frame 15008 root 1243 0 4131 yaw 1248 zoom 0 hp 2 keys 2 bytes 28936 drop 0
+DAYLATELEAVES 0 9 frame 15009 root 1243 0 4131 yaw 1280 zoom 0 hp 2 keys 2 bytes 28836 drop 0
+DAYLATELEAVES 0 10 frame 15010 root 1243 0 4131 yaw 1312 zoom 0 hp 2 keys 2 bytes 29308 drop 0
+DAYLATELEAVES 0 11 frame 15011 root 1243 0 4131 yaw 1344 zoom 0 hp 2 keys 2 bytes 30192 drop 0
+DAYLATELEAVES 0 12 frame 15012 root 1243 0 4131 yaw 1376 zoom 0 hp 2 keys 2 bytes 30940 drop 0
+DAYLATELEAVES 0 13 frame 15013 root 1243 0 4131 yaw 1408 zoom 0 hp 2 keys 2 bytes 31148 drop 0
+DAYLATELEAVES 0 14 frame 15014 root 1243 0 4131 yaw 1440 zoom 0 hp 2 keys 2 bytes 31728 drop 0
+DAYLATELEAVES 0 15 frame 15015 root 1243 0 4131 yaw 1472 zoom 0 hp 2 keys 2 bytes 31892 drop 0
+DAYLATELEAVES 0 16 frame 15016 root 1243 0 4131 yaw 1504 zoom 0 hp 2 keys 2 bytes 32280 drop 0
+DAYLATELEAVES 0 17 frame 15017 root 1243 0 4131 yaw 1536 zoom 0 hp 2 keys 2 bytes 32560 drop 0
+DAYLATELEAVES 0 18 frame 15018 root 1243 0 4131 yaw 1568 zoom 0 hp 2 keys 2 bytes 32964 drop 0
+DAYLATELEAVES 0 19 frame 15019 root 1243 0 4131 yaw 1600 zoom 0 hp 2 keys 2 bytes 33276 drop 0
+DAYLATELEAVES 0 20 frame 15020 root 1243 0 4131 yaw 1632 zoom 0 hp 2 keys 2 bytes 33360 drop 0
+DAYLATELEAVES 0 21 frame 15021 root 1243 0 4131 yaw 1664 zoom 0 hp 2 keys 2 bytes 33624 drop 0
+DAYLATELEAVES 0 22 frame 15022 root 1243 0 4131 yaw 1696 zoom 0 hp 2 keys 2 bytes 34880 drop 0
+DAYLATELEAVES 0 23 frame 15023 root 1243 0 4131 yaw 1728 zoom 0 hp 2 keys 2 bytes 38820 drop 0
+DAYLATELEAVES 0 24 frame 15024 root 1243 0 4131 yaw 1760 zoom 0 hp 2 keys 2 bytes 40048 drop 0
+DAYLATELEAVES 0 25 frame 15025 root 1243 0 4131 yaw 1792 zoom 0 hp 2 keys 2 bytes 41344 drop 0
+DAYLATELEAVES 0 26 frame 15026 root 1243 0 4131 yaw 1824 zoom 0 hp 2 keys 2 bytes 44212 drop 0
+DAYLATELEAVES 0 27 frame 15027 root 1243 0 4131 yaw 1856 zoom 0 hp 2 keys 2 bytes 46628 drop 0
+DAYLATELEAVES 0 28 frame 15028 root 1243 0 4131 yaw 1888 zoom 0 hp 2 keys 2 bytes 48956 drop 0
+DAYLATELEAVES 0 29 frame 15029 root 1243 0 4131 yaw 1920 zoom 0 hp 2 keys 2 bytes 50088 drop 0
+DAYLATELEAVES 0 30 frame 15030 root 1243 0 4131 yaw 1952 zoom 0 hp 2 keys 2 bytes 52824 drop 0
+DAYLATELEAVES 0 31 frame 15031 root 1243 0 4131 yaw 1984 zoom 0 hp 2 keys 2 bytes 53688 drop 0
+DAYLATELEAVES 0 32 frame 15032 root 1243 0 4131 yaw 2016 zoom 0 hp 2 keys 2 bytes 53832 drop 0
+DAYLATELEAVES 0 33 frame 15033 root 1243 0 4131 yaw 2048 zoom 0 hp 2 keys 2 bytes 54036 drop 0
+DAYLATELEAVES 0 34 frame 15034 root 1243 0 4131 yaw 2080 zoom 0 hp 2 keys 2 bytes 54944 drop 0
+DAYLATELEAVES 0 35 frame 15035 root 1243 0 4131 yaw 2112 zoom 0 hp 2 keys 2 bytes 55492 drop 0
+DAYLATELEAVES 0 36 frame 15036 root 1243 0 4131 yaw 2144 zoom 0 hp 2 keys 2 bytes 56172 drop 0
+DAYLATELEAVES 0 37 frame 15037 root 1243 0 4131 yaw 2176 zoom 0 hp 2 keys 2 bytes 56904 drop 0
+DAYLATELEAVES 0 38 frame 15038 root 1243 0 4131 yaw 2208 zoom 0 hp 2 keys 2 bytes 57016 drop 0
+DAYLATELEAVES 0 39 frame 15039 root 1243 0 4131 yaw 2240 zoom 0 hp 2 keys 2 bytes 57564 drop 0
+DAYLATELEAVES 0 40 frame 15040 root 1243 0 4131 yaw 2272 zoom 0 hp 2 keys 2 bytes 57708 drop 0
+DAYLATELEAVES 0 41 frame 15041 root 1243 0 4131 yaw 2304 zoom 0 hp 2 keys 2 bytes 58268 drop 0
+DAYLATELEAVES 0 42 frame 15042 root 1243 0 4131 yaw 2336 zoom 0 hp 2 keys 2 bytes 58900 drop 0
+DAYLATELEAVES 0 43 frame 15043 root 1243 0 4131 yaw 2368 zoom 0 hp 2 keys 2 bytes 59180 drop 0
+DAYLATELEAVES 0 44 frame 15044 root 1243 0 4131 yaw 2400 zoom 0 hp 2 keys 2 bytes 58996 drop 0
+DAYLATELEAVES 0 45 frame 15045 root 1243 0 4131 yaw 2432 zoom 0 hp 2 keys 2 bytes 59068 drop 0
+DAYLATELEAVES 0 46 frame 15046 root 1243 0 4131 yaw 2464 zoom 0 hp 2 keys 2 bytes 58428 drop 0
+DAYLATELEAVES 0 47 frame 15047 root 1243 0 4131 yaw 2496 zoom 0 hp 2 keys 2 bytes 58048 drop 0
+DAYLATELEAVES 0 48 frame 15048 root 1243 0 4131 yaw 2528 zoom 0 hp 2 keys 2 bytes 58236 drop 0
+DAYLATELEAVES 0 49 frame 15049 root 1243 0 4131 yaw 2560 zoom 0 hp 2 keys 2 bytes 57968 drop 0
+DAYLATELEAVES 0 50 frame 15050 root 1243 0 4131 yaw 2592 zoom 0 hp 2 keys 2 bytes 58004 drop 0
+DAYLATELEAVES 0 51 frame 15051 root 1243 0 4131 yaw 2624 zoom 0 hp 2 keys 2 bytes 55036 drop 0
+DAYLATELEAVES 0 52 frame 15052 root 1243 0 4131 yaw 2656 zoom 0 hp 2 keys 2 bytes 53628 drop 0
+DAYLATELEAVES 0 53 frame 15053 root 1243 0 4131 yaw 2688 zoom 0 hp 2 keys 2 bytes 54088 drop 0
+DAYLATELEAVES 0 54 frame 15054 root 1243 0 4131 yaw 2720 zoom 0 hp 2 keys 2 bytes 52408 drop 0
+DAYLATELEAVES 0 55 frame 15055 root 1243 0 4131 yaw 2752 zoom 0 hp 2 keys 2 bytes 50192 drop 0
+DAYLATELEAVES 0 56 frame 15056 root 1243 0 4131 yaw 2784 zoom 0 hp 2 keys 2 bytes 49028 drop 0
+DAYLATELEAVES 0 57 frame 15057 root 1243 0 4131 yaw 2816 zoom 0 hp 2 keys 2 bytes 48784 drop 0
+DAYLATELEAVES 0 58 frame 15058 root 1243 0 4131 yaw 2848 zoom 0 hp 2 keys 2 bytes 46772 drop 0
+DAYLATELEAVES 0 59 frame 15059 root 1243 0 4131 yaw 2880 zoom 0 hp 2 keys 2 bytes 46168 drop 0
+DAYLATELEAVES 0 60 frame 15060 root 1243 0 4131 yaw 2912 zoom 0 hp 2 keys 2 bytes 45884 drop 0
+DAYLATELEAVES 0 61 frame 15061 root 1243 0 4131 yaw 2944 zoom 0 hp 2 keys 2 bytes 45904 drop 0
+DAYLATELEAVES 0 62 frame 15062 root 1243 0 4131 yaw 2976 zoom 0 hp 2 keys 2 bytes 45884 drop 0
+DAYLATELEAVES 0 63 frame 15063 root 1243 0 4131 yaw 3008 zoom 0 hp 2 keys 2 bytes 45668 drop 0
+DAYLATELEAVES 0 64 frame 15064 root 1243 0 4131 yaw 3040 zoom 0 hp 2 keys 2 bytes 45988 drop 0
+DAYLATELEAVES 0 65 frame 15065 root 1243 0 4131 yaw 3072 zoom 0 hp 2 keys 2 bytes 46156 drop 0
+DAYLATELEAVES 0 66 frame 15066 root 1243 0 4131 yaw 3104 zoom 0 hp 2 keys 2 bytes 46544 drop 0
+DAYLATELEAVES 0 67 frame 15067 root 1243 0 4131 yaw 3136 zoom 0 hp 2 keys 2 bytes 45996 drop 0
+DAYLATELEAVES 0 68 frame 15068 root 1243 0 4131 yaw 3168 zoom 0 hp 2 keys 2 bytes 45936 drop 0
+DAYLATELEAVES 0 69 frame 15069 root 1243 0 4131 yaw 3200 zoom 0 hp 2 keys 2 bytes 46100 drop 0
+DAYLATELEAVES 0 70 frame 15070 root 1243 0 4131 yaw 3232 zoom 0 hp 2 keys 2 bytes 45776 drop 0
+DAYLATELEAVES 0 71 frame 15071 root 1243 0 4131 yaw 3264 zoom 0 hp 2 keys 2 bytes 46016 drop 0
+DAYLATELEAVES 0 72 frame 15072 root 1243 0 4131 yaw 3296 zoom 0 hp 2 keys 2 bytes 45704 drop 0
+DAYLATELEAVES 0 73 frame 15073 root 1243 0 4131 yaw 3328 zoom 0 hp 2 keys 2 bytes 45548 drop 0
+DAYLATELEAVES 0 74 frame 15074 root 1243 0 4131 yaw 3360 zoom 0 hp 2 keys 2 bytes 45680 drop 0
+DAYLATELEAVES 0 75 frame 15075 root 1243 0 4131 yaw 3392 zoom 0 hp 2 keys 2 bytes 45736 drop 0
+DAYLATELEAVES 0 76 frame 15076 root 1243 0 4131 yaw 3424 zoom 0 hp 2 keys 2 bytes 44560 drop 0
+DAYLATELEAVES 0 77 frame 15077 root 1243 0 4131 yaw 3456 zoom 0 hp 2 keys 2 bytes 42944 drop 0
+DAYLATELEAVES 0 78 frame 15078 root 1243 0 4131 yaw 3488 zoom 0 hp 2 keys 2 bytes 42484 drop 0
+DAYLATELEAVES 0 79 frame 15079 root 1243 0 4131 yaw 3520 zoom 0 hp 2 keys 2 bytes 41836 drop 0
+DAYLATELEAVES 0 80 frame 15080 root 1243 0 4131 yaw 3552 zoom 0 hp 2 keys 2 bytes 41956 drop 0
+DAYLATELEAVES 0 81 frame 15081 root 1243 0 4131 yaw 3584 zoom 0 hp 2 keys 2 bytes 41780 drop 0
+DAYLATELEAVES 0 82 frame 15082 root 1243 0 4131 yaw 3616 zoom 0 hp 2 keys 2 bytes 42124 drop 0
+DAYLATELEAVES 0 83 frame 15083 root 1243 0 4131 yaw 3648 zoom 0 hp 2 keys 2 bytes 42544 drop 0
+DAYLATELEAVES 0 84 frame 15084 root 1243 0 4131 yaw 3680 zoom 0 hp 2 keys 2 bytes 41680 drop 0
+DAYLATELEAVES 0 85 frame 15085 root 1243 0 4131 yaw 3712 zoom 0 hp 2 keys 2 bytes 42088 drop 0
+DAYLATELEAVES 0 86 frame 15086 root 1243 0 4131 yaw 3744 zoom 0 hp 2 keys 2 bytes 41440 drop 0
+DAYLATELEAVES 0 87 frame 15087 root 1243 0 4131 yaw 3776 zoom 0 hp 2 keys 2 bytes 41400 drop 0
+DAYLATELEAVES 0 88 frame 15088 root 1243 0 4131 yaw 3808 zoom 0 hp 2 keys 2 bytes 40936 drop 0
+DAYLATELEAVES 0 89 frame 15089 root 1243 0 4131 yaw 3840 zoom 0 hp 2 keys 2 bytes 40952 drop 0
+DAYLATELEAVES 0 90 frame 15090 root 1243 0 4131 yaw 3872 zoom 0 hp 2 keys 2 bytes 40584 drop 0
+DAYLATELEAVES 0 91 frame 15091 root 1243 0 4131 yaw 3904 zoom 0 hp 2 keys 2 bytes 40368 drop 0
+DAYLATELEAVES 0 92 frame 15092 root 1243 0 4131 yaw 3936 zoom 0 hp 2 keys 2 bytes 40684 drop 0
+DAYLATELEAVES 0 93 frame 15093 root 1243 0 4131 yaw 3968 zoom 0 hp 2 keys 2 bytes 40676 drop 0
+DAYLATELEAVES 0 94 frame 15094 root 1243 0 4131 yaw 4000 zoom 0 hp 2 keys 2 bytes 40800 drop 0
+DAYLATELEAVES 0 95 frame 15095 root 1243 0 4131 yaw 4032 zoom 0 hp 2 keys 2 bytes 40384 drop 0
+DAYLATELEAVES 0 96 frame 15096 root 1243 0 4131 yaw 4064 zoom 0 hp 2 keys 2 bytes 40216 drop 0
+DAYLATELEAVES 0 97 frame 15097 root 1243 0 4131 yaw 0 zoom 0 hp 2 keys 2 bytes 40704 drop 0
+DAYLATELEAVES 0 98 frame 15098 root 1243 0 4131 yaw 32 zoom 0 hp 2 keys 2 bytes 40424 drop 0
+DAYLATELEAVES 0 99 frame 15099 root 1243 0 4131 yaw 64 zoom 0 hp 2 keys 2 bytes 40292 drop 0
+DAYLATELEAVES 0 100 frame 15100 root 1243 0 4131 yaw 96 zoom 0 hp 2 keys 2 bytes 40528 drop 0
+DAYLATELEAVES 0 101 frame 15101 root 1243 0 4131 yaw 128 zoom 0 hp 2 keys 2 bytes 40444 drop 0
+DAYLATELEAVES 0 102 frame 15102 root 1243 0 4131 yaw 160 zoom 0 hp 2 keys 2 bytes 40116 drop 0
+DAYLATELEAVES 0 103 frame 15103 root 1243 0 4131 yaw 192 zoom 0 hp 2 keys 2 bytes 40316 drop 0
+DAYLATELEAVES 0 104 frame 15104 root 1243 0 4131 yaw 224 zoom 0 hp 2 keys 2 bytes 40136 drop 0
+DAYLATELEAVES 0 105 frame 15105 root 1243 0 4131 yaw 256 zoom 0 hp 2 keys 2 bytes 40024 drop 0
+DAYLATELEAVES 0 106 frame 15106 root 1243 0 4131 yaw 288 zoom 0 hp 2 keys 2 bytes 39780 drop 0
+DAYLATELEAVES 0 107 frame 15107 root 1243 0 4131 yaw 320 zoom 0 hp 2 keys 2 bytes 39500 drop 0
+DAYLATELEAVES 0 108 frame 15108 root 1243 0 4131 yaw 352 zoom 0 hp 2 keys 2 bytes 39024 drop 0
+DAYLATELEAVES 0 109 frame 15109 root 1243 0 4131 yaw 384 zoom 0 hp 2 keys 2 bytes 38336 drop 0
+DAYLATELEAVES 0 110 frame 15110 root 1243 0 4131 yaw 416 zoom 0 hp 2 keys 2 bytes 38084 drop 0
+DAYLATELEAVES 0 111 frame 15111 root 1243 0 4131 yaw 448 zoom 0 hp 2 keys 2 bytes 37432 drop 0
+DAYLATELEAVES 0 112 frame 15112 root 1243 0 4131 yaw 480 zoom 0 hp 2 keys 2 bytes 36248 drop 0
+DAYLATELEAVES 0 113 frame 15113 root 1243 0 4131 yaw 512 zoom 0 hp 2 keys 2 bytes 35200 drop 0
+DAYLATELEAVES 0 114 frame 15114 root 1243 0 4131 yaw 544 zoom 0 hp 2 keys 2 bytes 34164 drop 0
+DAYLATELEAVES 0 115 frame 15115 root 1243 0 4131 yaw 576 zoom 0 hp 2 keys 2 bytes 33108 drop 0
+DAYLATELEAVES 0 116 frame 15116 root 1243 0 4131 yaw 608 zoom 0 hp 2 keys 2 bytes 32320 drop 0
+DAYLATELEAVES 0 117 frame 15117 root 1243 0 4131 yaw 640 zoom 0 hp 2 keys 2 bytes 31760 drop 0
+DAYLATELEAVES 0 118 frame 15118 root 1243 0 4131 yaw 672 zoom 0 hp 2 keys 2 bytes 30656 drop 0
+DAYLATELEAVES 0 119 frame 15119 root 1243 0 4131 yaw 704 zoom 0 hp 2 keys 2 bytes 30816 drop 0
+DAYLATELEAVES 0 120 frame 15120 root 1243 0 4131 yaw 736 zoom 0 hp 2 keys 2 bytes 30580 drop 0
+DAYLATELEAVES 0 121 frame 15121 root 1243 0 4131 yaw 768 zoom 0 hp 2 keys 2 bytes 30036 drop 0
+DAYLATELEAVES 0 122 frame 15122 root 1243 0 4131 yaw 800 zoom 0 hp 2 keys 2 bytes 30120 drop 0
+DAYLATELEAVES 0 123 frame 15123 root 1243 0 4131 yaw 832 zoom 0 hp 2 keys 2 bytes 29844 drop 0
+DAYLATELEAVES 0 124 frame 15124 root 1243 0 4131 yaw 864 zoom 0 hp 2 keys 2 bytes 29824 drop 0
+DAYLATELEAVES 0 125 frame 15125 root 1243 0 4131 yaw 896 zoom 0 hp 2 keys 2 bytes 29704 drop 0
+DAYLATELEAVES 0 126 frame 15126 root 1243 0 4131 yaw 928 zoom 0 hp 2 keys 2 bytes 29712 drop 0
+DAYLATELEAVES 0 127 frame 15127 root 1243 0 4131 yaw 960 zoom 0 hp 2 keys 2 bytes 29396 drop 0
+DAYLATELEAVES 0 128 frame 15128 root 1243 0 4131 yaw 992 zoom 0 hp 2 keys 2 bytes 29032 drop 0
+DAYLATELEAVESPEAK 0 bytes 59180 drop 0
+DAYLATELEAVES 1 1 frame 15134 root 1243 0 4131 yaw 1024 zoom 1 hp 2 keys 2 bytes 28220 drop 0
+DAYLATELEAVES 1 2 frame 15135 root 1243 0 4131 yaw 1056 zoom 1 hp 2 keys 2 bytes 28232 drop 0
+DAYLATELEAVES 1 3 frame 15136 root 1243 0 4131 yaw 1088 zoom 1 hp 2 keys 2 bytes 28328 drop 0
+DAYLATELEAVES 1 4 frame 15137 root 1243 0 4131 yaw 1120 zoom 1 hp 2 keys 2 bytes 28268 drop 0
+DAYLATELEAVES 1 5 frame 15138 root 1243 0 4131 yaw 1152 zoom 1 hp 2 keys 2 bytes 28032 drop 0
+DAYLATELEAVES 1 6 frame 15139 root 1243 0 4131 yaw 1184 zoom 1 hp 2 keys 2 bytes 28112 drop 0
+DAYLATELEAVES 1 7 frame 15140 root 1243 0 4131 yaw 1216 zoom 1 hp 2 keys 2 bytes 28056 drop 0
+DAYLATELEAVES 1 8 frame 15141 root 1243 0 4131 yaw 1248 zoom 1 hp 2 keys 2 bytes 28012 drop 0
+DAYLATELEAVES 1 9 frame 15142 root 1243 0 4131 yaw 1280 zoom 1 hp 2 keys 2 bytes 28412 drop 0
+DAYLATELEAVES 1 10 frame 15143 root 1243 0 4131 yaw 1312 zoom 1 hp 2 keys 2 bytes 28284 drop 0
+DAYLATELEAVES 1 11 frame 15144 root 1243 0 4131 yaw 1344 zoom 1 hp 2 keys 2 bytes 28788 drop 0
+DAYLATELEAVES 1 12 frame 15145 root 1243 0 4131 yaw 1376 zoom 1 hp 2 keys 2 bytes 29420 drop 0
+DAYLATELEAVES 1 13 frame 15146 root 1243 0 4131 yaw 1408 zoom 1 hp 2 keys 2 bytes 29608 drop 0
+DAYLATELEAVES 1 14 frame 15147 root 1243 0 4131 yaw 1440 zoom 1 hp 2 keys 2 bytes 30108 drop 0
+DAYLATELEAVES 1 15 frame 15148 root 1243 0 4131 yaw 1472 zoom 1 hp 2 keys 2 bytes 30940 drop 0
+DAYLATELEAVES 1 16 frame 15149 root 1243 0 4131 yaw 1504 zoom 1 hp 2 keys 2 bytes 31160 drop 0
+DAYLATELEAVES 1 17 frame 15150 root 1243 0 4131 yaw 1536 zoom 1 hp 2 keys 2 bytes 31352 drop 0
+DAYLATELEAVES 1 18 frame 15151 root 1243 0 4131 yaw 1568 zoom 1 hp 2 keys 2 bytes 31804 drop 0
+DAYLATELEAVES 1 19 frame 15152 root 1243 0 4131 yaw 1600 zoom 1 hp 2 keys 2 bytes 31748 drop 0
+DAYLATELEAVES 1 20 frame 15153 root 1243 0 4131 yaw 1632 zoom 1 hp 2 keys 2 bytes 31888 drop 0
+DAYLATELEAVES 1 21 frame 15154 root 1243 0 4131 yaw 1664 zoom 1 hp 2 keys 2 bytes 31736 drop 0
+DAYLATELEAVES 1 22 frame 15155 root 1243 0 4131 yaw 1696 zoom 1 hp 2 keys 2 bytes 32552 drop 0
+DAYLATELEAVES 1 23 frame 15156 root 1243 0 4131 yaw 1728 zoom 1 hp 2 keys 2 bytes 33752 drop 0
+DAYLATELEAVES 1 24 frame 15157 root 1243 0 4131 yaw 1760 zoom 1 hp 2 keys 2 bytes 37332 drop 0
+DAYLATELEAVES 1 25 frame 15158 root 1243 0 4131 yaw 1792 zoom 1 hp 2 keys 2 bytes 38256 drop 0
+DAYLATELEAVES 1 26 frame 15159 root 1243 0 4131 yaw 1824 zoom 1 hp 2 keys 2 bytes 39424 drop 0
+DAYLATELEAVES 1 27 frame 15160 root 1243 0 4131 yaw 1856 zoom 1 hp 2 keys 2 bytes 42540 drop 0
+DAYLATELEAVES 1 28 frame 15161 root 1243 0 4131 yaw 1888 zoom 1 hp 2 keys 2 bytes 44104 drop 0
+DAYLATELEAVES 1 29 frame 15162 root 1243 0 4131 yaw 1920 zoom 1 hp 2 keys 2 bytes 44892 drop 0
+DAYLATELEAVES 1 30 frame 15163 root 1243 0 4131 yaw 1952 zoom 1 hp 2 keys 2 bytes 46680 drop 0
+DAYLATELEAVES 1 31 frame 15164 root 1243 0 4131 yaw 1984 zoom 1 hp 2 keys 2 bytes 49032 drop 0
+DAYLATELEAVES 1 32 frame 15165 root 1243 0 4131 yaw 2016 zoom 1 hp 2 keys 2 bytes 50112 drop 0
+DAYLATELEAVES 1 33 frame 15166 root 1243 0 4131 yaw 2048 zoom 1 hp 2 keys 2 bytes 50892 drop 0
+DAYLATELEAVES 1 34 frame 15167 root 1243 0 4131 yaw 2080 zoom 1 hp 2 keys 2 bytes 51260 drop 0
+DAYLATELEAVES 1 35 frame 15168 root 1243 0 4131 yaw 2112 zoom 1 hp 2 keys 2 bytes 52000 drop 0
+DAYLATELEAVES 1 36 frame 15169 root 1243 0 4131 yaw 2144 zoom 1 hp 2 keys 2 bytes 52472 drop 0
+DAYLATELEAVES 1 37 frame 15170 root 1243 0 4131 yaw 2176 zoom 1 hp 2 keys 2 bytes 53264 drop 0
+DAYLATELEAVES 1 38 frame 15171 root 1243 0 4131 yaw 2208 zoom 1 hp 2 keys 2 bytes 53492 drop 0
+DAYLATELEAVES 1 39 frame 15172 root 1243 0 4131 yaw 2240 zoom 1 hp 2 keys 2 bytes 53484 drop 0
+DAYLATELEAVES 1 40 frame 15173 root 1243 0 4131 yaw 2272 zoom 1 hp 2 keys 2 bytes 53484 drop 0
+DAYLATELEAVES 1 41 frame 15174 root 1243 0 4131 yaw 2304 zoom 1 hp 2 keys 2 bytes 54172 drop 0
+DAYLATELEAVES 1 42 frame 15175 root 1243 0 4131 yaw 2336 zoom 1 hp 2 keys 2 bytes 54436 drop 0
+DAYLATELEAVES 1 43 frame 15176 root 1243 0 4131 yaw 2368 zoom 1 hp 2 keys 2 bytes 54576 drop 0
+DAYLATELEAVES 1 44 frame 15177 root 1243 0 4131 yaw 2400 zoom 1 hp 2 keys 2 bytes 54948 drop 0
+DAYLATELEAVES 1 45 frame 15178 root 1243 0 4131 yaw 2432 zoom 1 hp 2 keys 2 bytes 54924 drop 0
+DAYLATELEAVES 1 46 frame 15179 root 1243 0 4131 yaw 2464 zoom 1 hp 2 keys 2 bytes 54868 drop 0
+DAYLATELEAVES 1 47 frame 15180 root 1243 0 4131 yaw 2496 zoom 1 hp 2 keys 2 bytes 54540 drop 0
+DAYLATELEAVES 1 48 frame 15181 root 1243 0 4131 yaw 2528 zoom 1 hp 2 keys 2 bytes 54132 drop 0
+DAYLATELEAVES 1 49 frame 15182 root 1243 0 4131 yaw 2560 zoom 1 hp 2 keys 2 bytes 54912 drop 0
+DAYLATELEAVES 1 50 frame 15183 root 1243 0 4131 yaw 2592 zoom 1 hp 2 keys 2 bytes 52784 drop 0
+DAYLATELEAVES 1 51 frame 15184 root 1243 0 4131 yaw 2624 zoom 1 hp 2 keys 2 bytes 50872 drop 0
+DAYLATELEAVES 1 52 frame 15185 root 1243 0 4131 yaw 2656 zoom 1 hp 2 keys 2 bytes 49880 drop 0
+DAYLATELEAVES 1 53 frame 15186 root 1243 0 4131 yaw 2688 zoom 1 hp 2 keys 2 bytes 48844 drop 0
+DAYLATELEAVES 1 54 frame 15187 root 1243 0 4131 yaw 2720 zoom 1 hp 2 keys 2 bytes 47112 drop 0
+DAYLATELEAVES 1 55 frame 15188 root 1243 0 4131 yaw 2752 zoom 1 hp 2 keys 2 bytes 45412 drop 0
+DAYLATELEAVES 1 56 frame 15189 root 1243 0 4131 yaw 2784 zoom 1 hp 2 keys 2 bytes 44984 drop 0
+DAYLATELEAVES 1 57 frame 15190 root 1243 0 4131 yaw 2816 zoom 1 hp 2 keys 2 bytes 42980 drop 0
+DAYLATELEAVES 1 58 frame 15191 root 1243 0 4131 yaw 2848 zoom 1 hp 2 keys 2 bytes 42124 drop 0
+DAYLATELEAVES 1 59 frame 15192 root 1243 0 4131 yaw 2880 zoom 1 hp 2 keys 2 bytes 41620 drop 0
+DAYLATELEAVES 1 60 frame 15193 root 1243 0 4131 yaw 2912 zoom 1 hp 2 keys 2 bytes 41804 drop 0
+DAYLATELEAVES 1 61 frame 15194 root 1243 0 4131 yaw 2944 zoom 1 hp 2 keys 2 bytes 41328 drop 0
+DAYLATELEAVES 1 62 frame 15195 root 1243 0 4131 yaw 2976 zoom 1 hp 2 keys 2 bytes 41812 drop 0
+DAYLATELEAVES 1 63 frame 15196 root 1243 0 4131 yaw 3008 zoom 1 hp 2 keys 2 bytes 41916 drop 0
+DAYLATELEAVES 1 64 frame 15197 root 1243 0 4131 yaw 3040 zoom 1 hp 2 keys 2 bytes 42064 drop 0
+DAYLATELEAVES 1 65 frame 15198 root 1243 0 4131 yaw 3072 zoom 1 hp 2 keys 2 bytes 41700 drop 0
+DAYLATELEAVES 1 66 frame 15199 root 1243 0 4131 yaw 3104 zoom 1 hp 2 keys 2 bytes 41072 drop 0
+DAYLATELEAVES 1 67 frame 15200 root 1243 0 4131 yaw 3136 zoom 1 hp 2 keys 2 bytes 41116 drop 0
+DAYLATELEAVES 1 68 frame 15201 root 1243 0 4131 yaw 3168 zoom 1 hp 2 keys 2 bytes 40796 drop 0
+DAYLATELEAVES 1 69 frame 15202 root 1243 0 4131 yaw 3200 zoom 1 hp 2 keys 2 bytes 40672 drop 0
+DAYLATELEAVES 1 70 frame 15203 root 1243 0 4131 yaw 3232 zoom 1 hp 2 keys 2 bytes 40508 drop 0
+DAYLATELEAVES 1 71 frame 15204 root 1243 0 4131 yaw 3264 zoom 1 hp 2 keys 2 bytes 40148 drop 0
+DAYLATELEAVES 1 72 frame 15205 root 1243 0 4131 yaw 3296 zoom 1 hp 2 keys 2 bytes 39844 drop 0
+DAYLATELEAVES 1 73 frame 15206 root 1243 0 4131 yaw 3328 zoom 1 hp 2 keys 2 bytes 40060 drop 0
+DAYLATELEAVES 1 74 frame 15207 root 1243 0 4131 yaw 3360 zoom 1 hp 2 keys 2 bytes 40100 drop 0
+DAYLATELEAVES 1 75 frame 15208 root 1243 0 4131 yaw 3392 zoom 1 hp 2 keys 2 bytes 39496 drop 0
+DAYLATELEAVES 1 76 frame 15209 root 1243 0 4131 yaw 3424 zoom 1 hp 2 keys 2 bytes 39444 drop 0
+DAYLATELEAVES 1 77 frame 15210 root 1243 0 4131 yaw 3456 zoom 1 hp 2 keys 2 bytes 39920 drop 0
+DAYLATELEAVES 1 78 frame 15211 root 1243 0 4131 yaw 3488 zoom 1 hp 2 keys 2 bytes 40484 drop 0
+DAYLATELEAVES 1 79 frame 15212 root 1243 0 4131 yaw 3520 zoom 1 hp 2 keys 2 bytes 40264 drop 0
+DAYLATELEAVES 1 80 frame 15213 root 1243 0 4131 yaw 3552 zoom 1 hp 2 keys 2 bytes 40348 drop 0
+DAYLATELEAVES 1 81 frame 15214 root 1243 0 4131 yaw 3584 zoom 1 hp 2 keys 2 bytes 40384 drop 0
+DAYLATELEAVES 1 82 frame 15215 root 1243 0 4131 yaw 3616 zoom 1 hp 2 keys 2 bytes 40684 drop 0
+DAYLATELEAVES 1 83 frame 15216 root 1243 0 4131 yaw 3648 zoom 1 hp 2 keys 2 bytes 40500 drop 0
+DAYLATELEAVES 1 84 frame 15217 root 1243 0 4131 yaw 3680 zoom 1 hp 2 keys 2 bytes 40560 drop 0
+DAYLATELEAVES 1 85 frame 15218 root 1243 0 4131 yaw 3712 zoom 1 hp 2 keys 2 bytes 40176 drop 0
+DAYLATELEAVES 1 86 frame 15219 root 1243 0 4131 yaw 3744 zoom 1 hp 2 keys 2 bytes 40172 drop 0
+DAYLATELEAVES 1 87 frame 15220 root 1243 0 4131 yaw 3776 zoom 1 hp 2 keys 2 bytes 40136 drop 0
+DAYLATELEAVES 1 88 frame 15221 root 1243 0 4131 yaw 3808 zoom 1 hp 2 keys 2 bytes 40280 drop 0
+DAYLATELEAVES 1 89 frame 15222 root 1243 0 4131 yaw 3840 zoom 1 hp 2 keys 2 bytes 40244 drop 0
+DAYLATELEAVES 1 90 frame 15223 root 1243 0 4131 yaw 3872 zoom 1 hp 2 keys 2 bytes 40168 drop 0
+DAYLATELEAVES 1 91 frame 15224 root 1243 0 4131 yaw 3904 zoom 1 hp 2 keys 2 bytes 40452 drop 0
+DAYLATELEAVES 1 92 frame 15225 root 1243 0 4131 yaw 3936 zoom 1 hp 2 keys 2 bytes 40264 drop 0
+DAYLATELEAVES 1 93 frame 15226 root 1243 0 4131 yaw 3968 zoom 1 hp 2 keys 2 bytes 39844 drop 0
+DAYLATELEAVES 1 94 frame 15227 root 1243 0 4131 yaw 4000 zoom 1 hp 2 keys 2 bytes 40080 drop 0
+DAYLATELEAVES 1 95 frame 15228 root 1243 0 4131 yaw 4032 zoom 1 hp 2 keys 2 bytes 39956 drop 0
+DAYLATELEAVES 1 96 frame 15229 root 1243 0 4131 yaw 4064 zoom 1 hp 2 keys 2 bytes 39808 drop 0
+DAYLATELEAVES 1 97 frame 15230 root 1243 0 4131 yaw 0 zoom 1 hp 2 keys 2 bytes 40032 drop 0
+DAYLATELEAVES 1 98 frame 15231 root 1243 0 4131 yaw 32 zoom 1 hp 2 keys 2 bytes 39832 drop 0
+DAYLATELEAVES 1 99 frame 15232 root 1243 0 4131 yaw 64 zoom 1 hp 2 keys 2 bytes 39468 drop 0
+DAYLATELEAVES 1 100 frame 15233 root 1243 0 4131 yaw 96 zoom 1 hp 2 keys 2 bytes 39280 drop 0
+DAYLATELEAVES 1 101 frame 15234 root 1243 0 4131 yaw 128 zoom 1 hp 2 keys 2 bytes 39064 drop 0
+DAYLATELEAVES 1 102 frame 15235 root 1243 0 4131 yaw 160 zoom 1 hp 2 keys 2 bytes 39424 drop 0
+DAYLATELEAVES 1 103 frame 15236 root 1243 0 4131 yaw 192 zoom 1 hp 2 keys 2 bytes 39264 drop 0
+DAYLATELEAVES 1 104 frame 15237 root 1243 0 4131 yaw 224 zoom 1 hp 2 keys 2 bytes 38928 drop 0
+DAYLATELEAVES 1 105 frame 15238 root 1243 0 4131 yaw 256 zoom 1 hp 2 keys 2 bytes 38480 drop 0
+DAYLATELEAVES 1 106 frame 15239 root 1243 0 4131 yaw 288 zoom 1 hp 2 keys 2 bytes 38196 drop 0
+DAYLATELEAVES 1 107 frame 15240 root 1243 0 4131 yaw 320 zoom 1 hp 2 keys 2 bytes 38056 drop 0
+DAYLATELEAVES 1 108 frame 15241 root 1243 0 4131 yaw 352 zoom 1 hp 2 keys 2 bytes 36544 drop 0
+DAYLATELEAVES 1 109 frame 15242 root 1243 0 4131 yaw 384 zoom 1 hp 2 keys 2 bytes 35712 drop 0
+DAYLATELEAVES 1 110 frame 15243 root 1243 0 4131 yaw 416 zoom 1 hp 2 keys 2 bytes 34692 drop 0
+DAYLATELEAVES 1 111 frame 15244 root 1243 0 4131 yaw 448 zoom 1 hp 2 keys 2 bytes 33732 drop 0
+DAYLATELEAVES 1 112 frame 15245 root 1243 0 4131 yaw 480 zoom 1 hp 2 keys 2 bytes 32552 drop 0
+DAYLATELEAVES 1 113 frame 15246 root 1243 0 4131 yaw 512 zoom 1 hp 2 keys 2 bytes 31768 drop 0
+DAYLATELEAVES 1 114 frame 15247 root 1243 0 4131 yaw 544 zoom 1 hp 2 keys 2 bytes 30868 drop 0
+DAYLATELEAVES 1 115 frame 15248 root 1243 0 4131 yaw 576 zoom 1 hp 2 keys 2 bytes 30312 drop 0
+DAYLATELEAVES 1 116 frame 15249 root 1243 0 4131 yaw 608 zoom 1 hp 2 keys 2 bytes 29856 drop 0
+DAYLATELEAVES 1 117 frame 15250 root 1243 0 4131 yaw 640 zoom 1 hp 2 keys 2 bytes 29552 drop 0
+DAYLATELEAVES 1 118 frame 15251 root 1243 0 4131 yaw 672 zoom 1 hp 2 keys 2 bytes 29032 drop 0
+DAYLATELEAVES 1 119 frame 15252 root 1243 0 4131 yaw 704 zoom 1 hp 2 keys 2 bytes 28828 drop 0
+DAYLATELEAVES 1 120 frame 15253 root 1243 0 4131 yaw 736 zoom 1 hp 2 keys 2 bytes 28760 drop 0
+DAYLATELEAVES 1 121 frame 15254 root 1243 0 4131 yaw 768 zoom 1 hp 2 keys 2 bytes 28484 drop 0
+DAYLATELEAVES 1 122 frame 15255 root 1243 0 4131 yaw 800 zoom 1 hp 2 keys 2 bytes 28580 drop 0
+DAYLATELEAVES 1 123 frame 15256 root 1243 0 4131 yaw 832 zoom 1 hp 2 keys 2 bytes 28328 drop 0
+DAYLATELEAVES 1 124 frame 15257 root 1243 0 4131 yaw 864 zoom 1 hp 2 keys 2 bytes 28148 drop 0
+DAYLATELEAVES 1 125 frame 15258 root 1243 0 4131 yaw 896 zoom 1 hp 2 keys 2 bytes 28456 drop 0
+DAYLATELEAVES 1 126 frame 15259 root 1243 0 4131 yaw 928 zoom 1 hp 2 keys 2 bytes 28496 drop 0
+DAYLATELEAVES 1 127 frame 15260 root 1243 0 4131 yaw 960 zoom 1 hp 2 keys 2 bytes 28428 drop 0
+DAYLATELEAVES 1 128 frame 15261 root 1243 0 4131 yaw 992 zoom 1 hp 2 keys 2 bytes 28496 drop 0
+DAYLATELEAVESPEAK 1 bytes 54948 drop 0
+PASS DAYLATELEAVES 256 actual orbit updates, state preserved
+Lightrec RAM usage: IR 363 KiB, CODE 1842 KiB, MIPS 361 KiB, TOTAL 5273 KiB, avg. IPI 5.092014

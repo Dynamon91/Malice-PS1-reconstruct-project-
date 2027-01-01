@@ -77,13 +77,60 @@ static void foe_rod(Pos a,Pos b,int ra,int rb,unsigned col){
  for(int i=0;i<6;i++){int n=(i+1)%6;
   foe_quad(p[i],p[n],q[i],q[n],tint(col,195+mul(40,icos(i*683))));foe_tri(a,p[n],p[i],col);foe_tri(b,q[i],q[n],col);}
 }
+/* Source C716.8/717.2: flared pale mallet, warmer reverse and dark cross.
+ * Exact original vertices/UV unknown. This closed faceted replacement
+ * retains the existing animation pivots and gameplay collision logic. */
+static int foe_mallet_length(int x,int y,int z){
+ unsigned n=x*x+y*y+z*z,r=0,bit=1u<<30;
+ while(bit>n)bit>>=2;
+ while(bit){if(n>=r+bit){n-=r+bit;r=(r>>1)+bit;}else r>>=1;bit>>=2;}
+ return r?(int)r:1;
+}
+static Pos foe_mallet_point(Pos p,Pos t,Pos u,Pos v,int a,int b,int c){
+ return (Pos){p.x+((a*t.x+b*u.x+c*v.x)>>10),p.y+((a*t.y+b*u.y+c*v.y)>>10),p.z+((a*t.z+b*u.z+c*v.z)>>10)};
+}
 static void foe_club(Pos grip,Pos top){
- foe_rod(grip,top,9,15,0x985424);
- // Pale thick faceted head with dark cross-like patches, as seen in C.
- foe_ell(top,32,31,29,0xffdb87);
- int z=top.z+25;
- foe_quad((Pos){top.x-6,top.y-22,z},(Pos){top.x+6,top.y-22,z},(Pos){top.x-6,top.y+20,z},(Pos){top.x+6,top.y+20,z},0x302011);
- foe_quad((Pos){top.x-18,top.y-5,z+1},(Pos){top.x+19,top.y-5,z+1},(Pos){top.x-18,top.y+7,z+1},(Pos){top.x+19,top.y+7,z+1},0x302011);
+ int dx=top.x-grip.x,dy=top.y-grip.y,dz=top.z-grip.z;
+ int len=foe_mallet_length(dx,dy,dz),planar=foe_mallet_length(dx,dy,0);
+ Pos t={dx*1024/len,dy*1024/len,dz*1024/len};
+ Pos u={-dy*1024/planar,dx*1024/planar,0};
+ if(!dx&&!dy)u=(Pos){1024,0,0};
+ Pos v={(t.y*u.z-t.z*u.y)>>10,(t.z*u.x-t.x*u.z)>>10,(t.x*u.y-t.y*u.x)>>10};
+ Pos stem=foe_mallet_point(top,t,u,v,-20,0,0);
+ foe_rod(grip,stem,9,13,0x985424);
+ static const int ax[3]={-25,-8,28},wid[3]={15,21,34},dep[3]={14,20,29};
+ static const int sx[4]={-1,1,1,-1},sy[4]={-1,-1,1,1};
+ Pos ring[3][4];
+ for(int j=0;j<3;j++)for(int k=0;k<4;k++)
+  ring[j][k]=foe_mallet_point(top,t,u,v,ax[j],sx[k]*wid[j],sy[k]*dep[j]);
+ int saved=cull_back;cull_back=1;
+ static const unsigned flanks[4]={0xb99562,0xe9bc70,0xbdd3bd,0xebe2ad};
+ for(int j=0;j<2;j++)for(int k=0;k<4;k++){
+  int n=(k+1)&3;unsigned col=tint(flanks[k],j?255:224);
+  foe_tri(ring[j][k],ring[j+1][n],ring[j][n],col);
+  foe_tri(ring[j][k],ring[j+1][k],ring[j+1][n],col);
+ }
+ foe_tri(ring[0][0],ring[0][1],ring[0][2],0x8e613b);
+ foe_tri(ring[0][0],ring[0][2],ring[0][3],0x8e613b);
+ // Interior cross tiles, all coplanar with cap; perimeter is unsplit.
+ const int gx[4]={-23,-6,6,23},gy[4]={-19,-5,5,19};
+ Pos q[4][4];
+ for(int y=0;y<4;y++)for(int x=0;x<4;x++)q[y][x]=foe_mallet_point(top,t,u,v,28,gx[x],gy[y]);
+ for(int y=0;y<3;y++)for(int x=0;x<3;x++){
+  unsigned rgb=(x==1||y==1)?0x282420:0xe9e9b5;
+  foe_tri(q[y][x],q[y+1][x],q[y][x+1],rgb);
+  foe_tri(q[y][x+1],q[y+1][x],q[y+1][x+1],rgb);
+ }
+ Pos inner[4][4]={{q[0][0],q[0][1],q[0][2],q[0][3]},
+                  {q[0][3],q[1][3],q[2][3],q[3][3]},
+                  {q[3][3],q[3][2],q[3][1],q[3][0]},
+                  {q[3][0],q[2][0],q[1][0],q[0][0]}};
+ for(int k=0;k<4;k++){
+  int n=(k+1)&3;
+  foe_tri(ring[2][k],inner[k][3],ring[2][n],0xe9e9b5);
+  for(int m=0;m<3;m++)foe_tri(ring[2][k],inner[k][m],inner[k][m+1],0xe9e9b5);
+ }
+ cull_back=saved;
 }
 static void day_foe_draw(void){
  if(abs_i(player.x-DAY_FOE_X)>1100||abs_i(player.z-DAY_FOE_Z)>1400||!coarse_visible(DAY_FOE_X,DAY_FOE_Z,160))return;

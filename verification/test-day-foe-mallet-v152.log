@@ -1,0 +1,8 @@
+PASS only local mallet geometry changes; common omitted source and main controller harness exact
+PASS exe: 240 controller checks, 256 exact normalized guest states, 32 views/30 changed/34995 pixels on common omitted comparison; zero rejects
+PASS exe: 141529 retained player pixels exact; 74 boot-edge pixels naturally occluded by foreground mallet in two inspected views
+PASS exe: 32 late-leaf regression views and 256 normalized native states exact
+PASS cue: 240 controller checks, 256 exact normalized guest states, 32 views/30 changed/34995 pixels on common omitted comparison; zero rejects
+PASS cue: 141529 retained player pixels exact; 74 boot-edge pixels naturally occluded by foreground mallet in two inspected views
+PASS cue: 32 late-leaf regression views and 256 normalized native states exact
+PASS 320 full controller-suite captures: 11 opponent-local changes, 309 exact; 3287 pixels

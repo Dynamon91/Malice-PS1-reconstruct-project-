@@ -1,0 +1,9 @@
+# v0.152 — flared opponent mallet with integrated cross
+
+A flared, closed faceted mallet replaces the provisional round opponent head, guided by C716.8 and C717.2. The pale cap includes a dark cross as part of the mesh, with a warmer reverse and a shortened shaft buried inside the head. Original exact dimensions and unseen surfaces remain unknown. The local combat, health, collision, player model and animation pivots are unchanged.
+
+## Actual verification
+
+The published v0.151 source was recovered and verified against its Git blob hashes after a cloud rollback; its EXE rebuilt byte-identically. This is a new v0.152 implementation, not a claim that the earlier unpublished experimental binary was recovered. Each format passed all 240 controller checks. A fixed-phase 256-update orbit around the actual opponent compares 32 views: 30 changed (34,995 pixels), with identical guest state records apart from packet-byte counts, and zero packet rejects. Separate actor-off diagnostics show 141,529 retained visible Alice pixels unchanged; 74 boot-edge pixels are naturally occluded by the foreground mallet in two inspected views. Prior late-leaf route: 32 views and 256 normalized state records exact per format. The 320 current controller-suite captures have 11 local opponent changes (3,287 pixels), with 309 unchanged. These are fresh post-recovery tests; historical verification logs remain available but lost private captures are not counted as new evidence. Clean rebuilt EXE/CUE byte-identical; all 835 disc sectors agree outside generated timestamp fields and dependent EDC/ECC. Native linked highest address 0x801f3740, geometric gap 51,376 bytes, not measured runtime free RAM. Tested in PCSX-ReARMed HLE only, not physical hardware.
+
+See [native proof](../verification/test-day-foe-mallet-v152.log).
