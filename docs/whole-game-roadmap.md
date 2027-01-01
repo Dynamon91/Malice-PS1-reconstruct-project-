@@ -826,3 +826,11 @@ Separate actual native GPU StoreImage diagnostics for both formats confirm 2,048
 All 240 general controls and six bird records per format pass, all 320 ordinary native screenshots per format are byte-identical to v0.188, and EXE/CUE agree. Independent clean EXE/BIN/CUE identical (838 sectors). Highest allocated 0x801f507c leaves geometric gap 44,916 bytes to configured stack, not runtime free memory. This fixes development-mode presentation and menu notice, not an additional original level or new recovered asset. Tested under PCSX-ReARMed HLE, not physical PS1.
 
 See [evidence notes](calibration-v189.md).
+
+## v0.190 — Handwritten transparent ride invitation
+
+The supplied C602–605 footage shows the existing ride invitation above a dark translucent band, with narrow irregular cream-to-cyan storybook lettering and visible scene details behind it. The previous native caption used a fully opaque black rectangle and generic serif font. The independent authored glyph strokes now reuse the hand-drawn storybook font, with line widths adjusted to the observed source. Native actual complete glyph extents are x25..291/y160..177 and x25..87/y183..198 (267 and 63 pixels wide); selected source extents normalized from the video playable region are approximately 268 and 63. The band starts at y152, ends at y225, and uses native ABR0 half-background blending. Actual empty 73x20 pixel strip matches computed 5-bit half-blend within two 8-bit levels in every channel. Source alpha and original font bitmap are not recovered. Only day-page 4 drawing and its independent texture change, not the existing text, commands, reveal timer, input lock, jump or invitation mechanics.
+
+Per format, 124 matched controller-driven views, 85 caption-only changes (2,037,783 pixels) strictly inside y150–224; actual render omissions equal and 233 controller records byte-identical, zero packet drops. All 240 general controls and six bird records per format pass. Among 320 ordinary native screenshots, only the two invitation captures change (47,946 pixels), 318 identical, and EXE/CUE agree. Independent clean EXE/BIN/CUE identical (839 sectors). Highest allocated 0x801f55ac leaves geometric gap 43,588 bytes to configured stack, not runtime free memory. Tested under PCSX-ReARMed HLE, not physical PS1.
+
+See [evidence notes](ride-caption-v190.md).

@@ -154,8 +154,9 @@ static int day_surface(int x,int z,int y){
  return day_on_land(x,z)?day_walk_surface(x,z):day_skull_bank(x,z)?0:900;
 }
 static int day_tree_solid(int x,int z){int dx=x-DAY_TREE_X,dz=z-DAY_TREE_Z;return dx*dx+dz*dz<(DAY_TREE_R+28)*(DAY_TREE_R+28);}
+#include "day_ride_font.h"
 static void day_dialog_load(void){
- static const PackedTexture pages[]={PACKED_TEXTURE(day_dialog1_tex),PACKED_TEXTURE(day_dialog2_tex),PACKED_TEXTURE(day_dialog3_tex),PACKED_TEXTURE(day_dialog4_tex),PACKED_TEXTURE(day_dialog5_tex),PACKED_TEXTURE(day_riddle_1_tex),PACKED_TEXTURE(day_riddle_2_tex)};
+ static const PackedTexture pages[]={PACKED_TEXTURE(day_dialog1_tex),PACKED_TEXTURE(day_dialog2_tex),PACKED_TEXTURE(day_dialog3_tex),PACKED_TEXTURE(day_ride_font_tex),PACKED_TEXTURE(day_dialog5_tex),PACKED_TEXTURE(day_riddle_1_tex),PACKED_TEXTURE(day_riddle_2_tex)};
  RECT r={640,168,256,48};dialog_upload(&r,pages[day_page-1]);day_page_start=(unsigned)VSync(-1);
 }
 #include "day_combat.h"
@@ -1302,13 +1303,14 @@ static void day_riddle_draw(void){
 static void day_dialog_draw(void){
  if(!day_page)return;
  if(day_page>=6){day_riddle_draw();return;}
- if(next+sizeof(TILE)+sizeof(POLY_FT4)+2*sizeof(POLY_F4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ if(next+sizeof(TILE)+sizeof(POLY_FT4)+2*sizeof(POLY_F4)+(day_page==4?sizeof(DR_TPAGE):0)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
  int w=clamp(((int)((unsigned)VSync(-1)-day_page_start))*5,1,256);
- POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);setXY4(p,25,156,25+w,156,25,204,25+w,204);setUV4(p,0,168,w-1,168,0,215,w-1,215);p->tpage=getTPage(2,0,640,0);p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);
+ POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);int sw=day_page==4?(w*267+255)/256:w;setXY4(p,25,156,25+sw,156,25,204,25+sw,204);setUV4(p,0,168,w-1,168,0,215,w-1,215);p->tpage=getTPage(2,0,640,0);p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);
  if(day_page<5&&(unsigned)VSync(-1)-day_page_start>=60){
  for(int i=0;i<2;i++){POLY_F4*q=(POLY_F4*)next;setPolyF4(q);setRGB0(q,120,143,209);if(!i)setXY4(q,299,211,301,211,306,218,308,218);else setXY4(q,306,211,308,211,299,218,301,218);addPrim(db[active].ot,q);next+=sizeof(*q);}
  }
- TILE*b=(TILE*)next;setTile(b);setRGB0(b,0,0,0);setXY0(b,0,150);setWH(b,320,75);addPrim(db[active].ot,b);next+=sizeof(*b);
+ TILE*b=(TILE*)next;setTile(b);setRGB0(b,0,0,0);setXY0(b,0,day_page==4?152:150);setWH(b,320,day_page==4?73:75);if(day_page==4)setSemiTrans(b,1);addPrim(db[active].ot,b);next+=sizeof(*b);
+ if(day_page==4){DR_TPAGE*m=(DR_TPAGE*)next;setDrawTPage(m,0,1,getTPage(0,0,0,0));addPrim(db[active].ot,m);next+=sizeof(*m);}
 }
 /* Distant, visual-only horizon: 512-texel periodic panorama, about
  * 79 degrees visible (112 texels). Native 8-bit pages wrap with the actual

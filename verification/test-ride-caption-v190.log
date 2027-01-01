@@ -1,0 +1,12 @@
+PASS only ride invitation font/visual panel drawing changed; scripts, caption text, input lock and other pages unchanged
+exe PASS 233 exact actual controller states and zero packet drops; 124 matched views, 85 caption-only changes, 2037783 pixels all y150–224; actual omissions exact
+exe PASS actual native ABR0 half-background blend matches every RGB channel of empty 73x20 pixel strip within two 8-bit levels
+exe PASS actual full caption glyph extents (25..291,160..177) and (25..87,183..198)
+exe PASS 240 controls, six bird records exact; of 320 ordinary native views 2 local caption-only changed 47946 pixels; other views exact
+cue PASS 233 exact actual controller states and zero packet drops; 124 matched views, 85 caption-only changes, 2037783 pixels all y150–224; actual omissions exact
+cue PASS actual native ABR0 half-background blend matches every RGB channel of empty 73x20 pixel strip within two 8-bit levels
+cue PASS actual full caption glyph extents (25..291,160..177) and (25..87,183..198)
+cue PASS 240 controls, six bird records exact; of 320 ordinary native views 2 local caption-only changed 47946 pixels; other views exact
+PASS EXE/CUE all actual native views exact
+PASS regenerated authored glyph atlas byte-identical SHA256 902ca2e54e92b6db1a21ad5b46fb73ccb0f3edadddf1ef56de33aae6e5dae694.
+Supplied C604 source caption band y457..675 on 720 frame (native normalized ~152..225); observed scene visible through band. Selected source right waterfall above/below at y438..455 and y460..474 has median G/B ratio about 0.67/0.65, C603 0.44/0.65 (different underlying pattern, not exact original alpha). Independent native ABR0 half-background mode selected; source font row1 approx x245..1048 and row2 x245..435 relative to 936-wide playable image, normalized width about 268 and 63. Native actual glyph extents 267 and 63 pixels. Source glyph paths not copied.
