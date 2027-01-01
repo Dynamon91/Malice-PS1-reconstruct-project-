@@ -668,13 +668,27 @@ static void wing_sapling_draw(void){
  for(int k=0;k<6;k++){int n=(k+1)%6,a=k*4096/6,b=n*4096/6;ttri((Pos){x+25,-306,z+20},rim[k],rim[n],31,31,31+mul(30,icos(a)),31+mul(30,isin(a)),31+mul(30,icos(b)),31+mul(30,isin(b)));}
  texture_tint=ot;tpage=old;
 }
+/* C237--243: broad faceted gold forms with bright shoulder
+ * and amber core, tapering to a low point. Existing pickup centers
+ * and interaction radii remain untouched; exact source size unknown. */
+static void wing_crystal_draw(int x,int y,int z,int ang){
+ Pos p[5],q[5],top={x,y-52,z},tip={x,y+62,z};
+ for(int i=0;i<5;i++){int a=ang+i*4096/5;p[i]=(Pos){x+mul(42,icos(a)),y-29,z+mul(42,isin(a))};q[i]=(Pos){x+mul(29,icos(a+125)),y+15,z+mul(29,isin(a+125))};}
+ for(int i=0;i<5;i++){
+  int j=(i+1)%5;int l=175+mul(60,icos(ang+i*4096/5-450));
+  tri(top,p[i],p[j],tint(0xffdf39,220+i*6));
+  wa_gtri(p[i],p[j],q[i],0xffda28,0xffed56,tint(0xd58e11,l));
+  wa_gtri(p[j],q[j],q[i],0xffed56,tint(0xf6bf22,l),tint(0xd58e11,l));
+  tri(tip,q[j],q[i],tint(0xe4ad19,190+i*11));
+ }
+}
 static void wing_late_draw(void){
  if(player.z<2650)return;
  wing_gold_floor_draw();
  wing_fire_arch(-180,3800);wing_fire_arch(180,5200);wing_stump(0,4400);wing_stump(-170,6000);wing_sapling_draw();
  wing_danger(325,4050);wing_danger(-330,6390);wing_heart_draw();
  for(int i=0;i<WING_GEMS;i++)if(!(wing_gems&(1u<<i))&&abs_i(player.z-wing_gz[i])<1400&&coarse_visible(wing_gx[i],wing_gz[i],90))
-  moon_gem_draw(wing_gx[i],-100+mul(7,isin(wing_flap*103+i*300)),wing_gz[i],24,wing_flap*60+i*400,0xffeb49,0xffc72b,0xdd9508);
+  wing_crystal_draw(wing_gx[i],-100+mul(7,isin(wing_flap*103+i*300)),wing_gz[i],wing_flap*60+i*400);
  if(wing_gem_flash)moon_sparks(wing_gx[wing_gem_last],-100,wing_gz[wing_gem_last],wing_gem_flash);
  wing_tunnel_draw();
 }
