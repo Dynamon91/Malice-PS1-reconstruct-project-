@@ -1,0 +1,42 @@
+PASS only 852 face and426 blink words in rows20–46 change, opaque; geometry and Bat materials byte-exact, deterministic generation and common neutral diagnostic
+PASS exe: winglate 68 views, 0 changed/0 pixels solely face support, native records exact
+PASS exe: wingmodel 67 views, 1 changed/20 pixels solely face support, native records exact
+PASS exe: escortpacket 352 views, 250 changed/65859 pixels solely face support, native records exact
+PASS exe: escortfirstpacket 32 views, 22 changed/7485 pixels solely face support, native records exact
+PASS exe: sandplant 23 views, 16 changed/4652 pixels solely face support, native records exact
+PASS exe: sandrock 21 views, 13 changed/3245 pixels solely face support, native records exact
+PASS exe: sandlight 25 views, 18 changed/3263 pixels solely face support, native records exact
+PASS exe: firecorridor 58 views, 27 changed/9070 pixels solely face support, native records exact
+PASS exe: fireleaf 31 views, 11 changed/2189 pixels solely face support, native records exact
+PASS exe: fireoverhead 38 views, 13 changed/3888 pixels solely face support, native records exact
+PASS exe: mooncorridor 56 views, 34 changed/19269 pixels solely face support, native records exact
+PASS exe: humanexact 8 views, 7 changed/2182 pixels solely face support, native records exact
+PASS exe: humanwalk 31 views, 28 changed/7061 pixels solely face support, native records exact
+PASS exe: moonload 9 views, 0 changed/0 pixels solely face support, native records exact
+PASS exe: sandrocklate 12 views, 8 changed/405 pixels solely face support, native records exact
+PASS exe: fireboundary 24 views, 3 changed/755 pixels solely face support, native records exact
+PASS exe: witchactor 12 views, 0 changed/0 pixels solely face support, native records exact
+PASS exe: witch-idle 32 views, 0 changed/0 pixels solely face support, native records exact
+PASS exe: riddlepose 409 views, 0 changed/0 pixels solely face support, native records exact
+PASS exe: route totals [1308, 451, 129343]; all gameplay/packet records exact
+PASS cue: winglate 68 views, 0 changed/0 pixels solely face support, native records exact
+PASS cue: wingmodel 67 views, 1 changed/20 pixels solely face support, native records exact
+PASS cue: escortpacket 352 views, 250 changed/65859 pixels solely face support, native records exact
+PASS cue: escortfirstpacket 32 views, 22 changed/7485 pixels solely face support, native records exact
+PASS cue: sandplant 23 views, 16 changed/4652 pixels solely face support, native records exact
+PASS cue: sandrock 21 views, 13 changed/3245 pixels solely face support, native records exact
+PASS cue: sandlight 25 views, 18 changed/3263 pixels solely face support, native records exact
+PASS cue: firecorridor 58 views, 27 changed/9070 pixels solely face support, native records exact
+PASS cue: fireleaf 31 views, 11 changed/2189 pixels solely face support, native records exact
+PASS cue: fireoverhead 38 views, 13 changed/3888 pixels solely face support, native records exact
+PASS cue: mooncorridor 56 views, 34 changed/19269 pixels solely face support, native records exact
+PASS cue: humanexact 8 views, 7 changed/2182 pixels solely face support, native records exact
+PASS cue: humanwalk 31 views, 28 changed/7061 pixels solely face support, native records exact
+PASS cue: moonload 9 views, 0 changed/0 pixels solely face support, native records exact
+PASS cue: sandrocklate 12 views, 8 changed/405 pixels solely face support, native records exact
+PASS cue: fireboundary 24 views, 3 changed/755 pixels solely face support, native records exact
+PASS cue: witchactor 12 views, 0 changed/0 pixels solely face support, native records exact
+PASS cue: witch-idle 32 views, 0 changed/0 pixels solely face support, native records exact
+PASS cue: riddlepose 409 views, 0 changed/0 pixels solely face support, native records exact
+PASS cue: route totals [1308, 451, 129343]; all gameplay/packet records exact
+PASS 332 matching controller-suite views,85 changed15032 pixels,247 exact

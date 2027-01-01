@@ -1,0 +1,568 @@
+SANDLIGHT clearing frame 503 root 0 0 3460 yaw 0 heading 0 zoom 0 lands 2 walls 10 hp 5 mask 157 plant 1 overflow 0 polys 185
+SANDLIGHT edge frame 565 root 0 0 3890 yaw 0 heading 0 zoom 0 lands 2 walls 27 hp 5 mask 157 plant 1 overflow 0 polys 385
+SANDLIGHT top frame 597 root 0 -82 3980 yaw 0 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 374
+SANDLIGHT lamp frame 693 root 340 0 4300 yaw 0 heading 1024 zoom 0 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 345
+SANDLIGHT lamp-close frame 697 root 340 0 4300 yaw 0 heading 1024 zoom 1 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 266
+SANDLIGHTPACKET 0 1 frame 702 bytes 36240 drop 0
+SANDLIGHTPACKET 0 2 frame 703 bytes 36000 drop 0
+SANDLIGHTPACKET 0 3 frame 704 bytes 35548 drop 0
+SANDLIGHTPACKET 0 4 frame 705 bytes 36140 drop 0
+SANDLIGHTPACKET 0 5 frame 706 bytes 35872 drop 0
+SANDLIGHTPACKET 0 6 frame 707 bytes 35888 drop 0
+SANDLIGHTPACKET 0 7 frame 708 bytes 35472 drop 0
+SANDLIGHTPACKET 0 8 frame 709 bytes 35632 drop 0
+SANDLIGHTPACKET 0 9 frame 710 bytes 35544 drop 0
+SANDLIGHTPACKET 0 10 frame 711 bytes 35444 drop 0
+SANDLIGHTPACKET 0 11 frame 712 bytes 35252 drop 0
+SANDLIGHTPACKET 0 12 frame 713 bytes 35100 drop 0
+SANDLIGHTPACKET 0 13 frame 714 bytes 35096 drop 0
+SANDLIGHTPACKET 0 14 frame 715 bytes 34360 drop 0
+SANDLIGHTPACKET 0 15 frame 716 bytes 34340 drop 0
+SANDLIGHTPACKET 0 16 frame 717 bytes 34284 drop 0
+SANDLIGHT orbit-0-1 frame 717 root 340 0 4300 yaw 480 heading 1024 zoom 0 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 267
+SANDLIGHTPACKET 0 17 frame 718 bytes 33884 drop 0
+SANDLIGHTPACKET 0 18 frame 719 bytes 33932 drop 0
+SANDLIGHTPACKET 0 19 frame 720 bytes 34140 drop 0
+SANDLIGHTPACKET 0 20 frame 721 bytes 34020 drop 0
+SANDLIGHTPACKET 0 21 frame 722 bytes 33668 drop 0
+SANDLIGHTPACKET 0 22 frame 723 bytes 33088 drop 0
+SANDLIGHTPACKET 0 23 frame 724 bytes 33596 drop 0
+SANDLIGHTPACKET 0 24 frame 725 bytes 33408 drop 0
+SANDLIGHTPACKET 0 25 frame 726 bytes 32868 drop 0
+SANDLIGHTPACKET 0 26 frame 727 bytes 32812 drop 0
+SANDLIGHTPACKET 0 27 frame 728 bytes 32740 drop 0
+SANDLIGHTPACKET 0 28 frame 729 bytes 32904 drop 0
+SANDLIGHTPACKET 0 29 frame 730 bytes 33120 drop 0
+SANDLIGHTPACKET 0 30 frame 731 bytes 32912 drop 0
+SANDLIGHTPACKET 0 31 frame 732 bytes 32528 drop 0
+SANDLIGHTPACKET 0 32 frame 733 bytes 32616 drop 0
+SANDLIGHT orbit-0-2 frame 733 root 340 0 4300 yaw 992 heading 1024 zoom 0 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 278
+SANDLIGHTPACKET 0 33 frame 734 bytes 32556 drop 0
+SANDLIGHTPACKET 0 34 frame 735 bytes 32884 drop 0
+SANDLIGHTPACKET 0 35 frame 736 bytes 34016 drop 0
+SANDLIGHTPACKET 0 36 frame 737 bytes 33756 drop 0
+SANDLIGHTPACKET 0 37 frame 738 bytes 33920 drop 0
+SANDLIGHTPACKET 0 38 frame 739 bytes 34440 drop 0
+SANDLIGHTPACKET 0 39 frame 740 bytes 34936 drop 0
+SANDLIGHTPACKET 0 40 frame 741 bytes 35436 drop 0
+SANDLIGHTPACKET 0 41 frame 742 bytes 35936 drop 0
+SANDLIGHTPACKET 0 42 frame 743 bytes 36644 drop 0
+SANDLIGHTPACKET 0 43 frame 744 bytes 37048 drop 0
+SANDLIGHTPACKET 0 44 frame 745 bytes 38008 drop 0
+SANDLIGHTPACKET 0 45 frame 746 bytes 38984 drop 0
+SANDLIGHTPACKET 0 46 frame 747 bytes 39872 drop 0
+SANDLIGHTPACKET 0 47 frame 748 bytes 41212 drop 0
+SANDLIGHTPACKET 0 48 frame 749 bytes 42528 drop 0
+SANDLIGHT orbit-0-3 frame 749 root 340 0 4300 yaw 1504 heading 1024 zoom 0 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 339
+SANDLIGHTPACKET 0 49 frame 750 bytes 45216 drop 0
+SANDLIGHTPACKET 0 50 frame 751 bytes 48648 drop 0
+SANDLIGHTPACKET 0 51 frame 752 bytes 52976 drop 0
+SANDLIGHTPACKET 0 52 frame 753 bytes 55552 drop 0
+SANDLIGHTPACKET 0 53 frame 754 bytes 59720 drop 0
+SANDLIGHTPACKET 0 54 frame 755 bytes 61568 drop 0
+SANDLIGHTPACKET 0 55 frame 756 bytes 63076 drop 0
+SANDLIGHTPACKET 0 56 frame 757 bytes 64708 drop 0
+SANDLIGHTPACKET 0 57 frame 758 bytes 65756 drop 0
+SANDLIGHTPACKET 0 58 frame 759 bytes 66228 drop 0
+SANDLIGHTPACKET 0 59 frame 760 bytes 66316 drop 0
+SANDLIGHTPACKET 0 60 frame 761 bytes 66556 drop 0
+SANDLIGHTPACKET 0 61 frame 762 bytes 67184 drop 0
+SANDLIGHTPACKET 0 62 frame 763 bytes 67508 drop 0
+SANDLIGHTPACKET 0 63 frame 764 bytes 67136 drop 0
+SANDLIGHTPACKET 0 64 frame 765 bytes 67176 drop 0
+SANDLIGHT orbit-0-4 frame 765 root 340 0 4300 yaw 2016 heading 1024 zoom 0 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 550
+SANDLIGHTPACKET 0 65 frame 766 bytes 67196 drop 0
+SANDLIGHTPACKET 0 66 frame 767 bytes 67580 drop 0
+SANDLIGHTPACKET 0 67 frame 768 bytes 67908 drop 0
+SANDLIGHTPACKET 0 68 frame 769 bytes 68088 drop 0
+SANDLIGHTPACKET 0 69 frame 770 bytes 68192 drop 0
+SANDLIGHTPACKET 0 70 frame 771 bytes 68384 drop 0
+SANDLIGHTPACKET 0 71 frame 772 bytes 68732 drop 0
+SANDLIGHTPACKET 0 72 frame 773 bytes 69084 drop 0
+SANDLIGHTPACKET 0 73 frame 774 bytes 69028 drop 0
+SANDLIGHTPACKET 0 74 frame 775 bytes 69588 drop 0
+SANDLIGHTPACKET 0 75 frame 776 bytes 70168 drop 0
+SANDLIGHTPACKET 0 76 frame 777 bytes 70160 drop 0
+SANDLIGHTPACKET 0 77 frame 778 bytes 69592 drop 0
+SANDLIGHTPACKET 0 78 frame 779 bytes 69776 drop 0
+SANDLIGHTPACKET 0 79 frame 780 bytes 68836 drop 0
+SANDLIGHTPACKET 0 80 frame 781 bytes 68228 drop 0
+SANDLIGHT orbit-0-5 frame 781 root 340 0 4300 yaw 2528 heading 1024 zoom 0 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 549
+SANDLIGHTPACKET 0 81 frame 782 bytes 67256 drop 0
+SANDLIGHTPACKET 0 82 frame 783 bytes 65900 drop 0
+SANDLIGHTPACKET 0 83 frame 784 bytes 63884 drop 0
+SANDLIGHTPACKET 0 84 frame 785 bytes 60660 drop 0
+SANDLIGHTPACKET 0 85 frame 786 bytes 56180 drop 0
+SANDLIGHTPACKET 0 86 frame 787 bytes 53576 drop 0
+SANDLIGHTPACKET 0 87 frame 788 bytes 51824 drop 0
+SANDLIGHTPACKET 0 88 frame 789 bytes 50372 drop 0
+SANDLIGHTPACKET 0 89 frame 790 bytes 49012 drop 0
+SANDLIGHTPACKET 0 90 frame 791 bytes 48152 drop 0
+SANDLIGHTPACKET 0 91 frame 792 bytes 47228 drop 0
+SANDLIGHTPACKET 0 92 frame 793 bytes 46764 drop 0
+SANDLIGHTPACKET 0 93 frame 794 bytes 46660 drop 0
+SANDLIGHTPACKET 0 94 frame 795 bytes 45896 drop 0
+SANDLIGHTPACKET 0 95 frame 796 bytes 45176 drop 0
+SANDLIGHTPACKET 0 96 frame 797 bytes 44636 drop 0
+SANDLIGHT orbit-0-6 frame 797 root 340 0 4300 yaw 3040 heading 1024 zoom 0 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 505
+SANDLIGHTPACKET 0 97 frame 798 bytes 44332 drop 0
+SANDLIGHTPACKET 0 98 frame 799 bytes 44560 drop 0
+SANDLIGHTPACKET 0 99 frame 800 bytes 44388 drop 0
+SANDLIGHTPACKET 0 100 frame 801 bytes 44512 drop 0
+SANDLIGHTPACKET 0 101 frame 802 bytes 43872 drop 0
+SANDLIGHTPACKET 0 102 frame 803 bytes 43240 drop 0
+SANDLIGHTPACKET 0 103 frame 804 bytes 42700 drop 0
+SANDLIGHTPACKET 0 104 frame 805 bytes 42612 drop 0
+SANDLIGHTPACKET 0 105 frame 806 bytes 42236 drop 0
+SANDLIGHTPACKET 0 106 frame 807 bytes 42304 drop 0
+SANDLIGHTPACKET 0 107 frame 808 bytes 41844 drop 0
+SANDLIGHTPACKET 0 108 frame 809 bytes 41732 drop 0
+SANDLIGHTPACKET 0 109 frame 810 bytes 41212 drop 0
+SANDLIGHTPACKET 0 110 frame 811 bytes 40716 drop 0
+SANDLIGHTPACKET 0 111 frame 812 bytes 40312 drop 0
+SANDLIGHTPACKET 0 112 frame 813 bytes 39528 drop 0
+SANDLIGHT orbit-0-7 frame 813 root 340 0 4300 yaw 3552 heading 1024 zoom 0 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 418
+SANDLIGHTPACKET 0 113 frame 814 bytes 39252 drop 0
+SANDLIGHTPACKET 0 114 frame 815 bytes 39408 drop 0
+SANDLIGHTPACKET 0 115 frame 816 bytes 39068 drop 0
+SANDLIGHTPACKET 0 116 frame 817 bytes 38384 drop 0
+SANDLIGHTPACKET 0 117 frame 818 bytes 38368 drop 0
+SANDLIGHTPACKET 0 118 frame 819 bytes 38180 drop 0
+SANDLIGHTPACKET 0 119 frame 820 bytes 37868 drop 0
+SANDLIGHTPACKET 0 120 frame 821 bytes 38012 drop 0
+SANDLIGHTPACKET 0 121 frame 822 bytes 37192 drop 0
+SANDLIGHTPACKET 0 122 frame 823 bytes 37212 drop 0
+SANDLIGHTPACKET 0 123 frame 824 bytes 37164 drop 0
+SANDLIGHTPACKET 0 124 frame 825 bytes 36728 drop 0
+SANDLIGHTPACKET 0 125 frame 826 bytes 36500 drop 0
+SANDLIGHTPACKET 0 126 frame 827 bytes 36120 drop 0
+SANDLIGHTPACKET 0 127 frame 828 bytes 36292 drop 0
+SANDLIGHTPACKET 0 128 frame 829 bytes 36052 drop 0
+SANDLIGHT orbit-0-8 frame 829 root 340 0 4300 yaw 4064 heading 1024 zoom 0 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 345
+SANDLIGHTPACKETSUMMARY 0 peak 70168 overflow 0
+SANDLIGHTPACKET 1 1 frame 836 bytes 30636 drop 0
+SANDLIGHTPACKET 1 2 frame 837 bytes 30460 drop 0
+SANDLIGHTPACKET 1 3 frame 838 bytes 30328 drop 0
+SANDLIGHTPACKET 1 4 frame 839 bytes 30192 drop 0
+SANDLIGHTPACKET 1 5 frame 840 bytes 30000 drop 0
+SANDLIGHTPACKET 1 6 frame 841 bytes 29632 drop 0
+SANDLIGHTPACKET 1 7 frame 842 bytes 29492 drop 0
+SANDLIGHTPACKET 1 8 frame 843 bytes 29316 drop 0
+SANDLIGHTPACKET 1 9 frame 844 bytes 29040 drop 0
+SANDLIGHTPACKET 1 10 frame 845 bytes 28936 drop 0
+SANDLIGHTPACKET 1 11 frame 846 bytes 28560 drop 0
+SANDLIGHTPACKET 1 12 frame 847 bytes 28340 drop 0
+SANDLIGHTPACKET 1 13 frame 848 bytes 28196 drop 0
+SANDLIGHTPACKET 1 14 frame 849 bytes 28008 drop 0
+SANDLIGHTPACKET 1 15 frame 850 bytes 28020 drop 0
+SANDLIGHTPACKET 1 16 frame 851 bytes 27620 drop 0
+SANDLIGHT orbit-1-1 frame 851 root 340 0 4300 yaw 480 heading 1024 zoom 1 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 196
+SANDLIGHTPACKET 1 17 frame 852 bytes 27532 drop 0
+SANDLIGHTPACKET 1 18 frame 853 bytes 26948 drop 0
+SANDLIGHTPACKET 1 19 frame 854 bytes 26824 drop 0
+SANDLIGHTPACKET 1 20 frame 855 bytes 26448 drop 0
+SANDLIGHTPACKET 1 21 frame 856 bytes 26816 drop 0
+SANDLIGHTPACKET 1 22 frame 857 bytes 26244 drop 0
+SANDLIGHTPACKET 1 23 frame 858 bytes 26488 drop 0
+SANDLIGHTPACKET 1 24 frame 859 bytes 26436 drop 0
+SANDLIGHTPACKET 1 25 frame 860 bytes 26268 drop 0
+SANDLIGHTPACKET 1 26 frame 861 bytes 25956 drop 0
+SANDLIGHTPACKET 1 27 frame 862 bytes 26304 drop 0
+SANDLIGHTPACKET 1 28 frame 863 bytes 26172 drop 0
+SANDLIGHTPACKET 1 29 frame 864 bytes 26248 drop 0
+SANDLIGHTPACKET 1 30 frame 865 bytes 26440 drop 0
+SANDLIGHTPACKET 1 31 frame 866 bytes 26400 drop 0
+SANDLIGHTPACKET 1 32 frame 867 bytes 26428 drop 0
+SANDLIGHT orbit-1-2 frame 867 root 340 0 4300 yaw 992 heading 1024 zoom 1 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 156
+SANDLIGHTPACKET 1 33 frame 868 bytes 26204 drop 0
+SANDLIGHTPACKET 1 34 frame 869 bytes 26276 drop 0
+SANDLIGHTPACKET 1 35 frame 870 bytes 26468 drop 0
+SANDLIGHTPACKET 1 36 frame 871 bytes 26732 drop 0
+SANDLIGHTPACKET 1 37 frame 872 bytes 26672 drop 0
+SANDLIGHTPACKET 1 38 frame 873 bytes 27232 drop 0
+SANDLIGHTPACKET 1 39 frame 874 bytes 27184 drop 0
+SANDLIGHTPACKET 1 40 frame 875 bytes 27344 drop 0
+SANDLIGHTPACKET 1 41 frame 876 bytes 27448 drop 0
+SANDLIGHTPACKET 1 42 frame 877 bytes 27864 drop 0
+SANDLIGHTPACKET 1 43 frame 878 bytes 28408 drop 0
+SANDLIGHTPACKET 1 44 frame 879 bytes 28572 drop 0
+SANDLIGHTPACKET 1 45 frame 880 bytes 29000 drop 0
+SANDLIGHTPACKET 1 46 frame 881 bytes 29608 drop 0
+SANDLIGHTPACKET 1 47 frame 882 bytes 30308 drop 0
+SANDLIGHTPACKET 1 48 frame 883 bytes 31372 drop 0
+SANDLIGHT orbit-1-3 frame 883 root 340 0 4300 yaw 1504 heading 1024 zoom 1 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 233
+SANDLIGHTPACKET 1 49 frame 884 bytes 32444 drop 0
+SANDLIGHTPACKET 1 50 frame 885 bytes 33856 drop 0
+SANDLIGHTPACKET 1 51 frame 886 bytes 35816 drop 0
+SANDLIGHTPACKET 1 52 frame 887 bytes 39116 drop 0
+SANDLIGHTPACKET 1 53 frame 888 bytes 42312 drop 0
+SANDLIGHTPACKET 1 54 frame 889 bytes 43828 drop 0
+SANDLIGHTPACKET 1 55 frame 890 bytes 46928 drop 0
+SANDLIGHTPACKET 1 56 frame 891 bytes 50632 drop 0
+SANDLIGHTPACKET 1 57 frame 892 bytes 52496 drop 0
+SANDLIGHTPACKET 1 58 frame 893 bytes 53912 drop 0
+SANDLIGHTPACKET 1 59 frame 894 bytes 55160 drop 0
+SANDLIGHTPACKET 1 60 frame 895 bytes 55988 drop 0
+SANDLIGHTPACKET 1 61 frame 896 bytes 56868 drop 0
+SANDLIGHTPACKET 1 62 frame 897 bytes 57604 drop 0
+SANDLIGHTPACKET 1 63 frame 898 bytes 57856 drop 0
+SANDLIGHTPACKET 1 64 frame 899 bytes 59028 drop 0
+SANDLIGHT orbit-1-4 frame 899 root 340 0 4300 yaw 2016 heading 1024 zoom 1 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 536
+SANDLIGHTPACKET 1 65 frame 900 bytes 59416 drop 0
+SANDLIGHTPACKET 1 66 frame 901 bytes 59792 drop 0
+SANDLIGHTPACKET 1 67 frame 902 bytes 59744 drop 0
+SANDLIGHTPACKET 1 68 frame 903 bytes 60144 drop 0
+SANDLIGHTPACKET 1 69 frame 904 bytes 60004 drop 0
+SANDLIGHTPACKET 1 70 frame 905 bytes 60356 drop 0
+SANDLIGHTPACKET 1 71 frame 906 bytes 60612 drop 0
+SANDLIGHTPACKET 1 72 frame 907 bytes 60872 drop 0
+SANDLIGHTPACKET 1 73 frame 908 bytes 60640 drop 0
+SANDLIGHTPACKET 1 74 frame 909 bytes 61228 drop 0
+SANDLIGHTPACKET 1 75 frame 910 bytes 61148 drop 0
+SANDLIGHTPACKET 1 76 frame 911 bytes 59808 drop 0
+SANDLIGHTPACKET 1 77 frame 912 bytes 58764 drop 0
+SANDLIGHTPACKET 1 78 frame 913 bytes 58156 drop 0
+SANDLIGHTPACKET 1 79 frame 914 bytes 56712 drop 0
+SANDLIGHTPACKET 1 80 frame 915 bytes 54996 drop 0
+SANDLIGHT orbit-1-5 frame 915 root 340 0 4300 yaw 2528 heading 1024 zoom 1 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 386
+SANDLIGHTPACKET 1 81 frame 916 bytes 51808 drop 0
+SANDLIGHTPACKET 1 82 frame 917 bytes 49108 drop 0
+SANDLIGHTPACKET 1 83 frame 918 bytes 46676 drop 0
+SANDLIGHTPACKET 1 84 frame 919 bytes 44244 drop 0
+SANDLIGHTPACKET 1 85 frame 920 bytes 43028 drop 0
+SANDLIGHTPACKET 1 86 frame 921 bytes 41884 drop 0
+SANDLIGHTPACKET 1 87 frame 922 bytes 40640 drop 0
+SANDLIGHTPACKET 1 88 frame 923 bytes 39992 drop 0
+SANDLIGHTPACKET 1 89 frame 924 bytes 39312 drop 0
+SANDLIGHTPACKET 1 90 frame 925 bytes 38928 drop 0
+SANDLIGHTPACKET 1 91 frame 926 bytes 38040 drop 0
+SANDLIGHTPACKET 1 92 frame 927 bytes 37512 drop 0
+SANDLIGHTPACKET 1 93 frame 928 bytes 37380 drop 0
+SANDLIGHTPACKET 1 94 frame 929 bytes 37268 drop 0
+SANDLIGHTPACKET 1 95 frame 930 bytes 37096 drop 0
+SANDLIGHTPACKET 1 96 frame 931 bytes 36828 drop 0
+SANDLIGHT orbit-1-6 frame 931 root 340 0 4300 yaw 3040 heading 1024 zoom 1 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 363
+SANDLIGHTPACKET 1 97 frame 932 bytes 36632 drop 0
+SANDLIGHTPACKET 1 98 frame 933 bytes 36488 drop 0
+SANDLIGHTPACKET 1 99 frame 934 bytes 36168 drop 0
+SANDLIGHTPACKET 1 100 frame 935 bytes 35524 drop 0
+SANDLIGHTPACKET 1 101 frame 936 bytes 34904 drop 0
+SANDLIGHTPACKET 1 102 frame 937 bytes 34464 drop 0
+SANDLIGHTPACKET 1 103 frame 938 bytes 34276 drop 0
+SANDLIGHTPACKET 1 104 frame 939 bytes 33820 drop 0
+SANDLIGHTPACKET 1 105 frame 940 bytes 34028 drop 0
+SANDLIGHTPACKET 1 106 frame 941 bytes 33600 drop 0
+SANDLIGHTPACKET 1 107 frame 942 bytes 33580 drop 0
+SANDLIGHTPACKET 1 108 frame 943 bytes 33800 drop 0
+SANDLIGHTPACKET 1 109 frame 944 bytes 33844 drop 0
+SANDLIGHTPACKET 1 110 frame 945 bytes 33200 drop 0
+SANDLIGHTPACKET 1 111 frame 946 bytes 32896 drop 0
+SANDLIGHTPACKET 1 112 frame 947 bytes 32928 drop 0
+SANDLIGHT orbit-1-7 frame 947 root 340 0 4300 yaw 3552 heading 1024 zoom 1 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 293
+SANDLIGHTPACKET 1 113 frame 948 bytes 33000 drop 0
+SANDLIGHTPACKET 1 114 frame 949 bytes 32952 drop 0
+SANDLIGHTPACKET 1 115 frame 950 bytes 32456 drop 0
+SANDLIGHTPACKET 1 116 frame 951 bytes 32500 drop 0
+SANDLIGHTPACKET 1 117 frame 952 bytes 32156 drop 0
+SANDLIGHTPACKET 1 118 frame 953 bytes 32020 drop 0
+SANDLIGHTPACKET 1 119 frame 954 bytes 32100 drop 0
+SANDLIGHTPACKET 1 120 frame 955 bytes 32104 drop 0
+SANDLIGHTPACKET 1 121 frame 956 bytes 31728 drop 0
+SANDLIGHTPACKET 1 122 frame 957 bytes 31476 drop 0
+SANDLIGHTPACKET 1 123 frame 958 bytes 31544 drop 0
+SANDLIGHTPACKET 1 124 frame 959 bytes 31336 drop 0
+SANDLIGHTPACKET 1 125 frame 960 bytes 31120 drop 0
+SANDLIGHTPACKET 1 126 frame 961 bytes 31028 drop 0
+SANDLIGHTPACKET 1 127 frame 962 bytes 30940 drop 0
+SANDLIGHTPACKET 1 128 frame 963 bytes 31104 drop 0
+SANDLIGHT orbit-1-8 frame 963 root 340 0 4300 yaw 4064 heading 1024 zoom 1 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 266
+SANDLIGHTPACKETSUMMARY 1 peak 61228 overflow 0
+SANDLIGHT wall frame 1092 root -690 0 4300 yaw 0 heading 3072 zoom 0 lands 4 walls 57 hp 5 mask 221 plant 1 overflow 0 polys 206
+SANDLIGHT shelf-approach frame 1235 root 0 0 4950 yaw 0 heading 0 zoom 0 lands 4 walls 62 hp 5 mask 221 plant 1 overflow 0 polys 200
+SANDLIGHT shelf frame 1268 root 0 -75 5050 yaw 0 heading 0 zoom 0 lands 5 walls 67 hp 5 mask 221 plant 1 overflow 0 polys 193
+SANDLIGHT limit frame 1321 root 0 -75 5200 yaw 0 heading 0 zoom 0 lands 5 walls 102 hp 5 mask 221 plant 1 overflow 0 polys 148
+PASS SANDLIGHT 600 VBlanks updates 150 max polygons 841 overflow 0
+SANDLIGHT clearing frame 503 root 0 0 3460 yaw 0 heading 0 zoom 0 lands 2 walls 10 hp 5 mask 157 plant 1 overflow 0 polys 185
+SANDLIGHT edge frame 565 root 0 0 3890 yaw 0 heading 0 zoom 0 lands 2 walls 27 hp 5 mask 157 plant 1 overflow 0 polys 385
+SANDLIGHT top frame 597 root 0 -82 3980 yaw 0 heading 0 zoom 0 lands 3 walls 32 hp 5 mask 221 plant 1 overflow 0 polys 374
+SANDLIGHT lamp frame 693 root 340 0 4300 yaw 0 heading 1024 zoom 0 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 345
+SANDLIGHT lamp-close frame 697 root 340 0 4300 yaw 0 heading 1024 zoom 1 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 266
+SANDLIGHTPACKET 0 1 frame 702 bytes 36240 drop 0
+SANDLIGHTPACKET 0 2 frame 703 bytes 36000 drop 0
+SANDLIGHTPACKET 0 3 frame 704 bytes 35548 drop 0
+SANDLIGHTPACKET 0 4 frame 705 bytes 36140 drop 0
+SANDLIGHTPACKET 0 5 frame 706 bytes 35872 drop 0
+SANDLIGHTPACKET 0 6 frame 707 bytes 35888 drop 0
+SANDLIGHTPACKET 0 7 frame 708 bytes 35472 drop 0
+SANDLIGHTPACKET 0 8 frame 709 bytes 35632 drop 0
+SANDLIGHTPACKET 0 9 frame 710 bytes 35544 drop 0
+SANDLIGHTPACKET 0 10 frame 711 bytes 35444 drop 0
+SANDLIGHTPACKET 0 11 frame 712 bytes 35252 drop 0
+SANDLIGHTPACKET 0 12 frame 713 bytes 35100 drop 0
+SANDLIGHTPACKET 0 13 frame 714 bytes 35096 drop 0
+SANDLIGHTPACKET 0 14 frame 715 bytes 34360 drop 0
+SANDLIGHTPACKET 0 15 frame 716 bytes 34340 drop 0
+SANDLIGHTPACKET 0 16 frame 717 bytes 34284 drop 0
+SANDLIGHT orbit-0-1 frame 717 root 340 0 4300 yaw 480 heading 1024 zoom 0 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 267
+SANDLIGHTPACKET 0 17 frame 718 bytes 33884 drop 0
+SANDLIGHTPACKET 0 18 frame 719 bytes 33932 drop 0
+SANDLIGHTPACKET 0 19 frame 720 bytes 34140 drop 0
+SANDLIGHTPACKET 0 20 frame 721 bytes 34020 drop 0
+SANDLIGHTPACKET 0 21 frame 722 bytes 33668 drop 0
+SANDLIGHTPACKET 0 22 frame 723 bytes 33088 drop 0
+SANDLIGHTPACKET 0 23 frame 724 bytes 33596 drop 0
+SANDLIGHTPACKET 0 24 frame 725 bytes 33408 drop 0
+SANDLIGHTPACKET 0 25 frame 726 bytes 32868 drop 0
+SANDLIGHTPACKET 0 26 frame 727 bytes 32812 drop 0
+SANDLIGHTPACKET 0 27 frame 728 bytes 32740 drop 0
+SANDLIGHTPACKET 0 28 frame 729 bytes 32904 drop 0
+SANDLIGHTPACKET 0 29 frame 730 bytes 33120 drop 0
+SANDLIGHTPACKET 0 30 frame 731 bytes 32912 drop 0
+SANDLIGHTPACKET 0 31 frame 732 bytes 32528 drop 0
+SANDLIGHTPACKET 0 32 frame 733 bytes 32616 drop 0
+SANDLIGHT orbit-0-2 frame 733 root 340 0 4300 yaw 992 heading 1024 zoom 0 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 278
+SANDLIGHTPACKET 0 33 frame 734 bytes 32556 drop 0
+SANDLIGHTPACKET 0 34 frame 735 bytes 32884 drop 0
+SANDLIGHTPACKET 0 35 frame 736 bytes 34016 drop 0
+SANDLIGHTPACKET 0 36 frame 737 bytes 33756 drop 0
+SANDLIGHTPACKET 0 37 frame 738 bytes 33920 drop 0
+SANDLIGHTPACKET 0 38 frame 739 bytes 34440 drop 0
+SANDLIGHTPACKET 0 39 frame 740 bytes 34936 drop 0
+SANDLIGHTPACKET 0 40 frame 741 bytes 35436 drop 0
+SANDLIGHTPACKET 0 41 frame 742 bytes 35936 drop 0
+SANDLIGHTPACKET 0 42 frame 743 bytes 36644 drop 0
+SANDLIGHTPACKET 0 43 frame 744 bytes 37048 drop 0
+SANDLIGHTPACKET 0 44 frame 745 bytes 38008 drop 0
+SANDLIGHTPACKET 0 45 frame 746 bytes 38984 drop 0
+SANDLIGHTPACKET 0 46 frame 747 bytes 39872 drop 0
+SANDLIGHTPACKET 0 47 frame 748 bytes 41212 drop 0
+SANDLIGHTPACKET 0 48 frame 749 bytes 42528 drop 0
+SANDLIGHT orbit-0-3 frame 749 root 340 0 4300 yaw 1504 heading 1024 zoom 0 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 339
+SANDLIGHTPACKET 0 49 frame 750 bytes 45216 drop 0
+SANDLIGHTPACKET 0 50 frame 751 bytes 48648 drop 0
+SANDLIGHTPACKET 0 51 frame 752 bytes 52976 drop 0
+SANDLIGHTPACKET 0 52 frame 753 bytes 55552 drop 0
+SANDLIGHTPACKET 0 53 frame 754 bytes 59720 drop 0
+SANDLIGHTPACKET 0 54 frame 755 bytes 61568 drop 0
+SANDLIGHTPACKET 0 55 frame 756 bytes 63076 drop 0
+SANDLIGHTPACKET 0 56 frame 757 bytes 64708 drop 0
+SANDLIGHTPACKET 0 57 frame 758 bytes 65756 drop 0
+SANDLIGHTPACKET 0 58 frame 759 bytes 66228 drop 0
+SANDLIGHTPACKET 0 59 frame 760 bytes 66316 drop 0
+SANDLIGHTPACKET 0 60 frame 761 bytes 66556 drop 0
+SANDLIGHTPACKET 0 61 frame 762 bytes 67184 drop 0
+SANDLIGHTPACKET 0 62 frame 763 bytes 67508 drop 0
+SANDLIGHTPACKET 0 63 frame 764 bytes 67136 drop 0
+SANDLIGHTPACKET 0 64 frame 765 bytes 67176 drop 0
+SANDLIGHT orbit-0-4 frame 765 root 340 0 4300 yaw 2016 heading 1024 zoom 0 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 550
+SANDLIGHTPACKET 0 65 frame 766 bytes 67196 drop 0
+SANDLIGHTPACKET 0 66 frame 767 bytes 67580 drop 0
+SANDLIGHTPACKET 0 67 frame 768 bytes 67908 drop 0
+SANDLIGHTPACKET 0 68 frame 769 bytes 68088 drop 0
+SANDLIGHTPACKET 0 69 frame 770 bytes 68192 drop 0
+SANDLIGHTPACKET 0 70 frame 771 bytes 68384 drop 0
+SANDLIGHTPACKET 0 71 frame 772 bytes 68732 drop 0
+SANDLIGHTPACKET 0 72 frame 773 bytes 69084 drop 0
+SANDLIGHTPACKET 0 73 frame 774 bytes 69028 drop 0
+SANDLIGHTPACKET 0 74 frame 775 bytes 69588 drop 0
+SANDLIGHTPACKET 0 75 frame 776 bytes 70168 drop 0
+SANDLIGHTPACKET 0 76 frame 777 bytes 70160 drop 0
+SANDLIGHTPACKET 0 77 frame 778 bytes 69592 drop 0
+SANDLIGHTPACKET 0 78 frame 779 bytes 69776 drop 0
+SANDLIGHTPACKET 0 79 frame 780 bytes 68836 drop 0
+SANDLIGHTPACKET 0 80 frame 781 bytes 68228 drop 0
+SANDLIGHT orbit-0-5 frame 781 root 340 0 4300 yaw 2528 heading 1024 zoom 0 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 549
+SANDLIGHTPACKET 0 81 frame 782 bytes 67256 drop 0
+SANDLIGHTPACKET 0 82 frame 783 bytes 65900 drop 0
+SANDLIGHTPACKET 0 83 frame 784 bytes 63884 drop 0
+SANDLIGHTPACKET 0 84 frame 785 bytes 60660 drop 0
+SANDLIGHTPACKET 0 85 frame 786 bytes 56180 drop 0
+SANDLIGHTPACKET 0 86 frame 787 bytes 53576 drop 0
+SANDLIGHTPACKET 0 87 frame 788 bytes 51824 drop 0
+SANDLIGHTPACKET 0 88 frame 789 bytes 50372 drop 0
+SANDLIGHTPACKET 0 89 frame 790 bytes 49012 drop 0
+SANDLIGHTPACKET 0 90 frame 791 bytes 48152 drop 0
+SANDLIGHTPACKET 0 91 frame 792 bytes 47228 drop 0
+SANDLIGHTPACKET 0 92 frame 793 bytes 46764 drop 0
+SANDLIGHTPACKET 0 93 frame 794 bytes 46660 drop 0
+SANDLIGHTPACKET 0 94 frame 795 bytes 45896 drop 0
+SANDLIGHTPACKET 0 95 frame 796 bytes 45176 drop 0
+SANDLIGHTPACKET 0 96 frame 797 bytes 44636 drop 0
+SANDLIGHT orbit-0-6 frame 797 root 340 0 4300 yaw 3040 heading 1024 zoom 0 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 505
+SANDLIGHTPACKET 0 97 frame 798 bytes 44332 drop 0
+SANDLIGHTPACKET 0 98 frame 799 bytes 44560 drop 0
+SANDLIGHTPACKET 0 99 frame 800 bytes 44388 drop 0
+SANDLIGHTPACKET 0 100 frame 801 bytes 44512 drop 0
+SANDLIGHTPACKET 0 101 frame 802 bytes 43872 drop 0
+SANDLIGHTPACKET 0 102 frame 803 bytes 43240 drop 0
+SANDLIGHTPACKET 0 103 frame 804 bytes 42700 drop 0
+SANDLIGHTPACKET 0 104 frame 805 bytes 42612 drop 0
+SANDLIGHTPACKET 0 105 frame 806 bytes 42236 drop 0
+SANDLIGHTPACKET 0 106 frame 807 bytes 42304 drop 0
+SANDLIGHTPACKET 0 107 frame 808 bytes 41844 drop 0
+SANDLIGHTPACKET 0 108 frame 809 bytes 41732 drop 0
+SANDLIGHTPACKET 0 109 frame 810 bytes 41212 drop 0
+SANDLIGHTPACKET 0 110 frame 811 bytes 40716 drop 0
+SANDLIGHTPACKET 0 111 frame 812 bytes 40312 drop 0
+SANDLIGHTPACKET 0 112 frame 813 bytes 39528 drop 0
+SANDLIGHT orbit-0-7 frame 813 root 340 0 4300 yaw 3552 heading 1024 zoom 0 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 418
+SANDLIGHTPACKET 0 113 frame 814 bytes 39252 drop 0
+SANDLIGHTPACKET 0 114 frame 815 bytes 39408 drop 0
+SANDLIGHTPACKET 0 115 frame 816 bytes 39068 drop 0
+SANDLIGHTPACKET 0 116 frame 817 bytes 38384 drop 0
+SANDLIGHTPACKET 0 117 frame 818 bytes 38368 drop 0
+SANDLIGHTPACKET 0 118 frame 819 bytes 38180 drop 0
+SANDLIGHTPACKET 0 119 frame 820 bytes 37868 drop 0
+SANDLIGHTPACKET 0 120 frame 821 bytes 38012 drop 0
+SANDLIGHTPACKET 0 121 frame 822 bytes 37192 drop 0
+SANDLIGHTPACKET 0 122 frame 823 bytes 37212 drop 0
+SANDLIGHTPACKET 0 123 frame 824 bytes 37164 drop 0
+SANDLIGHTPACKET 0 124 frame 825 bytes 36728 drop 0
+SANDLIGHTPACKET 0 125 frame 826 bytes 36500 drop 0
+SANDLIGHTPACKET 0 126 frame 827 bytes 36120 drop 0
+SANDLIGHTPACKET 0 127 frame 828 bytes 36292 drop 0
+SANDLIGHTPACKET 0 128 frame 829 bytes 36052 drop 0
+SANDLIGHT orbit-0-8 frame 829 root 340 0 4300 yaw 4064 heading 1024 zoom 0 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 345
+SANDLIGHTPACKETSUMMARY 0 peak 70168 overflow 0
+SANDLIGHTPACKET 1 1 frame 836 bytes 30636 drop 0
+SANDLIGHTPACKET 1 2 frame 837 bytes 30460 drop 0
+SANDLIGHTPACKET 1 3 frame 838 bytes 30328 drop 0
+SANDLIGHTPACKET 1 4 frame 839 bytes 30192 drop 0
+SANDLIGHTPACKET 1 5 frame 840 bytes 30000 drop 0
+SANDLIGHTPACKET 1 6 frame 841 bytes 29632 drop 0
+SANDLIGHTPACKET 1 7 frame 842 bytes 29492 drop 0
+SANDLIGHTPACKET 1 8 frame 843 bytes 29316 drop 0
+SANDLIGHTPACKET 1 9 frame 844 bytes 29040 drop 0
+SANDLIGHTPACKET 1 10 frame 845 bytes 28936 drop 0
+SANDLIGHTPACKET 1 11 frame 846 bytes 28560 drop 0
+SANDLIGHTPACKET 1 12 frame 847 bytes 28340 drop 0
+SANDLIGHTPACKET 1 13 frame 848 bytes 28196 drop 0
+SANDLIGHTPACKET 1 14 frame 849 bytes 28008 drop 0
+SANDLIGHTPACKET 1 15 frame 850 bytes 28020 drop 0
+SANDLIGHTPACKET 1 16 frame 851 bytes 27620 drop 0
+SANDLIGHT orbit-1-1 frame 851 root 340 0 4300 yaw 480 heading 1024 zoom 1 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 196
+SANDLIGHTPACKET 1 17 frame 852 bytes 27532 drop 0
+SANDLIGHTPACKET 1 18 frame 853 bytes 26948 drop 0
+SANDLIGHTPACKET 1 19 frame 854 bytes 26824 drop 0
+SANDLIGHTPACKET 1 20 frame 855 bytes 26448 drop 0
+SANDLIGHTPACKET 1 21 frame 856 bytes 26816 drop 0
+SANDLIGHTPACKET 1 22 frame 857 bytes 26244 drop 0
+SANDLIGHTPACKET 1 23 frame 858 bytes 26488 drop 0
+SANDLIGHTPACKET 1 24 frame 859 bytes 26436 drop 0
+SANDLIGHTPACKET 1 25 frame 860 bytes 26268 drop 0
+SANDLIGHTPACKET 1 26 frame 861 bytes 25956 drop 0
+SANDLIGHTPACKET 1 27 frame 862 bytes 26304 drop 0
+SANDLIGHTPACKET 1 28 frame 863 bytes 26172 drop 0
+SANDLIGHTPACKET 1 29 frame 864 bytes 26248 drop 0
+SANDLIGHTPACKET 1 30 frame 865 bytes 26440 drop 0
+SANDLIGHTPACKET 1 31 frame 866 bytes 26400 drop 0
+SANDLIGHTPACKET 1 32 frame 867 bytes 26428 drop 0
+SANDLIGHT orbit-1-2 frame 867 root 340 0 4300 yaw 992 heading 1024 zoom 1 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 156
+SANDLIGHTPACKET 1 33 frame 868 bytes 26204 drop 0
+SANDLIGHTPACKET 1 34 frame 869 bytes 26276 drop 0
+SANDLIGHTPACKET 1 35 frame 870 bytes 26468 drop 0
+SANDLIGHTPACKET 1 36 frame 871 bytes 26732 drop 0
+SANDLIGHTPACKET 1 37 frame 872 bytes 26672 drop 0
+SANDLIGHTPACKET 1 38 frame 873 bytes 27232 drop 0
+SANDLIGHTPACKET 1 39 frame 874 bytes 27184 drop 0
+SANDLIGHTPACKET 1 40 frame 875 bytes 27344 drop 0
+SANDLIGHTPACKET 1 41 frame 876 bytes 27448 drop 0
+SANDLIGHTPACKET 1 42 frame 877 bytes 27864 drop 0
+SANDLIGHTPACKET 1 43 frame 878 bytes 28408 drop 0
+SANDLIGHTPACKET 1 44 frame 879 bytes 28572 drop 0
+SANDLIGHTPACKET 1 45 frame 880 bytes 29000 drop 0
+SANDLIGHTPACKET 1 46 frame 881 bytes 29608 drop 0
+SANDLIGHTPACKET 1 47 frame 882 bytes 30308 drop 0
+SANDLIGHTPACKET 1 48 frame 883 bytes 31372 drop 0
+SANDLIGHT orbit-1-3 frame 883 root 340 0 4300 yaw 1504 heading 1024 zoom 1 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 233
+SANDLIGHTPACKET 1 49 frame 884 bytes 32444 drop 0
+SANDLIGHTPACKET 1 50 frame 885 bytes 33856 drop 0
+SANDLIGHTPACKET 1 51 frame 886 bytes 35816 drop 0
+SANDLIGHTPACKET 1 52 frame 887 bytes 39116 drop 0
+SANDLIGHTPACKET 1 53 frame 888 bytes 42312 drop 0
+SANDLIGHTPACKET 1 54 frame 889 bytes 43828 drop 0
+SANDLIGHTPACKET 1 55 frame 890 bytes 46928 drop 0
+SANDLIGHTPACKET 1 56 frame 891 bytes 50632 drop 0
+SANDLIGHTPACKET 1 57 frame 892 bytes 52496 drop 0
+SANDLIGHTPACKET 1 58 frame 893 bytes 53912 drop 0
+SANDLIGHTPACKET 1 59 frame 894 bytes 55160 drop 0
+SANDLIGHTPACKET 1 60 frame 895 bytes 55988 drop 0
+SANDLIGHTPACKET 1 61 frame 896 bytes 56868 drop 0
+SANDLIGHTPACKET 1 62 frame 897 bytes 57604 drop 0
+SANDLIGHTPACKET 1 63 frame 898 bytes 57856 drop 0
+SANDLIGHTPACKET 1 64 frame 899 bytes 59028 drop 0
+SANDLIGHT orbit-1-4 frame 899 root 340 0 4300 yaw 2016 heading 1024 zoom 1 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 536
+SANDLIGHTPACKET 1 65 frame 900 bytes 59416 drop 0
+SANDLIGHTPACKET 1 66 frame 901 bytes 59792 drop 0
+SANDLIGHTPACKET 1 67 frame 902 bytes 59744 drop 0
+SANDLIGHTPACKET 1 68 frame 903 bytes 60144 drop 0
+SANDLIGHTPACKET 1 69 frame 904 bytes 60004 drop 0
+SANDLIGHTPACKET 1 70 frame 905 bytes 60356 drop 0
+SANDLIGHTPACKET 1 71 frame 906 bytes 60612 drop 0
+SANDLIGHTPACKET 1 72 frame 907 bytes 60872 drop 0
+SANDLIGHTPACKET 1 73 frame 908 bytes 60640 drop 0
+SANDLIGHTPACKET 1 74 frame 909 bytes 61228 drop 0
+SANDLIGHTPACKET 1 75 frame 910 bytes 61148 drop 0
+SANDLIGHTPACKET 1 76 frame 911 bytes 59808 drop 0
+SANDLIGHTPACKET 1 77 frame 912 bytes 58764 drop 0
+SANDLIGHTPACKET 1 78 frame 913 bytes 58156 drop 0
+SANDLIGHTPACKET 1 79 frame 914 bytes 56712 drop 0
+SANDLIGHTPACKET 1 80 frame 915 bytes 54996 drop 0
+SANDLIGHT orbit-1-5 frame 915 root 340 0 4300 yaw 2528 heading 1024 zoom 1 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 386
+SANDLIGHTPACKET 1 81 frame 916 bytes 51808 drop 0
+SANDLIGHTPACKET 1 82 frame 917 bytes 49108 drop 0
+SANDLIGHTPACKET 1 83 frame 918 bytes 46676 drop 0
+SANDLIGHTPACKET 1 84 frame 919 bytes 44244 drop 0
+SANDLIGHTPACKET 1 85 frame 920 bytes 43028 drop 0
+SANDLIGHTPACKET 1 86 frame 921 bytes 41884 drop 0
+SANDLIGHTPACKET 1 87 frame 922 bytes 40640 drop 0
+SANDLIGHTPACKET 1 88 frame 923 bytes 39992 drop 0
+SANDLIGHTPACKET 1 89 frame 924 bytes 39312 drop 0
+SANDLIGHTPACKET 1 90 frame 925 bytes 38928 drop 0
+SANDLIGHTPACKET 1 91 frame 926 bytes 38040 drop 0
+SANDLIGHTPACKET 1 92 frame 927 bytes 37512 drop 0
+SANDLIGHTPACKET 1 93 frame 928 bytes 37380 drop 0
+SANDLIGHTPACKET 1 94 frame 929 bytes 37268 drop 0
+SANDLIGHTPACKET 1 95 frame 930 bytes 37096 drop 0
+SANDLIGHTPACKET 1 96 frame 931 bytes 36828 drop 0
+SANDLIGHT orbit-1-6 frame 931 root 340 0 4300 yaw 3040 heading 1024 zoom 1 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 363
+SANDLIGHTPACKET 1 97 frame 932 bytes 36632 drop 0
+SANDLIGHTPACKET 1 98 frame 933 bytes 36488 drop 0
+SANDLIGHTPACKET 1 99 frame 934 bytes 36168 drop 0
+SANDLIGHTPACKET 1 100 frame 935 bytes 35524 drop 0
+SANDLIGHTPACKET 1 101 frame 936 bytes 34904 drop 0
+SANDLIGHTPACKET 1 102 frame 937 bytes 34464 drop 0
+SANDLIGHTPACKET 1 103 frame 938 bytes 34276 drop 0
+SANDLIGHTPACKET 1 104 frame 939 bytes 33820 drop 0
+SANDLIGHTPACKET 1 105 frame 940 bytes 34028 drop 0
+SANDLIGHTPACKET 1 106 frame 941 bytes 33600 drop 0
+SANDLIGHTPACKET 1 107 frame 942 bytes 33580 drop 0
+SANDLIGHTPACKET 1 108 frame 943 bytes 33800 drop 0
+SANDLIGHTPACKET 1 109 frame 944 bytes 33844 drop 0
+SANDLIGHTPACKET 1 110 frame 945 bytes 33200 drop 0
+SANDLIGHTPACKET 1 111 frame 946 bytes 32896 drop 0
+SANDLIGHTPACKET 1 112 frame 947 bytes 32928 drop 0
+SANDLIGHT orbit-1-7 frame 947 root 340 0 4300 yaw 3552 heading 1024 zoom 1 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 293
+SANDLIGHTPACKET 1 113 frame 948 bytes 33000 drop 0
+SANDLIGHTPACKET 1 114 frame 949 bytes 32952 drop 0
+SANDLIGHTPACKET 1 115 frame 950 bytes 32456 drop 0
+SANDLIGHTPACKET 1 116 frame 951 bytes 32500 drop 0
+SANDLIGHTPACKET 1 117 frame 952 bytes 32156 drop 0
+SANDLIGHTPACKET 1 118 frame 953 bytes 32020 drop 0
+SANDLIGHTPACKET 1 119 frame 954 bytes 32100 drop 0
+SANDLIGHTPACKET 1 120 frame 955 bytes 32104 drop 0
+SANDLIGHTPACKET 1 121 frame 956 bytes 31728 drop 0
+SANDLIGHTPACKET 1 122 frame 957 bytes 31476 drop 0
+SANDLIGHTPACKET 1 123 frame 958 bytes 31544 drop 0
+SANDLIGHTPACKET 1 124 frame 959 bytes 31336 drop 0
+SANDLIGHTPACKET 1 125 frame 960 bytes 31120 drop 0
+SANDLIGHTPACKET 1 126 frame 961 bytes 31028 drop 0
+SANDLIGHTPACKET 1 127 frame 962 bytes 30940 drop 0
+SANDLIGHTPACKET 1 128 frame 963 bytes 31104 drop 0
+SANDLIGHT orbit-1-8 frame 963 root 340 0 4300 yaw 4064 heading 1024 zoom 1 lands 4 walls 40 hp 5 mask 221 plant 1 overflow 0 polys 266
+SANDLIGHTPACKETSUMMARY 1 peak 61228 overflow 0
+SANDLIGHT wall frame 1092 root -690 0 4300 yaw 0 heading 3072 zoom 0 lands 4 walls 57 hp 5 mask 221 plant 1 overflow 0 polys 206
+SANDLIGHT shelf-approach frame 1235 root 0 0 4950 yaw 0 heading 0 zoom 0 lands 4 walls 62 hp 5 mask 221 plant 1 overflow 0 polys 200
+SANDLIGHT shelf frame 1268 root 0 -75 5050 yaw 0 heading 0 zoom 0 lands 5 walls 67 hp 5 mask 221 plant 1 overflow 0 polys 193
+SANDLIGHT limit frame 1321 root 0 -75 5200 yaw 0 heading 0 zoom 0 lands 5 walls 102 hp 5 mask 221 plant 1 overflow 0 polys 148
+PASS SANDLIGHT 600 VBlanks updates 150 max polygons 841 overflow 0
