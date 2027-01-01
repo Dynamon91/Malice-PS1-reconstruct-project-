@@ -1,0 +1,6 @@
+PASS only the opponent shell, sockets, cap and open ring geometry change; common omission and existing mallet/feet/gameplay/harness source exact
+PASS exe: 32 foe orbit views, 26 changed, 15557 local pixels (all omission footprints individually inspected); 256 normalized native states exact, zero rejects, peaks 66816/59056; 240 controller checks
+PASS exe: 45 other-route captures exact; late leaves, cat boundary and both sand gait/footprint native states exact
+PASS cue: 32 foe orbit views, 26 changed, 15557 local pixels (all omission footprints individually inspected); 256 normalized native states exact, zero rejects, peaks 66816/59056; 240 controller checks
+PASS cue: 45 other-route captures exact; late leaves, cat boundary and both sand gait/footprint native states exact
+PASS 320 fresh controller-suite images: 10 opponent-local changes, 2905 pixels, 310 byte-identical

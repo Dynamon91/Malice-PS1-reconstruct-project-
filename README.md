@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.155`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.156`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.155 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.155/malice-calibration.exe) |
-| v0.155 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.155/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.155/malice-calibration.cue) |
+| v0.156 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.156/malice-calibration.exe) |
+| v0.156 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.156/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.156/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.155/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.156/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.155 gait proof](verification/test-sand-gait-v155.log) verifies blocked motion and footprint state at trunk and rock, with previous collision and area routes preserved. [Clean build comparison](verification/verify-v155-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata. Prior verified versions and evidence remain available.
+**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.156 opponent model proof](verification/test-foe-mask-v156.log) verifies the new shell in 32 matched orbit views and preserves the earlier collision and area probes. [Clean build comparison](verification/verify-v156-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata. Prior verified versions and evidence remain available.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -39,7 +39,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 |---|---|---|
 | 6 / 1 / 1 | Forest, wing-like silhouette and orb | Partial playable native recreation; refined rider appendages and head and local illumination, bark and forest floor materials, sculpted trunks and roots, round luminous orb and separate leading form; refined six tutorial pages and late tunnel geometry/material/flame opening/illumination, golden ground motif red heart and warning signs, outdoor flame arches and stumps; lossless atlas memory optimization and late exterior green lighting, golden bark material and side branch, broader airborne appendage animation and red rider lighting and bent green-crowned stalk and gold crystals |
 | 6 / 1 / 2 | Feline woods, witch, nest, lily pond | Partial playable native recreation; refined feline head, body, tail and pond; corrected unsupported floor movement; witch silhouette and hands refined |
-| 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight and muted emerald terrain and late folded leaf clumps; flared opponent mallet with integrated cross; revised human Alice, elongated green eyes, pale angular hands and cuffs, compact ponytails and separated forehead locks, olive Bat shaft and silver relief, boots, riddle speaker skull, robe, collar and upright form, hut and flanking scenic cliffs |
+| 6 / 1 / 5 | Grassy islands, riddle, Bat, cliffs and nests | Partial playable native recreation; refined local islands/shore/flight and muted emerald terrain and late folded leaf clumps; flared opponent mallet with integrated cross, tapered opponent shell with elongated sockets and blue-rim cap; revised human Alice, elongated green eyes, pale angular hands and cuffs, compact ponytails and separated forehead locks, olive Bat shaft and silver relief, boots, riddle speaker skull, robe, collar and upright form, hut and flanking scenic cliffs |
 | 6 / 1 / 7 | Sandy clearing and ramps | Partial playable native recreation; sculpted orange-green plant and early ochre floor/shadows and layered rocks, bark, late floor lighting and flank refined; solid flared trunk bases and corrected blocked gait/footprints; lossless texture memory optimization |
 | 6 / 1 / 9 | Fiery interior | Partial playable native recreation; corridor materials, boundary, rings, wedge, scenic forms and lighting refined |
 | 6 / 1 / 13 | Dark forest, pillars and escort | Partial playable native recreation; winged forms, pillars, threshold, root, late renderer, slate/masonry, clearing material, luminous form, magenta flowers and blue stalk, violet plant, organic arch and final trunks refined |
@@ -47,7 +47,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.155, grounded blocked gait):** Grounded blocked input in the sandy area no longer advances Alice's walking animation or creates footprints while the root is stationary. Directional facing, actual movement, jump behavior, collision geometry and all assets remain unchanged. The step and footprint counters are advanced only by actual displacement when grounded; airborne animation is retained. [Evidence notes](docs/sand-gait-v155.md).
+**Latest milestone (v0.156, meadow opponent model):** Reference-guided tapered faceted shell, elongated integrated eye sockets, narrow pale lower neck, blue-rim angular cap and small dark open loop based on the later PS1 footage C at 716.55–717.45 seconds. Existing gameplay and collision behavior are retained. [Evidence notes](docs/day-foe-mask-v156.md).
 
 **Next:** verify feline and other areas’ blocked movement and collision behavior, and continue evidence-guided character, scene and interface refinement. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 

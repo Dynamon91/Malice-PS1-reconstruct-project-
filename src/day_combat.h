@@ -132,6 +132,87 @@ static void foe_club(Pos grip,Pos top){
  }
  cull_back=saved;
 }
+/* C716.55 and 717.45 show a tall, tapered mask-like shell, two deep
+ * vertical dark sockets, a tiny triangular nose, a narrow pale lower
+ * neck, orange/cool facets and a flat pale cap with a blue rim.
+ * The original topology and hidden surfaces remain unknown. The face
+ * regions share the actual shell surface rather than floating eyeballs. */
+static void foe_mask(int bob,unsigned hurt){
+ static const short yy[6]={-116,-106,-66,-55,-37,-27};
+ static const short rx[6]={13,29,25,20,16,13};
+ static const short fr[6]={13,27,24,21,18,14};
+ static const short bk[6]={12,24,22,18,14,10};
+ static const unsigned cols[8]={0xf2e5ad,0xd4dcb3,0xacc4a5,0xd79347,0xb9cbb7,0xcc8742,0xd5a45b,0xe5e2a8};
+ Pos r[6][8];
+ for(int j=0;j<6;j++){
+  int x=rx[j],f=fr[j],b=bk[j],h=yy[j]-bob;
+  r[j][0]=(Pos){-x*2/3,h,f};r[j][1]=(Pos){x*2/3,h,f};
+  r[j][2]=(Pos){x,h,f/3};r[j][3]=(Pos){x,h,-b/3};
+  r[j][4]=(Pos){x*2/3,h,-b};r[j][5]=(Pos){-x*2/3,h,-b};
+  r[j][6]=(Pos){-x,h,-b/3};r[j][7]=(Pos){-x,h,f/3};
+ }
+ // Back and sides are closed; front row 1 is partitioned below.
+ for(int j=0;j<5;j++)for(int k=0;k<8;k++){
+  if(k==0&&j==1)continue;
+  int n=(k+1)&7;
+  unsigned col=cols[k];
+  if(j==0)col=tint(col,242);
+  if(j>=3)col=tint(col,220);
+  if(hurt)col=tint(col,220);
+  foe_quad(r[j][k],r[j][n],r[j+1][k],r[j+1][n],col);
+ }
+ for(int k=1;k<7;k++){
+  foe_tri(r[0][0],r[0][k],r[0][k+1],0xe9dca0);
+  foe_tri(r[5][0],r[5][k+1],r[5][k],0xd4d8b3);
+ }
+ // Fractions of the front face width, with taper at both socket ends.
+ // Face partitions exactly follow the matching front-plane edges.
+ static const short y[6]={-106,-100,-87,-76,-70,-66};
+ static const short in[6]={11,5,4,5,7,10};
+ static const short out[6]={11,17,17,15,12,10};
+ static const short nose[6]={0,0,0,0,4,0};
+ Pos p[6][8];
+ for(int j=0;j<6;j++){
+  int num=y[j]+106, w=(19*(40-num)+16*num)/40;
+  int z=(27*(40-num)+24*num)/40;
+  int ox=out[j]>w? w:out[j],ix=in[j],nx=nose[j];
+  int x[8]={-w,-ox,-ix,-nx,nx,ix,ox,w};
+  for(int k=0;k<8;k++)p[j][k]=(Pos){x[k],y[j]-bob,z};
+ }
+ for(int j=0;j<5;j++)for(int k=0;k<7;k++){
+  unsigned c=k==1||k==5?0x081311:k==3&&j>=3?0x344c39:k<3?0xe4e7b6:0xb6d0bb;
+  if(hurt&&k!=1&&k!=5)c=tint(c,220);
+  foe_quad(p[j][k],p[j][k+1],p[j+1][k],p[j+1][k+1],c);
+ }
+ // Narrow neck and angular cap, separated by a blue band.
+ static const short cy[4]={-116,-124,-128,-135};
+ static const short cw[4]={10,16,19,22};
+ static const short cd[4]={9,13,15,16};
+ Pos c[4][4];
+ for(int j=0;j<4;j++)for(int k=0;k<4;k++){
+  int x=(k==0||k==3)?-cw[j]:cw[j],z=(k<2)?cd[j]:-cd[j];
+  c[j][k]=(Pos){x,cy[j]-bob+(x/8),z};
+ }
+ for(int j=0;j<3;j++)for(int k=0;k<4;k++){
+  int n=(k+1)&3;
+  unsigned col=j==1?0x3346a0:j==0?0xcfb576:k<2?0xf9eac0:0xc2a06c;
+  foe_quad(c[j][k],c[j][n],c[j+1][k],c[j+1][n],col);
+ }
+ foe_tri(c[3][0],c[3][1],c[3][2],0xf5ebbd);
+ foe_tri(c[3][0],c[3][2],c[3][3],0xf5ebbd);
+ // Dark open loop visible against the light cap in the two source angles.
+ // It is a small closed faceted ring; attachment topology is estimated.
+ Pos loop[2][2][8];
+ for(int f=0;f<2;f++)for(int ring=0;ring<2;ring++)for(int k=0;k<8;k++){
+  int a=k*512;
+  loop[f][ring][k]=(Pos){-24+mul(ring?5:10,icos(a)),-119-bob+mul(ring?9:15,isin(a)),-17+f*4};
+ }
+ for(int k=0;k<8;k++){
+  int n=(k+1)&7;
+  for(int f=0;f<2;f++)foe_quad(loop[f][0][k],loop[f][0][n],loop[f][1][k],loop[f][1][n],f?0x182720:0x101b18);
+  for(int r=0;r<2;r++)foe_quad(loop[0][r][k],loop[0][r][n],loop[1][r][k],loop[1][r][n],0x29372b);
+ }
+}
 static void day_foe_draw(void){
  if(abs_i(player.x-DAY_FOE_X)>1100||abs_i(player.z-DAY_FOE_Z)>1400||!coarse_visible(DAY_FOE_X,DAY_FOE_Z,160))return;
  foe_cs=icos(day_foe_heading);foe_sn=isin(day_foe_heading);int old=cull_back;cull_back=0;
@@ -147,12 +228,8 @@ static void day_foe_draw(void){
  }
  int bob=day_foe_state==2?mul(22,isin(day_foe_phase*2048/18)):mul(3,isin(g_trace.frames*96));
  unsigned coat=day_foe_state==2?0xef7623:0xe69632;
- foe_ell((Pos){0,-70-bob,0},30,48,25,coat);
- foe_ell((Pos){0,-68-bob,14},24,34,17,0xeed99a);
- // Dark round eyes and short pale snout, small flattened head cap.
- for(int s=-1;s<=1;s+=2){foe_ell((Pos){s*15,-98-bob,20},8,9,9,0x252928);foe_ell((Pos){s*15,-14,13},16,11,22,0x354da0);}
- foe_ell((Pos){0,-79-bob,27},14,11,10,0xead7aa);
- foe_ell((Pos){0,-119-bob,0},21,7,18,0xf5df92);foe_ell((Pos){0,-114-bob,0},22,4,19,0x5b68b4);
+ foe_mask(bob,day_foe_state==2);
+ for(int sign=-1;sign<=1;sign+=2)foe_ell((Pos){sign*15,-14,13},16,11,22,0x354da0);
  // Red circular side loop with a real hole.
  for(int k=0;k<8;k++){int a=k*512,b=((k+1)&7)*512;
   foe_quad((Pos){-31,-62-bob+mul(18,icos(a)),mul(18,isin(a))},(Pos){-31,-62-bob+mul(18,icos(b)),mul(18,isin(b))},
