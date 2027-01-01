@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.165`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.166`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,12 +24,12 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.165 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.165/malice-calibration.exe) |
-| v0.165 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.165/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.165/malice-calibration.cue) |
+| v0.166 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.166/malice-calibration.exe) |
+| v0.166 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.166/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.166/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.165/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.166/SHA256SUMS) · [Previous builds](downloads/).
 
-**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.165 lighting proof](verification/test-moon-shadow-pools-v165.log) verifies 73 paired native views, 1,024 orbit updates, retained route and loading states and zero dropped packets. [Clean build comparison](verification/verify-v165-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata. Prior verified versions and evidence remain available.
+**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed with its HLE BIOS. [v0.166 camera proof](verification/test-moon-camera-wall-v166.log) verifies 1,024 fixed-update orbit records, 550→0 wall sight-line intersections, 73 matched route poses and zero dropped packets. [Clean build comparison](verification/verify-v166-build.log) confirms byte-identical EXE/CUE and disc data outside generated timestamp metadata. Prior verified versions and evidence remain available.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -47,7 +47,7 @@ Real PlayStation hardware validation is still pending. A separate [independent e
 
 Seven of seven **documented selector codes** have partial playable studies. This is not a percentage of the original full game. The title and area selector are cross-area work, not an eighth stage.
 
-**Latest milestone (v0.165, stone corridor lighting):** Darker near-floor shadows, warm brown passages and concentrated gold/green light pools are guided by the PS1 footage, with readable character colours. Existing gameplay and collision logic are preserved. [Evidence notes](docs/moon-shadow-pools-v165.md).
+**Latest milestone (v0.166, stone corridor camera):** Constrain obstructed camera sight-lines against reconstructed wall planes while preserving the original requested orbit, collision and controls. Raised and wider obstructed framing helps keep Alice readable. [Evidence notes](docs/moon-camera-wall-v166.md).
 
 **Next:** verify blocked movement in other areas and collision behavior, and continue evidence-guided character, scene and interface refinement. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 

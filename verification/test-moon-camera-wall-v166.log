@@ -1,0 +1,6 @@
+PASS only camera sight-line, blocked-camera vertical framing and trace flag change; all wall, collision, geometry, gameplay and harness sources exact
+PASS exe: 1024 requested orbit records and 73 route poses exact, actual wall crossings550→0 and 31-unit envelope violations649→0 (2 rays graze 31.89-unit corners), 649 adjusted eyes, 375 unblocked eyes exact, 42 paired views changed; zero packet drops and load/reload views exact
+PASS exe: four actual 600-VBlank benchmark lines exact, 240 controls and bird traces exact
+PASS cue: 1024 requested orbit records and 73 route poses exact, actual wall crossings550→0 and 31-unit envelope violations649→0 (2 rays graze 31.89-unit corners), 649 adjusted eyes, 375 unblocked eyes exact, 42 paired views changed; zero packet drops and load/reload views exact
+PASS cue: four actual 600-VBlank benchmark lines exact, 240 controls and bird traces exact
+PASS 320 full controller-suite images: 0 moon camera view changes, 320 byte-identical; EXE/CUE exact
