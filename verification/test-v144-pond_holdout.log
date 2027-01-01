@@ -1,0 +1,34 @@
+PONDCROSS 0 frame 9681 root -4268 -112 5954 age 7 vy -8 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 0 overflow 0
+PONDCROSS 1 frame 9682 root -4268 -120 5954 age 8 vy -6 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 0 overflow 0
+PONDCROSS 2 frame 9683 root -4279 -126 5954 age 9 vy -4 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 0 overflow 0
+PONDCROSS 3 frame 9684 root -4290 -130 5954 age 10 vy -2 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 0 overflow 0
+PONDCROSS 4 frame 9685 root -4301 -132 5954 age 11 vy 0 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 0 overflow 0
+PASS C shoreline jump crosses X cutoff without pose-family reset; normal landing
+PONDCROSS 0 frame 9681 root -4268 -112 5954 age 7 vy -8 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 0 overflow 0
+PONDCROSS 1 frame 9682 root -4268 -120 5954 age 8 vy -6 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 0 overflow 0
+PONDCROSS 2 frame 9683 root -4279 -126 5954 age 9 vy -4 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 0 overflow 0
+PONDCROSS 3 frame 9684 root -4290 -130 5954 age 10 vy -2 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 0 overflow 0
+PONDCROSS 4 frame 9685 root -4301 -132 5954 age 11 vy 0 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 0 overflow 0
+PASS C shoreline jump crosses X cutoff without pose-family reset; normal landing
+PONDWALKOFF 0 frame 9725 root -4444 -18 5954 age 23 vy 0 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 1 overflow 0
+PONDWALKOFF 1 frame 9726 root -4444 -18 5954 age 23 vy 0 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 1 overflow 0
+PONDWALKOFF 2 frame 9727 root -4433 -18 5954 age 23 vy 0 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 1 overflow 0
+PONDWALKOFF 3 frame 9728 root -4422 -18 5954 age 1 vy 2 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 1 overflow 0
+PONDWALKOFF 4 frame 9729 root -4411 -16 5954 age 2 vy 4 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 1 overflow 0
+PONDWALKOFF 5 frame 9730 root -4411 -12 5954 age 3 vy 6 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 1 overflow 0
+PONDWALKOFF 6 frame 9731 root -4411 -6 5954 age 4 vy 8 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 1 overflow 0
+PONDWALKOFF 7 frame 9732 root -4411 0 5954 age 5 vy 0 yaw 3072 flips 4 mask 1ffe6 wet 1 contacts 2 overflow 0
+PONDWALKOFF 8 frame 9733 root -4411 0 5954 age 5 vy 0 yaw 3072 flips 4 mask 1ffe6 wet 1 contacts 2 overflow 0
+PONDWALKOFF 9 frame 9734 root -4411 0 5954 age 5 vy 0 yaw 3072 flips 4 mask 1ffe6 wet 1 contacts 2 overflow 0
+PASS C plain pad walk-off creates no Cross flip and unchanged wet landing
+PONDWALKOFF 0 frame 9725 root -4444 -18 5954 age 23 vy 0 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 1 overflow 0
+PONDWALKOFF 1 frame 9726 root -4444 -18 5954 age 23 vy 0 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 1 overflow 0
+PONDWALKOFF 2 frame 9727 root -4433 -18 5954 age 23 vy 0 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 1 overflow 0
+PONDWALKOFF 3 frame 9728 root -4422 -18 5954 age 1 vy 2 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 1 overflow 0
+PONDWALKOFF 4 frame 9729 root -4411 -16 5954 age 2 vy 4 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 1 overflow 0
+PONDWALKOFF 5 frame 9730 root -4411 -12 5954 age 3 vy 6 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 1 overflow 0
+PONDWALKOFF 6 frame 9731 root -4411 -6 5954 age 4 vy 8 yaw 3072 flips 4 mask 1ffe6 wet 0 contacts 1 overflow 0
+PONDWALKOFF 7 frame 9732 root -4411 0 5954 age 5 vy 0 yaw 3072 flips 4 mask 1ffe6 wet 1 contacts 2 overflow 0
+PONDWALKOFF 8 frame 9733 root -4411 0 5954 age 5 vy 0 yaw 3072 flips 4 mask 1ffe6 wet 1 contacts 2 overflow 0
+PONDWALKOFF 9 frame 9734 root -4411 0 5954 age 5 vy 0 yaw 3072 flips 4 mask 1ffe6 wet 1 contacts 2 overflow 0
+PASS C plain pad walk-off creates no Cross flip and unchanged wet landing

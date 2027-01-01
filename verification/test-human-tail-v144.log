@@ -1,0 +1,44 @@
+PASS source limited to ponytail function, common omitted source exact; other mesh/texture/animation/control code unchanged
+PASS exe: winglate (68, 0, 0, 0), all native records exact
+PASS exe: wingmodel (67, 0, 0, 0), all native records exact
+PASS exe: escortpacket (352, 332, 666285, 5642), all native records exact
+PASS exe: escortfirstpacket (32, 30, 68616, 5412), all native records exact
+PASS exe: sandplant (23, 23, 42599, 4255), all native records exact
+PASS exe: sandrock (21, 21, 35944, 4382), all native records exact
+PASS exe: sandlight (25, 25, 34972, 4219), all native records exact
+PASS exe: firecorridor (58, 56, 111970, 5527), all native records exact
+PASS exe: fireleaf (31, 31, 54965, 5025), all native records exact
+PASS exe: fireoverhead (38, 37, 59427, 5449), all native records exact
+PASS exe: mooncorridor (56, 50, 197904, 8044), all native records exact
+PASS exe: humanexact (8, 8, 19270, 3196), all native records exact
+PASS exe: humanwalk (31, 31, 57229, 3147), all native records exact
+PASS exe: moonload (9, 1, 3911, 3911), all native records exact
+PASS exe: sandrocklate (12, 12, 9015, 4208), all native records exact
+PASS exe: fireboundary (24, 24, 29457, 2264), all native records exact
+PASS exe: witchactor (12, 0, 0, 0), all native records exact
+PASS exe: witch-idle (32, 0, 0, 0), all native records exact
+PASS exe: riddlepose (409, 0, 0, 0), all native records exact
+PASS exe:1308 route views,681 changed,1391564 pixels; all gameplay/packet records exact
+PASS exe: 8 absolute-frame orbit views; old/new/common-omitted support restricted to head region
+PASS cue: winglate (68, 0, 0, 0), all native records exact
+PASS cue: wingmodel (67, 0, 0, 0), all native records exact
+PASS cue: escortpacket (352, 332, 666285, 5642), all native records exact
+PASS cue: escortfirstpacket (32, 30, 68616, 5412), all native records exact
+PASS cue: sandplant (23, 23, 42599, 4255), all native records exact
+PASS cue: sandrock (21, 21, 35944, 4382), all native records exact
+PASS cue: sandlight (25, 25, 34972, 4219), all native records exact
+PASS cue: firecorridor (58, 56, 111970, 5527), all native records exact
+PASS cue: fireleaf (31, 31, 54965, 5025), all native records exact
+PASS cue: fireoverhead (38, 37, 59427, 5449), all native records exact
+PASS cue: mooncorridor (56, 50, 197904, 8044), all native records exact
+PASS cue: humanexact (8, 8, 19270, 3196), all native records exact
+PASS cue: humanwalk (31, 31, 57229, 3147), all native records exact
+PASS cue: moonload (9, 1, 3911, 3911), all native records exact
+PASS cue: sandrocklate (12, 12, 9015, 4208), all native records exact
+PASS cue: fireboundary (24, 24, 29457, 2264), all native records exact
+PASS cue: witchactor (12, 0, 0, 0), all native records exact
+PASS cue: witch-idle (32, 0, 0, 0), all native records exact
+PASS cue: riddlepose (409, 0, 0, 0), all native records exact
+PASS cue:1308 route views,681 changed,1391564 pixels; all gameplay/packet records exact
+PASS cue: 8 absolute-frame orbit views; old/new/common-omitted support restricted to head region
+PASS 332 actual root views 200 changed/255922 pixels, maximum3914,132 exact

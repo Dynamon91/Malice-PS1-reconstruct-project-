@@ -102,13 +102,13 @@ static void day_a_tail(int side,int bob,int sway,int lean){
  enum {R=7,N=8};
  Pos c[R]={
   {side*23,-186-bob,-5},
-  {side*32,-198-bob+sway,-9},
-  {side*44,-214-bob+sway,-17},
-  {side*53,-206-bob+sway*2,-25-sway/2},
-  {side*56,-194-bob+sway*2,-32-sway},
-  {side*55,-178-bob+sway*3,-37-sway},
-  {side*52,-168-bob+sway*3,-39-sway}};
- int w[R]={5,8,15,19,19,15,10},dep[R]={6,9,16,19,20,19,13};Pos r[R][N];
+  {side*29,-199-bob+sway,-9},
+  {side*36,-219-bob+sway,-14},
+  {side*42,-211-bob+sway*2,-22-sway/2},
+  {side*45,-196-bob+sway*2,-29-sway},
+  {side*45,-181-bob+sway*3,-35-sway},
+  {side*42,-169-bob+sway*3,-38-sway}};
+ int w[R]={5,7,10,15,16,14,10},dep[R]={6,8,12,16,17,15,11};Pos r[R][N];
  for(int j=0;j<R;j++)c[j].z+=lean;
  for(int j=0;j<R;j++){
   int a=j?j-1:j,b=j==R-1?j:j+1,tx=c[b].x-c[a].x,ty=c[b].y-c[a].y,tz=c[b].z-c[a].z;
@@ -118,7 +118,8 @@ static void day_a_tail(int side,int bob,int sway,int lean){
   int vx=-tz*tx*4096/(l*p),vy=-tz*ty*4096/(l*p),vz=p*4096/l;
   for(int k=0;k<N;k++){
    int ang=k*4096/N,m=mul(w[j],icos(ang)),n=mul(dep[j],isin(ang));
-   if(k&1){m=m*117/100;n=n*117/100;}
+   // Sharper folded cross section for the angular hair reference.
+   if(k&1){m=m*141/100;n=n*141/100;}
    r[j][k]=(Pos){c[j].x+mul(m,ux)+mul(n,vx),c[j].y+mul(m,uy)+mul(n,vy),c[j].z+mul(n,vz)};
   }
  }
