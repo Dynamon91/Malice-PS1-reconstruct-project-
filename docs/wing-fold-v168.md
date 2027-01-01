@@ -1,0 +1,11 @@
+# v0.168 — Closed folded red-gold appendages
+
+The user-supplied original PS1 recording C at 180, 185 and 195 seconds shows broad curved red-gold appendages with a visible central crease and hanging tapered tips. The former native two-edge plank shape is replaced with independently modelled mirrored closed folded shells. Each has 24 vertices, 44 triangles and 66 undirected edges; every directed edge pairs with its opposite. The shoulder broadens, the distal form hangs further and the centre ridge has real volume. The existing animated root, established airborne height blend, binding, material atlas, human head/body, tether, collision and controls remain intact. Exact identity, unseen topology and original rig are unknown.
+
+Two exploratory variants were rejected because the 329 late-moving updates took 1,168 or 1,160 VBlanks versus 1,110 before. The final variant caches each shell's 24 shared GTE-projected vertices, retaining the usual near-plane fallback and native ordering buckets. All 135 matched screenshots and packet records remain byte-identical to the uncached closed shell. Actual idle pace remains 200 updates per 600 VBlanks; the 186 advance updates retain zero drops, and the same 329 late-moving updates improve from 1,110 to 1,094 VBlanks. Packet peaks change 41,112→40,932, 45,392→45,180 and 42,920→42,760 bytes.
+
+Per format, 67 early and 68 late matched native poses were tested. Of these, 133 change by 807,115 pixels within paired actual appendage-omission support, with normalized guest records exact. All 240 controls and six bird timing/position records remain exact in both formats. Among 320 ordinary full-controller suite images, 22 wing-only frames change by 118,141 pixels and 298 are byte-identical. All EXE/CUE views match.
+
+Independent clean EXE/BIN/CUE byte-identical across different source modification times and timezones; 796 matching disc sectors. Native highest allocated address 0x801dfcc4 leaves a 131,884-byte geometric gap to the configured stack, not a measured runtime free RAM value. Tested in PCSX-ReARMed HLE, not physical PS1.
+
+Reproduce with `tools/test_wing_fold_v168.sh` and `tests/check_wing_fold_v168.py`. [Proof](../verification/test-wing-fold-v168.log).

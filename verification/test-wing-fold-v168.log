@@ -1,0 +1,13 @@
+PASS only the closed appendage shell mesh and local renderer change; preserved animated root, airborne blend, binding, textures, head, body, tether, collision, controls and tests
+PASS each mirrored shell 24 vertices, 44 triangles, 66 undirected edges; every oriented edge paired in reverse; near-plane fallback retained
+PASS exe wingmodel: 67 matched poses, 67 changed, 455731 pixels solely paired appendage omission support; normalized actual guest states exact; no drops
+PASS exe winglate: 68 matched poses, 66 changed, 351384 pixels solely paired appendage omission support; normalized actual guest states exact; no drops
+PASS exe: all 135 projected-cache frames and packet records byte-identical to uncached closed shell
+PASS exe: idle 200/600 VBlanks unchanged, advance 186 updates, late 329 updates 1110→1094 VBlanks; peaks 41112→40932,45392→45180,42920→42760
+PASS cue wingmodel: 67 matched poses, 67 changed, 455731 pixels solely paired appendage omission support; normalized actual guest states exact; no drops
+PASS cue winglate: 68 matched poses, 66 changed, 351384 pixels solely paired appendage omission support; normalized actual guest states exact; no drops
+PASS cue: all 135 projected-cache frames and packet records byte-identical to uncached closed shell
+PASS cue: idle 200/600 VBlanks unchanged, advance 186 updates, late 329 updates 1110→1094 VBlanks; peaks 41112→40932,45392→45180,42920→42760
+PASS exe: 240 native controller checks and all bird timings/positions exact
+PASS cue: 240 native controller checks and all bird timings/positions exact
+PASS full suite: 320 frames, 22 wing-only changed (118141 pixels), 298 byte-identical; EXE/CUE exact

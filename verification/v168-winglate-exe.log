@@ -1,0 +1,169 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v168-wing-fold-cached/build/malice-calibration.exe[+cue] (1581056 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:46
+End 00:12:46 (sector 946)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 33 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+WINGBENCH idle 600 VBlanks updates 200 peak 40932 overflow 0
+WINGMODEL idle-00 frame 1000 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40832 drop 0
+WINGMODEL idle-01 frame 1001 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40892 drop 0
+WINGMODEL idle-02 frame 1002 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40932 drop 0
+WINGMODEL idle-03 frame 1003 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40852 drop 0
+WINGMODEL idle-04 frame 1004 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40912 drop 0
+WINGMODEL idle-05 frame 1005 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40872 drop 0
+WINGMODEL idle-06 frame 1006 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40912 drop 0
+WINGMODEL idle-07 frame 1007 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40892 drop 0
+WINGMODEL idle-08 frame 1008 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40932 drop 0
+WINGMODEL idle-09 frame 1009 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40812 drop 0
+WINGMODEL idle-10 frame 1010 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40812 drop 0
+WINGMODEL idle-11 frame 1011 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40772 drop 0
+WINGMODEL idle-12 frame 1012 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40812 drop 0
+WINGMODEL idle-13 frame 1013 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40852 drop 0
+WINGMODEL idle-14 frame 1014 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40772 drop 0
+WINGMODEL idle-15 frame 1015 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40792 drop 0
+WINGMODEL idle-16 frame 1016 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40812 drop 0
+WINGMODEL idle-17 frame 1017 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40872 drop 0
+WINGMODEL idle-18 frame 1018 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40872 drop 0
+WINGMODEL idle-19 frame 1019 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40872 drop 0
+WINGMODEL idle-20 frame 1020 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40812 drop 0
+WINGMODEL idle-21 frame 1021 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40852 drop 0
+WINGMODEL idle-22 frame 1022 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40892 drop 0
+WINGMODEL idle-23 frame 1023 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40832 drop 0
+WINGMODEL idle-24 frame 1024 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40892 drop 0
+WINGMODEL idle-25 frame 1025 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40872 drop 0
+WINGMODEL idle-26 frame 1026 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40752 drop 0
+WINGMODEL idle-27 frame 1027 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40792 drop 0
+WINGMODEL idle-28 frame 1028 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40792 drop 0
+WINGMODEL idle-29 frame 1029 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40712 drop 0
+WINGMODEL idle-30 frame 1030 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40752 drop 0
+WINGMODEL idle-31 frame 1031 root 0 0 0 page 1 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40812 drop 0
+WINGMODEL page-2 frame 1098 root 0 0 0 page 2 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40912 drop 0
+WINGMODEL page-3 frame 1164 root 0 0 0 page 3 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40832 drop 0
+WINGMODEL page-4 frame 1230 root 0 0 0 page 4 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40892 drop 0
+WINGMODEL page-5 frame 1296 root 0 0 0 page 5 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40892 drop 0
+WINGMODEL page-6 frame 1362 root 0 0 0 page 6 heading 0 run 0 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 40772 drop 0
+WINGMODEL run frame 1367 root 0 0 42 page 0 heading 0 run 4 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 42200 drop 0
+WINGMODEL advance-008 frame 1375 root 0 0 154 page 0 heading 0 run 12 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 41840 drop 0
+WINGMODEL advance-016 frame 1383 root 0 0 266 page 0 heading 0 run 20 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 43252 drop 0
+WINGMODEL advance-024 frame 1391 root 0 0 378 page 0 heading 0 run 28 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 42548 drop 0
+WINGMODEL advance-032 frame 1399 root 0 0 490 page 0 heading 0 run 36 down 0 crouch 0 jumps 0 recover 0 hits 0 hp 5 packetbytes 43568 drop 0
+WINGMODEL crouch frame 1403 root 0 0 546 page 0 heading 0 run 40 down 0 crouch 5 jumps 0 recover 0 hits 0 hp 5 packetbytes 42684 drop 0
+WINGMODEL advance-040 frame 1411 root 0 -96 658 page 0 heading 0 run 48 down 0 crouch 0 jumps 1 recover 0 hits 0 hp 5 packetbytes 45180 drop 0
+WINGMODEL jump frame 1414 root 0 -147 700 page 0 heading 0 run 51 down 0 crouch 0 jumps 1 recover 0 hits 0 hp 5 packetbytes 44684 drop 0
+WINGMODEL advance-048 frame 1419 root 0 -192 770 page 0 heading 0 run 56 down 0 crouch 0 jumps 1 recover 0 hits 0 hp 5 packetbytes 44144 drop 0
+WINGMODEL advance-056 frame 1427 root 0 -160 882 page 0 heading 0 run 64 down 0 crouch 0 jumps 1 recover 0 hits 0 hp 5 packetbytes 43036 drop 0
+WINGMODEL advance-064 frame 1435 root 0 0 994 page 0 heading 0 run 72 down 0 crouch 0 jumps 1 recover 0 hits 0 hp 5 packetbytes 40976 drop 0
+WINGMODEL steer frame 1455 root 182 0 1274 page 0 heading 0 run 92 down 0 crouch 0 jumps 1 recover 0 hits 0 hp 5 packetbytes 41488 drop 0
+WINGMODEL advance-072 frame 1459 root 182 0 1330 page 0 heading 0 run 96 down 0 crouch 0 jumps 1 recover 0 hits 0 hp 5 packetbytes 40820 drop 0
+WINGMODEL advance-080 frame 1467 root 182 0 1442 page 0 heading 0 run 104 down 0 crouch 0 jumps 1 recover 0 hits 0 hp 5 packetbytes 38236 drop 0
+WINGMODEL down frame 1475 root 182 0 1512 page 0 heading 0 run 112 down 1 crouch 0 jumps 1 recover 0 hits 1 hp 4 packetbytes 37984 drop 0
+WINGMODEL recover frame 1486 root 182 0 1618 page 0 heading 0 run 123 down 0 crouch 0 jumps 1 recover 1 hits 1 hp 4 packetbytes 39472 drop 0
+WINGMODEL advance-088 frame 1509 root 0 0 1940 page 0 heading 0 run 146 down 0 crouch 0 jumps 1 recover 1 hits 1 hp 4 packetbytes 41704 drop 0
+WINGMODEL advance-096 frame 1517 root 0 0 2052 page 0 heading 0 run 154 down 0 crouch 0 jumps 1 recover 1 hits 1 hp 4 packetbytes 39928 drop 0
+WINGMODEL advance-104 frame 1525 root 0 0 2164 page 0 heading 0 run 162 down 0 crouch 0 jumps 1 recover 1 hits 1 hp 4 packetbytes 38864 drop 0
+WINGMODEL advance-112 frame 1533 root 0 0 2276 page 0 heading 0 run 170 down 0 crouch 0 jumps 1 recover 1 hits 1 hp 4 packetbytes 40128 drop 0
+WINGMODEL advance-120 frame 1541 root 0 0 2388 page 0 heading 0 run 178 down 0 crouch 0 jumps 1 recover 1 hits 1 hp 4 packetbytes 39584 drop 0
+WINGMODEL advance-128 frame 1549 root 0 0 2500 page 0 heading 0 run 186 down 0 crouch 0 jumps 1 recover 1 hits 1 hp 4 packetbytes 38736 drop 0
+WINGMODEL advance-136 frame 1557 root 0 0 2612 page 0 heading 0 run 194 down 0 crouch 0 jumps 1 recover 1 hits 1 hp 4 packetbytes 40552 drop 0
+WINGMODEL advance-144 frame 1565 root 0 0 2724 page 0 heading 0 run 202 down 0 crouch 0 jumps 1 recover 1 hits 1 hp 4 packetbytes 41176 drop 0
+WINGMODEL advance-152 frame 1573 root 0 0 2836 page 0 heading 0 run 210 down 0 crouch 0 jumps 1 recover 1 hits 1 hp 4 packetbytes 40492 drop 0
+WINGMODEL advance-160 frame 1581 root 0 0 2948 page 0 heading 0 run 218 down 0 crouch 0 jumps 1 recover 1 hits 1 hp 4 packetbytes 39684 drop 0
+WINGMODEL advance-168 frame 1589 root 0 0 3060 page 0 heading 0 run 226 down 0 crouch 0 jumps 1 recover 1 hits 1 hp 4 packetbytes 41328 drop 0
+WINGMODEL advance-176 frame 1597 root 0 0 3172 page 0 heading 0 run 234 down 0 crouch 0 jumps 1 recover 1 hits 1 hp 4 packetbytes 44064 drop 0
+WINGMODEL advance-184 frame 1605 root 0 0 3284 page 0 heading 0 run 242 down 0 crouch 0 jumps 1 recover 1 hits 1 hp 4 packetbytes 42816 drop 0
+WINGMODEL limit frame 1607 root 0 0 3300 page 0 heading 0 run 244 down 0 crouch 0 jumps 1 recover 1 hits 1 hp 4 packetbytes 42492 drop 0
+WINGSTRESS 186 sampled advance updates, peak 45180 overflow 0
+WINGLATE advance-0004 frame 1611 root 0 0 3356 heading 0 run 248 down 0 jumps 1 recover 1 hp 4 mask 2 gems 0 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 2796 packetbytes 42468 drop 0
+WINGLATE advance-0008 frame 1615 root 0 0 3412 heading 0 run 252 down 0 jumps 1 recover 1 hp 4 mask 2 gems 0 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 2852 packetbytes 42232 drop 0
+WINGLATE advance-0012 frame 1619 root 0 0 3468 heading 0 run 256 down 0 jumps 1 recover 1 hp 4 mask 2 gems 1 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 2908 packetbytes 41512 drop 0
+WINGLATE advance-0016 frame 1623 root 0 0 3524 heading 0 run 260 down 0 jumps 1 recover 1 hp 4 mask 2 gems 1 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 2964 packetbytes 41284 drop 0
+WINGLATE gold frame 1625 root 0 0 3552 heading 0 run 262 down 0 jumps 1 recover 1 hp 4 mask 2 gems 1 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 2992 packetbytes 40736 drop 0
+WINGLATE advance-0020 frame 1627 root 0 0 3580 heading 0 run 264 down 0 jumps 1 recover 1 hp 4 mask 2 gems 1 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 3020 packetbytes 40396 drop 0
+WINGLATE advance-0024 frame 1631 root 0 0 3636 heading 0 run 268 down 0 jumps 1 recover 1 hp 4 mask 2 gems 1 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 3076 packetbytes 39956 drop 0
+WINGLATE advance-0028 frame 1635 root 0 0 3692 heading 0 run 272 down 0 jumps 1 recover 1 hp 4 mask 2 gems 1 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 3132 packetbytes 41276 drop 0
+WINGLATE arch frame 1635 root 0 0 3692 heading 0 run 272 down 0 jumps 1 recover 1 hp 4 mask 2 gems 1 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 3132 packetbytes 41276 drop 0
+WINGLATE advance-0032 frame 1639 root 0 0 3748 heading 0 run 276 down 0 jumps 1 recover 1 hp 4 mask 2 gems 1 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 3188 packetbytes 40348 drop 0
+WINGLATE advance-0036 frame 1643 root 0 0 3804 heading 0 run 280 down 0 jumps 1 recover 1 hp 4 mask 2 gems 1 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 3244 packetbytes 42196 drop 0
+WINGLATE advance-0040 frame 1647 root 0 0 3860 heading 0 run 284 down 0 jumps 1 recover 1 hp 4 mask 2 gems 1 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 3300 packetbytes 41780 drop 0
+WINGLATE advance-0044 frame 1651 root 0 0 3916 heading 0 run 288 down 0 jumps 1 recover 1 hp 4 mask 2 gems 1 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 3356 packetbytes 42500 drop 0
+WINGLATE advance-0048 frame 1655 root 0 0 3972 heading 0 run 292 down 0 jumps 1 recover 1 hp 4 mask 2 gems 1 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 3412 packetbytes 42380 drop 0
+WINGLATE advance-0052 frame 1659 root 0 0 4028 heading 0 run 296 down 0 jumps 1 recover 1 hp 4 mask 2 gems 1 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 3468 packetbytes 41644 drop 0
+WINGLATE advance-0056 frame 1663 root 0 0 4084 heading 0 run 300 down 0 jumps 1 recover 1 hp 4 mask 2 gems 1 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 3524 packetbytes 40808 drop 0
+WINGLATE sign frame 1665 root 0 0 4112 heading 0 run 302 down 0 jumps 1 recover 1 hp 4 mask 2 gems 1 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 3552 packetbytes 40856 drop 0
+WINGLATE stump frame 1678 root 0 -115 4294 heading 0 run 315 down 0 jumps 2 recover 1 hp 4 mask 2 gems 3 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -520 3734 packetbytes 42084 drop 0
+WINGLATE advance-0072 frame 1679 root 0 -132 4308 heading 0 run 316 down 0 jumps 2 recover 1 hp 4 mask 2 gems 3 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -537 3748 packetbytes 42152 drop 0
+WINGLATE advance-0076 frame 1683 root 0 -180 4364 heading 0 run 320 down 0 jumps 2 recover 1 hp 4 mask 2 gems 3 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -585 3804 packetbytes 41400 drop 0
+WINGLATE advance-0080 frame 1687 root 0 -196 4420 heading 0 run 324 down 0 jumps 2 recover 1 hp 4 mask 2 gems 3 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -601 3860 packetbytes 41192 drop 0
+WINGLATE advance-0084 frame 1691 root 0 -180 4476 heading 0 run 328 down 0 jumps 2 recover 1 hp 4 mask 2 gems 3 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -585 3916 packetbytes 40728 drop 0
+WINGLATE advance-0088 frame 1695 root 0 -132 4532 heading 0 run 332 down 0 jumps 2 recover 1 hp 4 mask 2 gems 3 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -537 3972 packetbytes 42116 drop 0
+WINGLATE advance-0092 frame 1699 root 0 -52 4588 heading 0 run 336 down 0 jumps 2 recover 1 hp 4 mask 2 gems 3 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -457 4028 packetbytes 41696 drop 0
+WINGLATE advance-0096 frame 1703 root 0 0 4644 heading 0 run 340 down 0 jumps 2 recover 1 hp 4 mask 2 gems 3 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 4084 packetbytes 40852 drop 0
+WINGLATE advance-0132 frame 1739 root 0 0 5148 heading 0 run 376 down 0 jumps 2 recover 1 hp 4 mask 2 gems 7 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 4588 packetbytes 40208 drop 0
+WINGLATE advance-0136 frame 1743 root 0 0 5204 heading 0 run 380 down 0 jumps 2 recover 1 hp 4 mask 2 gems 7 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 4644 packetbytes 39616 drop 0
+WINGLATE advance-0140 frame 1747 root 0 0 5260 heading 0 run 384 down 0 jumps 2 recover 1 hp 4 mask 2 gems 7 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 4700 packetbytes 39352 drop 0
+WINGLATE advance-0144 frame 1751 root 0 0 5316 heading 0 run 388 down 0 jumps 2 recover 1 hp 4 mask 2 gems 7 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 4756 packetbytes 38988 drop 0
+WINGLATE advance-0148 frame 1755 root 0 0 5372 heading 0 run 392 down 0 jumps 2 recover 1 hp 4 mask 2 gems 7 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 4812 packetbytes 38508 drop 0
+WINGLATE advance-0152 frame 1759 root 0 0 5428 heading 0 run 396 down 0 jumps 2 recover 1 hp 4 mask 2 gems 7 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 4868 packetbytes 38092 drop 0
+WINGLATE advance-0188 frame 1795 root 0 0 5932 heading 0 run 432 down 0 jumps 2 recover 1 hp 4 mask 2 gems 15 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 5372 packetbytes 35332 drop 0
+WINGLATE advance-0192 frame 1799 root 0 0 5988 heading 0 run 436 down 0 jumps 2 recover 1 hp 4 mask 2 gems 15 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 5428 packetbytes 34952 drop 0
+WINGLATE advance-0196 frame 1803 root 0 0 6044 heading 0 run 440 down 0 jumps 2 recover 1 hp 4 mask 2 gems 15 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 5484 packetbytes 36460 drop 0
+WINGLATE advance-0200 frame 1807 root 0 0 6100 heading 0 run 444 down 0 jumps 2 recover 1 hp 4 mask 2 gems 15 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 5540 packetbytes 40276 drop 0
+WINGLATE advance-0204 frame 1811 root 0 0 6156 heading 0 run 448 down 0 jumps 2 recover 1 hp 4 mask 2 gems 15 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 5596 packetbytes 39580 drop 0
+WINGLATE advance-0208 frame 1815 root 0 0 6212 heading 0 run 452 down 0 jumps 2 recover 1 hp 4 mask 2 gems 15 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 5652 packetbytes 39612 drop 0
+WINGLATE advance-0212 frame 1819 root 0 0 6268 heading 0 run 456 down 0 jumps 2 recover 1 hp 4 mask 2 gems 15 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 5708 packetbytes 39148 drop 0
+WINGLATE advance-0216 frame 1823 root 0 0 6324 heading 0 run 460 down 0 jumps 2 recover 1 hp 4 mask 2 gems 15 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 5764 packetbytes 38420 drop 0
+WINGLATE advance-0220 frame 1827 root 0 0 6380 heading 0 run 464 down 0 jumps 2 recover 1 hp 4 mask 2 gems 15 heart 0 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 5820 packetbytes 39664 drop 0
+WINGLATE advance-0224 frame 1831 root 0 0 6436 heading 0 run 468 down 0 jumps 2 recover 1 hp 4 mask 2 gems 15 heart 1 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 5876 packetbytes 39360 drop 0
+WINGLATE advance-0228 frame 1835 root 0 0 6492 heading 0 run 472 down 0 jumps 2 recover 1 hp 4 mask 2 gems 15 heart 1 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 5932 packetbytes 39016 drop 0
+WINGLATE advance-0232 frame 1839 root 0 0 6548 heading 0 run 476 down 0 jumps 2 recover 1 hp 4 mask 2 gems 15 heart 1 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 5988 packetbytes 38824 drop 0
+WINGLATE heart frame 1839 root 0 0 6548 heading 0 run 476 down 0 jumps 2 recover 1 hp 4 mask 2 gems 15 heart 1 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 5988 packetbytes 38824 drop 0
+WINGLATE advance-0236 frame 1843 root 0 0 6604 heading 0 run 480 down 0 jumps 2 recover 1 hp 4 mask 2 gems 31 heart 1 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 6044 packetbytes 38184 drop 0
+WINGLATE advance-0240 frame 1847 root 0 0 6660 heading 0 run 484 down 0 jumps 2 recover 1 hp 4 mask 2 gems 31 heart 1 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 6100 packetbytes 36876 drop 0
+WINGLATE advance-0244 frame 1851 root 0 0 6716 heading 0 run 488 down 0 jumps 2 recover 1 hp 4 mask 2 gems 31 heart 1 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 6156 packetbytes 36096 drop 0
+WINGLATE advance-0248 frame 1855 root 0 0 6772 heading 0 run 492 down 0 jumps 2 recover 1 hp 4 mask 2 gems 31 heart 1 tunnel 0 exit 0 finish 0 endtick 0 cam 0 -405 6212 packetbytes 35580 drop 0
+WINGLATE advance-0252 frame 1859 root 0 0 6828 heading 0 run 496 down 0 jumps 2 recover 1 hp 4 mask 2 gems 31 heart 1 tunnel 1 exit 0 finish 0 endtick 0 cam 0 -250 6543 packetbytes 31644 drop 0
+WINGLATE advance-0256 frame 1863 root 0 0 6884 heading 0 run 500 down 0 jumps 2 recover 1 hp 4 mask 2 gems 31 heart 1 tunnel 1 exit 0 finish 0 endtick 0 cam 0 -250 6599 packetbytes 31344 drop 0
+WINGLATE advance-0260 frame 1867 root 0 0 6940 heading 0 run 504 down 0 jumps 2 recover 1 hp 4 mask 2 gems 31 heart 1 tunnel 1 exit 0 finish 0 endtick 0 cam 0 -250 6655 packetbytes 30828 drop 0
+WINGLATE advance-0264 frame 1871 root 0 0 6996 heading 0 run 508 down 0 jumps 2 recover 1 hp 4 mask 2 gems 31 heart 1 tunnel 1 exit 0 finish 0 endtick 0 cam 0 -250 6711 packetbytes 30168 drop 0
+WINGLATE advance-0268 frame 1875 root 0 0 7052 heading 0 run 512 down 0 jumps 2 recover 1 hp 4 mask 2 gems 31 heart 1 tunnel 1 exit 0 finish 0 endtick 0 cam 0 -250 6767 packetbytes 29796 drop 0
+WINGLATE advance-0272 frame 1879 root 0 0 7108 heading 0 run 516 down 0 jumps 2 recover 1 hp 4 mask 2 gems 31 heart 1 tunnel 1 exit 0 finish 0 endtick 0 cam 0 -250 6823 packetbytes 29100 drop 0
+WINGLATE tunnel frame 1882 root 0 0 7150 heading 0 run 519 down 0 jumps 2 recover 1 hp 4 mask 2 gems 31 heart 1 tunnel 1 exit 0 finish 0 endtick 0 cam 0 -250 6865 packetbytes 28608 drop 0
+WINGLATE advance-0276 frame 1883 root 0 0 7164 heading 0 run 520 down 0 jumps 2 recover 1 hp 4 mask 2 gems 31 heart 1 tunnel 1 exit 0 finish 0 endtick 0 cam 0 -250 6879 packetbytes 28568 drop 0
+WINGLATE advance-0280 frame 1887 root 0 0 7220 heading 0 run 524 down 0 jumps 2 recover 1 hp 4 mask 2 gems 31 heart 1 tunnel 1 exit 0 finish 0 endtick 0 cam 0 -250 6935 packetbytes 27828 drop 0
+WINGLATE advance-0284 frame 1891 root 0 0 7276 heading 0 run 528 down 0 jumps 2 recover 1 hp 4 mask 2 gems 31 heart 1 tunnel 1 exit 0 finish 0 endtick 0 cam 0 -250 6991 packetbytes 26740 drop 0
+WINGLATE advance-0288 frame 1895 root 0 0 7332 heading 0 run 532 down 0 jumps 2 recover 1 hp 4 mask 2 gems 31 heart 1 tunnel 1 exit 0 finish 0 endtick 0 cam 0 -250 7047 packetbytes 26084 drop 0
+WINGLATE advance-0292 frame 1899 root 0 0 7388 heading 0 run 536 down 0 jumps 2 recover 1 hp 4 mask 2 gems 31 heart 1 tunnel 1 exit 0 finish 0 endtick 0 cam 0 -250 7103 packetbytes 25456 drop 0
+WINGLATE advance-0296 frame 1903 root 0 0 7444 heading 0 run 540 down 0 jumps 2 recover 1 hp 4 mask 2 gems 31 heart 1 tunnel 1 exit 1 finish 0 endtick 0 cam 0 -405 6884 packetbytes 29492 drop 0
+WINGLATE advance-0300 frame 1907 root 0 0 7500 heading 0 run 544 down 0 jumps 2 recover 1 hp 4 mask 2 gems 31 heart 1 tunnel 1 exit 1 finish 0 endtick 0 cam 0 -405 6940 packetbytes 28596 drop 0
+WINGLATE advance-0304 frame 1911 root 0 0 7556 heading 0 run 548 down 0 jumps 2 recover 1 hp 4 mask 2 gems 63 heart 1 tunnel 1 exit 1 finish 0 endtick 0 cam 0 -405 6996 packetbytes 27516 drop 0
+WINGLATE exit frame 1914 root 0 0 7598 heading 0 run 551 down 0 jumps 2 recover 1 hp 4 mask 2 gems 63 heart 1 tunnel 1 exit 1 finish 0 endtick 0 cam 0 -405 7038 packetbytes 26824 drop 0
+WINGLATE end frame 1936 root 0 0 7900 heading 0 run 573 down 0 jumps 2 recover 1 hp 4 mask 2 gems 63 heart 1 tunnel 1 exit 1 finish 1 endtick 0 cam 0 -405 7340 packetbytes 23844 drop 0
+WINGLATEBENCH updates 329 VBlanks 1094 peak 42760 overflow 0
+WINGLATE fade frame 1956 root 0 0 7900 heading 0 run 573 down 0 jumps 2 recover 1 hp 4 mask 2 gems 63 heart 1 tunnel 1 exit 1 finish 1 endtick 20 cam 0 -405 7340 packetbytes 23964 drop 0
+WINGLATE black frame 1974 root 0 0 7900 heading 0 run 573 down 0 jumps 2 recover 1 hp 4 mask 2 gems 63 heart 1 tunnel 1 exit 1 finish 1 endtick 38 cam 0 -405 7340 packetbytes 0 drop 0
+WINGLATE continue frame 1994 root 0 0 7900 heading 0 run 573 down 0 jumps 2 recover 1 hp 4 mask 2 gems 63 heart 1 tunnel 1 exit 1 finish 2 endtick 52 cam 0 -405 7340 packetbytes 120 drop 0
+PASS WINGLATE direct controller route and terminal menu
+Lightrec RAM usage: IR 152 KiB, CODE 630 KiB, MIPS 125 KiB, TOTAL 3613 KiB, avg. IPI 5.024018

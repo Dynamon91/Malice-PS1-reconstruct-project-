@@ -192,6 +192,48 @@ static void wing_tree_draw(WingTree t){
 /* C174--205: broad red-gold swept appendages on the rear silhouette.
  * Their exact identity and rig are unresolved. Keep the existing root,
  * human face and tether/controls, and approximate visible articulation. */
+/* Project the closed folded shell's 24 shared vertices once. The
+ * ordinary native triangle path remains the fallback at the near plane.
+ * Local projected winding, UVs and ordering buckets are kept intact. */
+typedef struct{Pos pos;int z;short x,y;} WingFoldVert;
+static WingFoldVert wing_fold_vert(Pos p){
+ WingFoldVert v;v.pos=alice_local(p.x,p.y,p.z);v.z=depth(v.pos);
+ SVECTOR vv={v.pos.x,v.pos.y,v.pos.z,0};uint32_t xy;
+ gte_ldv0(&vv);gte_rtps();gte_stsxy(&xy);
+ v.x=(short)xy;v.y=(short)(xy>>16);return v;
+}
+static void wing_fold_tri(const WingFoldVert*a,const WingFoldVert*b,const WingFoldVert*c,int u0,int v0,int u1,int v1,int u2,int v2,unsigned col,int tex){
+ if(a->z<104||b->z<104||c->z<104){
+  if(tex)ttri(a->pos,b->pos,c->pos,u0,v0,u1,v1,u2,v2);
+  else tri(a->pos,b->pos,c->pos,col);
+  return;
+ }
+ int ax=a->x,ay=a->y,bx=b->x,by=b->y,cx=c->x,cy=c->y;
+ if((ax<0&&bx<0&&cx<0)||(ax>=320&&bx>=320&&cx>=320)||(ay<0&&by<0&&cy<0)||(ay>=240&&by>=240&&cy>=240))return;
+ if((bx-ax)*(cy-ay)-(cx-ax)*(by-ay)<=0)return;
+ int z=(a->z+b->z+c->z)/24;if(z<=0||z>=OT_LEN)return;
+ if(tex){
+  if(next+sizeof(POLY_FT3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+  POLY_FT3*p=(POLY_FT3*)next;setPolyFT3(p);
+  setRGB0(p,texture_tint>>16,(texture_tint>>8)&255,texture_tint&255);
+  setXY3(p,ax,ay,bx,by,cx,cy);setUV3(p,u0,v0,u1,v1,u2,v2);p->tpage=tpage;p->clut=0;
+  addPrim(db[active].ot+z,p);next+=sizeof(*p);
+ }else{
+  if(next+sizeof(POLY_F3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+  POLY_F3*p=(POLY_F3*)next;setPolyF3(p);setRGB0(p,col>>16,(col>>8)&255,col&255);
+  setXY3(p,ax,ay,bx,by,cx,cy);addPrim(db[active].ot+z,p);next+=sizeof(*p);
+ }
+ g_trace.polys++;
+}
+static void wing_fold_panel(const WingFoldVert*a,const WingFoldVert*b,const WingFoldVert*c,const WingFoldVert*d,int u,int v,int u1,int v1,int reverse){
+ if(reverse){wing_fold_tri(a,c,b,u,v,u,v1,u1,v,0,1);wing_fold_tri(b,c,d,u1,v,u,v1,u1,v1,0,1);}
+ else{wing_fold_tri(a,b,c,u,v,u1,v,u,v1,0,1);wing_fold_tri(b,d,c,u1,v,u1,v1,u,v1,0,1);}
+}
+static void wing_fold_edge(const WingFoldVert*a,const WingFoldVert*b,const WingFoldVert*c,const WingFoldVert*d,unsigned col,int reverse){
+ if(day_hurt_timer&&(day_hurt_timer&4))col=((128+((col>>16)&255)/2)<<16)|((((col>>8)&255)/5)<<8)|((col&255)/5);
+ if(reverse){wing_fold_tri(a,c,b,0,0,0,0,0,0,col,0);wing_fold_tri(b,c,d,0,0,0,0,0,0,col,0);}
+ else{wing_fold_tri(a,b,c,0,0,0,0,0,0,col,0);wing_fold_tri(b,d,c,0,0,0,0,0,0,col,0);}
+}
 static void wing_appendage_draw(int side,int bob){
  int f=mul(68,isin(wing_flap*150+side*430));
  int bend=mul(27,isin(wing_flap*150+side*430-500));
@@ -221,28 +263,59 @@ static void wing_appendage_draw(int side,int bob){
    edge[j][k].z+=(up[j][k].z-edge[j][k].z)*rise/256;
   }
  }
- Pos back[4][2];
- for(int j=0;j<4;j++)for(int k=0;k<2;k++){
-  back[j][k]=edge[j][k];back[j][k].z-=j==0?4:j==3?3:12;
+ // The PS1 tutorial views C180, C185 and C195 show a deep folded
+ // red-gold blade: a wide curved shoulder, a central crease and a
+ // hanging tapered tip. Preserve the animated root and airborne
+ // blend while independently approximating the visible cross-section.
+ int rest=256-rise;
+ edge[1][0].x+=side*8*rest/256;
+ edge[1][0].y-=7*rest/256;
+ edge[1][1].y+=5*rest/256;
+ edge[2][0].y-=5*rest/256;
+ edge[2][1].y+=12*rest/256;
+ edge[2][1].x-=side*9*rest/256;
+ edge[3][0].y+=19*rest/256;
+ edge[3][1].y+=27*rest/256;
+ edge[3][1].x-=side*5*rest/256;
+ Pos face[4][3],back[4][3];
+ static const short ridge[]={2,15,20,2};
+ static const short droop[]={0,-4,5,0};
+ for(int j=0;j<4;j++){
+  face[j][0]=edge[j][0];face[j][2]=edge[j][1];
+  face[j][1]=(Pos){(edge[j][0].x+edge[j][1].x)/2,
+      (edge[j][0].y+edge[j][1].y)/2+droop[j],
+      (edge[j][0].z+edge[j][1].z)/2+ridge[j]};
+  for(int k=0;k<3;k++){
+   back[j][k]=face[j][k];
+   back[j][k].z-=k==1?2*ridge[j]+5:j==0?4:j==3?3:6;
+  }
  }
  uint16_t old=tpage;int ot=texture_tint;tpage=wing_page;
- static const short uv[]={0,17,42,63};
- // C240/242.25 show saturated red while raised in the late outdoor
- // passage. Apply an approximate native red light only to these
- // already-authored panels, without changing the existing RGB555 atlas.
+ int oc=cull_back;cull_back=1;
+ WingFoldVert xf[4][3],xb[4][3];
+ for(int j=0;j<4;j++)for(int k=0;k<3;k++){
+  xf[j][k]=wing_fold_vert(face[j][k]);xb[j][k]=wing_fold_vert(back[j][k]);
+ }
+ static const short uv[]={0,17,42,63},vv[]={64,94,127};
  int red=player.z>3300&&player.z<6600?rise:0;
  unsigned front=((162+red*77/256)<<16)|((162-red*94/256)<<8)|(139-red*106/256);
  unsigned rear=((139+red*80/256)<<16)|((120-red*84/256)<<8)|(100-red*74/256);
  unsigned edge0=((116+red*82/256)<<16)|((35-red*26/256)<<8)|(24-red*18/256);
  unsigned edge1=((182+red*48/256)<<16)|((64-red*49/256)<<8)|(20-red*15/256);
  for(int j=0;j<3;j++){
-  int u=uv[j],v=uv[j+1];texture_tint=front;
-  f_texquad(alice_local(edge[j][0].x,edge[j][0].y,edge[j][0].z),alice_local(edge[j+1][0].x,edge[j+1][0].y,edge[j+1][0].z),alice_local(edge[j][1].x,edge[j][1].y,edge[j][1].z),alice_local(edge[j+1][1].x,edge[j+1][1].y,edge[j+1][1].z),u,64,v,127);
-  texture_tint=rear;
-  f_texquad(alice_local(back[j][0].x,back[j][0].y,back[j][0].z),alice_local(back[j+1][0].x,back[j+1][0].y,back[j+1][0].z),alice_local(back[j][1].x,back[j][1].y,back[j][1].z),alice_local(back[j+1][1].x,back[j+1][1].y,back[j+1][1].z),u,64,v,127);
-  a_quad(edge[j][0],edge[j+1][0],back[j][0],back[j+1][0],edge0);
-  a_quad(edge[j][1],edge[j+1][1],back[j][1],back[j+1][1],edge1);
+  for(int k=0;k<2;k++){
+   int u=uv[j],v=uv[j+1];
+   texture_tint=k?front:((front&0xfefefe)>>1)+((front&0xfcfcfc)>>2);
+   wing_fold_panel(&xf[j][k],&xf[j+1][k],&xf[j][k+1],&xf[j+1][k+1],u,vv[k],v,vv[k+1],side>0);
+   texture_tint=k?((rear&0xfefefe)>>1)+((rear&0xfcfcfc)>>2):rear;
+   wing_fold_panel(&xb[j][k],&xb[j+1][k],&xb[j][k+1],&xb[j+1][k+1],u,vv[k],v,vv[k+1],side<0);
+  }
+  wing_fold_edge(&xf[j][0],&xf[j+1][0],&xb[j][0],&xb[j+1][0],edge0,side<0);
+  wing_fold_edge(&xf[j][2],&xf[j+1][2],&xb[j][2],&xb[j+1][2],edge1,side>0);
  }
+ for(int j=0;j<4;j+=3)for(int k=0;k<2;k++)
+  wing_fold_edge(&xf[j][k],&xf[j][k+1],&xb[j][k],&xb[j][k+1],edge0,(j==0)==(side>0));
+ cull_back=oc;
  tpage=old;texture_tint=ot;
  // Small pale binding at the head and a deeper red inner joint.
  a_ell(side*28,-158-bob,-11,7,12,10,0xa9904c);
