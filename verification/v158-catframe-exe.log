@@ -1,0 +1,106 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v158-cat-brush-candidate/build/malice-calibration.exe[+cue] (1667072 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:11:13
+End 00:13:13 (sector 988)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 33 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+PASS V2 native title route traverses pillar, bridge, ramp, orb and beam
+PASS V2 24-second title phase and blinking upper demo label
+PASS V2 attract loops to New Game with no packet overflow
+PASS C selector shows 6 observed subcontinent values, 4 type/level examples, 16 area values
+PASS C title attract, selector row and observed code, unavailable guard, Continue preview
+move z 240 -> 680 pad=0 frames 2906 polys 455
+jump y -130 jumps 1 vy -2
+PASS jump/landing and orbit yaw 960, frames 2986, overflow 0
+PASS obstacle collision x 319 z 790 blocked 25 ticks
+PASS 600 emulated VBlanks, game ticks 300 max polygons 755, packet overflow 0
+PASS zoom and 3 model angles, yaw 2048
+PASS held-out camera view at player x187 z226
+PASS forest close-trunk approach and turn, x374 z292 clip events13499 polys438 overflow0
+PASS forest stability 600 VBlanks, updates 200 max polygons1070 overflow0
+warning approach x1001 z1106 flag1
+PASS striped barrier collision and warning at x1001 z1326
+PASS B double jump: quick tap peak 282, late tap peak 202
+PASS B L1 camera behind heading 1024
+PASS B R2 modifier: square/circle orbit, X distance, triangle lookaround
+PASS B square kick pose (no mushroom enemy yet)
+PASS B normal face blink frame 4483
+PASS B mode returns to separate A controls
+PASS A sandbox returns to C UI preview
+PASS C selector 6/1/2 loads partial cat forest
+CATFRAME 0 orbit 0 frame 4529 yaw 0 root 0 0 -173 heading 0 age 0 flips 0 startles 0 swipes 0 polys 325
+CATFRAME 0 orbit 1 frame 4548 yaw 544 root 0 0 -173 heading 0 age 0 flips 0 startles 0 swipes 0 polys 335
+CATFRAME 0 orbit 2 frame 4566 yaw 1056 root 0 0 -173 heading 0 age 0 flips 0 startles 0 swipes 0 polys 269
+CATFRAME 0 orbit 3 frame 4584 yaw 1568 root 0 0 -173 heading 0 age 0 flips 0 startles 0 swipes 0 polys 242
+CATFRAME 0 orbit 4 frame 4602 yaw 2080 root 0 0 -173 heading 0 age 0 flips 0 startles 0 swipes 0 polys 229
+CATFRAME 0 orbit 5 frame 4620 yaw 2592 root 0 0 -173 heading 0 age 0 flips 0 startles 0 swipes 0 polys 241
+CATFRAME 0 orbit 6 frame 4638 yaw 3104 root 0 0 -173 heading 0 age 0 flips 0 startles 0 swipes 0 polys 282
+CATFRAME 0 orbit 7 frame 4656 yaw 3616 root 0 0 -173 heading 0 age 0 flips 0 startles 0 swipes 0 polys 354
+CATFRAME 0 act0 0 frame 4666 yaw 0 root 0 -76 -173 heading 0 age 4 flips 1 startles 0 swipes 0 polys 417
+CATFRAME 0 act0 1 frame 4669 yaw 0 root 0 -112 -173 heading 0 age 7 flips 1 startles 0 swipes 0 polys 438
+CATFRAME 0 act0 2 frame 4672 yaw 0 root 0 -130 -173 heading 0 age 10 flips 1 startles 0 swipes 0 polys 460
+CATFRAME 0 act0 3 frame 4675 yaw 0 root 0 -130 -173 heading 0 age 13 flips 1 startles 0 swipes 0 polys 452
+CATFRAME 0 act0 4 frame 4678 yaw 0 root 0 -112 -173 heading 0 age 16 flips 1 startles 0 swipes 0 polys 437
+CATFRAME 0 act0 5 frame 4681 yaw 0 root 0 -76 -173 heading 0 age 19 flips 1 startles 0 swipes 0 polys 387
+CATFRAME 0 act1 0 frame 4716 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 0 polys 324
+CATFRAME 0 act1 1 frame 4719 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 0 polys 339
+CATFRAME 0 act1 2 frame 4722 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 0 polys 347
+CATFRAME 0 act1 3 frame 4725 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 0 polys 336
+CATFRAME 0 act1 4 frame 4728 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 0 polys 327
+CATFRAME 0 act1 5 frame 4731 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 0 polys 323
+CATFRAME 0 act2 0 frame 4766 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 1 polys 332
+CATFRAME 0 act2 1 frame 4769 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 1 polys 324
+CATFRAME 0 act2 2 frame 4772 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 1 polys 331
+CATFRAME 0 act2 3 frame 4775 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 1 polys 329
+CATFRAME 0 act2 4 frame 4778 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 1 polys 322
+CATFRAME 0 act2 5 frame 4781 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 1 polys 325
+CATFRAME 1 orbit 0 frame 4823 yaw 0 root 0 0 -173 heading 0 age 0 flips 0 startles 0 swipes 0 polys 295
+CATFRAME 1 orbit 1 frame 4842 yaw 544 root 0 0 -173 heading 0 age 0 flips 0 startles 0 swipes 0 polys 306
+CATFRAME 1 orbit 2 frame 4860 yaw 1056 root 0 0 -173 heading 0 age 0 flips 0 startles 0 swipes 0 polys 260
+CATFRAME 1 orbit 3 frame 4878 yaw 1568 root 0 0 -173 heading 0 age 0 flips 0 startles 0 swipes 0 polys 235
+CATFRAME 1 orbit 4 frame 4896 yaw 2080 root 0 0 -173 heading 0 age 0 flips 0 startles 0 swipes 0 polys 221
+CATFRAME 1 orbit 5 frame 4914 yaw 2592 root 0 0 -173 heading 0 age 0 flips 0 startles 0 swipes 0 polys 229
+CATFRAME 1 orbit 6 frame 4932 yaw 3104 root 0 0 -173 heading 0 age 0 flips 0 startles 0 swipes 0 polys 266
+CATFRAME 1 orbit 7 frame 4950 yaw 3616 root 0 0 -173 heading 0 age 0 flips 0 startles 0 swipes 0 polys 307
+CATFRAME 1 act0 0 frame 4965 yaw 0 root 0 -76 -173 heading 0 age 4 flips 1 startles 0 swipes 0 polys 382
+CATFRAME 1 act0 1 frame 4968 yaw 0 root 0 -112 -173 heading 0 age 7 flips 1 startles 0 swipes 0 polys 404
+CATFRAME 1 act0 2 frame 4971 yaw 0 root 0 -130 -173 heading 0 age 10 flips 1 startles 0 swipes 0 polys 427
+CATFRAME 1 act0 3 frame 4974 yaw 0 root 0 -130 -173 heading 0 age 13 flips 1 startles 0 swipes 0 polys 416
+CATFRAME 1 act0 4 frame 4977 yaw 0 root 0 -112 -173 heading 0 age 16 flips 1 startles 0 swipes 0 polys 399
+CATFRAME 1 act0 5 frame 4980 yaw 0 root 0 -76 -173 heading 0 age 19 flips 1 startles 0 swipes 0 polys 338
+CATFRAME 1 act1 0 frame 5015 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 0 polys 302
+CATFRAME 1 act1 1 frame 5018 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 0 polys 307
+CATFRAME 1 act1 2 frame 5021 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 0 polys 315
+CATFRAME 1 act1 3 frame 5024 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 0 polys 308
+CATFRAME 1 act1 4 frame 5027 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 0 polys 296
+CATFRAME 1 act1 5 frame 5030 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 0 polys 294
+CATFRAME 1 act2 0 frame 5065 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 1 polys 303
+CATFRAME 1 act2 1 frame 5068 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 1 polys 300
+CATFRAME 1 act2 2 frame 5071 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 1 polys 301
+CATFRAME 1 act2 3 frame 5074 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 1 polys 309
+CATFRAME 1 act2 4 frame 5077 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 1 polys 302
+CATFRAME 1 act2 5 frame 5080 yaw 0 root 0 0 -173 heading 0 age 23 flips 1 startles 1 swipes 1 polys 301
+Lightrec RAM usage: IR 154 KiB, CODE 639 KiB, MIPS 120 KiB, TOTAL 3620 KiB, avg. IPI 5.289926

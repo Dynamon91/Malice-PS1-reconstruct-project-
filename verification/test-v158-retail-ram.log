@@ -1,0 +1,6 @@
+build
+PASS retail alloc/load: ELF highest allocated 801f4e80; PT_LOAD end 801f4e80; EXE padded end 801a6800; exact EXE embedded in BIN
+PASS boot metadata: entry 8007590c; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 45424 bytes (not runtime free memory)
+../malice-ps1-v158-cat-brush-clean/build
+PASS retail alloc/load: ELF highest allocated 801f4e80; PT_LOAD end 801f4e80; EXE padded end 801a6800; exact EXE embedded in BIN
+PASS boot metadata: entry 8007590c; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 45424 bytes (not runtime free memory)

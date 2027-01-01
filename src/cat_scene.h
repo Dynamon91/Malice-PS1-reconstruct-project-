@@ -250,6 +250,7 @@ static void cat_tquad(Pos a,Pos b,Pos c,Pos d,int u0,int v0,int u1,int v1){
  * C 375–381/460–470 and F 32/34: separate broad tail from small upright body.
  * Ring centers and hidden cross sections are inferred, not extracted geometry.
  */
+#include "cat_tail_mesh.h"
 static Pos cat_tail_joint(Pos p,int cp,int sp,int cy,int sy){
  int y=p.y+43,z=p.z-30;
  int yy=mul(cp,y)+mul(sp,z),zz=mul(cp,z)-mul(sp,y);
@@ -275,11 +276,8 @@ static void cat_draw(void){
  int angle=grounded?0:pond_air?pond_pitch[age]:(jump_age*178)&4095;
  cat_cp=icos(angle);cat_sp=isin(angle);
  static const short cs[8]={4096,2896,0,-2896,-4096,-2896,0,2896},sn[8]={0,2896,4096,2896,0,-2896,-4096,-2896};
- // Observed deep brush arch and low blunt end (C/J); angles/hidden profile inferred.
- static const short tz[7]={-240,-219,-174,-118,-56,-8,42};
- static const short tx[7]={20,53,85,79,51,29,17};
- static const short ty[7]={24,42,66,61,35,27,18};
- static const short tc[7]={-36,-63,-119,-137,-110,-59,-43};
+ // C375.50, C447.60, C460–463: elongated, tapering brush.
+ // Precomputed ring planes follow the bend without per-frame trig.
  static const short bz[4]={26,48,70,91},bx[4]={23,32,28,17},by[4]={23,31,25,18},bc[4]={-40,-50,-67,-99};
  Pos tail[7][8],body[4][8];
  int idle=mul(45,isin(g_trace.frames*92)),gait=alice_motion?mul(77,isin(steps*190)):idle;
@@ -291,7 +289,8 @@ static void cat_draw(void){
  for(int j=0;j<7;j++){
   int flex=mul(gait/2,isin((6-j)*320)),bob=alice_motion?mul(5,isin(steps*230+j*300)):0;
   for(int i=0;i<8;i++){
-  Pos p={flex+mul(tx[j],cs[i]),tc[j]+bob+mul(ty[j],sn[i]),tz[j]};
+  const short *v=cat_tail_rest[j][i];
+  Pos p={flex+v[0],bob+v[1],v[2]};
   tail[j][i]=cat_local(cat_tail_joint(p,cp,sp,cy,sy));
   }
  }
@@ -305,7 +304,7 @@ static void cat_draw(void){
   int safe=1;
   for(int j=0;j<7;j++)for(int i=0;i<8;i++)if(depth(tail[j][i])<108)safe=0;
   for(int j=0;j<4;j++)for(int i=0;i<8;i++)if(depth(body[j][i])<108)safe=0;
-  if(depth(cat_local(cat_tail_joint((Pos){0,-36,-246},cp,sp,cy,sy)))<108)safe=0;
+  if(depth(cat_local(cat_tail_joint(cat_tail_tip,cp,sp,cy,sy)))<108)safe=0;
   // Head and paws lie within 205 units of the flip center.
   if(safe)cat_model_fast=1;
  }
@@ -323,7 +322,7 @@ static void cat_draw(void){
   CAT_MODEL_TTRI(body[j][k],body[j+1][i],body[j+1][k],uu,v,u,vv,uu,vv);
  }
  // Closed tail tip and root. Body and tail overlap at retained root.
- Pos tip=cat_local(cat_tail_joint((Pos){0,-36,-246},cp,sp,cy,sy));
+ Pos tip=cat_local(cat_tail_joint(cat_tail_tip,cp,sp,cy,sy));
  // C447.6 rounded orange-red end above a narrow pale ventral edge.
  static const unsigned tip_color[8]={0xc94010,0xe5d6e1,0xdac6d5,0xa8320c,0x97270b,0xc13e10,0xe14a13,0xc83a0e};
  for(int i=0;i<8;i++){int k=(i+1)&7;tri(tip,tail[0][i],tail[0][k],tip_color[i]);}

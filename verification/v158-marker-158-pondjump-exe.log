@@ -1,0 +1,105 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-cat-brush-marker-v158/build/malice-calibration.exe[+cue] (1660928 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:11:10
+End 00:13:10 (sector 985)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 33 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+PASS V2 native title route traverses pillar, bridge, ramp, orb and beam
+PASS V2 24-second title phase and blinking upper demo label
+PASS V2 attract loops to New Game with no packet overflow
+PASS C selector shows 6 observed subcontinent values, 4 type/level examples, 16 area values
+PASS C title attract, selector row and observed code, unavailable guard, Continue preview
+move z 240 -> 680 pad=0 frames 2906 polys 455
+jump y -130 jumps 1 vy -2
+PASS jump/landing and orbit yaw 960, frames 2986, overflow 0
+PASS obstacle collision x 319 z 790 blocked 25 ticks
+PASS 600 emulated VBlanks, game ticks 300 max polygons 755, packet overflow 0
+PASS zoom and 3 model angles, yaw 2048
+PASS held-out camera view at player x187 z226
+PASS forest close-trunk approach and turn, x374 z292 clip events13499 polys438 overflow0
+PASS forest stability 600 VBlanks, updates 200 max polygons1070 overflow0
+warning approach x1001 z1106 flag1
+PASS striped barrier collision and warning at x1001 z1326
+PASS B double jump: quick tap peak 282, late tap peak 202
+PASS B L1 camera behind heading 1024
+PASS B R2 modifier: square/circle orbit, X distance, triangle lookaround
+PASS B square kick pose (no mushroom enemy yet)
+PASS B normal face blink frame 4483
+PASS B mode returns to separate A controls
+PASS A sandbox returns to C UI preview
+PASS C selector 6/1/2 loads partial cat forest
+PASS C cat flip lands; 5/5 distinct crystals collected mask 1f x-528 z883
+PASS C cat 600 VBlanks 600 ticks max 424 polys overflow 0
+PASS C cat reset restores five crystals
+PASS C cutaway duration 510 emulated VBlanks
+PASS C nest camera, caption, bird silhouette, freeze and return x0 z2500 mask 26, max 565 polys
+PASS C later clearing crystal collected, x176 z3501 mask 66, one nest visit
+witch path x176 z5415 mask 3e6
+PASS C witch 600 VBlanks, updates 300 max polygons 1315 overflow 0
+PASS C spore and mushroom cutaway 540 VBlanks, page9 auto return, player frozen
+PASS C eleven observed main dialogue pages, input freeze, return x0 z6108 mask 7e6
+PASS C circle startle and square swipe distinct edge-triggered actions
+PASS C witch doorway solid, no repeated dialogue at door x0 z6680
+PASS C witch revisit missing-ingredients response, quest not invented
+mushroom launch x-638 z6097 y0
+mushroom first x-836 z6097 y-80 landings 1
+mushroom second x-1056 z6097 y-155 landings 2
+mushroom third x-1221 z6207 y-225 landings 3
+PASS C three ascending mushroom landings (-80,-155,-225), walk off to ground
+side route x-4268 z5954 mask1ffe6
+PASS C side route, ivy arch and six additional pickups
+pond first x-4587 z5954 y-18 landings 1
+pond second x-4972 z5954 y-18 landings 2
+pond cluster x-5214 z5954 y-18
+pond cap x-5423 z5954 y-108 landings 3
+PASS C pond edge contact, two lily pads, and raised blue platform
+PASS C pond 600 VBlanks, updates 300 max polygons 929 overflow 0
+PONDJUMP 0 frame 10151 root -5423 -108 5954 yaw 3072 heading 3072 age 18 vy 0 flips 6 landings 3 mask 1ffe6 picks 14 contacts 1 overflow 0 polys 468
+PONDJUMP 1 frame 10152 root -5423 -108 5954 yaw 3072 heading 3072 age 18 vy 0 flips 6 landings 3 mask 1ffe6 picks 14 contacts 1 overflow 0 polys 474
+PONDJUMP 3 frame 10154 root -5445 -150 5976 yaw 3072 heading 3584 age 2 vy -18 flips 7 landings 3 mask 1ffe6 picks 14 contacts 1 overflow 0 polys 484
+PONDJUMP 5 frame 10156 root -5467 -184 5998 yaw 3072 heading 3584 age 4 vy -14 flips 7 landings 3 mask 1ffe6 picks 14 contacts 1 overflow 0 polys 492
+PONDJUMP 7 frame 10158 root -5489 -210 6020 yaw 3072 heading 3584 age 6 vy -10 flips 7 landings 3 mask 1ffe6 picks 14 contacts 1 overflow 0 polys 497
+PONDJUMP 9 frame 10160 root -5511 -228 6042 yaw 3072 heading 3584 age 8 vy -6 flips 7 landings 3 mask 1ffe6 picks 14 contacts 1 overflow 0 polys 498
+PONDJUMP 11 frame 10162 root -5533 -238 6064 yaw 3072 heading 3584 age 10 vy -2 flips 7 landings 3 mask 1ffe6 picks 14 contacts 1 overflow 0 polys 513
+PONDJUMP 13 frame 10164 root -5555 -240 6086 yaw 3072 heading 3584 age 12 vy 2 flips 7 landings 3 mask 1ffe6 picks 14 contacts 1 overflow 0 polys 509
+PONDJUMP 15 frame 10166 root -5566 -234 6097 yaw 3072 heading 3584 age 14 vy 6 flips 7 landings 3 mask 1ffe6 picks 14 contacts 1 overflow 0 polys 501
+PONDJUMP 17 frame 10168 root -5577 -220 6097 yaw 3072 heading 3072 age 16 vy 10 flips 7 landings 3 mask 3ffe6 picks 15 contacts 1 overflow 0 polys 500
+PONDJUMP 19 frame 10170 root -5599 -198 6097 yaw 3072 heading 3072 age 18 vy 14 flips 7 landings 3 mask 3ffe6 picks 15 contacts 1 overflow 0 polys 510
+PONDJUMP 21 frame 10172 root -5610 -168 6097 yaw 3072 heading 3072 age 20 vy 18 flips 7 landings 3 mask 3ffe6 picks 15 contacts 1 overflow 0 polys 473
+PONDJUMP 23 frame 10174 root -5610 -130 6097 yaw 3072 heading 3072 age 22 vy 22 flips 7 landings 3 mask 3ffe6 picks 15 contacts 1 overflow 0 polys 465
+PONDJUMP 25 frame 10176 root -5610 -84 6097 yaw 3072 heading 3072 age 24 vy 26 flips 7 landings 3 mask 3ffe6 picks 15 contacts 1 overflow 0 polys 409
+PONDJUMP 27 frame 10178 root -5610 -30 6097 yaw 3072 heading 3072 age 26 vy 30 flips 7 landings 3 mask 3ffe6 picks 15 contacts 1 overflow 0 polys 350
+PONDJUMP 29 frame 10180 root -5610 0 6097 yaw 3072 heading 3072 age 27 vy 0 flips 7 landings 3 mask 3ffe6 picks 15 contacts 2 overflow 0 polys 350
+PONDJUMP 31 frame 10182 root -5610 0 6097 yaw 3072 heading 3072 age 27 vy 0 flips 7 landings 3 mask 3ffe6 picks 15 contacts 2 overflow 0 polys 350
+PASS C sampled pond cap jump and first crystal, natural landing unchanged
+PONDJUMP 101 frame 10183 root -5610 0 6097 yaw 3072 heading 3072 age 27 vy 0 flips 7 landings 3 mask 3ffe6 picks 15 contacts 2 overflow 0 polys 407
+PONDJUMP 107 frame 10189 root -5610 -102 6097 yaw 3072 heading 3072 age 6 vy -10 flips 8 landings 3 mask 3ffe6 picks 15 contacts 2 overflow 0 polys 467
+PONDJUMP 113 frame 10195 root -5610 -132 6097 yaw 3072 heading 3072 age 12 vy 2 flips 8 landings 3 mask 3ffe6 picks 15 contacts 2 overflow 0 polys 468
+PONDJUMP 117 frame 10199 root -5610 -112 6097 yaw 3072 heading 3072 age 16 vy 10 flips 8 landings 3 mask 3ffe6 picks 15 contacts 2 overflow 0 polys 465
+PONDJUMP 121 frame 10203 root -5610 -60 6097 yaw 3072 heading 3072 age 20 vy 18 flips 8 landings 3 mask 3ffe6 picks 15 contacts 2 overflow 0 polys 409
+PONDJUMP 127 frame 10209 root -5610 0 6097 yaw 3072 heading 3072 age 23 vy 0 flips 8 landings 3 mask 3ffe6 picks 15 contacts 3 overflow 0 polys 350
+PASS C separate water-origin flip and landing preserved
+Lightrec RAM usage: IR 197 KiB, CODE 931 KiB, MIPS 177 KiB, TOTAL 4011 KiB, avg. IPI 5.259244

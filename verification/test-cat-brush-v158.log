@@ -1,0 +1,9 @@
+PASS deterministic 56 ring vertices plus cap; longitudinal order exact, root ring exact, conservative articulated radius 333.88<345; all other model materials and gameplay source unchanged
+PASS exe: 106 actual normal camera/orbit/action/pond images, 246976 changed tail-marker pixels only, zero marker edge contact, 106 normalized state records exact (51 polygon-work samples), 240 controller checks
+PASS exe: 64 previous day foliage/foe images and512 state records exact; cat boundary/gait/jump/retreat records exact; five measured update rates retained, no overflow
+PASS cue: 106 actual normal camera/orbit/action/pond images, 246976 changed tail-marker pixels only, zero marker edge contact, 106 normalized state records exact (51 polygon-work samples), 240 controller checks
+PASS cue: 64 previous day foliage/foe images and512 state records exact; cat boundary/gait/jump/retreat records exact; five measured update rates retained, no overflow
+PASS 320 full controller-suite images: 32 inspected cat-tail-local changes, 75680 pixels, 288 byte-identical
+PASS local overhead brush aspect pondjump-00 [(69, 89), (46, 89)] ratios 0.775 0.517
+PASS local overhead brush aspect pondjump-25 [(70, 88), (48, 85)] ratios 0.795 0.565
+PASS C447.60 local source crop (48, 117) ratio 0.41 directional only; camera and pose not identical
