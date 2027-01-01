@@ -1,0 +1,19 @@
+PASS only the local fitted vest, pale waist, two bent slim arm/glove lofts and vest shading change; hand anchor, head, legs, wings, tether, collision and controls exact
+PASS closed vest: 32 vertices, 60 triangles, 90 undirected edges; every directed edge paired
+PASS closed arm: 26 vertices, 48 triangles, 72 undirected edges; every directed edge paired
+PASS exe wingcrest: 80 matched actual frames, 80 upper-body changes (72667 pixels), normalized actual route records exact
+PASS exe wingmodel: 67 matched actual frames, 67 upper-body changes (42431 pixels), normalized actual route records exact
+PASS exe winglate: 68 matched actual frames, 66 upper-body changes (32112 pixels), normalized actual route records exact
+PASS exe: idle rate 200/600 unchanged, late 329 updates 1040→967 VBlanks, zero dropped packets and lower peak packet bytes
+PASS cue wingcrest: 80 matched actual frames, 80 upper-body changes (72667 pixels), normalized actual route records exact
+PASS cue wingmodel: 67 matched actual frames, 67 upper-body changes (42431 pixels), normalized actual route records exact
+PASS cue winglate: 68 matched actual frames, 66 upper-body changes (32112 pixels), normalized actual route records exact
+PASS cue: idle rate 200/600 unchanged, late 329 updates 1040→967 VBlanks, zero dropped packets and lower peak packet bytes
+PASS run: visible local green pixels175→62 (short fitted vest), selected source palette distance 1032→255
+PASS advance-0240: visible local green pixels175→62 (short fitted vest), selected source palette distance 774→390
+PASS tunnel: observed red glove pixels appear in actual upper-body support, 0→52
+PASS advance-0240: observed red glove pixels appear in actual upper-body support, 0→9
+PASS advance-0080: observed red glove pixels appear in actual upper-body support, 0→14
+PASS exe: all 240 controls and six bird records exact
+PASS cue: all 240 controls and six bird records exact
+PASS full suite: 320 frames, 22 wing-only changed (10964 pixels), 298 byte-identical; EXE/CUE exact

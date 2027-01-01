@@ -406,6 +406,66 @@ static __attribute__((noinline)) void wing_boot_draw(int side,int k,unsigned col
  }
  cull_back=oc;
 }
+// C204 and C248: fitted dark green sleeveless top, narrow pale
+// midriff and asymmetric slim arms with red gloves. The source
+// left hand stays at the established tether anchor.
+static __attribute__((noinline)) void wing_vest_draw(void){
+ enum{R=5,N=6};
+ static const short yy[]={-70,-75,-82,-94,-108};
+ static const short rx[]={10,12,14,19,16},rz[]={8,10,12,15,12};
+ WingFoldVert r[R][N],bottom=wing_fold_vert((Pos){0,-70,0}),top=wing_fold_vert((Pos){0,-108,0});
+ for(int j=0;j<R;j++)for(int i=0;i<N;i++){int a=i*4096/N;r[j][i]=wing_fold_vert((Pos){mul(rx[j],icos(a)),yy[j],mul(rz[j],isin(a))});}
+ int oc=cull_back;cull_back=1;
+ int gold=clamp(170-abs_i(player.z-6650),0,170);
+ unsigned cloth=((12+gold*55/170)<<16)|((56+gold*55/170)<<8)|(12+gold*8/170);
+ for(int i=0;i<N;i++){
+  int n=(i+1)%N,l=209+mul(39,isin(i*4096/N-1024));
+  unsigned skin=wing_boot_tint(0xa6a27d,l),vest=wing_boot_tint(cloth,l),edge=wing_boot_tint(0x306139,l);
+  wing_fold_tri(&bottom,&r[0][i],&r[0][n],0,0,0,0,0,0,skin,0);
+  for(int j=0;j<R-1;j++){
+   unsigned c=j<2?skin:vest;
+   wing_fold_tri(&r[j][n],&r[j][i],&r[j+1][n],0,0,0,0,0,0,c,0);
+   wing_fold_tri(&r[j][i],&r[j+1][i],&r[j+1][n],0,0,0,0,0,0,c,0);
+  }
+  wing_fold_tri(&r[R-1][n],&r[R-1][i],&top,0,0,0,0,0,0,edge,0);
+ }
+ cull_back=oc;
+}
+static __attribute__((noinline)) void wing_upper_arm_draw(int side,int red){
+ Pos shoulder={side*17,-105,0},elbow,hand;
+ if(side<0){elbow=(Pos){-30,-77,4};hand=(Pos){-44,-86,10};}
+ else{
+  int swing=wing_tutorial?0:mul(5,isin(wing_flap*120+1024));
+  elbow=(Pos){31,-83,swing};hand=(Pos){37,-61,5+swing};
+ }
+ // A continuous narrow bent loft rather than two capped cylinders.
+ // The glove centre on the held side remains the exact tether anchor.
+ Pos wrist={elbow.x+(hand.x-elbow.x)*3/4,elbow.y+(hand.y-elbow.y)*3/4,elbow.z+(hand.z-elbow.z)*3/4};
+ Pos center[]={shoulder,elbow,wrist,hand};
+ Pos tip={hand.x+(hand.x-elbow.x)/4,hand.y+(hand.y-elbow.y)/4,hand.z+(hand.z-elbow.z)/4};
+ static const short widths[]={6,4,3,5};
+ WingFoldVert r[4][6],start=wing_fold_vert(shoulder),end=wing_fold_vert(tip);
+ for(int j=0;j<4;j++){
+  Pos p=j?center[j-1]:center[0],q=j<3?center[j+1]:tip,rr[6];
+  tail_ring(rr,center[j],q.x-p.x,q.y-p.y,widths[j],widths[j]);
+  for(int i=0;i<6;i++)r[j][i]=wing_fold_vert(rr[i]);
+ }
+ unsigned sleeve=0x797e70,skin=0xa7a98c;
+ unsigned glove=((132+red*100/256)<<16)|((39-red*25/256)<<8)|(25-red*18/256);
+ int oc=cull_back;cull_back=1;
+ for(int i=0;i<6;i++){
+  int n=(i+1)%6,l=220+mul(28,icos(i*4096/6-1024));
+  unsigned cl=wing_boot_tint(sleeve,l),cs=wing_boot_tint(skin,l),cg=wing_boot_tint(glove,l);
+  wing_fold_tri(&start,&r[0][i],&r[0][n],0,0,0,0,0,0,cl,0);
+  for(int j=0;j<3;j++){
+   unsigned c=j==0?cl:j==1?cs:cg;
+   wing_fold_tri(&r[j][n],&r[j][i],&r[j+1][n],0,0,0,0,0,0,c,0);
+   wing_fold_tri(&r[j][i],&r[j+1][i],&r[j+1][n],0,0,0,0,0,0,c,0);
+  }
+  wing_fold_tri(&r[3][n],&r[3][i],&end,0,0,0,0,0,0,cg,0);
+ }
+ cull_back=oc;
+}
 static void wing_rider_draw(void){
  alice_cs=icos(alice_heading);alice_sn=isin(alice_heading);alice_blink=g_trace.frames%115>=109?64:0;
  cull_back=0;
@@ -422,10 +482,9 @@ static void wing_rider_draw(void){
  }
  wing_rider_head(bob,red);
  a_ell(0,-109-bob,2,24,9,23,0xa9a277);
- a_ell(0,-82,0,21,28,16,0x6f9566);a_ell(0,-61,0,17,11,15,0x152744);
+ wing_vest_draw();a_ell(0,-61,0,17,11,15,0x152744);
  for(int side=-1;side<=1;side+=2){
-  a_limb((Pos){side*17,-109,0},(Pos){side*41,-88,7},7,5,0xc3b577);
-  a_ell(side*44,-86,10,7,7,7,0xf6c84c);
+  wing_upper_arm_draw(side,red);
   int k=wing_tutorial?0:mul(11,isin(wing_flap*120+side*1024));
   a_limb((Pos){side*11,-57,0},(Pos){side*30,-15,k},8,6,0x142444);
   wing_boot_draw(side,k,boot);
