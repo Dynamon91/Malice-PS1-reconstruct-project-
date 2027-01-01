@@ -1,0 +1,8 @@
+PASS only local creature rendering altered; all attack/AI, player geometry, collision and distant renderer unchanged
+PASS exe creature: 42 views, 35 creature-only changes (11214 pixels), actual omissions identical, all guest states and zero drops exact
+PASS exe creature-orbit: 19 views, 18 creature-only changes (13284 pixels), actual omissions identical, all guest states and zero drops exact
+PASS exe: all 240 controls and six bird records exact
+PASS cue creature: 42 views, 35 creature-only changes (11214 pixels), actual omissions identical, all guest states and zero drops exact
+PASS cue creature-orbit: 19 views, 18 creature-only changes (13284 pixels), actual omissions identical, all guest states and zero drops exact
+PASS cue: all 240 controls and six bird records exact
+PASS full suite: 320 frames, 9 day-only changes 2342 pixels; remaining byte-identical; EXE/CUE exact

@@ -815,7 +815,7 @@ static void day_islet(int x,int z,int radius,int height){
  for(int i=0;i<8;i++){int k=(i+1)&7;ttri((Pos){x,-height,z},a[i],a[k],31,31,(i&1)?0:63,0,(k&1)?0:63,63);f_texquad(a[i],a[k],b[i],b[k],64,64,127,127);}
  if(g_trace.polys>before)day_far_islets++;tpage=old;
 }
-static void day_creature(void){
+static __attribute__((noinline)) void day_creature_distant(void){
  if(day_enemy&&!day_enemy_timer)return;
  int x=DAY_ENEMY_X,z=DAY_ENEMY_Z,y=-mul(8,isin(g_trace.frames*180));
  if(day_enemy){y-=mul(95,isin((28-day_enemy_timer)*2048/28));x+=(28-day_enemy_timer)*4;}
@@ -823,6 +823,76 @@ static void day_creature(void){
  Pos a[6],b[6];for(int i=0;i<6;i++){int ang=i*683;a[i]=(Pos){x+mul(44,icos(ang)),y-65,z+mul(43,isin(ang))};b[i]=(Pos){x+mul(29,icos(ang)),y-28,z+mul(27,isin(ang))};}
  for(int i=0;i<6;i++){int k=(i+1)%6;tri((Pos){x,y-87,z},a[i],a[k],(i&1)?0x8429ad:0x9b48cc);quad(a[i],a[k],b[i],b[k],0x68368c);tri((Pos){x,y-5,z},b[i],b[k],0x438eaa);}
  for(int s=-1;s<=1;s+=2)box(x+22*s,y,z,10,18,14,0x18272c);
+}
+/* C590.0--591.2: squat purple-capped creature, pale underside
+ * at rest, blue upright body and four dark paddle-like appendages when
+ * active. Visual response only; no original rig, identity or new AI claim. */
+static Pos day_creature_p(int x,int y,int z,int ang,int r,int h){
+ return (Pos){x+mul(r,isin(ang)),y+h,z+mul(r,icos(ang))};
+}
+static uint32_t day_creature_colour(uint32_t a,uint32_t b,int mix){
+ unsigned r=((a>>16)* (128-mix)+(b>>16)*mix)>>7;
+ unsigned g=((((a>>8)&255)*(128-mix)+((b>>8)&255)*mix)>>7);
+ unsigned bl=(((a&255)*(128-mix)+(b&255)*mix)>>7);
+ return (r<<16)|(g<<8)|bl;
+}
+static __attribute__((noinline)) void day_creature_near(void){
+ if(day_enemy&&!day_enemy_timer)return;
+ int x=DAY_ENEMY_X,z=DAY_ENEMY_Z,y=-mul(8,isin(g_trace.frames*180));
+ if(day_enemy){y-=mul(95,isin((28-day_enemy_timer)*2048/28));x+=(28-day_enemy_timer)*4;}
+ int dx=player.x-x,dz=player.z-z;
+ int alert=day_enemy?128:clamp((260-abs_i(dx)-abs_i(dz))*128/150,0,128);
+ int face=abs_i(dx)*2<abs_i(dz)?(dz>=0?0:2048):abs_i(dz)*2<abs_i(dx)?(dx>=0?1024:3072):(dx>=0?(dz>=0?512:1536):(dz>=0?3584:2560));
+ int h=34+alert*64/128,capy=-h;
+ Pos bodytop[8],bodybase[8],capcrown[8],caprim[8],capunder[8];
+ for(int i=0;i<8;i++){
+  int ang=i*512;
+  bodytop[i]=day_creature_p(x,y,z,ang,25,capy);
+  bodybase[i]=day_creature_p(x,y,z,ang,39+alert/32,-4);
+  capcrown[i]=day_creature_p(x,y,z,ang,30,capy-21+alert*5/128);
+  caprim[i]=day_creature_p(x,y,z,ang,56,capy-6);
+  capunder[i]=day_creature_p(x,y,z,ang,43,capy+4);
+ }
+ Pos top={x,y+capy-25+alert*6/128,z},under={x,y+capy+8,z};
+ unsigned pale=day_creature_colour(0xa6c0bf,0x235f9b,alert),shade=day_creature_colour(0x536d78,0x163758,alert);
+ for(int i=0;i<8;i++){
+  int k=(i+1)&7;
+  quad(bodytop[i],bodytop[k],bodybase[i],bodybase[k],(i&1)?shade:pale);
+  tri(top,capcrown[i],capcrown[k],i==2?0xa449b7:(i&1)?0x501473:0x77268f);
+  quad(capcrown[i],capcrown[k],caprim[i],caprim[k],(i&1)?0x54146f:0x7d279c);
+  quad(caprim[i],caprim[k],capunder[i],capunder[k],(i&1)?0x361353:0x4c1b67);
+  tri(under,capunder[k],capunder[i],0x43195d);
+ }
+ if(alert>=20){
+  // Dark face markings on the blue body; camera-facing side follows
+  // the existing centre and not an independent collision entity.
+  int rr=35+alert/40,side=12,yy=y-h*3/5;
+  int cs=icos(face),sn=isin(face);
+  for(int sign=-1;sign<=1;sign+=2){
+   Pos p={x+mul(rr,sn)+mul(side*sign,cs),yy,z+mul(rr,cs)-mul(side*sign,sn)};
+   Pos a={p.x-mul(5,cs),p.y-6,p.z+mul(5,sn)},b={p.x+mul(5,cs),p.y-6,p.z-mul(5,sn)};
+   Pos c={p.x-mul(4,cs),p.y+5,p.z+mul(4,sn)},d={p.x+mul(4,cs),p.y+5,p.z-mul(4,sn)};
+   quad(a,b,c,d,0x101b2a);
+  }
+  Pos p={x+mul(rr+2,sn),yy+14,z+mul(rr+2,cs)};
+  quad((Pos){p.x-mul(9,cs),p.y-2,p.z+mul(9,sn)},(Pos){p.x+mul(9,cs),p.y-2,p.z-mul(9,sn)},(Pos){p.x-mul(6,cs),p.y+3,p.z+mul(6,sn)},(Pos){p.x+mul(6,cs),p.y+3,p.z-mul(6,sn)},0x192a3a);
+ }
+ for(int i=0;i<4;i++){
+  int ang=face+512+i*1024,spread=26+alert*75/128;
+  int sway=mul(alert/10,isin(g_trace.frames*150+i*713)),h2=-7-alert*22/128+sway;
+  Pos a=day_creature_p(x,y,z,ang-100,29,-h/4),
+      b=day_creature_p(x,y,z,ang+100,29,-h/4),
+      c=day_creature_p(x,y,z,ang-220,spread-6,h2),
+      d=day_creature_p(x,y,z,ang+220,spread-6,h2),
+      e=day_creature_p(x,y,z,ang,spread+5,h2+4);
+  quad(a,b,c,d,0x101821);tri(c,d,e,0x142127);
+ }
+}
+/* Preserve the legacy distant path and its pacing outside this
+ * source-documented local encounter. */
+static void day_creature(void){
+ if(player.z>1800){day_creature_distant();return;}
+ day_creature_near();
 }
 /* Four distinct silhouettes. Radii, top y and conservative gameplay
  * support are independent: all eight top edges enclose the old support.
