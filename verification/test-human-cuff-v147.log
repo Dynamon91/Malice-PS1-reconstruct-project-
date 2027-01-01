@@ -1,0 +1,44 @@
+PASS source limited to forearm drawing, common omitted source exact; other mesh/texture/animation/control code unchanged
+PASS exe: winglate (68, 0, 0, 0), native gameplay records exact except render-work counters
+PASS exe: wingmodel (67, 0, 0, 0), native gameplay records exact except render-work counters
+PASS exe: escortpacket (352, 253, 7786, 95), native gameplay records exact except render-work counters
+PASS exe: escortfirstpacket (32, 26, 952, 87), native gameplay records exact except render-work counters
+PASS exe: sandplant (23, 20, 1012, 124), native gameplay records exact except render-work counters
+PASS exe: sandrock (21, 21, 1001, 119), native gameplay records exact except render-work counters
+PASS exe: sandlight (25, 24, 957, 120), native gameplay records exact except render-work counters
+PASS exe: firecorridor (58, 57, 3504, 171), native gameplay records exact except render-work counters
+PASS exe: fireleaf (31, 27, 1278, 120), native gameplay records exact except render-work counters
+PASS exe: fireoverhead (38, 38, 1879, 160), native gameplay records exact except render-work counters
+PASS exe: mooncorridor (56, 42, 3124, 158), native gameplay records exact except render-work counters
+PASS exe: humanexact (8, 8, 251, 52), native gameplay records exact except render-work counters
+PASS exe: humanwalk (31, 30, 165, 31), native gameplay records exact except render-work counters
+PASS exe: moonload (9, 1, 54, 54), native gameplay records exact except render-work counters
+PASS exe: sandrocklate (12, 12, 251, 84), native gameplay records exact except render-work counters
+PASS exe: fireboundary (24, 23, 866, 85), native gameplay records exact except render-work counters
+PASS exe: witchactor (12, 0, 0, 0), native gameplay records exact except render-work counters
+PASS exe: witch-idle (32, 0, 0, 0), native gameplay records exact except render-work counters
+PASS exe: riddlepose (409, 0, 0, 0), native gameplay records exact except render-work counters
+PASS exe: route totals [1308, 582, 23080, 1460]; gameplay records exact except render-work counters
+PASS exe: 8 absolute-frame orbit views; old/new/common-omitted support restricted to forearm region
+PASS cue: winglate (68, 0, 0, 0), native gameplay records exact except render-work counters
+PASS cue: wingmodel (67, 0, 0, 0), native gameplay records exact except render-work counters
+PASS cue: escortpacket (352, 253, 7786, 95), native gameplay records exact except render-work counters
+PASS cue: escortfirstpacket (32, 26, 952, 87), native gameplay records exact except render-work counters
+PASS cue: sandplant (23, 20, 1012, 124), native gameplay records exact except render-work counters
+PASS cue: sandrock (21, 21, 1001, 119), native gameplay records exact except render-work counters
+PASS cue: sandlight (25, 24, 957, 120), native gameplay records exact except render-work counters
+PASS cue: firecorridor (58, 57, 3504, 171), native gameplay records exact except render-work counters
+PASS cue: fireleaf (31, 27, 1278, 120), native gameplay records exact except render-work counters
+PASS cue: fireoverhead (38, 38, 1879, 160), native gameplay records exact except render-work counters
+PASS cue: mooncorridor (56, 42, 3124, 158), native gameplay records exact except render-work counters
+PASS cue: humanexact (8, 8, 251, 52), native gameplay records exact except render-work counters
+PASS cue: humanwalk (31, 30, 165, 31), native gameplay records exact except render-work counters
+PASS cue: moonload (9, 1, 54, 54), native gameplay records exact except render-work counters
+PASS cue: sandrocklate (12, 12, 251, 84), native gameplay records exact except render-work counters
+PASS cue: fireboundary (24, 23, 866, 85), native gameplay records exact except render-work counters
+PASS cue: witchactor (12, 0, 0, 0), native gameplay records exact except render-work counters
+PASS cue: witch-idle (32, 0, 0, 0), native gameplay records exact except render-work counters
+PASS cue: riddlepose (409, 0, 0, 0), native gameplay records exact except render-work counters
+PASS cue: route totals [1308, 582, 23080, 1460]; gameplay records exact except render-work counters
+PASS cue: 8 absolute-frame orbit views; old/new/common-omitted support restricted to forearm region
+PASS 332 actual root views 184 changed4994 pixels, max111,148 exact

@@ -321,6 +321,20 @@ static void day_a_hand(Pos w,int side,int gripping){
  }
  a_tri((Pos){w.x-side*r,w.y,w.z},(Pos){w.x-side*(r+5),w.y+(gripping?6:9),w.z+2},(Pos){w.x-side*(r-3),w.y+end,w.z+5},0xf3efda);
 }
+/* C730 and user-10/11 show ivory glove material extending from
+ * the hand onto the lower forearm. Keep the existing actual joints,
+ * two six-sided bands at the same primitive budget as the old capped
+ * cylinder; endpoints overlap the adjacent upper arm and hand. */
+static void day_a_forearm(Pos p,Pos q){
+ enum{N=6};Pos mid={(p.x*3+q.x*2)/5,(p.y*3+q.y*2)/5,(p.z*3+q.z*2)/5};
+ Pos center[3]={p,mid,q},r[3][N];const int radius[3]={6,7,8};
+ for(int j=0;j<3;j++)for(int i=0;i<N;i++){int ang=i*4096/N;
+  r[j][i]=(Pos){center[j].x+mul(radius[j],icos(ang)),center[j].y,center[j].z+mul(radius[j],isin(ang))};}
+ for(int i=0;i<N;i++){int n=(i+1)%N,light=190+mul(55,icos(i*683-1024));
+  a_quad(r[0][i],r[0][n],r[1][i],r[1][n],tint(0xebaa72,light));
+  a_quad(r[1][i],r[1][n],r[2][i],r[2][n],tint(0xfff5dc,light+18));
+ }
+}
 static void day_a_body(int walk,int bob,int hair){
  // Source C724--731 and C1307--1313 show a wider moving stride,
  // alternating lifted foot and bent airborne legs. This is a local
@@ -350,7 +364,7 @@ static void day_a_body(int walk,int bob,int hair){
    else {elbow=(Pos){30,-86,4};wrist=grip;}
   }
   day_a_sleeve(shoulder);
-  a_limb(elbow,wrist,6,5,0xebaa72);a_limb(shoulder,elbow,7,6,0xe2a36d);
+  day_a_forearm(elbow,wrist);a_limb(shoulder,elbow,7,6,0xe2a36d);
   day_a_hand(wrist,side,side>0&&!sand_mode&&!fire_mode);
   Pos hip={side*10,-57-bob,0},knee={side*(stance-3),-30-bob-lift/2,w},ankle={side*stance,-11-lift,w*2};
   if(!grounded&&day_riding!=1){
