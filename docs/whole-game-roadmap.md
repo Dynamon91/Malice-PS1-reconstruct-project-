@@ -608,3 +608,17 @@ Verification reliability: five critical assertion-based Python checks now explic
 Independent clean EXE/BIN/CUE byte-identical across different source modification times and timezones; 798 matching disc sectors. Native highest allocated address 0x801e0e64 leaves a 127,372-byte geometric gap to the configured stack, not measured runtime free RAM. Tested in PCSX-ReARMed HLE, not physical PS1.
 
 See [evidence notes](wing-material-v169.md).
+
+### v0.170 — Animated amber leading crest
+
+The user-supplied original PS1 recording C174–201 shows a repeated warm stacked shape on the leading form: two amber lobes, a dark narrow seam, and a rounded top that alternates from reddish brown to gold with a shorter, broader pose. Exact identity and original rig remain unknown. The previously narrow, dark static crest is replaced by a closed native 56-vertex, 108-triangle mesh (162 undirected edges), with an anchored lower stem and locally varying warm colour and squash. The tether anchors, body, rider, collision and controls remain intact.
+
+Dense sampling (120 source frames C180–185 at 24 fps) reveals the local recurrence at 10–11/21 frames rather than the aliased several-second pattern from sparse samples. An independent 96-frame sequence C195–199 confirms it. The native cycle approximates 0.44 s at the measured idle update rate, with strong observed repeat correlations at nine/eighteen actual idle updates (0.985/0.940). Local warm RGB percentile distances decrease from 518 to 133 and from 528 to 119 on held-out C199–201 samples. The native warm-mask median box changes from 18×33 to 22×27 pixels, versus approximately 18×24 scaled source pixels. Camera and pose are not matched, so these are local directional measurements, not exact original geometry or an overall fidelity score.
+
+The first broad/bright variant was overly wide. The corrected-phase uncached variant slowed the 329 late-moving updates to 1,115 VBlanks versus 1,094 previously. A local world-space GTE projection cache retains all 215 paired images and packet records byte-identically to that uncached geometry while improving the late route to 1,067 VBlanks. Idle pace remains 200 updates per 600 VBlanks, with peak packet changes 40,932→40,512, 45,180→44,740 and 42,760→42,320 bytes and no drops.
+
+Per format, 215 actual views (80 idle cycle, 67 early and 68 late) have 212 crest-local changes totalling 76,774 pixels within paired actual omission support. Normalized guest states, all 240 controls and six bird records are exact. Among 320 ordinary full-suite images, 22 wing-only frames change by 6,264 pixels and 298 are byte-identical; EXE/CUE agree.
+
+Independent clean EXE/BIN/CUE byte-identical across changed source timestamps and timezones; 798 matching sectors. Native highest allocated address 0x801e11f4 leaves a 126,460-byte geometric gap to the configured stack, not measured runtime free RAM. Tested in PCSX-ReARMed HLE, not physical PS1.
+
+See [evidence notes](wing-crest-v170.md).

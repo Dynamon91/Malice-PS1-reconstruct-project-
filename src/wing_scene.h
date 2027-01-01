@@ -431,6 +431,17 @@ static void wing_lead_loft(int x,int y,int z,int count,const short *xs,const sho
   wa_gtri(ring[j][n],ring[j+1][n],ring[j+1][i],tint(cols[j],ln),tint(cols[j+1],ln),tint(cols[j+1],l));
  }
 }
+// Cache the local world-space crest projections without changing the
+// existing rider-local path or native near-plane fallback.
+static WingFoldVert wing_crest_vert(Pos p){
+ WingFoldVert v;v.pos=p;v.z=depth(p);
+ SVECTOR vv={p.x,p.y,p.z,0};uint32_t xy;
+ gte_ldv0(&vv);gte_rtps();gte_stsxy(&xy);
+ v.x=(short)xy;v.y=(short)(xy>>16);return v;
+}
+static void wing_crest_tri(const WingFoldVert*a,const WingFoldVert*b,const WingFoldVert*c,unsigned col){
+ wing_fold_tri(a,b,c,0,0,0,0,0,0,col,0);
+}
 static void wing_leading_form(int x,int z){
  // Irregular tapered, low torso and raised warm head/neck.
  static const short bx[]={0,0,-3,-9,-8,-2,9,13},by[]={-57,-32,-3,3,7,9,6,3},bz[]={-57,-40,-16,11,37,62,93,110},brx[]={0,26,50,53,45,38,21,0},bry[]={0,29,44,41,38,33,22,0};
@@ -439,17 +450,38 @@ static void wing_leading_form(int x,int z){
  static const short hx[]={0,-1,-2,0,1,1},hy[]={-9,-6,-2,6,7,13},hz[]={-38,-31,-15,3,17,28},hrx[]={0,17,26,28,21,0},hry[]={0,18,31,33,25,0};
  static const unsigned hc[]={0x25101a,0x81511b,0x7a4116,0x48250d,0x542619,0x2a1110};
  wing_lead_loft(x-26,-151,z-11,6,hx,hy,hz,hrx,hry,hc);
- // Elevated segmented warm crest, visible above the rear rider in C174.
- // Use native 8-sided horizontal rings; taper and shade each segment.
+ // C174--198.5 shows a repeating warm stacked form: two broad
+ // amber lobes with a narrow dark separation and a rounded top that
+ // alternates gold and reddish brown. Its exact identity and rig are
+ // unresolved. Approximate the observed cycle, retaining the tether root.
  {
-  static const short yy[]={-143,-168,-183,-204,-222,-247,-272};
-  static const short rx[]={21,27,17,29,17,20,0},rz[]={24,28,18,26,17,18,0};
-  static const unsigned col[]={0x382012,0x704013,0x9b6b22,0x825219,0x442510,0x8c3216,0x3a1510};
-  Pos r[7][6];
-  for(int j=0;j<7;j++)for(int i=0;i<6;i++){int a=i*4096/6;r[j][i]=(Pos){x-26+mul(rx[j],icos(a))+(j>3?5:0),yy[j],z-20+mul(rz[j],isin(a))-j};}
-  for(int j=0;j<6;j++)for(int i=0;i<6;i++){int n=(i+1)%6,l=100+mul(37,isin(i*4096/6-1024));
-   quad(r[j][i],r[j][n],r[j+1][i],r[j+1][n],tint(col[j],l));
+  enum{R=10,N=6};
+  static const short yy[]={-143,-166,-181,-191,-201,-212,-221,-235,-252,-268};
+  static const short rx[]={12,16,28,32,27,34,27,29,21,0};
+  static const short rz[]={16,18,24,28,23,29,24,26,19,0};
+  static const unsigned tall[]={0x2a1908,0x67450a,0x9c6d14,0x502e08,0xbf8319,0x966216,0x5c3610,0x6b2e0e,0x53240c};
+  static const unsigned broad[]={0x2a1908,0x78500a,0xb07c18,0x64440b,0xd38f1a,0xb88114,0xc98a16,0xba7b12,0x925c0c};
+  int phase=(isin(wing_flap*468)+4096)/32; // about 0.44 s at tested idle rate
+  WingFoldVert r[R][N],bottom=wing_crest_vert((Pos){x-26,-143,z-20});
+  int cs[N],sn[N],light[N];
+  for(int i=0;i<N;i++){int a=i*4096/N;cs[i]=icos(a);sn[i]=isin(a);light[i]=202+mul(38,isin(a-1024));}
+  for(int j=0;j<R;j++){
+   int wide=256+phase*j/48,h=yy[j]+(166+yy[j])*(-phase)/1390;if(j<2)h=yy[j];
+   int wx=rx[j]*wide/256,wz=rz[j]*wide/256;
+   for(int i=0;i<N;i++){
+    r[j][i]=wing_crest_vert((Pos){x-26+mul(wx,cs[i])+(j>5?3:0),h,z-20+mul(wz,sn[i])-j});
+   }
   }
+  int oc=cull_back;cull_back=1;
+  for(int i=0;i<N;i++){int n=(i+1)%N;wing_crest_tri(&bottom,&r[0][i],&r[0][n],0x2a1908);}
+  for(int j=0;j<R-1;j++){
+   unsigned a=tall[j],b=broad[j],base=((((a>>16)&255)*(256-phase)+((b>>16)&255)*phase)/256<<16)|((((a>>8)&255)*(256-phase)+((b>>8)&255)*phase)/256<<8)|(((a&255)*(256-phase)+(b&255)*phase)/256);
+   for(int i=0;i<N;i++){int n=(i+1)%N;unsigned col=tint(base,light[i]);
+    if(j==R-2)wing_crest_tri(&r[j][n],&r[j][i],&r[j+1][i],col);
+    else{wing_crest_tri(&r[j][n],&r[j][i],&r[j+1][n],col);wing_crest_tri(&r[j][i],&r[j+1][i],&r[j+1][n],col);}
+   }
+  }
+  cull_back=oc;
  }
  // Small pale angular surface highlights, not an asserted eye/claw identity.
  for(int side=-1;side<=1;side+=2){

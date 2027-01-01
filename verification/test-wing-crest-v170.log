@@ -1,0 +1,17 @@
+PASS only the local closed leading crest and its projection cache change; tether, leading body, rider geometry/material, controls and collision source exact
+PASS closed crest: 56 distinct mesh vertices,108 triangles,162 edges; directed edges paired
+PASS exe wingcrest: 80 matched actual frames, 80 crest-local changes (36886 pixels), normalized state records exact, cache and uncached images/packet records byte-identical
+PASS exe wingmodel: 67 matched actual frames, 66 crest-local changes (23123 pixels), normalized state records exact, cache and uncached images/packet records byte-identical
+PASS exe winglate: 68 matched actual frames, 66 crest-local changes (16765 pixels), normalized state records exact, cache and uncached images/packet records byte-identical
+PASS exe: idle rate exact, late moving 329 updates 1094→1067 VBlanks (uncached trial1115); zero drops and lower packet peaks
+PASS cue wingcrest: 80 matched actual frames, 80 crest-local changes (36886 pixels), normalized state records exact, cache and uncached images/packet records byte-identical
+PASS cue wingmodel: 67 matched actual frames, 66 crest-local changes (23123 pixels), normalized state records exact, cache and uncached images/packet records byte-identical
+PASS cue winglate: 68 matched actual frames, 66 crest-local changes (16765 pixels), normalized state records exact, cache and uncached images/packet records byte-identical
+PASS cue: idle rate exact, late moving 329 updates 1094→1067 VBlanks (uncached trial1115); zero drops and lower packet peaks
+Native warm-pixel bbox 10/50/90 quantiles: [[18, 33, 224], [18, 33, 233], [18, 33, 239]]
+Native warm-pixel bbox 10/50/90 quantiles: [[21, 25, 385], [22, 27, 424], [23, 30, 452]]
+PASS native warm-colour cycle repeat lag9/18 updates (0.45/0.90s idle), correlations 0.985/0.940; source dense sample repeats around 10–11/21 frames at24fps
+PASS selected local source RGB distance 518→133; held-out 528→119 (not a global fidelity score)
+PASS exe: all 240 controls and six bird records exact
+PASS cue: all 240 controls and six bird records exact
+PASS full suite: 320 frames, 22 wing-only changed (6264 pixels), 298 byte-identical; EXE/CUE exact
