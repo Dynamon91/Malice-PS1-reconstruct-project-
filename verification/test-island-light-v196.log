@@ -1,0 +1,11 @@
+PASS only the four local cap light fields changed; 36 explicit precomputed colors consumed in both LODs, eliminating the old uninitialized distant-rim read; geometry, side material and collision unchanged
+exe PASS 495 exact records, zero drops; 386 matched views, 289 cap-top-only changes 391320 pixels; actual omissions exact; 161 preflight/distant views changed
+exe PASS 240 controls, all six bird and nine mounted flyer records; 320 ordinary native views; 59 day-cap-only changes 126338 pixels; 261 exact
+exe PASS real island orbit 128 yaw increments, all 32 support edges and side atlas hash exact; 108 matched route/orbit images, 33 cap-only changes 217533 pixels
+cue PASS 495 exact records, zero drops; 386 matched views, 289 cap-top-only changes 391320 pixels; actual omissions exact; 161 preflight/distant views changed
+cue PASS 240 controls, all six bird and nine mounted flyer records; 320 ordinary native views; 59 day-cap-only changes 126338 pixels; 261 exact
+cue PASS real island orbit 128 yaw increments, all 32 support edges and side atlas hash exact; 108 matched route/orbit images, 33 cap-only changes 217533 pixels
+invite-orbit3 EXE/CUE 386 matched native images, all exact
+full3 EXE/CUE 320 matched native images, all exact
+island-horizon EXE/CUE 108 matched native images, all exact
+Source local color comparison: C621 center crop x245..324/y245..292, C625 center x170..311/y272..330 and adjacent x441..508/y218..271 (640x360). Native crop day-island-land x107..206/y139..191, day-west-island x83..183/y139..195, day-key-island x150..215/y119..163, day-ride-islands x128..191/y115..162; green mask G>1.25*R+3,G>1.3*B+3,G>14. RGB p10/25/50/75/90 L1 distances old->final relative corresponding source target: 123->51,123->37,54->52,186->101. All four improve, key-side darker/moister variation intentionally retained. Viewpoint/compression mismatch, not global metric. Dynamic packed tint variants caused 1 VBlank drift at ride update37; rejected despite color gains. Final static 36-color table restores exact controller/ride states, benchmark and all non-cap rendered pixels.

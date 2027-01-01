@@ -1087,12 +1087,21 @@ static void day_island_check_support(void){
   }
  }
 }
+/* Precomputed local grass tint for the fixed four island meshes. Each
+ * row holds eight rim colors plus a center color. Explicitly initialized
+ * for both LODs, no per-frame color computation. */
+static const uint32_t day_island_top_light[DAY_NISLANDS][9]={
+ {0x5f8941,0x659145,0x649045,0x5d8640,0x557a3a,0x4f7236,0x507337,0x577d3c,0x93dc65},
+ {0x436058,0x46655c,0x44625a,0x3c5750,0x344b45,0x324842,0x334943,0x3a544d,0x689c8f},
+ {0x557a3a,0x577d3c,0x547839,0x4b6c33,0x43612e,0x415e2d,0x45632f,0x4d6f35,0x80c058},
+ {0x608a42,0x618b42,0x5b833e,0x537739,0x4c6d34,0x4b6c33,0x517437,0x59803d,0x8cd160},
+};
 static void day_local_island(int id){
  const DayIsland*a=&day_islands[id];const DayIslandSkin*m=&day_island_skin[id];
  int x=a->x,y=a->y,z=a->z,r=a->r;
  if(!coarse_visible(x,z,r+100))return;
  int detail=abs_i(x-player.x)+abs_i(z-player.z)<1450;
- Pos top[8],shoulder[8],base[8];int u[8],v[8],light[8];
+ Pos top[8],shoulder[8],base[8];int u[8],v[8];const uint32_t *light=day_island_top_light[id];
  uint16_t old=tpage;tpage=groundpage;int oldcull=cull_back;cull_back=1;
  for(int i=0;i<8;i++){
   int ang=i*512+m->rotation,cs=icos(ang),sn=isin(ang);
@@ -1102,11 +1111,11 @@ static void day_local_island(int id){
   int bottom=y+r*m->height/100;
   base[i]=(Pos){x+m->shiftx+mul(rb,cs),bottom,z+m->shiftz+mul(rb,sn)};
   u[i]=31+mul(30,cs);v[i]=31+mul(30,sn);
-  if(detail)light[i]=clamp(96+mul(18,icos(ang-768)),76,116);
  }
+
  for(int i=0;i<8;i++){
   int k=(i+1)&7;
-  day_lit_tri((Pos){x,y,z},top[k],top[i],31,31,u[k],v[k],u[i],v[i],164,light[i],light[k]);
+  day_lit_tri((Pos){x,y,z},top[k],top[i],31,31,u[k],v[k],u[i],v[i],light[8],light[i],light[k]);
  }
  tpage=day_island_sidepage;
  for(int i=0;i<8;i++){
