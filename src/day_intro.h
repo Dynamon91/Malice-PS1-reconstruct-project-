@@ -139,19 +139,23 @@ static void intro_pirate(void){
   quad(a,b,c,d,i&1?0x250908:0x4c0a08);
  }
  // Angular yellow collar and front pale bone-like decoration.
- Pos collar[8],rim[8];intro_ring(collar,x,-141+bob,z,25,16,8);intro_ring(rim,x,-119+bob,z,41,21,8);
+ Pos collar[8],rim[8];intro_ring(collar,x,-130+bob,z,43,25,8);intro_ring(rim,x,-116+bob,z,46,26,8);
  for(int i=0;i<8;i++)rim[i].y+=(i%3)*3-3;
- for(int i=0;i<8;i++){int j=(i+1)&7;unsigned bright=i>=4?0xf9df69:0xa4a53d,dark=i>=4?0xb7b13b:0x6f7528;
+ for(int i=0;i<8;i++){int j=(i+1)&7;unsigned bright=i>=4?0xffde49:0x9ca538,dark=i>=4?0xc1b332:0x667828;
   wa_gtri(collar[i],collar[j],rim[i],bright,bright,dark);wa_gtri(collar[j],rim[j],rim[i],bright,dark,dark);
-  Pos a=rim[i],b=rim[j],tip={(a.x+b.x)/2,-108+bob-(i&1)*4,(a.z+b.z)/2-1};tri(a,b,tip,i>=4?0xd9c244:0x84752d);}
+}
+ // C542: pale angular bone-like shoulder ornaments on either side.
  for(int s=-1;s<=1;s+=2){
-  Pos a={x+s*7,-127+bob,z-23},b={x+s*16,-117+bob,z-24},c={x+s*5,-111+bob,z-24};
-  tri(a,b,c,0xffe6a4);tri(a,c,(Pos){x+s*1,-118+bob,z-26},0x71582d);
+  Pos a={x+s*24,-140+bob,z-20},b={x+s*36,-125+bob,z-23},c={x+s*20,-122+bob,z-24};
+  tri(a,b,c,0xffe6bc);tri((Pos){x+s*25,-133+bob,z-26},(Pos){x+s*31,-127+bob,z-26},(Pos){x+s*23,-127+bob,z-26},0x302113);
  }
- // Irregular pale detail seen below the skull; its identity is unresolved.
- Pos med={x,-111+bob,z-25},ml={x-9,-118+bob,z-25},mr={x+9,-118+bob,z-25};
- tri(med,ml,mr,0xe2d398);tri(ml,mr,(Pos){x,-125+bob,z-24},0xf1df9b);
- for(int s=-1;s<=1;s+=2)quad((Pos){x+s*4-2,-121+bob,z-26},(Pos){x+s*4+2,-121+bob,z-26},(Pos){x+s*4-2,-117+bob,z-26},(Pos){x+s*4+2,-117+bob,z-26},0x21180e);
+ // C542: larger pale angular chest pendant with two dark sockets.
+ // Exact source identity is uncertain; preserve the observed motif.
+ Pos tl={x-13,-127+bob,z-28},tr={x+13,-127+bob,z-28};
+ Pos bl={x-11,-112+bob,z-30},br={x+11,-112+bob,z-30};
+ quad(tl,tr,bl,br,0xf4e4b5);
+ quad(bl,br,(Pos){x-6,-101+bob,z-30},(Pos){x+6,-101+bob,z-30},0xd8c48e);
+ for(int s=-1;s<=1;s+=2){int cx=x+s*6;quad((Pos){cx-3,-124+bob,z-43},(Pos){cx+3,-124+bob,z-43},(Pos){cx-3,-117+bob,z-43},(Pos){cx+3,-117+bob,z-43},0x14120c);}
  intro_frustum(x,-139+bob,z,9,10,9,10,11,8,0x9f9e48,0xdcd694);
  // Skull: bulging upper cranium, tapering cheek/jaw and forward muzzle.
  Pos h[4][8];intro_ring(h[0],x,-148+bob,z-2,8,9,8);
