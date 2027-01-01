@@ -1210,6 +1210,75 @@ static void fly_wing(FlyModel m,int side,int phase){
  if(g_trace.polys>before)day_fly_wings|=side<0?1:2;
  if(side>0){day_fly_tip_y=p[3].y;day_fly_span=abs_i(p[3].x)*2;}
 }
+/* Compact ochre free-hover head. Four longitudinal rings preserve the
+ * broad blunt wedge seen from the side in C602.75–604.50. Closed surfaces. */
+static void fly_idle_head(FlyModel m,int bend){
+ const int z[4]={-6,13,66,85},y[4]={-137,-137,-134,-131},rx[4]={11,23,29,18},ry[4]={13,22,25,19};
+ Pos r[4][6];
+ for(int i=0;i<4;i++)for(int k=0;k<6;k++){
+  int a=k*4096/6;
+  r[i][k]=flypos(m.c,mul(rx[i],icos(a)),y[i]+mul(ry[i],isin(a)),z[i]+bend,m.cs,m.sn);
+ }
+ for(int i=0;i<3;i++)for(int k=0;k<6;k++){
+  int n=(k+1)%6,u0=32+k%3*5,u1=u0+5,shade=101+mul(22,icos(k*4096/6-768));
+  int top=k>=3;texture_tint=((shade*(top?88:68)/100)<<16)|((shade*(top?70:35)/100)<<8)|(shade*50/100);
+  fly_tex(r[i][k],r[i+1][k],r[i][n],u0,i*10,u0,(i+1)*10,u1,i*10,shade);
+  fly_tex(r[i][n],r[i+1][k],r[i+1][n],u1,i*10,u0,(i+1)*10,u1,(i+1)*10,shade);
+ }
+ Pos a=flypos(m.c,0,y[0],z[0]+bend,m.cs,m.sn),b=flypos(m.c,0,y[3],z[3]+bend,m.cs,m.sn);
+ for(int k=0;k<6;k++){
+  int n=(k+1)%6;texture_tint=k>=3?0x594a35:0x502f30;
+  fly_tex(a,r[0][k],r[0][n],39,16,32,8,47,8,92);
+  fly_tex(b,r[3][n],r[3][k],39,16,47,24,32,24,111);
+ }
+ texture_tint=0;
+}
+/* Free hovering torso: fuller shoulder and lower scarlet segment.
+ * Closed 6-sided rings; the mounted geometry remains the old mesh. */
+static void fly_idle_body(FlyModel m){
+ const int y[4]={-43,-20,28,69},rx[4]={17,36,33,10},rz[4]={14,26,22,8};
+ Pos r[4][6];for(int i=0;i<4;i++)for(int k=0;k<6;k++){
+  int a=k*4096/6;r[i][k]=flypos(m.c,mul(rx[i],icos(a)),y[i],mul(rz[i],isin(a)),m.cs,m.sn);
+ }
+ for(int i=0;i<3;i++)for(int k=0;k<6;k++){
+  int n=(k+1)%6,u0=k%3*5,u1=u0+5,shade=104+mul(23,icos(k*4096/6-768));
+  fly_tex(r[i][k],r[i][n],r[i+1][k],u0,i*10,u1,i*10,u0,(i+1)*10,shade);
+  fly_tex(r[i][n],r[i+1][n],r[i+1][k],u1,i*10,u1,(i+1)*10,u0,(i+1)*10,shade);
+ }
+ Pos top=flypos(m.c,0,y[0],0,m.cs,m.sn),bottom=flypos(m.c,0,y[3],0,m.cs,m.sn);
+ for(int k=0;k<6;k++){int n=(k+1)%6;
+  fly_tex(top,r[0][n],r[0][k],7,0,15,10,0,10,112);
+  fly_tex(bottom,r[3][k],r[3][n],7,31,0,24,15,24,88);
+ }
+}
+/* A short flat narrow ribbon with two shaded faces. Close joints at
+ * the bends retain the W silhouette even when a wing is foreshortened. */
+static void fly_idle_ribbon(FlyModel m,Pos a,Pos b,int width,unsigned c,unsigned d){
+ Pos p=fly_pt(m,a),q=fly_pt(m,b);
+ int dx=mul(view.m[0][0],q.x-p.x)+mul(view.m[0][2],q.z-p.z);
+ int dy=mul(view.m[1][0],q.x-p.x)+mul(view.m[1][1],q.y-p.y)+mul(view.m[1][2],q.z-p.z);
+ Pos off=abs_i(dx)>=abs_i(dy)?(Pos){mul(view.m[1][0],width),mul(view.m[1][1],width),mul(view.m[1][2],width)}:
+  (Pos){mul(view.m[0][0],width),0,mul(view.m[0][2],width)};
+ Pos r={p.x-off.x,p.y-off.y,p.z-off.z},t={p.x+off.x,p.y+off.y,p.z+off.z};
+ Pos u={q.x-off.x,q.y-off.y,q.z-off.z},v={q.x+off.x,q.y+off.y,q.z+off.z};
+ tri_raw(r,t,u,c);tri_raw(t,v,u,d);
+}
+/* Free hovering silhouettes in C602.75–604.50: two narrow rear
+ * appendages bend in a zigzag rather than the long, near-straight
+ * mounted-flight blades. Independent shape/phase; no new actors or AI. */
+static void fly_idle_appendage(FlyModel m,int side,int phase){
+ Pos local[5]={{side*24,-22,-9},{side*43,-57,-49},{side*52,-12,-89},{side*65,-50,-131},{side*70,-22,-173}};
+ int old=cull_back;cull_back=0;
+ unsigned before=g_trace.polys;
+ for(int i=1;i<5;i++){
+  local[i].y+=mul(10,isin(phase+i*450+side*200));
+  local[i].x+=side*mul(10,isin(phase+i*320));
+ }
+ for(int i=0;i<4;i++)fly_idle_ribbon(m,local[i],local[i+1],6-i/2,0x762419,0x451b14);
+ cull_back=old;
+ if(g_trace.polys>before)day_fly_wings|=side<0?1:2;
+ if(side>0){day_fly_tip_y=local[4].y;day_fly_span=abs_i(local[4].x)*2;}
+}
 static void day_flying(void){
  day_fly_polys=day_fly_wings=0;day_fly_phase=day_fly_tip_y=day_fly_span=0;day_fly_grip_error=0;
  if(!day_invited||day_riding==2||(day_rides&&!day_riding&&!day_mush_here(player.x,player.z)))return;
@@ -1220,16 +1289,18 @@ static void day_flying(void){
  int oldc=cull_back,olds=texture_shade,oldt=texture_tint;uint16_t old=tpage;
  tpage=day_fly_page;texture_tint=0;cull_back=1;
  const FlyRing body[]={{0,-45,0,16,13},{0,-20,0,35,23},{0,72,5,7,6}};
- fly_shell(m,body,3,0);
+ if(day_riding)fly_shell(m,body,3,0);else fly_idle_body(m);
  int phase=(g_trace.frames*425)&4095;day_fly_phase=phase;
  int bend=mul(13,isin(phase-420));
  const FlyRing head[]={{0,-241,13+bend,7,8},{0,-196,15+bend,day_riding?34:29,day_riding?29:24},{0,-158,14+bend,13,13}};
- fly_shell(m,head,3,2);
+ if(day_riding)fly_shell(m,head,3,2);
+ else fly_idle_head(m,bend);
  // Long bowed dark-gold stem, two small red crest pieces and thin antenna.
  cull_back=0;
+ #define FP(x,y,z) flypos(c,x,y,z,cs,sn)
+ if(day_riding){
  fly_strut(m,(Pos){0,-45,0},(Pos){0,-104,bend/2},5,0x69412a);
  fly_strut(m,(Pos){0,-104,bend/2},(Pos){0,-158,14+bend},4,0x5b4820);
- #define FP(x,y,z) flypos(c,x,y,z,cs,sn)
  tri_raw(FP(-9,-237,13+bend),FP(8,-237,13+bend),FP(0,-264,18+bend),0xe44411);
  if(day_riding)tri_raw(FP(-7,-235,4+bend),FP(6,-236,4+bend),FP(-4,-250,-1+bend),0xb72d12);
  fly_strut(m,(Pos){0,-259,18+bend},(Pos){-5,-275,17+bend},3,0x211c12);
@@ -1237,6 +1308,13 @@ static void day_flying(void){
  if(day_riding)fly_strut(m,(Pos){-5,-275,17+bend},(Pos){2,-283,25+bend},2,0x342c16);
  // Forward small orange beak, dark eye planes on each side.
  tri_raw(FP(-12,-201,32+bend),FP(12,-202,32+bend),FP(0,-194,55+bend),0xf44310);
+ }else{
+  fly_idle_ribbon(m,(Pos){0,-40,0},(Pos){0,-81,7+bend/2},5,0x8c2c1c,0x4e2118);
+  fly_idle_ribbon(m,(Pos){0,-81,7+bend/2},(Pos){0,-137,12+bend},4,0x732f1e,0x4e2118);
+  tri_raw(FP(-10,-142,0+bend),FP(10,-141,1+bend),FP(0,-159,-3+bend),0xba2416);
+  fly_strut(m,(Pos){0,-157,0+bend},(Pos){-5,-178,0+bend},2,0x2d1c17);
+  for(int side=-1;side<=1;side+=2)tri_raw(FP(side*22,-144,43+bend),FP(side*21,-132,42+bend),FP(side*18,-139,54+bend),0x33231b);
+ }
  for(int side=-1;side<=1;side+=2){
   if(day_riding)tri_raw(FP(side*24,-215,24+bend),FP(side*27,-199,28+bend),FP(side*24,-202,38+bend),0x241d0e);
   // Distinct short bent lateral appendages, seen independent of long wings.
@@ -1244,7 +1322,7 @@ static void day_flying(void){
   if(day_riding)fly_strut(m,(Pos){side*47,-49,12},(Pos){side*61,-37,25},4,0xde3611);
   if(day_riding)tri_raw(FP(side*58,-39,23),FP(side*67,-35,31),FP(side*72,-27,22),0xc83310);
  }
- fly_wing(m,-1,phase);fly_wing(m,1,phase);
+ if(day_riding){fly_wing(m,-1,phase);fly_wing(m,1,phase);}else{fly_idle_appendage(m,-1,phase);fly_idle_appendage(m,1,phase);}
  // Lower striped bell-shaped grip; exact native hand contact (the
  // normal Alice mesh uses 5/4 scale in day mode). The left hand holds
  // the grip, right hand holds the Bat separately.

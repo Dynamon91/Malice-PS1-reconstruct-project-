@@ -1,0 +1,12 @@
+PASS source scope restricted to the flyer renderer; movement, collisions, camera, textures, and ride states unchanged
+head PASS closed mesh 26 vertices, 48 triangles, 72 undirected edges, consistent winding
+body PASS closed mesh 26 vertices, 48 triangles, 72 undirected edges, consistent winding
+exe PASS 495 exact records including full cap orbit, zero drops; 386 matched native views; 219 free-hover-only changes 224450 pixels; actual omissions exact; mounted flight exact
+exe native timing PASS C daylight 600 VBlanks updates 120 max polygons 1343 overflow 0 -> PASS C daylight 600 VBlanks updates 120 max polygons 1375 overflow 0
+exe PASS 240 controls, all six bird records and 9 mounted flyer samples exact; 320 ordinary native views; 2 day-only changes 1805 pixels; 318 exact ['day-red-cap.ppm', 'day-ride-invite.ppm']
+cue PASS 495 exact records including full cap orbit, zero drops; 386 matched native views; 219 free-hover-only changes 224450 pixels; actual omissions exact; mounted flight exact
+cue native timing PASS C daylight 600 VBlanks updates 120 max polygons 1343 overflow 0 -> PASS C daylight 600 VBlanks updates 120 max polygons 1375 overflow 0
+cue PASS 240 controls, all six bird records and 9 mounted flyer samples exact; 320 ordinary native views; 2 day-only changes 1805 pixels; 318 exact ['day-red-cap.ppm', 'day-ride-invite.ppm']
+invite-orbit4 EXE/CUE 386 matched native images, all exact
+full4 EXE/CUE 320 matched native images, all exact
+Source-local head analysis: supplied C602.75 crop x249..275/y128..145, C603.00 x214..244/y129..145, held-out C603.75 x238..268/y187..209, at 640x360 letterboxed frame. Warm mask R>1.25*B+8, R>20, G>18. Source component bounds 24x16, 26x15, 30x21; native actual omission-supported selected head crops flight-dismiss-000, flight-caporbit-064, flight-caporbit-080 changed 13x19 -> 19x16, 12x22 ->21x16, 14x21 ->22x17. Source/natively framed RGB p10/25/50/75/90 L1 distances across those same 3 views: C602.75 981->338,1085->402,1395->432; C603.00 857->222,960->304,1271->334; held-out C603.75 758->215,873->313,1172->337. Source viewpoint, compression and model scale differ, not a global metric. More distant free forms are visible but their identity, exact locations and behavior are unresolved; none added.
