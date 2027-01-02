@@ -5,13 +5,16 @@ from pack_texture import write_packed
 im=Image.new('RGB',(96,64));words=[]
 def clamp(x,a,b):return max(a,min(b,x))
 def bark(x,y):
- # Broad uneven rectangular bark scales following the curve, with the
- # staggered rows visible in C1313; no captured image pixels.
- row=y//5;shift=(row*3)%8
- col=((x+shift)%32)//4
- a=math.sin(col*2.7+row*1.6)+.58*math.cos(col*.77-row*2.2)
- s=math.sin((x+y*.22)*math.tau/32)+.41*math.cos(y*math.tau/16)
- return (max(0,round(3+2*a)),round(63+12*a+9*s),round(66+13*a+8*s))
+ # C1314: broad turquoise organic root with irregular bark mottling
+ # and curving grain. Avoid obvious repeated rectangular checker tiles.
+ # Authored continuous low-frequency warp, no source-frame pixels.
+ u=x+2.7*math.sin(y*.106)+1.2*math.sin(y*.28+.7)
+ grain=math.sin(u*.32+y*.065)+.48*math.sin(u*.51-y*.10+1.6)
+ patch=math.sin(x*.18+y*.21)+.62*math.cos(x*.42-y*.135)+.35*math.sin(x*.76+y*.47)
+ fissure=max(0,math.sin(u*.44+y*.12+2.8)-.58)
+ broad=.58*grain+.72*patch
+ fine=math.sin(x*1.41+y*.83)+.55*math.cos(x*.94-y*1.23)
+ return (max(0,round(4+2.2*broad+1.5*fine)),round(67+13*broad-13*fissure+4*fine),round(59+14*broad-10*fissure+4*fine))
 def moss(x,y):
  row=y//4;col=((x+row*3)%32)//4
  a=math.sin(col*2.2+row*2.7)+.62*math.cos(col*1.3-row*.9)

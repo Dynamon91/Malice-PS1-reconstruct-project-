@@ -1,0 +1,65 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v250-bright/build/malice-calibration.exe[+cue] (1665024 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:11:12
+End 00:13:12 (sector 987)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+PASS C selector 6/1/13 opens distinct dark foliage area
+PASS C traversable curved turquoise root
+PASS C carved pillar approached, raised step collision
+PASS C first local blue stone tier jump
+PASS C second local blue stone tier jump
+PASS C third local blue stone tier jump
+PASS C upper mossy ledge reached by normal input
+ESCORTACTOR request frame 526 root 0 -185 1650 yaw 0 heading 0 npc 0 1770 dialog 1 active 0 moves 0 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR request-1 frame 528 root 0 -185 1650 yaw 0 heading 0 npc 0 1770 dialog 1 active 0 moves 0 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR request-2 frame 530 root 0 -185 1650 yaw 0 heading 0 npc 0 1770 dialog 1 active 0 moves 0 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR request-3 frame 532 root 0 -185 1650 yaw 0 heading 0 npc 0 1770 dialog 1 active 0 moves 0 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR request-4 frame 534 root 0 -185 1650 yaw 0 heading 0 npc 0 1770 dialog 1 active 0 moves 0 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR request-5 frame 536 root 0 -185 1650 yaw 0 heading 0 npc 0 1770 dialog 1 active 0 moves 0 hp 5 contacts 0 overflow 0 polys 262
+PASS C observed escort caption, input frozen during reading
+ESCORTACTOR accepted frame 541 root 0 -185 1650 yaw 0 heading 0 npc 18 1752 dialog 0 active 1 moves 3 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR accepted-1 frame 543 root 0 -185 1650 yaw 0 heading 0 npc 30 1740 dialog 0 active 1 moves 5 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR accepted-2 frame 545 root 0 -185 1650 yaw 0 heading 0 npc 42 1728 dialog 0 active 1 moves 7 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR accepted-3 frame 547 root 0 -185 1650 yaw 0 heading 0 npc 54 1716 dialog 0 active 1 moves 9 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR accepted-4 frame 549 root 0 -185 1650 yaw 0 heading 0 npc 66 1704 dialog 0 active 1 moves 11 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR accepted-5 frame 551 root 0 -185 1650 yaw 0 heading 0 npc 75 1692 dialog 0 active 1 moves 13 hp 5 contacts 0 overflow 0 polys 262
+PASS C local request acceptance releases normal movement
+ESCORTACTOR follow frame 590 root 0 -185 2010 yaw 0 heading 0 npc 75 1914 dialog 0 active 1 moves 52 hp 5 contacts 0 overflow 0 polys 526
+ESCORTACTOR follow-1 frame 592 root 0 -185 2010 yaw 0 heading 0 npc 75 1926 dialog 0 active 1 moves 54 hp 5 contacts 0 overflow 0 polys 526
+ESCORTACTOR follow-2 frame 594 root 0 -185 2010 yaw 0 heading 0 npc 75 1938 dialog 0 active 1 moves 56 hp 5 contacts 0 overflow 0 polys 526
+ESCORTACTOR follow-3 frame 596 root 0 -185 2010 yaw 0 heading 0 npc 75 1950 dialog 0 active 1 moves 58 hp 5 contacts 0 overflow 0 polys 526
+ESCORTACTOR follow-4 frame 598 root 0 -185 2010 yaw 0 heading 0 npc 75 1962 dialog 0 active 1 moves 60 hp 5 contacts 0 overflow 0 polys 526
+ESCORTACTOR follow-5 frame 600 root 0 -185 2010 yaw 0 heading 0 npc 75 1974 dialog 0 active 1 moves 62 hp 5 contacts 0 overflow 0 polys 526
+ESCORTACTOR follow-6 frame 602 root 0 -185 2010 yaw 0 heading 0 npc 75 1986 dialog 0 active 1 moves 64 hp 5 contacts 0 overflow 0 polys 526
+ESCORTACTOR follow-7 frame 604 root 0 -185 2010 yaw 0 heading 0 npc 75 1998 dialog 0 active 1 moves 66 hp 5 contacts 0 overflow 0 polys 526
+PASS C pale winged form flutters near Alice during movement
+ESCORTACTOR orbit-0 frame 622 root 0 -185 2010 yaw 3584 heading 0 npc 75 2045 dialog 0 active 1 moves 74 hp 5 contacts 0 overflow 0 polys 413
+ESCORTACTOR orbit-1 frame 640 root 0 -185 2010 yaw 3072 heading 0 npc 75 2045 dialog 0 active 1 moves 74 hp 5 contacts 0 overflow 0 polys 186
+ESCORTACTOR orbit-2 frame 658 root 0 -185 2010 yaw 2560 heading 0 npc 75 2045 dialog 0 active 1 moves 74 hp 5 contacts 0 overflow 0 polys 328
+ESCORTACTOR orbit-3 frame 676 root 0 -185 2010 yaw 2048 heading 0 npc 75 2045 dialog 0 active 1 moves 74 hp 5 contacts 0 overflow 0 polys 411
+PASS ESCORTACTOR 600 VBlanks updates 120 max polygons 1865 overflow 0
+Lightrec RAM usage: IR 138 KiB, CODE 622 KiB, MIPS 118 KiB, TOTAL 3584 KiB, avg. IPI 5.240081
