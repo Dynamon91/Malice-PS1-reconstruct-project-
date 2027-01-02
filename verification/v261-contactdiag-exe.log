@@ -1,0 +1,878 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v261-nest-contactdiag/build/malice-calibration.exe[+cue] (1642496 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:11:01
+End 00:13:01 (sector 976)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys493 video 320x240
+PASS V2 native title route traverses pillar, bridge, ramp, orb and beam
+PASS V2 24-second title phase and blinking upper demo label
+PASS V2 attract loops to New Game with no packet overflow
+PASS C selector shows 6 observed subcontinent values, 4 type/level examples, 16 area values
+PASS C title attract, selector row and observed code, unavailable guard, Continue preview
+move z 240 -> 680 pad=0 frames 2906 polys 445
+jump y -130 jumps 1 vy -2
+PASS jump/landing and orbit yaw 960, frames 2986, overflow 0
+PASS obstacle collision x 319 z 790 blocked 25 ticks
+PASS 600 emulated VBlanks, game ticks 300 max polygons 755, packet overflow 0
+PASS zoom and 3 model angles, yaw 2048
+PASS held-out camera view at player x187 z226
+PASS forest close-trunk approach and turn, x374 z292 clip events13499 polys437 overflow0
+PASS forest stability 600 VBlanks, updates 200 max polygons1070 overflow0
+warning approach x1001 z1106 flag1
+PASS striped barrier collision and warning at x1001 z1326
+PASS B double jump: quick tap peak 282, late tap peak 202
+PASS B L1 camera behind heading 1024
+PASS B R2 modifier: square/circle orbit, X distance, triangle lookaround
+PASS B square kick pose (no mushroom enemy yet)
+PASS B normal face blink frame 4483
+PASS B mode returns to separate A controls
+PASS A sandbox returns to C UI preview
+PASS C selector 6/1/2 loads partial cat forest
+PASS C cat flip lands; 5/5 distinct crystals collected mask 1f x-528 z883
+PASS C cat 600 VBlanks 600 ticks max 424 polys overflow 0
+PASS C cat reset restores five crystals
+PASS C cutaway duration 510 emulated VBlanks
+PASS C nest camera, caption, bird silhouette, freeze and return x0 z2500 mask 26, max 565 polys
+PASS C later clearing crystal collected, x176 z3501 mask 66, one nest visit
+witch path x176 z5415 mask 3e6
+PASS C witch 600 VBlanks, updates 300 max polygons 1315 overflow 0
+PASS C spore and mushroom cutaway 540 VBlanks, page9 auto return, player frozen
+PASS C eleven observed main dialogue pages, input freeze, return x0 z6108 mask 7e6
+PASS C circle startle and square swipe distinct edge-triggered actions
+PASS C witch doorway solid, no repeated dialogue at door x0 z6680
+PASS C witch revisit missing-ingredients response, quest not invented
+mushroom launch x-638 z6097 y0
+mushroom first x-836 z6097 y-80 landings 1
+mushroom second x-1056 z6097 y-155 landings 2
+mushroom third x-1221 z6207 y-225 landings 3
+PASS C three ascending mushroom landings (-80,-155,-225), walk off to ground
+side route x-4268 z5954 mask1ffe6
+PASS C side route, ivy arch and six additional pickups
+pond first x-4587 z5954 y-18 landings 1
+pond second x-4972 z5954 y-18 landings 2
+pond cluster x-5214 z5954 y-18
+pond cap x-5423 z5954 y-108 landings 3
+PASS C pond edge contact, two lily pads, and raised blue platform
+PASS C pond 600 VBlanks, updates 300 max polygons 929 overflow 0
+PASS C reset clears extension gems, nest script and witch pages
+PASS C trunk collision and camera turn x-561 z850
+PASS C return to title then A restores terrain atlas
+PASS C selector 6/1/5 loads riddle intro
+PASS C intro first riddle caption and normal-input lock
+PASS C intro second riddle caption and camera pullback
+PASS C timed cinematic returns to normal tutorial without extra game state
+PASS C three observed Bat tutorial pages and input freeze
+PASS C Square slash misses behind Alice
+PASS C Square forward hit on provisional creature
+PASS C Circle proximity quake reaches behind Alice
+day gem x-165 z611 mask1
+CAM gem yaw=0 angle=3264 eye=343,-498,457 blocked=1
+PASS C daylight gem and tree collision
+day cap x781 z611 y-68 landings1
+PASS C jump onto red cap from shore
+PASS C ride invitation and input lock on cap
+PASS C daylight 600 VBlanks updates 120 max polygons 1372 overflow 0
+PASS C boosted cap jump catches flying creature
+HAZE early tick=108 level=43 cutoff=2620 columns=0 tiles=41
+FLY pose 3 phase=2044 tip=114 span=436 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 4 phase=2469 tip=-136 span=510 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 5 phase=2894 tip=-280 span=206 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 6 phase=3319 tip=-290 span=64 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 7 phase=3744 tip=-260 span=270 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 0 phase=73 tip=-78 span=556 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 1 phase=923 tip=235 span=26 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 2 phase=1348 tip=215 span=48 polys=74 grip=0 wings=3 hash=b85f9dfc
+FLY 74 distinct update samples, eight phase bins, tip -293..236 span 4..570 max polygons 82, exact grip
+HAZE transition 47 updates maximum step 127 of 4096, max polygons 1265
+HAZE flight tick=400 level=4096 cutoff=720 columns=3 tiles=1
+PASS C attached flight toward islands under normal input
+PASS C release above first island
+FERNS landing mask=f polys=126 far=0 camera=1560,-730,1320
+PASS C first island touchdown and fourth crystal
+key island x2214 z1600 y-180 index2 keys1 lands2
+PASS C jump across gap to adjacent key island
+PASS C unique local key pickup and HUD count
+return island x1939 z1600 y-230 index1 lands3
+PASS C return jump to first island retains key
+west island x1466 z1721 y-270 index4 lands4
+PASS C westward jump to third local cap
+PASS C local void safety reset (provisional)
+PASS C ride state resets with stage
+day ledge x-110 z963 y-55 nest0
+PASS C jump onto branch-side ledge behind tree
+PASS C landing on red lobes triggers local effect
+nest clear x-231 z963 y-85 state2 lands2 clears1
+PASS C white crescent effect and empty wicker opening
+PASS C empty nest persists during camera orbit
+hill center x319 z2250 y-129 mask34 seen1
+hill end x440 z2371 y-96 mask74
+PASS C behind-tree route and three yellow mound crystals
+bone x440 z3339 y-30 keys1 mask2 land1 page5
+PASS C cold shore-to-bone key collection count 1
+skull bank x440 z3581 y0 key1 seen1
+PASS C key caption permits moving and jump to skull bank
+PASS C attempted eye approach leaves unverified socket key untouched
+grass key x1001 z4120 y0 keys2 mask6 pickups2
+PASS C second observed grass key and no duplicate on idle
+PASS C meadow opponent winds up with keys retained
+PASS C one damage per enemy swing and immunity, HUD 4/5
+PASS C one damage per enemy swing and immunity, HUD 3/5
+PASS C one damage per enemy swing and immunity, HUD 2/5
+PASS C side-facing slash misses meadow opponent
+PASS C Circle proximity hit interrupts attack
+PASS C forward Square hit defeats local foe with fragments
+PASS C cleared opponent cannot deal more damage or duplicate keys
+cliff cap1 x1001 z4659 y-60 mask1 lands1
+PASS C first red cap landing after skull route
+cliff cap2 x1001 z4901 y-145 mask3 lands2
+PASS C second glowing cap landing
+cliff cap3 x1001 z5143 y-235 mask7 lands3
+PASS C third cap landing above blue cliff
+cliff terrace x1001 z5385 y-310 seen1
+PASS C jump from upper cap to elevated key terrace
+cliff key x1001 z5495 y-310 keys3 maske
+PASS C third observed key and unique pickup on high terrace
+HEADBODY frame 13740 pose 13739 root 1353 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 7604 drop 0
+HEADBODY frame 13741 pose 13740 root 1364 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 7604 drop 0
+HEADBODY frame 13742 pose 13741 root 1375 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7501 drop 0
+HEADBODY frame 13743 pose 13742 root 1386 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 7501 drop 0
+HEADBODY frame 13744 pose 13743 root 1397 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7400 drop 0
+HEADBODY frame 13745 pose 13744 root 1408 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7204 drop 0
+HEADBODY frame 13746 pose 13745 root 1419 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 7778 drop 0
+HEADBODY frame 13747 pose 13746 root 1430 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9074 drop 0
+HEADBODY frame 13748 pose 13747 root 1441 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 10313 drop 0
+HEADBODY frame 13749 pose 13748 root 1452 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 10874 drop 0
+HEADBODY frame 13750 pose 13749 root 1463 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 10874 drop 0
+HEADBODY frame 13751 pose 13750 root 1474 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 298 10874 drop 0
+HEADBODY frame 13752 pose 13751 root 1485 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 298 10313 drop 0
+bird approach move: 277 VBlanks, 45 simulation updates, x1485 z5583 y-310
+HEADBODY frame 13753 pose 13752 root 1496 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 298 9418 drop 0
+HEADBODY frame 13754 pose 13753 root 1496 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+bird approach x1496 z5583 y-310 seen1 keys3 lower0 falls0
+PASS C tall nest forms approached with three carried ground-route keys
+HEADBODY frame 13755 pose 13754 root 1496 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 13756 pose 13755 root 1507 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 298 8249 drop 0
+HEADBODY frame 13757 pose 13756 root 1518 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 7328 drop 0
+HEADBODY frame 13758 pose 13757 root 1529 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 7328 drop 0
+HEADBODY frame 13759 pose 13758 root 1540 -310 5583 heading 1024 keys 14 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 7225 drop 0
+HEADBODY frame 13760 pose 13759 root 1551 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 7225 drop 0
+HEADBODY frame 13761 pose 13760 root 1562 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7124 drop 0
+HEADBODY frame 13762 pose 13761 root 1562 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 13763 pose 13762 root 1562 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 13764 pose 13763 root 1573 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 6928 drop 0
+HEADBODY frame 13765 pose 13764 root 1584 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 7610 drop 0
+HEADBODY frame 13766 pose 13765 root 1595 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8906 drop 0
+HEADBODY frame 13767 pose 13766 root 1606 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9781 drop 0
+HEADBODY frame 13768 pose 13767 root 1617 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 10145 drop 0
+HEADBODY frame 13769 pose 13768 root 1628 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 10145 drop 0
+HEADBODY frame 13770 pose 13769 root 1639 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 10145 drop 0
+HEADBODY frame 13771 pose 13770 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9250 drop 0
+HEADBODY frame 13772 pose 13771 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13773 pose 13772 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13774 pose 13773 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13775 pose 13774 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 13776 pose 13775 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 13777 pose 13776 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 13778 pose 13777 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8593 drop 0
+HEADBODY frame 13779 pose 13778 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 13780 pose 13779 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 13781 pose 13780 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 13782 pose 13781 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 13783 pose 13782 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13784 pose 13783 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13785 pose 13784 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13786 pose 13785 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13787 pose 13786 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13788 pose 13787 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13789 pose 13788 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 13790 pose 13789 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 13791 pose 13790 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 13792 pose 13791 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 13793 pose 13792 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 13794 pose 13793 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 13795 pose 13794 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 13796 pose 13795 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 13797 pose 13796 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13798 pose 13797 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13799 pose 13798 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13800 pose 13799 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13801 pose 13800 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 13802 pose 13801 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 13803 pose 13802 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 13804 pose 13803 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 13805 pose 13804 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 13806 pose 13805 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 13807 pose 13806 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 13808 pose 13807 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 13809 pose 13808 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13810 pose 13809 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13811 pose 13810 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13812 pose 13811 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13813 pose 13812 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13814 pose 13813 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13815 pose 13814 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 13816 pose 13815 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 13817 pose 13816 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 13818 pose 13817 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 13819 pose 13818 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8593 drop 0
+HEADBODY frame 13820 pose 13819 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 13821 pose 13820 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 13822 pose 13821 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 13823 pose 13822 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13824 pose 13823 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13825 pose 13824 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13826 pose 13825 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13827 pose 13826 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13828 pose 13827 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 13829 pose 13828 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 13830 pose 13829 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 13831 pose 13830 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8593 drop 0
+HEADBODY frame 13832 pose 13831 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 13833 pose 13832 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 13834 pose 13833 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 13835 pose 13834 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+bird 0 x1650 z5583 y-310 keys4 mask1e lower0
+HEADBODY frame 13836 pose 13835 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13837 pose 13836 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13838 pose 13837 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13839 pose 13838 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13840 pose 13839 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13841 pose 13840 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13842 pose 13841 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 13843 pose 13842 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 13844 pose 13843 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 13845 pose 13844 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 13846 pose 13845 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 13847 pose 13846 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 13848 pose 13847 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 13849 pose 13848 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 13850 pose 13849 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13851 pose 13850 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13852 pose 13851 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13853 pose 13852 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13854 pose 13853 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 13855 pose 13854 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 13856 pose 13855 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 13857 pose 13856 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 13858 pose 13857 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 13859 pose 13858 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 13860 pose 13859 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 13861 pose 13860 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 13862 pose 13861 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13863 pose 13862 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13864 pose 13863 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13865 pose 13864 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13866 pose 13865 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13867 pose 13866 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13868 pose 13867 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 13869 pose 13868 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 13870 pose 13869 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 13871 pose 13870 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADCEILING 0 root 1650 -310 5583 collision 267->268 jumps 24->25 lower 0
+PASS C unique local nest key 4 and clear descent of earlier heads
+HEADBODY frame 13872 pose 13871 root 1650 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8593 drop 0
+HEADBODY frame 13873 pose 13872 root 1661 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 8405 drop 0
+HEADBODY frame 13874 pose 13873 root 1672 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 7604 drop 0
+HEADBODY frame 13875 pose 13874 root 1683 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 7604 drop 0
+HEADBODY frame 13876 pose 13875 root 1694 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7501 drop 0
+HEADBODY frame 13877 pose 13876 root 1705 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7501 drop 0
+HEADBODY frame 13878 pose 13877 root 1716 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7400 drop 0
+HEADBODY frame 13879 pose 13878 root 1727 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7204 drop 0
+HEADBODY frame 13880 pose 13879 root 1738 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 7474 drop 0
+HEADBODY frame 13881 pose 13880 root 1749 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9074 drop 0
+HEADBODY frame 13882 pose 13881 root 1760 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9949 drop 0
+HEADBODY frame 13883 pose 13882 root 1771 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 10874 drop 0
+HEADBODY frame 13884 pose 13883 root 1782 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 10874 drop 0
+HEADBODY frame 13885 pose 13884 root 1793 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 298 10874 drop 0
+HEADBODY frame 13886 pose 13885 root 1804 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 298 10313 drop 0
+HEADBODY frame 13887 pose 13886 root 1815 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 298 9418 drop 0
+HEADBODY frame 13888 pose 13887 root 1826 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 298 8573 drop 0
+HEADBODY frame 13889 pose 13888 root 1837 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 7328 drop 0
+HEADBODY frame 13890 pose 13889 root 1848 -310 5583 heading 1024 keys 30 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 7328 drop 0
+HEADBODY frame 13891 pose 13890 root 1859 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 7328 drop 0
+HEADBODY frame 13892 pose 13891 root 1870 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 7225 drop 0
+HEADBODY frame 13893 pose 13892 root 1870 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13894 pose 13893 root 1870 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13895 pose 13894 root 1881 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7124 drop 0
+HEADBODY frame 13896 pose 13895 root 1892 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 6928 drop 0
+HEADBODY frame 13897 pose 13896 root 1903 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7610 drop 0
+HEADBODY frame 13898 pose 13897 root 1914 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8906 drop 0
+HEADBODY frame 13899 pose 13898 root 1925 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9781 drop 0
+HEADBODY frame 13900 pose 13899 root 1936 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 10145 drop 0
+HEADBODY frame 13901 pose 13900 root 1947 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 10706 drop 0
+HEADBODY frame 13902 pose 13901 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 10145 drop 0
+HEADBODY frame 13903 pose 13902 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13904 pose 13903 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13905 pose 13904 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13906 pose 13905 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13907 pose 13906 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13908 pose 13907 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 13909 pose 13908 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 13910 pose 13909 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 13911 pose 13910 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8593 drop 0
+HEADBODY frame 13912 pose 13911 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 13913 pose 13912 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 13914 pose 13913 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 13915 pose 13914 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 13916 pose 13915 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13917 pose 13916 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13918 pose 13917 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13919 pose 13918 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13920 pose 13919 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13921 pose 13920 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13922 pose 13921 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 13923 pose 13922 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 13924 pose 13923 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 13925 pose 13924 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 13926 pose 13925 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 13927 pose 13926 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 13928 pose 13927 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 13929 pose 13928 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13930 pose 13929 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13931 pose 13930 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13932 pose 13931 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13933 pose 13932 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13934 pose 13933 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 13935 pose 13934 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 13936 pose 13935 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 13937 pose 13936 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 13938 pose 13937 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 13939 pose 13938 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 13940 pose 13939 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 13941 pose 13940 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 13942 pose 13941 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13943 pose 13942 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13944 pose 13943 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13945 pose 13944 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13946 pose 13945 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13947 pose 13946 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13948 pose 13947 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 13949 pose 13948 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 13950 pose 13949 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 13951 pose 13950 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 13952 pose 13951 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8593 drop 0
+HEADBODY frame 13953 pose 13952 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 13954 pose 13953 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 13955 pose 13954 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 13956 pose 13955 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13957 pose 13956 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13958 pose 13957 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13959 pose 13958 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13960 pose 13959 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13961 pose 13960 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 13962 pose 13961 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 13963 pose 13962 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 13964 pose 13963 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8593 drop 0
+HEADBODY frame 13965 pose 13964 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 13966 pose 13965 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+bird 1 x1958 z5583 y-310 keys5 mask3e lower1
+HEADBODY frame 13967 pose 13966 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 13968 pose 13967 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 13969 pose 13968 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13970 pose 13969 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13971 pose 13970 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13972 pose 13971 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13973 pose 13972 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13974 pose 13973 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13975 pose 13974 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 13976 pose 13975 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 13977 pose 13976 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 13978 pose 13977 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 13979 pose 13978 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 13980 pose 13979 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 13981 pose 13980 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 13982 pose 13981 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 13983 pose 13982 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13984 pose 13983 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13985 pose 13984 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13986 pose 13985 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 13987 pose 13986 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 13988 pose 13987 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 13989 pose 13988 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 13990 pose 13989 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 13991 pose 13990 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 13992 pose 13991 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 13993 pose 13992 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 13994 pose 13993 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 13995 pose 13994 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13996 pose 13995 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 13997 pose 13996 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13998 pose 13997 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 13999 pose 13998 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14000 pose 13999 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14001 pose 14000 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 14002 pose 14001 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADCEILING 1 root 1958 -310 5583 collision 268->269 jumps 25->26 lower 1
+PASS C unique local nest key 5 and clear descent of earlier heads
+HEADBODY frame 14003 pose 14002 root 1958 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 14004 pose 14003 root 1969 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9781 drop 0
+HEADBODY frame 14005 pose 14004 root 1980 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 8906 drop 0
+HEADBODY frame 14006 pose 14005 root 1991 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 7610 drop 0
+HEADBODY frame 14007 pose 14006 root 2002 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 7604 drop 0
+HEADBODY frame 14008 pose 14007 root 2013 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7501 drop 0
+HEADBODY frame 14009 pose 14008 root 2024 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7501 drop 0
+HEADBODY frame 14010 pose 14009 root 2035 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7400 drop 0
+HEADBODY frame 14011 pose 14010 root 2046 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7204 drop 0
+HEADBODY frame 14012 pose 14011 root 2057 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 7033 drop 0
+HEADBODY frame 14013 pose 14012 root 2068 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 8573 drop 0
+HEADBODY frame 14014 pose 14013 root 2079 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9418 drop 0
+HEADBODY frame 14015 pose 14014 root 2090 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 10313 drop 0
+HEADBODY frame 14016 pose 14015 root 2101 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 10874 drop 0
+HEADBODY frame 14017 pose 14016 root 2112 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 10874 drop 0
+HEADBODY frame 14018 pose 14017 root 2123 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 298 10874 drop 0
+HEADBODY frame 14019 pose 14018 root 2134 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 298 9949 drop 0
+HEADBODY frame 14020 pose 14019 root 2145 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 298 9074 drop 0
+HEADBODY frame 14021 pose 14020 root 2156 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 7474 drop 0
+HEADBODY frame 14022 pose 14021 root 2167 -310 5583 heading 1024 keys 62 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 7328 drop 0
+HEADBODY frame 14023 pose 14022 root 2178 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 7328 drop 0
+HEADBODY frame 14024 pose 14023 root 2189 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 7225 drop 0
+HEADBODY frame 14025 pose 14024 root 2189 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14026 pose 14025 root 2189 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14027 pose 14026 root 2200 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7124 drop 0
+HEADBODY frame 14028 pose 14027 root 2211 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 7124 drop 0
+HEADBODY frame 14029 pose 14028 root 2222 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7306 drop 0
+HEADBODY frame 14030 pose 14029 root 2233 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8405 drop 0
+HEADBODY frame 14031 pose 14030 root 2244 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9250 drop 0
+HEADBODY frame 14032 pose 14031 root 2255 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 10145 drop 0
+HEADBODY frame 14033 pose 14032 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 10145 drop 0
+HEADBODY frame 14034 pose 14033 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 14035 pose 14034 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14036 pose 14035 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14037 pose 14036 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14038 pose 14037 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14039 pose 14038 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14040 pose 14039 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14041 pose 14040 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14042 pose 14041 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 14043 pose 14042 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 14044 pose 14043 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8593 drop 0
+HEADBODY frame 14045 pose 14044 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 14046 pose 14045 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 14047 pose 14046 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 14048 pose 14047 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 14049 pose 14048 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14050 pose 14049 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14051 pose 14050 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14052 pose 14051 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14053 pose 14052 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14054 pose 14053 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14055 pose 14054 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 14056 pose 14055 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 14057 pose 14056 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 14058 pose 14057 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 14059 pose 14058 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 14060 pose 14059 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 14061 pose 14060 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14062 pose 14061 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14063 pose 14062 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14064 pose 14063 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14065 pose 14064 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14066 pose 14065 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14067 pose 14066 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14068 pose 14067 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 14069 pose 14068 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 14070 pose 14069 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 14071 pose 14070 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 14072 pose 14071 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 14073 pose 14072 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 14074 pose 14073 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 14075 pose 14074 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14076 pose 14075 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14077 pose 14076 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14078 pose 14077 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14079 pose 14078 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14080 pose 14079 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14081 pose 14080 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 14082 pose 14081 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 14083 pose 14082 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 14084 pose 14083 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 14085 pose 14084 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8593 drop 0
+HEADBODY frame 14086 pose 14085 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 14087 pose 14086 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 14088 pose 14087 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14089 pose 14088 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14090 pose 14089 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14091 pose 14090 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14092 pose 14091 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14093 pose 14092 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14094 pose 14093 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14095 pose 14094 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 14096 pose 14095 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 14097 pose 14096 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8593 drop 0
+bird 2 x2266 z5583 y-310 keys6 mask7e lower3
+HEADBODY frame 14098 pose 14097 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 14099 pose 14098 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 14100 pose 14099 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 14101 pose 14100 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 14102 pose 14101 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14103 pose 14102 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14104 pose 14103 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14105 pose 14104 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14106 pose 14105 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14107 pose 14106 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14108 pose 14107 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 14109 pose 14108 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 14110 pose 14109 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 14111 pose 14110 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 14112 pose 14111 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 14113 pose 14112 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 14114 pose 14113 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 14115 pose 14114 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14116 pose 14115 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14117 pose 14116 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14118 pose 14117 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14119 pose 14118 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14120 pose 14119 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14121 pose 14120 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14122 pose 14121 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 14123 pose 14122 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 14124 pose 14123 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 14125 pose 14124 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 14126 pose 14125 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 14127 pose 14126 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 14128 pose 14127 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14129 pose 14128 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14130 pose 14129 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14131 pose 14130 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14132 pose 14131 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14133 pose 14132 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADCEILING 2 root 2266 -310 5583 collision 269->270 jumps 26->27 lower 3
+PASS C unique local nest key 6 and clear descent of earlier heads
+HEADBODY frame 14134 pose 14133 root 2266 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 14135 pose 14134 root 2277 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 10145 drop 0
+HEADBODY frame 14136 pose 14135 root 2288 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9781 drop 0
+HEADBODY frame 14137 pose 14136 root 2299 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 8906 drop 0
+HEADBODY frame 14138 pose 14137 root 2310 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 7610 drop 0
+HEADBODY frame 14139 pose 14138 root 2321 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 7604 drop 0
+HEADBODY frame 14140 pose 14139 root 2332 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7604 drop 0
+HEADBODY frame 14141 pose 14140 root 2343 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7501 drop 0
+HEADBODY frame 14142 pose 14141 root 2354 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7400 drop 0
+HEADBODY frame 14143 pose 14142 root 2365 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7400 drop 0
+HEADBODY frame 14144 pose 14143 root 2376 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 7204 drop 0
+HEADBODY frame 14145 pose 14144 root 2387 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 8249 drop 0
+HEADBODY frame 14146 pose 14145 root 2398 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9418 drop 0
+HEADBODY frame 14147 pose 14146 root 2409 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 10313 drop 0
+HEADBODY frame 14148 pose 14147 root 2420 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 10874 drop 0
+HEADBODY frame 14149 pose 14148 root 2431 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 10874 drop 0
+HEADBODY frame 14150 pose 14149 root 2442 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 298 10874 drop 0
+HEADBODY frame 14151 pose 14150 root 2453 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 298 10313 drop 0
+HEADBODY frame 14152 pose 14151 root 2464 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 298 9074 drop 0
+HEADBODY frame 14153 pose 14152 root 2475 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 7778 drop 0
+HEADBODY frame 14154 pose 14153 root 2486 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 7328 drop 0
+HEADBODY frame 14155 pose 14154 root 2497 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 7328 drop 0
+HEADBODY frame 14156 pose 14155 root 2508 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 7225 drop 0
+HEADBODY frame 14157 pose 14156 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 7225 drop 0
+HEADBODY frame 14158 pose 14157 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14159 pose 14158 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14160 pose 14159 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14161 pose 14160 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 14162 pose 14161 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 14163 pose 14162 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 14164 pose 14163 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 14165 pose 14164 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8593 drop 0
+HEADBODY frame 14166 pose 14165 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 14167 pose 14166 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 14168 pose 14167 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14169 pose 14168 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14170 pose 14169 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14171 pose 14170 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14172 pose 14171 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14173 pose 14172 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14174 pose 14173 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14175 pose 14174 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 14176 pose 14175 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 14177 pose 14176 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8593 drop 0
+HEADBODY frame 14178 pose 14177 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 14179 pose 14178 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 14180 pose 14179 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 14181 pose 14180 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 14182 pose 14181 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14183 pose 14182 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14184 pose 14183 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14185 pose 14184 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14186 pose 14185 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14187 pose 14186 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14188 pose 14187 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 14189 pose 14188 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 14190 pose 14189 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 14191 pose 14190 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 14192 pose 14191 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 14193 pose 14192 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 14194 pose 14193 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14195 pose 14194 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14196 pose 14195 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14197 pose 14196 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14198 pose 14197 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14199 pose 14198 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14200 pose 14199 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14201 pose 14200 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 14202 pose 14201 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 14203 pose 14202 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 14204 pose 14203 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 14205 pose 14204 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 14206 pose 14205 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 14207 pose 14206 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 14208 pose 14207 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14209 pose 14208 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14210 pose 14209 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14211 pose 14210 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14212 pose 14211 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14213 pose 14212 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14214 pose 14213 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 14215 pose 14214 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 14216 pose 14215 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 14217 pose 14216 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 14218 pose 14217 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8593 drop 0
+HEADBODY frame 14219 pose 14218 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 14220 pose 14219 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 14221 pose 14220 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14222 pose 14221 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14223 pose 14222 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14224 pose 14223 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14225 pose 14224 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14226 pose 14225 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+PASS C all three heads lower after player clears last head
+HEADBODY frame 14227 pose 14226 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14228 pose 14227 root 2508 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 7124 drop 0
+HEADBODY frame 14229 pose 14228 root 2497 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 6928 drop 0
+HEADBODY frame 14230 pose 14229 root 2486 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8081 drop 0
+HEADBODY frame 14231 pose 14230 root 2475 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9250 drop 0
+HEADBODY frame 14232 pose 14231 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9781 drop 0
+HEADBODY frame 14233 pose 14232 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 14234 pose 14233 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 14235 pose 14234 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14236 pose 14235 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14237 pose 14236 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14238 pose 14237 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14239 pose 14238 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14240 pose 14239 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14241 pose 14240 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 14242 pose 14241 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 14243 pose 14242 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+head side blocked root 2464 -310 5583 col 270->280
+HEADBODY frame 14244 pose 14243 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 14245 pose 14244 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 14246 pose 14245 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 14247 pose 14246 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 14248 pose 14247 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14249 pose 14248 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14250 pose 14249 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14251 pose 14250 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14252 pose 14251 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14253 pose 14252 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+PASS C lowered head has solid side contact and no grounded penetration
+HEADBODY frame 14254 pose 14253 root 2464 -310 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 14255 pose 14254 root 2475 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 10145 drop 0
+HEADBODY frame 14256 pose 14255 root 2486 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 10145 drop 0
+HEADBODY frame 14257 pose 14256 root 2497 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 10145 drop 0
+HEADBODY frame 14258 pose 14257 root 2508 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 9250 drop 0
+HEADBODY frame 14259 pose 14258 root 2519 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 295 8081 drop 0
+HEADBODY frame 14260 pose 14259 root 2530 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 7604 drop 0
+HEADBODY frame 14261 pose 14260 root 2530 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14262 pose 14261 root 2530 -310 5583 heading 1024 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14263 pose 14262 root 2519 -332 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14264 pose 14263 root 2508 -352 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14265 pose 14264 root 2497 -370 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14266 pose 14265 root 2486 -386 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14267 pose 14266 root 2475 -400 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14268 pose 14267 root 2464 -412 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14269 pose 14268 root 2453 -422 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14270 pose 14269 root 2442 -430 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14271 pose 14270 root 2431 -436 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14272 pose 14271 root 2420 -440 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14273 pose 14272 root 2409 -442 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14274 pose 14273 root 2398 -442 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14275 pose 14274 root 2387 -440 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14276 pose 14275 root 2376 -436 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14277 pose 14276 root 2365 -430 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14278 pose 14277 root 2354 -422 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14279 pose 14278 root 2343 -412 5583 heading 3072 keys 126 landed 0 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14280 pose 14279 root 2332 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 293 7225 drop 0
+HEADBODY frame 14281 pose 14280 root 2321 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 7124 drop 0
+HEADBODY frame 14282 pose 14281 root 2310 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 6928 drop 0
+HEADBODY frame 14283 pose 14282 root 2299 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 293 7610 drop 0
+HEADBODY frame 14284 pose 14283 root 2288 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 293 8906 drop 0
+HEADBODY frame 14285 pose 14284 root 2288 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 14286 pose 14285 root 2288 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 14287 pose 14286 root 2288 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 14288 pose 14287 root 2288 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14289 pose 14288 root 2288 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14290 pose 14289 root 2288 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14291 pose 14290 root 2288 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14292 pose 14291 root 2288 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14293 pose 14292 root 2288 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14294 pose 14293 root 2288 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 14295 pose 14294 root 2288 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 14296 pose 14295 root 2288 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 14297 pose 14296 root 2288 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+bird head x2288 z5583 y-400 lands1
+PASS C jump onto lowered broad head platform after nest key sequence
+HEADBODY frame 14298 pose 14297 root 2288 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 291 8593 drop 0
+HEADBODY frame 14299 pose 14298 root 2277 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 9781 drop 0
+HEADBODY frame 14300 pose 14299 root 2266 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 293 10145 drop 0
+HEADBODY frame 14301 pose 14300 root 2255 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 295 10145 drop 0
+HEADBODY frame 14302 pose 14301 root 2244 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 295 10145 drop 0
+HEADBODY frame 14303 pose 14302 root 2233 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 295 9250 drop 0
+HEADBODY frame 14304 pose 14303 root 2222 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 295 8405 drop 0
+HEADBODY frame 14305 pose 14304 root 2211 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 293 7604 drop 0
+HEADBODY frame 14306 pose 14305 root 2200 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 293 7604 drop 0
+HEADBODY frame 14307 pose 14306 root 2189 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 7501 drop 0
+HEADBODY frame 14308 pose 14307 root 2178 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 7501 drop 0
+HEADBODY frame 14309 pose 14308 root 2167 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 7400 drop 0
+HEADBODY frame 14310 pose 14309 root 2167 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 291 8593 drop 0
+HEADBODY frame 14311 pose 14310 root 2167 -400 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 14312 pose 14311 root 2156 -422 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14313 pose 14312 root 2156 -442 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14314 pose 14313 root 2156 -460 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14315 pose 14314 root 2145 -476 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14316 pose 14315 root 2134 -490 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14317 pose 14316 root 2123 -502 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14318 pose 14317 root 2112 -512 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14319 pose 14318 root 2101 -520 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14320 pose 14319 root 2090 -526 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14321 pose 14320 root 2079 -530 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14322 pose 14321 root 2068 -532 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14323 pose 14322 root 2057 -532 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14324 pose 14323 root 2046 -530 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14325 pose 14324 root 2035 -526 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14326 pose 14325 root 2024 -520 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14327 pose 14326 root 2013 -512 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14328 pose 14327 root 2002 -502 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14329 pose 14328 root 1991 -490 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14330 pose 14329 root 1980 -476 5583 heading 3072 keys 126 landed 1 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14331 pose 14330 root 1969 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 293 10145 drop 0
+HEADBODY frame 14332 pose 14331 root 1958 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 296 10706 drop 0
+HEADBODY frame 14333 pose 14332 root 1947 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 295 10145 drop 0
+HEADBODY frame 14334 pose 14333 root 1947 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 14335 pose 14334 root 1947 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 14336 pose 14335 root 1947 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 14337 pose 14336 root 1947 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 14338 pose 14337 root 1947 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 14339 pose 14338 root 1947 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 291 9125 drop 0
+HEADBODY frame 14340 pose 14339 root 1947 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 14341 pose 14340 root 1947 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14342 pose 14341 root 1947 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14343 pose 14342 root 1947 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14344 pose 14343 root 1947 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+head middle x1947 z5583 y-464 lands2
+PASS C second head platform reached by jump
+HEADBODY frame 14345 pose 14344 root 1947 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14346 pose 14345 root 1936 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 295 9781 drop 0
+HEADBODY frame 14347 pose 14346 root 1925 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 295 8906 drop 0
+HEADBODY frame 14348 pose 14347 root 1914 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 293 7610 drop 0
+HEADBODY frame 14349 pose 14348 root 1903 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 293 7604 drop 0
+HEADBODY frame 14350 pose 14349 root 1892 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 7501 drop 0
+HEADBODY frame 14351 pose 14350 root 1881 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 7501 drop 0
+HEADBODY frame 14352 pose 14351 root 1870 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 7400 drop 0
+HEADBODY frame 14353 pose 14352 root 1859 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 7204 drop 0
+HEADBODY frame 14354 pose 14353 root 1859 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14355 pose 14354 root 1859 -464 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14356 pose 14355 root 1848 -486 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14357 pose 14356 root 1837 -506 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14358 pose 14357 root 1837 -524 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14359 pose 14358 root 1826 -540 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14360 pose 14359 root 1815 -554 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14361 pose 14360 root 1804 -566 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14362 pose 14361 root 1793 -576 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14363 pose 14362 root 1782 -584 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14364 pose 14363 root 1771 -590 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14365 pose 14364 root 1760 -594 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14366 pose 14365 root 1749 -596 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14367 pose 14366 root 1738 -596 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14368 pose 14367 root 1727 -594 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14369 pose 14368 root 1716 -590 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14370 pose 14369 root 1705 -584 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14371 pose 14370 root 1694 -576 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14372 pose 14371 root 1683 -566 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14373 pose 14372 root 1672 -554 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14374 pose 14373 root 1661 -540 5583 heading 3072 keys 126 landed 2 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14375 pose 14374 root 1650 -528 5583 heading 3072 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 293 10145 drop 0
+HEADBODY frame 14376 pose 14375 root 1639 -528 5583 heading 3072 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 295 10145 drop 0
+HEADBODY frame 14377 pose 14376 root 1628 -528 5583 heading 3072 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 295 9781 drop 0
+HEADBODY frame 14378 pose 14377 root 1628 -528 5583 heading 3072 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 14379 pose 14378 root 1628 -528 5583 heading 3072 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 14380 pose 14379 root 1628 -528 5583 heading 3072 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 14381 pose 14380 root 1628 -528 5583 heading 3072 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14382 pose 14381 root 1628 -528 5583 heading 3072 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14383 pose 14382 root 1628 -528 5583 heading 3072 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14384 pose 14383 root 1628 -528 5583 heading 3072 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14385 pose 14384 root 1628 -528 5583 heading 3072 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14386 pose 14385 root 1628 -528 5583 heading 3072 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14387 pose 14386 root 1628 -528 5583 heading 3072 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 14388 pose 14387 root 1628 -528 5583 heading 3072 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+head high x1628 z5583 y-528 lands3
+PASS C third highest head reached by jump
+HEADBODY frame 14389 pose 14388 root 1628 -528 5583 heading 3072 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8849 drop 0
+HEADBODY frame 14390 pose 14389 root 1628 -550 5594 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14391 pose 14390 root 1628 -570 5605 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14392 pose 14391 root 1628 -588 5616 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14393 pose 14392 root 1628 -604 5627 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14394 pose 14393 root 1628 -618 5638 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14395 pose 14394 root 1628 -630 5649 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14396 pose 14395 root 1628 -640 5660 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14397 pose 14396 root 1628 -648 5671 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14398 pose 14397 root 1628 -654 5682 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14399 pose 14398 root 1628 -658 5693 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14400 pose 14399 root 1628 -660 5704 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14401 pose 14400 root 1628 -660 5715 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14402 pose 14401 root 1628 -658 5726 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14403 pose 14402 root 1628 -654 5737 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14404 pose 14403 root 1628 -648 5748 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14405 pose 14404 root 1628 -640 5759 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14406 pose 14405 root 1628 -630 5770 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14407 pose 14406 root 1628 -618 5781 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14408 pose 14407 root 1628 -604 5792 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 8149 drop 0
+HEADBODY frame 14409 pose 14408 root 1628 -600 5803 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 295 7225 drop 0
+HEADBODY frame 14410 pose 14409 root 1628 -600 5814 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 293 7225 drop 0
+HEADBODY frame 14411 pose 14410 root 1628 -600 5825 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 293 7124 drop 0
+HEADBODY frame 14412 pose 14411 root 1628 -600 5825 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 297 9524 drop 0
+HEADBODY frame 14413 pose 14412 root 1628 -600 5825 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 295 9248 drop 0
+HEADBODY frame 14414 pose 14413 root 1628 -600 5825 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 295 9113 drop 0
+HEADBODY frame 14415 pose 14414 root 1628 -600 5825 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 293 8980 drop 0
+HEADBODY frame 14416 pose 14415 root 1628 -600 5825 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 291 8593 drop 0
+HEADBODY frame 14417 pose 14416 root 1628 -600 5825 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 291 8621 drop 0
+HEADBODY frame 14418 pose 14417 root 1628 -600 5825 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 290 8869 drop 0
+HEADBODY frame 14419 pose 14418 root 1628 -600 5825 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 9256 drop 0
+HEADBODY frame 14420 pose 14419 root 1628 -600 5825 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 9389 drop 0
+HEADBODY frame 14421 pose 14420 root 1628 -600 5825 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 293 9524 drop 0
+HEADBODY frame 14422 pose 14421 root 1628 -600 5825 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+exit ledge x1628 z5825 y-600 seen1 lands1
+PASS C high grass ledge above three lowered heads
+HEADBODY frame 14423 pose 14422 root 1628 -600 5825 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 296 9800 drop 0
+HEADBODY frame 14424 pose 14423 root 1628 -600 5836 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 6928 drop 0
+HEADBODY frame 14425 pose 14424 root 1628 -600 5847 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 293 8081 drop 0
+HEADBODY frame 14426 pose 14425 root 1628 -600 5858 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 9250 drop 0
+HEADBODY frame 14427 pose 14426 root 1628 -600 5869 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 292 9781 drop 0
+HEADBODY frame 14428 pose 14427 root 1628 -600 5880 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 293 10145 drop 0
+HEADBODY frame 14429 pose 14428 root 1628 -600 5891 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 295 10145 drop 0
+HEADBODY frame 14430 pose 14429 root 1628 -600 5902 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 295 10145 drop 0
+HEADBODY frame 14431 pose 14430 root 1628 -600 5913 heading 0 keys 126 landed 3 hp 2 verts 3408 hit 0 0 0 bounds 295 9250 drop 0
+exit key x1628 z6166 y-712 keys7 maskfe entered1
+PASS C seventh observed key collected by jumping into orange aperture
+PASS C local alcove ends without invented destination or duplicate key
+PASS C nest/mound reset, health and local foe restored
+PASS HEADBODY actual route through nest keys and all three platforms
+Lightrec RAM usage: IR 450 KiB, CODE 2332 KiB, MIPS 455 KiB, TOTAL 5943 KiB, avg. IPI 5.123324

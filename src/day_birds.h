@@ -33,7 +33,7 @@ static void bird_nest(int x,int z){
  }
  for(int j=0;j<3;j++)for(int i=0;i<10;i++){
   int k=(i+1)%10;
-  f_texquad(rings[j][i],rings[j][k],rings[j+1][i],rings[j+1][k],0,128,63,191);
+  f_texquad(rings[j][i],rings[j][k],rings[j+1][i],rings[j+1][k],0,128+j*21,63,128+(j+1)*21);
  }
  tpage=old;for(int i=0;i<10;i++)tri((Pos){x,DAY_CLIFF_Y-3,z},rings[3][i],rings[3][(i+1)%10],0x121d09);
 }

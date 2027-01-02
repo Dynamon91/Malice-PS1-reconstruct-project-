@@ -1,0 +1,5 @@
+745 standing-1-001 source RGB quartiles [[3, 16, 0], [26, 44, 4], [61, 83, 19]] native rim pixels 3069 RGB L1 130 -> 49
+757 standing-1-020 source RGB quartiles [[6, 10, 0], [27, 30, 2], [59, 63, 12]] native rim pixels 1092 RGB L1 85 -> 38
+759 standing-1-112 source RGB quartiles [[2, 20, 0], [23, 51, 5], [48, 84, 19]] native rim pixels 4247 RGB L1 128 -> 67
+759 lowered-1-112 source RGB quartiles [[6, 28, 0], [33, 60, 9], [62, 91, 23]] native rim pixels 487 RGB L1 148 -> 89
+improved selected local distances 4 of 4 (approximate non-global)

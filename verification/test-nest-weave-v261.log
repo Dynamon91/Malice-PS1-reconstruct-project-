@@ -1,0 +1,15 @@
+PASS nest palette13->26, 3955/4096 expanded RGB555 words changed; every non-nest header byte exact
+PASS only weave UV mapping changed; all geometry and collision code exact
+exe PASS full 322 views 13 nest-only changes 21852 pixels; exact relevant route/packet states
+exe PASS birdhead 96 views 91 nest-only changes 137986 pixels; exact relevant route/packet states
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61180 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe PASS 112 exact retail contact stress records
+exe PASS actual GPU 4096 head +12288 adjacent including new nest, repeated load exact
+exe PASS all 692 actual emitted player poses zero head-volume hits, three ceiling attempts unchanged
+cue PASS full 322 views 13 nest-only changes 21852 pixels; exact relevant route/packet states
+cue PASS birdhead 96 views 91 nest-only changes 137986 pixels; exact relevant route/packet states
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61180 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS 112 exact retail contact stress records
+cue PASS actual GPU 4096 head +12288 adjacent including new nest, repeated load exact
+cue PASS all 692 actual emitted player poses zero head-volume hits, three ceiling attempts unchanged
+PASS native nest material and unchanged collision regression suite
