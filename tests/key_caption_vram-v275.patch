@@ -1,0 +1,27 @@
+--- a/src/day_scene.h
++++ b/src/day_scene.h
+@@ -318,9 +318,23 @@
+ static int day_tree_solid(int x,int z){int dx=x-DAY_TREE_X,dz=z-DAY_TREE_Z;return dx*dx+dz*dz<(DAY_TREE_R+28)*(DAY_TREE_R+28);}
+ #include "day_ride_font.h"
+ #include "day_key_font.h"
++/* Test-only VRAM readback, exact uploaded 12,288 words and two adjacent scene tiles. */
++static volatile unsigned keycaptionvram[8];
++static uint16_t keycapbuf[12288] __attribute__((aligned(4)));
++static void keycaption_adjacent(RECT r,IndexedTexture t){
++ DrawSync(0);StoreImage(&r,(uint32_t*)keycapbuf);DrawSync(0);
++ for(unsigned i=0;i<4096;i++){unsigned w=keycapbuf[i];keycaptionvram[5]++;keycaptionvram[7]+=w!=t.palette[t.indices[i]];keycaptionvram[6]=(keycaptionvram[6]^(w&255))*16777619u;keycaptionvram[6]=(keycaptionvram[6]^(w>>8))*16777619u;}
++}
++static void keycaption_readback(RECT r){
++ keycaptionvram[2]=2166136261u;keycaptionvram[6]=2166136261u;
++ DrawSync(0);StoreImage(&r,(uint32_t*)keycapbuf);DrawSync(0);
++ for(unsigned i=0;i<12288;i++){unsigned w=keycapbuf[i];keycaptionvram[1]++;keycaptionvram[3]+=w!=dialog_pixels[i];keycaptionvram[2]=(keycaptionvram[2]^(w&255))*16777619u;keycaptionvram[2]=(keycaptionvram[2]^(w>>8))*16777619u;}
++ keycaption_adjacent((RECT){896,256,64,64},(IndexedTexture)INDEXED_TEXTURE(day_skull_stone_tex));
++ keycaption_adjacent((RECT){832,320,64,64},(IndexedTexture)INDEXED_TEXTURE(day_cliff_tex));keycaptionvram[0]++;keycaptionvram[4]++;
++}
+ static void day_dialog_load(void){
+  static const PackedTexture pages[]={PACKED_TEXTURE(day_dialog1_tex),PACKED_TEXTURE(day_dialog2_tex),PACKED_TEXTURE(day_dialog3_tex),PACKED_TEXTURE(day_ride_font_tex),PACKED_TEXTURE(day_key_font_tex),PACKED_TEXTURE(day_riddle_1_tex),PACKED_TEXTURE(day_riddle_2_tex)};
+- RECT r={640,168,256,48};dialog_upload(&r,pages[day_page-1]);day_page_start=(unsigned)VSync(-1);
++ RECT r={640,168,256,48};dialog_upload(&r,pages[day_page-1]);if(day_page==5)keycaption_readback(r);day_page_start=(unsigned)VSync(-1);
+ }
+ #include "day_combat.h"
+ static void day_reset(void){

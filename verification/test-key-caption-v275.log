@@ -1,0 +1,16 @@
+PASS only authored caption and page-5 display branch, 12288 words, 2696 changed; all other source assets exact
+exe PASS full 322 views 1 changes 23999 pixels isolated to active caption band; route exact ['day-bone-key.ppm']
+exe PASS 241 actual records exact except packets; page ends at same relative VBlank 165, key state unchanged
+exe PASS keycaption 41 views 29 changes 695944 pixels isolated to active caption band; route exact ['keycaption-000.ppm', 'keycaption-006.ppm', 'keycaption-012.ppm', 'keycaption-018.ppm', 'keycaption-024.ppm', 'keycaption-030.ppm', 'keycaption-036.ppm', 'keycaption-042.ppm', 'keycaption-048.ppm', 'keycaption-054.ppm', 'keycaption-060.ppm', 'keycaption-066.ppm', 'keycaption-072.ppm', 'keycaption-078.ppm', 'keycaption-084.ppm', 'keycaption-090.ppm', 'keycaption-096.ppm', 'keycaption-102.ppm', 'keycaption-108.ppm', 'keycaption-114.ppm', 'keycaption-120.ppm', 'keycaption-126.ppm', 'keycaption-132.ppm', 'keycaption-138.ppm', 'keycaption-144.ppm', 'keycaption-150.ppm', 'keycaption-156.ppm', 'keycaption-162.ppm', 'keycaption-168.ppm']
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe
+PASS GPU
+KEYCAPVRAM uploads 1 words 12288 hash dd91d033 mismatch 0 post 1 words 8192 hash 4bfb2295 mismatch 0
+cue PASS full 322 views 1 changes 23999 pixels isolated to active caption band; route exact ['day-bone-key.ppm']
+cue PASS 241 actual records exact except packets; page ends at same relative VBlank 165, key state unchanged
+cue PASS keycaption 41 views 29 changes 695944 pixels isolated to active caption band; route exact ['keycaption-000.ppm', 'keycaption-006.ppm', 'keycaption-012.ppm', 'keycaption-018.ppm', 'keycaption-024.ppm', 'keycaption-030.ppm', 'keycaption-036.ppm', 'keycaption-042.ppm', 'keycaption-048.ppm', 'keycaption-054.ppm', 'keycaption-060.ppm', 'keycaption-066.ppm', 'keycaption-072.ppm', 'keycaption-078.ppm', 'keycaption-084.ppm', 'keycaption-090.ppm', 'keycaption-096.ppm', 'keycaption-102.ppm', 'keycaption-108.ppm', 'keycaption-114.ppm', 'keycaption-120.ppm', 'keycaption-126.ppm', 'keycaption-132.ppm', 'keycaption-138.ppm', 'keycaption-144.ppm', 'keycaption-150.ppm', 'keycaption-156.ppm', 'keycaption-162.ppm', 'keycaption-168.ppm']
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue
+PASS GPU
+KEYCAPVRAM uploads 1 words 12288 hash dd91d033 mismatch 0 post 1 words 8192 hash 4bfb2295 mismatch 0
+PASS native key caption and local render regression

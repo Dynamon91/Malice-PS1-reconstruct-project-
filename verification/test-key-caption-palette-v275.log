@@ -1,0 +1,4 @@
+source 586 25 312 158 173 288 16
+old 851 28 273 161 173 246 13
+new 962 26 315 159 175 290 17
+PASS approximate visible glyph width and height closer; unmatched source lighting and camera
