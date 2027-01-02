@@ -57,6 +57,19 @@ def pack(v):
  q=[max(2,min(255,round(c)))for c in v]
  return (q[0]<<16)|(q[1]<<8)|q[2]
 def blend(a,b,t):return [u*(1-t)+v*t for u,v in zip(a,b)]
+# C1508/1518 show a recessed green corridor with a dark turn;
+# C1544 shows a dim side passage between brighter relief pools.
+# Limit the added shadow to the estimated local geometry, not the golden room.
+def turn_shadow(x,z):
+ return smooth((z-540)/160)*smooth((1080-z)/150)*smooth((x+520)/200)*smooth((380-x)/160)
+def recess_shadow(x,z):
+ return side_weight(x,z)*smooth((z-1120)/190)*smooth((2230-z)/260)
+# C1540: light is focused around the green relief, not the surrounding walls.
+# Retain a central pool and fade toward the side stones/approach.
+def relief_edge_shadow(x,z):
+ return smooth((z-2110)/220)*smooth((2510-z)/140)*smooth((abs(x+1280)-38)/112)*smooth((x+1590)/90)*smooth((-1000-x)/90)
+def relief_approach_shadow(x,z):
+ return side_weight(x,z)*smooth((z-2050)/150)*smooth((2370-z)/160)
 def floor_revised(x,z):
  rgb=unpack(light(x,z))
  en=entrance_weight(x,z)
@@ -75,14 +88,27 @@ def floor_revised(x,z):
  lum=.30*rgb[0]+.60*rgb[1]+.10*rgb[2]
  dark=[lum*.48,lum*.30,lum*.11]
  lit=[rgb[0]*.82,rgb[1]*.70,rgb[2]*.50]
- return pack(blend(rgb,blend(dark,lit,pool),w))
+ rgb=blend(rgb,blend(dark,lit,pool),w)
+ u=turn_shadow(x,z);v=recess_shadow(x,z)
+ rgb=blend(rgb,[rgb[0]*.63,rgb[1]*.57,rgb[2]*.59],u)
+ rgb=blend(rgb,[rgb[0]*.72,rgb[1]*.70,rgb[2]*.73],v)
+ e=relief_edge_shadow(x,z);a=relief_approach_shadow(x,z)
+ rgb=blend(rgb,[rgb[0]*.62,rgb[1]*.62,rgb[2]*.60],max(e,a*.8))
+ return pack(rgb)
 def wall_revised(x,z):
  rgb=unpack(wall_light(x,z))
  w=side_weight(x,z)
  pool=math.exp(-((z-2400)/180)**2)
  dark=[rgb[0]*.51,rgb[1]*.52,rgb[2]*.67]
  lit=[rgb[0]+rgb[1]*.26,rgb[1]*.87,rgb[2]*.53]
- return pack(blend(rgb,blend(dark,lit,pool),w))
+ rgb=blend(rgb,blend(dark,lit,pool),w)
+ u=turn_shadow(x,z);v=recess_shadow(x,z)
+ # Retain a cooler brighter right-side reflection at the observed turn.
+ rgb=blend(rgb,[rgb[0]*.65,rgb[1]*.65,rgb[2]*.74],u*(.35+.65*smooth((80-x)/240)))
+ rgb=blend(rgb,[rgb[0]*.57,rgb[1]*.60,rgb[2]*.72],v)
+ e=relief_edge_shadow(x,z)
+ rgb=blend(rgb,[rgb[0]*.48,rgb[1]*.55,rgb[2]*.65],e)
+ return pack(rgb)
 with Path('src/moon_light_field.h').open('w') as f:
  f.write('/* Independent generated C 6/1/15 local warm/cool light field. */\n')
  f.write(f'#define MOON_LX0 ({X0})\n#define MOON_LZ0 ({Z0})\n#define MOON_LSTEP {STEP}\n#define MOON_LNX {NX}\n#define MOON_LNZ {NZ}\n')

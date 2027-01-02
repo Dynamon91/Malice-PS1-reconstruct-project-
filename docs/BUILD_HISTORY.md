@@ -1736,3 +1736,11 @@ C1504–1548 shows a smaller actor against the corridor walls and floor in sever
 All 768 sampled actual camera positions/rays per format byte identical to v0.237; independent slab intersection check found zero crossings of rendered walls or the 31-unit safety envelope. 56 targeted corridor views (26 changed, all normal framing), 320 full views (20 changed, lunar only), and 9 load snapshots (1 changed, corridor only); all 24 close-up orbit views exact and EXE/CUE identical. All 240 route checks and 250 full state records exact, orbit physical state and three 600-VBlank benchmark update counts 120/150/150 exact; wider lens raises peak orbit packet storage from 50,860 to 51,624 bytes, zero drops. Endurance gate: 18,836 actual updates/14 area entries each format, physical state and peak exact against v0.233 seed, 61,051 VBlanks (+41 from v0.237), no GPU errors or watchdog timeout. Clean EXE/BIN/CUE exact, 837 sectors, linked gap 46,204 bytes (not runtime RAM). Physical hardware not tested.
 
 See [evidence notes](moon-camera-framing-v238.md).
+
+## v0.239 — Lunar corridor: recessed shadow and relief pools
+
+Source C1508/1518 shows dark recessed green turns, C1544 a dim side passage and C1540 a focused green relief pool. Revised 191 floor and 187 wall light nodes in bounded regions; preserve golden room and the cooler right-side reflection. Three visual trials compared; six of seven local approximate RGB quartile distances improved (one worsened slightly), not a whole-game fidelity measure. Exact original light coordinates unknown.
+
+All 385 native views per format: 63 changed, 847,764 changed pixels, every pixel within independent bright/dark diagnostic node marker coverage. All non-lunar full views exact. 768 orbit packets and physical route states/three benchmarks unchanged; zero drops, 250 full records exact. Endurance 18,836 actual updates/14 area entries each format, 61,049 VBlanks, physical state exact, no GPU errors or watchdog timeout. Clean EXE/BIN/CUE byte identical, 837 sectors, linked gap 46,204 bytes (not runtime RAM). Physical hardware not tested.
+
+See [evidence notes](moon-shadow-pools-v239.md).

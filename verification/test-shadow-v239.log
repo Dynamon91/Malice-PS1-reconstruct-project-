@@ -1,0 +1,11 @@
+PASS source-only local light field change; 378 changed RGB nodes
+exe PASS 768 orbit packets and native physical route/benchmarks exact, zero drops
+exe PASS mooncam-proof 56 views, 46 changed 615906 pixels entirely inside two independent render marker footprints
+exe PASS full 320 views, 16 changed 228553 pixels entirely inside two independent render marker footprints
+exe PASS moonload 9 views, 1 changed 3305 pixels entirely inside two independent render marker footprints
+exe PASS endurance physical states exact; PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61049 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS 768 orbit packets and native physical route/benchmarks exact, zero drops
+cue PASS mooncam-proof 56 views, 46 changed 615906 pixels entirely inside two independent render marker footprints
+cue PASS full 320 views, 16 changed 228553 pixels entirely inside two independent render marker footprints
+cue PASS moonload 9 views, 1 changed 3305 pixels entirely inside two independent render marker footprints
+cue PASS endurance physical states exact; PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61049 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
