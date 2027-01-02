@@ -23,15 +23,24 @@ for _ in range(150):
  x=r.randrange(32);y=r.randrange(64);d.line((x,y,max(0,min(31,x+r.randrange(-2,3))),max(0,y-r.randrange(1,5))),fill=(r.randrange(7,22),r.randrange(25,65),r.randrange(9,28)))
 for _ in range(90):
  x=r.randrange(96,128);y=r.randrange(64);d.line((x,y,max(96,min(127,x+r.randrange(-3,4))),max(0,y-r.randrange(1,6))),fill=(r.randrange(9,39),r.randrange(53,110),r.randrange(9,28)))
-page=Image.new('RGB',(256,48));d=ImageDraw.Draw(page)
+# C1341–1345 source: irregular narrow blue-white storybook letters,
+# three lines occupying nearly the full width of the screen. Reuse
+# the independently authored stroke alphabet from the witch caption.
+import numpy as np
+import make_witch_font as font
+font.GLYPHS.update({'P':(8,'0,1 3,2 2,8 3,12 2,15;3,2 6,1 7,3 7,6 5,8 3,8;0,15 4,14')})
 lines=['Help me get back to nest! Protect','me from evil mushroom spiders and','I will give you gift!']
-for i,line in enumerate(lines):
- size=13
- while size>9:
-  font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf',size)
-  if d.textlength(line,font=font)<250:break
-  size-=1
- d.text((3,i*15),line,font=font,fill='#c5ddec',stroke_width=1,stroke_fill='#29415b')
+widths=[248,255,164]
+def line(s,target):
+ canvas=Image.new('RGB',(480,18));x=0
+ for ch in s:
+  if ch==' ':x+=6;continue
+  im,adv=font.glyph(ch);prev=canvas.crop((x,0,x+im.width,18))
+  canvas.paste(Image.fromarray(np.maximum(np.asarray(im),np.asarray(prev))),(x,0));x+=adv+1
+ box=canvas.getbbox();assert box
+ return canvas.crop((box[0],0,box[2],18)).resize((target,16),Image.Resampling.BOX)
+page=Image.new('RGB',(256,48))
+for j,line_text in enumerate(lines):page.paste(line(line_text,widths[j]),(0,j*16))
 def words(a):return [(r>>3)|((g>>3)<<5)|((b>>3)<<10) for r,g,b in a.get_flattened_data()]
 with open('src/escort_textures.h','w') as f:
  f.write('/* Independent RGB555 materials and transcribed C 1344s caption; no source-frame pixels. */\n')

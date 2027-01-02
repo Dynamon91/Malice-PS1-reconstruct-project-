@@ -254,8 +254,8 @@ static void escort_dialog_draw(void){
  if(next+sizeof(TILE)+sizeof(POLY_FT4)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
  int w=clamp(((int)((unsigned)VSync(-1)-escort_dialog_start))*5,1,256);
  POLY_FT4*p=(POLY_FT4*)next;setPolyFT4(p);setRGB0(p,128,128,128);
- setXY4(p,25,156,25+w,156,25,204,25+w,204);setUV4(p,0,168,w-1,168,0,215,w-1,215);p->tpage=getTPage(2,0,640,0);p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);
- TILE*b=(TILE*)next;setTile(b);setRGB0(b,0,0,0);setXY0(b,0,150);setWH(b,320,75);addPrim(db[active].ot,b);next+=sizeof(*b);
+ setXY4(p,22,168,22+w*282/256,168,22,222,22+w*282/256,222);setUV4(p,0,168,w-1,168,0,215,w-1,215);p->tpage=getTPage(2,0,640,0);p->clut=0;addPrim(db[active].ot,p);next+=sizeof(*p);
+ TILE*b=(TILE*)next;setTile(b);setRGB0(b,0,0,0);setXY0(b,0,165);setWH(b,320,64);addPrim(db[active].ot,b);next+=sizeof(*b);
 }
 /* C1357.25/1370.00/1370.50: distinct bright angular
  * form. Faceted flaring shell, indigo/teal foreplate, pale panels

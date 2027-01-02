@@ -1,0 +1,9 @@
+PASS 8192 base atlas words identical; 6663 caption words changed; caption hash 7ca84743
+exe PASS caption-v247 34 views, 7 changed 95578 pixels only within old/new caption band ['escort-dialog.ppm', 'escortactor-request-1.ppm', 'escortactor-request-2.ppm', 'escortactor-request-3.ppm', 'escortactor-request-4.ppm', 'escortactor-request-5.ppm', 'escortactor-request.ppm']
+exe PASS full-v247 320 views, 1 changed 13654 pixels only within old/new caption band ['escort-dialog.ppm']
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61049 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe PASS actual GPU 12288 caption words and 12288 adjacent words exact ESCORTWALLVRAM count 1 hash 7ca84743 bad 0 adjacent 0
+cue PASS caption-v247 34 views, 7 changed 95578 pixels only within old/new caption band ['escort-dialog.ppm', 'escortactor-request-1.ppm', 'escortactor-request-2.ppm', 'escortactor-request-3.ppm', 'escortactor-request-4.ppm', 'escortactor-request-5.ppm', 'escortactor-request.ppm']
+cue PASS full-v247 320 views, 1 changed 13654 pixels only within old/new caption band ['escort-dialog.ppm']
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61049 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS actual GPU 12288 caption words and 12288 adjacent words exact ESCORTWALLVRAM count 1 hash 7ca84743 bad 0 adjacent 0
