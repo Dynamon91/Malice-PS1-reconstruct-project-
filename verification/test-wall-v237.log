@@ -1,0 +1,9 @@
+PASS 3913 wall-tile RGB555 words changed; 4096 trim words, palette and all other tiles/source unchanged
+PASS full 320 views, 24 changed, 467558 pixels exclusively within actual wall marker; records and format exact
+PASS 768 actual orbit packet records and 3 benchmarks exact
+PASS moonwall 56 views, 56 changed, 1323919 pixels exclusively within actual wall marker; records and format exact
+PASS moonload 9 views, 1 changed, 27646 pixels exclusively within actual wall marker; records and format exact
+exe PASS actual 8192 stone and trim words plus 16384 neighboring words, 3 actual loads; hash 0xd4022b22
+exe PASS actual endurance state exact; last record: PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61010 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS actual 8192 stone and trim words plus 16384 neighboring words, 3 actual loads; hash 0xd4022b22
+cue PASS actual endurance state exact; last record: PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61010 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
