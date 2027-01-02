@@ -1,0 +1,8 @@
+exe PASS root 34 views 34 changed 706133 pixels isolated to actual old/new pillar markers
+exe PASS full 320 views 12 changed 199295 pixels isolated to actual old/new pillar markers
+exe PASS actual 264 fixed approach/jump/land poses 223 -> 0; all 285 new poses clear; three center retreats; retail/diagnostic states exact
+exe PASS all endurance gameplay states exact; 49 extra VBlanks, area13 packet peaks increased locally; no errors PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61179 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS root 34 views 34 changed 706133 pixels isolated to actual old/new pillar markers
+cue PASS full 320 views 12 changed 199295 pixels isolated to actual old/new pillar markers
+cue PASS actual 264 fixed approach/jump/land poses 223 -> 0; all 285 new poses clear; three center retreats; retail/diagnostic states exact
+cue PASS all endurance gameplay states exact; 49 extra VBlanks, area13 packet peaks increased locally; no errors PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61179 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout

@@ -1,0 +1,25 @@
+--- a/src/escort_scene.h
++++ b/src/escort_scene.h
+@@ -278,6 +278,13 @@
+  for(int j=0;j<7;j++)for(int i=0;i<10;i++){int k=(i+1)%10;texture_shade=70+i*5+(j&1)*10;f_texquad(ring[j][i],ring[j][k],ring[j+1][i],ring[j+1][k],0,64,31,127);}
+  texture_shade=128;
+ }
++static void escort_column_marked(int x,int z,int base,int height,int r){
++ if(!coarse_visible(x,z,r+210))return;
++ Pos ring[8][10];static const short taper[]={112,96,81,106,82,104,88,120};
++ for(int j=0;j<8;j++)for(int i=0;i<10;i++){int a=i*4096/10,rr=r*taper[j]/100;ring[j][i]=(Pos){x+mul(rr,icos(a)),base-j*height/7,z+mul(rr,isin(a))};}
++ for(int j=0;j<7;j++)for(int i=0;i<10;i++){int k=(i+1)%10;texture_shade=70+i*5+(j&1)*10;quad(ring[j][i],ring[j][k],ring[j+1][i],ring[j+1][k],0xff00ff);}
++ texture_shade=128;
++}
+ static void escort_trunk(int x,int z,int h,int r){
+  if(!coarse_visible(x,z,r+120))return;
+  Pos p[3][8];for(int j=0;j<3;j++)for(int i=0;i<8;i++){int a=i*512,rr=r+(j==0?25:j==2?-15:0);
+@@ -671,7 +678,7 @@
+  // Do not let the near side of the arch hide Alice after crossing it.
+  if(player.z<620||camera_eye.z>550){escort_root();escort_left_stone();}
+  escort_trunk(-645,730,1050,170);escort_trunk(650,930,1200,195);escort_trunk(-620,1800,1200,145);escort_trunk(650,2100,1180,200);
+- escort_column(-280,1250,95,700,110);escort_column(290,1530,30,730,125);escort_column(-370,2050,0,760,140);
++ escort_column_marked(-280,1250,95,700,110);escort_column_marked(290,1530,30,730,125);escort_column_marked(-370,2050,0,760,140);
+  // Moss-covered upper caps and strands, decoration only.
+  for(int i=0;i<7;i++){int x=-350+i*110,z=1470;texture_shade=102;escort_quad((Pos){x,-185,z},(Pos){x+73,-185,z},(Pos){x,-110,z+5},(Pos){x+58,-128,z+5},3);}
+  texture_shade=128;

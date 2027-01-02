@@ -1,0 +1,358 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v255-escort-curved-column-study2/build/malice-calibration.cue[+cue] (1930992 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:71
+End 00:12:71 (sector 971)
+CheckCdrom: missing lic sector?
+CD-ROM Label: MALICE_CALIBRATION              
+CD-ROM ID: MALICEEXE
+CD-ROM EXE Name: MALICE.EXE;1
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+manual booting 'MALICE.EXE;1' pc=8008ae24
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+PASS C selector 6/1/13 opens distinct dark foliage area
+PASS C traversable curved turquoise root
+PASS C carved pillar approached, raised step collision
+PASS C first local blue stone tier jump
+PASS C second local blue stone tier jump
+COLUMN first-walk 0 frame 312 root 0 -100 1210 hp 5 drop 0
+COLUMN first-walk 1 frame 313 root -10 -100 1210 hp 5 drop 0
+COLUMN first-walk 2 frame 314 root -20 -100 1210 hp 5 drop 0
+COLUMN first-walk 3 frame 315 root -30 -100 1210 hp 5 drop 0
+COLUMN first-walk 4 frame 316 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 5 frame 317 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 6 frame 318 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 7 frame 319 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 8 frame 320 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 9 frame 321 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 10 frame 322 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 11 frame 323 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 12 frame 324 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 13 frame 325 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 14 frame 326 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 15 frame 327 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 16 frame 328 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 17 frame 329 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 18 frame 330 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 19 frame 331 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 20 frame 332 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 21 frame 333 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 22 frame 334 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 23 frame 335 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 24 frame 336 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 25 frame 337 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 26 frame 338 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 27 frame 339 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 28 frame 340 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 29 frame 341 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 30 frame 342 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 31 frame 343 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 32 frame 344 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 33 frame 345 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 34 frame 346 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 35 frame 347 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 36 frame 348 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 37 frame 349 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 38 frame 350 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 39 frame 351 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 40 frame 352 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 41 frame 353 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 42 frame 354 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 43 frame 355 root -40 -100 1210 hp 5 drop 0
+COLUMN first-walk 44 frame 356 root -40 -100 1210 hp 5 drop 0
+COLUMN first-jump 0 frame 359 root -40 -100 1210 hp 5 drop 0
+COLUMN first-jump 1 frame 360 root -40 -121 1210 hp 5 drop 0
+COLUMN first-jump 2 frame 361 root -40 -140 1210 hp 5 drop 0
+COLUMN first-jump 3 frame 362 root -40 -157 1210 hp 5 drop 0
+COLUMN first-jump 4 frame 363 root -40 -172 1210 hp 5 drop 0
+COLUMN first-jump 5 frame 364 root -40 -185 1210 hp 5 drop 0
+COLUMN first-jump 6 frame 365 root -40 -196 1210 hp 5 drop 0
+COLUMN first-jump 7 frame 366 root -40 -205 1210 hp 5 drop 0
+COLUMN first-jump 8 frame 367 root -40 -212 1210 hp 5 drop 0
+COLUMN first-jump 9 frame 368 root -40 -217 1210 hp 5 drop 0
+COLUMN first-jump 10 frame 369 root -40 -220 1210 hp 5 drop 0
+COLUMN first-jump 11 frame 370 root -40 -221 1210 hp 5 drop 0
+COLUMN first-jump 12 frame 371 root -40 -220 1210 hp 5 drop 0
+COLUMN first-jump 13 frame 372 root -40 -217 1210 hp 5 drop 0
+COLUMN first-jump 14 frame 373 root -40 -212 1210 hp 5 drop 0
+COLUMN first-jump 15 frame 374 root -40 -205 1210 hp 5 drop 0
+COLUMN first-jump 16 frame 375 root -40 -196 1210 hp 5 drop 0
+COLUMN first-jump 17 frame 376 root -40 -185 1210 hp 5 drop 0
+COLUMN first-land 0 frame 377 root -40 -172 1210 hp 5 drop 0
+COLUMN first-land 1 frame 378 root -40 -157 1210 hp 5 drop 0
+COLUMN first-land 2 frame 379 root -40 -140 1210 hp 5 drop 0
+COLUMN first-land 3 frame 380 root -40 -121 1210 hp 5 drop 0
+COLUMN first-land 4 frame 381 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 5 frame 382 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 6 frame 383 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 7 frame 384 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 8 frame 385 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 9 frame 386 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 10 frame 387 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 11 frame 388 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 12 frame 389 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 13 frame 390 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 14 frame 391 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 15 frame 392 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 16 frame 393 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 17 frame 394 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 18 frame 395 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 19 frame 396 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 20 frame 397 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 21 frame 398 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 22 frame 399 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 23 frame 400 root -40 -100 1210 hp 5 drop 0
+COLUMN first-land 24 frame 401 root -40 -100 1210 hp 5 drop 0
+COLUMN first-back 0 frame 402 root -40 -100 1210 hp 5 drop 0
+COLUMN first-back 1 frame 403 root -30 -100 1210 hp 5 drop 0
+COLUMN first-back 2 frame 404 root -20 -100 1210 hp 5 drop 0
+COLUMN first-back 3 frame 405 root -10 -100 1210 hp 5 drop 0
+COLUMNCLEAR first x 0 y -100 z 1210 vy 0
+COLUMN first-clear 0 frame 414 root 0 -100 1210 hp 5 drop 0
+PASS C third local blue stone tier jump
+COLUMN second-walk 0 frame 480 root 0 -150 1430 hp 5 drop 0
+COLUMN second-walk 1 frame 481 root 10 -150 1430 hp 5 drop 0
+COLUMN second-walk 2 frame 482 root 20 -150 1430 hp 5 drop 0
+COLUMN second-walk 3 frame 483 root 30 -150 1430 hp 5 drop 0
+COLUMN second-walk 4 frame 484 root 40 -150 1430 hp 5 drop 0
+COLUMN second-walk 5 frame 485 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 6 frame 486 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 7 frame 487 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 8 frame 488 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 9 frame 489 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 10 frame 490 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 11 frame 491 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 12 frame 492 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 13 frame 493 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 14 frame 494 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 15 frame 495 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 16 frame 496 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 17 frame 497 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 18 frame 498 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 19 frame 499 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 20 frame 500 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 21 frame 501 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 22 frame 502 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 23 frame 503 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 24 frame 504 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 25 frame 505 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 26 frame 506 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 27 frame 507 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 28 frame 508 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 29 frame 509 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 30 frame 510 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 31 frame 511 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 32 frame 512 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 33 frame 513 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 34 frame 514 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 35 frame 515 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 36 frame 516 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 37 frame 517 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 38 frame 518 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 39 frame 519 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 40 frame 520 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 41 frame 521 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 42 frame 522 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 43 frame 523 root 50 -150 1430 hp 5 drop 0
+COLUMN second-walk 44 frame 524 root 50 -150 1430 hp 5 drop 0
+COLUMN second-jump 0 frame 527 root 50 -150 1430 hp 5 drop 0
+COLUMN second-jump 1 frame 528 root 50 -171 1430 hp 5 drop 0
+COLUMN second-jump 2 frame 529 root 50 -190 1430 hp 5 drop 0
+COLUMN second-jump 3 frame 530 root 50 -207 1430 hp 5 drop 0
+COLUMN second-jump 4 frame 531 root 50 -222 1430 hp 5 drop 0
+COLUMN second-jump 5 frame 532 root 50 -235 1430 hp 5 drop 0
+COLUMN second-jump 6 frame 533 root 50 -246 1430 hp 5 drop 0
+COLUMN second-jump 7 frame 534 root 50 -255 1430 hp 5 drop 0
+COLUMN second-jump 8 frame 535 root 50 -262 1430 hp 5 drop 0
+COLUMN second-jump 9 frame 536 root 50 -267 1430 hp 5 drop 0
+COLUMN second-jump 10 frame 537 root 50 -270 1430 hp 5 drop 0
+COLUMN second-jump 11 frame 538 root 50 -271 1430 hp 5 drop 0
+COLUMN second-jump 12 frame 539 root 50 -270 1430 hp 5 drop 0
+COLUMN second-jump 13 frame 540 root 50 -267 1430 hp 5 drop 0
+COLUMN second-jump 14 frame 541 root 50 -262 1430 hp 5 drop 0
+COLUMN second-jump 15 frame 542 root 50 -255 1430 hp 5 drop 0
+COLUMN second-jump 16 frame 543 root 50 -246 1430 hp 5 drop 0
+COLUMN second-jump 17 frame 544 root 50 -235 1430 hp 5 drop 0
+COLUMN second-land 0 frame 545 root 50 -222 1430 hp 5 drop 0
+COLUMN second-land 1 frame 546 root 50 -207 1430 hp 5 drop 0
+COLUMN second-land 2 frame 547 root 50 -190 1430 hp 5 drop 0
+COLUMN second-land 3 frame 548 root 50 -171 1430 hp 5 drop 0
+COLUMN second-land 4 frame 549 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 5 frame 550 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 6 frame 551 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 7 frame 552 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 8 frame 553 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 9 frame 554 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 10 frame 555 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 11 frame 556 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 12 frame 557 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 13 frame 558 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 14 frame 559 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 15 frame 560 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 16 frame 561 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 17 frame 562 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 18 frame 563 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 19 frame 564 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 20 frame 565 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 21 frame 566 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 22 frame 567 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 23 frame 568 root 50 -150 1430 hp 5 drop 0
+COLUMN second-land 24 frame 569 root 50 -150 1430 hp 5 drop 0
+COLUMN second-back 0 frame 570 root 50 -150 1430 hp 5 drop 0
+COLUMN second-back 1 frame 571 root 40 -150 1430 hp 5 drop 0
+COLUMN second-back 2 frame 572 root 30 -150 1430 hp 5 drop 0
+COLUMN second-back 3 frame 573 root 20 -150 1430 hp 5 drop 0
+COLUMN second-back 4 frame 574 root 10 -150 1430 hp 5 drop 0
+COLUMNCLEAR second x 0 y -150 z 1430 vy 0
+COLUMN second-clear 0 frame 583 root 0 -150 1430 hp 5 drop 0
+PASS C upper mossy ledge reached by normal input
+ESCORTACTOR request frame 733 root 0 -185 1650 yaw 0 heading 0 npc 0 1770 dialog 1 active 0 moves 0 hp 5 contacts 0 overflow 0 polys 260
+ESCORTACTOR request-1 frame 735 root 0 -185 1650 yaw 0 heading 0 npc 0 1770 dialog 1 active 0 moves 0 hp 5 contacts 0 overflow 0 polys 260
+ESCORTACTOR request-2 frame 737 root 0 -185 1650 yaw 0 heading 0 npc 0 1770 dialog 1 active 0 moves 0 hp 5 contacts 0 overflow 0 polys 260
+ESCORTACTOR request-3 frame 739 root 0 -185 1650 yaw 0 heading 0 npc 0 1770 dialog 1 active 0 moves 0 hp 5 contacts 0 overflow 0 polys 260
+ESCORTACTOR request-4 frame 741 root 0 -185 1650 yaw 0 heading 0 npc 0 1770 dialog 1 active 0 moves 0 hp 5 contacts 0 overflow 0 polys 260
+ESCORTACTOR request-5 frame 743 root 0 -185 1650 yaw 0 heading 0 npc 0 1770 dialog 1 active 0 moves 0 hp 5 contacts 0 overflow 0 polys 260
+PASS C observed escort caption, input frozen during reading
+ESCORTACTOR accepted frame 748 root 0 -185 1650 yaw 0 heading 0 npc 18 1752 dialog 0 active 1 moves 3 hp 5 contacts 0 overflow 0 polys 254
+ESCORTACTOR accepted-1 frame 750 root 0 -185 1650 yaw 0 heading 0 npc 30 1740 dialog 0 active 1 moves 5 hp 5 contacts 0 overflow 0 polys 254
+ESCORTACTOR accepted-2 frame 752 root 0 -185 1650 yaw 0 heading 0 npc 42 1728 dialog 0 active 1 moves 7 hp 5 contacts 0 overflow 0 polys 254
+ESCORTACTOR accepted-3 frame 754 root 0 -185 1650 yaw 0 heading 0 npc 54 1716 dialog 0 active 1 moves 9 hp 5 contacts 0 overflow 0 polys 254
+ESCORTACTOR accepted-4 frame 756 root 0 -185 1650 yaw 0 heading 0 npc 66 1704 dialog 0 active 1 moves 11 hp 5 contacts 0 overflow 0 polys 254
+ESCORTACTOR accepted-5 frame 758 root 0 -185 1650 yaw 0 heading 0 npc 75 1692 dialog 0 active 1 moves 13 hp 5 contacts 0 overflow 0 polys 254
+PASS C local request acceptance releases normal movement
+ESCORTACTOR follow frame 797 root 0 -185 2010 yaw 0 heading 0 npc 75 1914 dialog 0 active 1 moves 52 hp 5 contacts 0 overflow 0 polys 522
+ESCORTACTOR follow-1 frame 799 root 0 -185 2010 yaw 0 heading 0 npc 75 1926 dialog 0 active 1 moves 54 hp 5 contacts 0 overflow 0 polys 522
+ESCORTACTOR follow-2 frame 801 root 0 -185 2010 yaw 0 heading 0 npc 75 1938 dialog 0 active 1 moves 56 hp 5 contacts 0 overflow 0 polys 522
+ESCORTACTOR follow-3 frame 803 root 0 -185 2010 yaw 0 heading 0 npc 75 1950 dialog 0 active 1 moves 58 hp 5 contacts 0 overflow 0 polys 522
+ESCORTACTOR follow-4 frame 805 root 0 -185 2010 yaw 0 heading 0 npc 75 1962 dialog 0 active 1 moves 60 hp 5 contacts 0 overflow 0 polys 522
+ESCORTACTOR follow-5 frame 807 root 0 -185 2010 yaw 0 heading 0 npc 75 1974 dialog 0 active 1 moves 62 hp 5 contacts 0 overflow 0 polys 522
+ESCORTACTOR follow-6 frame 809 root 0 -185 2010 yaw 0 heading 0 npc 75 1986 dialog 0 active 1 moves 64 hp 5 contacts 0 overflow 0 polys 522
+ESCORTACTOR follow-7 frame 811 root 0 -185 2010 yaw 0 heading 0 npc 75 1998 dialog 0 active 1 moves 66 hp 5 contacts 0 overflow 0 polys 522
+PASS C pale winged form flutters near Alice during movement
+COLUMN third-walk 0 frame 812 root 0 -185 2010 hp 5 drop 0
+COLUMN third-walk 1 frame 813 root -10 -185 2010 hp 5 drop 0
+COLUMN third-walk 2 frame 814 root -20 -185 2010 hp 5 drop 0
+COLUMN third-walk 3 frame 815 root -30 -185 2010 hp 5 drop 0
+COLUMN third-walk 4 frame 816 root -40 -185 2010 hp 5 drop 0
+COLUMN third-walk 5 frame 817 root -50 -185 2010 hp 5 drop 0
+COLUMN third-walk 6 frame 818 root -60 -185 2010 hp 5 drop 0
+COLUMN third-walk 7 frame 819 root -70 -185 2010 hp 5 drop 0
+COLUMN third-walk 8 frame 820 root -80 -185 2010 hp 5 drop 0
+COLUMN third-walk 9 frame 821 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 10 frame 822 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 11 frame 823 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 12 frame 824 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 13 frame 825 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 14 frame 826 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 15 frame 827 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 16 frame 828 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 17 frame 829 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 18 frame 830 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 19 frame 831 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 20 frame 832 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 21 frame 833 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 22 frame 834 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 23 frame 835 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 24 frame 836 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 25 frame 837 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 26 frame 838 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 27 frame 839 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 28 frame 840 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 29 frame 841 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 30 frame 842 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 31 frame 843 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 32 frame 844 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 33 frame 845 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 34 frame 846 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 35 frame 847 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 36 frame 848 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 37 frame 849 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 38 frame 850 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 39 frame 851 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 40 frame 852 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 41 frame 853 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 42 frame 854 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 43 frame 855 root -90 -185 2010 hp 5 drop 0
+COLUMN third-walk 44 frame 856 root -90 -185 2010 hp 5 drop 0
+COLUMN third-jump 0 frame 859 root -90 -185 2010 hp 5 drop 0
+COLUMN third-jump 1 frame 860 root -90 -206 2010 hp 5 drop 0
+COLUMN third-jump 2 frame 861 root -90 -225 2010 hp 5 drop 0
+COLUMN third-jump 3 frame 862 root -90 -242 2010 hp 5 drop 0
+COLUMN third-jump 4 frame 863 root -90 -257 2010 hp 5 drop 0
+COLUMN third-jump 5 frame 864 root -90 -270 2010 hp 5 drop 0
+COLUMN third-jump 6 frame 865 root -90 -281 2010 hp 5 drop 0
+COLUMN third-jump 7 frame 866 root -90 -290 2010 hp 5 drop 0
+COLUMN third-jump 8 frame 867 root -90 -297 2010 hp 5 drop 0
+COLUMN third-jump 9 frame 868 root -90 -302 2010 hp 5 drop 0
+COLUMN third-jump 10 frame 869 root -90 -305 2010 hp 5 drop 0
+COLUMN third-jump 11 frame 870 root -90 -306 2010 hp 5 drop 0
+COLUMN third-jump 12 frame 871 root -90 -305 2010 hp 5 drop 0
+COLUMN third-jump 13 frame 872 root -90 -302 2010 hp 5 drop 0
+COLUMN third-jump 14 frame 873 root -90 -297 2010 hp 5 drop 0
+COLUMN third-jump 15 frame 874 root -90 -290 2010 hp 5 drop 0
+COLUMN third-jump 16 frame 875 root -90 -281 2010 hp 5 drop 0
+COLUMN third-jump 17 frame 876 root -90 -270 2010 hp 5 drop 0
+COLUMN third-land 0 frame 877 root -90 -257 2010 hp 5 drop 0
+COLUMN third-land 1 frame 878 root -90 -242 2010 hp 5 drop 0
+COLUMN third-land 2 frame 879 root -90 -225 2010 hp 5 drop 0
+COLUMN third-land 3 frame 880 root -90 -206 2010 hp 5 drop 0
+COLUMN third-land 4 frame 881 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 5 frame 882 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 6 frame 883 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 7 frame 884 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 8 frame 885 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 9 frame 886 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 10 frame 887 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 11 frame 888 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 12 frame 889 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 13 frame 890 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 14 frame 891 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 15 frame 892 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 16 frame 893 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 17 frame 894 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 18 frame 895 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 19 frame 896 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 20 frame 897 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 21 frame 898 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 22 frame 899 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 23 frame 900 root -90 -185 2010 hp 5 drop 0
+COLUMN third-land 24 frame 901 root -90 -185 2010 hp 5 drop 0
+COLUMN third-back 0 frame 902 root -90 -185 2010 hp 5 drop 0
+COLUMN third-back 1 frame 903 root -80 -185 2010 hp 5 drop 0
+COLUMN third-back 2 frame 904 root -70 -185 2010 hp 5 drop 0
+COLUMN third-back 3 frame 905 root -60 -185 2010 hp 5 drop 0
+COLUMN third-back 4 frame 906 root -50 -185 2010 hp 5 drop 0
+COLUMN third-back 5 frame 907 root -40 -185 2010 hp 5 drop 0
+COLUMN third-back 6 frame 908 root -30 -185 2010 hp 5 drop 0
+COLUMN third-back 7 frame 909 root -20 -185 2010 hp 5 drop 0
+COLUMN third-back 8 frame 910 root -10 -185 2010 hp 5 drop 0
+COLUMNCLEAR third x 0 y -185 z 2010 vy 0
+COLUMN third-clear 0 frame 919 root 0 -185 2010 hp 5 drop 0
+ESCORTACTOR orbit-0 frame 937 root 0 -185 2010 yaw 3584 heading 1024 npc 75 2045 dialog 0 active 1 moves 97 hp 5 contacts 0 overflow 0 polys 409
+ESCORTACTOR orbit-1 frame 955 root 0 -185 2010 yaw 3072 heading 1024 npc 75 2045 dialog 0 active 1 moves 97 hp 5 contacts 0 overflow 0 polys 186
+ESCORTACTOR orbit-2 frame 973 root 0 -185 2010 yaw 2560 heading 1024 npc 75 2045 dialog 0 active 1 moves 97 hp 5 contacts 0 overflow 0 polys 328
+ESCORTACTOR orbit-3 frame 991 root 0 -185 2010 yaw 2048 heading 1024 npc 75 2045 dialog 0 active 1 moves 97 hp 5 contacts 0 overflow 0 polys 411
+PASS ESCORTACTOR 600 VBlanks updates 120 max polygons 1882 overflow 0
+Lightrec RAM usage: IR 141 KiB, CODE 644 KiB, MIPS 123 KiB, TOTAL 3614 KiB, avg. IPI 5.218388

@@ -1,0 +1,3 @@
+malice-ps1-v255-escort-curved-column-study2/build
+PASS retail alloc/load: ELF highest allocated 801ec9b8; PT_LOAD end 801ec9b8; EXE padded end 8019e000; exact EXE embedded in BIN
+PASS boot metadata: entry 8008ae24; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 79416 bytes (not runtime free memory)

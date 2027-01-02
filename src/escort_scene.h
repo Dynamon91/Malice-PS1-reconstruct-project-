@@ -104,6 +104,34 @@ static void escort_encounter(unsigned pressed){
  * Preserve the existing floor height and follower logic; reserve a
  * conservative 112-unit player clearance from the reconstructed blue
  * corridor panels (x +/-260, z 4340..5050), including both end caps. */
+/* C1328–1332: visibly bent, alternating bulb-and-rim blue columns.
+ * Independent source-guided geometry; share centers with clearance.
+ * The tall columns cannot be jumped over in this reconstructed area. */
+static const short escort_col_x[]={-280,290,-370},escort_col_z[]={1250,1530,2050},escort_col_base[]={95,30,0},escort_col_height[]={700,730,760},escort_col_radius[]={110,125,140};
+static const short escort_col_y[]={0,5,18,29,33,45,57,62,81,100};
+static const short escort_col_taper[]={105,118,92,115,91,111,85,116,94,105};
+static const short escort_col_bend[]={0,4,19,29,34,48,56,67,79,90};
+static const short escort_col_drift[]={0,-6,-13,-9,-5,9,16,24,29,36};
+static Pos escort_col_center(int id,int j){
+ int sign=escort_col_x[id]<0?-1:1;
+ return (Pos){escort_col_x[id]+sign*escort_col_bend[j],escort_col_base[id]-escort_col_height[id]*escort_col_y[j]/100,escort_col_z[id]+escort_col_drift[j]};
+}
+static int escort_column_clear(int x,int z){
+ /* Conservative capsule union of the outward-curved ring centerline,
+  * with the measured native body radius 104.3 plus 8 units. */
+ for(int id=0;id<3;id++){
+  if(abs_i(x-escort_col_x[id])>420||abs_i(z-escort_col_z[id])>360)continue;
+  for(int j=0;j<9;j++){
+   Pos a=escort_col_center(id,j),b=escort_col_center(id,j+1);
+   int dx=b.x-a.x,dz=b.z-a.z,n=dx*dx+dz*dz;
+   int t=(x-a.x)*dx+(z-a.z)*dz;
+   t=clamp(t,0,n);
+   int cx=a.x+(n?dx*t/n:0),cz=a.z+(n?dz*t/n:0);
+   int r=escort_col_radius[id]*(escort_col_taper[j]>escort_col_taper[j+1]?escort_col_taper[j]:escort_col_taper[j+1])/100+112;
+   dx=x-cx;dz=z-cz;if(dx*dx+dz*dz<r*r)return 0;
+  }
+ }return 1;
+}
 static int escort_player_wall_clear(int x,int z){
  return z<4228||z>5162||abs_i(x)<=148;
 }
@@ -140,7 +168,7 @@ static void escort_step(unsigned keys,unsigned pressed){
  int nx=player.x+mul(icos(yaw),dx*10)+mul(isin(yaw),dz*10),nz=player.z-mul(isin(yaw),dx*10)+mul(icos(yaw),dz*10);
  int h=escort_height(nx,nz);
  int rootlimit=(nz>=100&&nz<=800)?escort_root_limit(nx,nz):-144;
- if(escort_player_wall_clear(nx,nz)&&(nz<100||nz>800||(player.y>=rootlimit&&h>=rootlimit))&&((h!=9999&&((grounded&&abs_i(h-player.y)<=7)||(!grounded&&player.y<=h+1)))||(!grounded&&escort_gap(nx,nz)))){
+ if(escort_player_wall_clear(nx,nz)&&escort_column_clear(nx,nz)&&(nz<100||nz>800||(player.y>=rootlimit&&h>=rootlimit))&&((h!=9999&&((grounded&&abs_i(h-player.y)<=7)||(!grounded&&player.y<=h+1)))||(!grounded&&escort_gap(nx,nz)))){
   player.x=nx;player.z=nz;if(grounded)player.y=h;
  }else if(dx||dz){escort_walls++;g_trace.collisions++;}
  // Motion follows accepted displacement while grounded, but intended
@@ -270,6 +298,14 @@ static void escort_root(void){
  Pos r[7][10];for(int j=0;j<7;j++)for(int i=0;i<10;i++){int a=i*4096/10;r[j][i]=(Pos){xx[j],yy[j]+mul(ry[j],icos(a)),zz[j]+mul(rz[j],isin(a))};}
  for(int j=0;j<6;j++)for(int i=0;i<10;i++){int k=(i+1)%10;texture_shade=95+i*5;int u0=i==2?64:i==7?95:(i>=3&&i<=6?96:32),u1=i==7?64:u0+31;f_texquad(r[j][i],r[j][k],r[j+1][i],r[j+1][k],u0,j&1?127:64,u1,j&1?64:127);}
  texture_shade=128;
+}
+static __attribute__((noinline)) void escort_curved_column(int id){
+ int x=escort_col_x[id],z=escort_col_z[id],r=escort_col_radius[id];
+ if(!coarse_visible(x,z,r+210))return;
+ Pos ring[10][8];
+ for(int j=0;j<10;j++){Pos c=escort_col_center(id,j);for(int i=0;i<8;i++){int a=i*512,rr=r*escort_col_taper[j]/100;ring[j][i]=(Pos){c.x+mul(rr,icos(a)),c.y,c.z+mul(rr,isin(a))};}}
+ for(int j=0;j<9;j++)for(int i=0;i<8;i++){int k=(i+1)&7;int shade=70+i*6+(j&1)*10;texture_tint=((shade*72/100)<<16)|((shade*92/100)<<8)|(shade*96/100);f_texquad(ring[j][i],ring[j][k],ring[j+1][i],ring[j+1][k],0,64,31,127);}
+ texture_tint=0;texture_shade=128;
 }
 static void escort_column(int x,int z,int base,int height,int r){
  if(!coarse_visible(x,z,r+210))return;
@@ -671,7 +707,7 @@ static void escort_render(void){
  // Do not let the near side of the arch hide Alice after crossing it.
  if(player.z<620||camera_eye.z>550){escort_root();escort_left_stone();}
  escort_trunk(-645,730,1050,170);escort_trunk(650,930,1200,195);escort_trunk(-620,1800,1200,145);escort_trunk(650,2100,1180,200);
- escort_column(-280,1250,95,700,110);escort_column(290,1530,30,730,125);escort_column(-370,2050,0,760,140);
+ escort_curved_column(0);escort_curved_column(1);escort_curved_column(2);
  // Moss-covered upper caps and strands, decoration only.
  for(int i=0;i<7;i++){int x=-350+i*110,z=1470;texture_shade=102;escort_quad((Pos){x,-185,z},(Pos){x+73,-185,z},(Pos){x,-110,z+5},(Pos){x+58,-128,z+5},3);}
  texture_shade=128;

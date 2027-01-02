@@ -1,0 +1,11 @@
+--- a/src/escort_scene.h
++++ b/src/escort_scene.h
+@@ -304,7 +304,7 @@
+  if(!coarse_visible(x,z,r+210))return;
+  Pos ring[10][8];
+  for(int j=0;j<10;j++){Pos c=escort_col_center(id,j);for(int i=0;i<8;i++){int a=i*512,rr=r*escort_col_taper[j]/100;ring[j][i]=(Pos){c.x+mul(rr,icos(a)),c.y,c.z+mul(rr,isin(a))};}}
+- for(int j=0;j<9;j++)for(int i=0;i<8;i++){int k=(i+1)&7;int shade=70+i*6+(j&1)*10;texture_tint=((shade*72/100)<<16)|((shade*92/100)<<8)|(shade*96/100);f_texquad(ring[j][i],ring[j][k],ring[j+1][i],ring[j+1][k],0,64,31,127);}
++ for(int j=0;j<9;j++)for(int i=0;i<8;i++){int k=(i+1)&7;int shade=70+i*6+(j&1)*10;texture_tint=((shade*72/100)<<16)|((shade*92/100)<<8)|(shade*96/100);quad(ring[j][i],ring[j][k],ring[j+1][i],ring[j+1][k],0xff00ff);}
+  texture_tint=0;texture_shade=128;
+ }
+ static void escort_column(int x,int z,int base,int height,int r){

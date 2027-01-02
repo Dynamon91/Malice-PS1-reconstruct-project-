@@ -1,0 +1,764 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v255-column-diag-old/build/malice-calibration.exe[+cue] (1634304 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:10:72
+End 00:12:72 (sector 972)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys494 video 320x240
+PASS C selector 6/1/13 opens distinct dark foliage area
+PASS C traversable curved turquoise root
+PASS C carved pillar approached, raised step collision
+PASS C first local blue stone tier jump
+PASS C second local blue stone tier jump
+COLUMN first-walk 0 frame 312 root 0 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 0 frame 312 pose 311 verts 3408 inside 0
+COLUMN first-walk 1 frame 313 root -10 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 1 frame 313 pose 312 verts 3408 inside 0
+COLUMN first-walk 2 frame 314 root -20 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 2 frame 314 pose 313 verts 3408 inside 0
+COLUMN first-walk 3 frame 315 root -30 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 3 frame 315 pose 314 verts 3408 inside 0
+COLUMN first-walk 4 frame 316 root -40 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 4 frame 316 pose 315 verts 3408 inside 0
+COLUMN first-walk 5 frame 317 root -50 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 5 frame 317 pose 316 verts 3408 inside 0
+COLUMN first-walk 6 frame 318 root -60 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 6 frame 318 pose 317 verts 3408 inside 0
+COLUMN first-walk 7 frame 319 root -70 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 7 frame 319 pose 318 verts 3408 inside 0
+COLUMN first-walk 8 frame 320 root -80 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 8 frame 320 pose 319 verts 3408 inside 0
+COLUMN first-walk 9 frame 321 root -90 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 9 frame 321 pose 320 verts 3408 inside 0
+COLUMN first-walk 10 frame 322 root -100 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 10 frame 322 pose 321 verts 3408 inside 0
+COLUMN first-walk 11 frame 323 root -110 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 11 frame 323 pose 322 verts 3408 inside 18
+COLUMN first-walk 12 frame 324 root -120 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 12 frame 324 pose 323 verts 3408 inside 46
+COLUMN first-walk 13 frame 325 root -130 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 13 frame 325 pose 324 verts 3408 inside 92
+COLUMN first-walk 14 frame 326 root -140 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 14 frame 326 pose 325 verts 3408 inside 171
+COLUMN first-walk 15 frame 327 root -150 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 15 frame 327 pose 326 verts 3408 inside 283
+COLUMN first-walk 16 frame 328 root -160 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 16 frame 328 pose 327 verts 3408 inside 541
+COLUMN first-walk 17 frame 329 root -170 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 17 frame 329 pose 328 verts 3408 inside 884
+COLUMN first-walk 18 frame 330 root -180 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 18 frame 330 pose 329 verts 3408 inside 1338
+COLUMN first-walk 19 frame 331 root -190 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 19 frame 331 pose 330 verts 3408 inside 1810
+COLUMN first-walk 20 frame 332 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 20 frame 332 pose 331 verts 3408 inside 2258
+COLUMN first-walk 21 frame 333 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 21 frame 333 pose 332 verts 3408 inside 1838
+COLUMN first-walk 22 frame 334 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 22 frame 334 pose 333 verts 3408 inside 1838
+COLUMN first-walk 23 frame 335 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 23 frame 335 pose 334 verts 3408 inside 1844
+COLUMN first-walk 24 frame 336 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 24 frame 336 pose 335 verts 3408 inside 1844
+COLUMN first-walk 25 frame 337 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 25 frame 337 pose 336 verts 3408 inside 1844
+COLUMN first-walk 26 frame 338 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 26 frame 338 pose 337 verts 3408 inside 1844
+COLUMN first-walk 27 frame 339 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 27 frame 339 pose 338 verts 3408 inside 1844
+COLUMN first-walk 28 frame 340 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 28 frame 340 pose 339 verts 3408 inside 1844
+COLUMN first-walk 29 frame 341 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 29 frame 341 pose 340 verts 3408 inside 1844
+COLUMN first-walk 30 frame 342 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 30 frame 342 pose 341 verts 3408 inside 1844
+COLUMN first-walk 31 frame 343 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 31 frame 343 pose 342 verts 3408 inside 1844
+COLUMN first-walk 32 frame 344 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 32 frame 344 pose 343 verts 3408 inside 1844
+COLUMN first-walk 33 frame 345 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 33 frame 345 pose 344 verts 3408 inside 1844
+COLUMN first-walk 34 frame 346 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 34 frame 346 pose 345 verts 3408 inside 1838
+COLUMN first-walk 35 frame 347 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 35 frame 347 pose 346 verts 3408 inside 1838
+COLUMN first-walk 36 frame 348 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 36 frame 348 pose 347 verts 3408 inside 1838
+COLUMN first-walk 37 frame 349 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 37 frame 349 pose 348 verts 3408 inside 1832
+COLUMN first-walk 38 frame 350 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 38 frame 350 pose 349 verts 3408 inside 1832
+COLUMN first-walk 39 frame 351 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 39 frame 351 pose 350 verts 3408 inside 1826
+COLUMN first-walk 40 frame 352 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 40 frame 352 pose 351 verts 3408 inside 1826
+COLUMN first-walk 41 frame 353 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 41 frame 353 pose 352 verts 3408 inside 1826
+COLUMN first-walk 42 frame 354 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 42 frame 354 pose 353 verts 3408 inside 1826
+COLUMN first-walk 43 frame 355 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 43 frame 355 pose 354 verts 3408 inside 1826
+COLUMN first-walk 44 frame 356 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-walk 44 frame 356 pose 355 verts 3408 inside 1826
+COLUMN first-jump 0 frame 359 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-jump 0 frame 359 pose 358 verts 3408 inside 1838
+COLUMN first-jump 1 frame 360 root -200 -121 1210 hp 5 drop 0
+COLUMNBODY first-jump 1 frame 360 pose 359 verts 3408 inside 2212
+COLUMN first-jump 2 frame 361 root -200 -140 1210 hp 5 drop 0
+COLUMNBODY first-jump 2 frame 361 pose 360 verts 3408 inside 2188
+COLUMN first-jump 3 frame 362 root -200 -157 1210 hp 5 drop 0
+COLUMNBODY first-jump 3 frame 362 pose 361 verts 3408 inside 2147
+COLUMN first-jump 4 frame 363 root -200 -172 1210 hp 5 drop 0
+COLUMNBODY first-jump 4 frame 363 pose 362 verts 3408 inside 2140
+COLUMN first-jump 5 frame 364 root -200 -185 1210 hp 5 drop 0
+COLUMNBODY first-jump 5 frame 364 pose 363 verts 3408 inside 2088
+COLUMN first-jump 6 frame 365 root -200 -196 1210 hp 5 drop 0
+COLUMNBODY first-jump 6 frame 365 pose 364 verts 3408 inside 2056
+COLUMN first-jump 7 frame 366 root -200 -205 1210 hp 5 drop 0
+COLUMNBODY first-jump 7 frame 366 pose 365 verts 3408 inside 2025
+COLUMN first-jump 8 frame 367 root -200 -212 1210 hp 5 drop 0
+COLUMNBODY first-jump 8 frame 367 pose 366 verts 3408 inside 2006
+COLUMN first-jump 9 frame 368 root -200 -217 1210 hp 5 drop 0
+COLUMNBODY first-jump 9 frame 368 pose 367 verts 3408 inside 2002
+COLUMN first-jump 10 frame 369 root -200 -220 1210 hp 5 drop 0
+COLUMNBODY first-jump 10 frame 369 pose 368 verts 3408 inside 2043
+COLUMN first-jump 11 frame 370 root -200 -221 1210 hp 5 drop 0
+COLUMNBODY first-jump 11 frame 370 pose 369 verts 3408 inside 2033
+COLUMN first-jump 12 frame 371 root -200 -220 1210 hp 5 drop 0
+COLUMNBODY first-jump 12 frame 371 pose 370 verts 3408 inside 2043
+COLUMN first-jump 13 frame 372 root -200 -217 1210 hp 5 drop 0
+COLUMNBODY first-jump 13 frame 372 pose 371 verts 3408 inside 2002
+COLUMN first-jump 14 frame 373 root -200 -212 1210 hp 5 drop 0
+COLUMNBODY first-jump 14 frame 373 pose 372 verts 3408 inside 2016
+COLUMN first-jump 15 frame 374 root -200 -205 1210 hp 5 drop 0
+COLUMNBODY first-jump 15 frame 374 pose 373 verts 3408 inside 2025
+COLUMN first-jump 16 frame 375 root -200 -196 1210 hp 5 drop 0
+COLUMNBODY first-jump 16 frame 375 pose 374 verts 3408 inside 2067
+COLUMN first-jump 17 frame 376 root -200 -185 1210 hp 5 drop 0
+COLUMNBODY first-jump 17 frame 376 pose 375 verts 3408 inside 2088
+COLUMN first-land 0 frame 377 root -200 -172 1210 hp 5 drop 0
+COLUMNBODY first-land 0 frame 377 pose 376 verts 3408 inside 2140
+COLUMN first-land 1 frame 378 root -200 -157 1210 hp 5 drop 0
+COLUMNBODY first-land 1 frame 378 pose 377 verts 3408 inside 2137
+COLUMN first-land 2 frame 379 root -200 -140 1210 hp 5 drop 0
+COLUMNBODY first-land 2 frame 379 pose 378 verts 3408 inside 2178
+COLUMN first-land 3 frame 380 root -200 -121 1210 hp 5 drop 0
+COLUMNBODY first-land 3 frame 380 pose 379 verts 3408 inside 2212
+COLUMN first-land 4 frame 381 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 4 frame 381 pose 380 verts 3408 inside 1826
+COLUMN first-land 5 frame 382 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 5 frame 382 pose 381 verts 3408 inside 1826
+COLUMN first-land 6 frame 383 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 6 frame 383 pose 382 verts 3408 inside 1832
+COLUMN first-land 7 frame 384 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 7 frame 384 pose 383 verts 3408 inside 1832
+COLUMN first-land 8 frame 385 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 8 frame 385 pose 384 verts 3408 inside 1832
+COLUMN first-land 9 frame 386 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 9 frame 386 pose 385 verts 3408 inside 1838
+COLUMN first-land 10 frame 387 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 10 frame 387 pose 386 verts 3408 inside 1838
+COLUMN first-land 11 frame 388 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 11 frame 388 pose 387 verts 3408 inside 1844
+COLUMN first-land 12 frame 389 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 12 frame 389 pose 388 verts 3408 inside 1844
+COLUMN first-land 13 frame 390 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 13 frame 390 pose 389 verts 3408 inside 1844
+COLUMN first-land 14 frame 391 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 14 frame 391 pose 390 verts 3408 inside 1844
+COLUMN first-land 15 frame 392 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 15 frame 392 pose 391 verts 3408 inside 1844
+COLUMN first-land 16 frame 393 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 16 frame 393 pose 392 verts 3408 inside 1844
+COLUMN first-land 17 frame 394 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 17 frame 394 pose 393 verts 3408 inside 1844
+COLUMN first-land 18 frame 395 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 18 frame 395 pose 394 verts 3408 inside 1844
+COLUMN first-land 19 frame 396 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 19 frame 396 pose 395 verts 3408 inside 1844
+COLUMN first-land 20 frame 397 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 20 frame 397 pose 396 verts 3408 inside 1844
+COLUMN first-land 21 frame 398 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 21 frame 398 pose 397 verts 3408 inside 1844
+COLUMN first-land 22 frame 399 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 22 frame 399 pose 398 verts 3408 inside 1838
+COLUMN first-land 23 frame 400 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 23 frame 400 pose 399 verts 3408 inside 1838
+COLUMN first-land 24 frame 401 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-land 24 frame 401 pose 400 verts 3408 inside 1838
+COLUMN first-back 0 frame 402 root -200 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 0 frame 402 pose 401 verts 3408 inside 1832
+COLUMN first-back 1 frame 403 root -190 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 1 frame 403 pose 402 verts 3408 inside 1272
+COLUMN first-back 2 frame 404 root -180 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 2 frame 404 pose 403 verts 3408 inside 900
+COLUMN first-back 3 frame 405 root -170 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 3 frame 405 pose 404 verts 3408 inside 542
+COLUMN first-back 4 frame 406 root -160 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 4 frame 406 pose 405 verts 3408 inside 320
+COLUMN first-back 5 frame 407 root -150 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 5 frame 407 pose 406 verts 3408 inside 145
+COLUMN first-back 6 frame 408 root -140 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 6 frame 408 pose 407 verts 3408 inside 33
+COLUMN first-back 7 frame 409 root -130 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 7 frame 409 pose 408 verts 3408 inside 0
+COLUMN first-back 8 frame 410 root -120 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 8 frame 410 pose 409 verts 3408 inside 0
+COLUMN first-back 9 frame 411 root -110 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 9 frame 411 pose 410 verts 3408 inside 0
+COLUMN first-back 10 frame 412 root -100 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 10 frame 412 pose 411 verts 3408 inside 0
+COLUMN first-back 11 frame 413 root -90 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 11 frame 413 pose 412 verts 3408 inside 0
+COLUMN first-back 12 frame 414 root -80 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 12 frame 414 pose 413 verts 3408 inside 0
+COLUMN first-back 13 frame 415 root -70 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 13 frame 415 pose 414 verts 3408 inside 0
+COLUMN first-back 14 frame 416 root -60 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 14 frame 416 pose 415 verts 3408 inside 0
+COLUMN first-back 15 frame 417 root -50 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 15 frame 417 pose 416 verts 3408 inside 0
+COLUMN first-back 16 frame 418 root -40 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 16 frame 418 pose 417 verts 3408 inside 0
+COLUMN first-back 17 frame 419 root -30 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 17 frame 419 pose 418 verts 3408 inside 0
+COLUMN first-back 18 frame 420 root -20 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 18 frame 420 pose 419 verts 3408 inside 0
+COLUMN first-back 19 frame 421 root -10 -100 1210 hp 5 drop 0
+COLUMNBODY first-back 19 frame 421 pose 420 verts 3408 inside 0
+COLUMNCLEAR first x 0 y -100 z 1210 vy 0
+COLUMN first-clear 0 frame 430 root 0 -100 1210 hp 5 drop 0
+COLUMNBODY first-clear 0 frame 430 pose 429 verts 3408 inside 0
+PASS C third local blue stone tier jump
+COLUMN second-walk 0 frame 496 root 0 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 0 frame 496 pose 495 verts 3408 inside 0
+COLUMN second-walk 1 frame 497 root 10 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 1 frame 497 pose 496 verts 3408 inside 0
+COLUMN second-walk 2 frame 498 root 20 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 2 frame 498 pose 497 verts 3408 inside 0
+COLUMN second-walk 3 frame 499 root 30 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 3 frame 499 pose 498 verts 3408 inside 0
+COLUMN second-walk 4 frame 500 root 40 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 4 frame 500 pose 499 verts 3408 inside 0
+COLUMN second-walk 5 frame 501 root 50 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 5 frame 501 pose 500 verts 3408 inside 0
+COLUMN second-walk 6 frame 502 root 60 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 6 frame 502 pose 501 verts 3408 inside 0
+COLUMN second-walk 7 frame 503 root 70 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 7 frame 503 pose 502 verts 3408 inside 0
+COLUMN second-walk 8 frame 504 root 80 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 8 frame 504 pose 503 verts 3408 inside 0
+COLUMN second-walk 9 frame 505 root 90 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 9 frame 505 pose 504 verts 3408 inside 0
+COLUMN second-walk 10 frame 506 root 100 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 10 frame 506 pose 505 verts 3408 inside 0
+COLUMN second-walk 11 frame 507 root 110 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 11 frame 507 pose 506 verts 3408 inside 0
+COLUMN second-walk 12 frame 508 root 120 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 12 frame 508 pose 507 verts 3408 inside 0
+COLUMN second-walk 13 frame 509 root 130 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 13 frame 509 pose 508 verts 3408 inside 23
+COLUMN second-walk 14 frame 510 root 140 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 14 frame 510 pose 509 verts 3408 inside 52
+COLUMN second-walk 15 frame 511 root 150 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 15 frame 511 pose 510 verts 3408 inside 102
+COLUMN second-walk 16 frame 512 root 160 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 16 frame 512 pose 511 verts 3408 inside 173
+COLUMN second-walk 17 frame 513 root 170 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 17 frame 513 pose 512 verts 3408 inside 327
+COLUMN second-walk 18 frame 514 root 180 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 18 frame 514 pose 513 verts 3408 inside 428
+COLUMN second-walk 19 frame 515 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 19 frame 515 pose 514 verts 3408 inside 658
+COLUMN second-walk 20 frame 516 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 20 frame 516 pose 515 verts 3408 inside 392
+COLUMN second-walk 21 frame 517 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 21 frame 517 pose 516 verts 3408 inside 392
+COLUMN second-walk 22 frame 518 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 22 frame 518 pose 517 verts 3408 inside 392
+COLUMN second-walk 23 frame 519 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 23 frame 519 pose 518 verts 3408 inside 392
+COLUMN second-walk 24 frame 520 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 24 frame 520 pose 519 verts 3408 inside 392
+COLUMN second-walk 25 frame 521 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 25 frame 521 pose 520 verts 3408 inside 392
+COLUMN second-walk 26 frame 522 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 26 frame 522 pose 521 verts 3408 inside 392
+COLUMN second-walk 27 frame 523 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 27 frame 523 pose 522 verts 3408 inside 392
+COLUMN second-walk 28 frame 524 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 28 frame 524 pose 523 verts 3408 inside 392
+COLUMN second-walk 29 frame 525 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 29 frame 525 pose 524 verts 3408 inside 392
+COLUMN second-walk 30 frame 526 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 30 frame 526 pose 525 verts 3408 inside 392
+COLUMN second-walk 31 frame 527 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 31 frame 527 pose 526 verts 3408 inside 392
+COLUMN second-walk 32 frame 528 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 32 frame 528 pose 527 verts 3408 inside 392
+COLUMN second-walk 33 frame 529 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 33 frame 529 pose 528 verts 3408 inside 392
+COLUMN second-walk 34 frame 530 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 34 frame 530 pose 529 verts 3408 inside 392
+COLUMN second-walk 35 frame 531 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 35 frame 531 pose 530 verts 3408 inside 392
+COLUMN second-walk 36 frame 532 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 36 frame 532 pose 531 verts 3408 inside 392
+COLUMN second-walk 37 frame 533 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 37 frame 533 pose 532 verts 3408 inside 392
+COLUMN second-walk 38 frame 534 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 38 frame 534 pose 533 verts 3408 inside 392
+COLUMN second-walk 39 frame 535 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 39 frame 535 pose 534 verts 3408 inside 392
+COLUMN second-walk 40 frame 536 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 40 frame 536 pose 535 verts 3408 inside 392
+COLUMN second-walk 41 frame 537 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 41 frame 537 pose 536 verts 3408 inside 392
+COLUMN second-walk 42 frame 538 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 42 frame 538 pose 537 verts 3408 inside 392
+COLUMN second-walk 43 frame 539 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 43 frame 539 pose 538 verts 3408 inside 392
+COLUMN second-walk 44 frame 540 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-walk 44 frame 540 pose 539 verts 3408 inside 392
+COLUMN second-jump 0 frame 543 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-jump 0 frame 543 pose 542 verts 3408 inside 392
+COLUMN second-jump 1 frame 544 root 190 -171 1430 hp 5 drop 0
+COLUMNBODY second-jump 1 frame 544 pose 543 verts 3408 inside 509
+COLUMN second-jump 2 frame 545 root 190 -190 1430 hp 5 drop 0
+COLUMNBODY second-jump 2 frame 545 pose 544 verts 3408 inside 571
+COLUMN second-jump 3 frame 546 root 190 -207 1430 hp 5 drop 0
+COLUMNBODY second-jump 3 frame 546 pose 545 verts 3408 inside 564
+COLUMN second-jump 4 frame 547 root 190 -222 1430 hp 5 drop 0
+COLUMNBODY second-jump 4 frame 547 pose 546 verts 3408 inside 629
+COLUMN second-jump 5 frame 548 root 190 -235 1430 hp 5 drop 0
+COLUMNBODY second-jump 5 frame 548 pose 547 verts 3408 inside 683
+COLUMN second-jump 6 frame 549 root 190 -246 1430 hp 5 drop 0
+COLUMNBODY second-jump 6 frame 549 pose 548 verts 3408 inside 721
+COLUMN second-jump 7 frame 550 root 190 -255 1430 hp 5 drop 0
+COLUMNBODY second-jump 7 frame 550 pose 549 verts 3408 inside 693
+COLUMN second-jump 8 frame 551 root 190 -262 1430 hp 5 drop 0
+COLUMNBODY second-jump 8 frame 551 pose 550 verts 3408 inside 681
+COLUMN second-jump 9 frame 552 root 190 -267 1430 hp 5 drop 0
+COLUMNBODY second-jump 9 frame 552 pose 551 verts 3408 inside 667
+COLUMN second-jump 10 frame 553 root 190 -270 1430 hp 5 drop 0
+COLUMNBODY second-jump 10 frame 553 pose 552 verts 3408 inside 659
+COLUMN second-jump 11 frame 554 root 190 -271 1430 hp 5 drop 0
+COLUMNBODY second-jump 11 frame 554 pose 553 verts 3408 inside 661
+COLUMN second-jump 12 frame 555 root 190 -270 1430 hp 5 drop 0
+COLUMNBODY second-jump 12 frame 555 pose 554 verts 3408 inside 659
+COLUMN second-jump 13 frame 556 root 190 -267 1430 hp 5 drop 0
+COLUMNBODY second-jump 13 frame 556 pose 555 verts 3408 inside 667
+COLUMN second-jump 14 frame 557 root 190 -262 1430 hp 5 drop 0
+COLUMNBODY second-jump 14 frame 557 pose 556 verts 3408 inside 681
+COLUMN second-jump 15 frame 558 root 190 -255 1430 hp 5 drop 0
+COLUMNBODY second-jump 15 frame 558 pose 557 verts 3408 inside 693
+COLUMN second-jump 16 frame 559 root 190 -246 1430 hp 5 drop 0
+COLUMNBODY second-jump 16 frame 559 pose 558 verts 3408 inside 721
+COLUMN second-jump 17 frame 560 root 190 -235 1430 hp 5 drop 0
+COLUMNBODY second-jump 17 frame 560 pose 559 verts 3408 inside 683
+COLUMN second-land 0 frame 561 root 190 -222 1430 hp 5 drop 0
+COLUMNBODY second-land 0 frame 561 pose 560 verts 3408 inside 629
+COLUMN second-land 1 frame 562 root 190 -207 1430 hp 5 drop 0
+COLUMNBODY second-land 1 frame 562 pose 561 verts 3408 inside 555
+COLUMN second-land 2 frame 563 root 190 -190 1430 hp 5 drop 0
+COLUMNBODY second-land 2 frame 563 pose 562 verts 3408 inside 553
+COLUMN second-land 3 frame 564 root 190 -171 1430 hp 5 drop 0
+COLUMNBODY second-land 3 frame 564 pose 563 verts 3408 inside 521
+COLUMN second-land 4 frame 565 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 4 frame 565 pose 564 verts 3408 inside 392
+COLUMN second-land 5 frame 566 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 5 frame 566 pose 565 verts 3408 inside 392
+COLUMN second-land 6 frame 567 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 6 frame 567 pose 566 verts 3408 inside 392
+COLUMN second-land 7 frame 568 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 7 frame 568 pose 567 verts 3408 inside 392
+COLUMN second-land 8 frame 569 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 8 frame 569 pose 568 verts 3408 inside 392
+COLUMN second-land 9 frame 570 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 9 frame 570 pose 569 verts 3408 inside 392
+COLUMN second-land 10 frame 571 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 10 frame 571 pose 570 verts 3408 inside 392
+COLUMN second-land 11 frame 572 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 11 frame 572 pose 571 verts 3408 inside 392
+COLUMN second-land 12 frame 573 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 12 frame 573 pose 572 verts 3408 inside 392
+COLUMN second-land 13 frame 574 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 13 frame 574 pose 573 verts 3408 inside 392
+COLUMN second-land 14 frame 575 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 14 frame 575 pose 574 verts 3408 inside 392
+COLUMN second-land 15 frame 576 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 15 frame 576 pose 575 verts 3408 inside 392
+COLUMN second-land 16 frame 577 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 16 frame 577 pose 576 verts 3408 inside 392
+COLUMN second-land 17 frame 578 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 17 frame 578 pose 577 verts 3408 inside 392
+COLUMN second-land 18 frame 579 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 18 frame 579 pose 578 verts 3408 inside 392
+COLUMN second-land 19 frame 580 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 19 frame 580 pose 579 verts 3408 inside 392
+COLUMN second-land 20 frame 581 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 20 frame 581 pose 580 verts 3408 inside 392
+COLUMN second-land 21 frame 582 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 21 frame 582 pose 581 verts 3408 inside 392
+COLUMN second-land 22 frame 583 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 22 frame 583 pose 582 verts 3408 inside 392
+COLUMN second-land 23 frame 584 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 23 frame 584 pose 583 verts 3408 inside 392
+COLUMN second-land 24 frame 585 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-land 24 frame 585 pose 584 verts 3408 inside 392
+COLUMN second-back 0 frame 586 root 190 -150 1430 hp 5 drop 0
+COLUMNBODY second-back 0 frame 586 pose 585 verts 3408 inside 392
+COLUMN second-back 1 frame 587 root 180 -150 1430 hp 5 drop 0
+COLUMNBODY second-back 1 frame 587 pose 586 verts 3408 inside 162
+COLUMN second-back 2 frame 588 root 170 -150 1430 hp 5 drop 0
+COLUMNBODY second-back 2 frame 588 pose 587 verts 3408 inside 126
+COLUMN second-back 3 frame 589 root 160 -150 1430 hp 5 drop 0
+COLUMNBODY second-back 3 frame 589 pose 588 verts 3408 inside 90
+COLUMN second-back 4 frame 590 root 150 -150 1430 hp 5 drop 0
+COLUMNBODY second-back 4 frame 590 pose 589 verts 3408 inside 16
+COLUMN second-back 5 frame 591 root 140 -150 1430 hp 5 drop 0
+COLUMNBODY second-back 5 frame 591 pose 590 verts 3408 inside 0
+COLUMN second-back 6 frame 592 root 130 -150 1430 hp 5 drop 0
+COLUMNBODY second-back 6 frame 592 pose 591 verts 3408 inside 0
+COLUMN second-back 7 frame 593 root 120 -150 1430 hp 5 drop 0
+COLUMNBODY second-back 7 frame 593 pose 592 verts 3408 inside 0
+COLUMN second-back 8 frame 594 root 110 -150 1430 hp 5 drop 0
+COLUMNBODY second-back 8 frame 594 pose 593 verts 3408 inside 0
+COLUMN second-back 9 frame 595 root 100 -150 1430 hp 5 drop 0
+COLUMNBODY second-back 9 frame 595 pose 594 verts 3408 inside 0
+COLUMN second-back 10 frame 596 root 90 -150 1430 hp 5 drop 0
+COLUMNBODY second-back 10 frame 596 pose 595 verts 3408 inside 0
+COLUMN second-back 11 frame 597 root 80 -150 1430 hp 5 drop 0
+COLUMNBODY second-back 11 frame 597 pose 596 verts 3408 inside 0
+COLUMN second-back 12 frame 598 root 70 -150 1430 hp 5 drop 0
+COLUMNBODY second-back 12 frame 598 pose 597 verts 3408 inside 0
+COLUMN second-back 13 frame 599 root 60 -150 1430 hp 5 drop 0
+COLUMNBODY second-back 13 frame 599 pose 598 verts 3408 inside 0
+COLUMN second-back 14 frame 600 root 50 -150 1430 hp 5 drop 0
+COLUMNBODY second-back 14 frame 600 pose 599 verts 3408 inside 0
+COLUMN second-back 15 frame 601 root 40 -150 1430 hp 5 drop 0
+COLUMNBODY second-back 15 frame 601 pose 600 verts 3408 inside 0
+COLUMN second-back 16 frame 602 root 30 -150 1430 hp 5 drop 0
+COLUMNBODY second-back 16 frame 602 pose 601 verts 3408 inside 0
+COLUMN second-back 17 frame 603 root 20 -150 1430 hp 5 drop 0
+COLUMNBODY second-back 17 frame 603 pose 602 verts 3408 inside 0
+COLUMN second-back 18 frame 604 root 10 -150 1430 hp 5 drop 0
+COLUMNBODY second-back 18 frame 604 pose 603 verts 3408 inside 0
+COLUMNCLEAR second x 0 y -150 z 1430 vy 0
+COLUMN second-clear 0 frame 613 root 0 -150 1430 hp 5 drop 0
+COLUMNBODY second-clear 0 frame 613 pose 612 verts 3408 inside 0
+PASS C upper mossy ledge reached by normal input
+ESCORTACTOR request frame 763 root 0 -185 1650 yaw 0 heading 0 npc 0 1770 dialog 1 active 0 moves 0 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR request-1 frame 765 root 0 -185 1650 yaw 0 heading 0 npc 0 1770 dialog 1 active 0 moves 0 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR request-2 frame 767 root 0 -185 1650 yaw 0 heading 0 npc 0 1770 dialog 1 active 0 moves 0 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR request-3 frame 769 root 0 -185 1650 yaw 0 heading 0 npc 0 1770 dialog 1 active 0 moves 0 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR request-4 frame 771 root 0 -185 1650 yaw 0 heading 0 npc 0 1770 dialog 1 active 0 moves 0 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR request-5 frame 773 root 0 -185 1650 yaw 0 heading 0 npc 0 1770 dialog 1 active 0 moves 0 hp 5 contacts 0 overflow 0 polys 262
+PASS C observed escort caption, input frozen during reading
+ESCORTACTOR accepted frame 778 root 0 -185 1650 yaw 0 heading 0 npc 18 1752 dialog 0 active 1 moves 3 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR accepted-1 frame 780 root 0 -185 1650 yaw 0 heading 0 npc 30 1740 dialog 0 active 1 moves 5 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR accepted-2 frame 782 root 0 -185 1650 yaw 0 heading 0 npc 42 1728 dialog 0 active 1 moves 7 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR accepted-3 frame 784 root 0 -185 1650 yaw 0 heading 0 npc 54 1716 dialog 0 active 1 moves 9 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR accepted-4 frame 786 root 0 -185 1650 yaw 0 heading 0 npc 66 1704 dialog 0 active 1 moves 11 hp 5 contacts 0 overflow 0 polys 262
+ESCORTACTOR accepted-5 frame 788 root 0 -185 1650 yaw 0 heading 0 npc 75 1692 dialog 0 active 1 moves 13 hp 5 contacts 0 overflow 0 polys 262
+PASS C local request acceptance releases normal movement
+ESCORTACTOR follow frame 827 root 0 -185 2010 yaw 0 heading 0 npc 75 1914 dialog 0 active 1 moves 52 hp 5 contacts 0 overflow 0 polys 526
+ESCORTACTOR follow-1 frame 829 root 0 -185 2010 yaw 0 heading 0 npc 75 1926 dialog 0 active 1 moves 54 hp 5 contacts 0 overflow 0 polys 526
+ESCORTACTOR follow-2 frame 831 root 0 -185 2010 yaw 0 heading 0 npc 75 1938 dialog 0 active 1 moves 56 hp 5 contacts 0 overflow 0 polys 526
+ESCORTACTOR follow-3 frame 833 root 0 -185 2010 yaw 0 heading 0 npc 75 1950 dialog 0 active 1 moves 58 hp 5 contacts 0 overflow 0 polys 526
+ESCORTACTOR follow-4 frame 835 root 0 -185 2010 yaw 0 heading 0 npc 75 1962 dialog 0 active 1 moves 60 hp 5 contacts 0 overflow 0 polys 526
+ESCORTACTOR follow-5 frame 837 root 0 -185 2010 yaw 0 heading 0 npc 75 1974 dialog 0 active 1 moves 62 hp 5 contacts 0 overflow 0 polys 526
+ESCORTACTOR follow-6 frame 839 root 0 -185 2010 yaw 0 heading 0 npc 75 1986 dialog 0 active 1 moves 64 hp 5 contacts 0 overflow 0 polys 526
+ESCORTACTOR follow-7 frame 841 root 0 -185 2010 yaw 0 heading 0 npc 75 1998 dialog 0 active 1 moves 66 hp 5 contacts 0 overflow 0 polys 526
+PASS C pale winged form flutters near Alice during movement
+COLUMN third-walk 0 frame 842 root 0 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 0 frame 842 pose 841 verts 3408 inside 0
+COLUMN third-walk 1 frame 843 root -10 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 1 frame 843 pose 842 verts 3408 inside 0
+COLUMN third-walk 2 frame 844 root -20 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 2 frame 844 pose 843 verts 3408 inside 0
+COLUMN third-walk 3 frame 845 root -30 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 3 frame 845 pose 844 verts 3408 inside 0
+COLUMN third-walk 4 frame 846 root -40 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 4 frame 846 pose 845 verts 3408 inside 0
+COLUMN third-walk 5 frame 847 root -50 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 5 frame 847 pose 846 verts 3408 inside 0
+COLUMN third-walk 6 frame 848 root -60 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 6 frame 848 pose 847 verts 3408 inside 0
+COLUMN third-walk 7 frame 849 root -70 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 7 frame 849 pose 848 verts 3408 inside 0
+COLUMN third-walk 8 frame 850 root -80 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 8 frame 850 pose 849 verts 3408 inside 0
+COLUMN third-walk 9 frame 851 root -90 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 9 frame 851 pose 850 verts 3408 inside 0
+COLUMN third-walk 10 frame 852 root -100 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 10 frame 852 pose 851 verts 3408 inside 0
+COLUMN third-walk 11 frame 853 root -110 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 11 frame 853 pose 852 verts 3408 inside 0
+COLUMN third-walk 12 frame 854 root -120 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 12 frame 854 pose 853 verts 3408 inside 0
+COLUMN third-walk 13 frame 855 root -130 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 13 frame 855 pose 854 verts 3408 inside 0
+COLUMN third-walk 14 frame 856 root -140 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 14 frame 856 pose 855 verts 3408 inside 0
+COLUMN third-walk 15 frame 857 root -150 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 15 frame 857 pose 856 verts 3408 inside 0
+COLUMN third-walk 16 frame 858 root -160 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 16 frame 858 pose 857 verts 3408 inside 0
+COLUMN third-walk 17 frame 859 root -170 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 17 frame 859 pose 858 verts 3408 inside 5
+COLUMN third-walk 18 frame 860 root -180 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 18 frame 860 pose 859 verts 3408 inside 52
+COLUMN third-walk 19 frame 861 root -190 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 19 frame 861 pose 860 verts 3408 inside 132
+COLUMN third-walk 20 frame 862 root -200 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 20 frame 862 pose 861 verts 3408 inside 222
+COLUMN third-walk 21 frame 863 root -210 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 21 frame 863 pose 862 verts 3408 inside 380
+COLUMN third-walk 22 frame 864 root -220 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 22 frame 864 pose 863 verts 3408 inside 606
+COLUMN third-walk 23 frame 865 root -230 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 23 frame 865 pose 864 verts 3408 inside 909
+COLUMN third-walk 24 frame 866 root -240 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 24 frame 866 pose 865 verts 3408 inside 1216
+COLUMN third-walk 25 frame 867 root -250 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 25 frame 867 pose 866 verts 3408 inside 1598
+COLUMN third-walk 26 frame 868 root -260 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 26 frame 868 pose 867 verts 3408 inside 2055
+COLUMN third-walk 27 frame 869 root -270 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 27 frame 869 pose 868 verts 3408 inside 2413
+COLUMN third-walk 28 frame 870 root -280 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 28 frame 870 pose 869 verts 3408 inside 2623
+COLUMN third-walk 29 frame 871 root -290 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 29 frame 871 pose 870 verts 3408 inside 2787
+COLUMN third-walk 30 frame 872 root -300 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 30 frame 872 pose 871 verts 3408 inside 2875
+COLUMN third-walk 31 frame 873 root -310 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 31 frame 873 pose 872 verts 3408 inside 2987
+COLUMN third-walk 32 frame 874 root -320 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 32 frame 874 pose 873 verts 3408 inside 3106
+COLUMN third-walk 33 frame 875 root -330 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 33 frame 875 pose 874 verts 3408 inside 3208
+COLUMN third-walk 34 frame 876 root -340 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 34 frame 876 pose 875 verts 3408 inside 3309
+COLUMN third-walk 35 frame 877 root -350 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 35 frame 877 pose 876 verts 3408 inside 3357
+COLUMN third-walk 36 frame 878 root -360 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 36 frame 878 pose 877 verts 3408 inside 3368
+COLUMN third-walk 37 frame 879 root -370 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 37 frame 879 pose 878 verts 3408 inside 3384
+COLUMN third-walk 38 frame 880 root -380 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 38 frame 880 pose 879 verts 3408 inside 3384
+COLUMN third-walk 39 frame 881 root -390 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 39 frame 881 pose 880 verts 3408 inside 3390
+COLUMN third-walk 40 frame 882 root -400 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 40 frame 882 pose 881 verts 3408 inside 3379
+COLUMN third-walk 41 frame 883 root -410 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 41 frame 883 pose 882 verts 3408 inside 3321
+COLUMN third-walk 42 frame 884 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 42 frame 884 pose 883 verts 3408 inside 3277
+COLUMN third-walk 43 frame 885 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 43 frame 885 pose 884 verts 3408 inside 3321
+COLUMN third-walk 44 frame 886 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-walk 44 frame 886 pose 885 verts 3408 inside 3321
+COLUMN third-jump 0 frame 889 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-jump 0 frame 889 pose 888 verts 3408 inside 3321
+COLUMN third-jump 1 frame 890 root -420 -206 2010 hp 5 drop 0
+COLUMNBODY third-jump 1 frame 890 pose 889 verts 3408 inside 3333
+COLUMN third-jump 2 frame 891 root -420 -225 2010 hp 5 drop 0
+COLUMNBODY third-jump 2 frame 891 pose 890 verts 3408 inside 3339
+COLUMN third-jump 3 frame 892 root -420 -242 2010 hp 5 drop 0
+COLUMNBODY third-jump 3 frame 892 pose 891 verts 3408 inside 3327
+COLUMN third-jump 4 frame 893 root -420 -257 2010 hp 5 drop 0
+COLUMNBODY third-jump 4 frame 893 pose 892 verts 3408 inside 3338
+COLUMN third-jump 5 frame 894 root -420 -270 2010 hp 5 drop 0
+COLUMNBODY third-jump 5 frame 894 pose 893 verts 3408 inside 3344
+COLUMN third-jump 6 frame 895 root -420 -281 2010 hp 5 drop 0
+COLUMNBODY third-jump 6 frame 895 pose 894 verts 3408 inside 3367
+COLUMN third-jump 7 frame 896 root -420 -290 2010 hp 5 drop 0
+COLUMNBODY third-jump 7 frame 896 pose 895 verts 3408 inside 3385
+COLUMN third-jump 8 frame 897 root -420 -297 2010 hp 5 drop 0
+COLUMNBODY third-jump 8 frame 897 pose 896 verts 3408 inside 3390
+COLUMN third-jump 9 frame 898 root -420 -302 2010 hp 5 drop 0
+COLUMNBODY third-jump 9 frame 898 pose 897 verts 3408 inside 3390
+COLUMN third-jump 10 frame 899 root -420 -305 2010 hp 5 drop 0
+COLUMNBODY third-jump 10 frame 899 pose 898 verts 3408 inside 3390
+COLUMN third-jump 11 frame 900 root -420 -306 2010 hp 5 drop 0
+COLUMNBODY third-jump 11 frame 900 pose 899 verts 3408 inside 3390
+COLUMN third-jump 12 frame 901 root -420 -305 2010 hp 5 drop 0
+COLUMNBODY third-jump 12 frame 901 pose 900 verts 3408 inside 3390
+COLUMN third-jump 13 frame 902 root -420 -302 2010 hp 5 drop 0
+COLUMNBODY third-jump 13 frame 902 pose 901 verts 3408 inside 3390
+COLUMN third-jump 14 frame 903 root -420 -297 2010 hp 5 drop 0
+COLUMNBODY third-jump 14 frame 903 pose 902 verts 3408 inside 3390
+COLUMN third-jump 15 frame 904 root -420 -290 2010 hp 5 drop 0
+COLUMNBODY third-jump 15 frame 904 pose 903 verts 3408 inside 3385
+COLUMN third-jump 16 frame 905 root -420 -281 2010 hp 5 drop 0
+COLUMNBODY third-jump 16 frame 905 pose 904 verts 3408 inside 3367
+COLUMN third-jump 17 frame 906 root -420 -270 2010 hp 5 drop 0
+COLUMNBODY third-jump 17 frame 906 pose 905 verts 3408 inside 3344
+COLUMN third-land 0 frame 907 root -420 -257 2010 hp 5 drop 0
+COLUMNBODY third-land 0 frame 907 pose 906 verts 3408 inside 3332
+COLUMN third-land 1 frame 908 root -420 -242 2010 hp 5 drop 0
+COLUMNBODY third-land 1 frame 908 pose 907 verts 3408 inside 3321
+COLUMN third-land 2 frame 909 root -420 -225 2010 hp 5 drop 0
+COLUMNBODY third-land 2 frame 909 pose 908 verts 3408 inside 3333
+COLUMN third-land 3 frame 910 root -420 -206 2010 hp 5 drop 0
+COLUMNBODY third-land 3 frame 910 pose 909 verts 3408 inside 3311
+COLUMN third-land 4 frame 911 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 4 frame 911 pose 910 verts 3408 inside 3321
+COLUMN third-land 5 frame 912 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 5 frame 912 pose 911 verts 3408 inside 3321
+COLUMN third-land 6 frame 913 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 6 frame 913 pose 912 verts 3408 inside 3321
+COLUMN third-land 7 frame 914 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 7 frame 914 pose 913 verts 3408 inside 3321
+COLUMN third-land 8 frame 915 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 8 frame 915 pose 914 verts 3408 inside 3321
+COLUMN third-land 9 frame 916 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 9 frame 916 pose 915 verts 3408 inside 3321
+COLUMN third-land 10 frame 917 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 10 frame 917 pose 916 verts 3408 inside 3327
+COLUMN third-land 11 frame 918 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 11 frame 918 pose 917 verts 3408 inside 3315
+COLUMN third-land 12 frame 919 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 12 frame 919 pose 918 verts 3408 inside 3321
+COLUMN third-land 13 frame 920 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 13 frame 920 pose 919 verts 3408 inside 3321
+COLUMN third-land 14 frame 921 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 14 frame 921 pose 920 verts 3408 inside 3321
+COLUMN third-land 15 frame 922 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 15 frame 922 pose 921 verts 3408 inside 3327
+COLUMN third-land 16 frame 923 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 16 frame 923 pose 922 verts 3408 inside 3327
+COLUMN third-land 17 frame 924 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 17 frame 924 pose 923 verts 3408 inside 3327
+COLUMN third-land 18 frame 925 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 18 frame 925 pose 924 verts 3408 inside 3327
+COLUMN third-land 19 frame 926 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 19 frame 926 pose 925 verts 3408 inside 3327
+COLUMN third-land 20 frame 927 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 20 frame 927 pose 926 verts 3408 inside 3327
+COLUMN third-land 21 frame 928 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 21 frame 928 pose 927 verts 3408 inside 3327
+COLUMN third-land 22 frame 929 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 22 frame 929 pose 928 verts 3408 inside 3321
+COLUMN third-land 23 frame 930 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 23 frame 930 pose 929 verts 3408 inside 3321
+COLUMN third-land 24 frame 931 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-land 24 frame 931 pose 930 verts 3408 inside 3321
+COLUMN third-back 0 frame 932 root -420 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 0 frame 932 pose 931 verts 3408 inside 3315
+COLUMN third-back 1 frame 933 root -410 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 1 frame 933 pose 932 verts 3408 inside 3297
+COLUMN third-back 2 frame 934 root -400 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 2 frame 934 pose 933 verts 3408 inside 3311
+COLUMN third-back 3 frame 935 root -390 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 3 frame 935 pose 934 verts 3408 inside 3351
+COLUMN third-back 4 frame 936 root -380 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 4 frame 936 pose 935 verts 3408 inside 3379
+COLUMN third-back 5 frame 937 root -370 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 5 frame 937 pose 936 verts 3408 inside 3372
+COLUMN third-back 6 frame 938 root -360 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 6 frame 938 pose 937 verts 3408 inside 3378
+COLUMN third-back 7 frame 939 root -350 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 7 frame 939 pose 938 verts 3408 inside 3367
+COLUMN third-back 8 frame 940 root -340 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 8 frame 940 pose 939 verts 3408 inside 3367
+COLUMN third-back 9 frame 941 root -330 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 9 frame 941 pose 940 verts 3408 inside 3378
+COLUMN third-back 10 frame 942 root -320 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 10 frame 942 pose 941 verts 3408 inside 3343
+COLUMN third-back 11 frame 943 root -310 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 11 frame 943 pose 942 verts 3408 inside 3225
+COLUMN third-back 12 frame 944 root -300 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 12 frame 944 pose 943 verts 3408 inside 2979
+COLUMN third-back 13 frame 945 root -290 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 13 frame 945 pose 944 verts 3408 inside 2682
+COLUMN third-back 14 frame 946 root -280 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 14 frame 946 pose 945 verts 3408 inside 2384
+COLUMN third-back 15 frame 947 root -270 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 15 frame 947 pose 946 verts 3408 inside 2080
+COLUMN third-back 16 frame 948 root -260 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 16 frame 948 pose 947 verts 3408 inside 1637
+COLUMN third-back 17 frame 949 root -250 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 17 frame 949 pose 948 verts 3408 inside 1188
+COLUMN third-back 18 frame 950 root -240 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 18 frame 950 pose 949 verts 3408 inside 742
+COLUMN third-back 19 frame 951 root -230 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 19 frame 951 pose 950 verts 3408 inside 337
+COLUMN third-back 20 frame 952 root -220 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 20 frame 952 pose 951 verts 3408 inside 117
+COLUMN third-back 21 frame 953 root -210 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 21 frame 953 pose 952 verts 3408 inside 72
+COLUMN third-back 22 frame 954 root -200 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 22 frame 954 pose 953 verts 3408 inside 26
+COLUMN third-back 23 frame 955 root -190 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 23 frame 955 pose 954 verts 3408 inside 0
+COLUMN third-back 24 frame 956 root -180 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 24 frame 956 pose 955 verts 3408 inside 0
+COLUMN third-back 25 frame 957 root -170 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 25 frame 957 pose 956 verts 3408 inside 0
+COLUMN third-back 26 frame 958 root -160 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 26 frame 958 pose 957 verts 3408 inside 0
+COLUMN third-back 27 frame 959 root -150 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 27 frame 959 pose 958 verts 3408 inside 0
+COLUMN third-back 28 frame 960 root -140 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 28 frame 960 pose 959 verts 3408 inside 0
+COLUMN third-back 29 frame 961 root -130 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 29 frame 961 pose 960 verts 3408 inside 0
+COLUMN third-back 30 frame 962 root -120 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 30 frame 962 pose 961 verts 3408 inside 0
+COLUMN third-back 31 frame 963 root -110 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 31 frame 963 pose 962 verts 3408 inside 0
+COLUMN third-back 32 frame 964 root -100 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 32 frame 964 pose 963 verts 3408 inside 0
+COLUMN third-back 33 frame 965 root -90 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 33 frame 965 pose 964 verts 3408 inside 0
+COLUMN third-back 34 frame 966 root -80 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 34 frame 966 pose 965 verts 3408 inside 0
+COLUMN third-back 35 frame 967 root -70 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 35 frame 967 pose 966 verts 3408 inside 0
+COLUMN third-back 36 frame 968 root -60 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 36 frame 968 pose 967 verts 3408 inside 0
+COLUMN third-back 37 frame 969 root -50 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 37 frame 969 pose 968 verts 3408 inside 0
+COLUMN third-back 38 frame 970 root -40 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 38 frame 970 pose 969 verts 3408 inside 0
+COLUMN third-back 39 frame 971 root -30 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 39 frame 971 pose 970 verts 3408 inside 0
+COLUMN third-back 40 frame 972 root -20 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 40 frame 972 pose 971 verts 3408 inside 0
+COLUMN third-back 41 frame 973 root -10 -185 2010 hp 5 drop 0
+COLUMNBODY third-back 41 frame 973 pose 972 verts 3408 inside 0
+COLUMNCLEAR third x 0 y -185 z 2010 vy 0
+COLUMN third-clear 0 frame 982 root 0 -185 2010 hp 5 drop 0
+COLUMNBODY third-clear 0 frame 982 pose 981 verts 3408 inside 0
+ESCORTACTOR orbit-0 frame 1000 root 0 -185 2010 yaw 3584 heading 1024 npc 63 2045 dialog 0 active 1 moves 205 hp 5 contacts 0 overflow 0 polys 413
+ESCORTACTOR orbit-1 frame 1018 root 0 -185 2010 yaw 3072 heading 1024 npc 75 2045 dialog 0 active 1 moves 207 hp 5 contacts 0 overflow 0 polys 186
+ESCORTACTOR orbit-2 frame 1036 root 0 -185 2010 yaw 2560 heading 1024 npc 75 2045 dialog 0 active 1 moves 207 hp 5 contacts 0 overflow 0 polys 328
+ESCORTACTOR orbit-3 frame 1054 root 0 -185 2010 yaw 2048 heading 1024 npc 75 2045 dialog 0 active 1 moves 207 hp 5 contacts 0 overflow 0 polys 411
+PASS ESCORTACTOR 600 VBlanks updates 85 max polygons 1874 overflow 0
+Lightrec RAM usage: IR 141 KiB, CODE 661 KiB, MIPS 126 KiB, TOTAL 3635 KiB, avg. IPI 5.213964
