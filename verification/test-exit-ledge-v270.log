@@ -1,0 +1,8 @@
+PASS only exit ledge exterior face visibility and buried central wall trim; support/texture unchanged
+exe PASS full 322 views 16 changes 50070 pixels; top visible 0 -> 13594 all added grass formerly hidden by walls, zero loss; route/camera states exact
+exe PASS camera 120 views 101 changes 381803 pixels; top visible 49537 -> 250158 all added grass formerly hidden by walls, zero loss; route/camera states exact
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS full 322 views 16 changes 50070 pixels; top visible 0 -> 13594 all added grass formerly hidden by walls, zero loss; route/camera states exact
+cue PASS camera 120 views 101 changes 381803 pixels; top visible 49537 -> 250158 all added grass formerly hidden by walls, zero loss; route/camera states exact
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+PASS native upper exit ledge visibility and expanded camera regression

@@ -1,0 +1,5 @@
+770 day-exit-ledge 30653 1772 146.0 72.0 [ 0. 33. 16.] [ 0. 48.  8.]
+770 birdhead-exit-0-020 30653 1260 146.0 72.0 [ 0. 33. 16.] [ 0. 48.  8.]
+772 day-exit-approach 22855 5655 147.0 91.0 [ 0. 53. 32.] [ 0. 48.  8.]
+772 birdhead-exit-1-112 22855 5102 147.0 91.0 [ 0. 53. 32.] [ 0. 48.  8.]
+PASS 4/4 approximate local palette comparisons improve; not global fidelity

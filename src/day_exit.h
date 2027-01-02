@@ -22,17 +22,23 @@ static void day_exit_draw(void){
   f_texquad((Pos){x,DAY_EXIT_Y,z},(Pos){x+130,DAY_EXIT_Y,z},(Pos){x,DAY_EXIT_Y,ze},(Pos){x+130,DAY_EXIT_Y,ze},0,0,63,63);
  }
  texture_tint=0;ground_pass=0;tpage=day_cliff_page;
- // Visible cliff riser below upper ledge and rugged side walls.
- for(int x=1450;x<1840;x+=130)f_texquad((Pos){x,DAY_EXIT_Y,5750},(Pos){x+130,DAY_EXIT_Y,5750},(Pos){x,DAY_CLIFF_Y,5750},(Pos){x+130,DAY_CLIFF_Y,5750},0,64,63,127);
- f_texquad((Pos){1450,DAY_EXIT_Y,5750},(Pos){1450,DAY_EXIT_Y,DAY_EXIT_FRONT},(Pos){1450,DAY_CLIFF_Y,5750},(Pos){1450,DAY_CLIFF_Y,DAY_EXIT_FRONT},0,64,63,127);
- f_texquad((Pos){1840,DAY_EXIT_Y,5750},(Pos){1840,DAY_EXIT_Y,DAY_EXIT_FRONT},(Pos){1840,DAY_CLIFF_Y,5750},(Pos){1840,DAY_CLIFF_Y,DAY_EXIT_FRONT},0,64,63,127);
+ // Exterior-visible upper ledge sides only; hidden faces must not
+ // overwrite the green walkable top in the ordering table.
+ if(camera_eye.z<5750)for(int x=1450;x<1840;x+=130)f_texquad((Pos){x,DAY_EXIT_Y,5750},(Pos){x+130,DAY_EXIT_Y,5750},(Pos){x,DAY_CLIFF_Y,5750},(Pos){x+130,DAY_CLIFF_Y,5750},0,64,63,127);
+ if(camera_eye.x<1450)f_texquad((Pos){1450,DAY_EXIT_Y,5750},(Pos){1450,DAY_EXIT_Y,DAY_EXIT_FRONT},(Pos){1450,DAY_CLIFF_Y,5750},(Pos){1450,DAY_CLIFF_Y,DAY_EXIT_FRONT},0,64,63,127);
+ if(camera_eye.x>1840)f_texquad((Pos){1840,DAY_EXIT_Y,5750},(Pos){1840,DAY_EXIT_Y,DAY_EXIT_FRONT},(Pos){1840,DAY_CLIFF_Y,5750},(Pos){1840,DAY_CLIFF_Y,DAY_EXIT_FRONT},0,64,63,127);
  // Octagonal aperture framed by real beveled copper geometry.
  static const short outer[8][2]={{-111,-355},{111,-355},{161,-299},{161,-53},{111,0},{-111,0},{-161,-53},{-161,-299}};
  static const short inner[8][2]={{-98,-327},{98,-327},{132,-289},{132,-65},{98,-22},{-98,-22},{-132,-65},{-132,-289}};
- static const short wall[8][2]={{-260,-740},{260,-740},{260,-450},{260,290},{115,290},{-115,290},{-260,290},{-260,-450}};
+ /* The adjoining ledge fills the lower central wall. Do not paint
+  * the buried panel below its green upper face; retain the two exposed
+  * narrow side strips beyond the ledge footprint. */
+ static const short wall[8][2]={{-260,-740},{260,-740},{260,-450},{260,0},{115,0},{-115,0},{-260,0},{-260,-450}};
  // Join aperture to the contiguous cliff rather than floating a separate rim.
  for(int x=710;x<1370;x+=220){int xe=clamp(x+220,710,1370);f_texquad((Pos){x,-1340,DAY_EXIT_FRONT},(Pos){xe,-1340,DAY_EXIT_FRONT},(Pos){x,-310,DAY_EXIT_FRONT},(Pos){xe,-310,DAY_EXIT_FRONT},0,64,63,127);}
  for(int x=1890;x<2630;x+=185){int xe=clamp(x+185,1890,2630);f_texquad((Pos){x,-1340,DAY_EXIT_FRONT},(Pos){xe,-1340,DAY_EXIT_FRONT},(Pos){x,-310,DAY_EXIT_FRONT},(Pos){xe,-310,DAY_EXIT_FRONT},0,64,63,127);}
+ f_texquad((Pos){1370,DAY_EXIT_Y,DAY_EXIT_FRONT},(Pos){1450,DAY_EXIT_Y,DAY_EXIT_FRONT},(Pos){1370,DAY_CLIFF_Y,DAY_EXIT_FRONT},(Pos){1450,DAY_CLIFF_Y,DAY_EXIT_FRONT},0,64,63,127);
+ f_texquad((Pos){1840,DAY_EXIT_Y,DAY_EXIT_FRONT},(Pos){1890,DAY_EXIT_Y,DAY_EXIT_FRONT},(Pos){1840,DAY_CLIFF_Y,DAY_EXIT_FRONT},(Pos){1890,DAY_CLIFF_Y,DAY_EXIT_FRONT},0,64,63,127);
  Pos a[8],b[8],c[8],w[8],bb[8];
  for(int i=0;i<8;i++){
   a[i]=(Pos){DAY_EXIT_X+outer[i][0],DAY_EXIT_Y+outer[i][1],DAY_EXIT_FRONT};
