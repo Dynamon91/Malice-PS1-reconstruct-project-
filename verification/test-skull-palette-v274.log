@@ -1,0 +1,7 @@
+upper socket slopes and area/width/height in approximate local unmatched crops [(0.2102758631485028, 8101, 184, 91), (-0.3751935641584071, 18323, 201, 154)] [(0.20913770913770943, 1137, 48, 49), (-0.0945344129554652, 1195, 42, 40)] [(0.42247510668563293, 1326, 49, 52), (-0.37307692307692275, 1369, 47, 45)]
+absolute combined slope error 0.28179730521373525 0.21431588461861448
+698 day-skull-approach 14229 2713 2704 270.0 227.0 [ 55. 147. 168.] [ 65. 113. 123.] [ 49. 113. 131.]
+700 day-skull-eye 23572 973 940 143.0 118.0 [ 37. 105. 116.] [ 65. 113. 123.] [32. 89. 98.]
+704 day-skull-eye 51538 3203 3276 110.0 123.0 [ 54. 104. 116.] [ 65. 113. 123.] [ 49. 121. 139.]
+696 day-bone-approach 2892 575 563 315.0 135.0 [24. 85. 92.] [ 65. 113. 123.] [ 32.  97. 115.]
+PASS local direction and palette; different source camera/lighting, no exact dimensions or global accuracy claim

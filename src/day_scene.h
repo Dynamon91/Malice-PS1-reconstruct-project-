@@ -1920,7 +1920,7 @@ static void skull_face_tex(Pos a,Pos b,Pos c){
 static void skull_cavity(const unsigned char *loop,int n,int cx,int cy,int nz){
  Pos mid={DAY_SKULL_X+cx,cy,nz+115};
  for(int i=0;i<n;i++){Pos a=skull_pos(loop[i]),b=skull_pos(loop[(i+1)%n]),aa={a.x,a.y,a.z+92},bb={b.x,b.y,b.z+92};
-  quad(a,b,aa,bb,0x243b42);tri(mid,aa,bb,0x020609);
+  int shade=clamp((a.y+b.y-2*cy+190)*88/380,12,88);unsigned rim=((unsigned)(shade*44/88)<<16)|((unsigned)(shade*95/88)<<8)|(unsigned)(shade*115/88);quad(a,b,aa,bb,rim);tri(mid,aa,bb,0x020609);
  }
 }
 static void day_skull_render(void){

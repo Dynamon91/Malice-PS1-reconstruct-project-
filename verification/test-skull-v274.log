@@ -1,0 +1,20 @@
+PASS only local skull dictionary 18 -> 24 entries, 4096 changed words
+PASS fixed 28 outer vertices; 109 vertices, 156 faces, 79 moved; all orientations retained; min doubled area 320
+PASS only skull cavity tint, vertex table and stone definition; collision function unchanged
+exe PASS full 322 views 5 changes 81724 pixels isolated to actual skull markers; unchanged route
+exe PASS 768 actual orbital records exact except render packet byte count; peaks [60392, 60392, 59932, 59932, 59676, 59676] -> [59848, 59848, 59868, 59868, 59996, 59996] timing exact
+exe PASS skull 72 views 72 changes 1905571 pixels isolated to actual skull markers; unchanged route
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe
+PASS GPU
+SKULLVRAM load 1 uploads 1 words 4096 hash a46cc8f4 mismatch 0 post 1 words 16384 hash 70d20f68 mismatch 0
+SKULLVRAM load 2 uploads 2 words 8192 hash c86c3d2d mismatch 0 post 2 words 32768 hash d37529c9 mismatch 0
+cue PASS full 322 views 5 changes 81724 pixels isolated to actual skull markers; unchanged route
+cue PASS 768 actual orbital records exact except render packet byte count; peaks [60392, 60392, 59932, 59932, 59676, 59676] -> [59848, 59848, 59868, 59868, 59996, 59996] timing exact
+cue PASS skull 72 views 72 changes 1905571 pixels isolated to actual skull markers; unchanged route
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue
+PASS GPU
+SKULLVRAM load 1 uploads 1 words 4096 hash a46cc8f4 mismatch 0 post 1 words 16384 hash 70d20f68 mismatch 0
+SKULLVRAM load 2 uploads 2 words 8192 hash c86c3d2d mismatch 0 post 2 words 32768 hash d37529c9 mismatch 0
+PASS native skull geometry, material and local render regression
