@@ -51,10 +51,14 @@ static void day_exit_draw(void){
   int j=(i+1)%8;tpage=day_cliff_page;
   f_texquad(w[i],w[j],a[i],a[j],0,64,63,127);
   tpage=day_exit_metal_page;
+  /* C770/C772: much warmer light across the lower copper rim and threshold,
+   * while the tall upright side stays dark brown. Local render colour only. */
+  texture_tint=(i==3||i==4||i==5)?0xb29888:0x808080;
   f_texquad(a[i],a[j],b[i],b[j],0,192,63,255);
   quad(b[i],b[j],c[i],c[j],0xffcc79);
   if(i==3||i==4||i==5)f_texquad(c[i],c[j],bb[i],bb[j],0,192,63,255);
   else quad(c[i],c[j],bb[i],bb[j],0x290d0a);
+  texture_tint=0;
   tri((Pos){DAY_EXIT_X,DAY_EXIT_Y-168,DAY_EXIT_BACK},bb[i],bb[j],0x000000);
  }
  tpage=old;

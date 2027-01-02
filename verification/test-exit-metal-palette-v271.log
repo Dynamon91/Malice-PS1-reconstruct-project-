@@ -1,0 +1,5 @@
+772 bottom day-exit-limit 3645 15766 179.0 158.0 [159.  49.   9.] [131.  32.   8.] [123.  32.   8.]
+772 right day-exit-approach 2797 5479 108.0 83.0 [115.  28.   6.] [131.  32.   8.] [123.  32.   8.]
+770 right birdhead-exit-1-112 1170 3987 111.8 94.8 [111.  28.   8.] [131.  32.   8.] [131.  32.   8.]
+770 bottom birdhead-exit-0-020 702 1212 121.0 104.0 [133.5  41.    9. ] [131.  32.   8.] [123.  32.   8.]
+PASS aggregate local palette distance improves; individual comparisons stated, not exact camera matches or global fidelity 4 /4

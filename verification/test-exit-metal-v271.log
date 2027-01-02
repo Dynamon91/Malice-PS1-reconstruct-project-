@@ -1,0 +1,10 @@
+PASS only local exit copper dictionary 47 -> 160 entries, 4023 changed words plus lower rim light
+exe PASS full 322 views 16 changes 36718 pixels isolated to actual copper material markers; route and camera exact
+exe PASS camera 120 views 84 changes 130460 pixels isolated to actual copper material markers; route and camera exact
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe PASS GPU 4096 copper words +16384 adjacent exact on both loads
+cue PASS full 322 views 16 changes 36718 pixels isolated to actual copper material markers; route and camera exact
+cue PASS camera 120 views 84 changes 130460 pixels isolated to actual copper material markers; route and camera exact
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS GPU 4096 copper words +16384 adjacent exact on both loads
+PASS native copper material and local render regression
