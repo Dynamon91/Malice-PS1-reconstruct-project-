@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.243`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.244`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,10 +24,10 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.243 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.243/malice-calibration.exe) |
-| v0.243 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.243/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.243/malice-calibration.cue) |
+| v0.244 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.244/malice-calibration.exe) |
+| v0.244 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.244/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.244/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.243/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.244/SHA256SUMS) · [Previous builds](downloads/).
 
 ### First play
 
@@ -37,7 +37,7 @@ Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulat
 
 Area 15 starts with an intentional eclipse introduction: about 22 seconds at 60 Hz, including nearly 8 seconds of black before control returns. Area 5 has an introductory riddle with movement locked for about 17 seconds at 60 Hz. These are timings of the reconstruction, not recovered original timings. Select + Start returns to the title on these routes.
 
-**Current validation:** 240 native route checks per format, 344 matched views, 793 unchanged camera states and 18,836 actual endurance updates per format, no GPU errors or watchdog timeout. [Floor material proof](verification/test-floor-v243.log). [Clean build](verification/verify-v243-build.log) confirms reproducible EXE/BIN/CUE.
+**Current validation:** 240 native route checks per format, 344 native views, 1,663 audited body states and 18,836 actual endurance updates per format, no GPU errors or watchdog timeout. [Player wall proof](verification/test-player-wall-v244.log). [Clean build](verification/verify-v244-build.log) confirms reproducible EXE/BIN/CUE.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -57,7 +57,7 @@ Seven of seven **documented selector codes** have partial playable studies. This
 
 **Reference audio:** [Unofficial offline jukebox](audio/jukebox/README.md), kept separate from the playable build. Four candidate effects and one unattributed montage excerpt are preserved as supplied reference audio, not an official soundtrack. To listen offline, extract the full project ZIP or repository and open `audio/jukebox/index.html` in your browser, keeping its adjacent audio files in place.
 
-**Latest milestone (v0.243, escort corridor):** Less uniform, darker blue slate floor with worn edges; wall and player controls unchanged. [Evidence notes](docs/escort-floor-material-v243.md).
+**Latest milestone (v0.244, escort corridor):** Alice’s reconstructed body no longer penetrates blue stone walls, including during jumps and attacks; standard route unchanged. [Evidence notes](docs/escort-player-wall-v244.md).
 
 **Next:** verify blocked movement in other areas and collision behavior, and continue evidence-guided character, scene and interface refinement. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 

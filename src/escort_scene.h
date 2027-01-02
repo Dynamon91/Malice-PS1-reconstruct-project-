@@ -85,6 +85,14 @@ static void escort_encounter(unsigned pressed){
   if(escort_foe_tick<36){escort_foe_tick++;escort_foe_x+=4;escort_foe_z+=3;}
  }
 }
+/* A native body vertex audit (bat excluded) measured peak horizontal
+ * radius 104.3 units during walking, stationary poses and jumps.
+ * Preserve the existing floor height and follower logic; reserve a
+ * conservative 112-unit player clearance from the reconstructed blue
+ * corridor panels (x +/-260, z 4340..5050), including both end caps. */
+static int escort_player_wall_clear(int x,int z){
+ return z<4228||z>5162||abs_i(x)<=148;
+}
 static void escort_step(unsigned keys,unsigned pressed){
  if(escort_return_state){if(escort_return_state==1&&++escort_return_tick>=32)escort_return_state=2;return;}
  if(pressed&PAD_START){escort_reset();return;}
@@ -101,7 +109,7 @@ static void escort_step(unsigned keys,unsigned pressed){
  int oldx=player.x,oldz=player.z;
  int nx=player.x+mul(icos(yaw),dx*10)+mul(isin(yaw),dz*10),nz=player.z-mul(isin(yaw),dx*10)+mul(icos(yaw),dz*10);
  int h=escort_height(nx,nz);
- if((h!=9999&&((grounded&&abs_i(h-player.y)<=7)||(!grounded&&player.y<=h+1)))||(!grounded&&escort_gap(nx,nz))){
+ if(escort_player_wall_clear(nx,nz)&&((h!=9999&&((grounded&&abs_i(h-player.y)<=7)||(!grounded&&player.y<=h+1)))||(!grounded&&escort_gap(nx,nz)))){
   player.x=nx;player.z=nz;if(grounded)player.y=h;
  }else if(dx||dz){escort_walls++;g_trace.collisions++;}
  // Motion follows accepted displacement while grounded, but intended

@@ -1,0 +1,14 @@
+exe PASS body 959 -> 963 body samples; wall intersection frames 642 -> 0; max penetration 95 -> 0; maximum radial extent 104.28 units; diagnostic/retail physical traces exact
+exe PASS 24 actual candidate retail/diagnostic orbit captures identical
+exe PASS entry 257 -> 266 body samples; wall intersection frames 1 -> 0; max penetration 3 -> 0; maximum radial extent 104.28 units; diagnostic/retail physical traces exact
+exe PASS combat 434 -> 434 body samples; wall intersection frames 370 -> 0; max penetration 92 -> 0; maximum radial extent 104.28 units; diagnostic/retail physical traces exact
+exe PASS 1013 baseline affected frames -> 0; duplicate triangle vertex submissions 809748 -> 0, not unique incidents
+exe PASS all 250 native states and 320 whole-route captures unchanged
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61049 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS body 959 -> 963 body samples; wall intersection frames 642 -> 0; max penetration 95 -> 0; maximum radial extent 104.28 units; diagnostic/retail physical traces exact
+cue PASS 24 actual candidate retail/diagnostic orbit captures identical
+cue PASS entry 257 -> 266 body samples; wall intersection frames 1 -> 0; max penetration 3 -> 0; maximum radial extent 104.28 units; diagnostic/retail physical traces exact
+cue PASS combat 434 -> 434 body samples; wall intersection frames 370 -> 0; max penetration 92 -> 0; maximum radial extent 104.28 units; diagnostic/retail physical traces exact
+cue PASS 1013 baseline affected frames -> 0; duplicate triangle vertex submissions 809748 -> 0, not unique incidents
+cue PASS all 250 native states and 320 whole-route captures unchanged
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61049 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout

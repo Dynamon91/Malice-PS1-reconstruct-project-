@@ -1326,3 +1326,11 @@ C1400/1405 show dark rounded uneven blue slate floor. Authored asymmetric rounde
 1,722 floor RGB555 words changed; 2,048 wall words exact. 344 matched views per format, 39 changed and 314,546 changed pixels, all inside the two independent actual marker footprints. All 793 camera states and 250 full control/bird records exact. Actual native GPU readback of 4,096 stone words plus 18,432 neighboring atlas words per format returned zero mismatches; hash 09ea6423. Endurance traces IDENTICAL to v0.242, 18,836 updates/14 accesses per format, 61,049 VBlanks, zero GPU errors or watchdog timeout. Clean EXE/BIN/CUE byte identical, 839 sectors, linked gap 43,672 bytes (not runtime RAM). Physical hardware not tested.
 
 See [evidence notes](escort-floor-material-v243.md).
+
+## v0.244 — Escort corridor: prevent Alice body-wall penetration
+
+Actual native edge pressure, jumping and attacks revealed that Alice's center could reach x±260, with parts of her reconstructed body extending through the solid blue side panels. Actual transformed body vertices (bat excluded) have measured horizontal radius 104.28 units. Introduce a 112-unit conservative body clearance against x±260 over z4228–5162, including both ends. Player center can still traverse the corridor and move normally outside it; preserve floor geometry/height, follower logic and controls. This is a repair to the independently reconstructed collision, not original code.
+
+1,650 baseline and 1,663 candidate real native body frames per format, covering both edge presses, jump, entry, retreat, and attacks. Actual sloped-wall intersection frames 1,013→0; maximum depth 95→0. Duplicate submitted triangle-vertex calls 809,748→0 (not distinct incidents). Diagnostic and retail physical traces exact for both formats; 24 candidate retail/diagnostic captures byte-identical. All 250 native full route records and 320 whole-route captures unchanged. Endurance traces IDENTICAL to v0.243, 18,836 updates/14 accesses per format, 61,049 VBlanks, zero GPU errors or watchdog timeout. Clean EXE/BIN/CUE byte identical, 839 sectors, linked gap 43,400 bytes (not runtime RAM). Physical hardware not tested.
+
+See [evidence notes](escort-player-wall-v244.md).
