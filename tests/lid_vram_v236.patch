@@ -1,0 +1,42 @@
+--- a/src/day_alice_model.h
++++ b/src/day_alice_model.h
+@@ -28,10 +28,29 @@
+ }
+ 
+ static uint16_t day_alice_half_lid_page;
++/* Readback diagnostic: exact new strip and both adjacent VRAM rectangles. */
++static volatile uint32_t lidvram[8];
++static uint16_t lidbuf[4096] __attribute__((aligned(4)));
++static uint16_t lidneighbors[6144] __attribute__((aligned(4)));
++static void day_lid_readback(int recheck){
++ RECT r={896,32,64,32},f={832,448,64,64},b={896,448,64,64};
++ uint32_t h=2166136261u;DrawSync(0);StoreImage(&r,(uint32_t*)lidbuf);DrawSync(0);
++ for(int i=0;i<2048;i++){uint16_t v=lidbuf[i];lidvram[1]+=v!=day_alice_half_lid[i];h=(h^(v&255))*16777619u;h=(h^(v>>8))*16777619u;}
++ lidvram[4]=h;
++ StoreImage(&f,(uint32_t*)lidbuf);DrawSync(0);for(int i=0;i<4096;i++)lidvram[5]+=lidbuf[i]!=day_alice_face[i];
++ StoreImage(&b,(uint32_t*)lidbuf);DrawSync(0);for(int i=0;i<4096;i++)lidvram[6]+=lidbuf[i]!=day_alice_blink[i];
++ if(recheck)lidvram[7]++;
++}
+ static void day_alice_half_lid_load(void){
+- RECT r={896,32,64,32};DrawSync(0);LoadImage(&r,(const uint32_t*)day_alice_half_lid);DrawSync(0);
++ RECT r={896,32,64,32},up={896,0,64,32},down={896,64,64,64};DrawSync(0);
++ StoreImage(&up,(uint32_t*)lidneighbors);DrawSync(0);StoreImage(&down,(uint32_t*)(lidneighbors+2048));DrawSync(0);
++ LoadImage(&r,(const uint32_t*)day_alice_half_lid);DrawSync(0);
+  day_alice_half_lid_page=getTPage(2,0,896,0);
++ StoreImage(&up,(uint32_t*)lidbuf);DrawSync(0);for(int i=0;i<2048;i++)lidvram[2]+=lidbuf[i]!=lidneighbors[i];
++ StoreImage(&down,(uint32_t*)lidbuf);DrawSync(0);for(int i=0;i<4096;i++)lidvram[3]+=lidbuf[i]!=lidneighbors[2048+i];
++ lidvram[0]++;day_lid_readback(0);
+ }
++
+ static __attribute__((noinline)) void day_early_hair_update(int allowed){
+  unsigned level=0;
+  if(allowed&&day_mode&&!day_riding&&!day_hurt_timer){
+@@ -101,7 +120,7 @@
+  const int rx[R]={14,22,26,28,32,32,30,22},rz[R]={16,22,25,27,29,30,27,20};
+  const int yy[R]={-199,-194,-192,-184,-165,-148,-132,-122},zc[R]={-2,-2,-1,-1,3,6,10,10};
+  int half_lid=day_mode&&!day_riding&&!day_hurt_timer&&alice_blink&&(g_trace.frames%115<111||g_trace.frames%115==114);
+- int savedblink=alice_blink;if(half_lid)alice_blink=0;
++ int savedblink=alice_blink;if(half_lid){if(!lidvram[7])day_lid_readback(1);alice_blink=0;}
+  Pos ring[R][N],top={0,-207-bob,-3+lean},chin={0,-119-bob,12+lean};
+  for(int j=0;j<R;j++)for(int i=0;i<N;i++){
+   int ang=i*4096/N,front=isin(ang),zp=mul(rz[j],front)+zc[j];

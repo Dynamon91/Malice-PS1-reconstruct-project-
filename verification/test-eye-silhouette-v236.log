@@ -1,0 +1,9 @@
+PASS closed and bat words exact; 356 open and 187 intermediate local RGB555 words modified; strip FNV-1a dc6c5b41
+PASS full 250 actual native records equal
+PASS full 320 views / format; 78 changed; 6919 pixels all within actual eye marker union; EXE / CUE exact
+PASS phase 226 actual native records equal
+PASS phase 224 views / format; 128 changed; 19083 pixels all within actual eye marker union; EXE / CUE exact
+PASS exe: two actual 2048-word strip readbacks, both neighboring rectangles 6144 words exact, 4096 open and 4096 closed words exact per readback
+PASS cue: two actual 2048-word strip readbacks, both neighboring rectangles 6144 words exact, 4096 open and 4096 closed words exact per readback
+exe PASS actual endurance state exact; last record: PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61010 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS actual endurance state exact; last record: PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61010 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
