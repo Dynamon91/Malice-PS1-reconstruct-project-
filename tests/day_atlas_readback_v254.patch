@@ -1,0 +1,70 @@
+--- a/src/day_scene.h
++++ b/src/day_scene.h
+@@ -290,8 +290,66 @@
+  RECT c={640,136,32,32};LoadImage(&c,(const uint32_t*)day_creature_cap_tex);DrawSync(0);
+  day_cliff_soil_page=getTPage(2,0,768,0);
+ }
++/* Diagnostic only: actual GPU download after each real atlas upload. */
++static volatile unsigned dayatlasvram[8];
++static uint16_t dayatlasbuf[8192] __attribute__((aligned(4)));
++static void dayatlas_upload(RECT *r,IndexedTexture page){
++ if(r->w*r->h>14336)dialog_upload_indexed_strips(r,page);else dialog_upload_indexed(r,page);
++ unsigned rows=8192/r->w;
++ if(!dayatlasvram[0])dayatlasvram[2]=2166136261u;
++ for(unsigned y=0;y<(unsigned)r->h;){
++  unsigned n=r->h-y;if(n>rows)n=rows;RECT q={r->x,r->y+y,r->w,n};
++  DrawSync(0);StoreImage(&q,(uint32_t*)dayatlasbuf);DrawSync(0);
++  for(unsigned j=0;j<n*(unsigned)r->w;j++){unsigned w=dayatlasbuf[j],i=y*r->w+j,idx=page.indices[i];
++   dayatlasvram[1]++;dayatlasvram[3]+=idx>=page.palette_count||w!=page.palette[idx];
++   dayatlasvram[2]=(dayatlasvram[2]^(w&255))*16777619u;dayatlasvram[2]=(dayatlasvram[2]^(w>>8))*16777619u;
++  }y+=n;
++ }dayatlasvram[0]++;
++}
++static void dayatlas_post_indexed(RECT r,IndexedTexture page){
++ unsigned rows=8192/r.w;
++ for(unsigned y=0;y<(unsigned)r.h;){
++  unsigned n=r.h-y;if(n>rows)n=rows;RECT q={r.x,r.y+y,r.w,n};DrawSync(0);StoreImage(&q,(uint32_t*)dayatlasbuf);DrawSync(0);
++  for(unsigned j=0;j<n*(unsigned)r.w;j++){unsigned w=dayatlasbuf[j],i=y*r.w+j,idx=page.indices[i];
++   dayatlasvram[5]++;dayatlasvram[7]+=idx>=page.palette_count||w!=page.palette[idx];dayatlasvram[6]=(dayatlasvram[6]^(w&255))*16777619u;dayatlasvram[6]=(dayatlasvram[6]^(w>>8))*16777619u;
++  }y+=n;
++ }
++}
++static void dayatlas_post_raw(RECT r,const uint16_t *src){
++ DrawSync(0);StoreImage(&r,(uint32_t*)dayatlasbuf);DrawSync(0);
++ for(unsigned i=0;i<(unsigned)(r.w*r.h);i++){unsigned w=dayatlasbuf[i];
++  dayatlasvram[5]++;dayatlasvram[7]+=w!=src[i];dayatlasvram[6]=(dayatlasvram[6]^(w&255))*16777619u;dayatlasvram[6]=(dayatlasvram[6]^(w>>8))*16777619u;}
++}
++static void dayatlas_post_hash(RECT r,unsigned expected){
++ DrawSync(0);StoreImage(&r,(uint32_t*)dayatlasbuf);DrawSync(0);unsigned h=2166136261u;
++ for(unsigned i=0;i<(unsigned)(r.w*r.h);i++){unsigned w=dayatlasbuf[i];
++  dayatlasvram[5]++;h=(h^(w&255))*16777619u;h=(h^(w>>8))*16777619u;
++  dayatlasvram[6]=(dayatlasvram[6]^(w&255))*16777619u;dayatlasvram[6]=(dayatlasvram[6]^(w>>8))*16777619u;}
++ dayatlasvram[7]+=h!=expected;
++}
++static void dayatlas_post_all(void){
++ if(!dayatlasvram[4])dayatlasvram[6]=2166136261u;
++ dayatlas_post_indexed((RECT){640,256,128,192},(IndexedTexture)INDEXED_TEXTURE(day_atlas_tex));
++ dayatlas_post_indexed((RECT){896,256,64,64},(IndexedTexture)INDEXED_TEXTURE(day_skull_stone_tex));
++ dayatlas_post_indexed((RECT){832,320,64,64},(IndexedTexture)INDEXED_TEXTURE(day_cliff_tex));
++ dayatlas_post_indexed((RECT){768,320,64,64},(IndexedTexture)INDEXED_TEXTURE(day_cliff_red_tex));
++ dayatlas_post_indexed((RECT){896,320,64,64},(IndexedTexture)INDEXED_TEXTURE(day_cliff_pulse_tex));
++ dayatlas_post_indexed((RECT){768,384,64,64},(IndexedTexture)INDEXED_TEXTURE(day_bird_body_tex));
++ dayatlas_post_indexed((RECT){896,384,64,64},(IndexedTexture)INDEXED_TEXTURE(day_bird_nest_tex));
++ dayatlas_post_indexed((RECT){768,448,64,64},(IndexedTexture)INDEXED_TEXTURE(day_exit_metal_tex));
++ dayatlas_post_indexed((RECT){960,256,64,64},(IndexedTexture)INDEXED_TEXTURE(day_intro_hut_atlas));
++ dayatlas_post_indexed((RECT){960,384,64,64},(IndexedTexture)INDEXED_TEXTURE(day_intro_scene_atlas));
++ dayatlas_post_raw((RECT){832,384,64,64},day_bird_head_tex);
++ dayatlas_post_raw((RECT){896,192,64,64},cat_nest_tex);
++ if(texture_unpack(dialog_pixels,8192,(PackedTexture)PACKED_TEXTURE(day_keyhud_tex_rle)))dayatlas_post_raw((RECT){768,256,128,64},dialog_pixels);else dayatlasvram[7]++;
++ for(int i=0;i<4;i++)dayatlas_post_hash((RECT){640+i*64,64,64,64},day_water_fade_hash[i]);
++ dayatlas_post_hash((RECT){896,64,64,64},day_island_sidehash);
++ dayatlas_post_hash((RECT){896,128,64,32},day_column_hash);
++ dayatlas_post_hash((RECT){896,160,64,32},day_fly_hash);
++ dayatlasvram[4]++;
++}
+ static void day_load(void){
+- forest_face_dirty|=3;calibration_tile_dirty=1;RECT r={640,256,128,192};dialog_upload_indexed_strips(&r,(IndexedTexture)INDEXED_TEXTURE(day_atlas_tex));RECT k={768,256,128,64};dialog_upload(&k,(PackedTexture)PACKED_TEXTURE(day_keyhud_tex_rle));day_key_page=getTPage(2,0,768,256);RECT sk={896,256,64,64};dialog_upload_indexed(&sk,(IndexedTexture)INDEXED_TEXTURE(day_skull_stone_tex));DrawSync(0);day_skull_page=getTPage(2,0,896,256);RECT dc={832,320,64,64};dialog_upload_indexed(&dc,(IndexedTexture)INDEXED_TEXTURE(day_cliff_tex));DrawSync(0);day_cliff_page=getTPage(2,0,832,256);RECT cr={768,320,64,64},cp={896,320,64,64};dialog_upload_indexed(&cr,(IndexedTexture)INDEXED_TEXTURE(day_cliff_red_tex));DrawSync(0);dialog_upload_indexed(&cp,(IndexedTexture)INDEXED_TEXTURE(day_cliff_pulse_tex));DrawSync(0);day_cliff_red_page=getTPage(2,0,768,256);day_cliff_pulse_page=getTPage(2,0,896,256);RECT bb={768,384,64,64},bh={832,384,64,64},bn={896,384,64,64};dialog_upload_indexed(&bb,(IndexedTexture)INDEXED_TEXTURE(day_bird_body_tex));DrawSync(0);LoadImage(&bh,(const uint32_t*)day_bird_head_tex);DrawSync(0);dialog_upload_indexed(&bn,(IndexedTexture)INDEXED_TEXTURE(day_bird_nest_tex));DrawSync(0);day_bird_body_page=getTPage(2,0,768,256);day_bird_head_page=getTPage(2,0,832,256);day_bird_nest_page=getTPage(2,0,896,256);RECT em={768,448,64,64};dialog_upload_indexed(&em,(IndexedTexture)INDEXED_TEXTURE(day_exit_metal_tex));DrawSync(0);day_exit_metal_page=getTPage(2,0,768,256);RECT w={896,192,64,64};LoadImage(&w,(const uint32_t*)cat_nest_tex);DrawSync(0);day_bark_ready=0;day_waterfall_ready=0;RECT ih={960,256,64,64};dialog_upload_indexed(&ih,(IndexedTexture)INDEXED_TEXTURE(day_intro_hut_atlas));RECT ic={960,384,64,64};dialog_upload_indexed(&ic,(IndexedTexture)INDEXED_TEXTURE(day_intro_scene_atlas));day_alice_load();day_combat_load();day_horizon_load();day_water_fades_load();day_island_side_load();day_column_load();day_fly_load();day_island_check_support();day_cliff_soil_load();day_alice_half_lid_load();day_reset();day_intro_seen=0;day_intro_tick=1;day_page=6;day_dialog_load();day_page_start--;day_intro_start=(unsigned)VSync(-1)-1; /* retain existing cue phase after the additional synchronized atlas upload */
++ forest_face_dirty|=3;calibration_tile_dirty=1;RECT r={640,256,128,192};dayatlas_upload(&r,(IndexedTexture)INDEXED_TEXTURE(day_atlas_tex));RECT k={768,256,128,64};dialog_upload(&k,(PackedTexture)PACKED_TEXTURE(day_keyhud_tex_rle));day_key_page=getTPage(2,0,768,256);RECT sk={896,256,64,64};dayatlas_upload(&sk,(IndexedTexture)INDEXED_TEXTURE(day_skull_stone_tex));DrawSync(0);day_skull_page=getTPage(2,0,896,256);RECT dc={832,320,64,64};dayatlas_upload(&dc,(IndexedTexture)INDEXED_TEXTURE(day_cliff_tex));DrawSync(0);day_cliff_page=getTPage(2,0,832,256);RECT cr={768,320,64,64},cp={896,320,64,64};dayatlas_upload(&cr,(IndexedTexture)INDEXED_TEXTURE(day_cliff_red_tex));DrawSync(0);dayatlas_upload(&cp,(IndexedTexture)INDEXED_TEXTURE(day_cliff_pulse_tex));DrawSync(0);day_cliff_red_page=getTPage(2,0,768,256);day_cliff_pulse_page=getTPage(2,0,896,256);RECT bb={768,384,64,64},bh={832,384,64,64},bn={896,384,64,64};dayatlas_upload(&bb,(IndexedTexture)INDEXED_TEXTURE(day_bird_body_tex));DrawSync(0);LoadImage(&bh,(const uint32_t*)day_bird_head_tex);DrawSync(0);dayatlas_upload(&bn,(IndexedTexture)INDEXED_TEXTURE(day_bird_nest_tex));DrawSync(0);day_bird_body_page=getTPage(2,0,768,256);day_bird_head_page=getTPage(2,0,832,256);day_bird_nest_page=getTPage(2,0,896,256);RECT em={768,448,64,64};dayatlas_upload(&em,(IndexedTexture)INDEXED_TEXTURE(day_exit_metal_tex));DrawSync(0);day_exit_metal_page=getTPage(2,0,768,256);RECT w={896,192,64,64};LoadImage(&w,(const uint32_t*)cat_nest_tex);DrawSync(0);day_bark_ready=0;day_waterfall_ready=0;RECT ih={960,256,64,64};dialog_upload_indexed(&ih,(IndexedTexture)INDEXED_TEXTURE(day_intro_hut_atlas));RECT ic={960,384,64,64};dialog_upload_indexed(&ic,(IndexedTexture)INDEXED_TEXTURE(day_intro_scene_atlas));day_alice_load();day_combat_load();day_horizon_load();day_water_fades_load();day_island_side_load();day_column_load();day_fly_load();day_island_check_support();day_cliff_soil_load();day_alice_half_lid_load();dayatlas_post_all();day_reset();day_intro_seen=0;day_intro_tick=1;day_page=6;day_dialog_load();day_page_start--;day_intro_start=(unsigned)VSync(-1)-1; /* retain existing cue phase after the additional synchronized atlas upload */
+ }
+ static void day_attack(int quake){
+  day_combat_attack(quake);

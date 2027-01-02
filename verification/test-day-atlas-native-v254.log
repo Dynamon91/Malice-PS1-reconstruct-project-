@@ -1,0 +1,13 @@
+exe PASS 317/320 full route captures exact; three timed riddle samples differ, explicitly tested below; 250 records exact, 240 controls
+exe PASS identical endurance states; three additional VBlanks PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61130 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe PASS 1310 actual stone collision states exact
+exe PASS seven native CPU-derived material hashes exact
+exe PASS actual GPU cold+re-entry 106496 changed-format words and 204800 postload words including adjacent and derived exact
+exe PASS diagnostic matched-phase 409 native captures and 455 actual update records exact; retail timing tested independently
+cue PASS 317/320 full route captures exact; three timed riddle samples differ, explicitly tested below; 250 records exact, 240 controls
+cue PASS identical endurance states; three additional VBlanks PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61130 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS 1310 actual stone collision states exact
+cue PASS seven native CPU-derived material hashes exact
+cue PASS actual GPU cold+re-entry 106496 changed-format words and 204800 postload words including adjacent and derived exact
+cue PASS diagnostic matched-phase 409 native captures and 455 actual update records exact; retail timing tested independently
+PASS real retail timing: 148 shared elapsed ticks exact, 455 updates and input lock unchanged, one VBlank duration variance; full samples within one tick
