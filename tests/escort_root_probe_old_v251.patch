@@ -1,0 +1,59 @@
+--- a/src/alice_model.h
++++ b/src/alice_model.h
+@@ -5,11 +5,37 @@
+  * Coordinates are local units; y increases downwards; +z is forward.
+  */
+ static int alice_heading=0,alice_motion,alice_cs,alice_sn,alice_blink;
++/* Diagnostic only: strict interior test on the actual triangulated curved root.
++ * The x slice of each quad has a vertex on its diagonal, producing 20 edges. */
++static volatile int actorwall[10];
++static int actorwall_active;
++static Pos rootprobe[7][10];
++static int rootprobe_ready;
++static void actorwall_begin(void){actorwall[0]=g_trace.frames;for(int i=1;i<10;i++)actorwall[i]=0;actorwall_active=escort_mode;
++ if(!rootprobe_ready){static const short X[7]={-650,-460,-235,0,235,460,650},Y[7]={50,-200,-355,-415,-365,-205,50},Z[7]={350,380,405,420,430,440,460},RY[7]={140,120,120,120,120,120,140},RZ[7]={140,120,120,120,120,120,140};
++ for(int j=0;j<7;j++)for(int i=0;i<10;i++){int a=i*4096/10;rootprobe[j][i]=(Pos){X[j],Y[j]+mul(RY[j],icos(a)),Z[j]+mul(RZ[j],isin(a))};}rootprobe_ready=1;}}
++static Pos root_slice(Pos a,Pos b,int x){int t=x-a.x,d=b.x-a.x;return (Pos){x,a.y+(b.y-a.y)*t/d,a.z+(b.z-a.z)*t/d};}
++static int rootprobe_inside(Pos p){
++ if(p.x<rootprobe[0][0].x||p.x>rootprobe[6][0].x||p.z<120||p.z>760)return 0;
++ int j=0;while(j<5&&p.x>rootprobe[j+1][0].x)j++;
++ Pos q[20];
++ for(int i=0;i<10;i++){int k=(i+1)%10;q[i*2]=root_slice(rootprobe[j][i],rootprobe[j+1][i],p.x);q[i*2+1]=root_slice(rootprobe[j][k],rootprobe[j+1][i],p.x);}
++ int inside=0;
++ for(int i=0;i<20;i++){Pos a=q[i],b=q[(i+1)%20];int cross=(b.y-a.y)*(p.z-a.z)-(b.z-a.z)*(p.y-a.y);
++  if(!cross&&p.y>= (a.y<b.y?a.y:b.y)&&p.y<=(a.y>b.y?a.y:b.y)&&p.z>=(a.z<b.z?a.z:b.z)&&p.z<=(a.z>b.z?a.z:b.z))return 0;
++  if((a.y>p.y)!=(b.y>p.y)){if((cross>0)==(b.y>a.y))inside^=1;}}
++ return inside;
++}
++static void actorwall_vertex(Pos p){
++ if(!actorwall_active)return;int dx=p.x-player.x,dz=p.z-player.z;actorwall[1]++;
++ if(dx<actorwall[2])actorwall[2]=dx;if(dx>actorwall[3])actorwall[3]=dx;if(dz<actorwall[4])actorwall[4]=dz;if(dz>actorwall[5])actorwall[5]=dz;
++ if(rootprobe_inside(p))actorwall[6]++;
++}
+ static Pos alice_local(int x,int y,int z){
+  int c=alice_cs,s=alice_sn;
+  if(wing_mode&&wing_down){int yy=y;y=-25+x/5;x=-yy;}else if(wing_mode&&wing_crouch)y=y*3/4;
+  if(forest_mode){x=x*5/4;y=y*5/4;z=z*5/4;}
+- return (Pos){player.x+mul(c,x)+mul(s,z),player.y+y,player.z-mul(s,x)+mul(c,z)};
++ Pos q={player.x+mul(c,x)+mul(s,z),player.y+y,player.z-mul(s,x)+mul(c,z)};actorwall_vertex(q);return q;
+ }
+ static unsigned tint(unsigned rgb,int light){
+  return ((((rgb>>16)&255)*light/256)<<16)|((((rgb>>8)&255)*light/256)<<8)|((rgb&255)*light/256);
+@@ -130,7 +156,7 @@
+   // locally, retaining the 5/4 model scale and restoring scene mode.
+   int was_forest=forest_mode;
+   if(day_mode&&day_riding==1&&depth(player)>600)forest_mode=2;
+-  day_a_body(walk,bob,hair);forest_mode=was_forest;cull_back=0;return;
++  actorwall_begin();day_a_body(walk,bob,hair);actorwall_active=0;forest_mode=was_forest;cull_back=0;return;
+  }
+  if(day_mode&&day_slash_timer)arm=mul(56,isin(day_slash_timer*2048/16));
+  if(day_mode&&day_quake_timer)arm=-mul(43,isin(day_quake_timer*2048/22));
+--- a/src/day_alice_model.h
++++ b/src/day_alice_model.h
+@@ -596,5 +596,6 @@
+   day_a_shoe(ankle,side);
+   a_limb((Pos){ankle.x,ankle.y-8,ankle.z},(Pos){ankle.x,ankle.y-5,ankle.z},10,12,0xf0e9ce);
+  }
++ actorwall_active=0;
+  if(!sand_mode&&!fire_mode)day_a_bat(grip,angle,drop);
+ }

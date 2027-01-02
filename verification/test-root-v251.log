@@ -1,0 +1,8 @@
+exe PASS root-v251 34 views 4 changed 59402 pixels isolated to actual root markers
+exe PASS full-v251 320 views 2 changed 54588 pixels isolated to actual root markers
+exe PASS actual root body collisions 286/675 -> 0/675, 804 further grid states zero, retail/diagnostic root states exact
+exe PASS endurance outside repaired area 13 exact, 59 extra VBlanks, no errors PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61118 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS root-v251 34 views 4 changed 59402 pixels isolated to actual root markers
+cue PASS full-v251 320 views 2 changed 54588 pixels isolated to actual root markers
+cue PASS actual root body collisions 286/675 -> 0/675, 804 further grid states zero, retail/diagnostic root states exact
+cue PASS endurance outside repaired area 13 exact, 59 extra VBlanks, no errors PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61118 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout

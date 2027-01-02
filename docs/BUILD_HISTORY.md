@@ -1832,3 +1832,11 @@ C1314 and C1325 show a broad turquoise organic root with mottled curved grain. R
 3,198 of 6,144 root RGB555 words changed; 2,048 moss cap words exact. 354 matched views per format, 6 changed and 52,043 changed pixels entirely inside two actual independent marker footprints. All 25 follower route/benchmark records and 250 full control/bird records exact. Actual native GPU 6,144 root words and 14,336 adjacent atlas words read back with zero mismatches; hash e5e9a148. Endurance traces IDENTICAL to v0.249, 18,836 updates/14 accesses per format, 61,059 VBlanks, zero GPU errors or watchdog timeout. Clean EXE/BIN/CUE byte identical, 840 sectors, linked gap 41,448 bytes (not runtime RAM). Physical hardware not tested.
 
 See [evidence notes](escort-root-bark-v250.md).
+
+## v0.251 — Turquoise root: asymmetric silhouette and body clearance
+
+C1313.5–1314.5 source frames show a narrow taper on the left and much heavier curved mass on the right, instead of the earlier symmetric arch. Rebuilt the seven-ring shape and corrected the visible collision problem using a conservative clearance map from triangulated geometry and the measured native Alice body envelope. Normal center traversal remains intact; near the low side branches, walking and jumping now respect overhead clearance. This is independently estimated geometry, not recovered collision data.
+
+Actual body diagnostic: 286/675 affected sampled poses in v0.250, now zero; 804 further varied grid states with zero tested penetration, EXE and CUE. 354 matched frames per format, six changed (113,990 pixels), isolated to actual root markers; 25 normalized actor and 250 full control/bird states unchanged. Actual 18,836 updates/14 accesses per format, 61,118 VBlanks (+59); no GPU errors or watchdog timeout. Only two random area-13 exit poses change as intended. Clean EXE/BIN/CUE identical, 842 sectors, linked gap 36,792 bytes, not runtime free RAM. Physical hardware not tested.
+
+See [evidence notes](escort-root-clearance-v251.md).

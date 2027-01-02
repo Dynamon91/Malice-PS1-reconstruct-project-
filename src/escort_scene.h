@@ -93,6 +93,22 @@ static void escort_encounter(unsigned pressed){
 static int escort_player_wall_clear(int x,int z){
  return z<4228||z>5162||abs_i(x)<=148;
 }
+/* Static conservative body clearance from the reconstructed root mesh
+ * and measured native per-height body envelope. Rows are losslessly
+ * run encoded; normal centered walking and the later route remain open.
+ * Unknown original collision behavior is not claimed. */
+#include "escort_root_clearance.h"
+static int escort_root_cell(int x,int z){
+ unsigned lo=root_clear_rows[z],hi=root_clear_rows[z+1]-1;
+ while(lo<hi){unsigned mid=(lo+hi)>>1;if(x<=root_clear_runs[mid*2])hi=mid;else lo=mid+1;}
+ return (int)root_clear_runs[lo*2+1]-144;
+}
+static int escort_root_limit(int x,int z){
+ if(x<ROOT_CLEAR_X0||x>ROOT_CLEAR_X0+(ROOT_CLEAR_NX-1)*ROOT_CLEAR_STEP||z<ROOT_CLEAR_Z0||z>ROOT_CLEAR_Z0+(ROOT_CLEAR_NZ-1)*ROOT_CLEAR_STEP)return -144;
+ int ix=(x-ROOT_CLEAR_X0)/ROOT_CLEAR_STEP,iz=(z-ROOT_CLEAR_Z0)/ROOT_CLEAR_STEP;
+ int j=clamp(ix+1,0,ROOT_CLEAR_NX-1),k=clamp(iz+1,0,ROOT_CLEAR_NZ-1),a=escort_root_cell(ix,iz),b=escort_root_cell(j,iz),c=escort_root_cell(ix,k),d=escort_root_cell(j,k);
+ if(b>a)a=b;if(c>a)a=c;if(d>a)a=d;return a;
+}
 static void escort_step(unsigned keys,unsigned pressed){
  if(escort_return_state){if(escort_return_state==1&&++escort_return_tick>=32)escort_return_state=2;return;}
  if(pressed&PAD_START){escort_reset();return;}
@@ -109,7 +125,7 @@ static void escort_step(unsigned keys,unsigned pressed){
  int oldx=player.x,oldz=player.z;
  int nx=player.x+mul(icos(yaw),dx*10)+mul(isin(yaw),dz*10),nz=player.z-mul(isin(yaw),dx*10)+mul(icos(yaw),dz*10);
  int h=escort_height(nx,nz);
- if(escort_player_wall_clear(nx,nz)&&((h!=9999&&((grounded&&abs_i(h-player.y)<=7)||(!grounded&&player.y<=h+1)))||(!grounded&&escort_gap(nx,nz)))){
+ if(escort_player_wall_clear(nx,nz)&&(nz<100||nz>800||player.y>=escort_root_limit(nx,nz))&&((h!=9999&&((grounded&&abs_i(h-player.y)<=7)||(!grounded&&player.y<=h+1)))||(!grounded&&escort_gap(nx,nz)))){
   player.x=nx;player.z=nz;if(grounded)player.y=h;
  }else if(dx||dz){escort_walls++;g_trace.collisions++;}
  // Motion follows accepted displacement while grounded, but intended
@@ -117,7 +133,7 @@ static void escort_step(unsigned keys,unsigned pressed){
  int moved=player.x!=oldx||player.z!=oldz;
  alice_motion=!!(dx||dz)&&(!grounded||moved);
  if(dx||dz){if(alice_motion)steps++;int a=dz>0?(dx>0?512:dx<0?3584:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(a+yaw)&4095;}
- if(!grounded){player.y+=vy;vy+=2;jump_age++;if(-player.y>peak)peak=-player.y;
+ if(!grounded){player.y+=vy;vy+=2;jump_age++;if(player.z>=100&&player.z<=800){int limit=escort_root_limit(player.x,player.z);if(limit>-144&&player.y<limit){player.y=limit;if(vy<0)vy=0;}}if(-player.y>peak)peak=-player.y;
   h=escort_height(player.x,player.z);
   if(h!=9999&&player.y>=h&&vy>0){player.y=h;vy=0;grounded=1;escort_lands++;g_trace.landings++;
    if(player.z>=5050)escort_newlands++;if(h==-50)escort_tiers|=1;if(h==-100)escort_tiers|=2;if(h==-150)escort_tiers|=4;if(h==-185)escort_tiers|=8;}
@@ -205,9 +221,13 @@ static void escort_floor(int x0,int x1,int z0,int z1,int h,int mat,int side){
  texture_shade=128;
 }
 static void escort_root(void){
- // Broad curved turquoise trunk arches over route, moss on upper visible edge.
- static const short xx[]={-650,-460,-235,0,235,460,650},yy[]={50,-200,-355,-415,-365,-205,50},zz[]={350,380,405,420,430,440,460};
- Pos r[7][10];for(int j=0;j<7;j++)for(int i=0;i<10;i++){int a=i*4096/10,rad=120+(j==0||j==6?40:0);r[j][i]=(Pos){xx[j],yy[j]+mul(rad,icos(a)),zz[j]+mul(rad,isin(a))};}
+ // C1313.5/1314/1314.5: asymmetric root sweeps from a thin
+ // low left limb into a broad high right trunk, rather than a
+ // symmetric round arch. Preserve center route and old UV layout;
+ // exact hidden root cross-section remains an independent estimate.
+ static const short xx[]={-690,-500,-275,-55,170,420,710},yy[]={15,-110,-320,-475,-515,-435,-350},zz[]={400,395,405,420,435,450,475};
+ static const short ry[]={65,90,120,140,165,245,390},rz[]={70,100,120,140,170,205,245};
+ Pos r[7][10];for(int j=0;j<7;j++)for(int i=0;i<10;i++){int a=i*4096/10;r[j][i]=(Pos){xx[j],yy[j]+mul(ry[j],icos(a)),zz[j]+mul(rz[j],isin(a))};}
  for(int j=0;j<6;j++)for(int i=0;i<10;i++){int k=(i+1)%10;texture_shade=95+i*5;int u0=i==2?64:i==7?95:(i>=3&&i<=6?96:32),u1=i==7?64:u0+31;f_texquad(r[j][i],r[j][k],r[j+1][i],r[j+1][k],u0,j&1?127:64,u1,j&1?64:127);}
  texture_shade=128;
 }
