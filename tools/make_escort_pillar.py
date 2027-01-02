@@ -8,24 +8,26 @@ im=Image.new('RGB',(w,h))
 out=[]
 for y in range(h):
  for x in range(w):
-  # Two broad curved flutes per existing column face, with a coherent
-  # periodic edge. A carved collar at each end is a distinct pattern.
+  # C1329/1333: approximately one broad rounded flute per face,
+  # stone mottling and a double horizontal collar, not narrow pinstripes.
   v=y/63
-  phase=math.tau*(x/16+0.19*math.sin(math.pi*v)+.075*math.sin(math.tau*v)+.026*math.sin((y//3)*1.3))
-  wave=(.5+.5*math.cos(phase))**1.3
-  lip=(.5+.5*math.cos(phase+.88))**3
-  marble=math.sin(x*.71+y*.37)+.5*math.cos(y*.28-x*.31)+.75*math.sin((x//3)*1.7+(y//4)*.79)
-  if y in (0,1,2,61,62,63):
-   base=(3,11,30);gain=.23
-  elif y in (3,4,5,58,59,60):
-   base=(9,26,68);gain=.67
-  elif y in (6,7,56,57):
-   base=(1,7,22);gain=.14
-  elif y in (8,9,10,53,54,55):
-   base=(8,24,61);gain=.64
+  phase=math.tau*(x/32+.16*math.sin(math.pi*v)+.065*math.sin(math.tau*v)+.021*math.sin((y//4)*1.3))
+  wave=(.5+.5*math.cos(phase))**1.05
+  lip=(.5+.5*math.cos(phase+1.15))**3.8
+  stone=math.sin(x*.31+y*.15)+.65*math.cos(y*.28-x*.24)+.55*math.sin((x//3)*1.1+(y//4)*.83)
+  # A curved raised collar with worn highlights running along its arc.
+  d=min(y,63-y)+1.2*math.sin(x*.24+v)
+  if d<2.8:
+   base=(3,8,24);gain=.24
+  elif d<5.7:
+   base=(9,24,66);gain=.63
+  elif d<7.7:
+   base=(1,5,20);gain=.12
+  elif d<11.2:
+   base=(7,22,57);gain=.60
   else:
-   base=(1,11,34);gain=1
-  rgb=tuple(max(0,min(255,round(a+gain*(b*wave+c*lip+d*marble)))) for a,b,c,d in zip(base,(32,61,103),(10,20,25),(3,4,6)))
+   base=(2,10,29);gain=1
+  rgb=tuple(max(0,min(255,round(a+gain*(b*wave+c*lip+d*stone)))) for a,b,c,d in zip(base,(39,70,126),(13,25,28),(6,9,13)))
   word=(rgb[0]>>3)|((rgb[1]>>3)<<5)|((rgb[2]>>3)<<10)
   assert word
   out.append(word);im.putpixel((x,y),tuple(((word>>s)&31)*8 for s in (0,5,10)))

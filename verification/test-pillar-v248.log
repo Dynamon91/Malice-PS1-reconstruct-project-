@@ -1,0 +1,9 @@
+PASS 1980 of 2048 pillar RGB555 words changed; actual expected VRAM hash ce11ad96
+exe PASS pillar-v248 34 views, 34 changed 666651 pixels entirely inside two actual independent marker footprints
+exe PASS full-v248 320 views, 30 changed 274047 pixels entirely inside two actual independent marker footprints
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61049 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe PASS actual GPU 2048 pillar words, 18432 adjacent words exact ESCORTWALLVRAM count 1 hash ce11ad96 bad 0 adjacent 0
+cue PASS pillar-v248 34 views, 34 changed 666651 pixels entirely inside two actual independent marker footprints
+cue PASS full-v248 320 views, 30 changed 274047 pixels entirely inside two actual independent marker footprints
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61049 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS actual GPU 2048 pillar words, 18432 adjacent words exact ESCORTWALLVRAM count 1 hash ce11ad96 bad 0 adjacent 0
