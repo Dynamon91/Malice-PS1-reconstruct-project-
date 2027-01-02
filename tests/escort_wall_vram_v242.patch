@@ -1,0 +1,29 @@
+--- a/src/escort_scene.h
++++ b/src/escort_scene.h
+@@ -46,6 +46,17 @@
+  escort_late=escort_voids=escort_gold_mask=escort_gold_flash=escort_gold_last=escort_foe_stage=escort_foe_tick=escort_foe_contacts=escort_foe_hits=escort_foe_flash=escort_flowers=escort_stone=0;escort_foe_x=280;escort_foe_z=2770;escort_inner=escort_green=escort_stem=escort_lower=escort_upper=escort_newlands=0;
+  escort_leaf_seen=escort_lastlower=escort_lastupper=escort_laststem=escort_return_state=escort_return_tick=0;
+ }
++/* Diagnostic build only: actual GPU image readback after all atlas uploads. */
++static volatile uint32_t escortwallvram[4];
++static uint16_t escortwallbuf[8192] __attribute__((aligned(4)));
++static void escort_wall_readback(RECT r,PackedTexture tex,int primary){
++ unsigned n=r.w*r.h;
++ if(!texture_unpack(dialog_pixels,n,tex)){escortwallvram[3]++;return;}
++ DrawSync(0);StoreImage(&r,(uint32_t*)escortwallbuf);DrawSync(0);
++ uint32_t h=2166136261u;
++ for(unsigned i=0;i<n;i++){uint16_t w=escortwallbuf[i];escortwallvram[primary?2:3]+=w!=dialog_pixels[i];h=(h^(w&255))*16777619u;h=(h^(w>>8))*16777619u;}
++ if(primary){escortwallvram[1]=h;escortwallvram[0]++;}
++}
+ static void escort_load(void){
+  RECT r={768,256,128,64};dialog_upload(&r,(PackedTexture)PACKED_TEXTURE(escort_atlas_rle));escort_page=getTPage(2,0,768,256);
+  RECT col={768,320,32,64};dialog_upload(&col,(PackedTexture)PACKED_TEXTURE(escort_pillar_rle));
+@@ -55,7 +66,7 @@
+  RECT arch={896,384,64,64};dialog_upload(&arch,(PackedTexture)PACKED_TEXTURE(escort_arch_rle));
+  RECT g={896,256,64,64};dialog_upload(&g,(PackedTexture)PACKED_TEXTURE(escort_green_rle));escort_green_page=getTPage(2,0,896,256);
+  RECT p={640,168,256,48};dialog_upload(&p,(PackedTexture)PACKED_TEXTURE(escort_dialog_rle));
+- day_alice_load();day_combat_load();escort_reset();
++ day_alice_load();day_combat_load();escort_wall_readback(stone,(PackedTexture)PACKED_TEXTURE(escort_stone_rle),1);escort_wall_readback(root,(PackedTexture)PACKED_TEXTURE(escort_root_rle),0);escort_wall_readback(g,(PackedTexture)PACKED_TEXTURE(escort_green_rle),0);escort_wall_readback(r,(PackedTexture)PACKED_TEXTURE(escort_atlas_rle),0);escort_reset();
+ }
+ static void escort_encounter(unsigned pressed){
+  if(escort_gold_flash)escort_gold_flash--;if(escort_foe_flash)escort_foe_flash--;

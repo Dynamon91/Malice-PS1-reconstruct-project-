@@ -19,16 +19,22 @@ def slab(x,y):
  b=27+round(glow*126-moss*28)
  return r,g,b
 def block(x,y):
- # Broad irregular convex masonry blocks with horizontal joints;
- # alternate two offset block rows, much wider than old flutes.
- row=y//32;v=y%32;u=(x+(8 if row else 0))%32
+ # C1400 and C1405: large uneven blue-green slate blocks, thick
+ # rounded irregular seams and broad patches reflecting the local light.
+ # Shared UV tile is original raster, not footage pixels.
+ row=y//32;v=y%32;u=(x+(7 if row else 0))%32
  du=min(u,31-u);dv=min(v,31-v)
- m=min(du,dv)-.65*math.sin(x*.21+y*.17)
- bevel=clamp((m-.65)/6.0,0,1)
- dome=clamp((min(du,dv)+2)/16,0,1)
- shade=bevel*(.6+.32*dome)+.08*math.sin(x*.4-y*.14)*bevel
- top=max(0,1-v/11)*bevel
- return round(3+18*shade+9*top),round(9+51*shade+14*top),round(24+103*shade+22*top)
+ # Uneven chipped edges, not a regular brick grid.
+ dx=du-1.6*math.sin(v*.19+row*2.6)-.9*math.sin(v*.43+1.1)
+ dy=dv-1.3*math.sin(u*.22+row*.8)-.7*math.sin(u*.48)
+ m=min(dx,dy)
+ bevel=clamp((m-.45)/6.7,0,1)
+ dome=clamp((min(dx,dy)+2)/16,0,1)
+ patch=math.sin(u*.24+v*.12+row*1.6)+.6*math.cos(u*.18-v*.32+2.6)+.28*math.sin(u*.73+v*.41)
+ glow=bevel*clamp(.50+.29*dome+.15*patch,0,1)
+ rim=max(0,1-(v+1.2*math.sin(u*.21))/12)*bevel
+ cool=max(0,math.sin(u*.13-v*.11+row+1.8))*.5*glow
+ return round(3+16*glow+10*rim+3*cool),round(6+48*glow+15*rim+18*cool),round(20+92*glow+18*rim-12*cool)
 for y in range(64):
  for X in range(64):
   x=X%32;rgb=slab(x,y) if X<32 else block(x,y)
