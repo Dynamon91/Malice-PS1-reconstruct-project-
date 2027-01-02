@@ -137,8 +137,22 @@ static void escort_step(unsigned keys,unsigned pressed){
  // Only provisional near-player flutter after the documented request.
  if(escort_active){
   int tx=clamp(player.x+75,-345,345),tz=clamp(player.z+35,1525,ESCORT_END-30);
+  /* The recreated solid inner corridor faces start at x +/-260, z 4340..5050.
+   * The wing tips extend 91 units sideways and forward. Keep its center
+   * inside +/-162 before any tip reaches either wall. This is local
+   * follower clearance, not a reconstruction of original quest AI. */
+  int inside=escort_npc_z>=4240&&escort_npc_z<=5150;
+  if(inside||(tz>=4240&&tz<=5150))tx=clamp(tx,-162,162);
   int dx=clamp(tx-escort_npc_x,-6,6),dz=clamp(tz-escort_npc_z,-6,6);
-  if(dx||dz){escort_npc_x+=dx;escort_npc_z+=dz;escort_moves++;}
+  int nx=escort_npc_x+dx,nz=escort_npc_z+dz;
+  if(nz>=4240&&nz<=5150&&abs_i(nx)>162){
+   // At an end of the passage, let the follower turn inward before
+   // crossing; never snap its position or alter Alice's collision.
+   if(escort_npc_z<4240)nz=4239;
+   else if(escort_npc_z>5150)nz=5151;
+   else nz=escort_npc_z;
+  }
+  if(nx!=escort_npc_x||nz!=escort_npc_z){escort_npc_x=nx;escort_npc_z=nz;escort_moves++;}
  }
 }
 /* Local dark corridor draw distance; avoid submitting wholly distant

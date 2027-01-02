@@ -1,0 +1,10 @@
+exe PASS npcwall-v240-probe3 793 actual states, player exact, no teleport or packet drops, envelope samples / crossings / max extent old (793, 253, 406) new (793, 0, 253)
+exe PASS npcapproach2-v240 396 actual states, player exact, no teleport or packet drops, envelope samples / crossings / max extent old (243, 243, 396) new (239, 0, 253)
+exe PASS 24 orbit captures, 16 edge views changed, centered views exact
+exe PASS all 250 native states and 320 whole-route captures unchanged
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61049 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS npcwall-v240-probe3 793 actual states, player exact, no teleport or packet drops, envelope samples / crossings / max extent old (793, 253, 406) new (793, 0, 253)
+cue PASS npcapproach2-v240 396 actual states, player exact, no teleport or packet drops, envelope samples / crossings / max extent old (243, 243, 396) new (239, 0, 253)
+cue PASS 24 orbit captures, 16 edge views changed, centered views exact
+cue PASS all 250 native states and 320 whole-route captures unchanged
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61049 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout

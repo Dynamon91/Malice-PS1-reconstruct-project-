@@ -1,0 +1,446 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v239-moon-shadow-study3/build/malice-calibration.exe[+cue] (1665024 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:11:12
+End 00:13:12 (sector 987)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+PASS C selector 6/1/13 opens distinct dark foliage area
+PASS C traversable curved turquoise root
+PASS C carved pillar approached, raised step collision
+PASS C first local blue stone tier jump
+PASS C second local blue stone tier jump
+PASS C third local blue stone tier jump
+PASS C upper mossy ledge reached by normal input
+PASS C observed escort caption, input frozen during reading
+PASS C local request acceptance releases normal movement
+PASS C pale winged form flutters near Alice during movement
+PASS C ledge brink prevents grounded movement into gap
+PASS C provisional recovery from gap keeps health and escort state
+PASS C local gap jump reaches blue-wall clearing
+PASS C gold contact near blue wall, no invented reward
+PASS C first bright winged encounter and red reaction, HUD stays 5/5
+PASS C provisional close Bat reaction on bright faceted form
+PASS C second encounter produces observed 5/5 to 4/5 change
+PASS C second local gold contact, 4/5 retained
+PASS C pink faceted blooms reached beyond dark foliage
+NPCAPP start 0 frame 1254 root 230 -185 3920 npc 305 3955 heading 1024 hp 4 moves 464 drop 0
+NPCAPP entry 0 frame 1255 root 230 -185 3920 npc 305 3955 heading 1024 hp 4 moves 464 drop 0
+NPCAPP entry 1 frame 1256 root 230 -185 3930 npc 305 3961 heading 0 hp 4 moves 465 drop 0
+NPCAPP entry 2 frame 1257 root 230 -185 3940 npc 305 3967 heading 0 hp 4 moves 466 drop 0
+NPCAPP entry 3 frame 1258 root 230 -185 3950 npc 305 3973 heading 0 hp 4 moves 467 drop 0
+NPCAPP entry 4 frame 1259 root 230 -185 3960 npc 305 3979 heading 0 hp 4 moves 468 drop 0
+NPCAPP entry 5 frame 1260 root 230 -185 3970 npc 305 3985 heading 0 hp 4 moves 469 drop 0
+NPCAPP entry 6 frame 1261 root 230 -185 3980 npc 305 3991 heading 0 hp 4 moves 470 drop 0
+NPCAPP entry 7 frame 1262 root 230 -185 3990 npc 305 3997 heading 0 hp 4 moves 471 drop 0
+NPCAPP entry 8 frame 1263 root 230 -185 4000 npc 305 4003 heading 0 hp 4 moves 472 drop 0
+NPCAPP entry 9 frame 1264 root 230 -185 4010 npc 305 4009 heading 0 hp 4 moves 473 drop 0
+NPCAPP entry 10 frame 1265 root 230 -185 4020 npc 305 4015 heading 0 hp 4 moves 474 drop 0
+NPCAPP entry 11 frame 1266 root 230 -185 4030 npc 305 4021 heading 0 hp 4 moves 475 drop 0
+NPCAPP entry 12 frame 1267 root 230 -185 4040 npc 305 4027 heading 0 hp 4 moves 476 drop 0
+NPCAPP entry 13 frame 1268 root 230 -185 4050 npc 305 4033 heading 0 hp 4 moves 477 drop 0
+NPCAPP entry 14 frame 1269 root 230 -185 4060 npc 305 4039 heading 0 hp 4 moves 478 drop 0
+NPCAPP entry 15 frame 1270 root 230 -185 4070 npc 305 4045 heading 0 hp 4 moves 479 drop 0
+NPCAPP entry 16 frame 1271 root 230 -185 4080 npc 305 4051 heading 0 hp 4 moves 480 drop 0
+NPCAPP entry 17 frame 1272 root 230 -185 4090 npc 305 4057 heading 0 hp 4 moves 481 drop 0
+NPCAPP entry 18 frame 1273 root 230 -185 4100 npc 305 4063 heading 0 hp 4 moves 482 drop 0
+NPCAPP entry 19 frame 1274 root 230 -185 4110 npc 305 4069 heading 0 hp 4 moves 483 drop 0
+NPCAPP entry 20 frame 1275 root 230 -185 4120 npc 305 4075 heading 0 hp 4 moves 484 drop 0
+NPCAPP entry 21 frame 1276 root 230 -185 4130 npc 305 4081 heading 0 hp 4 moves 485 drop 0
+NPCAPP entry 22 frame 1277 root 230 -185 4140 npc 305 4087 heading 0 hp 4 moves 486 drop 0
+NPCAPP entry 23 frame 1278 root 230 -185 4150 npc 305 4093 heading 0 hp 4 moves 487 drop 0
+NPCAPP entry 24 frame 1279 root 230 -185 4160 npc 305 4099 heading 0 hp 4 moves 488 drop 0
+NPCAPP entry 25 frame 1280 root 230 -185 4170 npc 305 4105 heading 0 hp 4 moves 489 drop 0
+NPCAPP entry 26 frame 1281 root 230 -185 4180 npc 305 4111 heading 0 hp 4 moves 490 drop 0
+NPCAPP entry 27 frame 1282 root 230 -185 4190 npc 305 4117 heading 0 hp 4 moves 491 drop 0
+NPCAPP entry 28 frame 1283 root 230 -185 4200 npc 305 4123 heading 0 hp 4 moves 492 drop 0
+NPCAPP entry 29 frame 1284 root 230 -185 4210 npc 305 4129 heading 0 hp 4 moves 493 drop 0
+NPCAPP entry 30 frame 1285 root 230 -185 4220 npc 305 4135 heading 0 hp 4 moves 494 drop 0
+NPCAPP entry 31 frame 1286 root 230 -185 4230 npc 305 4141 heading 0 hp 4 moves 495 drop 0
+NPCAPP entry 32 frame 1287 root 230 -185 4240 npc 305 4147 heading 0 hp 4 moves 496 drop 0
+NPCAPP entry 33 frame 1288 root 230 -185 4250 npc 305 4153 heading 0 hp 4 moves 497 drop 0
+NPCAPP entry 34 frame 1289 root 230 -185 4260 npc 305 4159 heading 0 hp 4 moves 498 drop 0
+NPCAPP entry 35 frame 1290 root 230 -185 4270 npc 305 4165 heading 0 hp 4 moves 499 drop 0
+NPCAPP entry 36 frame 1291 root 230 -185 4280 npc 305 4171 heading 0 hp 4 moves 500 drop 0
+NPCAPP entry 37 frame 1292 root 230 -185 4290 npc 305 4177 heading 0 hp 4 moves 501 drop 0
+NPCAPP entry 38 frame 1293 root 230 -185 4300 npc 305 4183 heading 0 hp 4 moves 502 drop 0
+NPCAPP entry 39 frame 1294 root 230 -185 4300 npc 305 4189 heading 0 hp 4 moves 503 drop 0
+NPCAPP entry 40 frame 1295 root 230 -185 4300 npc 305 4195 heading 0 hp 4 moves 504 drop 0
+NPCAPP entry 41 frame 1296 root 230 -185 4300 npc 305 4201 heading 0 hp 4 moves 505 drop 0
+NPCAPP entry 42 frame 1297 root 230 -185 4300 npc 305 4207 heading 0 hp 4 moves 506 drop 0
+NPCAPP entry 43 frame 1298 root 230 -185 4300 npc 305 4213 heading 0 hp 4 moves 507 drop 0
+NPCAPP entry 44 frame 1299 root 230 -185 4300 npc 305 4219 heading 0 hp 4 moves 508 drop 0
+NPCAPP entry 45 frame 1300 root 230 -185 4300 npc 305 4225 heading 0 hp 4 moves 509 drop 0
+NPCAPP entry 46 frame 1301 root 230 -185 4300 npc 305 4231 heading 0 hp 4 moves 510 drop 0
+NPCAPP entry 47 frame 1302 root 230 -185 4300 npc 305 4237 heading 0 hp 4 moves 511 drop 0
+NPCAPP entry 48 frame 1303 root 230 -185 4300 npc 305 4243 heading 0 hp 4 moves 512 drop 0
+NPCAPP entry 49 frame 1304 root 230 -185 4300 npc 305 4249 heading 0 hp 4 moves 513 drop 0
+NPCAPP entry 50 frame 1305 root 230 -185 4300 npc 305 4255 heading 0 hp 4 moves 514 drop 0
+NPCAPP entry 51 frame 1306 root 230 -185 4300 npc 305 4261 heading 0 hp 4 moves 515 drop 0
+NPCAPP entry 52 frame 1307 root 230 -185 4300 npc 305 4267 heading 0 hp 4 moves 516 drop 0
+NPCAPP entry 53 frame 1308 root 230 -185 4300 npc 305 4273 heading 0 hp 4 moves 517 drop 0
+NPCAPP entry 54 frame 1309 root 230 -185 4300 npc 305 4279 heading 0 hp 4 moves 518 drop 0
+NPCAPP entry 55 frame 1310 root 230 -185 4300 npc 305 4285 heading 0 hp 4 moves 519 drop 0
+NPCAPP entry 56 frame 1311 root 230 -185 4300 npc 305 4291 heading 0 hp 4 moves 520 drop 0
+NPCAPP entry 57 frame 1312 root 230 -185 4300 npc 305 4297 heading 0 hp 4 moves 521 drop 0
+NPCAPP entry 58 frame 1313 root 230 -185 4300 npc 305 4303 heading 0 hp 4 moves 522 drop 0
+NPCAPP entry 59 frame 1314 root 230 -185 4300 npc 305 4309 heading 0 hp 4 moves 523 drop 0
+NPCAPP jump 0 frame 1317 root 230 -185 4300 npc 305 4327 heading 0 hp 4 moves 526 drop 0
+NPCAPP jump 1 frame 1318 root 230 -206 4300 npc 305 4333 heading 0 hp 4 moves 527 drop 0
+NPCAPP jump 2 frame 1319 root 230 -225 4300 npc 305 4335 heading 0 hp 4 moves 528 drop 0
+NPCAPP jump 3 frame 1320 root 230 -242 4310 npc 305 4341 heading 0 hp 4 moves 529 drop 0
+NPCAPP jump 4 frame 1321 root 230 -257 4320 npc 305 4347 heading 0 hp 4 moves 530 drop 0
+NPCAPP jump 5 frame 1322 root 230 -270 4330 npc 305 4353 heading 0 hp 4 moves 531 drop 0
+NPCAPP jump 6 frame 1323 root 230 -281 4340 npc 305 4359 heading 0 hp 4 moves 532 drop 0
+NPCAPP jump 7 frame 1324 root 230 -290 4350 npc 305 4365 heading 0 hp 4 moves 533 drop 0
+NPCAPP jump 8 frame 1325 root 230 -297 4360 npc 305 4371 heading 0 hp 4 moves 534 drop 0
+NPCAPP jump 9 frame 1326 root 230 -302 4370 npc 305 4377 heading 0 hp 4 moves 535 drop 0
+NPCAPP jump 10 frame 1327 root 230 -305 4380 npc 305 4383 heading 0 hp 4 moves 536 drop 0
+NPCAPP jump 11 frame 1328 root 230 -306 4390 npc 305 4389 heading 0 hp 4 moves 537 drop 0
+NPCAPP jump 12 frame 1329 root 230 -305 4400 npc 305 4395 heading 0 hp 4 moves 538 drop 0
+NPCAPP jump 13 frame 1330 root 230 -302 4410 npc 305 4401 heading 0 hp 4 moves 539 drop 0
+NPCAPP jump 14 frame 1331 root 230 -297 4420 npc 305 4407 heading 0 hp 4 moves 540 drop 0
+NPCAPP jump 15 frame 1332 root 230 -290 4430 npc 305 4413 heading 0 hp 4 moves 541 drop 0
+NPCAPP jump 16 frame 1333 root 230 -281 4440 npc 305 4419 heading 0 hp 4 moves 542 drop 0
+NPCAPP jump 17 frame 1334 root 230 -270 4450 npc 305 4425 heading 0 hp 4 moves 543 drop 0
+NPCAPP jump 18 frame 1335 root 230 -257 4460 npc 305 4431 heading 0 hp 4 moves 544 drop 0
+NPCAPP jump 19 frame 1336 root 230 -242 4470 npc 305 4437 heading 0 hp 4 moves 545 drop 0
+NPCAPP hold 0 frame 1337 root 230 -225 4480 npc 305 4443 heading 0 hp 4 moves 546 drop 0
+NPCAPP hold 1 frame 1338 root 230 -215 4480 npc 305 4449 heading 0 hp 4 moves 547 drop 0
+NPCAPP hold 2 frame 1339 root 230 -215 4480 npc 305 4455 heading 0 hp 4 moves 548 drop 0
+NPCAPP hold 3 frame 1340 root 230 -215 4480 npc 305 4461 heading 0 hp 4 moves 549 drop 0
+NPCAPP hold 4 frame 1341 root 230 -215 4480 npc 305 4467 heading 0 hp 4 moves 550 drop 0
+NPCAPP hold 5 frame 1342 root 230 -215 4480 npc 305 4473 heading 0 hp 4 moves 551 drop 0
+NPCAPP hold 6 frame 1343 root 230 -215 4480 npc 305 4479 heading 0 hp 4 moves 552 drop 0
+NPCAPP hold 7 frame 1344 root 230 -215 4480 npc 305 4485 heading 0 hp 4 moves 553 drop 0
+NPCAPP hold 8 frame 1345 root 230 -215 4480 npc 305 4491 heading 0 hp 4 moves 554 drop 0
+NPCAPP hold 9 frame 1346 root 230 -215 4480 npc 305 4497 heading 0 hp 4 moves 555 drop 0
+NPCAPP hold 10 frame 1347 root 230 -215 4480 npc 305 4503 heading 0 hp 4 moves 556 drop 0
+NPCAPP hold 11 frame 1348 root 230 -215 4480 npc 305 4509 heading 0 hp 4 moves 557 drop 0
+NPCAPP hold 12 frame 1349 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 13 frame 1350 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 14 frame 1351 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 15 frame 1352 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 16 frame 1353 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 17 frame 1354 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 18 frame 1355 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 19 frame 1356 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 20 frame 1357 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 21 frame 1358 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 22 frame 1359 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 23 frame 1360 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 24 frame 1361 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 25 frame 1362 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 26 frame 1363 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 27 frame 1364 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 28 frame 1365 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 29 frame 1366 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 30 frame 1367 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 31 frame 1368 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 32 frame 1369 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 33 frame 1370 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 34 frame 1371 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 35 frame 1372 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 36 frame 1373 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 37 frame 1374 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 38 frame 1375 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 39 frame 1376 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 40 frame 1377 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 41 frame 1378 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 42 frame 1379 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 43 frame 1380 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 44 frame 1381 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 45 frame 1382 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 46 frame 1383 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 47 frame 1384 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 48 frame 1385 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 49 frame 1386 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 50 frame 1387 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 51 frame 1388 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 52 frame 1389 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 53 frame 1390 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 54 frame 1391 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 55 frame 1392 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 56 frame 1393 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 57 frame 1394 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 58 frame 1395 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 59 frame 1396 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 60 frame 1397 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 61 frame 1398 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 62 frame 1399 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 63 frame 1400 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 64 frame 1401 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 65 frame 1402 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 66 frame 1403 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 67 frame 1404 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 68 frame 1405 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 69 frame 1406 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 70 frame 1407 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 71 frame 1408 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 72 frame 1409 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 73 frame 1410 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 74 frame 1411 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 75 frame 1412 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 76 frame 1413 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 77 frame 1414 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 78 frame 1415 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 79 frame 1416 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 80 frame 1417 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 81 frame 1418 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 82 frame 1419 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 83 frame 1420 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 84 frame 1421 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 85 frame 1422 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 86 frame 1423 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 87 frame 1424 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 88 frame 1425 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 89 frame 1426 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 90 frame 1427 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 91 frame 1428 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 92 frame 1429 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 93 frame 1430 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 94 frame 1431 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 95 frame 1432 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 96 frame 1433 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 97 frame 1434 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 98 frame 1435 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP hold 99 frame 1436 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP retreat 0 frame 1437 root 230 -215 4480 npc 305 4515 heading 0 hp 4 moves 558 drop 0
+NPCAPP retreat 1 frame 1438 root 230 -215 4470 npc 305 4509 heading 2048 hp 4 moves 559 drop 0
+NPCAPP retreat 2 frame 1439 root 230 -215 4460 npc 305 4503 heading 2048 hp 4 moves 560 drop 0
+NPCAPP retreat 3 frame 1440 root 230 -215 4450 npc 305 4497 heading 2048 hp 4 moves 561 drop 0
+NPCAPP retreat 4 frame 1441 root 230 -215 4440 npc 305 4491 heading 2048 hp 4 moves 562 drop 0
+NPCAPP retreat 5 frame 1442 root 230 -215 4430 npc 305 4485 heading 2048 hp 4 moves 563 drop 0
+NPCAPP retreat 6 frame 1443 root 230 -215 4420 npc 305 4479 heading 2048 hp 4 moves 564 drop 0
+NPCAPP retreat 7 frame 1444 root 230 -215 4410 npc 305 4473 heading 2048 hp 4 moves 565 drop 0
+NPCAPP retreat 8 frame 1445 root 230 -215 4400 npc 305 4467 heading 2048 hp 4 moves 566 drop 0
+NPCAPP retreat 9 frame 1446 root 230 -215 4390 npc 305 4461 heading 2048 hp 4 moves 567 drop 0
+NPCAPP retreat 10 frame 1447 root 230 -215 4380 npc 305 4455 heading 2048 hp 4 moves 568 drop 0
+NPCAPP retreat 11 frame 1448 root 230 -215 4370 npc 305 4449 heading 2048 hp 4 moves 569 drop 0
+NPCAPP retreat 12 frame 1449 root 230 -215 4360 npc 305 4443 heading 2048 hp 4 moves 570 drop 0
+NPCAPP retreat 13 frame 1450 root 230 -215 4350 npc 305 4437 heading 2048 hp 4 moves 571 drop 0
+NPCAPP retreat 14 frame 1451 root 230 -215 4340 npc 305 4431 heading 2048 hp 4 moves 572 drop 0
+NPCAPP retreat 15 frame 1452 root 230 -215 4330 npc 305 4425 heading 2048 hp 4 moves 573 drop 0
+NPCAPP retreat 16 frame 1453 root 230 -215 4320 npc 305 4419 heading 2048 hp 4 moves 574 drop 0
+NPCAPP retreat 17 frame 1454 root 230 -215 4310 npc 305 4413 heading 2048 hp 4 moves 575 drop 0
+NPCAPP retreat 18 frame 1455 root 230 -215 4310 npc 305 4407 heading 2048 hp 4 moves 576 drop 0
+NPCAPP retreat 19 frame 1456 root 230 -215 4310 npc 305 4401 heading 2048 hp 4 moves 577 drop 0
+NPCAPP retreat 20 frame 1457 root 230 -215 4310 npc 305 4395 heading 2048 hp 4 moves 578 drop 0
+NPCAPP retreat 21 frame 1458 root 230 -215 4310 npc 305 4389 heading 2048 hp 4 moves 579 drop 0
+NPCAPP retreat 22 frame 1459 root 230 -215 4310 npc 305 4383 heading 2048 hp 4 moves 580 drop 0
+NPCAPP retreat 23 frame 1460 root 230 -215 4310 npc 305 4377 heading 2048 hp 4 moves 581 drop 0
+NPCAPP retreat 24 frame 1461 root 230 -215 4310 npc 305 4371 heading 2048 hp 4 moves 582 drop 0
+NPCAPP retreat 25 frame 1462 root 230 -215 4310 npc 305 4365 heading 2048 hp 4 moves 583 drop 0
+NPCAPP retreat 26 frame 1463 root 230 -215 4310 npc 305 4359 heading 2048 hp 4 moves 584 drop 0
+NPCAPP retreat 27 frame 1464 root 230 -215 4310 npc 305 4353 heading 2048 hp 4 moves 585 drop 0
+NPCAPP retreat 28 frame 1465 root 230 -215 4310 npc 305 4347 heading 2048 hp 4 moves 586 drop 0
+NPCAPP retreat 29 frame 1466 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 30 frame 1467 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 31 frame 1468 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 32 frame 1469 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 33 frame 1470 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 34 frame 1471 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 35 frame 1472 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 36 frame 1473 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 37 frame 1474 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 38 frame 1475 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 39 frame 1476 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 40 frame 1477 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 41 frame 1478 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 42 frame 1479 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 43 frame 1480 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 44 frame 1481 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 45 frame 1482 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 46 frame 1483 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 47 frame 1484 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 48 frame 1485 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 49 frame 1486 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 50 frame 1487 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 51 frame 1488 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 52 frame 1489 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 53 frame 1490 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 54 frame 1491 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 55 frame 1492 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 56 frame 1493 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 57 frame 1494 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 58 frame 1495 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 59 frame 1496 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 60 frame 1497 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 61 frame 1498 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 62 frame 1499 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 63 frame 1500 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 64 frame 1501 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 65 frame 1502 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 66 frame 1503 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 67 frame 1504 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 68 frame 1505 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 69 frame 1506 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 70 frame 1507 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 71 frame 1508 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 72 frame 1509 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 73 frame 1510 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 74 frame 1511 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 75 frame 1512 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 76 frame 1513 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 77 frame 1514 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 78 frame 1515 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 79 frame 1516 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 80 frame 1517 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 81 frame 1518 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 82 frame 1519 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 83 frame 1520 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 84 frame 1521 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 85 frame 1522 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 86 frame 1523 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 87 frame 1524 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 88 frame 1525 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 89 frame 1526 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 90 frame 1527 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 91 frame 1528 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 92 frame 1529 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 93 frame 1530 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP retreat 94 frame 1531 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP exitjump 0 frame 1532 root 230 -215 4310 npc 305 4345 heading 2048 hp 4 moves 587 drop 0
+NPCAPP exitjump 1 frame 1533 root 230 -236 4300 npc 305 4339 heading 2048 hp 4 moves 588 drop 0
+NPCAPP exitjump 2 frame 1534 root 230 -255 4290 npc 305 4333 heading 2048 hp 4 moves 589 drop 0
+NPCAPP exitjump 3 frame 1535 root 230 -272 4280 npc 305 4327 heading 2048 hp 4 moves 590 drop 0
+NPCAPP exitjump 4 frame 1536 root 230 -287 4270 npc 305 4321 heading 2048 hp 4 moves 591 drop 0
+NPCAPP exitjump 5 frame 1537 root 230 -300 4260 npc 305 4315 heading 2048 hp 4 moves 592 drop 0
+NPCAPP exitjump 6 frame 1538 root 230 -311 4250 npc 305 4309 heading 2048 hp 4 moves 593 drop 0
+NPCAPP exitjump 7 frame 1539 root 230 -320 4240 npc 305 4303 heading 2048 hp 4 moves 594 drop 0
+NPCAPP exitjump 8 frame 1540 root 230 -327 4230 npc 305 4297 heading 2048 hp 4 moves 595 drop 0
+NPCAPP exitjump 9 frame 1541 root 230 -332 4220 npc 305 4291 heading 2048 hp 4 moves 596 drop 0
+NPCAPP exitjump 10 frame 1542 root 230 -335 4210 npc 305 4285 heading 2048 hp 4 moves 597 drop 0
+NPCAPP exitjump 11 frame 1543 root 230 -336 4200 npc 305 4279 heading 2048 hp 4 moves 598 drop 0
+NPCAPP exitjump 12 frame 1544 root 230 -335 4190 npc 305 4273 heading 2048 hp 4 moves 599 drop 0
+NPCAPP exitjump 13 frame 1545 root 230 -332 4180 npc 305 4267 heading 2048 hp 4 moves 600 drop 0
+NPCAPP exitjump 14 frame 1546 root 230 -327 4170 npc 305 4261 heading 2048 hp 4 moves 601 drop 0
+NPCAPP exitjump 15 frame 1547 root 230 -320 4160 npc 305 4255 heading 2048 hp 4 moves 602 drop 0
+NPCAPP exitjump 16 frame 1548 root 230 -311 4150 npc 305 4249 heading 2048 hp 4 moves 603 drop 0
+NPCAPP exitjump 17 frame 1549 root 230 -300 4140 npc 305 4243 heading 2048 hp 4 moves 604 drop 0
+NPCAPP exitjump 18 frame 1550 root 230 -287 4130 npc 305 4237 heading 2048 hp 4 moves 605 drop 0
+NPCAPP exitjump 19 frame 1551 root 230 -272 4120 npc 305 4231 heading 2048 hp 4 moves 606 drop 0
+NPCAPP exit 0 frame 1552 root 230 -255 4110 npc 305 4225 heading 2048 hp 4 moves 607 drop 0
+NPCAPP exit 1 frame 1553 root 230 -236 4110 npc 305 4219 heading 2048 hp 4 moves 608 drop 0
+NPCAPP exit 2 frame 1554 root 230 -215 4110 npc 305 4213 heading 2048 hp 4 moves 609 drop 0
+NPCAPP exit 3 frame 1555 root 230 -192 4110 npc 305 4207 heading 2048 hp 4 moves 610 drop 0
+NPCAPP exit 4 frame 1556 root 230 -185 4110 npc 305 4201 heading 2048 hp 4 moves 611 drop 0
+NPCAPP exit 5 frame 1557 root 230 -185 4110 npc 305 4195 heading 2048 hp 4 moves 612 drop 0
+NPCAPP exit 6 frame 1558 root 230 -185 4110 npc 305 4189 heading 2048 hp 4 moves 613 drop 0
+NPCAPP exit 7 frame 1559 root 230 -185 4110 npc 305 4183 heading 2048 hp 4 moves 614 drop 0
+NPCAPP exit 8 frame 1560 root 230 -185 4110 npc 305 4177 heading 2048 hp 4 moves 615 drop 0
+NPCAPP exit 9 frame 1561 root 230 -185 4110 npc 305 4171 heading 2048 hp 4 moves 616 drop 0
+NPCAPP exit 10 frame 1562 root 230 -185 4110 npc 305 4165 heading 2048 hp 4 moves 617 drop 0
+NPCAPP exit 11 frame 1563 root 230 -185 4110 npc 305 4159 heading 2048 hp 4 moves 618 drop 0
+NPCAPP exit 12 frame 1564 root 230 -185 4110 npc 305 4153 heading 2048 hp 4 moves 619 drop 0
+NPCAPP exit 13 frame 1565 root 230 -185 4110 npc 305 4147 heading 2048 hp 4 moves 620 drop 0
+NPCAPP exit 14 frame 1566 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 15 frame 1567 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 16 frame 1568 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 17 frame 1569 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 18 frame 1570 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 19 frame 1571 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 20 frame 1572 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 21 frame 1573 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 22 frame 1574 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 23 frame 1575 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 24 frame 1576 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 25 frame 1577 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 26 frame 1578 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 27 frame 1579 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 28 frame 1580 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 29 frame 1581 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 30 frame 1582 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 31 frame 1583 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 32 frame 1584 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 33 frame 1585 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 34 frame 1586 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 35 frame 1587 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 36 frame 1588 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 37 frame 1589 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 38 frame 1590 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 39 frame 1591 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 40 frame 1592 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 41 frame 1593 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 42 frame 1594 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 43 frame 1595 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 44 frame 1596 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 45 frame 1597 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 46 frame 1598 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 47 frame 1599 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 48 frame 1600 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 49 frame 1601 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 50 frame 1602 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 51 frame 1603 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 52 frame 1604 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 53 frame 1605 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 54 frame 1606 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 55 frame 1607 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 56 frame 1608 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 57 frame 1609 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 58 frame 1610 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 59 frame 1611 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 60 frame 1612 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 61 frame 1613 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 62 frame 1614 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 63 frame 1615 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 64 frame 1616 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 65 frame 1617 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 66 frame 1618 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 67 frame 1619 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 68 frame 1620 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 69 frame 1621 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 70 frame 1622 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 71 frame 1623 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 72 frame 1624 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 73 frame 1625 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 74 frame 1626 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 75 frame 1627 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 76 frame 1628 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 77 frame 1629 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 78 frame 1630 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 79 frame 1631 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 80 frame 1632 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 81 frame 1633 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 82 frame 1634 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 83 frame 1635 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 84 frame 1636 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 85 frame 1637 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 86 frame 1638 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 87 frame 1639 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 88 frame 1640 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 89 frame 1641 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 90 frame 1642 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 91 frame 1643 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 92 frame 1644 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 93 frame 1645 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 94 frame 1646 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 95 frame 1647 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 96 frame 1648 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 97 frame 1649 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 98 frame 1650 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+NPCAPP exit 99 frame 1651 root 230 -185 4110 npc 305 4145 heading 2048 hp 4 moves 621 drop 0
+PASS NPCAPP actual lateral edge entry, jump, settle and retreat
+Lightrec RAM usage: IR 154 KiB, CODE 700 KiB, MIPS 133 KiB, TOTAL 3693 KiB, avg. IPI 5.239256
