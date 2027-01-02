@@ -1,0 +1,54 @@
+--- a/src/alice_model.h
++++ b/src/alice_model.h
+@@ -5,11 +5,31 @@
+  * Coordinates are local units; y increases downwards; +z is forward.
+  */
+ static int alice_heading=0,alice_motion,alice_cs,alice_sn,alice_blink;
++/* Test-only sample of actual emitted body vertices inside outer model
++ * envelope, excluding the held Bat; envelope is intentionally conservative. */
++static volatile int markerbody[4];
++static int markerbody_active;
++static void markerbody_begin(void){
++ markerbody[0]=g_trace.frames;markerbody[1]=0;markerbody[2]=0;markerbody[3]=0;
++ markerbody_active=day_mode&&player.z>5250&&player.z<5750&&player.x>1050&&player.x<1500;
++}
++static int markerbody_inside(Pos p){
++ if(p.y<=-310&&p.y>=-498){
++  int h=-310-p.y,cx=1270+31*h/188,cz=5500-18*h/188,rx=14-7*h/188,rz=9-3*h/188;
++  if(abs_i(p.x-cx)*rz+abs_i(p.z-cz)*rx<rx*rz)return 1;
++ }
++ if(p.y>=-524&&p.y<=-480){
++  int h=-480-p.y,rx=22+23*h/44,rz=17+15*h/44,dx=p.x-1301,dz=p.z-5482;
++  if(abs_i(dx)<rx&&abs_i(dz)<rz&&dx*dx*rz*rz+dz*dz*rx*rx<rx*rx*rz*rz)return 1;
++ }
++ return 0;
++}
++static void markerbody_vertex(Pos p){if(markerbody_active){markerbody[1]++;if(markerbody_inside(p))markerbody[2]++;}}
+ static Pos alice_local(int x,int y,int z){
+  int c=alice_cs,s=alice_sn;
+  if(wing_mode&&wing_down){int yy=y;y=-25+x/5;x=-yy;}else if(wing_mode&&wing_crouch)y=y*3/4;
+  if(forest_mode){x=x*5/4;y=y*5/4;z=z*5/4;}
+- return (Pos){player.x+mul(c,x)+mul(s,z),player.y+y,player.z-mul(s,x)+mul(c,z)};
++ Pos q={player.x+mul(c,x)+mul(s,z),player.y+y,player.z-mul(s,x)+mul(c,z)};markerbody_vertex(q);return q;
+ }
+ static unsigned tint(unsigned rgb,int light){
+  return ((((rgb>>16)&255)*light/256)<<16)|((((rgb>>8)&255)*light/256)<<8)|((rgb&255)*light/256);
+@@ -130,7 +150,7 @@
+   // locally, retaining the 5/4 model scale and restoring scene mode.
+   int was_forest=forest_mode;
+   if(day_mode&&day_riding==1&&depth(player)>600)forest_mode=2;
+-  day_a_body(walk,bob,hair);forest_mode=was_forest;cull_back=0;return;
++  markerbody_begin();day_a_body(walk,bob,hair);markerbody_active=0;forest_mode=was_forest;cull_back=0;return;
+  }
+  if(day_mode&&day_slash_timer)arm=mul(56,isin(day_slash_timer*2048/16));
+  if(day_mode&&day_quake_timer)arm=-mul(43,isin(day_quake_timer*2048/22));
+--- a/src/day_alice_model.h
++++ b/src/day_alice_model.h
+@@ -596,5 +596,5 @@
+   day_a_shoe(ankle,side);
+   a_limb((Pos){ankle.x,ankle.y-8,ankle.z},(Pos){ankle.x,ankle.y-5,ankle.z},10,12,0xf0e9ce);
+  }
+- if(!sand_mode&&!fire_mode)day_a_bat(grip,angle,drop);
+-}
++ markerbody_active=0;if(!sand_mode&&!fire_mode)day_a_bat(grip,angle,drop);
++}

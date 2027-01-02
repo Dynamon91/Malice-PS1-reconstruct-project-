@@ -1,0 +1,15 @@
+exe PASS full 320 views 9 marker-only changes 5187 pixels; timing samples excluded 3
+exe PASS cliffpalette 120 views 51 marker-only changes 37765 pixels; timing samples excluded 0
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61179 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe PASS 409 identical fixed-elapsed-tick riddle frames, 455 exact states, 1021 VBlanks
+exe PASS old 358 rendered poses; conservative body-envelope intersections 91 5091
+exe PASS new 329 rendered poses; conservative body-envelope intersections 0 0
+exe PASS retail and diagnostic actual root/health/contact states match
+cue PASS full 320 views 9 marker-only changes 5187 pixels; timing samples excluded 3
+cue PASS cliffpalette 120 views 51 marker-only changes 37765 pixels; timing samples excluded 0
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61179 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS 409 identical fixed-elapsed-tick riddle frames, 455 exact states, 1021 VBlanks
+cue PASS old 358 rendered poses; conservative body-envelope intersections 91 5091
+cue PASS new 329 rendered poses; conservative body-envelope intersections 0 0
+cue PASS retail and diagnostic actual root/health/contact states match
+PASS native marker model and collision regression suite

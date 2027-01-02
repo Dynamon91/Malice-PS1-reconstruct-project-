@@ -1,0 +1,6 @@
+malice-ps1-v258-terrace-leaning-marker-study4/build
+PASS retail alloc/load: ELF highest allocated 801ee3dc; PT_LOAD end 801ee3dc; EXE padded end 8019f800; exact EXE embedded in BIN
+PASS boot metadata: entry 8008b9d8; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 72724 bytes (not runtime free memory)
+malice-ps1-v258-clean/build
+PASS retail alloc/load: ELF highest allocated 801ee3dc; PT_LOAD end 801ee3dc; EXE padded end 8019f800; exact EXE embedded in BIN
+PASS boot metadata: entry 8008b9d8; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 72724 bytes (not runtime free memory)

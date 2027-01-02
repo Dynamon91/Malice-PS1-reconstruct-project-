@@ -166,15 +166,27 @@ static void day_cliff_shadow(void){
   tri((Pos){x,y-3,z},(Pos){x+mul(37,icos(a)),y-3,z+mul(25,isin(a))},(Pos){x+mul(37,icos(b)),y-3,z+mul(25,isin(b))},0x122839);
  }
 }
-static void day_cliff_marker(void){
+static void day_cliff_marker_bowl(void){
+ if(!coarse_visible(1285,5490,130))return;
+ /* C727.5/C729.5: leaning dark support, wide irregular yellow-olive
+  * bowl with recessed dark opening. Independent compact static mesh. */
+ static const Pos stem0[]={ {1284,-310,5500},{1270,-310,5509},{1256,-310,5500},{1270,-310,5491} };
+ static const Pos stem1[]={ {1308,-498,5482},{1301,-498,5488},{1294,-498,5482},{1301,-498,5476} };
+ static const Pos lip[]={ {1344,-519,5482},{1321,-524,5509},{1279,-520,5506},{1264,-523,5482},{1280,-518,5455},{1324,-522,5457} };
+ static const Pos base[]={ {1323,-480,5482},{1312,-480,5497},{1290,-480,5497},{1279,-480,5482},{1290,-480,5467},{1312,-480,5467} };
+ static const Pos inner[]={ {1334,-516,5482},{1316,-521,5501},{1284,-517,5498},{1274,-520,5482},{1285,-515,5463},{1319,-519,5465} };
+ for(int k=0;k<4;k++){int n=(k+1)&3;quad(stem0[k],stem0[n],stem1[k],stem1[n],k<2?0x171611:0x28251a);}
+ for(int k=0;k<6;k++){int n=(k+1)%6;
+  quad(lip[k],lip[n],base[k],base[n],k&1?0xab7928:0xc2a33d);
+  quad(lip[k],inner[k],lip[n],inner[n],k&1?0xb7c94d:0xd9de62);
+  tri((Pos){1301,-492,5482},inner[k],inner[n],k&1?0x414f23:0x303b1d);
+ }
+}
+static __attribute__((noinline)) void day_cliff_marker(void){
  if(player.z<4700)return;
- // Skull-colored bowl on a dark, leaning-looking support next to key.
- int x=1270,z=5500,y=DAY_CLIFF_Y;box(x,y,z,8,157,8,0x211c17);
- Pos a[8],b[8],c[8];
- for(int i=0;i<8;i++){int q=i*512;a[i]=(Pos){x+mul(37,icos(q)),y-162,z+mul(26,isin(q))};b[i]=(Pos){x+mul(28,icos(q)),y-135,z+mul(20,isin(q))};c[i]=(Pos){x+mul(22,icos(q)),y-161,z+mul(14,isin(q))};}
- for(int i=0;i<8;i++){int j=(i+1)&7;quad(a[i],a[j],b[i],b[j],i&1?0xb97e30:0xd9a941);quad(a[i],c[i],a[j],c[j],0xc7d860);tri((Pos){x,y-144,z},c[i],c[j],0x293526);}
+ day_cliff_marker_bowl();
  // Tiny blue/purple cap seen beyond the key; no enemy interaction inferred.
- int mx=810,mz=5660;box(mx,y,mz,9,38,9,0x527fb9);
+ int mx=810,mz=5660,y=DAY_CLIFF_Y;box(mx,y,mz,9,38,9,0x527fb9);
  Pos p={mx,y-59,mz};for(int i=0;i<8;i++){int a=i*512,b=(i+1)*512;tri(p,(Pos){mx+mul(29,icos(a)),y-35,mz+mul(29,isin(a))},(Pos){mx+mul(29,icos(b)),y-35,mz+mul(29,isin(b))},i&1?0x6837a8:0x9874d5);}
  if(!(day_keymask&8))day_key_model(DAY_CLIFF_KEY_X,DAY_CLIFF_Y-87,DAY_CLIFF_KEY_Z);
 }

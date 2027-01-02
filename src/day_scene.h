@@ -25,6 +25,16 @@ static const DayCliffCap day_cliff_caps[]={{1000,4650,-60,145},{1000,4890,-145,1
 enum {DAY_CLIFF_Y=-310,DAY_CLIFF_KEY_X=1000,DAY_CLIFF_KEY_Z=5490};
 static int day_cliff_lower(int x,int z){return z>4460&&z<5320&&x>=710&&x<=1470;}
 static int day_cliff_upper(int x,int z){return z>=5320&&z<=5830&&x>=710&&x<=1470;}
+/* Local reconstructed collision around the visible leaning support and bowl.
+ * Solid contact is estimated, not a recovered prototype collision map.
+ * Keep the observed route across z=5583 open and leave the key reachable. */
+static int day_marker_solid(int x,int z,int y){
+ if(y<-524||y>DAY_CLIFF_Y+210||z<5370||z>5600||x<1130||x>1410)return 0;
+ int dx=x-1270,dz=z-5500;
+ if(y>=-498&&dx*dx*80*80+dz*dz*88*88<88*88*80*80)return 1;
+ dx=x-1301;dz=z-5482;
+ return dx*dx+dz*dz<96*96;
+}
 static const short day_bird_sites[]={1630,1940,2250};
 enum {DAY_BIRD_Z=5580};
 static unsigned day_bird_lower[3],day_bird_lands,day_bird_seen;
@@ -367,7 +377,7 @@ static void day_step(unsigned keys,unsigned pressed){
  int nx=clamp(player.x+mul(cs,dx*11)+mul(sn,dz*11),-1700,2700);
  int nz=clamp(player.z-mul(sn,dx*11)+mul(cs,dz*11),-1250,6210);
  int rootfloor=day_tree_root_height(nx,nz),rootblock=rootfloor<0&&rootfloor<player.y-(grounded?18:8)&&rootfloor<day_tree_root_height(player.x,player.z);
- if(!rootblock&&!day_tree_solid(nx,nz)&&!day_skull_solid(nx,nz)&&!day_exit_solid(nx,nz,player.y)&&!((day_cliff_upper(nx,nz)||day_bird_ground(nx,nz))&&player.y>DAY_CLIFF_Y+8)){player.x=nx;player.z=nz;}else g_trace.collisions++;
+ if(!rootblock&&!day_tree_solid(nx,nz)&&!day_skull_solid(nx,nz)&&!day_exit_solid(nx,nz,player.y)&&!day_marker_solid(nx,nz,player.y)&&!((day_cliff_upper(nx,nz)||day_bird_ground(nx,nz))&&player.y>DAY_CLIFF_Y+8)){player.x=nx;player.z=nz;}else g_trace.collisions++;
  // Motion follows accepted displacement while grounded, but intended
  // facing and directional airborne poses are retained.
  int moved=player.x!=oldx||player.z!=oldz;
