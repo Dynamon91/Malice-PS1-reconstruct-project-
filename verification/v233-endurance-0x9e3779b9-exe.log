@@ -1,0 +1,60 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v232-sleeve-study/build/malice-calibration.exe[+cue] (1665024 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:11:12
+End 00:13:12 (sector 987)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+STRESS enter 0 area 1 scene 5 frame 118
+STRESS exit 0 area 1 observed 5 updates 1042 root 124 0 7900 hp 3 peakbytes 43600 peakpoly 509 earlymenu 1 overflow 0 drops 0
+STRESS continue-exit 0 state 2 frame 1164
+STRESS enter 1 area 2 scene 2 frame 1180
+STRESS exit 1 area 2 observed 2 updates 1020 root -572 0 300 hp 3 peakbytes 15404 peakpoly 512 earlymenu 0 overflow 0 drops 0
+STRESS enter 2 area 5 scene 3 frame 2232
+STRESS exit 2 area 5 observed 3 updates 1453 root -71 0 270 hp 5 peakbytes 59460 peakpoly 599 earlymenu 0 overflow 0 drops 0
+STRESS enter 3 area 7 scene 6 frame 3713
+STRESS exit 3 area 7 observed 6 updates 1027 root -233 0 491 hp 5 peakbytes 48640 peakpoly 550 earlymenu 0 overflow 0 drops 0
+STRESS enter 4 area 9 scene 7 frame 4768
+STRESS exit 4 area 9 observed 7 updates 1076 root -198 -121 -88 hp 5 peakbytes 70212 peakpoly 366 earlymenu 0 overflow 0 drops 0
+STRESS enter 5 area 13 scene 8 frame 5880
+STRESS exit 5 area 13 observed 8 updates 1080 root 130 0 802 hp 5 peakbytes 59024 peakpoly 675 earlymenu 0 overflow 0 drops 0
+STRESS enter 6 area 15 scene 4 frame 6988
+STRESS exit 6 area 15 observed 4 updates 2361 root -100 0 -182 hp 5 peakbytes 50912 peakpoly 555 earlymenu 0 overflow 0 drops 0
+STRESS enter 7 area 15 scene 4 frame 9369
+STRESS exit 7 area 15 observed 4 updates 2390 root 15 -64 749 hp 5 peakbytes 44448 peakpoly 525 earlymenu 0 overflow 0 drops 0
+STRESS enter 8 area 13 scene 8 frame 11835
+STRESS exit 8 area 13 observed 8 updates 1032 root 126 -112 66 hp 5 peakbytes 59172 peakpoly 676 earlymenu 0 overflow 0 drops 0
+STRESS enter 9 area 9 scene 7 frame 12935
+STRESS exit 9 area 9 observed 7 updates 1094 root -256 -45 328 hp 5 peakbytes 67024 peakpoly 362 earlymenu 0 overflow 0 drops 0
+STRESS enter 10 area 7 scene 6 frame 14105
+STRESS exit 10 area 7 observed 6 updates 1003 root -351 21 95 hp 5 peakbytes 47584 peakpoly 560 earlymenu 0 overflow 0 drops 0
+STRESS enter 11 area 5 scene 3 frame 15184
+STRESS exit 11 area 5 observed 3 updates 1450 root -270 0 -403 hp 5 peakbytes 59352 peakpoly 600 earlymenu 0 overflow 0 drops 0
+STRESS enter 12 area 2 scene 2 frame 16706
+STRESS exit 12 area 2 observed 2 updates 1016 root -888 0 -569 hp 5 peakbytes 12696 peakpoly 478 earlymenu 0 overflow 0 drops 0
+STRESS enter 13 area 1 scene 5 frame 17802
+STRESS exit 13 area 1 observed 5 updates 1039 root -92 0 7900 hp 4 peakbytes 43812 peakpoly 462 earlymenu 0 overflow 0 drops 0
+PASS STRESS seed 2654435769 14 area entries incl re-entry, 18831 actual updates, 62180 requested VBlanks, 18843 video frames, peakbytes 70212 maxpoly 2080 no GPU errors or watchdog timeout
+Lightrec RAM usage: IR 469 KiB, CODE 2394 KiB, MIPS 480 KiB, TOTAL 6049 KiB, avg. IPI 4.985538

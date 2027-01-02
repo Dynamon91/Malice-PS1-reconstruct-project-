@@ -1,0 +1,8 @@
+PASS unchanged game source and independently rebuilt identical EXE/BIN/CUE
+exe PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 60997 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 60997 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe PASS STRESS seed 610839777 14 area entries incl re-entry, 18928 actual updates, 60957 requested VBlanks, 18940 video frames, peakbytes 70368 maxpoly 1651 no GPU errors or watchdog timeout
+cue PASS STRESS seed 610839777 14 area entries incl re-entry, 18928 actual updates, 60957 requested VBlanks, 18940 video frames, peakbytes 70368 maxpoly 1651 no GPU errors or watchdog timeout
+exe PASS STRESS seed 2654435769 14 area entries incl re-entry, 18831 actual updates, 62180 requested VBlanks, 18843 video frames, peakbytes 70212 maxpoly 2080 no GPU errors or watchdog timeout
+cue PASS STRESS seed 2654435769 14 area entries incl re-entry, 18831 actual updates, 62180 requested VBlanks, 18843 video frames, peakbytes 70212 maxpoly 2080 no GPU errors or watchdog timeout
+PASS per format: 42 real area entries, 56595 actual game updates, 184134 VBlanks, peak packet storage 70712/114688 bytes, peak polygons 2080; normal Continue handled 3 times. All seed traces identical across formats. No hardware test.
