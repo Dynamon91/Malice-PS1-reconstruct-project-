@@ -1,0 +1,14 @@
+PASS only temple shell and tail geometry changed; texture and collision source unchanged
+PASS full 250 native records equal after normalizing render-only packet/polygon counts
+PASS full 320 views / format; 201 changed; 146273 pixels all within actual head/hair marker union; EXE / CUE exact
+PASS phase 226 native records equal after normalizing render-only packet/polygon counts
+phase packet changes 168 range -160 128 zero drops
+PASS phase 224 views / format; 224 changed; 315222 pixels all within actual head/hair marker union; EXE / CUE exact
+exe PASS wedge 148 poses/146 active, 497568 repeated vertex calls, zero strict interior; all routes normalized exact
+exe unsampled pose ('two-west-orbit', 224) rechecked at nearby angle ('two-west-orbit', 227) 3714 calls, zero inside
+exe unsampled pose ('two-west-orbit', 240) rechecked at nearby angle ('two-west-orbit', 246) 3714 calls, zero inside
+exe PASS pillar 308 direct poses (306 active), 353 supplementary poses, no strict interior; actual retail and diagnostic state records match
+cue PASS wedge 148 poses/146 active, 497568 repeated vertex calls, zero strict interior; all routes normalized exact
+cue unsampled pose ('two-west-orbit', 224) rechecked at nearby angle ('two-west-orbit', 227) 3714 calls, zero inside
+cue unsampled pose ('two-west-orbit', 240) rechecked at nearby angle ('two-west-orbit', 246) 3714 calls, zero inside
+cue PASS pillar 308 direct poses (306 active), 353 supplementary poses, no strict interior; actual retail and diagnostic state records match

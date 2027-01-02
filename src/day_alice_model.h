@@ -96,7 +96,16 @@ static void day_a_head_pose(int bob,int lean){
   if(j==5&&i==4)zp+=11;
   if(j==5&&(i==3||i==5))zp+=3;
   if(j==6&&(i==3||i==4||i==5))zp+=6;
-  ring[j][i]=(Pos){mul(rx[j],icos(ang)),yy[j]-bob,zp+lean};
+  int xx=mul(rx[j],icos(ang));
+  // Volume beneath the integrated temple lock: broad upper root,
+  // taper at the cheek. Keep the existing closed head shell.
+  if(j>=3&&j<=6){
+   int bulge=j==3?2:j==4?5:j==5?4:2;
+   if(i==0||i==8)xx+=i==0?bulge:-bulge;
+   else if(i==1||i==15)xx+=bulge/2;
+   else if(i==7||i==9)xx-=bulge/2;
+  }
+  ring[j][i]=(Pos){xx,yy[j]-bob,zp+lean};
  }
  for(int i=0;i<N;i++){
   int n=(i+1)%N,face=i==15||i<9,shade=100+mul(24,icos(i*256-1024));
@@ -156,11 +165,13 @@ static void day_a_tail(int side,int bob,int sway,int lean){
   {side*23,-186-bob,-5},
   {side*29,-199-bob+sway,-9},
   {side*36,-219-bob+sway,-14},
-  {side*41,-211-bob+sway*2,-22-sway/2},
-  {side*43,-196-bob+sway*2,-29-sway},
-  {side*43,-185-bob+sway*3,-34-sway},
-  {side*40,-175-bob+sway*3,-36-sway}};
- int w[R]={5,7,10,14,14,12,9},dep[R]={6,8,12,15,15,12,9};Pos r[R][N];
+  {side*42,-211-bob+sway*2,-23-sway/2},
+  {side*45,-196-bob+sway*2,-32-sway},
+  {side*45,-185-bob+sway*3,-40-sway},
+  {side*43,-178-bob+sway*3,-45-sway}};
+ // The visible distal lobe sweeps backward/outward and tapers to a
+ // compact angular end rather than the earlier rounded vertical tip.
+ int w[R]={5,7,10,14,14,11,7},dep[R]={6,8,12,15,14,11,7};Pos r[R][N];
  for(int j=0;j<R;j++)c[j].z+=lean;
  for(int j=0;j<R;j++){
   int a=j?j-1:j,b=j==R-1?j:j+1,tx=c[b].x-c[a].x,ty=c[b].y-c[a].y,tz=c[b].z-c[a].z;

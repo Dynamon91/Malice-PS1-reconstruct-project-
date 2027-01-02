@@ -1,0 +1,352 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v230-lock-shell-study2/build/malice-calibration.cue[+cue] (1963920 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:11:10
+End 00:13:10 (sector 985)
+CheckCdrom: missing lic sector?
+CD-ROM Label: MALICE_CALIBRATION              
+CD-ROM ID: MALICEEXE
+CD-ROM EXE Name: MALICE.EXE;1
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+manual booting 'MALICE.EXE;1' pc=80088288
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+FINALPILLAR one-west 1 frame 2560 root 1200 -55 2240 yaw 1024 heading 0 hp 4 walls 100 motionp 431 drop 0
+FINALPILLAR one-west 2 frame 2561 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 100 motionp 430 drop 0
+FINALPILLAR one-west 3 frame 2562 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 101 motionp 431 drop 0
+FINALPILLAR one-west 4 frame 2563 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 102 motionp 432 drop 0
+FINALPILLAR one-west 5 frame 2564 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 103 motionp 434 drop 0
+FINALPILLAR one-west 6 frame 2565 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 104 motionp 432 drop 0
+FINALPILLAR one-west 7 frame 2566 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 105 motionp 432 drop 0
+FINALPILLAR one-west 8 frame 2567 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 106 motionp 434 drop 0
+FINALPILLAR one-west 9 frame 2568 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 107 motionp 434 drop 0
+FINALPILLAR one-west 10 frame 2569 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 108 motionp 435 drop 0
+FINALPILLAR one-west 11 frame 2570 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 109 motionp 435 drop 0
+FINALPILLAR one-west 12 frame 2571 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 110 motionp 436 drop 0
+FINALPILLAR one-west 13 frame 2572 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 111 motionp 437 drop 0
+FINALPILLAR one-west 14 frame 2573 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 112 motionp 437 drop 0
+FINALPILLAR one-west 15 frame 2574 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 113 motionp 439 drop 0
+FINALPILLAR one-west 16 frame 2575 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 114 motionp 438 drop 0
+FINALPILLAR one-west 17 frame 2576 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 115 motionp 439 drop 0
+FINALPILLAR one-west 18 frame 2577 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 116 motionp 439 drop 0
+FINALPILLAR one-west 19 frame 2578 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 117 motionp 440 drop 0
+FINALPILLAR one-west 20 frame 2579 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 118 motionp 440 drop 0
+FINALPILLAR one-west 21 frame 2580 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 119 motionp 440 drop 0
+FINALPILLAR one-west 22 frame 2581 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 120 motionp 440 drop 0
+FINALPILLAR one-west 23 frame 2582 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 121 motionp 440 drop 0
+FINALPILLAR one-west 24 frame 2583 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 122 motionp 442 drop 0
+FINALPILLAR one-west 25 frame 2584 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 123 motionp 443 drop 0
+FINALPILLAR one-west 26 frame 2585 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 124 motionp 442 drop 0
+FINALPILLAR one-west 27 frame 2586 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 125 motionp 443 drop 0
+FINALPILLAR one-west 28 frame 2587 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 126 motionp 443 drop 0
+FINALPILLAR one-west 29 frame 2588 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 127 motionp 443 drop 0
+FINALPILLAR one-west 30 frame 2589 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 128 motionp 443 drop 0
+FINALPILLAR one-west 31 frame 2590 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 129 motionp 442 drop 0
+FINALPILLAR one-west 32 frame 2591 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 130 motionp 441 drop 0
+FINALPILLAR one-west 33 frame 2592 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 131 motionp 441 drop 0
+FINALPILLAR one-west 34 frame 2593 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 132 motionp 441 drop 0
+FINALPILLAR one-west 35 frame 2594 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 133 motionp 441 drop 0
+FINALPILLAR one-west 0 frame 2597 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 134 motionp 438 drop 0
+FINALPILLAR one-west-jump 1 frame 2598 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 134 motionp 449 drop 0
+FINALPILLAR one-west-jump 2 frame 2599 root 1210 -74 2240 yaw 1024 heading 1024 hp 4 walls 135 motionp 459 drop 0
+FINALPILLAR one-west-jump 3 frame 2600 root 1210 -91 2240 yaw 1024 heading 1024 hp 4 walls 136 motionp 466 drop 0
+FINALPILLAR one-west-jump 4 frame 2601 root 1210 -106 2240 yaw 1024 heading 1024 hp 4 walls 137 motionp 469 drop 0
+FINALPILLAR one-west-jump 5 frame 2602 root 1210 -119 2240 yaw 1024 heading 1024 hp 4 walls 138 motionp 468 drop 0
+FINALPILLAR one-west-jump 6 frame 2603 root 1210 -130 2240 yaw 1024 heading 1024 hp 4 walls 139 motionp 470 drop 0
+FINALPILLAR one-west-jump 7 frame 2604 root 1210 -139 2240 yaw 1024 heading 1024 hp 4 walls 140 motionp 466 drop 0
+FINALPILLAR one-west-jump 8 frame 2605 root 1210 -146 2240 yaw 1024 heading 1024 hp 4 walls 141 motionp 467 drop 0
+FINALPILLAR one-west-jump 9 frame 2606 root 1210 -151 2240 yaw 1024 heading 1024 hp 4 walls 142 motionp 468 drop 0
+FINALPILLAR one-west-jump 10 frame 2607 root 1210 -154 2240 yaw 1024 heading 1024 hp 4 walls 143 motionp 463 drop 0
+FINALPILLAR one-west-jump 11 frame 2608 root 1210 -155 2240 yaw 1024 heading 1024 hp 4 walls 144 motionp 465 drop 0
+FINALPILLAR one-west-jump 12 frame 2609 root 1210 -154 2240 yaw 1024 heading 1024 hp 4 walls 145 motionp 465 drop 0
+FINALPILLAR one-west-jump 13 frame 2610 root 1210 -151 2240 yaw 1024 heading 1024 hp 4 walls 146 motionp 460 drop 0
+FINALPILLAR one-west-jump 14 frame 2611 root 1210 -146 2240 yaw 1024 heading 1024 hp 4 walls 147 motionp 463 drop 0
+FINALPILLAR one-west-jump 15 frame 2612 root 1210 -139 2240 yaw 1024 heading 1024 hp 4 walls 148 motionp 462 drop 0
+FINALPILLAR one-west-jump 16 frame 2613 root 1210 -130 2240 yaw 1024 heading 1024 hp 4 walls 149 motionp 461 drop 0
+FINALPILLAR one-west-jump 17 frame 2614 root 1210 -119 2240 yaw 1024 heading 1024 hp 4 walls 150 motionp 457 drop 0
+FINALPILLAR one-west-jump 18 frame 2615 root 1210 -106 2240 yaw 1024 heading 1024 hp 4 walls 151 motionp 449 drop 0
+FINALPILLAR one-west-jump 19 frame 2616 root 1210 -91 2240 yaw 1024 heading 1024 hp 4 walls 152 motionp 438 drop 0
+FINALPILLAR one-west-jump 20 frame 2617 root 1210 -74 2240 yaw 1024 heading 1024 hp 4 walls 153 motionp 425 drop 0
+FINALPILLAR one-west-jump 21 frame 2618 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 154 motionp 426 drop 0
+FINALPILLAR one-west-jump 22 frame 2619 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 155 motionp 426 drop 0
+FINALPILLAR one-west-jump 23 frame 2620 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 156 motionp 426 drop 0
+FINALPILLAR one-west-jump 24 frame 2621 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 157 motionp 424 drop 0
+FINALPILLAR one-west-jump 0 frame 2637 root 1210 -55 2240 yaw 1024 heading 1024 hp 4 walls 158 motionp 431 drop 0
+FINALPILLAR one-west-orbit 16 frame 2653 root 1210 -55 2240 yaw 1504 heading 1024 hp 4 walls 158 motionp 419 drop 0
+FINALPILLAR one-west-orbit 32 frame 2669 root 1210 -55 2240 yaw 2016 heading 1024 hp 4 walls 158 motionp 393 drop 0
+FINALPILLAR one-west-orbit 48 frame 2685 root 1210 -55 2240 yaw 2528 heading 1024 hp 4 walls 158 motionp 45 drop 0
+FINALPILLAR one-west-orbit 64 frame 2701 root 1210 -55 2240 yaw 3040 heading 1024 hp 4 walls 158 motionp 62 drop 0
+FINALPILLAR one-west-orbit 80 frame 2717 root 1210 -55 2240 yaw 3552 heading 1024 hp 4 walls 158 motionp 253 drop 0
+FINALPILLAR one-west-orbit 96 frame 2733 root 1210 -55 2240 yaw 4064 heading 1024 hp 4 walls 158 motionp 414 drop 0
+FINALPILLAR one-west-orbit 112 frame 2749 root 1210 -55 2240 yaw 480 heading 1024 hp 4 walls 158 motionp 386 drop 0
+FINALPILLAR one-west-orbit 128 frame 2765 root 1210 -55 2240 yaw 992 heading 1024 hp 4 walls 158 motionp 431 drop 0
+FINALPILLAR one-west-orbit 144 frame 2787 root 1210 -55 2240 yaw 1504 heading 1024 hp 4 walls 158 motionp 347 drop 0
+FINALPILLAR one-west-orbit 160 frame 2803 root 1210 -55 2240 yaw 2016 heading 1024 hp 4 walls 158 motionp 374 drop 0
+FINALPILLAR one-west-orbit 176 frame 2819 root 1210 -55 2240 yaw 2528 heading 1024 hp 4 walls 158 motionp 600 drop 0
+FINALPILLAR one-west-orbit 192 frame 2835 root 1210 -55 2240 yaw 3040 heading 1024 hp 4 walls 158 motionp 498 drop 0
+FINALPILLAR one-west-orbit 208 frame 2851 root 1210 -55 2240 yaw 3552 heading 1024 hp 4 walls 158 motionp 121 drop 0
+FINALPILLAR one-west-orbit 224 frame 2867 root 1210 -55 2240 yaw 4064 heading 1024 hp 4 walls 158 motionp 261 drop 0
+FINALPILLAR one-west-orbit 240 frame 2883 root 1210 -55 2240 yaw 480 heading 1024 hp 4 walls 158 motionp 395 drop 0
+FINALPILLAR one-west-orbit 256 frame 2899 root 1210 -55 2240 yaw 992 heading 1024 hp 4 walls 158 motionp 456 drop 0
+retreat start root 1210 2240 yaw 1024 steps 1 to 1200 2240
+retreat end root 1200 2240 yaw 1024
+FINALPILLAR one-north 1 frame 2949 root 1370 -55 2080 yaw 1024 heading 1024 hp 4 walls 158 motionp 409 drop 0
+FINALPILLAR one-north 2 frame 2950 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 159 motionp 412 drop 0
+FINALPILLAR one-north 3 frame 2951 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 160 motionp 412 drop 0
+FINALPILLAR one-north 4 frame 2952 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 161 motionp 412 drop 0
+FINALPILLAR one-north 5 frame 2953 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 162 motionp 412 drop 0
+FINALPILLAR one-north 6 frame 2954 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 163 motionp 414 drop 0
+FINALPILLAR one-north 7 frame 2955 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 164 motionp 412 drop 0
+FINALPILLAR one-north 8 frame 2956 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 165 motionp 414 drop 0
+FINALPILLAR one-north 9 frame 2957 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 166 motionp 414 drop 0
+FINALPILLAR one-north 10 frame 2958 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 167 motionp 414 drop 0
+FINALPILLAR one-north 11 frame 2959 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 168 motionp 415 drop 0
+FINALPILLAR one-north 12 frame 2960 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 169 motionp 414 drop 0
+FINALPILLAR one-north 13 frame 2961 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 170 motionp 417 drop 0
+FINALPILLAR one-north 14 frame 2962 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 171 motionp 418 drop 0
+FINALPILLAR one-north 15 frame 2963 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 172 motionp 416 drop 0
+FINALPILLAR one-north 16 frame 2964 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 173 motionp 417 drop 0
+FINALPILLAR one-north 17 frame 2965 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 174 motionp 408 drop 0
+FINALPILLAR one-north 18 frame 2966 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 175 motionp 407 drop 0
+FINALPILLAR one-north 19 frame 2967 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 176 motionp 406 drop 0
+FINALPILLAR one-north 20 frame 2968 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 177 motionp 405 drop 0
+FINALPILLAR one-north 21 frame 2969 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 178 motionp 407 drop 0
+FINALPILLAR one-north 22 frame 2970 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 179 motionp 406 drop 0
+FINALPILLAR one-north 23 frame 2971 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 180 motionp 406 drop 0
+FINALPILLAR one-north 24 frame 2972 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 181 motionp 408 drop 0
+FINALPILLAR one-north 25 frame 2973 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 182 motionp 406 drop 0
+FINALPILLAR one-north 26 frame 2974 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 183 motionp 407 drop 0
+FINALPILLAR one-north 27 frame 2975 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 184 motionp 406 drop 0
+FINALPILLAR one-north 28 frame 2976 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 185 motionp 406 drop 0
+FINALPILLAR one-north 29 frame 2977 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 186 motionp 406 drop 0
+FINALPILLAR one-north 30 frame 2978 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 187 motionp 405 drop 0
+FINALPILLAR one-north 31 frame 2979 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 188 motionp 405 drop 0
+FINALPILLAR one-north 32 frame 2980 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 189 motionp 405 drop 0
+FINALPILLAR one-north 33 frame 2981 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 190 motionp 403 drop 0
+FINALPILLAR one-north 34 frame 2982 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 191 motionp 403 drop 0
+FINALPILLAR one-north 35 frame 2983 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 192 motionp 402 drop 0
+FINALPILLAR one-north 0 frame 2986 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 193 motionp 402 drop 0
+FINALPILLAR one-north-jump 1 frame 2987 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 193 motionp 405 drop 0
+FINALPILLAR one-north-jump 2 frame 2988 root 1370 -74 2080 yaw 1024 heading 0 hp 4 walls 194 motionp 408 drop 0
+FINALPILLAR one-north-jump 3 frame 2989 root 1370 -91 2080 yaw 1024 heading 0 hp 4 walls 195 motionp 409 drop 0
+FINALPILLAR one-north-jump 4 frame 2990 root 1370 -106 2080 yaw 1024 heading 0 hp 4 walls 196 motionp 420 drop 0
+FINALPILLAR one-north-jump 5 frame 2991 root 1370 -119 2080 yaw 1024 heading 0 hp 4 walls 197 motionp 422 drop 0
+FINALPILLAR one-north-jump 6 frame 2992 root 1370 -130 2080 yaw 1024 heading 0 hp 4 walls 198 motionp 423 drop 0
+FINALPILLAR one-north-jump 7 frame 2993 root 1370 -139 2080 yaw 1024 heading 0 hp 4 walls 199 motionp 423 drop 0
+FINALPILLAR one-north-jump 8 frame 2994 root 1370 -146 2080 yaw 1024 heading 0 hp 4 walls 200 motionp 421 drop 0
+FINALPILLAR one-north-jump 9 frame 2995 root 1370 -151 2080 yaw 1024 heading 0 hp 4 walls 201 motionp 427 drop 0
+FINALPILLAR one-north-jump 10 frame 2996 root 1370 -154 2080 yaw 1024 heading 0 hp 4 walls 202 motionp 425 drop 0
+FINALPILLAR one-north-jump 11 frame 2997 root 1370 -155 2080 yaw 1024 heading 0 hp 4 walls 203 motionp 426 drop 0
+FINALPILLAR one-north-jump 12 frame 2998 root 1370 -154 2080 yaw 1024 heading 0 hp 4 walls 204 motionp 423 drop 0
+FINALPILLAR one-north-jump 13 frame 2999 root 1370 -151 2080 yaw 1024 heading 0 hp 4 walls 205 motionp 425 drop 0
+FINALPILLAR one-north-jump 14 frame 3000 root 1370 -146 2080 yaw 1024 heading 0 hp 4 walls 206 motionp 423 drop 0
+FINALPILLAR one-north-jump 15 frame 3001 root 1370 -139 2080 yaw 1024 heading 0 hp 4 walls 207 motionp 421 drop 0
+FINALPILLAR one-north-jump 16 frame 3002 root 1370 -130 2080 yaw 1024 heading 0 hp 4 walls 208 motionp 422 drop 0
+FINALPILLAR one-north-jump 17 frame 3003 root 1370 -119 2080 yaw 1024 heading 0 hp 4 walls 209 motionp 407 drop 0
+FINALPILLAR one-north-jump 18 frame 3004 root 1370 -106 2080 yaw 1024 heading 0 hp 4 walls 210 motionp 408 drop 0
+FINALPILLAR one-north-jump 19 frame 3005 root 1370 -91 2080 yaw 1024 heading 0 hp 4 walls 211 motionp 406 drop 0
+FINALPILLAR one-north-jump 20 frame 3006 root 1370 -74 2080 yaw 1024 heading 0 hp 4 walls 212 motionp 402 drop 0
+FINALPILLAR one-north-jump 21 frame 3007 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 213 motionp 402 drop 0
+FINALPILLAR one-north-jump 22 frame 3008 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 214 motionp 403 drop 0
+FINALPILLAR one-north-jump 23 frame 3009 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 215 motionp 403 drop 0
+FINALPILLAR one-north-jump 24 frame 3010 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 216 motionp 402 drop 0
+FINALPILLAR one-north-jump 0 frame 3026 root 1370 -55 2080 yaw 1024 heading 0 hp 4 walls 217 motionp 405 drop 0
+FINALPILLAR one-north-orbit 16 frame 3042 root 1370 -55 2080 yaw 1504 heading 0 hp 4 walls 217 motionp 346 drop 0
+FINALPILLAR one-north-orbit 32 frame 3058 root 1370 -55 2080 yaw 2016 heading 0 hp 4 walls 217 motionp 216 drop 0
+FINALPILLAR one-north-orbit 48 frame 3074 root 1370 -55 2080 yaw 2528 heading 0 hp 4 walls 217 motionp 47 drop 0
+FINALPILLAR one-north-orbit 64 frame 3090 root 1370 -55 2080 yaw 3040 heading 0 hp 4 walls 217 motionp 557 drop 0
+FINALPILLAR one-north-orbit 80 frame 3106 root 1370 -55 2080 yaw 3552 heading 0 hp 4 walls 217 motionp 366 drop 0
+FINALPILLAR one-north-orbit 96 frame 3122 root 1370 -55 2080 yaw 4064 heading 0 hp 4 walls 217 motionp 415 drop 0
+FINALPILLAR one-north-orbit 112 frame 3138 root 1370 -55 2080 yaw 480 heading 0 hp 4 walls 217 motionp 440 drop 0
+FINALPILLAR one-north-orbit 128 frame 3154 root 1370 -55 2080 yaw 992 heading 0 hp 4 walls 217 motionp 404 drop 0
+FINALPILLAR one-north-orbit 144 frame 3176 root 1370 -55 2080 yaw 1504 heading 0 hp 4 walls 217 motionp 199 drop 0
+FINALPILLAR one-north-orbit 160 frame 3192 root 1370 -55 2080 yaw 2016 heading 0 hp 4 walls 217 motionp 294 drop 0
+FINALPILLAR one-north-orbit 176 frame 3208 root 1370 -55 2080 yaw 2528 heading 0 hp 4 walls 217 motionp 591 drop 0
+FINALPILLAR one-north-orbit 192 frame 3224 root 1370 -55 2080 yaw 3040 heading 0 hp 4 walls 217 motionp 550 drop 0
+FINALPILLAR one-north-orbit 208 frame 3240 root 1370 -55 2080 yaw 3552 heading 0 hp 4 walls 217 motionp 368 drop 0
+FINALPILLAR one-north-orbit 224 frame 3256 root 1370 -55 2080 yaw 4064 heading 0 hp 4 walls 217 motionp 395 drop 0
+FINALPILLAR one-north-orbit 240 frame 3272 root 1370 -55 2080 yaw 480 heading 0 hp 4 walls 217 motionp 431 drop 0
+FINALPILLAR one-north-orbit 256 frame 3288 root 1370 -55 2080 yaw 992 heading 0 hp 4 walls 217 motionp 302 drop 0
+retreat start root 1370 2080 yaw 1024 steps 0 to 1370 2080
+retreat end root 1370 2080 yaw 1024
+FINALPILLAR two-west 1 frame 3362 root 1200 -55 2520 yaw 1024 heading 0 hp 4 walls 217 motionp 383 drop 0
+FINALPILLAR two-west 2 frame 3363 root 1210 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 380 drop 0
+FINALPILLAR two-west 3 frame 3364 root 1220 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 381 drop 0
+FINALPILLAR two-west 4 frame 3365 root 1230 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 380 drop 0
+FINALPILLAR two-west 5 frame 3366 root 1240 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 385 drop 0
+FINALPILLAR two-west 6 frame 3367 root 1250 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 384 drop 0
+FINALPILLAR two-west 7 frame 3368 root 1260 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 384 drop 0
+FINALPILLAR two-west 8 frame 3369 root 1270 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 383 drop 0
+FINALPILLAR two-west 9 frame 3370 root 1280 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 381 drop 0
+FINALPILLAR two-west 10 frame 3371 root 1290 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 381 drop 0
+FINALPILLAR two-west 11 frame 3372 root 1300 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 376 drop 0
+FINALPILLAR two-west 12 frame 3373 root 1310 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 375 drop 0
+FINALPILLAR two-west 13 frame 3374 root 1320 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 379 drop 0
+FINALPILLAR two-west 14 frame 3375 root 1330 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 377 drop 0
+FINALPILLAR two-west 15 frame 3376 root 1340 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 378 drop 0
+FINALPILLAR two-west 16 frame 3377 root 1350 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 381 drop 0
+FINALPILLAR two-west 17 frame 3378 root 1360 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 379 drop 0
+FINALPILLAR two-west 18 frame 3379 root 1370 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 375 drop 0
+FINALPILLAR two-west 19 frame 3380 root 1380 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 367 drop 0
+FINALPILLAR two-west 20 frame 3381 root 1390 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 363 drop 0
+FINALPILLAR two-west 21 frame 3382 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 217 motionp 363 drop 0
+FINALPILLAR two-west 22 frame 3383 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 218 motionp 365 drop 0
+FINALPILLAR two-west 23 frame 3384 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 219 motionp 364 drop 0
+FINALPILLAR two-west 24 frame 3385 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 220 motionp 364 drop 0
+FINALPILLAR two-west 25 frame 3386 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 221 motionp 364 drop 0
+FINALPILLAR two-west 26 frame 3387 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 222 motionp 364 drop 0
+FINALPILLAR two-west 27 frame 3388 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 223 motionp 363 drop 0
+FINALPILLAR two-west 28 frame 3389 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 224 motionp 364 drop 0
+FINALPILLAR two-west 29 frame 3390 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 225 motionp 365 drop 0
+FINALPILLAR two-west 30 frame 3391 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 226 motionp 364 drop 0
+FINALPILLAR two-west 31 frame 3392 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 227 motionp 364 drop 0
+FINALPILLAR two-west 32 frame 3393 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 228 motionp 364 drop 0
+FINALPILLAR two-west 33 frame 3394 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 229 motionp 364 drop 0
+FINALPILLAR two-west 34 frame 3395 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 230 motionp 363 drop 0
+FINALPILLAR two-west 35 frame 3396 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 231 motionp 363 drop 0
+FINALPILLAR two-west 0 frame 3399 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 232 motionp 362 drop 0
+FINALPILLAR two-west-jump 1 frame 3400 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 232 motionp 374 drop 0
+FINALPILLAR two-west-jump 2 frame 3401 root 1400 -74 2520 yaw 1024 heading 1024 hp 4 walls 233 motionp 376 drop 0
+FINALPILLAR two-west-jump 3 frame 3402 root 1400 -91 2520 yaw 1024 heading 1024 hp 4 walls 234 motionp 377 drop 0
+FINALPILLAR two-west-jump 4 frame 3403 root 1400 -106 2520 yaw 1024 heading 1024 hp 4 walls 235 motionp 379 drop 0
+FINALPILLAR two-west-jump 5 frame 3404 root 1400 -119 2520 yaw 1024 heading 1024 hp 4 walls 236 motionp 380 drop 0
+FINALPILLAR two-west-jump 6 frame 3405 root 1400 -130 2520 yaw 1024 heading 1024 hp 4 walls 237 motionp 387 drop 0
+FINALPILLAR two-west-jump 7 frame 3406 root 1400 -139 2520 yaw 1024 heading 1024 hp 4 walls 238 motionp 388 drop 0
+FINALPILLAR two-west-jump 8 frame 3407 root 1400 -146 2520 yaw 1024 heading 1024 hp 4 walls 239 motionp 388 drop 0
+FINALPILLAR two-west-jump 9 frame 3408 root 1400 -151 2520 yaw 1024 heading 1024 hp 4 walls 240 motionp 389 drop 0
+FINALPILLAR two-west-jump 10 frame 3409 root 1400 -154 2520 yaw 1024 heading 1024 hp 4 walls 241 motionp 389 drop 0
+FINALPILLAR two-west-jump 11 frame 3410 root 1400 -155 2520 yaw 1024 heading 1024 hp 4 walls 242 motionp 389 drop 0
+FINALPILLAR two-west-jump 12 frame 3411 root 1400 -154 2520 yaw 1024 heading 1024 hp 4 walls 243 motionp 388 drop 0
+FINALPILLAR two-west-jump 13 frame 3412 root 1400 -151 2520 yaw 1024 heading 1024 hp 4 walls 244 motionp 388 drop 0
+FINALPILLAR two-west-jump 14 frame 3413 root 1400 -146 2520 yaw 1024 heading 1024 hp 4 walls 245 motionp 389 drop 0
+FINALPILLAR two-west-jump 15 frame 3414 root 1400 -139 2520 yaw 1024 heading 1024 hp 4 walls 246 motionp 378 drop 0
+FINALPILLAR two-west-jump 16 frame 3415 root 1400 -130 2520 yaw 1024 heading 1024 hp 4 walls 247 motionp 380 drop 0
+FINALPILLAR two-west-jump 17 frame 3416 root 1400 -119 2520 yaw 1024 heading 1024 hp 4 walls 248 motionp 376 drop 0
+FINALPILLAR two-west-jump 18 frame 3417 root 1400 -106 2520 yaw 1024 heading 1024 hp 4 walls 249 motionp 377 drop 0
+FINALPILLAR two-west-jump 19 frame 3418 root 1400 -91 2520 yaw 1024 heading 1024 hp 4 walls 250 motionp 374 drop 0
+FINALPILLAR two-west-jump 20 frame 3419 root 1400 -74 2520 yaw 1024 heading 1024 hp 4 walls 251 motionp 363 drop 0
+FINALPILLAR two-west-jump 21 frame 3420 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 252 motionp 363 drop 0
+FINALPILLAR two-west-jump 22 frame 3421 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 253 motionp 363 drop 0
+FINALPILLAR two-west-jump 23 frame 3422 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 254 motionp 363 drop 0
+FINALPILLAR two-west-jump 24 frame 3423 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 255 motionp 364 drop 0
+FINALPILLAR two-west-jump 0 frame 3439 root 1400 -55 2520 yaw 1024 heading 1024 hp 4 walls 256 motionp 363 drop 0
+FINALPILLAR two-west-orbit 16 frame 3455 root 1400 -55 2520 yaw 1504 heading 1024 hp 4 walls 256 motionp 430 drop 0
+FINALPILLAR two-west-orbit 32 frame 3471 root 1400 -55 2520 yaw 2016 heading 1024 hp 4 walls 256 motionp 271 drop 0
+FINALPILLAR two-west-orbit 48 frame 3487 root 1400 -55 2520 yaw 2528 heading 1024 hp 4 walls 256 motionp 19 drop 0
+FINALPILLAR two-west-orbit 64 frame 3503 root 1400 -55 2520 yaw 3040 heading 1024 hp 4 walls 256 motionp 318 drop 0
+FINALPILLAR two-west-orbit 80 frame 3519 root 1400 -55 2520 yaw 3552 heading 1024 hp 4 walls 256 motionp 274 drop 0
+FINALPILLAR two-west-orbit 96 frame 3535 root 1400 -55 2520 yaw 4064 heading 1024 hp 4 walls 256 motionp 276 drop 0
+FINALPILLAR two-west-orbit 112 frame 3551 root 1400 -55 2520 yaw 480 heading 1024 hp 4 walls 256 motionp 317 drop 0
+FINALPILLAR two-west-orbit 128 frame 3567 root 1400 -55 2520 yaw 992 heading 1024 hp 4 walls 256 motionp 363 drop 0
+FINALPILLAR two-west-orbit 144 frame 3589 root 1400 -55 2520 yaw 1504 heading 1024 hp 4 walls 256 motionp 345 drop 0
+FINALPILLAR two-west-orbit 160 frame 3605 root 1400 -55 2520 yaw 2016 heading 1024 hp 4 walls 256 motionp 213 drop 0
+FINALPILLAR two-west-orbit 176 frame 3621 root 1400 -55 2520 yaw 2528 heading 1024 hp 4 walls 256 motionp 0 drop 0
+FINALPILLAR two-west-orbit 192 frame 3637 root 1400 -55 2520 yaw 3040 heading 1024 hp 4 walls 256 motionp 491 drop 0
+FINALPILLAR two-west-orbit 208 frame 3653 root 1400 -55 2520 yaw 3552 heading 1024 hp 4 walls 256 motionp 115 drop 0
+FINALPILLAR two-west-orbit 224 frame 3669 root 1400 -55 2520 yaw 4064 heading 1024 hp 4 walls 256 motionp 132 drop 0
+FINALPILLAR two-west-orbit 240 frame 3685 root 1400 -55 2520 yaw 480 heading 1024 hp 4 walls 256 motionp 186 drop 0
+FINALPILLAR two-west-orbit 256 frame 3701 root 1400 -55 2520 yaw 992 heading 1024 hp 4 walls 256 motionp 293 drop 0
+retreat start root 1400 2520 yaw 1024 steps 20 to 1200 2520
+retreat end root 1200 2520 yaw 1024
+FINALPILLAR two-north 1 frame 3898 root 1550 -55 2340 yaw 1024 heading 3072 hp 4 walls 256 motionp 372 drop 0
+FINALPILLAR two-north 2 frame 3899 root 1550 -55 2350 yaw 1024 heading 0 hp 4 walls 256 motionp 369 drop 0
+FINALPILLAR two-north 3 frame 3900 root 1550 -55 2360 yaw 1024 heading 0 hp 4 walls 256 motionp 368 drop 0
+FINALPILLAR two-north 4 frame 3901 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 256 motionp 370 drop 0
+FINALPILLAR two-north 5 frame 3902 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 257 motionp 371 drop 0
+FINALPILLAR two-north 6 frame 3903 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 258 motionp 367 drop 0
+FINALPILLAR two-north 7 frame 3904 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 259 motionp 370 drop 0
+FINALPILLAR two-north 8 frame 3905 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 260 motionp 367 drop 0
+FINALPILLAR two-north 9 frame 3906 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 261 motionp 369 drop 0
+FINALPILLAR two-north 10 frame 3907 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 262 motionp 370 drop 0
+FINALPILLAR two-north 11 frame 3908 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 263 motionp 368 drop 0
+FINALPILLAR two-north 12 frame 3909 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 264 motionp 368 drop 0
+FINALPILLAR two-north 13 frame 3910 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 265 motionp 371 drop 0
+FINALPILLAR two-north 14 frame 3911 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 266 motionp 368 drop 0
+FINALPILLAR two-north 15 frame 3912 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 267 motionp 371 drop 0
+FINALPILLAR two-north 16 frame 3913 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 268 motionp 370 drop 0
+FINALPILLAR two-north 17 frame 3914 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 269 motionp 366 drop 0
+FINALPILLAR two-north 18 frame 3915 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 270 motionp 369 drop 0
+FINALPILLAR two-north 19 frame 3916 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 271 motionp 370 drop 0
+FINALPILLAR two-north 20 frame 3917 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 272 motionp 369 drop 0
+FINALPILLAR two-north 21 frame 3918 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 273 motionp 367 drop 0
+FINALPILLAR two-north 22 frame 3919 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 274 motionp 367 drop 0
+FINALPILLAR two-north 23 frame 3920 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 275 motionp 368 drop 0
+FINALPILLAR two-north 24 frame 3921 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 276 motionp 369 drop 0
+FINALPILLAR two-north 25 frame 3922 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 277 motionp 371 drop 0
+FINALPILLAR two-north 26 frame 3923 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 278 motionp 371 drop 0
+FINALPILLAR two-north 27 frame 3924 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 279 motionp 367 drop 0
+FINALPILLAR two-north 28 frame 3925 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 280 motionp 371 drop 0
+FINALPILLAR two-north 29 frame 3926 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 281 motionp 369 drop 0
+FINALPILLAR two-north 30 frame 3927 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 282 motionp 371 drop 0
+FINALPILLAR two-north 31 frame 3928 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 283 motionp 371 drop 0
+FINALPILLAR two-north 32 frame 3929 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 284 motionp 370 drop 0
+FINALPILLAR two-north 33 frame 3930 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 285 motionp 370 drop 0
+FINALPILLAR two-north 34 frame 3931 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 286 motionp 371 drop 0
+FINALPILLAR two-north 35 frame 3932 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 287 motionp 368 drop 0
+FINALPILLAR two-north 0 frame 3935 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 288 motionp 369 drop 0
+FINALPILLAR two-north-jump 1 frame 3936 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 288 motionp 366 drop 0
+FINALPILLAR two-north-jump 2 frame 3937 root 1550 -74 2370 yaw 1024 heading 0 hp 4 walls 289 motionp 372 drop 0
+FINALPILLAR two-north-jump 3 frame 3938 root 1550 -91 2370 yaw 1024 heading 0 hp 4 walls 290 motionp 376 drop 0
+FINALPILLAR two-north-jump 4 frame 3939 root 1550 -106 2370 yaw 1024 heading 0 hp 4 walls 291 motionp 380 drop 0
+FINALPILLAR two-north-jump 5 frame 3940 root 1550 -119 2370 yaw 1024 heading 0 hp 4 walls 292 motionp 387 drop 0
+FINALPILLAR two-north-jump 6 frame 3941 root 1550 -130 2370 yaw 1024 heading 0 hp 4 walls 293 motionp 389 drop 0
+FINALPILLAR two-north-jump 7 frame 3942 root 1550 -139 2370 yaw 1024 heading 0 hp 4 walls 294 motionp 388 drop 0
+FINALPILLAR two-north-jump 8 frame 3943 root 1550 -146 2370 yaw 1024 heading 0 hp 4 walls 295 motionp 389 drop 0
+FINALPILLAR two-north-jump 9 frame 3944 root 1550 -151 2370 yaw 1024 heading 0 hp 4 walls 296 motionp 388 drop 0
+FINALPILLAR two-north-jump 10 frame 3945 root 1550 -154 2370 yaw 1024 heading 0 hp 4 walls 297 motionp 389 drop 0
+FINALPILLAR two-north-jump 11 frame 3946 root 1550 -155 2370 yaw 1024 heading 0 hp 4 walls 298 motionp 388 drop 0
+FINALPILLAR two-north-jump 12 frame 3947 root 1550 -154 2370 yaw 1024 heading 0 hp 4 walls 299 motionp 392 drop 0
+FINALPILLAR two-north-jump 13 frame 3948 root 1550 -151 2370 yaw 1024 heading 0 hp 4 walls 300 motionp 386 drop 0
+FINALPILLAR two-north-jump 14 frame 3949 root 1550 -146 2370 yaw 1024 heading 0 hp 4 walls 301 motionp 384 drop 0
+FINALPILLAR two-north-jump 15 frame 3950 root 1550 -139 2370 yaw 1024 heading 0 hp 4 walls 302 motionp 388 drop 0
+FINALPILLAR two-north-jump 16 frame 3951 root 1550 -130 2370 yaw 1024 heading 0 hp 4 walls 303 motionp 381 drop 0
+FINALPILLAR two-north-jump 17 frame 3952 root 1550 -119 2370 yaw 1024 heading 0 hp 4 walls 304 motionp 377 drop 0
+FINALPILLAR two-north-jump 18 frame 3953 root 1550 -106 2370 yaw 1024 heading 0 hp 4 walls 305 motionp 376 drop 0
+FINALPILLAR two-north-jump 19 frame 3954 root 1550 -91 2370 yaw 1024 heading 0 hp 4 walls 306 motionp 368 drop 0
+FINALPILLAR two-north-jump 20 frame 3955 root 1550 -74 2370 yaw 1024 heading 0 hp 4 walls 307 motionp 370 drop 0
+FINALPILLAR two-north-jump 21 frame 3956 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 308 motionp 369 drop 0
+FINALPILLAR two-north-jump 22 frame 3957 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 309 motionp 369 drop 0
+FINALPILLAR two-north-jump 23 frame 3958 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 310 motionp 367 drop 0
+FINALPILLAR two-north-jump 24 frame 3959 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 311 motionp 370 drop 0
+FINALPILLAR two-north-jump 0 frame 3975 root 1550 -55 2370 yaw 1024 heading 0 hp 4 walls 312 motionp 371 drop 0
+FINALPILLAR two-north-orbit 16 frame 3991 root 1550 -55 2370 yaw 1504 heading 0 hp 4 walls 312 motionp 428 drop 0
+FINALPILLAR two-north-orbit 32 frame 4007 root 1550 -55 2370 yaw 2016 heading 0 hp 4 walls 312 motionp 267 drop 0
+FINALPILLAR two-north-orbit 48 frame 4023 root 1550 -55 2370 yaw 2528 heading 0 hp 4 walls 312 motionp 0 drop 0
+FINALPILLAR two-north-orbit 64 frame 4039 root 1550 -55 2370 yaw 3040 heading 0 hp 4 walls 312 motionp 80 drop 0
+FINALPILLAR two-north-orbit 80 frame 4055 root 1550 -55 2370 yaw 3552 heading 0 hp 4 walls 312 motionp 349 drop 0
+FINALPILLAR two-north-orbit 96 frame 4071 root 1550 -55 2370 yaw 4064 heading 0 hp 4 walls 312 motionp 321 drop 0
+FINALPILLAR two-north-orbit 112 frame 4087 root 1550 -55 2370 yaw 480 heading 0 hp 4 walls 312 motionp 349 drop 0
+FINALPILLAR two-north-orbit 128 frame 4103 root 1550 -55 2370 yaw 992 heading 0 hp 4 walls 312 motionp 372 drop 0
+FINALPILLAR two-north-orbit 144 frame 4125 root 1550 -55 2370 yaw 1504 heading 0 hp 4 walls 312 motionp 261 drop 0
+FINALPILLAR two-north-orbit 160 frame 4141 root 1550 -55 2370 yaw 2016 heading 0 hp 4 walls 312 motionp 343 drop 0
+FINALPILLAR two-north-orbit 176 frame 4157 root 1550 -55 2370 yaw 2528 heading 0 hp 4 walls 312 motionp 582 drop 0
+FINALPILLAR two-north-orbit 192 frame 4173 root 1550 -55 2370 yaw 3040 heading 0 hp 4 walls 312 motionp 142 drop 0
+FINALPILLAR two-north-orbit 208 frame 4189 root 1550 -55 2370 yaw 3552 heading 0 hp 4 walls 312 motionp 341 drop 0
+FINALPILLAR two-north-orbit 224 frame 4205 root 1550 -55 2370 yaw 4064 heading 0 hp 4 walls 312 motionp 221 drop 0
+FINALPILLAR two-north-orbit 240 frame 4221 root 1550 -55 2370 yaw 480 heading 0 hp 4 walls 312 motionp 225 drop 0
+FINALPILLAR two-north-orbit 256 frame 4237 root 1550 -55 2370 yaw 992 heading 0 hp 4 walls 312 motionp 228 drop 0
+retreat start root 1550 2370 yaw 1024 steps 3 to 1550 2340
+retreat end root 1550 2340 yaw 1024
+PASS FINALPILLAR four independent approaches, camera orbits, and real retreat
+Lightrec RAM usage: IR 164 KiB, CODE 737 KiB, MIPS 145 KiB, TOTAL 3752 KiB, avg. IPI 5.051259
