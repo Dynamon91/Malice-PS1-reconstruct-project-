@@ -1,0 +1,11 @@
+--- a/src/day_scene.h
++++ b/src/day_scene.h
+@@ -1828,7 +1828,7 @@
+  for(int i=0;i<3;i++)if(!(day_gems&(16u<<i))&&coarse_visible(day_back_gems[i][0],day_back_gems[i][1],90))day_back_gem(day_back_gems[i][0],day_back_gems[i][1],i);
+  day_creature();day_foe_draw();
+  if(day_on_land(player.x,player.z)&&!day_riding)forest_shadow();else if(player.z>4460)day_cliff_shadow();
+- alice_draw();
++ if(player.z<4300)alice_draw(); /* diagnostic actor visibility mask only */
+  if(day_rides&&!day_riding&&!day_on_land(player.x,player.z)&&player.z<=4460){day_island_shadow();day_key_contact_shadow();}
+  if((day_burst&&day_island_here(player.x,player.z))||day_keyflash){for(int i=0;i<7;i++){int a=i*585+(day_burst+day_keyflash)*100;cat_star((Pos){player.x+mul(50,icos(a)),player.y-110+mul(75,isin(a)),player.z+mul(50,isin(a))},14,0xffdc21);}}
+  if(day_quake_timer){

@@ -1,0 +1,26 @@
+--- a/src/day_cliff.h
++++ b/src/day_cliff.h
+@@ -11,9 +11,22 @@
+  * dark cliff lip instead of a thin row of isolated points. Render
+  * a short textured slope with a transparent serrated lower edge;
+  * the traversable support plane and collision stay untouched. */
++/* Diagnostic only: native GPU patch/adjacent strip readback. */
++static volatile unsigned cliffpatchvram[4];
++static uint16_t cliffpatch_before[4096] __attribute__((aligned(4)));
++static uint16_t cliffpatch_after[4096] __attribute__((aligned(4)));
++static void cliffpatch_upload(RECT *r,IndexedTexture page){
++ RECT a={672,136,64,32},b={736,168,64,16},c={800,136,32,32};DrawSync(0);
++ StoreImage(&a,(uint32_t*)cliffpatch_before);DrawSync(0);StoreImage(&b,(uint32_t*)(cliffpatch_before+2048));DrawSync(0);StoreImage(&c,(uint32_t*)(cliffpatch_before+3072));DrawSync(0);
++ dialog_upload_indexed(r,page);StoreImage(r,(uint32_t*)cliffpatch_after);DrawSync(0);unsigned h=2166136261u;
++ for(unsigned i=0;i<2048;i++){unsigned w=cliffpatch_after[i];cliffpatchvram[2]+=w!=page.palette[page.indices[i]];h=(h^(w&255))*16777619u;h=(h^(w>>8))*16777619u;}
++ StoreImage(&a,(uint32_t*)cliffpatch_after);DrawSync(0);StoreImage(&b,(uint32_t*)(cliffpatch_after+2048));DrawSync(0);StoreImage(&c,(uint32_t*)(cliffpatch_after+3072));DrawSync(0);
++ for(unsigned i=0;i<4096;i++)cliffpatchvram[3]+=cliffpatch_after[i]!=cliffpatch_before[i];
++ cliffpatchvram[0]++;cliffpatchvram[1]=h;
++}
+ static __attribute__((noinline)) void day_cliff_rim_assets(void){
+  if(!day_cliff_leaf_rim_ready){
+-  RECT r={672,136,32,32},p={736,136,64,32};dialog_upload_indexed(&r,(IndexedTexture)INDEXED_TEXTURE(day_cliff_leaf_rim));dialog_upload_indexed(&p,(IndexedTexture)INDEXED_TEXTURE(day_terrace_patches));day_cliff_leaf_rim_ready=1;
++  RECT r={672,136,32,32},p={736,136,64,32};dialog_upload_indexed(&r,(IndexedTexture)INDEXED_TEXTURE(day_cliff_leaf_rim));cliffpatch_upload(&p,(IndexedTexture)INDEXED_TEXTURE(day_terrace_patches));day_cliff_leaf_rim_ready=1;
+  }
+ }
+ static __attribute__((noinline)) void day_cliff_leaf_rim_draw(void){

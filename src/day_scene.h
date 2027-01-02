@@ -282,6 +282,7 @@ static __attribute__((noinline)) void day_waterfall_load(void){
 }
 #include "day_cliff_ground_texture.h"
 #include "day_cliff_leaf_rim_texture.h"
+#include "day_terrace_patch_texture.h"
 static unsigned day_cliff_leaf_rim_ready;
 #include "day_creature_cap_texture.h"
 static uint16_t day_cliff_soil_page;

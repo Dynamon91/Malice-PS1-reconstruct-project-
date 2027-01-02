@@ -1,0 +1,8 @@
+exe PASS full 320 views 12 local patches 15444 pixels, actual actor omission mask 25011 pixels zero overlap
+exe PASS cliffpalette 120 views 87 local patches 130166 pixels, actual actor omission mask 534295 pixels zero overlap
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61179 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe PASS actual 2048 patch texels and 4096 adjacent words including boot and leaf rim exact
+cue PASS full 320 views 12 local patches 15444 pixels, actual actor omission mask 25011 pixels zero overlap
+cue PASS cliffpalette 120 views 87 local patches 130166 pixels, actual actor omission mask 534295 pixels zero overlap
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61179 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS actual 2048 patch texels and 4096 adjacent words including boot and leaf rim exact

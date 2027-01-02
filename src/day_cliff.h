@@ -11,8 +11,13 @@ static unsigned day_cliff_lower_light(int z){
  * dark cliff lip instead of a thin row of isolated points. Render
  * a short textured slope with a transparent serrated lower edge;
  * the traversable support plane and collision stay untouched. */
+static __attribute__((noinline)) void day_cliff_rim_assets(void){
+ if(!day_cliff_leaf_rim_ready){
+  RECT r={672,136,32,32},p={736,136,64,32};dialog_upload_indexed(&r,(IndexedTexture)INDEXED_TEXTURE(day_cliff_leaf_rim));dialog_upload_indexed(&p,(IndexedTexture)INDEXED_TEXTURE(day_terrace_patches));day_cliff_leaf_rim_ready=1;
+ }
+}
 static __attribute__((noinline)) void day_cliff_leaf_rim_draw(void){
- if(!day_cliff_leaf_rim_ready){RECT r={672,136,32,32};dialog_upload_indexed(&r,(IndexedTexture)INDEXED_TEXTURE(day_cliff_leaf_rim));day_cliff_leaf_rim_ready=1;}
+ day_cliff_rim_assets();
  uint16_t old=tpage;int os=texture_shade,ot=texture_tint;
  tpage=getTPage(2,0,640,0);texture_tint=0;
  for(int k=0;k<16;k++){
@@ -31,6 +36,27 @@ static __attribute__((noinline)) void day_cliff_leaf_rim_draw(void){
 
  }
  texture_shade=os;texture_tint=ot;tpage=old;
+}
+/* C727.5/728.5: pale olive clearing by the key and marker and a
+ * smaller cool patch nearby. Transparent native decals preserve the
+ * visible underlying terrain and exact support plane. Local OT bias
+ * draws after the base ground but behind actors/wall geometry. */
+static void day_terrace_patch_tri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2){
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ if(next+sizeof(POLY_FT3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_FT3*p=(POLY_FT3*)next;setPolyFT3(p);setRGB0(p,110,110,110);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);setUV3(p,u0,v0,u1,v1,u2,v2);p->tpage=getTPage(2,0,640,0);p->clut=0;
+ addPrim(db[active].ot+clamp(z+340,1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
+}
+static __attribute__((noinline)) void day_terrace_patches_draw(void){
+ day_cliff_rim_assets();
+ static const short rect[2][4]={{930,1300,5380,5600},{750,930,5420,5610}};
+ for(int i=0;i<2;i++){
+  int x=rect[i][0],xe=rect[i][1],z=rect[i][2],ze=rect[i][3],y=DAY_CLIFF_Y-2,u=96+i*32;
+  if(!coarse_visible((x+xe)/2,(z+ze)/2,230))continue;
+  Pos a={x,y,z},b={xe,y,z},c={x,y,ze},d={xe,y,ze};
+  day_terrace_patch_tri(a,b,c,u,136,u+31,136,u,167);day_terrace_patch_tri(b,d,c,u+31,136,u+31,167,u,167);
+ }
 }
 static void day_cliff_decor(void){
  if(player.z<3810)return;
@@ -53,6 +79,7 @@ static void day_cliff_decor(void){
  for(int z=5320;z<5830;z+=170)for(int x=710;x<1470;x+=190){
   f_texquad((Pos){x,DAY_CLIFF_Y,z},(Pos){x+190,DAY_CLIFF_Y,z},(Pos){x,DAY_CLIFF_Y,z+170},(Pos){x+190,DAY_CLIFF_Y,z+170},0,0,63,63);
  }
+ day_terrace_patches_draw();
  texture_tint=0;ground_pass=0;tpage=day_cliff_page;
  for(int x=710;x<1470;x+=190){
   f_texquad((Pos){x,DAY_CLIFF_Y,5320},(Pos){x+190,DAY_CLIFF_Y,5320},(Pos){x,0,5320},(Pos){x+190,0,5320},0,64,63,127);
