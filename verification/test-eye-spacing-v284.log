@@ -1,0 +1,19 @@
+day_alice_face left 47 core texels translated exactly 2 toward nose; RGB555 values/height preserved
+day_alice_face right 45 core texels translated exactly 2 toward nose; RGB555 values/height preserved
+PASS day_alice_face 502 local words, exact independent marker support
+day_alice_blink left 22 core texels translated exactly 2 toward nose; RGB555 values/height preserved
+day_alice_blink right 22 core texels translated exactly 2 toward nose; RGB555 values/height preserved
+PASS day_alice_blink 88 local words, exact independent marker support
+day_alice_half_lid left 42 core texels translated exactly 2 toward nose; RGB555 values/height preserved
+day_alice_half_lid right 37 core texels translated exactly 2 toward nose; RGB555 values/height preserved
+PASS day_alice_half_lid 250 local words, exact independent marker support
+PASS bat words exact; 502 open + 88 closed + 250 intermediate local RGB555 words modified; strip FNV-1a d90742e6
+PASS full 252 actual native records equal
+PASS full 322 views / format; 83 changed; 10011 pixels all within actual eye marker union; EXE / CUE exact
+PASS phase 450 actual native records equal
+PASS phase 448 views / format; 333 changed; 58411 pixels all within actual eye marker union; EXE / CUE exact
+PASS 69 closed-phase views shifted consistently, frame timing identical
+PASS exe: two actual 2048-word strip readbacks, both neighboring rectangles 6144 words exact, 4096 open and 4096 closed words exact per readback
+PASS cue: two actual 2048-word strip readbacks, both neighboring rectangles 6144 words exact, 4096 open and 4096 closed words exact per readback
+exe PASS actual endurance state exact; last record: PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS actual endurance state exact; last record: PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
