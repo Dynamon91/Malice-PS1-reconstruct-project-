@@ -1,0 +1,3 @@
+malice-ps1-v256-cliff-leafy-rim-study2/build
+PASS retail alloc/load: ELF highest allocated 801ed1ec; PT_LOAD end 801ed1ec; EXE padded end 8019e800; exact EXE embedded in BIN
+PASS boot metadata: entry 8008b1e8; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 77316 bytes (not runtime free memory)

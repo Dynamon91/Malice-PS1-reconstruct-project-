@@ -7,6 +7,31 @@ static unsigned day_cliff_lower_light(int z){
  int f=clamp(256-abs_i(z-4890)*256/430,0,256);
  return (128<<16)|((128+f*104/256)<<8)|(128+f*127/256);
 }
+/* C725–728: a dense continuous leafy fringe drapes over the
+ * dark cliff lip instead of a thin row of isolated points. Render
+ * a short textured slope with a transparent serrated lower edge;
+ * the traversable support plane and collision stay untouched. */
+static __attribute__((noinline)) void day_cliff_leaf_rim_draw(void){
+ if(!day_cliff_leaf_rim_ready){RECT r={672,136,32,32};dialog_upload_indexed(&r,(IndexedTexture)INDEXED_TEXTURE(day_cliff_leaf_rim));day_cliff_leaf_rim_ready=1;}
+ uint16_t old=tpage;int os=texture_shade,ot=texture_tint;
+ tpage=getTPage(2,0,640,0);texture_tint=0;
+ for(int k=0;k<16;k++){
+  int x=710+k*47,z=5320,xe=k==15?1470:x+47;
+  if(!coarse_visible((x+xe)/2,z,80))continue;
+  int va=DAY_CLIFF_Y+42+((k*13)%19)-9,vb=DAY_CLIFF_Y+42+(((k+1)*13)%19)-9;
+  int za=z-10-(k*7)%13,zb=z-10-((k+1)*7)%13;
+  int flip=k&1;texture_shade=104+(k*17&15);
+  f_texquad((Pos){x,DAY_CLIFF_Y-2,z+20},(Pos){xe,DAY_CLIFF_Y-2,z+20},(Pos){x,va,za},(Pos){xe,vb,zb},flip?63:32,136,flip?32:63,167);
+  // One short folded blade per patch breaks the planar edge silhouette.
+  int a=x+18+(k*11)%14,side=(k&1)?-1:1;
+  Pos p={a,DAY_CLIFF_Y-3,z+12},tip={a+side*(20+(k*3)%11),DAY_CLIFF_Y+17+(k*5)%9,z-22-(k*3)%9};
+  Pos mid={a+side*11,DAY_CLIFF_Y-4,z-6},l={a-7,DAY_CLIFF_Y+7,z-5},r={a+7,DAY_CLIFF_Y+7,z-5};
+  day_leaf_tri(p,l,tip,0x0b3824,0x123827,0x216c49);
+  day_leaf_tri(p,mid,tip,0x124b37,0x267d58,0x164c31);
+
+ }
+ texture_shade=os;texture_tint=ot;tpage=old;
+}
 static void day_cliff_decor(void){
  if(player.z<3810)return;
  uint16_t old=tpage;tpage=groundpage;
@@ -40,13 +65,7 @@ static void day_cliff_decor(void){
   f_texquad((Pos){1470,y,z},(Pos){1470,y,ze},(Pos){1470,y+280,z},(Pos){1470,y+280,ze},0,64,63,127);
  }
  tpage=old;
- // Pointed leaf tufts along the terrace rim, dark green highlights.
- for(int j=0;j<20;j++){
-  int x=727+j*37,z=5330+(j%3)*12;
-  for(int k=0;k<3;k++){
-   tri((Pos){x-12,DAY_CLIFF_Y,z+k*9},(Pos){x+13,DAY_CLIFF_Y,z+k*9+4},(Pos){x+(k-1)*11,DAY_CLIFF_Y-18,z-8},(k&1)?0x0d472f:0x155637);
-  }
- }
+ day_cliff_leaf_rim_draw();
  for(int j=0;j<18;j++){
   int x=1340+(j%3)*22,z=4480+j*43;
   tri((Pos){x-14,0,z},(Pos){x+17,0,z+4},(Pos){x+9,-21,z-9},0x155637);

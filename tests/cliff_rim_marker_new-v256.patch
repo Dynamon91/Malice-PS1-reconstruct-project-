@@ -1,0 +1,20 @@
+--- a/src/day_cliff.h
++++ b/src/day_cliff.h
+@@ -20,14 +20,14 @@
+   if(!coarse_visible((x+xe)/2,z,80))continue;
+   int va=DAY_CLIFF_Y+42+((k*13)%19)-9,vb=DAY_CLIFF_Y+42+(((k+1)*13)%19)-9;
+   int za=z-10-(k*7)%13,zb=z-10-((k+1)*7)%13;
+-  int flip=k&1;texture_shade=104+(k*17&15);
++  int flip=k&1;texture_shade=128;
+   f_texquad((Pos){x,DAY_CLIFF_Y-2,z+20},(Pos){xe,DAY_CLIFF_Y-2,z+20},(Pos){x,va,za},(Pos){xe,vb,zb},flip?63:32,136,flip?32:63,167);
+   // One short folded blade per patch breaks the planar edge silhouette.
+   int a=x+18+(k*11)%14,side=(k&1)?-1:1;
+   Pos p={a,DAY_CLIFF_Y-3,z+12},tip={a+side*(20+(k*3)%11),DAY_CLIFF_Y+17+(k*5)%9,z-22-(k*3)%9};
+   Pos mid={a+side*11,DAY_CLIFF_Y-4,z-6},l={a-7,DAY_CLIFF_Y+7,z-5},r={a+7,DAY_CLIFF_Y+7,z-5};
+-  day_leaf_tri(p,l,tip,0x0b3824,0x123827,0x216c49);
+-  day_leaf_tri(p,mid,tip,0x124b37,0x267d58,0x164c31);
++  day_leaf_tri(p,l,tip,0xff00ff,0xff00ff,0xff00ff);
++  day_leaf_tri(p,mid,tip,0xff00ff,0xff00ff,0xff00ff);
+ 
+  }
+  texture_shade=os;texture_tint=ot;tpage=old;

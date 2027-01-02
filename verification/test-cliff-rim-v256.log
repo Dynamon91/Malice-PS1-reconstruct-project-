@@ -1,0 +1,9 @@
+exe PASS full 320 views 10 local foliage changes 20853 pixels; timing samples 3
+exe PASS cliffpalette 120 views 98 local foliage changes 193245 pixels; timing samples 0
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61179 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe PASS actual 1024 leaf RGB555 words and 1536 adjacent words exact
+cue PASS full 320 views 10 local foliage changes 20853 pixels; timing samples 3
+cue PASS cliffpalette 120 views 98 local foliage changes 193245 pixels; timing samples 0
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61179 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS actual 1024 leaf RGB555 words and 1536 adjacent words exact
+PASS independent real timed riddle 409 images and 455 actual update records exact; three full samples differ one elapsed VBlank

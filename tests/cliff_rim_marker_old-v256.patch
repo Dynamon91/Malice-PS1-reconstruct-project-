@@ -1,0 +1,11 @@
+--- a/src/day_cliff.h
++++ b/src/day_cliff.h
+@@ -44,7 +44,7 @@
+  for(int j=0;j<20;j++){
+   int x=727+j*37,z=5330+(j%3)*12;
+   for(int k=0;k<3;k++){
+-   tri((Pos){x-12,DAY_CLIFF_Y,z+k*9},(Pos){x+13,DAY_CLIFF_Y,z+k*9+4},(Pos){x+(k-1)*11,DAY_CLIFF_Y-18,z-8},(k&1)?0x0d472f:0x155637);
++   tri((Pos){x-12,DAY_CLIFF_Y,z+k*9},(Pos){x+13,DAY_CLIFF_Y,z+k*9+4},(Pos){x+(k-1)*11,DAY_CLIFF_Y-18,z-8},0xff00ff);
+   }
+  }
+  for(int j=0;j<18;j++){

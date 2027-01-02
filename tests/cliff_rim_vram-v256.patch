@@ -1,0 +1,24 @@
+--- a/src/day_cliff.h
++++ b/src/day_cliff.h
+@@ -11,8 +11,20 @@
+  * dark cliff lip instead of a thin row of isolated points. Render
+  * a short textured slope with a transparent serrated lower edge;
+  * the traversable support plane and collision stay untouched. */
++/* Diagnostic only: exact native tile and adjacent VRAM readback. */
++static volatile unsigned cliffleafvram[4];
++static uint16_t cliffleaf_before[1536] __attribute__((aligned(4)));
++static uint16_t cliffleaf_after[1536] __attribute__((aligned(4)));
++static void cliffleaf_upload(RECT *r,IndexedTexture page){
++ RECT a={640,136,32,32},b={672,168,32,16};DrawSync(0);StoreImage(&a,(uint32_t*)cliffleaf_before);DrawSync(0);StoreImage(&b,(uint32_t*)(cliffleaf_before+1024));DrawSync(0);
++ dialog_upload_indexed(r,page);StoreImage(r,(uint32_t*)cliffleaf_after);DrawSync(0);unsigned h=2166136261u;
++ for(unsigned i=0;i<1024;i++){unsigned w=cliffleaf_after[i];cliffleafvram[2]+=w!=page.palette[page.indices[i]];h=(h^(w&255))*16777619u;h=(h^(w>>8))*16777619u;}
++ StoreImage(&a,(uint32_t*)cliffleaf_after);DrawSync(0);StoreImage(&b,(uint32_t*)(cliffleaf_after+1024));DrawSync(0);
++ for(unsigned i=0;i<1536;i++)cliffleafvram[3]+=cliffleaf_after[i]!=cliffleaf_before[i];
++ cliffleafvram[0]++;cliffleafvram[1]=h;
++}
+ static __attribute__((noinline)) void day_cliff_leaf_rim_draw(void){
+- if(!day_cliff_leaf_rim_ready){RECT r={672,136,32,32};dialog_upload_indexed(&r,(IndexedTexture)INDEXED_TEXTURE(day_cliff_leaf_rim));day_cliff_leaf_rim_ready=1;}
++ if(!day_cliff_leaf_rim_ready){RECT r={672,136,32,32};cliffleaf_upload(&r,(IndexedTexture)INDEXED_TEXTURE(day_cliff_leaf_rim));day_cliff_leaf_rim_ready=1;}
+  uint16_t old=tpage;int os=texture_shade,ot=texture_tint;
+  tpage=getTPage(2,0,640,0);texture_tint=0;
+  for(int k=0;k<16;k++){
