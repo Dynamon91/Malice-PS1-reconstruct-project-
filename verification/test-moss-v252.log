@@ -1,0 +1,11 @@
+PASS 2541 of 6144 root RGB555 words changed; 2048 bark tile words exact; actual expected VRAM hash 8aa7bb39
+exe PASS root-v252 34 views, 4 changed 7880 pixels entirely inside two actual independent marker footprints
+exe PASS full-v252 320 views, 2 changed 6245 pixels entirely inside two actual independent marker footprints
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61118 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe PASS actual GPU 6144 root words, 14336 adjacent words exact ESCORTWALLVRAM count 1 hash 8aa7bb39 bad 0 adjacent 0
+exe PASS 675 retail root collision states byte-identical
+cue PASS root-v252 34 views, 4 changed 7880 pixels entirely inside two actual independent marker footprints
+cue PASS full-v252 320 views, 2 changed 6245 pixels entirely inside two actual independent marker footprints
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61118 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS actual GPU 6144 root words, 14336 adjacent words exact ESCORTWALLVRAM count 1 hash 8aa7bb39 bad 0 adjacent 0
+cue PASS 675 retail root collision states byte-identical

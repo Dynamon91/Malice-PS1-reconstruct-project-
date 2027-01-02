@@ -15,11 +15,29 @@ def bark(x,y):
  broad=.58*grain+.72*patch
  fine=math.sin(x*1.41+y*.83)+.55*math.cos(x*.94-y*1.23)
  return (max(0,round(4+2.2*broad+1.5*fine)),round(67+13*broad-13*fissure+4*fine),round(59+14*broad-10*fissure+4*fine))
+# Irregular tapered leaf clusters in the narrow visible moss strip.
+# Wrapped centers keep the atlas seam continuous; shape not copied from footage.
+import random
+rng=random.Random(13145)
+leaves=[]
+for _ in range(115):
+ cx=rng.uniform(0,32);cy=rng.uniform(0,64)
+ theta=rng.uniform(-1.35,1.35);length=rng.uniform(2.0,6.0);width=rng.uniform(.8,2.1)
+ leaves.append((cx,cy,math.cos(theta),math.sin(theta),length,width,rng.uniform(0.65,1.15)))
 def moss(x,y):
- row=y//4;col=((x+row*3)%32)//4
- a=math.sin(col*2.2+row*2.7)+.62*math.cos(col*1.3-row*.9)
- t=math.sin(x*.55+y*.11)+math.cos(y*.28-x*.13)
- return (max(0,round(2+2*a)),round(65+17*a+10*t),max(0,round(8+5*a+3*t)))
+ broad=math.sin(x*.29+y*.12)+.52*math.cos(x*.43-y*.19)
+ g=68+12*broad;rr=3;bb=7+3*broad
+ for cx,cy,c,s,l,w,shade in leaves:
+  dx=(x-cx+16)%32-16;dy=(y-cy+32)%64-32
+  along=dx*s+dy*c;across=dx*c-dy*s
+  end=abs(along)/l
+  if end>=1:continue
+  taper=w*(1-end)*(.8+.2*math.cos(along/l*math.pi/2))+.25
+  if abs(across)>taper:continue
+  ridge=max(0,1-abs(across)/taper)
+  g=max(g,(89+34*ridge+20*(1-end)+14*broad)*shade)
+  rr=max(rr,7+5*ridge);bb=max(bb,10+19*ridge+6*broad)
+ return (round(rr),round(g),round(bb))
 for y in range(64):
  for X in range(96):
   tile=X//32;x=X%32
