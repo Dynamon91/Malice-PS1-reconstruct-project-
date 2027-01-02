@@ -243,6 +243,71 @@ static __attribute__((noinline)) int day_ledge_cam_adjust(Pos*e,int*cs,int*sn,in
  int lens=clamp(105+d/5,105,185);if(lens<*focal)*focal=lens;
  return 1;
 }
+/* Skull at the grass bank: keep the actual eye and torso sightline on
+ * the accessible side of the giant stone shell. Native camera orbits
+ * used to pass through the reconstructed closed rear and eye recesses.
+ * Preserve the requested controller/character heading, route and mesh.
+ * This is a conservative camera envelope, not recovered source logic. */
+static __attribute__((noinline)) int day_skull_cam_adjust(Pos*e,int*cs,int*sn,int*cp,int*sp,int*focal){
+ if(player.z<2720||player.z>4920||player.x<-940||player.x>1640)return 0;
+ int dx=e->x-player.x,dz=e->z-player.z,sy=player.y-120,dy=e->y-sy;
+ if(player.y<-850||sy>20)return 0;
+ /* Expanded closed silhouette; includes the 430-unit rear cap. */
+ int en=0,lv=4096;
+ int crosses=moon_cam_axis(player.x,dx,-132,832,&en,&lv)&&
+    moon_cam_axis(player.z,dz,3628,4108,&en,&lv)&&
+    moon_cam_axis(sy,dy,-857,40,&en,&lv);
+ int ox=e->x,oz=e->z;
+ /* Pick a separating face of the solid, favoring the largest margin
+  * at a corner. The root is never moved. Preserve lateral eye offset;
+  * slide away from the face instead of entering it or reversing yaw. */
+ int front=3642-player.z,back=player.z-4071,left=-95-player.x,right=player.x-795;
+ int side=0,best=front;
+ if(back>best){best=back;side=1;}
+ if(left>best){best=left;side=2;}
+ if(right>best){best=right;side=3;}
+ if(best<0)return 0; /* root above/in collision edge: don't invent a path */
+ /* At the front, slide along a continuous plane even before the
+  * sight segment hits a corner. Retract toward the player gradually
+  * as Alice approaches the wall; do not jump at the first contact. */
+ if(side==0){
+  int lim=3596-clamp((player.z-3500)*140/136,0,140);
+  int outside=clamp(abs_i(player.x-350)-480,0,300);
+  lim+=outside*2;
+  if(e->z>lim)e->z=lim;
+  if(crosses&&e->z>3596)e->z=3596;
+ }
+ if(side==1){
+  int lim=4122+clamp((4250-player.z)*130/160,0,130);
+  int outside=clamp(abs_i(player.x-350)-480,0,300);
+  lim-=outside*2;
+  if(e->z<lim)e->z=lim;
+  if(crosses&&e->z<4122)e->z=4122;
+ }
+ if(side==2||side==3){
+  int sign=side==2?-1:1,root=sign*(player.x-350);
+  /* Keep the same continuous side plane on the key route. Blend it
+   * out on distant end-corners of the meadow, where the normal view
+   * does not face the skull. Actual intersecting rays retain a margin. */
+  int outside=clamp(player.z<3580?3580-player.z:player.z>4090?player.z-4090:0,0,600);
+  int fade=clamp((root>750?root-750:0)*outside/12,0,600);
+  int lim=514+clamp((620-root)*140/175,0,140)-fade;
+  int p=sign*(e->x-350);
+  if(p<lim)p=lim;
+  if(crosses&&p<514)p=514;
+  e->x=350+sign*p;
+ }
+ if(e->x==ox&&e->z==oz)return 0;
+ dx=player.x-e->x;dz=player.z-e->z;
+ int d=moon_cam_sqrt(dx*dx+dz*dz),h=player.y-120-e->y;
+ if(d){*sn=dx*4096/d;*cs=dz*4096/d;}
+ if(h<120)h=120;
+ int len=moon_cam_sqrt(d*d+h*h);if(!len)len=1;
+ int w=clamp((abs_i(e->x-ox)+abs_i(e->z-oz))*4096/100,0,4096);
+ *cp+=mul(d*4096/len-*cp,w);*sp+=mul(h*4096/len-*sp,w);
+ int lens=clamp(115+d/5,115,200);if(lens<*focal)*focal+=mul(lens-*focal,w);
+ return 1;
+}
 static int day_haze_level(void);
 static int day_cap_camera_weight(void);
 static int day_bird_camera_weight(void);
@@ -392,6 +457,7 @@ static void camera(void){
  int focal=moon_camera_focal;
  if(day_mode&&!day_intro_tick&&!day_riding&&!day_flycam){int w=day_bird_camera_weight();if(w){cp+=mul(4040-cp,w);sp+=mul(675-sp,w);focal-=mul(55,w);}}
  if(day_mode&&!day_intro_tick&&!day_riding&&!day_flycam&&day_ledge_cam_adjust(&e,&cs,&sn,&cp,&sp,&focal))day_camera_blocked=1;
+ if(day_mode&&!day_intro_tick&&!day_riding&&!day_flycam&&day_skull_cam_adjust(&e,&cs,&sn,&cp,&sp,&focal))day_camera_blocked=1;
  if(witch_main_dialog()){cs=4096;sn=0;cp=3908;sp=1228;e=(Pos){player.x+15,-330,player.z-410};focal=112;}
  if(focal!=camera_focal){gte_SetGeomScreen(focal);camera_focal=focal;}
  camera_eye=e;

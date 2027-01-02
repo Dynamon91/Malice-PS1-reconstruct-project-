@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.281`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.282`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,10 +24,10 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.281 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.281/malice-calibration.exe) |
-| v0.281 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.281/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.281/malice-calibration.cue) |
+| v0.282 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.282/malice-calibration.exe) |
+| v0.282 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.282/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.282/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.281/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.282/SHA256SUMS) · [Previous builds](downloads/).
 
 ### First play
 
@@ -39,7 +39,7 @@ Area 15 starts with an intentional eclipse introduction: about 22 seconds at 60 
 
 **Inspect Alice’s face:** select Area 6 / 1 / 5, let the introductory riddle finish and advance the three revealed tutorial pages with Cross. At the stationary starting point, tap Select to zoom and hold R1 until the face is visible. See the [open-eye and partial-lid evidence](docs/alice-eye-silhouette-v236.md).
 
-**Current validation:** 242 native route checks per format, 362 native views, exact camera/combat records and 18,836 actual endurance updates. [Opponent material proof](verification/test-foe-warm-v281.log). [Clean build](verification/verify-v281-build.log) confirms reproducible EXE/BIN/CUE.
+**Current validation:** 242 native full-route controls and 1,280 measured camera states per format; 18,836 actual endurance updates. [Camera proof](verification/test-skull-camera-v282.log). [Clean build](verification/verify-v282-build.log) confirms reproducible EXE/BIN/CUE.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -59,7 +59,7 @@ Seven of seven **documented selector codes** have partial playable studies. This
 
 **Reference audio:** [Unofficial offline jukebox](audio/jukebox/README.md), kept separate from the playable build. Four candidate effects and one unattributed montage excerpt are preserved as supplied reference audio, not an official soundtrack. To listen offline, extract the full project ZIP or repository and open `audio/jukebox/index.html` in your browser, keeping its adjacent audio files in place.
 
-**Latest milestone (v0.281, meadow opponent):** Warmer amber reverse facets and mallet; pale face, cross, animation and combat unchanged. [Evidence notes](docs/foe-warm-v281.md).
+**Latest milestone (v0.282, skull bank):** Continuous corrected camera line of sight; original reconstructed geometry, collision and controls preserved. [Evidence notes](docs/skull-camera-v282.md).
 
 **Next:** verify blocked movement in other areas and collision behavior, and continue evidence-guided character, scene and interface refinement. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 

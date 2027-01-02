@@ -1,0 +1,662 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v282-skull-camera3/build/malice-calibration.cue[+cue] (1973328 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:11:14
+End 00:13:14 (sector 989)
+CheckCdrom: missing lic sector?
+CD-ROM Label: MALICE_CALIBRATION              
+CD-ROM ID: MALICEEXE
+CD-ROM EXE Name: MALICE.EXE;1
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+manual booting 'MALICE.EXE;1' pc=80090978
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+PASS V2 native title route traverses pillar, bridge, ramp, orb and beam
+PASS V2 24-second title phase and blinking upper demo label
+PASS V2 attract loops to New Game with no packet overflow
+PASS C selector shows 6 observed subcontinent values, 4 type/level examples, 16 area values
+PASS C title attract, selector row and observed code, unavailable guard, Continue preview
+move z 240 -> 680 pad=0 frames 2906 polys 455
+jump y -130 jumps 1 vy -2
+PASS jump/landing and orbit yaw 960, frames 2986, overflow 0
+PASS obstacle collision x 319 z 790 blocked 25 ticks
+PASS 600 emulated VBlanks, game ticks 300 max polygons 755, packet overflow 0
+PASS zoom and 3 model angles, yaw 2048
+PASS held-out camera view at player x187 z226
+PASS forest close-trunk approach and turn, x374 z292 clip events13499 polys438 overflow0
+PASS forest stability 600 VBlanks, updates 200 max polygons1070 overflow0
+warning approach x1001 z1106 flag1
+PASS striped barrier collision and warning at x1001 z1326
+PASS B double jump: quick tap peak 282, late tap peak 202
+PASS B L1 camera behind heading 1024
+PASS B R2 modifier: square/circle orbit, X distance, triangle lookaround
+PASS B square kick pose (no mushroom enemy yet)
+PASS B normal face blink frame 4483
+PASS B mode returns to separate A controls
+PASS A sandbox returns to C UI preview
+PASS C selector 6/1/2 loads partial cat forest
+PASS C cat flip lands; 5/5 distinct crystals collected mask 1f x-528 z883
+PASS C cat 600 VBlanks 600 ticks max 424 polys overflow 0
+PASS C cat reset restores five crystals
+PASS C cutaway duration 510 emulated VBlanks
+PASS C nest camera, caption, bird silhouette, freeze and return x0 z2500 mask 26, max 565 polys
+PASS C later clearing crystal collected, x176 z3501 mask 66, one nest visit
+witch path x176 z5415 mask 3e6
+PASS C witch 600 VBlanks, updates 300 max polygons 1315 overflow 0
+PASS C spore and mushroom cutaway 540 VBlanks, page9 auto return, player frozen
+PASS C eleven observed main dialogue pages, input freeze, return x0 z6108 mask 7e6
+PASS C circle startle and square swipe distinct edge-triggered actions
+PASS C witch doorway solid, no repeated dialogue at door x0 z6680
+PASS C witch revisit missing-ingredients response, quest not invented
+mushroom launch x-638 z6097 y0
+mushroom first x-836 z6097 y-80 landings 1
+mushroom second x-1056 z6097 y-155 landings 2
+mushroom third x-1221 z6207 y-225 landings 3
+PASS C three ascending mushroom landings (-80,-155,-225), walk off to ground
+side route x-4268 z5954 mask1ffe6
+PASS C side route, ivy arch and six additional pickups
+pond first x-4587 z5954 y-18 landings 1
+pond second x-4972 z5954 y-18 landings 2
+pond cluster x-5214 z5954 y-18
+pond cap x-5423 z5954 y-108 landings 3
+PASS C pond edge contact, two lily pads, and raised blue platform
+PASS C pond 600 VBlanks, updates 300 max polygons 929 overflow 0
+PASS C reset clears extension gems, nest script and witch pages
+PASS C trunk collision and camera turn x-561 z850
+PASS C return to title then A restores terrain atlas
+PASS C selector 6/1/5 loads riddle intro
+PASS C intro first riddle caption and normal-input lock
+PASS C intro second riddle caption and camera pullback
+PASS C timed cinematic returns to normal tutorial without extra game state
+PASS C three observed Bat tutorial pages and input freeze
+PASS C Square slash misses behind Alice
+PASS C Square forward hit on provisional creature
+PASS C Circle proximity quake reaches behind Alice
+day gem x-165 z611 mask1
+CAM gem yaw=0 angle=3264 eye=343,-498,457 blocked=1
+PASS C daylight gem and tree collision
+day cap x781 z611 y-68 landings1
+PASS C jump onto red cap from shore
+PASS C ride invitation and input lock on cap
+PASS C daylight 600 VBlanks updates 120 max polygons 1372 overflow 0
+PASS C boosted cap jump catches flying creature
+HAZE early tick=108 level=43 cutoff=2620 columns=0 tiles=41
+FLY pose 3 phase=2044 tip=114 span=436 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 4 phase=2469 tip=-136 span=510 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 5 phase=2894 tip=-280 span=206 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 6 phase=3319 tip=-290 span=64 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 7 phase=3744 tip=-260 span=270 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 0 phase=73 tip=-78 span=556 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 1 phase=923 tip=235 span=26 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 2 phase=1348 tip=215 span=48 polys=74 grip=0 wings=3 hash=b85f9dfc
+FLY 74 distinct update samples, eight phase bins, tip -293..236 span 4..570 max polygons 82, exact grip
+HAZE transition 47 updates maximum step 127 of 4096, max polygons 1265
+HAZE flight tick=400 level=4096 cutoff=720 columns=3 tiles=1
+PASS C attached flight toward islands under normal input
+PASS C release above first island
+FERNS landing mask=f polys=126 far=0 camera=1560,-730,1320
+PASS C first island touchdown and fourth crystal
+key island x2214 z1600 y-180 index2 keys1 lands2
+PASS C jump across gap to adjacent key island
+PASS C unique local key pickup and HUD count
+return island x1939 z1600 y-230 index1 lands3
+PASS C return jump to first island retains key
+west island x1466 z1721 y-270 index4 lands4
+PASS C westward jump to third local cap
+PASS C local void safety reset (provisional)
+PASS C ride state resets with stage
+day ledge x-110 z963 y-55 nest0
+PASS C jump onto branch-side ledge behind tree
+PASS C landing on red lobes triggers local effect
+nest clear x-231 z963 y-85 state2 lands2 clears1
+PASS C white crescent effect and empty wicker opening
+PASS C empty nest persists during camera orbit
+hill center x319 z2250 y-129 mask34 seen1
+hill end x440 z2371 y-96 mask74
+PASS C behind-tree route and three yellow mound crystals
+bone x440 z3339 y-30 keys1 mask2 land1 page5
+PASS C cold shore-to-bone key collection count 1
+skull bank x440 z3581 y0 key1 seen1
+PASS C key caption permits moving and jump to skull bank
+PASS C attempted eye approach leaves unverified socket key untouched
+SKULLSTATE side 0 1 frame 12972 root 1001 0 3636 yaw 0 hp 5 keys 2 eye 1001 -490 3106 blocked 0 bytes 47304 drop 0
+SKULLSTATE side 0 2 frame 12973 root 1001 0 3636 yaw 32 hp 5 keys 2 eye 975 -490 3107 blocked 0 bytes 47144 drop 0
+SKULLSTATE side 0 3 frame 12974 root 1001 0 3636 yaw 64 hp 5 keys 2 eye 949 -490 3109 blocked 0 bytes 46428 drop 0
+SKULLSTATE side 0 4 frame 12975 root 1001 0 3636 yaw 96 hp 5 keys 2 eye 923 -490 3112 blocked 0 bytes 46308 drop 0
+SKULLSTATE side 0 5 frame 12976 root 1001 0 3636 yaw 128 hp 5 keys 2 eye 898 -490 3116 blocked 0 bytes 46188 drop 0
+SKULLSTATE side 0 6 frame 12977 root 1001 0 3636 yaw 160 hp 5 keys 2 eye 872 -490 3122 blocked 0 bytes 45660 drop 0
+SKULLSTATE side 0 7 frame 12978 root 1001 0 3636 yaw 192 hp 5 keys 2 eye 864 -490 3129 blocked 1 bytes 46012 drop 0
+SKULLSTATE side 0 8 frame 12979 root 1001 0 3636 yaw 224 hp 5 keys 2 eye 864 -490 3137 blocked 1 bytes 45944 drop 0
+SKULLSTATE side 0 9 frame 12980 root 1001 0 3636 yaw 256 hp 5 keys 2 eye 864 -490 3146 blocked 1 bytes 45896 drop 0
+SKULLSTATE side 0 10 frame 12981 root 1001 0 3636 yaw 288 hp 5 keys 2 eye 864 -490 3157 blocked 1 bytes 45648 drop 0
+SKULLSTATE side 0 11 frame 12982 root 1001 0 3636 yaw 320 hp 5 keys 2 eye 864 -490 3168 blocked 1 bytes 45652 drop 0
+SKULLSTATE side 0 12 frame 12983 root 1001 0 3636 yaw 352 hp 5 keys 2 eye 864 -490 3181 blocked 1 bytes 45364 drop 0
+SKULLSTATE side 0 13 frame 12984 root 1001 0 3636 yaw 384 hp 5 keys 2 eye 864 -490 3195 blocked 1 bytes 45776 drop 0
+SKULLSTATE side 0 14 frame 12985 root 1001 0 3636 yaw 416 hp 5 keys 2 eye 864 -490 3210 blocked 1 bytes 45808 drop 0
+SKULLSTATE side 0 15 frame 12986 root 1001 0 3636 yaw 448 hp 5 keys 2 eye 864 -490 3226 blocked 1 bytes 45580 drop 0
+SKULLSTATE side 0 16 frame 12987 root 1001 0 3636 yaw 480 hp 5 keys 2 eye 864 -490 3242 blocked 1 bytes 45148 drop 0
+SKULLSTATE side 0 17 frame 12988 root 1001 0 3636 yaw 512 hp 5 keys 2 eye 864 -490 3260 blocked 1 bytes 45128 drop 0
+SKULLSTATE side 0 18 frame 12989 root 1001 0 3636 yaw 544 hp 5 keys 2 eye 864 -490 3279 blocked 1 bytes 44956 drop 0
+SKULLSTATE side 0 19 frame 12990 root 1001 0 3636 yaw 576 hp 5 keys 2 eye 864 -490 3299 blocked 1 bytes 44488 drop 0
+SKULLSTATE side 0 20 frame 12991 root 1001 0 3636 yaw 608 hp 5 keys 2 eye 864 -490 3319 blocked 1 bytes 44120 drop 0
+SKULLSTATE side 0 21 frame 12992 root 1001 0 3636 yaw 640 hp 5 keys 2 eye 864 -490 3341 blocked 1 bytes 43720 drop 0
+SKULLSTATE side 0 22 frame 12993 root 1001 0 3636 yaw 672 hp 5 keys 2 eye 864 -490 3363 blocked 1 bytes 43136 drop 0
+SKULLSTATE side 0 23 frame 12994 root 1001 0 3636 yaw 704 hp 5 keys 2 eye 864 -490 3385 blocked 1 bytes 42736 drop 0
+SKULLSTATE side 0 24 frame 12995 root 1001 0 3636 yaw 736 hp 5 keys 2 eye 864 -490 3409 blocked 1 bytes 42388 drop 0
+SKULLSTATE side 0 25 frame 12996 root 1001 0 3636 yaw 768 hp 5 keys 2 eye 864 -490 3433 blocked 1 bytes 42716 drop 0
+SKULLSTATE side 0 26 frame 12997 root 1001 0 3636 yaw 800 hp 5 keys 2 eye 864 -490 3457 blocked 1 bytes 41236 drop 0
+SKULLSTATE side 0 27 frame 12998 root 1001 0 3636 yaw 832 hp 5 keys 2 eye 864 -490 3482 blocked 1 bytes 40176 drop 0
+SKULLSTATE side 0 28 frame 12999 root 1001 0 3636 yaw 864 hp 5 keys 2 eye 864 -490 3507 blocked 1 bytes 39820 drop 0
+SKULLSTATE side 0 29 frame 13000 root 1001 0 3636 yaw 896 hp 5 keys 2 eye 864 -490 3533 blocked 1 bytes 39136 drop 0
+SKULLSTATE side 0 30 frame 13001 root 1001 0 3636 yaw 928 hp 5 keys 2 eye 864 -490 3558 blocked 1 bytes 40572 drop 0
+SKULLSTATE side 0 31 frame 13002 root 1001 0 3636 yaw 960 hp 5 keys 2 eye 864 -490 3584 blocked 1 bytes 41508 drop 0
+SKULLSTATE side 0 32 frame 13003 root 1001 0 3636 yaw 992 hp 5 keys 2 eye 864 -490 3610 blocked 1 bytes 39464 drop 0
+SKULLSTATE side 0 33 frame 13004 root 1001 0 3636 yaw 1024 hp 5 keys 2 eye 864 -490 3636 blocked 1 bytes 32252 drop 0
+SKULLSTATE side 0 34 frame 13005 root 1001 0 3636 yaw 1056 hp 5 keys 2 eye 864 -490 3663 blocked 1 bytes 29852 drop 0
+SKULLSTATE side 0 35 frame 13006 root 1001 0 3636 yaw 1088 hp 5 keys 2 eye 864 -490 3689 blocked 1 bytes 28892 drop 0
+SKULLSTATE side 0 36 frame 13007 root 1001 0 3636 yaw 1120 hp 5 keys 2 eye 864 -490 3715 blocked 1 bytes 28612 drop 0
+SKULLSTATE side 0 37 frame 13008 root 1001 0 3636 yaw 1152 hp 5 keys 2 eye 864 -490 3740 blocked 1 bytes 28428 drop 0
+SKULLSTATE side 0 38 frame 13009 root 1001 0 3636 yaw 1184 hp 5 keys 2 eye 864 -490 3766 blocked 1 bytes 28776 drop 0
+SKULLSTATE side 0 39 frame 13010 root 1001 0 3636 yaw 1216 hp 5 keys 2 eye 864 -490 3791 blocked 1 bytes 29140 drop 0
+SKULLSTATE side 0 40 frame 13011 root 1001 0 3636 yaw 1248 hp 5 keys 2 eye 864 -490 3816 blocked 1 bytes 29152 drop 0
+SKULLSTATE side 0 41 frame 13012 root 1001 0 3636 yaw 1280 hp 5 keys 2 eye 864 -490 3840 blocked 1 bytes 29708 drop 0
+SKULLSTATE side 0 42 frame 13013 root 1001 0 3636 yaw 1312 hp 5 keys 2 eye 864 -490 3864 blocked 1 bytes 29848 drop 0
+SKULLSTATE side 0 43 frame 13014 root 1001 0 3636 yaw 1344 hp 5 keys 2 eye 864 -490 3888 blocked 1 bytes 30316 drop 0
+SKULLSTATE side 0 44 frame 13015 root 1001 0 3636 yaw 1376 hp 5 keys 2 eye 864 -490 3910 blocked 1 bytes 30560 drop 0
+SKULLSTATE side 0 45 frame 13016 root 1001 0 3636 yaw 1408 hp 5 keys 2 eye 864 -490 3932 blocked 1 bytes 31300 drop 0
+SKULLSTATE side 0 46 frame 13017 root 1001 0 3636 yaw 1440 hp 5 keys 2 eye 864 -490 3954 blocked 1 bytes 32140 drop 0
+SKULLSTATE side 0 47 frame 13018 root 1001 0 3636 yaw 1472 hp 5 keys 2 eye 864 -490 3974 blocked 1 bytes 32684 drop 0
+SKULLSTATE side 0 48 frame 13019 root 1001 0 3636 yaw 1504 hp 5 keys 2 eye 864 -490 3994 blocked 1 bytes 34064 drop 0
+SKULLSTATE side 0 49 frame 13020 root 1001 0 3636 yaw 1536 hp 5 keys 2 eye 864 -490 4013 blocked 1 bytes 34312 drop 0
+SKULLSTATE side 0 50 frame 13021 root 1001 0 3636 yaw 1568 hp 5 keys 2 eye 864 -490 4031 blocked 1 bytes 36072 drop 0
+SKULLSTATE side 0 51 frame 13022 root 1001 0 3636 yaw 1600 hp 5 keys 2 eye 864 -490 4047 blocked 1 bytes 37380 drop 0
+SKULLSTATE side 0 52 frame 13023 root 1001 0 3636 yaw 1632 hp 5 keys 2 eye 864 -490 4063 blocked 1 bytes 39580 drop 0
+SKULLSTATE side 0 53 frame 13024 root 1001 0 3636 yaw 1664 hp 5 keys 2 eye 864 -490 4078 blocked 1 bytes 43272 drop 0
+SKULLSTATE side 0 54 frame 13025 root 1001 0 3636 yaw 1696 hp 5 keys 2 eye 864 -490 4092 blocked 1 bytes 46004 drop 0
+SKULLSTATE side 0 55 frame 13026 root 1001 0 3636 yaw 1728 hp 5 keys 2 eye 864 -490 4105 blocked 1 bytes 47884 drop 0
+SKULLSTATE side 0 56 frame 13027 root 1001 0 3636 yaw 1760 hp 5 keys 2 eye 864 -490 4116 blocked 1 bytes 49032 drop 0
+SKULLSTATE side 0 57 frame 13028 root 1001 0 3636 yaw 1792 hp 5 keys 2 eye 864 -490 4127 blocked 1 bytes 49704 drop 0
+SKULLSTATE side 0 58 frame 13029 root 1001 0 3636 yaw 1824 hp 5 keys 2 eye 864 -490 4136 blocked 1 bytes 49868 drop 0
+SKULLSTATE side 0 59 frame 13030 root 1001 0 3636 yaw 1856 hp 5 keys 2 eye 864 -490 4144 blocked 1 bytes 49996 drop 0
+SKULLSTATE side 0 60 frame 13031 root 1001 0 3636 yaw 1888 hp 5 keys 2 eye 872 -490 4151 blocked 0 bytes 50000 drop 0
+SKULLSTATE side 0 61 frame 13032 root 1001 0 3636 yaw 1920 hp 5 keys 2 eye 898 -490 4157 blocked 0 bytes 51440 drop 0
+SKULLSTATE side 0 62 frame 13033 root 1001 0 3636 yaw 1952 hp 5 keys 2 eye 923 -490 4161 blocked 0 bytes 53808 drop 0
+SKULLSTATE side 0 63 frame 13034 root 1001 0 3636 yaw 1984 hp 5 keys 2 eye 949 -490 4164 blocked 0 bytes 53804 drop 0
+SKULLSTATE side 0 64 frame 13035 root 1001 0 3636 yaw 2016 hp 5 keys 2 eye 975 -490 4166 blocked 0 bytes 54020 drop 0
+SKULLSTATE side 0 65 frame 13036 root 1001 0 3636 yaw 2048 hp 5 keys 2 eye 1001 -490 4166 blocked 0 bytes 54464 drop 0
+SKULLSTATE side 0 66 frame 13037 root 1001 0 3636 yaw 2080 hp 5 keys 2 eye 1028 -490 4166 blocked 0 bytes 54792 drop 0
+SKULLSTATE side 0 67 frame 13038 root 1001 0 3636 yaw 2112 hp 5 keys 2 eye 1054 -490 4164 blocked 0 bytes 54708 drop 0
+SKULLSTATE side 0 68 frame 13039 root 1001 0 3636 yaw 2144 hp 5 keys 2 eye 1080 -490 4161 blocked 0 bytes 55316 drop 0
+SKULLSTATE side 0 69 frame 13040 root 1001 0 3636 yaw 2176 hp 5 keys 2 eye 1105 -490 4157 blocked 0 bytes 54464 drop 0
+SKULLSTATE side 0 70 frame 13041 root 1001 0 3636 yaw 2208 hp 5 keys 2 eye 1131 -490 4151 blocked 0 bytes 54988 drop 0
+SKULLSTATE side 0 71 frame 13042 root 1001 0 3636 yaw 2240 hp 5 keys 2 eye 1156 -490 4144 blocked 0 bytes 54820 drop 0
+SKULLSTATE side 0 72 frame 13043 root 1001 0 3636 yaw 2272 hp 5 keys 2 eye 1181 -490 4136 blocked 0 bytes 55292 drop 0
+SKULLSTATE side 0 73 frame 13044 root 1001 0 3636 yaw 2304 hp 5 keys 2 eye 1205 -490 4127 blocked 0 bytes 54784 drop 0
+SKULLSTATE side 0 74 frame 13045 root 1001 0 3636 yaw 2336 hp 5 keys 2 eye 1229 -490 4116 blocked 0 bytes 55760 drop 0
+SKULLSTATE side 0 75 frame 13046 root 1001 0 3636 yaw 2368 hp 5 keys 2 eye 1253 -490 4105 blocked 0 bytes 55804 drop 0
+SKULLSTATE side 0 76 frame 13047 root 1001 0 3636 yaw 2400 hp 5 keys 2 eye 1275 -490 4092 blocked 0 bytes 56572 drop 0
+SKULLSTATE side 0 77 frame 13048 root 1001 0 3636 yaw 2432 hp 5 keys 2 eye 1297 -490 4078 blocked 0 bytes 57056 drop 0
+SKULLSTATE side 0 78 frame 13049 root 1001 0 3636 yaw 2464 hp 5 keys 2 eye 1319 -490 4063 blocked 0 bytes 57608 drop 0
+SKULLSTATE side 0 79 frame 13050 root 1001 0 3636 yaw 2496 hp 5 keys 2 eye 1339 -490 4047 blocked 0 bytes 57856 drop 0
+SKULLSTATE side 0 80 frame 13051 root 1001 0 3636 yaw 2528 hp 5 keys 2 eye 1359 -490 4031 blocked 0 bytes 58304 drop 0
+SKULLSTATE side 0 81 frame 13052 root 1001 0 3636 yaw 2560 hp 5 keys 2 eye 1378 -490 4013 blocked 0 bytes 59176 drop 0
+SKULLSTATE side 0 82 frame 13053 root 1001 0 3636 yaw 2592 hp 5 keys 2 eye 1396 -490 3994 blocked 0 bytes 57352 drop 0
+SKULLSTATE side 0 83 frame 13054 root 1001 0 3636 yaw 2624 hp 5 keys 2 eye 1412 -490 3974 blocked 0 bytes 56240 drop 0
+SKULLSTATE side 0 84 frame 13055 root 1001 0 3636 yaw 2656 hp 5 keys 2 eye 1428 -490 3954 blocked 0 bytes 55652 drop 0
+SKULLSTATE side 0 85 frame 13056 root 1001 0 3636 yaw 2688 hp 5 keys 2 eye 1443 -490 3932 blocked 0 bytes 56324 drop 0
+SKULLSTATE side 0 86 frame 13057 root 1001 0 3636 yaw 2720 hp 5 keys 2 eye 1457 -490 3910 blocked 0 bytes 54788 drop 0
+SKULLSTATE side 0 87 frame 13058 root 1001 0 3636 yaw 2752 hp 5 keys 2 eye 1470 -490 3888 blocked 0 bytes 52704 drop 0
+SKULLSTATE side 0 88 frame 13059 root 1001 0 3636 yaw 2784 hp 5 keys 2 eye 1481 -490 3864 blocked 0 bytes 51056 drop 0
+SKULLSTATE side 0 89 frame 13060 root 1001 0 3636 yaw 2816 hp 5 keys 2 eye 1492 -490 3840 blocked 0 bytes 50772 drop 0
+SKULLSTATE side 0 90 frame 13061 root 1001 0 3636 yaw 2848 hp 5 keys 2 eye 1501 -490 3816 blocked 0 bytes 50312 drop 0
+SKULLSTATE side 0 91 frame 13062 root 1001 0 3636 yaw 2880 hp 5 keys 2 eye 1509 -490 3791 blocked 0 bytes 48988 drop 0
+SKULLSTATE side 0 92 frame 13063 root 1001 0 3636 yaw 2912 hp 5 keys 2 eye 1516 -490 3766 blocked 0 bytes 48916 drop 0
+SKULLSTATE side 0 93 frame 13064 root 1001 0 3636 yaw 2944 hp 5 keys 2 eye 1522 -490 3740 blocked 0 bytes 48692 drop 0
+SKULLSTATE side 0 94 frame 13065 root 1001 0 3636 yaw 2976 hp 5 keys 2 eye 1526 -490 3715 blocked 0 bytes 48648 drop 0
+SKULLSTATE side 0 95 frame 13066 root 1001 0 3636 yaw 3008 hp 5 keys 2 eye 1529 -490 3689 blocked 0 bytes 48744 drop 0
+SKULLSTATE side 0 96 frame 13067 root 1001 0 3636 yaw 3040 hp 5 keys 2 eye 1531 -490 3663 blocked 0 bytes 48384 drop 0
+SKULLSTATE side 0 97 frame 13068 root 1001 0 3636 yaw 3072 hp 5 keys 2 eye 1531 -490 3636 blocked 0 bytes 48044 drop 0
+SKULLSTATE side 0 98 frame 13069 root 1001 0 3636 yaw 3104 hp 5 keys 2 eye 1531 -490 3610 blocked 0 bytes 47516 drop 0
+SKULLSTATE side 0 99 frame 13070 root 1001 0 3636 yaw 3136 hp 5 keys 2 eye 1529 -490 3584 blocked 0 bytes 47668 drop 0
+SKULLSTATE side 0 100 frame 13071 root 1001 0 3636 yaw 3168 hp 5 keys 2 eye 1526 -490 3558 blocked 0 bytes 47480 drop 0
+SKULLSTATE side 0 101 frame 13072 root 1001 0 3636 yaw 3200 hp 5 keys 2 eye 1522 -490 3533 blocked 0 bytes 48104 drop 0
+SKULLSTATE side 0 102 frame 13073 root 1001 0 3636 yaw 3232 hp 5 keys 2 eye 1516 -490 3507 blocked 0 bytes 47268 drop 0
+SKULLSTATE side 0 103 frame 13074 root 1001 0 3636 yaw 3264 hp 5 keys 2 eye 1509 -490 3482 blocked 0 bytes 47120 drop 0
+SKULLSTATE side 0 104 frame 13075 root 1001 0 3636 yaw 3296 hp 5 keys 2 eye 1501 -490 3457 blocked 0 bytes 47044 drop 0
+SKULLSTATE side 0 105 frame 13076 root 1001 0 3636 yaw 3328 hp 5 keys 2 eye 1492 -490 3433 blocked 0 bytes 46856 drop 0
+SKULLSTATE side 0 106 frame 13077 root 1001 0 3636 yaw 3360 hp 5 keys 2 eye 1481 -490 3409 blocked 0 bytes 46836 drop 0
+SKULLSTATE side 0 107 frame 13078 root 1001 0 3636 yaw 3392 hp 5 keys 2 eye 1470 -490 3385 blocked 0 bytes 46760 drop 0
+SKULLSTATE side 0 108 frame 13079 root 1001 0 3636 yaw 3424 hp 5 keys 2 eye 1457 -490 3363 blocked 0 bytes 46488 drop 0
+SKULLSTATE side 0 109 frame 13080 root 1001 0 3636 yaw 3456 hp 5 keys 2 eye 1443 -490 3341 blocked 0 bytes 45956 drop 0
+SKULLSTATE side 0 110 frame 13081 root 1001 0 3636 yaw 3488 hp 5 keys 2 eye 1428 -490 3319 blocked 0 bytes 46280 drop 0
+SKULLSTATE side 0 111 frame 13082 root 1001 0 3636 yaw 3520 hp 5 keys 2 eye 1412 -490 3299 blocked 0 bytes 49124 drop 0
+SKULLSTATE side 0 112 frame 13083 root 1001 0 3636 yaw 3552 hp 5 keys 2 eye 1396 -490 3279 blocked 0 bytes 51456 drop 0
+SKULLSTATE side 0 113 frame 13084 root 1001 0 3636 yaw 3584 hp 5 keys 2 eye 1378 -490 3260 blocked 0 bytes 53172 drop 0
+SKULLSTATE side 0 114 frame 13085 root 1001 0 3636 yaw 3616 hp 5 keys 2 eye 1359 -490 3242 blocked 0 bytes 53800 drop 0
+SKULLSTATE side 0 115 frame 13086 root 1001 0 3636 yaw 3648 hp 5 keys 2 eye 1339 -490 3226 blocked 0 bytes 53976 drop 0
+SKULLSTATE side 0 116 frame 13087 root 1001 0 3636 yaw 3680 hp 5 keys 2 eye 1319 -490 3210 blocked 0 bytes 53872 drop 0
+SKULLSTATE side 0 117 frame 13088 root 1001 0 3636 yaw 3712 hp 5 keys 2 eye 1297 -490 3195 blocked 0 bytes 53300 drop 0
+SKULLSTATE side 0 118 frame 13089 root 1001 0 3636 yaw 3744 hp 5 keys 2 eye 1275 -490 3181 blocked 0 bytes 52732 drop 0
+SKULLSTATE side 0 119 frame 13090 root 1001 0 3636 yaw 3776 hp 5 keys 2 eye 1253 -490 3168 blocked 0 bytes 51856 drop 0
+SKULLSTATE side 0 120 frame 13091 root 1001 0 3636 yaw 3808 hp 5 keys 2 eye 1229 -490 3157 blocked 0 bytes 51436 drop 0
+SKULLSTATE side 0 121 frame 13092 root 1001 0 3636 yaw 3840 hp 5 keys 2 eye 1205 -490 3146 blocked 0 bytes 50704 drop 0
+SKULLSTATE side 0 122 frame 13093 root 1001 0 3636 yaw 3872 hp 5 keys 2 eye 1181 -490 3137 blocked 0 bytes 49760 drop 0
+SKULLSTATE side 0 123 frame 13094 root 1001 0 3636 yaw 3904 hp 5 keys 2 eye 1156 -490 3129 blocked 0 bytes 49380 drop 0
+SKULLSTATE side 0 124 frame 13095 root 1001 0 3636 yaw 3936 hp 5 keys 2 eye 1131 -490 3122 blocked 0 bytes 48844 drop 0
+SKULLSTATE side 0 125 frame 13096 root 1001 0 3636 yaw 3968 hp 5 keys 2 eye 1105 -490 3116 blocked 0 bytes 48824 drop 0
+SKULLSTATE side 0 126 frame 13097 root 1001 0 3636 yaw 4000 hp 5 keys 2 eye 1080 -490 3112 blocked 0 bytes 48820 drop 0
+SKULLSTATE side 0 127 frame 13098 root 1001 0 3636 yaw 4032 hp 5 keys 2 eye 1054 -490 3109 blocked 0 bytes 48064 drop 0
+SKULLSTATE side 0 128 frame 13099 root 1001 0 3636 yaw 4064 hp 5 keys 2 eye 1028 -490 3107 blocked 0 bytes 47252 drop 0
+SKULLPEAK side 0 59176 130
+SKULLSTATE side 1 1 frame 13105 root 1001 0 3636 yaw 0 hp 5 keys 2 eye 1001 -360 3256 blocked 0 bytes 44740 drop 0
+SKULLSTATE side 1 2 frame 13106 root 1001 0 3636 yaw 32 hp 5 keys 2 eye 983 -360 3257 blocked 0 bytes 44492 drop 0
+SKULLSTATE side 1 3 frame 13107 root 1001 0 3636 yaw 64 hp 5 keys 2 eye 964 -360 3258 blocked 0 bytes 44480 drop 0
+SKULLSTATE side 1 4 frame 13108 root 1001 0 3636 yaw 96 hp 5 keys 2 eye 946 -360 3260 blocked 0 bytes 44740 drop 0
+SKULLSTATE side 1 5 frame 13109 root 1001 0 3636 yaw 128 hp 5 keys 2 eye 927 -360 3264 blocked 0 bytes 44224 drop 0
+SKULLSTATE side 1 6 frame 13110 root 1001 0 3636 yaw 160 hp 5 keys 2 eye 909 -360 3268 blocked 0 bytes 44412 drop 0
+SKULLSTATE side 1 7 frame 13111 root 1001 0 3636 yaw 192 hp 5 keys 2 eye 891 -360 3273 blocked 0 bytes 44244 drop 0
+SKULLSTATE side 1 8 frame 13112 root 1001 0 3636 yaw 224 hp 5 keys 2 eye 873 -360 3278 blocked 0 bytes 43872 drop 0
+SKULLSTATE side 1 9 frame 13113 root 1001 0 3636 yaw 256 hp 5 keys 2 eye 864 -360 3285 blocked 1 bytes 44260 drop 0
+SKULLSTATE side 1 10 frame 13114 root 1001 0 3636 yaw 288 hp 5 keys 2 eye 864 -360 3292 blocked 1 bytes 43980 drop 0
+SKULLSTATE side 1 11 frame 13115 root 1001 0 3636 yaw 320 hp 5 keys 2 eye 864 -360 3301 blocked 1 bytes 43908 drop 0
+SKULLSTATE side 1 12 frame 13116 root 1001 0 3636 yaw 352 hp 5 keys 2 eye 864 -360 3310 blocked 1 bytes 43972 drop 0
+SKULLSTATE side 1 13 frame 13117 root 1001 0 3636 yaw 384 hp 5 keys 2 eye 864 -360 3320 blocked 1 bytes 44132 drop 0
+SKULLSTATE side 1 14 frame 13118 root 1001 0 3636 yaw 416 hp 5 keys 2 eye 864 -360 3330 blocked 1 bytes 43876 drop 0
+SKULLSTATE side 1 15 frame 13119 root 1001 0 3636 yaw 448 hp 5 keys 2 eye 864 -360 3342 blocked 1 bytes 44012 drop 0
+SKULLSTATE side 1 16 frame 13120 root 1001 0 3636 yaw 480 hp 5 keys 2 eye 864 -360 3354 blocked 1 bytes 44052 drop 0
+SKULLSTATE side 1 17 frame 13121 root 1001 0 3636 yaw 512 hp 5 keys 2 eye 864 -360 3367 blocked 1 bytes 43524 drop 0
+SKULLSTATE side 1 18 frame 13122 root 1001 0 3636 yaw 544 hp 5 keys 2 eye 864 -360 3380 blocked 1 bytes 43540 drop 0
+SKULLSTATE side 1 19 frame 13123 root 1001 0 3636 yaw 576 hp 5 keys 2 eye 864 -360 3394 blocked 1 bytes 43364 drop 0
+SKULLSTATE side 1 20 frame 13124 root 1001 0 3636 yaw 608 hp 5 keys 2 eye 864 -360 3409 blocked 1 bytes 43336 drop 0
+SKULLSTATE side 1 21 frame 13125 root 1001 0 3636 yaw 640 hp 5 keys 2 eye 864 -360 3424 blocked 1 bytes 43312 drop 0
+SKULLSTATE side 1 22 frame 13126 root 1001 0 3636 yaw 672 hp 5 keys 2 eye 864 -360 3440 blocked 1 bytes 42664 drop 0
+SKULLSTATE side 1 23 frame 13127 root 1001 0 3636 yaw 704 hp 5 keys 2 eye 864 -360 3456 blocked 1 bytes 42664 drop 0
+SKULLSTATE side 1 24 frame 13128 root 1001 0 3636 yaw 736 hp 5 keys 2 eye 864 -360 3473 blocked 1 bytes 41828 drop 0
+SKULLSTATE side 1 25 frame 13129 root 1001 0 3636 yaw 768 hp 5 keys 2 eye 864 -360 3490 blocked 1 bytes 41052 drop 0
+SKULLSTATE side 1 26 frame 13130 root 1001 0 3636 yaw 800 hp 5 keys 2 eye 864 -360 3508 blocked 1 bytes 40988 drop 0
+SKULLSTATE side 1 27 frame 13131 root 1001 0 3636 yaw 832 hp 5 keys 2 eye 864 -360 3526 blocked 1 bytes 41092 drop 0
+SKULLSTATE side 1 28 frame 13132 root 1001 0 3636 yaw 864 hp 5 keys 2 eye 864 -360 3544 blocked 1 bytes 40160 drop 0
+SKULLSTATE side 1 29 frame 13133 root 1001 0 3636 yaw 896 hp 5 keys 2 eye 864 -360 3562 blocked 1 bytes 39884 drop 0
+SKULLSTATE side 1 30 frame 13134 root 1001 0 3636 yaw 928 hp 5 keys 2 eye 864 -360 3581 blocked 1 bytes 39316 drop 0
+SKULLSTATE side 1 31 frame 13135 root 1001 0 3636 yaw 960 hp 5 keys 2 eye 864 -360 3599 blocked 1 bytes 37916 drop 0
+SKULLSTATE side 1 32 frame 13136 root 1001 0 3636 yaw 992 hp 5 keys 2 eye 864 -360 3618 blocked 1 bytes 31124 drop 0
+SKULLSTATE side 1 33 frame 13137 root 1001 0 3636 yaw 1024 hp 5 keys 2 eye 864 -360 3636 blocked 1 bytes 28948 drop 0
+SKULLSTATE side 1 34 frame 13138 root 1001 0 3636 yaw 1056 hp 5 keys 2 eye 864 -360 3655 blocked 1 bytes 28416 drop 0
+SKULLSTATE side 1 35 frame 13139 root 1001 0 3636 yaw 1088 hp 5 keys 2 eye 864 -360 3674 blocked 1 bytes 27772 drop 0
+SKULLSTATE side 1 36 frame 13140 root 1001 0 3636 yaw 1120 hp 5 keys 2 eye 864 -360 3692 blocked 1 bytes 27620 drop 0
+SKULLSTATE side 1 37 frame 13141 root 1001 0 3636 yaw 1152 hp 5 keys 2 eye 864 -360 3711 blocked 1 bytes 27260 drop 0
+SKULLSTATE side 1 38 frame 13142 root 1001 0 3636 yaw 1184 hp 5 keys 2 eye 864 -360 3729 blocked 1 bytes 27668 drop 0
+SKULLSTATE side 1 39 frame 13143 root 1001 0 3636 yaw 1216 hp 5 keys 2 eye 864 -360 3747 blocked 1 bytes 27620 drop 0
+SKULLSTATE side 1 40 frame 13144 root 1001 0 3636 yaw 1248 hp 5 keys 2 eye 864 -360 3765 blocked 1 bytes 27852 drop 0
+SKULLSTATE side 1 41 frame 13145 root 1001 0 3636 yaw 1280 hp 5 keys 2 eye 864 -360 3783 blocked 1 bytes 28036 drop 0
+SKULLSTATE side 1 42 frame 13146 root 1001 0 3636 yaw 1312 hp 5 keys 2 eye 864 -360 3800 blocked 1 bytes 28436 drop 0
+SKULLSTATE side 1 43 frame 13147 root 1001 0 3636 yaw 1344 hp 5 keys 2 eye 864 -360 3817 blocked 1 bytes 29596 drop 0
+SKULLSTATE side 1 44 frame 13148 root 1001 0 3636 yaw 1376 hp 5 keys 2 eye 864 -360 3833 blocked 1 bytes 30312 drop 0
+SKULLSTATE side 1 45 frame 13149 root 1001 0 3636 yaw 1408 hp 5 keys 2 eye 864 -360 3849 blocked 1 bytes 30820 drop 0
+SKULLSTATE side 1 46 frame 13150 root 1001 0 3636 yaw 1440 hp 5 keys 2 eye 864 -360 3864 blocked 1 bytes 33524 drop 0
+SKULLSTATE side 1 47 frame 13151 root 1001 0 3636 yaw 1472 hp 5 keys 2 eye 864 -360 3879 blocked 1 bytes 35624 drop 0
+SKULLSTATE side 1 48 frame 13152 root 1001 0 3636 yaw 1504 hp 5 keys 2 eye 864 -360 3893 blocked 1 bytes 36652 drop 0
+SKULLSTATE side 1 49 frame 13153 root 1001 0 3636 yaw 1536 hp 5 keys 2 eye 864 -360 3906 blocked 1 bytes 37492 drop 0
+SKULLSTATE side 1 50 frame 13154 root 1001 0 3636 yaw 1568 hp 5 keys 2 eye 864 -360 3919 blocked 1 bytes 38508 drop 0
+SKULLSTATE side 1 51 frame 13155 root 1001 0 3636 yaw 1600 hp 5 keys 2 eye 864 -360 3931 blocked 1 bytes 38936 drop 0
+SKULLSTATE side 1 52 frame 13156 root 1001 0 3636 yaw 1632 hp 5 keys 2 eye 864 -360 3943 blocked 1 bytes 40360 drop 0
+SKULLSTATE side 1 53 frame 13157 root 1001 0 3636 yaw 1664 hp 5 keys 2 eye 864 -360 3953 blocked 1 bytes 40732 drop 0
+SKULLSTATE side 1 54 frame 13158 root 1001 0 3636 yaw 1696 hp 5 keys 2 eye 864 -360 3963 blocked 1 bytes 40720 drop 0
+SKULLSTATE side 1 55 frame 13159 root 1001 0 3636 yaw 1728 hp 5 keys 2 eye 864 -360 3972 blocked 1 bytes 40752 drop 0
+SKULLSTATE side 1 56 frame 13160 root 1001 0 3636 yaw 1760 hp 5 keys 2 eye 864 -360 3981 blocked 1 bytes 40952 drop 0
+SKULLSTATE side 1 57 frame 13161 root 1001 0 3636 yaw 1792 hp 5 keys 2 eye 864 -360 3988 blocked 1 bytes 41140 drop 0
+SKULLSTATE side 1 58 frame 13162 root 1001 0 3636 yaw 1824 hp 5 keys 2 eye 873 -360 3995 blocked 0 bytes 41720 drop 0
+SKULLSTATE side 1 59 frame 13163 root 1001 0 3636 yaw 1856 hp 5 keys 2 eye 891 -360 4000 blocked 0 bytes 43708 drop 0
+SKULLSTATE side 1 60 frame 13164 root 1001 0 3636 yaw 1888 hp 5 keys 2 eye 909 -360 4005 blocked 0 bytes 44948 drop 0
+SKULLSTATE side 1 61 frame 13165 root 1001 0 3636 yaw 1920 hp 5 keys 2 eye 927 -360 4009 blocked 0 bytes 46280 drop 0
+SKULLSTATE side 1 62 frame 13166 root 1001 0 3636 yaw 1952 hp 5 keys 2 eye 946 -360 4013 blocked 0 bytes 48092 drop 0
+SKULLSTATE side 1 63 frame 13167 root 1001 0 3636 yaw 1984 hp 5 keys 2 eye 964 -360 4015 blocked 0 bytes 50072 drop 0
+SKULLSTATE side 1 64 frame 13168 root 1001 0 3636 yaw 2016 hp 5 keys 2 eye 983 -360 4016 blocked 0 bytes 50776 drop 0
+SKULLSTATE side 1 65 frame 13169 root 1001 0 3636 yaw 2048 hp 5 keys 2 eye 1001 -360 4016 blocked 0 bytes 51304 drop 0
+SKULLSTATE side 1 66 frame 13170 root 1001 0 3636 yaw 2080 hp 5 keys 2 eye 1020 -360 4016 blocked 0 bytes 51960 drop 0
+SKULLSTATE side 1 67 frame 13171 root 1001 0 3636 yaw 2112 hp 5 keys 2 eye 1039 -360 4015 blocked 0 bytes 52972 drop 0
+SKULLSTATE side 1 68 frame 13172 root 1001 0 3636 yaw 2144 hp 5 keys 2 eye 1057 -360 4013 blocked 0 bytes 52604 drop 0
+SKULLSTATE side 1 69 frame 13173 root 1001 0 3636 yaw 2176 hp 5 keys 2 eye 1076 -360 4009 blocked 0 bytes 52384 drop 0
+SKULLSTATE side 1 70 frame 13174 root 1001 0 3636 yaw 2208 hp 5 keys 2 eye 1094 -360 4005 blocked 0 bytes 52180 drop 0
+SKULLSTATE side 1 71 frame 13175 root 1001 0 3636 yaw 2240 hp 5 keys 2 eye 1112 -360 4000 blocked 0 bytes 52176 drop 0
+SKULLSTATE side 1 72 frame 13176 root 1001 0 3636 yaw 2272 hp 5 keys 2 eye 1130 -360 3995 blocked 0 bytes 51152 drop 0
+SKULLSTATE side 1 73 frame 13177 root 1001 0 3636 yaw 2304 hp 5 keys 2 eye 1148 -360 3988 blocked 0 bytes 51492 drop 0
+SKULLSTATE side 1 74 frame 13178 root 1001 0 3636 yaw 2336 hp 5 keys 2 eye 1165 -360 3981 blocked 0 bytes 51720 drop 0
+SKULLSTATE side 1 75 frame 13179 root 1001 0 3636 yaw 2368 hp 5 keys 2 eye 1182 -360 3972 blocked 0 bytes 52124 drop 0
+SKULLSTATE side 1 76 frame 13180 root 1001 0 3636 yaw 2400 hp 5 keys 2 eye 1198 -360 3963 blocked 0 bytes 52512 drop 0
+SKULLSTATE side 1 77 frame 13181 root 1001 0 3636 yaw 2432 hp 5 keys 2 eye 1214 -360 3953 blocked 0 bytes 52932 drop 0
+SKULLSTATE side 1 78 frame 13182 root 1001 0 3636 yaw 2464 hp 5 keys 2 eye 1229 -360 3943 blocked 0 bytes 53256 drop 0
+SKULLSTATE side 1 79 frame 13183 root 1001 0 3636 yaw 2496 hp 5 keys 2 eye 1244 -360 3931 blocked 0 bytes 53888 drop 0
+SKULLSTATE side 1 80 frame 13184 root 1001 0 3636 yaw 2528 hp 5 keys 2 eye 1258 -360 3919 blocked 0 bytes 54316 drop 0
+SKULLSTATE side 1 81 frame 13185 root 1001 0 3636 yaw 2560 hp 5 keys 2 eye 1271 -360 3906 blocked 0 bytes 54308 drop 0
+SKULLSTATE side 1 82 frame 13186 root 1001 0 3636 yaw 2592 hp 5 keys 2 eye 1284 -360 3893 blocked 0 bytes 51904 drop 0
+SKULLSTATE side 1 83 frame 13187 root 1001 0 3636 yaw 2624 hp 5 keys 2 eye 1296 -360 3879 blocked 0 bytes 51260 drop 0
+SKULLSTATE side 1 84 frame 13188 root 1001 0 3636 yaw 2656 hp 5 keys 2 eye 1308 -360 3864 blocked 0 bytes 51512 drop 0
+SKULLSTATE side 1 85 frame 13189 root 1001 0 3636 yaw 2688 hp 5 keys 2 eye 1318 -360 3849 blocked 0 bytes 50780 drop 0
+SKULLSTATE side 1 86 frame 13190 root 1001 0 3636 yaw 2720 hp 5 keys 2 eye 1328 -360 3833 blocked 0 bytes 48972 drop 0
+SKULLSTATE side 1 87 frame 13191 root 1001 0 3636 yaw 2752 hp 5 keys 2 eye 1337 -360 3817 blocked 0 bytes 47996 drop 0
+SKULLSTATE side 1 88 frame 13192 root 1001 0 3636 yaw 2784 hp 5 keys 2 eye 1346 -360 3800 blocked 0 bytes 47312 drop 0
+SKULLSTATE side 1 89 frame 13193 root 1001 0 3636 yaw 2816 hp 5 keys 2 eye 1353 -360 3783 blocked 0 bytes 47012 drop 0
+SKULLSTATE side 1 90 frame 13194 root 1001 0 3636 yaw 2848 hp 5 keys 2 eye 1360 -360 3765 blocked 0 bytes 44868 drop 0
+SKULLSTATE side 1 91 frame 13195 root 1001 0 3636 yaw 2880 hp 5 keys 2 eye 1365 -360 3747 blocked 0 bytes 43964 drop 0
+SKULLSTATE side 1 92 frame 13196 root 1001 0 3636 yaw 2912 hp 5 keys 2 eye 1370 -360 3729 blocked 0 bytes 43928 drop 0
+SKULLSTATE side 1 93 frame 13197 root 1001 0 3636 yaw 2944 hp 5 keys 2 eye 1374 -360 3711 blocked 0 bytes 43884 drop 0
+SKULLSTATE side 1 94 frame 13198 root 1001 0 3636 yaw 2976 hp 5 keys 2 eye 1378 -360 3692 blocked 0 bytes 43784 drop 0
+SKULLSTATE side 1 95 frame 13199 root 1001 0 3636 yaw 3008 hp 5 keys 2 eye 1380 -360 3674 blocked 0 bytes 43524 drop 0
+SKULLSTATE side 1 96 frame 13200 root 1001 0 3636 yaw 3040 hp 5 keys 2 eye 1381 -360 3655 blocked 0 bytes 43516 drop 0
+SKULLSTATE side 1 97 frame 13201 root 1001 0 3636 yaw 3072 hp 5 keys 2 eye 1381 -360 3636 blocked 0 bytes 43296 drop 0
+SKULLSTATE side 1 98 frame 13202 root 1001 0 3636 yaw 3104 hp 5 keys 2 eye 1381 -360 3618 blocked 0 bytes 43468 drop 0
+SKULLSTATE side 1 99 frame 13203 root 1001 0 3636 yaw 3136 hp 5 keys 2 eye 1380 -360 3599 blocked 0 bytes 43340 drop 0
+SKULLSTATE side 1 100 frame 13204 root 1001 0 3636 yaw 3168 hp 5 keys 2 eye 1378 -360 3581 blocked 0 bytes 43352 drop 0
+SKULLSTATE side 1 101 frame 13205 root 1001 0 3636 yaw 3200 hp 5 keys 2 eye 1374 -360 3562 blocked 0 bytes 42844 drop 0
+SKULLSTATE side 1 102 frame 13206 root 1001 0 3636 yaw 3232 hp 5 keys 2 eye 1370 -360 3544 blocked 0 bytes 43340 drop 0
+SKULLSTATE side 1 103 frame 13207 root 1001 0 3636 yaw 3264 hp 5 keys 2 eye 1365 -360 3526 blocked 0 bytes 43452 drop 0
+SKULLSTATE side 1 104 frame 13208 root 1001 0 3636 yaw 3296 hp 5 keys 2 eye 1360 -360 3508 blocked 0 bytes 43336 drop 0
+SKULLSTATE side 1 105 frame 13209 root 1001 0 3636 yaw 3328 hp 5 keys 2 eye 1353 -360 3490 blocked 0 bytes 42940 drop 0
+SKULLSTATE side 1 106 frame 13210 root 1001 0 3636 yaw 3360 hp 5 keys 2 eye 1346 -360 3473 blocked 0 bytes 42528 drop 0
+SKULLSTATE side 1 107 frame 13211 root 1001 0 3636 yaw 3392 hp 5 keys 2 eye 1337 -360 3456 blocked 0 bytes 41636 drop 0
+SKULLSTATE side 1 108 frame 13212 root 1001 0 3636 yaw 3424 hp 5 keys 2 eye 1328 -360 3440 blocked 0 bytes 41196 drop 0
+SKULLSTATE side 1 109 frame 13213 root 1001 0 3636 yaw 3456 hp 5 keys 2 eye 1318 -360 3424 blocked 0 bytes 41164 drop 0
+SKULLSTATE side 1 110 frame 13214 root 1001 0 3636 yaw 3488 hp 5 keys 2 eye 1308 -360 3409 blocked 0 bytes 41176 drop 0
+SKULLSTATE side 1 111 frame 13215 root 1001 0 3636 yaw 3520 hp 5 keys 2 eye 1296 -360 3394 blocked 0 bytes 41292 drop 0
+SKULLSTATE side 1 112 frame 13216 root 1001 0 3636 yaw 3552 hp 5 keys 2 eye 1284 -360 3380 blocked 0 bytes 40588 drop 0
+SKULLSTATE side 1 113 frame 13217 root 1001 0 3636 yaw 3584 hp 5 keys 2 eye 1271 -360 3367 blocked 0 bytes 40156 drop 0
+SKULLSTATE side 1 114 frame 13218 root 1001 0 3636 yaw 3616 hp 5 keys 2 eye 1258 -360 3354 blocked 0 bytes 39952 drop 0
+SKULLSTATE side 1 115 frame 13219 root 1001 0 3636 yaw 3648 hp 5 keys 2 eye 1244 -360 3342 blocked 0 bytes 41280 drop 0
+SKULLSTATE side 1 116 frame 13220 root 1001 0 3636 yaw 3680 hp 5 keys 2 eye 1229 -360 3330 blocked 0 bytes 44516 drop 0
+SKULLSTATE side 1 117 frame 13221 root 1001 0 3636 yaw 3712 hp 5 keys 2 eye 1214 -360 3320 blocked 0 bytes 46176 drop 0
+SKULLSTATE side 1 118 frame 13222 root 1001 0 3636 yaw 3744 hp 5 keys 2 eye 1198 -360 3310 blocked 0 bytes 46660 drop 0
+SKULLSTATE side 1 119 frame 13223 root 1001 0 3636 yaw 3776 hp 5 keys 2 eye 1182 -360 3301 blocked 0 bytes 47040 drop 0
+SKULLSTATE side 1 120 frame 13224 root 1001 0 3636 yaw 3808 hp 5 keys 2 eye 1165 -360 3292 blocked 0 bytes 46900 drop 0
+SKULLSTATE side 1 121 frame 13225 root 1001 0 3636 yaw 3840 hp 5 keys 2 eye 1148 -360 3285 blocked 0 bytes 46304 drop 0
+SKULLSTATE side 1 122 frame 13226 root 1001 0 3636 yaw 3872 hp 5 keys 2 eye 1130 -360 3278 blocked 0 bytes 46424 drop 0
+SKULLSTATE side 1 123 frame 13227 root 1001 0 3636 yaw 3904 hp 5 keys 2 eye 1112 -360 3273 blocked 0 bytes 45588 drop 0
+SKULLSTATE side 1 124 frame 13228 root 1001 0 3636 yaw 3936 hp 5 keys 2 eye 1094 -360 3268 blocked 0 bytes 45568 drop 0
+SKULLSTATE side 1 125 frame 13229 root 1001 0 3636 yaw 3968 hp 5 keys 2 eye 1076 -360 3264 blocked 0 bytes 45580 drop 0
+SKULLSTATE side 1 126 frame 13230 root 1001 0 3636 yaw 4000 hp 5 keys 2 eye 1057 -360 3260 blocked 0 bytes 45440 drop 0
+SKULLSTATE side 1 127 frame 13231 root 1001 0 3636 yaw 4032 hp 5 keys 2 eye 1039 -360 3258 blocked 0 bytes 45120 drop 0
+SKULLSTATE side 1 128 frame 13232 root 1001 0 3636 yaw 4064 hp 5 keys 2 eye 1020 -360 3257 blocked 0 bytes 44536 drop 0
+SKULLPEAK side 1 54316 130
+grass key x1001 z4120 y0 keys2 mask6 pickups2
+PASS C second observed grass key and no duplicate on idle
+SKULLSTATE rear 0 1 frame 13341 root 1001 0 4120 yaw 0 hp 5 keys 6 eye 1001 -490 3590 blocked 0 bytes 55140 drop 0
+SKULLSTATE rear 0 2 frame 13342 root 1001 0 4120 yaw 32 hp 5 keys 6 eye 975 -490 3591 blocked 0 bytes 54936 drop 0
+SKULLSTATE rear 0 3 frame 13343 root 1001 0 4120 yaw 64 hp 5 keys 6 eye 949 -490 3593 blocked 0 bytes 54732 drop 0
+SKULLSTATE rear 0 4 frame 13344 root 1001 0 4120 yaw 96 hp 5 keys 6 eye 923 -490 3596 blocked 0 bytes 54800 drop 0
+SKULLSTATE rear 0 5 frame 13345 root 1001 0 4120 yaw 128 hp 5 keys 6 eye 898 -490 3600 blocked 0 bytes 54824 drop 0
+SKULLSTATE rear 0 6 frame 13346 root 1001 0 4120 yaw 160 hp 5 keys 6 eye 872 -490 3606 blocked 0 bytes 54740 drop 0
+SKULLSTATE rear 0 7 frame 13347 root 1001 0 4120 yaw 192 hp 5 keys 6 eye 864 -490 3613 blocked 1 bytes 54788 drop 0
+SKULLSTATE rear 0 8 frame 13348 root 1001 0 4120 yaw 224 hp 5 keys 6 eye 864 -490 3621 blocked 1 bytes 54860 drop 0
+SKULLSTATE rear 0 9 frame 13349 root 1001 0 4120 yaw 256 hp 5 keys 6 eye 864 -490 3630 blocked 1 bytes 54632 drop 0
+SKULLSTATE rear 0 10 frame 13350 root 1001 0 4120 yaw 288 hp 5 keys 6 eye 864 -490 3641 blocked 1 bytes 54276 drop 0
+SKULLSTATE rear 0 11 frame 13351 root 1001 0 4120 yaw 320 hp 5 keys 6 eye 864 -490 3652 blocked 1 bytes 53920 drop 0
+SKULLSTATE rear 0 12 frame 13352 root 1001 0 4120 yaw 352 hp 5 keys 6 eye 864 -490 3665 blocked 1 bytes 53276 drop 0
+SKULLSTATE rear 0 13 frame 13353 root 1001 0 4120 yaw 384 hp 5 keys 6 eye 864 -490 3679 blocked 1 bytes 52392 drop 0
+SKULLSTATE rear 0 14 frame 13354 root 1001 0 4120 yaw 416 hp 5 keys 6 eye 864 -490 3694 blocked 1 bytes 51576 drop 0
+SKULLSTATE rear 0 15 frame 13355 root 1001 0 4120 yaw 448 hp 5 keys 6 eye 864 -490 3710 blocked 1 bytes 51572 drop 0
+SKULLSTATE rear 0 16 frame 13356 root 1001 0 4120 yaw 480 hp 5 keys 6 eye 864 -490 3726 blocked 1 bytes 50584 drop 0
+SKULLSTATE rear 0 17 frame 13357 root 1001 0 4120 yaw 512 hp 5 keys 6 eye 864 -490 3744 blocked 1 bytes 50532 drop 0
+SKULLSTATE rear 0 18 frame 13358 root 1001 0 4120 yaw 544 hp 5 keys 6 eye 864 -490 3763 blocked 1 bytes 50012 drop 0
+SKULLSTATE rear 0 19 frame 13359 root 1001 0 4120 yaw 576 hp 5 keys 6 eye 864 -490 3783 blocked 1 bytes 49332 drop 0
+SKULLSTATE rear 0 20 frame 13360 root 1001 0 4120 yaw 608 hp 5 keys 6 eye 864 -490 3803 blocked 1 bytes 48748 drop 0
+SKULLSTATE rear 0 21 frame 13361 root 1001 0 4120 yaw 640 hp 5 keys 6 eye 864 -490 3825 blocked 1 bytes 48684 drop 0
+SKULLSTATE rear 0 22 frame 13362 root 1001 0 4120 yaw 672 hp 5 keys 6 eye 864 -490 3847 blocked 1 bytes 48116 drop 0
+SKULLSTATE rear 0 23 frame 13363 root 1001 0 4120 yaw 704 hp 5 keys 6 eye 864 -490 3869 blocked 1 bytes 48732 drop 0
+SKULLSTATE rear 0 24 frame 13364 root 1001 0 4120 yaw 736 hp 5 keys 6 eye 864 -490 3893 blocked 1 bytes 48092 drop 0
+SKULLSTATE rear 0 25 frame 13365 root 1001 0 4120 yaw 768 hp 5 keys 6 eye 864 -490 3917 blocked 1 bytes 47084 drop 0
+SKULLSTATE rear 0 26 frame 13366 root 1001 0 4120 yaw 800 hp 5 keys 6 eye 864 -490 3941 blocked 1 bytes 46324 drop 0
+SKULLSTATE rear 0 27 frame 13367 root 1001 0 4120 yaw 832 hp 5 keys 6 eye 864 -490 3966 blocked 1 bytes 46064 drop 0
+SKULLSTATE rear 0 28 frame 13368 root 1001 0 4120 yaw 864 hp 5 keys 6 eye 864 -490 3991 blocked 1 bytes 46356 drop 0
+SKULLSTATE rear 0 29 frame 13369 root 1001 0 4120 yaw 896 hp 5 keys 6 eye 864 -490 4017 blocked 1 bytes 45164 drop 0
+SKULLSTATE rear 0 30 frame 13370 root 1001 0 4120 yaw 928 hp 5 keys 6 eye 864 -490 4042 blocked 1 bytes 44932 drop 0
+SKULLSTATE rear 0 31 frame 13371 root 1001 0 4120 yaw 960 hp 5 keys 6 eye 864 -490 4068 blocked 1 bytes 44020 drop 0
+SKULLSTATE rear 0 32 frame 13372 root 1001 0 4120 yaw 992 hp 5 keys 6 eye 864 -490 4094 blocked 1 bytes 43124 drop 0
+SKULLSTATE rear 0 33 frame 13373 root 1001 0 4120 yaw 1024 hp 5 keys 6 eye 864 -490 4120 blocked 1 bytes 42712 drop 0
+SKULLSTATE rear 0 34 frame 13374 root 1001 0 4120 yaw 1056 hp 5 keys 6 eye 864 -490 4147 blocked 1 bytes 42744 drop 0
+SKULLSTATE rear 0 35 frame 13375 root 1001 0 4120 yaw 1088 hp 5 keys 6 eye 864 -490 4173 blocked 1 bytes 41816 drop 0
+SKULLSTATE rear 0 36 frame 13376 root 1001 0 4120 yaw 1120 hp 5 keys 6 eye 864 -490 4199 blocked 1 bytes 42300 drop 0
+SKULLSTATE rear 0 37 frame 13377 root 1001 0 4120 yaw 1152 hp 5 keys 6 eye 864 -490 4224 blocked 1 bytes 42376 drop 0
+SKULLSTATE rear 0 38 frame 13378 root 1001 0 4120 yaw 1184 hp 5 keys 6 eye 864 -490 4250 blocked 1 bytes 42340 drop 0
+SKULLSTATE rear 0 39 frame 13379 root 1001 0 4120 yaw 1216 hp 5 keys 6 eye 864 -490 4275 blocked 1 bytes 42628 drop 0
+SKULLSTATE rear 0 40 frame 13380 root 1001 0 4120 yaw 1248 hp 5 keys 6 eye 864 -490 4300 blocked 1 bytes 42920 drop 0
+SKULLSTATE rear 0 41 frame 13381 root 1001 0 4120 yaw 1280 hp 5 keys 6 eye 864 -490 4324 blocked 1 bytes 42880 drop 0
+SKULLSTATE rear 0 42 frame 13382 root 1001 0 4120 yaw 1312 hp 5 keys 6 eye 864 -490 4348 blocked 1 bytes 43780 drop 0
+SKULLSTATE rear 0 43 frame 13383 root 1001 0 4120 yaw 1344 hp 5 keys 6 eye 864 -490 4372 blocked 1 bytes 44368 drop 0
+SKULLSTATE rear 0 44 frame 13384 root 1001 0 4120 yaw 1376 hp 5 keys 6 eye 864 -490 4394 blocked 1 bytes 45704 drop 0
+SKULLSTATE rear 0 45 frame 13385 root 1001 0 4120 yaw 1408 hp 5 keys 6 eye 864 -490 4416 blocked 1 bytes 46908 drop 0
+SKULLSTATE rear 0 46 frame 13386 root 1001 0 4120 yaw 1440 hp 5 keys 6 eye 864 -490 4438 blocked 1 bytes 48056 drop 0
+SKULLSTATE rear 0 47 frame 13387 root 1001 0 4120 yaw 1472 hp 5 keys 6 eye 864 -490 4458 blocked 1 bytes 48488 drop 0
+SKULLSTATE rear 0 48 frame 13388 root 1001 0 4120 yaw 1504 hp 5 keys 6 eye 864 -490 4478 blocked 1 bytes 49560 drop 0
+SKULLSTATE rear 0 49 frame 13389 root 1001 0 4120 yaw 1536 hp 5 keys 6 eye 864 -490 4497 blocked 1 bytes 50324 drop 0
+SKULLSTATE rear 0 50 frame 13390 root 1001 0 4120 yaw 1568 hp 5 keys 6 eye 864 -490 4515 blocked 1 bytes 51140 drop 0
+SKULLSTATE rear 0 51 frame 13391 root 1001 0 4120 yaw 1600 hp 5 keys 6 eye 864 -490 4531 blocked 1 bytes 52088 drop 0
+SKULLSTATE rear 0 52 frame 13392 root 1001 0 4120 yaw 1632 hp 5 keys 6 eye 864 -490 4547 blocked 1 bytes 54284 drop 0
+SKULLSTATE rear 0 53 frame 13393 root 1001 0 4120 yaw 1664 hp 5 keys 6 eye 864 -490 4562 blocked 1 bytes 55604 drop 0
+SKULLSTATE rear 0 54 frame 13394 root 1001 0 4120 yaw 1696 hp 5 keys 6 eye 864 -490 4576 blocked 1 bytes 60220 drop 0
+SKULLSTATE rear 0 55 frame 13395 root 1001 0 4120 yaw 1728 hp 5 keys 6 eye 864 -490 4589 blocked 1 bytes 62040 drop 0
+SKULLSTATE rear 0 56 frame 13396 root 1001 0 4120 yaw 1760 hp 5 keys 6 eye 864 -490 4600 blocked 1 bytes 64572 drop 0
+SKULLSTATE rear 0 57 frame 13397 root 1001 0 4120 yaw 1792 hp 5 keys 6 eye 864 -490 4611 blocked 1 bytes 66780 drop 0
+SKULLSTATE rear 0 58 frame 13398 root 1001 0 4120 yaw 1824 hp 5 keys 6 eye 864 -490 4620 blocked 1 bytes 66996 drop 0
+SKULLSTATE rear 0 59 frame 13399 root 1001 0 4120 yaw 1856 hp 5 keys 6 eye 864 -490 4628 blocked 1 bytes 66548 drop 0
+SKULLSTATE rear 0 60 frame 13400 root 1001 0 4120 yaw 1888 hp 5 keys 6 eye 872 -490 4635 blocked 0 bytes 67564 drop 0
+SKULLSTATE rear 0 61 frame 13401 root 1001 0 4120 yaw 1920 hp 5 keys 6 eye 898 -490 4641 blocked 0 bytes 69624 drop 0
+SKULLSTATE rear 0 62 frame 13402 root 1001 0 4120 yaw 1952 hp 5 keys 6 eye 923 -490 4645 blocked 0 bytes 69600 drop 0
+SKULLSTATE rear 0 63 frame 13403 root 1001 0 4120 yaw 1984 hp 5 keys 6 eye 949 -490 4648 blocked 0 bytes 70004 drop 0
+SKULLSTATE rear 0 64 frame 13404 root 1001 0 4120 yaw 2016 hp 5 keys 6 eye 975 -490 4650 blocked 0 bytes 70836 drop 0
+SKULLSTATE rear 0 65 frame 13405 root 1001 0 4120 yaw 2048 hp 5 keys 6 eye 1001 -490 4650 blocked 0 bytes 70832 drop 0
+SKULLSTATE rear 0 66 frame 13406 root 1001 0 4120 yaw 2080 hp 5 keys 6 eye 1028 -490 4650 blocked 0 bytes 71692 drop 0
+SKULLSTATE rear 0 67 frame 13407 root 1001 0 4120 yaw 2112 hp 5 keys 6 eye 1054 -490 4648 blocked 0 bytes 71124 drop 0
+SKULLSTATE rear 0 68 frame 13408 root 1001 0 4120 yaw 2144 hp 5 keys 6 eye 1080 -490 4645 blocked 0 bytes 71528 drop 0
+SKULLSTATE rear 0 69 frame 13409 root 1001 0 4120 yaw 2176 hp 5 keys 6 eye 1105 -490 4641 blocked 0 bytes 72520 drop 0
+SKULLSTATE rear 0 70 frame 13410 root 1001 0 4120 yaw 2208 hp 5 keys 6 eye 1131 -490 4635 blocked 0 bytes 72160 drop 0
+SKULLSTATE rear 0 71 frame 13411 root 1001 0 4120 yaw 2240 hp 5 keys 6 eye 1156 -490 4628 blocked 0 bytes 71576 drop 0
+SKULLSTATE rear 0 72 frame 13412 root 1001 0 4120 yaw 2272 hp 5 keys 6 eye 1181 -490 4620 blocked 0 bytes 71864 drop 0
+SKULLSTATE rear 0 73 frame 13413 root 1001 0 4120 yaw 2304 hp 5 keys 6 eye 1205 -490 4611 blocked 0 bytes 71660 drop 0
+SKULLSTATE rear 0 74 frame 13414 root 1001 0 4120 yaw 2336 hp 5 keys 6 eye 1229 -490 4600 blocked 0 bytes 72020 drop 0
+SKULLSTATE rear 0 75 frame 13415 root 1001 0 4120 yaw 2368 hp 5 keys 6 eye 1253 -490 4589 blocked 0 bytes 71680 drop 0
+SKULLSTATE rear 0 76 frame 13416 root 1001 0 4120 yaw 2400 hp 5 keys 6 eye 1275 -490 4576 blocked 0 bytes 71272 drop 0
+SKULLSTATE rear 0 77 frame 13417 root 1001 0 4120 yaw 2432 hp 5 keys 6 eye 1297 -490 4562 blocked 0 bytes 70680 drop 0
+SKULLSTATE rear 0 78 frame 13418 root 1001 0 4120 yaw 2464 hp 5 keys 6 eye 1319 -490 4547 blocked 0 bytes 69988 drop 0
+SKULLSTATE rear 0 79 frame 13419 root 1001 0 4120 yaw 2496 hp 5 keys 6 eye 1339 -490 4531 blocked 0 bytes 69548 drop 0
+SKULLSTATE rear 0 80 frame 13420 root 1001 0 4120 yaw 2528 hp 5 keys 6 eye 1359 -490 4515 blocked 0 bytes 69312 drop 0
+SKULLSTATE rear 0 81 frame 13421 root 1001 0 4120 yaw 2560 hp 5 keys 6 eye 1378 -490 4497 blocked 0 bytes 68456 drop 0
+SKULLSTATE rear 0 82 frame 13422 root 1001 0 4120 yaw 2592 hp 5 keys 6 eye 1396 -490 4478 blocked 0 bytes 65372 drop 0
+SKULLSTATE rear 0 83 frame 13423 root 1001 0 4120 yaw 2624 hp 5 keys 6 eye 1412 -490 4458 blocked 0 bytes 63652 drop 0
+SKULLSTATE rear 0 84 frame 13424 root 1001 0 4120 yaw 2656 hp 5 keys 6 eye 1428 -490 4438 blocked 0 bytes 63056 drop 0
+SKULLSTATE rear 0 85 frame 13425 root 1001 0 4120 yaw 2688 hp 5 keys 6 eye 1443 -490 4416 blocked 0 bytes 61104 drop 0
+SKULLSTATE rear 0 86 frame 13426 root 1001 0 4120 yaw 2720 hp 5 keys 6 eye 1457 -490 4394 blocked 0 bytes 58296 drop 0
+SKULLSTATE rear 0 87 frame 13427 root 1001 0 4120 yaw 2752 hp 5 keys 6 eye 1470 -490 4372 blocked 0 bytes 57252 drop 0
+SKULLSTATE rear 0 88 frame 13428 root 1001 0 4120 yaw 2784 hp 5 keys 6 eye 1481 -490 4348 blocked 0 bytes 56644 drop 0
+SKULLSTATE rear 0 89 frame 13429 root 1001 0 4120 yaw 2816 hp 5 keys 6 eye 1492 -490 4324 blocked 0 bytes 55128 drop 0
+SKULLSTATE rear 0 90 frame 13430 root 1001 0 4120 yaw 2848 hp 5 keys 6 eye 1501 -490 4300 blocked 0 bytes 55028 drop 0
+SKULLSTATE rear 0 91 frame 13431 root 1001 0 4120 yaw 2880 hp 5 keys 6 eye 1509 -490 4275 blocked 0 bytes 54952 drop 0
+SKULLSTATE rear 0 92 frame 13432 root 1001 0 4120 yaw 2912 hp 5 keys 6 eye 1516 -490 4250 blocked 0 bytes 55276 drop 0
+SKULLSTATE rear 0 93 frame 13433 root 1001 0 4120 yaw 2944 hp 5 keys 6 eye 1522 -490 4224 blocked 0 bytes 55912 drop 0
+SKULLSTATE rear 0 94 frame 13434 root 1001 0 4120 yaw 2976 hp 5 keys 6 eye 1526 -490 4199 blocked 0 bytes 56572 drop 0
+SKULLSTATE rear 0 95 frame 13435 root 1001 0 4120 yaw 3008 hp 5 keys 6 eye 1529 -490 4173 blocked 0 bytes 56240 drop 0
+SKULLSTATE rear 0 96 frame 13436 root 1001 0 4120 yaw 3040 hp 5 keys 6 eye 1531 -490 4147 blocked 0 bytes 56568 drop 0
+SKULLSTATE rear 0 97 frame 13437 root 1001 0 4120 yaw 3072 hp 5 keys 6 eye 1531 -490 4120 blocked 0 bytes 56660 drop 0
+SKULLSTATE rear 0 98 frame 13438 root 1001 0 4120 yaw 3104 hp 5 keys 6 eye 1531 -490 4094 blocked 0 bytes 56516 drop 0
+SKULLSTATE rear 0 99 frame 13439 root 1001 0 4120 yaw 3136 hp 5 keys 6 eye 1529 -490 4068 blocked 0 bytes 56112 drop 0
+SKULLSTATE rear 0 100 frame 13440 root 1001 0 4120 yaw 3168 hp 5 keys 6 eye 1526 -490 4042 blocked 0 bytes 56324 drop 0
+SKULLSTATE rear 0 101 frame 13441 root 1001 0 4120 yaw 3200 hp 5 keys 6 eye 1522 -490 4017 blocked 0 bytes 56024 drop 0
+SKULLSTATE rear 0 102 frame 13442 root 1001 0 4120 yaw 3232 hp 5 keys 6 eye 1516 -490 3991 blocked 0 bytes 55524 drop 0
+SKULLSTATE rear 0 103 frame 13443 root 1001 0 4120 yaw 3264 hp 5 keys 6 eye 1509 -490 3966 blocked 0 bytes 55336 drop 0
+SKULLSTATE rear 0 104 frame 13444 root 1001 0 4120 yaw 3296 hp 5 keys 6 eye 1501 -490 3941 blocked 0 bytes 55328 drop 0
+SKULLSTATE rear 0 105 frame 13445 root 1001 0 4120 yaw 3328 hp 5 keys 6 eye 1492 -490 3917 blocked 0 bytes 54732 drop 0
+SKULLSTATE rear 0 106 frame 13446 root 1001 0 4120 yaw 3360 hp 5 keys 6 eye 1481 -490 3893 blocked 0 bytes 54752 drop 0
+SKULLSTATE rear 0 107 frame 13447 root 1001 0 4120 yaw 3392 hp 5 keys 6 eye 1470 -490 3869 blocked 0 bytes 55344 drop 0
+SKULLSTATE rear 0 108 frame 13448 root 1001 0 4120 yaw 3424 hp 5 keys 6 eye 1457 -490 3847 blocked 0 bytes 55064 drop 0
+SKULLSTATE rear 0 109 frame 13449 root 1001 0 4120 yaw 3456 hp 5 keys 6 eye 1443 -490 3825 blocked 0 bytes 54668 drop 0
+SKULLSTATE rear 0 110 frame 13450 root 1001 0 4120 yaw 3488 hp 5 keys 6 eye 1428 -490 3803 blocked 0 bytes 54744 drop 0
+SKULLSTATE rear 0 111 frame 13451 root 1001 0 4120 yaw 3520 hp 5 keys 6 eye 1412 -490 3783 blocked 0 bytes 54112 drop 0
+SKULLSTATE rear 0 112 frame 13452 root 1001 0 4120 yaw 3552 hp 5 keys 6 eye 1396 -490 3763 blocked 0 bytes 53980 drop 0
+SKULLSTATE rear 0 113 frame 13453 root 1001 0 4120 yaw 3584 hp 5 keys 6 eye 1378 -490 3744 blocked 0 bytes 54492 drop 0
+SKULLSTATE rear 0 114 frame 13454 root 1001 0 4120 yaw 3616 hp 5 keys 6 eye 1359 -490 3726 blocked 0 bytes 54788 drop 0
+SKULLSTATE rear 0 115 frame 13455 root 1001 0 4120 yaw 3648 hp 5 keys 6 eye 1339 -490 3710 blocked 0 bytes 55380 drop 0
+SKULLSTATE rear 0 116 frame 13456 root 1001 0 4120 yaw 3680 hp 5 keys 6 eye 1319 -490 3694 blocked 0 bytes 55552 drop 0
+SKULLSTATE rear 0 117 frame 13457 root 1001 0 4120 yaw 3712 hp 5 keys 6 eye 1297 -490 3679 blocked 0 bytes 56272 drop 0
+SKULLSTATE rear 0 118 frame 13458 root 1001 0 4120 yaw 3744 hp 5 keys 6 eye 1275 -490 3665 blocked 0 bytes 56504 drop 0
+SKULLSTATE rear 0 119 frame 13459 root 1001 0 4120 yaw 3776 hp 5 keys 6 eye 1253 -490 3652 blocked 0 bytes 55868 drop 0
+SKULLSTATE rear 0 120 frame 13460 root 1001 0 4120 yaw 3808 hp 5 keys 6 eye 1229 -490 3641 blocked 0 bytes 55792 drop 0
+SKULLSTATE rear 0 121 frame 13461 root 1001 0 4120 yaw 3840 hp 5 keys 6 eye 1205 -490 3630 blocked 0 bytes 55668 drop 0
+SKULLSTATE rear 0 122 frame 13462 root 1001 0 4120 yaw 3872 hp 5 keys 6 eye 1181 -490 3621 blocked 0 bytes 55252 drop 0
+SKULLSTATE rear 0 123 frame 13463 root 1001 0 4120 yaw 3904 hp 5 keys 6 eye 1156 -490 3613 blocked 0 bytes 55400 drop 0
+SKULLSTATE rear 0 124 frame 13464 root 1001 0 4120 yaw 3936 hp 5 keys 6 eye 1131 -490 3606 blocked 0 bytes 55368 drop 0
+SKULLSTATE rear 0 125 frame 13465 root 1001 0 4120 yaw 3968 hp 5 keys 6 eye 1105 -490 3600 blocked 0 bytes 55008 drop 0
+SKULLSTATE rear 0 126 frame 13466 root 1001 0 4120 yaw 4000 hp 5 keys 6 eye 1080 -490 3596 blocked 0 bytes 55136 drop 0
+SKULLSTATE rear 0 127 frame 13467 root 1001 0 4120 yaw 4032 hp 5 keys 6 eye 1054 -490 3593 blocked 0 bytes 55144 drop 0
+SKULLSTATE rear 0 128 frame 13468 root 1001 0 4120 yaw 4064 hp 5 keys 6 eye 1028 -490 3591 blocked 0 bytes 55156 drop 0
+SKULLPEAK rear 0 72520 130
+SKULLSTATE rear 1 1 frame 13474 root 1001 0 4120 yaw 0 hp 5 keys 6 eye 1001 -360 3740 blocked 0 bytes 53784 drop 0
+SKULLSTATE rear 1 2 frame 13475 root 1001 0 4120 yaw 32 hp 5 keys 6 eye 983 -360 3741 blocked 0 bytes 54088 drop 0
+SKULLSTATE rear 1 3 frame 13476 root 1001 0 4120 yaw 64 hp 5 keys 6 eye 964 -360 3742 blocked 0 bytes 54096 drop 0
+SKULLSTATE rear 1 4 frame 13477 root 1001 0 4120 yaw 96 hp 5 keys 6 eye 946 -360 3744 blocked 0 bytes 53844 drop 0
+SKULLSTATE rear 1 5 frame 13478 root 1001 0 4120 yaw 128 hp 5 keys 6 eye 927 -360 3748 blocked 0 bytes 53516 drop 0
+SKULLSTATE rear 1 6 frame 13479 root 1001 0 4120 yaw 160 hp 5 keys 6 eye 909 -360 3752 blocked 0 bytes 53612 drop 0
+SKULLSTATE rear 1 7 frame 13480 root 1001 0 4120 yaw 192 hp 5 keys 6 eye 891 -360 3757 blocked 0 bytes 53868 drop 0
+SKULLSTATE rear 1 8 frame 13481 root 1001 0 4120 yaw 224 hp 5 keys 6 eye 873 -360 3762 blocked 0 bytes 53516 drop 0
+SKULLSTATE rear 1 9 frame 13482 root 1001 0 4120 yaw 256 hp 5 keys 6 eye 864 -360 3769 blocked 1 bytes 53772 drop 0
+SKULLSTATE rear 1 10 frame 13483 root 1001 0 4120 yaw 288 hp 5 keys 6 eye 864 -360 3776 blocked 1 bytes 53520 drop 0
+SKULLSTATE rear 1 11 frame 13484 root 1001 0 4120 yaw 320 hp 5 keys 6 eye 864 -360 3785 blocked 1 bytes 53704 drop 0
+SKULLSTATE rear 1 12 frame 13485 root 1001 0 4120 yaw 352 hp 5 keys 6 eye 864 -360 3794 blocked 1 bytes 53688 drop 0
+SKULLSTATE rear 1 13 frame 13486 root 1001 0 4120 yaw 384 hp 5 keys 6 eye 864 -360 3804 blocked 1 bytes 53544 drop 0
+SKULLSTATE rear 1 14 frame 13487 root 1001 0 4120 yaw 416 hp 5 keys 6 eye 864 -360 3814 blocked 1 bytes 52460 drop 0
+SKULLSTATE rear 1 15 frame 13488 root 1001 0 4120 yaw 448 hp 5 keys 6 eye 864 -360 3826 blocked 1 bytes 51992 drop 0
+SKULLSTATE rear 1 16 frame 13489 root 1001 0 4120 yaw 480 hp 5 keys 6 eye 864 -360 3838 blocked 1 bytes 51192 drop 0
+SKULLSTATE rear 1 17 frame 13490 root 1001 0 4120 yaw 512 hp 5 keys 6 eye 864 -360 3851 blocked 1 bytes 50696 drop 0
+SKULLSTATE rear 1 18 frame 13491 root 1001 0 4120 yaw 544 hp 5 keys 6 eye 864 -360 3864 blocked 1 bytes 50308 drop 0
+SKULLSTATE rear 1 19 frame 13492 root 1001 0 4120 yaw 576 hp 5 keys 6 eye 864 -360 3878 blocked 1 bytes 50196 drop 0
+SKULLSTATE rear 1 20 frame 13493 root 1001 0 4120 yaw 608 hp 5 keys 6 eye 864 -360 3893 blocked 1 bytes 49536 drop 0
+SKULLSTATE rear 1 21 frame 13494 root 1001 0 4120 yaw 640 hp 5 keys 6 eye 864 -360 3908 blocked 1 bytes 49044 drop 0
+SKULLSTATE rear 1 22 frame 13495 root 1001 0 4120 yaw 672 hp 5 keys 6 eye 864 -360 3924 blocked 1 bytes 48840 drop 0
+SKULLSTATE rear 1 23 frame 13496 root 1001 0 4120 yaw 704 hp 5 keys 6 eye 864 -360 3940 blocked 1 bytes 48500 drop 0
+SKULLSTATE rear 1 24 frame 13497 root 1001 0 4120 yaw 736 hp 5 keys 6 eye 864 -360 3957 blocked 1 bytes 47204 drop 0
+SKULLSTATE rear 1 25 frame 13498 root 1001 0 4120 yaw 768 hp 5 keys 6 eye 864 -360 3974 blocked 1 bytes 46836 drop 0
+SKULLSTATE rear 1 26 frame 13499 root 1001 0 4120 yaw 800 hp 5 keys 6 eye 864 -360 3992 blocked 1 bytes 46244 drop 0
+SKULLSTATE rear 1 27 frame 13500 root 1001 0 4120 yaw 832 hp 5 keys 6 eye 864 -360 4010 blocked 1 bytes 45568 drop 0
+SKULLSTATE rear 1 28 frame 13501 root 1001 0 4120 yaw 864 hp 5 keys 6 eye 864 -360 4028 blocked 1 bytes 44784 drop 0
+SKULLSTATE rear 1 29 frame 13502 root 1001 0 4120 yaw 896 hp 5 keys 6 eye 864 -360 4046 blocked 1 bytes 43632 drop 0
+SKULLSTATE rear 1 30 frame 13503 root 1001 0 4120 yaw 928 hp 5 keys 6 eye 864 -360 4065 blocked 1 bytes 43032 drop 0
+SKULLSTATE rear 1 31 frame 13504 root 1001 0 4120 yaw 960 hp 5 keys 6 eye 864 -360 4083 blocked 1 bytes 42368 drop 0
+SKULLSTATE rear 1 32 frame 13505 root 1001 0 4120 yaw 992 hp 5 keys 6 eye 864 -360 4102 blocked 1 bytes 41636 drop 0
+SKULLSTATE rear 1 33 frame 13506 root 1001 0 4120 yaw 1024 hp 5 keys 6 eye 864 -360 4120 blocked 1 bytes 40860 drop 0
+SKULLSTATE rear 1 34 frame 13507 root 1001 0 4120 yaw 1056 hp 5 keys 6 eye 864 -360 4139 blocked 1 bytes 40972 drop 0
+SKULLSTATE rear 1 35 frame 13508 root 1001 0 4120 yaw 1088 hp 5 keys 6 eye 864 -360 4158 blocked 1 bytes 40744 drop 0
+SKULLSTATE rear 1 36 frame 13509 root 1001 0 4120 yaw 1120 hp 5 keys 6 eye 864 -360 4176 blocked 1 bytes 41084 drop 0
+SKULLSTATE rear 1 37 frame 13510 root 1001 0 4120 yaw 1152 hp 5 keys 6 eye 864 -360 4195 blocked 1 bytes 41208 drop 0
+SKULLSTATE rear 1 38 frame 13511 root 1001 0 4120 yaw 1184 hp 5 keys 6 eye 864 -360 4213 blocked 1 bytes 40948 drop 0
+SKULLSTATE rear 1 39 frame 13512 root 1001 0 4120 yaw 1216 hp 5 keys 6 eye 864 -360 4231 blocked 1 bytes 40760 drop 0
+SKULLSTATE rear 1 40 frame 13513 root 1001 0 4120 yaw 1248 hp 5 keys 6 eye 864 -360 4249 blocked 1 bytes 41576 drop 0
+SKULLSTATE rear 1 41 frame 13514 root 1001 0 4120 yaw 1280 hp 5 keys 6 eye 864 -360 4267 blocked 1 bytes 41516 drop 0
+SKULLSTATE rear 1 42 frame 13515 root 1001 0 4120 yaw 1312 hp 5 keys 6 eye 864 -360 4284 blocked 1 bytes 42496 drop 0
+SKULLSTATE rear 1 43 frame 13516 root 1001 0 4120 yaw 1344 hp 5 keys 6 eye 864 -360 4301 blocked 1 bytes 43148 drop 0
+SKULLSTATE rear 1 44 frame 13517 root 1001 0 4120 yaw 1376 hp 5 keys 6 eye 864 -360 4317 blocked 1 bytes 42948 drop 0
+SKULLSTATE rear 1 45 frame 13518 root 1001 0 4120 yaw 1408 hp 5 keys 6 eye 864 -360 4333 blocked 1 bytes 43060 drop 0
+SKULLSTATE rear 1 46 frame 13519 root 1001 0 4120 yaw 1440 hp 5 keys 6 eye 864 -360 4348 blocked 1 bytes 44296 drop 0
+SKULLSTATE rear 1 47 frame 13520 root 1001 0 4120 yaw 1472 hp 5 keys 6 eye 864 -360 4363 blocked 1 bytes 47124 drop 0
+SKULLSTATE rear 1 48 frame 13521 root 1001 0 4120 yaw 1504 hp 5 keys 6 eye 864 -360 4377 blocked 1 bytes 50252 drop 0
+SKULLSTATE rear 1 49 frame 13522 root 1001 0 4120 yaw 1536 hp 5 keys 6 eye 864 -360 4390 blocked 1 bytes 50624 drop 0
+SKULLSTATE rear 1 50 frame 13523 root 1001 0 4120 yaw 1568 hp 5 keys 6 eye 864 -360 4403 blocked 1 bytes 52792 drop 0
+SKULLSTATE rear 1 51 frame 13524 root 1001 0 4120 yaw 1600 hp 5 keys 6 eye 864 -360 4415 blocked 1 bytes 53888 drop 0
+SKULLSTATE rear 1 52 frame 13525 root 1001 0 4120 yaw 1632 hp 5 keys 6 eye 864 -360 4427 blocked 1 bytes 55192 drop 0
+SKULLSTATE rear 1 53 frame 13526 root 1001 0 4120 yaw 1664 hp 5 keys 6 eye 864 -360 4437 blocked 1 bytes 55464 drop 0
+SKULLSTATE rear 1 54 frame 13527 root 1001 0 4120 yaw 1696 hp 5 keys 6 eye 864 -360 4447 blocked 1 bytes 55244 drop 0
+SKULLSTATE rear 1 55 frame 13528 root 1001 0 4120 yaw 1728 hp 5 keys 6 eye 864 -360 4456 blocked 1 bytes 55172 drop 0
+SKULLSTATE rear 1 56 frame 13529 root 1001 0 4120 yaw 1760 hp 5 keys 6 eye 864 -360 4465 blocked 1 bytes 55160 drop 0
+SKULLSTATE rear 1 57 frame 13530 root 1001 0 4120 yaw 1792 hp 5 keys 6 eye 864 -360 4472 blocked 1 bytes 54720 drop 0
+SKULLSTATE rear 1 58 frame 13531 root 1001 0 4120 yaw 1824 hp 5 keys 6 eye 873 -360 4479 blocked 0 bytes 55932 drop 0
+SKULLSTATE rear 1 59 frame 13532 root 1001 0 4120 yaw 1856 hp 5 keys 6 eye 891 -360 4484 blocked 0 bytes 58196 drop 0
+SKULLSTATE rear 1 60 frame 13533 root 1001 0 4120 yaw 1888 hp 5 keys 6 eye 909 -360 4489 blocked 0 bytes 59544 drop 0
+SKULLSTATE rear 1 61 frame 13534 root 1001 0 4120 yaw 1920 hp 5 keys 6 eye 927 -360 4493 blocked 0 bytes 61292 drop 0
+SKULLSTATE rear 1 62 frame 13535 root 1001 0 4120 yaw 1952 hp 5 keys 6 eye 946 -360 4497 blocked 0 bytes 61920 drop 0
+SKULLSTATE rear 1 63 frame 13536 root 1001 0 4120 yaw 1984 hp 5 keys 6 eye 964 -360 4499 blocked 0 bytes 61896 drop 0
+SKULLSTATE rear 1 64 frame 13537 root 1001 0 4120 yaw 2016 hp 5 keys 6 eye 983 -360 4500 blocked 0 bytes 62372 drop 0
+SKULLSTATE rear 1 65 frame 13538 root 1001 0 4120 yaw 2048 hp 5 keys 6 eye 1001 -360 4500 blocked 0 bytes 63052 drop 0
+SKULLSTATE rear 1 66 frame 13539 root 1001 0 4120 yaw 2080 hp 5 keys 6 eye 1020 -360 4500 blocked 0 bytes 63044 drop 0
+SKULLSTATE rear 1 67 frame 13540 root 1001 0 4120 yaw 2112 hp 5 keys 6 eye 1039 -360 4499 blocked 0 bytes 63432 drop 0
+SKULLSTATE rear 1 68 frame 13541 root 1001 0 4120 yaw 2144 hp 5 keys 6 eye 1057 -360 4497 blocked 0 bytes 63680 drop 0
+SKULLSTATE rear 1 69 frame 13542 root 1001 0 4120 yaw 2176 hp 5 keys 6 eye 1076 -360 4493 blocked 0 bytes 63364 drop 0
+SKULLSTATE rear 1 70 frame 13543 root 1001 0 4120 yaw 2208 hp 5 keys 6 eye 1094 -360 4489 blocked 0 bytes 62316 drop 0
+SKULLSTATE rear 1 71 frame 13544 root 1001 0 4120 yaw 2240 hp 5 keys 6 eye 1112 -360 4484 blocked 0 bytes 62632 drop 0
+SKULLSTATE rear 1 72 frame 13545 root 1001 0 4120 yaw 2272 hp 5 keys 6 eye 1130 -360 4479 blocked 0 bytes 61416 drop 0
+SKULLSTATE rear 1 73 frame 13546 root 1001 0 4120 yaw 2304 hp 5 keys 6 eye 1148 -360 4472 blocked 0 bytes 61316 drop 0
+SKULLSTATE rear 1 74 frame 13547 root 1001 0 4120 yaw 2336 hp 5 keys 6 eye 1165 -360 4465 blocked 0 bytes 60992 drop 0
+SKULLSTATE rear 1 75 frame 13548 root 1001 0 4120 yaw 2368 hp 5 keys 6 eye 1182 -360 4456 blocked 0 bytes 60272 drop 0
+SKULLSTATE rear 1 76 frame 13549 root 1001 0 4120 yaw 2400 hp 5 keys 6 eye 1198 -360 4447 blocked 0 bytes 59956 drop 0
+SKULLSTATE rear 1 77 frame 13550 root 1001 0 4120 yaw 2432 hp 5 keys 6 eye 1214 -360 4437 blocked 0 bytes 60192 drop 0
+SKULLSTATE rear 1 78 frame 13551 root 1001 0 4120 yaw 2464 hp 5 keys 6 eye 1229 -360 4427 blocked 0 bytes 60432 drop 0
+SKULLSTATE rear 1 79 frame 13552 root 1001 0 4120 yaw 2496 hp 5 keys 6 eye 1244 -360 4415 blocked 0 bytes 59700 drop 0
+SKULLSTATE rear 1 80 frame 13553 root 1001 0 4120 yaw 2528 hp 5 keys 6 eye 1258 -360 4403 blocked 0 bytes 59556 drop 0
+SKULLSTATE rear 1 81 frame 13554 root 1001 0 4120 yaw 2560 hp 5 keys 6 eye 1271 -360 4390 blocked 0 bytes 57484 drop 0
+SKULLSTATE rear 1 82 frame 13555 root 1001 0 4120 yaw 2592 hp 5 keys 6 eye 1284 -360 4377 blocked 0 bytes 55776 drop 0
+SKULLSTATE rear 1 83 frame 13556 root 1001 0 4120 yaw 2624 hp 5 keys 6 eye 1296 -360 4363 blocked 0 bytes 55088 drop 0
+SKULLSTATE rear 1 84 frame 13557 root 1001 0 4120 yaw 2656 hp 5 keys 6 eye 1308 -360 4348 blocked 0 bytes 53092 drop 0
+SKULLSTATE rear 1 85 frame 13558 root 1001 0 4120 yaw 2688 hp 5 keys 6 eye 1318 -360 4333 blocked 0 bytes 51444 drop 0
+SKULLSTATE rear 1 86 frame 13559 root 1001 0 4120 yaw 2720 hp 5 keys 6 eye 1328 -360 4317 blocked 0 bytes 50188 drop 0
+SKULLSTATE rear 1 87 frame 13560 root 1001 0 4120 yaw 2752 hp 5 keys 6 eye 1337 -360 4301 blocked 0 bytes 49560 drop 0
+SKULLSTATE rear 1 88 frame 13561 root 1001 0 4120 yaw 2784 hp 5 keys 6 eye 1346 -360 4284 blocked 0 bytes 47740 drop 0
+SKULLSTATE rear 1 89 frame 13562 root 1001 0 4120 yaw 2816 hp 5 keys 6 eye 1353 -360 4267 blocked 0 bytes 46584 drop 0
+SKULLSTATE rear 1 90 frame 13563 root 1001 0 4120 yaw 2848 hp 5 keys 6 eye 1360 -360 4249 blocked 0 bytes 46256 drop 0
+SKULLSTATE rear 1 91 frame 13564 root 1001 0 4120 yaw 2880 hp 5 keys 6 eye 1365 -360 4231 blocked 0 bytes 46204 drop 0
+SKULLSTATE rear 1 92 frame 13565 root 1001 0 4120 yaw 2912 hp 5 keys 6 eye 1370 -360 4213 blocked 0 bytes 45776 drop 0
+SKULLSTATE rear 1 93 frame 13566 root 1001 0 4120 yaw 2944 hp 5 keys 6 eye 1374 -360 4195 blocked 0 bytes 45940 drop 0
+SKULLSTATE rear 1 94 frame 13567 root 1001 0 4120 yaw 2976 hp 5 keys 6 eye 1378 -360 4176 blocked 0 bytes 45012 drop 0
+SKULLSTATE rear 1 95 frame 13568 root 1001 0 4120 yaw 3008 hp 5 keys 6 eye 1380 -360 4158 blocked 0 bytes 44224 drop 0
+SKULLSTATE rear 1 96 frame 13569 root 1001 0 4120 yaw 3040 hp 5 keys 6 eye 1381 -360 4139 blocked 0 bytes 43936 drop 0
+SKULLSTATE rear 1 97 frame 13570 root 1001 0 4120 yaw 3072 hp 5 keys 6 eye 1381 -360 4120 blocked 0 bytes 43564 drop 0
+SKULLSTATE rear 1 98 frame 13571 root 1001 0 4120 yaw 3104 hp 5 keys 6 eye 1381 -360 4102 blocked 0 bytes 44352 drop 0
+SKULLSTATE rear 1 99 frame 13572 root 1001 0 4120 yaw 3136 hp 5 keys 6 eye 1380 -360 4083 blocked 0 bytes 44028 drop 0
+SKULLSTATE rear 1 100 frame 13573 root 1001 0 4120 yaw 3168 hp 5 keys 6 eye 1378 -360 4065 blocked 0 bytes 44084 drop 0
+SKULLSTATE rear 1 101 frame 13574 root 1001 0 4120 yaw 3200 hp 5 keys 6 eye 1374 -360 4046 blocked 0 bytes 44172 drop 0
+SKULLSTATE rear 1 102 frame 13575 root 1001 0 4120 yaw 3232 hp 5 keys 6 eye 1370 -360 4028 blocked 0 bytes 44464 drop 0
+SKULLSTATE rear 1 103 frame 13576 root 1001 0 4120 yaw 3264 hp 5 keys 6 eye 1365 -360 4010 blocked 0 bytes 44600 drop 0
+SKULLSTATE rear 1 104 frame 13577 root 1001 0 4120 yaw 3296 hp 5 keys 6 eye 1360 -360 3992 blocked 0 bytes 44052 drop 0
+SKULLSTATE rear 1 105 frame 13578 root 1001 0 4120 yaw 3328 hp 5 keys 6 eye 1353 -360 3974 blocked 0 bytes 43940 drop 0
+SKULLSTATE rear 1 106 frame 13579 root 1001 0 4120 yaw 3360 hp 5 keys 6 eye 1346 -360 3957 blocked 0 bytes 43684 drop 0
+SKULLSTATE rear 1 107 frame 13580 root 1001 0 4120 yaw 3392 hp 5 keys 6 eye 1337 -360 3940 blocked 0 bytes 43384 drop 0
+SKULLSTATE rear 1 108 frame 13581 root 1001 0 4120 yaw 3424 hp 5 keys 6 eye 1328 -360 3924 blocked 0 bytes 43640 drop 0
+SKULLSTATE rear 1 109 frame 13582 root 1001 0 4120 yaw 3456 hp 5 keys 6 eye 1318 -360 3908 blocked 0 bytes 44776 drop 0
+SKULLSTATE rear 1 110 frame 13583 root 1001 0 4120 yaw 3488 hp 5 keys 6 eye 1308 -360 3893 blocked 0 bytes 45680 drop 0
+SKULLSTATE rear 1 111 frame 13584 root 1001 0 4120 yaw 3520 hp 5 keys 6 eye 1296 -360 3878 blocked 0 bytes 46996 drop 0
+SKULLSTATE rear 1 112 frame 13585 root 1001 0 4120 yaw 3552 hp 5 keys 6 eye 1284 -360 3864 blocked 0 bytes 47716 drop 0
+SKULLSTATE rear 1 113 frame 13586 root 1001 0 4120 yaw 3584 hp 5 keys 6 eye 1271 -360 3851 blocked 0 bytes 48492 drop 0
+SKULLSTATE rear 1 114 frame 13587 root 1001 0 4120 yaw 3616 hp 5 keys 6 eye 1258 -360 3838 blocked 0 bytes 48996 drop 0
+SKULLSTATE rear 1 115 frame 13588 root 1001 0 4120 yaw 3648 hp 5 keys 6 eye 1244 -360 3826 blocked 0 bytes 49152 drop 0
+SKULLSTATE rear 1 116 frame 13589 root 1001 0 4120 yaw 3680 hp 5 keys 6 eye 1229 -360 3814 blocked 0 bytes 50336 drop 0
+SKULLSTATE rear 1 117 frame 13590 root 1001 0 4120 yaw 3712 hp 5 keys 6 eye 1214 -360 3804 blocked 0 bytes 51544 drop 0
+SKULLSTATE rear 1 118 frame 13591 root 1001 0 4120 yaw 3744 hp 5 keys 6 eye 1198 -360 3794 blocked 0 bytes 52036 drop 0
+SKULLSTATE rear 1 119 frame 13592 root 1001 0 4120 yaw 3776 hp 5 keys 6 eye 1182 -360 3785 blocked 0 bytes 52700 drop 0
+SKULLSTATE rear 1 120 frame 13593 root 1001 0 4120 yaw 3808 hp 5 keys 6 eye 1165 -360 3776 blocked 0 bytes 53244 drop 0
+SKULLSTATE rear 1 121 frame 13594 root 1001 0 4120 yaw 3840 hp 5 keys 6 eye 1148 -360 3769 blocked 0 bytes 53156 drop 0
+SKULLSTATE rear 1 122 frame 13595 root 1001 0 4120 yaw 3872 hp 5 keys 6 eye 1130 -360 3762 blocked 0 bytes 53480 drop 0
+SKULLSTATE rear 1 123 frame 13596 root 1001 0 4120 yaw 3904 hp 5 keys 6 eye 1112 -360 3757 blocked 0 bytes 53596 drop 0
+SKULLSTATE rear 1 124 frame 13597 root 1001 0 4120 yaw 3936 hp 5 keys 6 eye 1094 -360 3752 blocked 0 bytes 53004 drop 0
+SKULLSTATE rear 1 125 frame 13598 root 1001 0 4120 yaw 3968 hp 5 keys 6 eye 1076 -360 3748 blocked 0 bytes 53288 drop 0
+SKULLSTATE rear 1 126 frame 13599 root 1001 0 4120 yaw 4000 hp 5 keys 6 eye 1057 -360 3744 blocked 0 bytes 53528 drop 0
+SKULLSTATE rear 1 127 frame 13600 root 1001 0 4120 yaw 4032 hp 5 keys 6 eye 1039 -360 3742 blocked 0 bytes 53344 drop 0
+SKULLSTATE rear 1 128 frame 13601 root 1001 0 4120 yaw 4064 hp 5 keys 6 eye 1020 -360 3741 blocked 0 bytes 53580 drop 0
+SKULLPEAK rear 1 63680 130
+PASS skull side and rear camera orbits, two keys preserved
+Lightrec RAM usage: IR 457 KiB, CODE 2272 KiB, MIPS 445 KiB, TOTAL 5880 KiB, avg. IPI 5.098714
