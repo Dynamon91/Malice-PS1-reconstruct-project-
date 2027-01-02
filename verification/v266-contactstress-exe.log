@@ -1,0 +1,695 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v266-leg-light-study2/build/malice-calibration.exe[+cue] (1646592 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:11:03
+End 00:13:03 (sector 978)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+PASS V2 native title route traverses pillar, bridge, ramp, orb and beam
+PASS V2 24-second title phase and blinking upper demo label
+PASS V2 attract loops to New Game with no packet overflow
+PASS C selector shows 6 observed subcontinent values, 4 type/level examples, 16 area values
+PASS C title attract, selector row and observed code, unavailable guard, Continue preview
+move z 240 -> 680 pad=0 frames 2906 polys 455
+jump y -130 jumps 1 vy -2
+PASS jump/landing and orbit yaw 960, frames 2986, overflow 0
+PASS obstacle collision x 319 z 790 blocked 25 ticks
+PASS 600 emulated VBlanks, game ticks 300 max polygons 755, packet overflow 0
+PASS zoom and 3 model angles, yaw 2048
+PASS held-out camera view at player x187 z226
+PASS forest close-trunk approach and turn, x374 z292 clip events13499 polys438 overflow0
+PASS forest stability 600 VBlanks, updates 200 max polygons1070 overflow0
+warning approach x1001 z1106 flag1
+PASS striped barrier collision and warning at x1001 z1326
+PASS B double jump: quick tap peak 282, late tap peak 202
+PASS B L1 camera behind heading 1024
+PASS B R2 modifier: square/circle orbit, X distance, triangle lookaround
+PASS B square kick pose (no mushroom enemy yet)
+PASS B normal face blink frame 4483
+PASS B mode returns to separate A controls
+PASS A sandbox returns to C UI preview
+PASS C selector 6/1/2 loads partial cat forest
+PASS C cat flip lands; 5/5 distinct crystals collected mask 1f x-528 z883
+PASS C cat 600 VBlanks 600 ticks max 424 polys overflow 0
+PASS C cat reset restores five crystals
+PASS C cutaway duration 510 emulated VBlanks
+PASS C nest camera, caption, bird silhouette, freeze and return x0 z2500 mask 26, max 565 polys
+PASS C later clearing crystal collected, x176 z3501 mask 66, one nest visit
+witch path x176 z5415 mask 3e6
+PASS C witch 600 VBlanks, updates 300 max polygons 1315 overflow 0
+PASS C spore and mushroom cutaway 540 VBlanks, page9 auto return, player frozen
+PASS C eleven observed main dialogue pages, input freeze, return x0 z6108 mask 7e6
+PASS C circle startle and square swipe distinct edge-triggered actions
+PASS C witch doorway solid, no repeated dialogue at door x0 z6680
+PASS C witch revisit missing-ingredients response, quest not invented
+mushroom launch x-638 z6097 y0
+mushroom first x-836 z6097 y-80 landings 1
+mushroom second x-1056 z6097 y-155 landings 2
+mushroom third x-1221 z6207 y-225 landings 3
+PASS C three ascending mushroom landings (-80,-155,-225), walk off to ground
+side route x-4268 z5954 mask1ffe6
+PASS C side route, ivy arch and six additional pickups
+pond first x-4587 z5954 y-18 landings 1
+pond second x-4972 z5954 y-18 landings 2
+pond cluster x-5214 z5954 y-18
+pond cap x-5423 z5954 y-108 landings 3
+PASS C pond edge contact, two lily pads, and raised blue platform
+PASS C pond 600 VBlanks, updates 300 max polygons 929 overflow 0
+PASS C reset clears extension gems, nest script and witch pages
+PASS C trunk collision and camera turn x-561 z850
+PASS C return to title then A restores terrain atlas
+PASS C selector 6/1/5 loads riddle intro
+PASS C intro first riddle caption and normal-input lock
+PASS C intro second riddle caption and camera pullback
+PASS C timed cinematic returns to normal tutorial without extra game state
+PASS C three observed Bat tutorial pages and input freeze
+PASS C Square slash misses behind Alice
+PASS C Square forward hit on provisional creature
+PASS C Circle proximity quake reaches behind Alice
+day gem x-165 z611 mask1
+CAM gem yaw=0 angle=3264 eye=343,-498,457 blocked=1
+PASS C daylight gem and tree collision
+day cap x781 z611 y-68 landings1
+PASS C jump onto red cap from shore
+PASS C ride invitation and input lock on cap
+PASS C daylight 600 VBlanks updates 120 max polygons 1372 overflow 0
+PASS C boosted cap jump catches flying creature
+HAZE early tick=108 level=43 cutoff=2620 columns=0 tiles=41
+FLY pose 3 phase=2044 tip=114 span=436 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 4 phase=2469 tip=-136 span=510 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 5 phase=2894 tip=-280 span=206 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 6 phase=3319 tip=-290 span=64 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 7 phase=3744 tip=-260 span=270 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 0 phase=73 tip=-78 span=556 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 1 phase=923 tip=235 span=26 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 2 phase=1348 tip=215 span=48 polys=74 grip=0 wings=3 hash=b85f9dfc
+FLY 74 distinct update samples, eight phase bins, tip -293..236 span 4..570 max polygons 82, exact grip
+HAZE transition 47 updates maximum step 127 of 4096, max polygons 1265
+HAZE flight tick=400 level=4096 cutoff=720 columns=3 tiles=1
+PASS C attached flight toward islands under normal input
+PASS C release above first island
+FERNS landing mask=f polys=126 far=0 camera=1560,-730,1320
+PASS C first island touchdown and fourth crystal
+key island x2214 z1600 y-180 index2 keys1 lands2
+PASS C jump across gap to adjacent key island
+PASS C unique local key pickup and HUD count
+return island x1939 z1600 y-230 index1 lands3
+PASS C return jump to first island retains key
+west island x1466 z1721 y-270 index4 lands4
+PASS C westward jump to third local cap
+PASS C local void safety reset (provisional)
+PASS C ride state resets with stage
+day ledge x-110 z963 y-55 nest0
+PASS C jump onto branch-side ledge behind tree
+PASS C landing on red lobes triggers local effect
+nest clear x-231 z963 y-85 state2 lands2 clears1
+PASS C white crescent effect and empty wicker opening
+PASS C empty nest persists during camera orbit
+hill center x319 z2250 y-129 mask34 seen1
+hill end x440 z2371 y-96 mask74
+PASS C behind-tree route and three yellow mound crystals
+bone x440 z3339 y-30 keys1 mask2 land1 page5
+PASS C cold shore-to-bone key collection count 1
+skull bank x440 z3581 y0 key1 seen1
+PASS C key caption permits moving and jump to skull bank
+PASS C attempted eye approach leaves unverified socket key untouched
+grass key x1001 z4120 y0 keys2 mask6 pickups2
+PASS C second observed grass key and no duplicate on idle
+PASS C meadow opponent winds up with keys retained
+PASS C one damage per enemy swing and immunity, HUD 4/5
+PASS C one damage per enemy swing and immunity, HUD 3/5
+PASS C one damage per enemy swing and immunity, HUD 2/5
+PASS C side-facing slash misses meadow opponent
+PASS C Circle proximity hit interrupts attack
+PASS C forward Square hit defeats local foe with fragments
+PASS C cleared opponent cannot deal more damage or duplicate keys
+cliff cap1 x1001 z4659 y-60 mask1 lands1
+PASS C first red cap landing after skull route
+cliff cap2 x1001 z4901 y-145 mask3 lands2
+PASS C second glowing cap landing
+cliff cap3 x1001 z5143 y-235 mask7 lands3
+PASS C third cap landing above blue cliff
+cliff terrace x1001 z5385 y-310 seen1
+PASS C jump from upper cap to elevated key terrace
+cliff key x1001 z5495 y-310 keys3 maske
+PASS C third observed key and unique pickup on high terrace
+bird approach move: 228 VBlanks, 45 simulation updates, x1485 z5583 y-368
+bird approach x1496 z5583 y-369 seen1 keys3 lower0 falls0
+PASS C tall nest forms approached with three carried ground-route keys
+NESTSUPPORT root 1496 -369 5583 expected -369 error 0
+NESTSUPPORT root 1496 -369 5583 expected -369 error 0
+NESTSUPPORT root 1496 -369 5583 expected -369 error 0
+NESTSUPPORT root 1496 -369 5583 expected -369 error 0
+NESTSUPPORT root 1496 -369 5583 expected -369 error 0
+NESTSUPPORT root 1496 -369 5583 expected -369 error 0
+NESTSUPPORT root 1496 -369 5583 expected -369 error 0
+NESTSUPPORT root 1496 -369 5583 expected -369 error 0
+NESTSUPPORT root 1496 -369 5583 expected -369 error 0
+NESTSUPPORT root 1496 -369 5583 expected -369 error 0
+NESTSUPPORT root 1496 -369 5583 expected -369 error 0
+NESTSUPPORT root 1507 -370 5583 expected -370 error 0
+NESTSUPPORT root 1507 -370 5583 expected -370 error 0
+NESTSUPPORT root 1507 -370 5583 expected -370 error 0
+NESTSUPPORT root 1507 -370 5583 expected -370 error 0
+NESTSUPPORT root 1507 -370 5583 expected -370 error 0
+NESTSUPPORT root 1507 -370 5583 expected -370 error 0
+NESTSUPPORT root 1518 -368 5583 expected -368 error 0
+NESTSUPPORT root 1518 -368 5583 expected -368 error 0
+NESTSUPPORT root 1518 -368 5583 expected -368 error 0
+NESTSUPPORT root 1518 -368 5583 expected -368 error 0
+NESTSUPPORT root 1518 -368 5583 expected -368 error 0
+NESTSUPPORT root 1518 -368 5583 expected -368 error 0
+NESTSUPPORT root 1529 -357 5583 expected -357 error 0
+NESTSUPPORT root 1529 -357 5583 expected -357 error 0
+NESTSUPPORT root 1529 -357 5583 expected -357 error 0
+NESTSUPPORT root 1529 -357 5583 expected -357 error 0
+NESTSUPPORT root 1529 -357 5583 expected -357 error 0
+NESTSUPPORT root 1529 -357 5583 expected -357 error 0
+NESTSUPPORT root 1540 -346 5583 expected -346 error 0
+NESTSUPPORT root 1540 -346 5583 expected -346 error 0
+NESTSUPPORT root 1540 -346 5583 expected -346 error 0
+NESTSUPPORT root 1540 -346 5583 expected -346 error 0
+NESTSUPPORT root 1540 -346 5583 expected -346 error 0
+NESTSUPPORT root 1540 -346 5583 expected -346 error 0
+NESTSUPPORT root 1551 -334 5583 expected -334 error 0
+NESTSUPPORT root 1562 -323 5583 expected -323 error 0
+NESTSUPPORT root 1562 -323 5583 expected -323 error 0
+NESTSUPPORT root 1562 -323 5583 expected -323 error 0
+NESTSUPPORT root 1562 -323 5583 expected -323 error 0
+NESTSUPPORT root 1562 -323 5583 expected -323 error 0
+NESTSUPPORT root 1562 -323 5583 expected -323 error 0
+NESTSUPPORT root 1562 -323 5583 expected -323 error 0
+NESTSUPPORT root 1562 -323 5583 expected -323 error 0
+NESTSUPPORT root 1562 -323 5583 expected -323 error 0
+NESTSUPPORT root 1562 -323 5583 expected -323 error 0
+NESTSUPPORT root 1562 -323 5583 expected -323 error 0
+NESTSUPPORT root 1562 -323 5583 expected -323 error 0
+NESTSUPPORT root 1573 -317 5583 expected -317 error 0
+NESTSUPPORT root 1573 -317 5583 expected -317 error 0
+NESTSUPPORT root 1573 -317 5583 expected -317 error 0
+NESTSUPPORT root 1573 -317 5583 expected -317 error 0
+NESTSUPPORT root 1573 -317 5583 expected -317 error 0
+NESTSUPPORT root 1573 -317 5583 expected -317 error 0
+NESTSUPPORT root 1584 -317 5583 expected -317 error 0
+NESTSUPPORT root 1584 -317 5583 expected -317 error 0
+NESTSUPPORT root 1584 -317 5583 expected -317 error 0
+NESTSUPPORT root 1584 -317 5583 expected -317 error 0
+NESTSUPPORT root 1584 -317 5583 expected -317 error 0
+NESTSUPPORT root 1584 -317 5583 expected -317 error 0
+NESTSUPPORT root 1595 -317 5583 expected -317 error 0
+NESTSUPPORT root 1595 -317 5583 expected -317 error 0
+NESTSUPPORT root 1595 -317 5583 expected -317 error 0
+NESTSUPPORT root 1595 -317 5583 expected -317 error 0
+NESTSUPPORT root 1595 -317 5583 expected -317 error 0
+NESTSUPPORT root 1595 -317 5583 expected -317 error 0
+NESTSUPPORT root 1606 -317 5583 expected -317 error 0
+NESTSUPPORT root 1606 -317 5583 expected -317 error 0
+NESTSUPPORT root 1606 -317 5583 expected -317 error 0
+NESTSUPPORT root 1606 -317 5583 expected -317 error 0
+NESTSUPPORT root 1606 -317 5583 expected -317 error 0
+NESTSUPPORT root 1606 -317 5583 expected -317 error 0
+NESTSUPPORT root 1617 -317 5583 expected -317 error 0
+NESTSUPPORT root 1617 -317 5583 expected -317 error 0
+NESTSUPPORT root 1617 -317 5583 expected -317 error 0
+NESTSUPPORT root 1617 -317 5583 expected -317 error 0
+NESTSUPPORT root 1617 -317 5583 expected -317 error 0
+NESTSUPPORT root 1617 -317 5583 expected -317 error 0
+NESTSUPPORT root 1628 -317 5583 expected -317 error 0
+NESTSUPPORT root 1628 -317 5583 expected -317 error 0
+NESTSUPPORT root 1628 -317 5583 expected -317 error 0
+NESTSUPPORT root 1628 -317 5583 expected -317 error 0
+NESTSUPPORT root 1628 -317 5583 expected -317 error 0
+NESTSUPPORT root 1628 -317 5583 expected -317 error 0
+NESTSUPPORT root 1639 -317 5583 expected -317 error 0
+bird 0 x1650 z5583 y-317 keys4 mask1e lower0
+NESTSUPPORT root 1650 -317 5583 expected -317 error 0
+HEADCEILING 0 root 1650 -317 5583 collision 267->268 jumps 24->25 lower 0
+PASS C unique local nest key 4 and clear descent of earlier heads
+NESTSUPPORT root 1650 -317 5583 expected -317 error 0
+NESTSUPPORT root 1650 -317 5583 expected -317 error 0
+NESTSUPPORT root 1650 -317 5583 expected -317 error 0
+NESTSUPPORT root 1650 -317 5583 expected -317 error 0
+NESTSUPPORT root 1650 -317 5583 expected -317 error 0
+NESTSUPPORT root 1650 -317 5583 expected -317 error 0
+NESTSUPPORT root 1650 -317 5583 expected -317 error 0
+NESTSUPPORT root 1650 -317 5583 expected -317 error 0
+NESTSUPPORT root 1650 -317 5583 expected -317 error 0
+NESTSUPPORT root 1650 -317 5583 expected -317 error 0
+NESTSUPPORT root 1650 -317 5583 expected -317 error 0
+NESTSUPPORT root 1661 -317 5583 expected -317 error 0
+NESTSUPPORT root 1661 -317 5583 expected -317 error 0
+NESTSUPPORT root 1661 -317 5583 expected -317 error 0
+NESTSUPPORT root 1661 -317 5583 expected -317 error 0
+NESTSUPPORT root 1661 -317 5583 expected -317 error 0
+NESTSUPPORT root 1661 -317 5583 expected -317 error 0
+NESTSUPPORT root 1672 -317 5583 expected -317 error 0
+NESTSUPPORT root 1672 -317 5583 expected -317 error 0
+NESTSUPPORT root 1672 -317 5583 expected -317 error 0
+NESTSUPPORT root 1672 -317 5583 expected -317 error 0
+NESTSUPPORT root 1672 -317 5583 expected -317 error 0
+NESTSUPPORT root 1672 -317 5583 expected -317 error 0
+NESTSUPPORT root 1683 -317 5583 expected -317 error 0
+NESTSUPPORT root 1683 -317 5583 expected -317 error 0
+NESTSUPPORT root 1683 -317 5583 expected -317 error 0
+NESTSUPPORT root 1683 -317 5583 expected -317 error 0
+NESTSUPPORT root 1683 -317 5583 expected -317 error 0
+NESTSUPPORT root 1683 -317 5583 expected -317 error 0
+NESTSUPPORT root 1694 -328 5583 expected -328 error 0
+NESTSUPPORT root 1694 -328 5583 expected -328 error 0
+NESTSUPPORT root 1694 -328 5583 expected -328 error 0
+NESTSUPPORT root 1694 -328 5583 expected -328 error 0
+NESTSUPPORT root 1694 -328 5583 expected -328 error 0
+NESTSUPPORT root 1694 -328 5583 expected -328 error 0
+NESTSUPPORT root 1705 -338 5583 expected -338 error 0
+NESTSUPPORT root 1705 -338 5583 expected -338 error 0
+NESTSUPPORT root 1705 -338 5583 expected -338 error 0
+NESTSUPPORT root 1705 -338 5583 expected -338 error 0
+NESTSUPPORT root 1705 -338 5583 expected -338 error 0
+NESTSUPPORT root 1705 -338 5583 expected -338 error 0
+NESTSUPPORT root 1716 -349 5583 expected -349 error 0
+NESTSUPPORT root 1716 -349 5583 expected -349 error 0
+NESTSUPPORT root 1716 -349 5583 expected -349 error 0
+NESTSUPPORT root 1716 -349 5583 expected -349 error 0
+NESTSUPPORT root 1716 -349 5583 expected -349 error 0
+NESTSUPPORT root 1716 -349 5583 expected -349 error 0
+NESTSUPPORT root 1727 -359 5583 expected -359 error 0
+NESTSUPPORT root 1727 -359 5583 expected -359 error 0
+NESTSUPPORT root 1727 -359 5583 expected -359 error 0
+NESTSUPPORT root 1727 -359 5583 expected -359 error 0
+NESTSUPPORT root 1727 -359 5583 expected -359 error 0
+NESTSUPPORT root 1727 -359 5583 expected -359 error 0
+NESTSUPPORT root 1738 -366 5583 expected -366 error 0
+NESTSUPPORT root 1738 -366 5583 expected -366 error 0
+NESTSUPPORT root 1738 -366 5583 expected -366 error 0
+NESTSUPPORT root 1738 -366 5583 expected -366 error 0
+NESTSUPPORT root 1738 -366 5583 expected -366 error 0
+NESTSUPPORT root 1738 -366 5583 expected -366 error 0
+NESTSUPPORT root 1749 -366 5583 expected -366 error 0
+NESTSUPPORT root 1749 -366 5583 expected -366 error 0
+NESTSUPPORT root 1749 -366 5583 expected -366 error 0
+NESTSUPPORT root 1749 -366 5583 expected -366 error 0
+NESTSUPPORT root 1749 -366 5583 expected -366 error 0
+NESTSUPPORT root 1749 -366 5583 expected -366 error 0
+NESTSUPPORT root 1760 -365 5583 expected -365 error 0
+NESTSUPPORT root 1760 -365 5583 expected -365 error 0
+NESTSUPPORT root 1760 -365 5583 expected -365 error 0
+NESTSUPPORT root 1760 -365 5583 expected -365 error 0
+NESTSUPPORT root 1760 -365 5583 expected -365 error 0
+NESTSUPPORT root 1760 -365 5583 expected -365 error 0
+NESTSUPPORT root 1771 -310 5583 expected -310 error 0
+NESTSUPPORT root 1771 -310 5583 expected -310 error 0
+NESTSUPPORT root 1771 -310 5583 expected -310 error 0
+NESTSUPPORT root 1771 -310 5583 expected -310 error 0
+NESTSUPPORT root 1771 -310 5583 expected -310 error 0
+NESTSUPPORT root 1782 -310 5583 expected -310 error 0
+NESTSUPPORT root 1782 -310 5583 expected -310 error 0
+NESTSUPPORT root 1782 -310 5583 expected -310 error 0
+NESTSUPPORT root 1782 -310 5583 expected -310 error 0
+NESTSUPPORT root 1782 -310 5583 expected -310 error 0
+NESTSUPPORT root 1782 -310 5583 expected -310 error 0
+NESTSUPPORT root 1793 -310 5583 expected -310 error 0
+NESTSUPPORT root 1793 -310 5583 expected -310 error 0
+NESTSUPPORT root 1793 -310 5583 expected -310 error 0
+NESTSUPPORT root 1793 -310 5583 expected -310 error 0
+NESTSUPPORT root 1793 -310 5583 expected -310 error 0
+NESTSUPPORT root 1793 -310 5583 expected -310 error 0
+NESTSUPPORT root 1804 -369 5583 expected -369 error 0
+NESTSUPPORT root 1804 -369 5583 expected -369 error 0
+NESTSUPPORT root 1804 -369 5583 expected -369 error 0
+NESTSUPPORT root 1804 -369 5583 expected -369 error 0
+NESTSUPPORT root 1804 -369 5583 expected -369 error 0
+NESTSUPPORT root 1804 -369 5583 expected -369 error 0
+NESTSUPPORT root 1815 -369 5583 expected -369 error 0
+NESTSUPPORT root 1815 -369 5583 expected -369 error 0
+NESTSUPPORT root 1815 -369 5583 expected -369 error 0
+NESTSUPPORT root 1815 -369 5583 expected -369 error 0
+NESTSUPPORT root 1815 -369 5583 expected -369 error 0
+NESTSUPPORT root 1815 -369 5583 expected -369 error 0
+NESTSUPPORT root 1826 -370 5583 expected -370 error 0
+NESTSUPPORT root 1826 -370 5583 expected -370 error 0
+NESTSUPPORT root 1826 -370 5583 expected -370 error 0
+NESTSUPPORT root 1826 -370 5583 expected -370 error 0
+NESTSUPPORT root 1826 -370 5583 expected -370 error 0
+NESTSUPPORT root 1837 -359 5583 expected -359 error 0
+NESTSUPPORT root 1837 -359 5583 expected -359 error 0
+NESTSUPPORT root 1837 -359 5583 expected -359 error 0
+NESTSUPPORT root 1837 -359 5583 expected -359 error 0
+NESTSUPPORT root 1837 -359 5583 expected -359 error 0
+NESTSUPPORT root 1848 -348 5583 expected -348 error 0
+NESTSUPPORT root 1848 -348 5583 expected -348 error 0
+NESTSUPPORT root 1848 -348 5583 expected -348 error 0
+NESTSUPPORT root 1848 -348 5583 expected -348 error 0
+NESTSUPPORT root 1848 -348 5583 expected -348 error 0
+NESTSUPPORT root 1848 -348 5583 expected -348 error 0
+NESTSUPPORT root 1859 -336 5583 expected -337 error 1
+NESTSUPPORT root 1870 -325 5583 expected -325 error 0
+NESTSUPPORT root 1870 -325 5583 expected -325 error 0
+NESTSUPPORT root 1870 -325 5583 expected -325 error 0
+NESTSUPPORT root 1870 -325 5583 expected -325 error 0
+NESTSUPPORT root 1870 -325 5583 expected -325 error 0
+NESTSUPPORT root 1870 -325 5583 expected -325 error 0
+NESTSUPPORT root 1870 -325 5583 expected -325 error 0
+NESTSUPPORT root 1870 -325 5583 expected -325 error 0
+NESTSUPPORT root 1870 -325 5583 expected -325 error 0
+NESTSUPPORT root 1870 -325 5583 expected -325 error 0
+NESTSUPPORT root 1870 -325 5583 expected -325 error 0
+NESTSUPPORT root 1870 -325 5583 expected -325 error 0
+NESTSUPPORT root 1881 -317 5583 expected -317 error 0
+NESTSUPPORT root 1881 -317 5583 expected -317 error 0
+NESTSUPPORT root 1881 -317 5583 expected -317 error 0
+NESTSUPPORT root 1881 -317 5583 expected -317 error 0
+NESTSUPPORT root 1881 -317 5583 expected -317 error 0
+NESTSUPPORT root 1881 -317 5583 expected -317 error 0
+NESTSUPPORT root 1892 -317 5583 expected -317 error 0
+NESTSUPPORT root 1892 -317 5583 expected -317 error 0
+NESTSUPPORT root 1892 -317 5583 expected -317 error 0
+NESTSUPPORT root 1892 -317 5583 expected -317 error 0
+NESTSUPPORT root 1892 -317 5583 expected -317 error 0
+NESTSUPPORT root 1892 -317 5583 expected -317 error 0
+NESTSUPPORT root 1903 -317 5583 expected -317 error 0
+NESTSUPPORT root 1903 -317 5583 expected -317 error 0
+NESTSUPPORT root 1903 -317 5583 expected -317 error 0
+NESTSUPPORT root 1903 -317 5583 expected -317 error 0
+NESTSUPPORT root 1903 -317 5583 expected -317 error 0
+NESTSUPPORT root 1903 -317 5583 expected -317 error 0
+NESTSUPPORT root 1914 -317 5583 expected -317 error 0
+NESTSUPPORT root 1914 -317 5583 expected -317 error 0
+NESTSUPPORT root 1914 -317 5583 expected -317 error 0
+NESTSUPPORT root 1914 -317 5583 expected -317 error 0
+NESTSUPPORT root 1914 -317 5583 expected -317 error 0
+NESTSUPPORT root 1914 -317 5583 expected -317 error 0
+NESTSUPPORT root 1925 -317 5583 expected -317 error 0
+NESTSUPPORT root 1925 -317 5583 expected -317 error 0
+NESTSUPPORT root 1925 -317 5583 expected -317 error 0
+NESTSUPPORT root 1925 -317 5583 expected -317 error 0
+NESTSUPPORT root 1925 -317 5583 expected -317 error 0
+NESTSUPPORT root 1925 -317 5583 expected -317 error 0
+NESTSUPPORT root 1936 -317 5583 expected -316 error -1
+NESTSUPPORT root 1936 -317 5583 expected -316 error -1
+NESTSUPPORT root 1936 -317 5583 expected -316 error -1
+NESTSUPPORT root 1936 -317 5583 expected -316 error -1
+NESTSUPPORT root 1936 -317 5583 expected -316 error -1
+NESTSUPPORT root 1936 -317 5583 expected -316 error -1
+NESTSUPPORT root 1947 -317 5583 expected -317 error 0
+bird 1 x1958 z5583 y-317 keys5 mask3e lower1
+NESTSUPPORT root 1958 -317 5583 expected -317 error 0
+HEADCEILING 1 root 1958 -317 5583 collision 268->269 jumps 25->26 lower 1
+PASS C unique local nest key 5 and clear descent of earlier heads
+NESTSUPPORT root 1958 -317 5583 expected -317 error 0
+NESTSUPPORT root 1958 -317 5583 expected -317 error 0
+NESTSUPPORT root 1958 -317 5583 expected -317 error 0
+NESTSUPPORT root 1958 -317 5583 expected -317 error 0
+NESTSUPPORT root 1958 -317 5583 expected -317 error 0
+NESTSUPPORT root 1958 -317 5583 expected -317 error 0
+NESTSUPPORT root 1958 -317 5583 expected -317 error 0
+NESTSUPPORT root 1958 -317 5583 expected -317 error 0
+NESTSUPPORT root 1958 -317 5583 expected -317 error 0
+NESTSUPPORT root 1969 -317 5583 expected -317 error 0
+NESTSUPPORT root 1969 -317 5583 expected -317 error 0
+NESTSUPPORT root 1969 -317 5583 expected -317 error 0
+NESTSUPPORT root 1969 -317 5583 expected -317 error 0
+NESTSUPPORT root 1969 -317 5583 expected -317 error 0
+NESTSUPPORT root 1980 -317 5583 expected -317 error 0
+NESTSUPPORT root 1980 -317 5583 expected -317 error 0
+NESTSUPPORT root 1980 -317 5583 expected -317 error 0
+NESTSUPPORT root 1980 -317 5583 expected -317 error 0
+NESTSUPPORT root 1980 -317 5583 expected -317 error 0
+NESTSUPPORT root 1991 -317 5583 expected -317 error 0
+NESTSUPPORT root 1991 -317 5583 expected -317 error 0
+NESTSUPPORT root 1991 -317 5583 expected -317 error 0
+NESTSUPPORT root 1991 -317 5583 expected -317 error 0
+NESTSUPPORT root 1991 -317 5583 expected -317 error 0
+NESTSUPPORT root 2002 -326 5583 expected -326 error 0
+NESTSUPPORT root 2002 -326 5583 expected -326 error 0
+NESTSUPPORT root 2002 -326 5583 expected -326 error 0
+NESTSUPPORT root 2002 -326 5583 expected -326 error 0
+NESTSUPPORT root 2002 -326 5583 expected -326 error 0
+NESTSUPPORT root 2013 -336 5583 expected -336 error 0
+NESTSUPPORT root 2013 -336 5583 expected -336 error 0
+NESTSUPPORT root 2013 -336 5583 expected -336 error 0
+NESTSUPPORT root 2013 -336 5583 expected -336 error 0
+NESTSUPPORT root 2013 -336 5583 expected -336 error 0
+NESTSUPPORT root 2024 -347 5583 expected -347 error 0
+NESTSUPPORT root 2024 -347 5583 expected -347 error 0
+NESTSUPPORT root 2024 -347 5583 expected -347 error 0
+NESTSUPPORT root 2024 -347 5583 expected -347 error 0
+NESTSUPPORT root 2024 -347 5583 expected -347 error 0
+NESTSUPPORT root 2035 -357 5583 expected -357 error 0
+NESTSUPPORT root 2035 -357 5583 expected -357 error 0
+NESTSUPPORT root 2035 -357 5583 expected -357 error 0
+NESTSUPPORT root 2035 -357 5583 expected -357 error 0
+NESTSUPPORT root 2035 -357 5583 expected -357 error 0
+NESTSUPPORT root 2046 -367 5583 expected -367 error 0
+NESTSUPPORT root 2046 -367 5583 expected -367 error 0
+NESTSUPPORT root 2046 -367 5583 expected -367 error 0
+NESTSUPPORT root 2046 -367 5583 expected -367 error 0
+NESTSUPPORT root 2046 -367 5583 expected -367 error 0
+NESTSUPPORT root 2057 -366 5583 expected -366 error 0
+NESTSUPPORT root 2057 -366 5583 expected -366 error 0
+NESTSUPPORT root 2057 -366 5583 expected -366 error 0
+NESTSUPPORT root 2057 -366 5583 expected -366 error 0
+NESTSUPPORT root 2057 -366 5583 expected -366 error 0
+NESTSUPPORT root 2068 -365 5583 expected -365 error 0
+NESTSUPPORT root 2068 -365 5583 expected -365 error 0
+NESTSUPPORT root 2068 -365 5583 expected -365 error 0
+NESTSUPPORT root 2068 -365 5583 expected -365 error 0
+NESTSUPPORT root 2068 -365 5583 expected -365 error 0
+NESTSUPPORT root 2079 -310 5583 expected -310 error 0
+NESTSUPPORT root 2079 -310 5583 expected -310 error 0
+NESTSUPPORT root 2079 -310 5583 expected -310 error 0
+NESTSUPPORT root 2079 -310 5583 expected -310 error 0
+NESTSUPPORT root 2079 -310 5583 expected -310 error 0
+NESTSUPPORT root 2090 -310 5583 expected -310 error 0
+NESTSUPPORT root 2090 -310 5583 expected -310 error 0
+NESTSUPPORT root 2090 -310 5583 expected -310 error 0
+NESTSUPPORT root 2090 -310 5583 expected -310 error 0
+NESTSUPPORT root 2090 -310 5583 expected -310 error 0
+NESTSUPPORT root 2101 -310 5583 expected -310 error 0
+NESTSUPPORT root 2101 -310 5583 expected -310 error 0
+NESTSUPPORT root 2101 -310 5583 expected -310 error 0
+NESTSUPPORT root 2101 -310 5583 expected -310 error 0
+NESTSUPPORT root 2101 -310 5583 expected -310 error 0
+NESTSUPPORT root 2112 -369 5583 expected -369 error 0
+NESTSUPPORT root 2112 -369 5583 expected -369 error 0
+NESTSUPPORT root 2112 -369 5583 expected -369 error 0
+NESTSUPPORT root 2112 -369 5583 expected -369 error 0
+NESTSUPPORT root 2112 -369 5583 expected -369 error 0
+NESTSUPPORT root 2123 -369 5583 expected -369 error 0
+NESTSUPPORT root 2123 -369 5583 expected -369 error 0
+NESTSUPPORT root 2123 -369 5583 expected -369 error 0
+NESTSUPPORT root 2123 -369 5583 expected -369 error 0
+NESTSUPPORT root 2123 -369 5583 expected -369 error 0
+NESTSUPPORT root 2134 -370 5583 expected -370 error 0
+NESTSUPPORT root 2134 -370 5583 expected -370 error 0
+NESTSUPPORT root 2134 -370 5583 expected -370 error 0
+NESTSUPPORT root 2134 -370 5583 expected -370 error 0
+NESTSUPPORT root 2134 -370 5583 expected -370 error 0
+NESTSUPPORT root 2145 -361 5583 expected -361 error 0
+NESTSUPPORT root 2145 -361 5583 expected -361 error 0
+NESTSUPPORT root 2145 -361 5583 expected -361 error 0
+NESTSUPPORT root 2145 -361 5583 expected -361 error 0
+NESTSUPPORT root 2145 -361 5583 expected -361 error 0
+NESTSUPPORT root 2156 -350 5583 expected -350 error 0
+NESTSUPPORT root 2156 -350 5583 expected -350 error 0
+NESTSUPPORT root 2156 -350 5583 expected -350 error 0
+NESTSUPPORT root 2156 -350 5583 expected -350 error 0
+NESTSUPPORT root 2156 -350 5583 expected -350 error 0
+NESTSUPPORT root 2167 -338 5583 expected -339 error 1
+NESTSUPPORT root 2167 -338 5583 expected -339 error 1
+NESTSUPPORT root 2167 -338 5583 expected -339 error 1
+NESTSUPPORT root 2167 -338 5583 expected -339 error 1
+NESTSUPPORT root 2167 -338 5583 expected -339 error 1
+NESTSUPPORT root 2178 -327 5583 expected -327 error 0
+NESTSUPPORT root 2189 -317 5583 expected -317 error 0
+NESTSUPPORT root 2189 -317 5583 expected -317 error 0
+NESTSUPPORT root 2189 -317 5583 expected -317 error 0
+NESTSUPPORT root 2189 -317 5583 expected -317 error 0
+NESTSUPPORT root 2189 -317 5583 expected -317 error 0
+NESTSUPPORT root 2189 -317 5583 expected -317 error 0
+NESTSUPPORT root 2189 -317 5583 expected -317 error 0
+NESTSUPPORT root 2189 -317 5583 expected -317 error 0
+NESTSUPPORT root 2189 -317 5583 expected -317 error 0
+NESTSUPPORT root 2189 -317 5583 expected -317 error 0
+NESTSUPPORT root 2200 -317 5583 expected -317 error 0
+NESTSUPPORT root 2200 -317 5583 expected -317 error 0
+NESTSUPPORT root 2200 -317 5583 expected -317 error 0
+NESTSUPPORT root 2200 -317 5583 expected -317 error 0
+NESTSUPPORT root 2200 -317 5583 expected -317 error 0
+NESTSUPPORT root 2211 -317 5583 expected -317 error 0
+NESTSUPPORT root 2211 -317 5583 expected -317 error 0
+NESTSUPPORT root 2211 -317 5583 expected -317 error 0
+NESTSUPPORT root 2211 -317 5583 expected -317 error 0
+NESTSUPPORT root 2211 -317 5583 expected -317 error 0
+NESTSUPPORT root 2222 -317 5583 expected -317 error 0
+NESTSUPPORT root 2222 -317 5583 expected -317 error 0
+NESTSUPPORT root 2222 -317 5583 expected -317 error 0
+NESTSUPPORT root 2222 -317 5583 expected -317 error 0
+NESTSUPPORT root 2222 -317 5583 expected -317 error 0
+NESTSUPPORT root 2233 -317 5583 expected -317 error 0
+NESTSUPPORT root 2233 -317 5583 expected -317 error 0
+NESTSUPPORT root 2233 -317 5583 expected -317 error 0
+NESTSUPPORT root 2233 -317 5583 expected -317 error 0
+NESTSUPPORT root 2233 -317 5583 expected -317 error 0
+NESTSUPPORT root 2244 -317 5583 expected -317 error 0
+NESTSUPPORT root 2244 -317 5583 expected -317 error 0
+NESTSUPPORT root 2244 -317 5583 expected -317 error 0
+NESTSUPPORT root 2244 -317 5583 expected -317 error 0
+NESTSUPPORT root 2244 -317 5583 expected -317 error 0
+NESTSUPPORT root 2255 -317 5583 expected -317 error 0
+bird 2 x2266 z5583 y-317 keys6 mask7e lower3
+NESTSUPPORT root 2266 -317 5583 expected -317 error 0
+HEADCEILING 2 root 2266 -317 5583 collision 269->270 jumps 26->27 lower 3
+PASS C unique local nest key 6 and clear descent of earlier heads
+NESTSUPPORT root 2266 -317 5583 expected -317 error 0
+NESTSUPPORT root 2266 -317 5583 expected -317 error 0
+NESTSUPPORT root 2266 -317 5583 expected -317 error 0
+NESTSUPPORT root 2266 -317 5583 expected -317 error 0
+NESTSUPPORT root 2266 -317 5583 expected -317 error 0
+NESTSUPPORT root 2266 -317 5583 expected -317 error 0
+NESTSUPPORT root 2266 -317 5583 expected -317 error 0
+NESTSUPPORT root 2266 -317 5583 expected -317 error 0
+NESTSUPPORT root 2266 -317 5583 expected -317 error 0
+NESTSUPPORT root 2277 -317 5583 expected -317 error 0
+NESTSUPPORT root 2277 -317 5583 expected -317 error 0
+NESTSUPPORT root 2277 -317 5583 expected -317 error 0
+NESTSUPPORT root 2277 -317 5583 expected -317 error 0
+NESTSUPPORT root 2277 -317 5583 expected -317 error 0
+NESTSUPPORT root 2288 -317 5583 expected -317 error 0
+NESTSUPPORT root 2288 -317 5583 expected -317 error 0
+NESTSUPPORT root 2288 -317 5583 expected -317 error 0
+NESTSUPPORT root 2288 -317 5583 expected -317 error 0
+NESTSUPPORT root 2288 -317 5583 expected -317 error 0
+NESTSUPPORT root 2299 -317 5583 expected -317 error 0
+NESTSUPPORT root 2299 -317 5583 expected -317 error 0
+NESTSUPPORT root 2299 -317 5583 expected -317 error 0
+NESTSUPPORT root 2299 -317 5583 expected -317 error 0
+NESTSUPPORT root 2299 -317 5583 expected -317 error 0
+NESTSUPPORT root 2310 -324 5583 expected -324 error 0
+NESTSUPPORT root 2310 -324 5583 expected -324 error 0
+NESTSUPPORT root 2310 -324 5583 expected -324 error 0
+NESTSUPPORT root 2310 -324 5583 expected -324 error 0
+NESTSUPPORT root 2310 -324 5583 expected -324 error 0
+NESTSUPPORT root 2321 -334 5583 expected -335 error 1
+NESTSUPPORT root 2321 -334 5583 expected -335 error 1
+NESTSUPPORT root 2321 -334 5583 expected -335 error 1
+NESTSUPPORT root 2321 -334 5583 expected -335 error 1
+NESTSUPPORT root 2321 -334 5583 expected -335 error 1
+NESTSUPPORT root 2332 -345 5583 expected -345 error 0
+NESTSUPPORT root 2332 -345 5583 expected -345 error 0
+NESTSUPPORT root 2332 -345 5583 expected -345 error 0
+NESTSUPPORT root 2332 -345 5583 expected -345 error 0
+NESTSUPPORT root 2332 -345 5583 expected -345 error 0
+NESTSUPPORT root 2343 -355 5583 expected -355 error 0
+NESTSUPPORT root 2343 -355 5583 expected -355 error 0
+NESTSUPPORT root 2343 -355 5583 expected -355 error 0
+NESTSUPPORT root 2343 -355 5583 expected -355 error 0
+NESTSUPPORT root 2343 -355 5583 expected -355 error 0
+NESTSUPPORT root 2354 -366 5583 expected -366 error 0
+NESTSUPPORT root 2354 -366 5583 expected -366 error 0
+NESTSUPPORT root 2354 -366 5583 expected -366 error 0
+NESTSUPPORT root 2354 -366 5583 expected -366 error 0
+NESTSUPPORT root 2354 -366 5583 expected -366 error 0
+NESTSUPPORT root 2365 -366 5583 expected -366 error 0
+NESTSUPPORT root 2365 -366 5583 expected -366 error 0
+NESTSUPPORT root 2365 -366 5583 expected -366 error 0
+NESTSUPPORT root 2365 -366 5583 expected -366 error 0
+NESTSUPPORT root 2365 -366 5583 expected -366 error 0
+NESTSUPPORT root 2376 -365 5583 expected -365 error 0
+NESTSUPPORT root 2376 -365 5583 expected -365 error 0
+NESTSUPPORT root 2376 -365 5583 expected -365 error 0
+NESTSUPPORT root 2376 -365 5583 expected -365 error 0
+NESTSUPPORT root 2376 -365 5583 expected -365 error 0
+NESTSUPPORT root 2387 -310 5583 expected -310 error 0
+NESTSUPPORT root 2387 -310 5583 expected -310 error 0
+NESTSUPPORT root 2387 -310 5583 expected -310 error 0
+NESTSUPPORT root 2387 -310 5583 expected -310 error 0
+NESTSUPPORT root 2387 -310 5583 expected -310 error 0
+NESTSUPPORT root 2398 -310 5583 expected -310 error 0
+NESTSUPPORT root 2398 -310 5583 expected -310 error 0
+NESTSUPPORT root 2398 -310 5583 expected -310 error 0
+NESTSUPPORT root 2398 -310 5583 expected -310 error 0
+NESTSUPPORT root 2398 -310 5583 expected -310 error 0
+NESTSUPPORT root 2409 -310 5583 expected -310 error 0
+NESTSUPPORT root 2409 -310 5583 expected -310 error 0
+NESTSUPPORT root 2409 -310 5583 expected -310 error 0
+NESTSUPPORT root 2409 -310 5583 expected -310 error 0
+NESTSUPPORT root 2409 -310 5583 expected -310 error 0
+NESTSUPPORT root 2420 -310 5583 expected -310 error 0
+NESTSUPPORT root 2420 -310 5583 expected -310 error 0
+NESTSUPPORT root 2420 -310 5583 expected -310 error 0
+NESTSUPPORT root 2420 -310 5583 expected -310 error 0
+NESTSUPPORT root 2420 -310 5583 expected -310 error 0
+NESTSUPPORT root 2431 -310 5583 expected -310 error 0
+NESTSUPPORT root 2431 -310 5583 expected -310 error 0
+NESTSUPPORT root 2431 -310 5583 expected -310 error 0
+NESTSUPPORT root 2431 -310 5583 expected -310 error 0
+NESTSUPPORT root 2431 -310 5583 expected -310 error 0
+NESTSUPPORT root 2442 -310 5583 expected -310 error 0
+NESTSUPPORT root 2442 -310 5583 expected -310 error 0
+NESTSUPPORT root 2442 -310 5583 expected -310 error 0
+NESTSUPPORT root 2442 -310 5583 expected -310 error 0
+NESTSUPPORT root 2442 -310 5583 expected -310 error 0
+NESTSUPPORT root 2453 -310 5583 expected -310 error 0
+NESTSUPPORT root 2453 -310 5583 expected -310 error 0
+NESTSUPPORT root 2453 -310 5583 expected -310 error 0
+NESTSUPPORT root 2453 -310 5583 expected -310 error 0
+NESTSUPPORT root 2453 -310 5583 expected -310 error 0
+NESTSUPPORT root 2464 -310 5583 expected -310 error 0
+NESTSUPPORT root 2464 -310 5583 expected -310 error 0
+NESTSUPPORT root 2464 -310 5583 expected -310 error 0
+NESTSUPPORT root 2464 -310 5583 expected -310 error 0
+NESTSUPPORT root 2464 -310 5583 expected -310 error 0
+NESTSUPPORT root 2475 -310 5583 expected -310 error 0
+NESTSUPPORT root 2475 -310 5583 expected -310 error 0
+NESTSUPPORT root 2475 -310 5583 expected -310 error 0
+NESTSUPPORT root 2475 -310 5583 expected -310 error 0
+NESTSUPPORT root 2475 -310 5583 expected -310 error 0
+NESTSUPPORT root 2486 -310 5583 expected -310 error 0
+NESTSUPPORT root 2486 -310 5583 expected -310 error 0
+NESTSUPPORT root 2486 -310 5583 expected -310 error 0
+NESTSUPPORT root 2486 -310 5583 expected -310 error 0
+NESTSUPPORT root 2486 -310 5583 expected -310 error 0
+NESTSUPPORT root 2497 -310 5583 expected -310 error 0
+NESTSUPPORT root 2497 -310 5583 expected -310 error 0
+NESTSUPPORT root 2497 -310 5583 expected -310 error 0
+NESTSUPPORT root 2497 -310 5583 expected -310 error 0
+NESTSUPPORT root 2497 -310 5583 expected -310 error 0
+NESTSUPPORT root 2508 -310 5583 expected -310 error 0
+PASS C all three heads lower after player clears last head
+head side blocked root 2464 -310 5583 col 270->280
+PASS C lowered head has solid side contact and no grounded penetration
+bird head x2288 z5583 y-400 lands1
+PASS C jump onto lowered broad head platform after nest key sequence
+head middle x1947 z5583 y-464 lands2
+PASS C second head platform reached by jump
+head high x1628 z5583 y-528 lands3
+PASS C third highest head reached by jump
+exit ledge x1628 z5825 y-600 seen1 lands1
+PASS C high grass ledge above three lowered heads
+exit key x1628 z6166 y-712 keys7 maskfe entered1
+PASS C seventh observed key collected by jumping into orange aperture
+PASS C local alcove ends without invented destination or duplicate key
+PASS BIRDHEAD eight actual camera orbits or ceiling stress, all nest key and platform routes
+Lightrec RAM usage: IR 448 KiB, CODE 2357 KiB, MIPS 460 KiB, TOTAL 5972 KiB, avg. IPI 5.116424

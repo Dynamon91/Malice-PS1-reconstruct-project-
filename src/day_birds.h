@@ -40,6 +40,40 @@ static void bird_leg(Pos a,Pos b,int ra,int rb,unsigned color){
  Pos q[4]={{b.x-rb,b.y,b.z-rb},{b.x+rb,b.y,b.z-rb},{b.x+rb,b.y,b.z+rb},{b.x-rb,b.y,b.z+rb}};
  for(int i=0;i<4;i++){int j=(i+1)&3;quad(p[i],p[j],q[i],q[j],i&1?color:((color&0xfefefe)>>1)+((color&0xfcfcfc)>>2));}
 }
+/* C745/C757/C759: warm bright yellow upper legs, orange knees,
+ * darker ochre/olive side shade and golden narrow lower tips. Native
+ * Gouraud interpolation retains the exact former triangles and clips. */
+typedef struct {Pos p;int r,g,b;} BirdLegV;
+static void bird_leg_graw(BirdLegV a,BirdLegV b,BirdLegV c){
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a.p,b.p,c.p,xy,&z))return;
+ if(cull_back&&((xy[2]-xy[0])*(xy[5]-xy[1])-(xy[3]-xy[1])*(xy[4]-xy[0]))<=0)return;
+ if(next+sizeof(POLY_G3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_G3*p=(POLY_G3*)next;setPolyG3(p);
+ setRGB0(p,a.r,a.g,a.b);setRGB1(p,b.r,b.g,b.b);setRGB2(p,c.r,c.g,c.b);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);addPrim(db[active].ot+clamp(z+(ground_pass==2?450:ground_pass?500:0),1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
+}
+static __attribute__((noinline)) void bird_leg_gtri(BirdLegV a,BirdLegV b,BirdLegV c){
+ if(forest_mode!=1||(depth(a.p)>=104&&depth(b.p)>=104&&depth(c.p)>=104)){bird_leg_graw(a,b,c);return;}
+ BirdLegV in[3]={a,b,c},out[4];int n=0;
+ for(int i=0;i<3;i++){
+  a=in[i];b=in[(i+1)%3];int da=depth(a.p)-104,dbb=depth(b.p)-104;
+  if(da>=0)out[n++]=a;
+  if((da<0)!=(dbb<0)){int t=(da*4096)/(da-dbb);BirdLegV v={{a.p.x+mul(b.p.x-a.p.x,t),a.p.y+mul(b.p.y-a.p.y,t),a.p.z+mul(b.p.z-a.p.z,t)},a.r+mul(b.r-a.r,t),a.g+mul(b.g-a.g,t),a.b+mul(b.b-a.b,t)};out[n++]=v;}
+ }
+ if(n>0&&n!=3)clip_count++;
+ for(int i=1;i<n-1;i++)bird_leg_graw(out[0],out[i],out[i+1]);
+}
+static __attribute__((noinline)) void bird_leg_light(Pos a,Pos b,int ra,int rb,int lower,int side){
+ static const unsigned upper[4]={0xa99612,0xffe525,0xfcc51a,0x959b06};
+ static const unsigned knee[4]={0xb85d09,0xf49812,0xdf6e08,0x8c4c08};
+ static const unsigned foot[4]={0xc28b11,0xf9cd22,0xe29d06,0x91760c};
+ const unsigned*aa=lower?knee:upper,*bb=lower?foot:knee;
+ Pos p[4]={{a.x-ra,a.y,a.z-ra},{a.x+ra,a.y,a.z-ra},{a.x+ra,a.y,a.z+ra},{a.x-ra,a.y,a.z+ra}};
+ Pos q[4]={{b.x-rb,b.y,b.z-rb},{b.x+rb,b.y,b.z-rb},{b.x+rb,b.y,b.z+rb},{b.x-rb,b.y,b.z+rb}};
+ BirdLegV u[4],v[4];
+ for(int i=0;i<4;i++){int j=side<0?(i^1):i;unsigned x=aa[j],y=bb[j];u[i]=(BirdLegV){p[i],x>>16,(x>>8)&255,x&255};v[i]=(BirdLegV){q[i],y>>16,(y>>8)&255,y&255};}
+ for(int i=0;i<4;i++){int j=(i+1)&3;bird_leg_gtri(u[i],u[j],v[i]);bird_leg_gtri(u[j],v[j],v[i]);}
+}
 static short bird_head_cos[12],bird_head_sin[12];
 static int bird_head_angles_ready;
 static void bird_body(int x,int z,int head_y,int idx){
@@ -71,7 +105,7 @@ static void bird_body(int x,int z,int head_y,int idx){
   Pos hip={x+q*59,base,z},foot={x+q*107,DAY_CLIFF_Y-14,z+33};
   int knee_y=base+(foot.y-base)/2;
   Pos knee={x+q*(125+((day_bird_lower[idx]*35)/60)),knee_y,z-27+bend};
-  bird_leg(hip,knee,day_bird_profile(lower,15,3),8,0xeecf34);bird_leg(knee,foot,8,4,0xf6a027);
+  bird_leg_light(hip,knee,day_bird_profile(lower,15,3),8,0,q);bird_leg_light(knee,foot,8,4,1,q);
   tri(foot,(Pos){foot.x+q*28,foot.y,foot.z+15},(Pos){foot.x+q*7,foot.y-7,foot.z-11},0xf8d94b);
  }
  // Purple neck frill, bent yellow neck, triangular beak and feather tail.
