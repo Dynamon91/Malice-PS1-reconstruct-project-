@@ -1893,8 +1893,20 @@ static void day_bone_render(void){
  if(player.z<2340||!coarse_visible(DAY_BONE_X,DAY_BONE_Z,200))return;
  static const short zz[]={-145,-120,-82,-48,48,82,120,145},ww[]={45,87,72,49,49,72,87,45};
  Pos r[8][8];for(int j=0;j<8;j++)for(int i=0;i<8;i++){int a=i*512;r[j][i]=(Pos){DAY_BONE_X+mul(ww[j],icos(a)),DAY_BONE_Y+28+mul(28,isin(a)),DAY_BONE_Z+zz[j]};}
- for(int j=0;j<7;j++)for(int i=0;i<8;i++){int k=(i+1)&7;unsigned c=j==0||j==6?0xd4ae49:i<4?0x909a59:0xc6b66f;quad(r[j][i],r[j][k],r[j+1][i],r[j+1][k],c);}
- for(int i=0;i<8;i++){int k=(i+1)&7;tri((Pos){DAY_BONE_X,DAY_BONE_Y+28,DAY_BONE_Z-145},r[0][i],r[0][k],0xd0a44c);tri((Pos){DAY_BONE_X,DAY_BONE_Y+28,DAY_BONE_Z+145},r[7][i],r[7][k],0xd0a44c);}
+ static const unsigned bone_light[8][8]={{0x856125,0x4f4825,0x423518,0x5d3f15,0xac6410,0xd87f18,0xeb8f23,0xc8872c},
+{0x756729,0x444d28,0x39381a,0x524317,0x9b6b15,0xc2881d,0xd29929,0xb19031},
+{0x507145,0x2a543b,0x263e28,0x394a2a,0x717634,0x8c9646,0x96a956,0x7b9e59},
+{0x3e7156,0x1e5347,0x1c3d31,0x2d4a35,0x5d7647,0x74965e,0x7aa871,0x629d72},
+{0x3e7156,0x1e5347,0x1c3d31,0x2d4a35,0x5d7647,0x74965e,0x7aa871,0x629d72},
+{0x507145,0x2a543b,0x263e28,0x394a2a,0x717634,0x8c9646,0x96a956,0x7b9e59},
+{0x756729,0x444d28,0x39381a,0x524317,0x9b6b15,0xc2881d,0xd29929,0xb19031},
+{0x856125,0x4f4825,0x423518,0x5d3f15,0xac6410,0xd87f18,0xeb8f23,0xc8872c}};
+ for(int j=0;j<7;j++)for(int i=0;i<8;i++){int k=(i+1)&7;
+  day_leaf_tri(r[j][i],r[j][k],r[j+1][i],bone_light[j][i],bone_light[j][k],bone_light[j+1][i]);
+  day_leaf_tri(r[j][k],r[j+1][k],r[j+1][i],bone_light[j][k],bone_light[j+1][k],bone_light[j+1][i]);}
+ for(int i=0;i<8;i++){int k=(i+1)&7;
+  day_leaf_tri((Pos){DAY_BONE_X,DAY_BONE_Y+28,DAY_BONE_Z-145},r[0][i],r[0][k],0x98621e,bone_light[0][i],bone_light[0][k]);
+  day_leaf_tri((Pos){DAY_BONE_X,DAY_BONE_Y+28,DAY_BONE_Z+145},r[7][i],r[7][k],0x98621e,bone_light[7][i],bone_light[7][k]);}
  if(!(day_keymask&2))day_key_model(DAY_BONE_X,DAY_BONE_Y-84,DAY_BONE_KEY_Z);
 }
 static void day_skull_ground(void){

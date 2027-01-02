@@ -1,0 +1,10 @@
+PASS only bone rendering colour and Gouraud submissions; existing rim geometry, key, and collision unchanged
+exe PASS full 322 views 4 changes 4712 pixels isolated to actual bone markers; unchanged route
+exe PASS 768 actual orbital records exact except render packet byte count; peaks [59848, 59848, 59868, 59868, 59996, 59996] -> [60872, 60872, 60892, 60892, 61020, 61020] timing exact
+exe PASS bone 72 views 56 changes 98831 pixels isolated to actual bone markers; unchanged route
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS full 322 views 4 changes 4712 pixels isolated to actual bone markers; unchanged route
+cue PASS 768 actual orbital records exact except render packet byte count; peaks [59848, 59848, 59868, 59868, 59996, 59996] -> [60872, 60872, 60892, 60892, 61020, 61020] timing exact
+cue PASS bone 72 views 56 changes 98831 pixels isolated to actual bone markers; unchanged route
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+PASS native bone Gouraud material and local render regression

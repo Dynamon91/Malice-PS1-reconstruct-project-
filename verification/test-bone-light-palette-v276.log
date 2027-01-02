@@ -1,0 +1,4 @@
+skull-bone-1-096 22061 996 278.0 178.0 [164. 166.  67.] [197. 178. 106.] [131. 145.  74.]
+skull-bone-1-112 22061 1116 246.0 159.0 [164. 166.  67.] [197. 178. 106.] [131. 145.  65.]
+skull-bone-1-128 22061 1109 246.0 175.0 [164. 166.  67.] [197. 178. 106.] [139. 137.  49.]
+PASS three local source palette comparisons improve; unmatched source camera, no global fidelity metric
