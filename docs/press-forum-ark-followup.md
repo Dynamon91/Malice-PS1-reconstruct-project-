@@ -23,3 +23,8 @@ User supplied the same recovered March 25 title screenshot as a PNG; decoded RGB
 ## Artist portfolio follow-up
 
 [Tanguy Dewavrin's old portfolio, July 22, 2018 archive](https://web.archive.org/web/20180722200310/http://www.tanguy.dewavrin.talktalk.net/) recovered HTML. Its textual descriptions explicitly identify Malice models as Xbox and describe later released PS2/Xbox work; other Malice textures and screenshots lack PS1-specific attribution. Do not mix them into this reconstruction. Original lead designer Herman Serrano's public ArtStation portfolio was checked and no Malice PS1-attributed material could be verified. No new static image counted; 42 remains the archive count.
+
+
+### Duplicate resolution (January 1, 2027)
+
+[Borman’s NeoGAF post #143 (April 13, 2013)](https://www.neogaf.com/threads/ps1-appreciation-collectors-thread-of-ugly-ass-polygons.539661/page-3): the user supplied a local PNG, identified in chat as an already catalogued PS1 still showing the green form, grass, roots and hammer. Catalogue unchanged (42); exact prototype revision unconfirmed. This is distinct from the March 25 title still. No private copy is included.

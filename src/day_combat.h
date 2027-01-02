@@ -104,14 +104,14 @@ static void foe_club(Pos grip,Pos top){
  for(int j=0;j<3;j++)for(int k=0;k<4;k++)
   ring[j][k]=foe_mallet_point(top,t,u,v,ax[j],sx[k]*wid[j],sy[k]*dep[j]);
  int saved=cull_back;cull_back=1;
- static const unsigned flanks[4]={0xb99562,0xe9bc70,0xbdd3bd,0xebe2ad};
+ static const unsigned flanks[4]={0x9d550e,0xd58420,0xbdd3bd,0xebe2ad};
  for(int j=0;j<2;j++)for(int k=0;k<4;k++){
   int n=(k+1)&3;unsigned col=tint(flanks[k],j?255:224);
   foe_tri(ring[j][k],ring[j+1][n],ring[j][n],col);
   foe_tri(ring[j][k],ring[j+1][k],ring[j+1][n],col);
  }
- foe_tri(ring[0][0],ring[0][1],ring[0][2],0x8e613b);
- foe_tri(ring[0][0],ring[0][2],ring[0][3],0x8e613b);
+ foe_tri(ring[0][0],ring[0][1],ring[0][2],0x8c4a16);
+ foe_tri(ring[0][0],ring[0][2],ring[0][3],0x8c4a16);
  // Interior cross tiles, all coplanar with cap; perimeter is unsplit.
  const int gx[4]={-23,-6,6,23},gy[4]={-19,-5,5,19};
  Pos q[4][4];
@@ -142,7 +142,10 @@ static void foe_mask(int bob,unsigned hurt){
  static const short rx[6]={13,29,25,20,16,13};
  static const short fr[6]={13,27,24,21,18,14};
  static const short bk[6]={12,24,22,18,14,10};
- static const unsigned cols[8]={0xf2e5ad,0xd4dcb3,0xacc4a5,0xd79347,0xb9cbb7,0xcc8742,0xd5a45b,0xe5e2a8};
+ /* C718–719: warm ochre rear facets visible when the opponent
+ * turns; retain C716–717 pale sockets/front and blue rim. The cause
+ * of the visible color change (material/light) is not established. */
+ static const unsigned cols[8]={0xf2e5ad,0xd4dcb3,0xacc4a5,0xb76a13,0x9e500d,0xa8580d,0xcf8b2b,0xe5e2a8};
  Pos r[6][8];
  for(int j=0;j<6;j++){
   int x=rx[j],f=fr[j],b=bk[j],h=yy[j]-bob;

@@ -1,0 +1,10 @@
+PASS only rear shell, mallet reverse and two flanks color changes; geometry, pale cross, face and combat exact
+exe PASS full 322 views 11 changes 646 pixels isolated to actual warm material markers; route exact
+exe PASS 256 actual camera and combat records exact including render packet bytes ['FOETURNPEAK 0 73576 130', 'FOETURNPEAK 1 69448 130']
+exe PASS foe 40 views 38 changes 16104 pixels isolated to actual warm material markers; route exact
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS full 322 views 11 changes 646 pixels isolated to actual warm material markers; route exact
+cue PASS 256 actual camera and combat records exact including render packet bytes ['FOETURNPEAK 0 73576 130', 'FOETURNPEAK 1 69448 130']
+cue PASS foe 40 views 38 changes 16104 pixels isolated to actual warm material markers; route exact
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+PASS native foe material and local render regression
