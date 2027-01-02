@@ -247,10 +247,92 @@ static void day_bat_shaft(Pos a,Pos b,Pos c,Pos d,int v0,int v1,int shade){
  ttri(alice_local(b.x,b.y,b.z),alice_local(d.x,d.y,d.z),alice_local(c.x,c.y,c.z),63,96+v0,63,96+v1,48,96+v1);
  tpage=old;texture_shade=os;texture_tint=ot;
 }
+/* Local visual-only contact limit for the independently reconstructed
+ * blue escort corridor. Never change attack timers, grip or hit logic.
+ * Bound actual transformed shaft/collar/tip vertices in world-space
+ * and adjust the visual pitch only when they would cross a panel. */
+/* Exact integer transform, with the fixed ring coordinates pre-expanded
+ * and the four trigonometric values cached once per candidate pitch. */
+static const signed char escort_bat_points[52][3]={
+ {-12,-2,-5},
+ {-12,2,-5},
+ {-12,4,-2},
+ {-12,5,2},
+ {-12,2,5},
+ {-12,-2,5},
+ {-12,-5,2},
+ {-12,-4,-2},
+ {9,-3,-7},
+ {9,3,-7},
+ {9,6,-3},
+ {9,7,3},
+ {9,3,7},
+ {9,-3,7},
+ {9,-7,3},
+ {9,-6,-3},
+ {24,-4,-10},
+ {24,4,-10},
+ {24,9,-4},
+ {24,10,4},
+ {24,4,10},
+ {24,-4,10},
+ {24,-10,4},
+ {24,-9,-4},
+ {54,-11,-26},
+ {54,11,-26},
+ {54,24,-12},
+ {54,26,12},
+ {54,11,26},
+ {54,-11,26},
+ {54,-26,12},
+ {54,-24,-12},
+ {77,-14,-34},
+ {77,14,-34},
+ {77,31,-15},
+ {77,34,15},
+ {77,14,34},
+ {77,-14,34},
+ {77,-34,15},
+ {77,-31,-15},
+ {86,-13,-32},
+ {86,13,-32},
+ {86,29,-14},
+ {86,32,14},
+ {86,13,32},
+ {86,-13,32},
+ {86,-32,14},
+ {86,-29,-14},
+ {72,0,-41},
+ {72,0,41},
+ {-12,0,0},
+ {86,0,0}
+};
+static int escort_bat_clear(Pos grip,int angle,int drop){
+ int xmin=32767,xmax=-32767,zmin=32767,zmax=-32767;
+ int cs=icos(angle),sn=isin(angle),cd=icos(drop),sd=isin(drop);
+ int ac=alice_cs,as=alice_sn;
+ for(int k=0;k<52;k++){
+  int len=escort_bat_points[k][0],x0=escort_bat_points[k][1],y0=escort_bat_points[k][2];
+  int a=mul(len,cd)-mul(y0,sd);
+  int x=grip.x+mul(a,sn)+mul(x0,cs),z=grip.z-mul(a,cs)+mul(x0,sn);
+  if(forest_mode){x=x*5/4;z=z*5/4;}
+  int wx=player.x+mul(ac,x)+mul(as,z),wz=player.z-mul(as,x)+mul(ac,z);
+  if(wx<xmin)xmin=wx;if(wx>xmax)xmax=wx;if(wz<zmin)zmin=wz;if(wz>zmax)zmax=wz;
+ }
+ if(zmax<4340||zmin>5050)return 1;
+ return xmin>=-258&&xmax<=258;
+}
+static __attribute__((noinline)) int escort_bat_contact_drop(Pos grip,int angle,int drop){
+ if(escort_bat_clear(grip,angle,drop))return drop;
+ int sign=drop>0?1:-1,target=sign*1024;
+ for(int k=1;k<=8;k++){int trial=drop+(target-drop)*k/8;if(escort_bat_clear(grip,angle,trial))return trial;}
+ return target;
+}
 static void day_a_bat(Pos grip,int angle,int drop){
  // Later C1308/1332/1348 plus user-11 side view: tapered olive timber
  // from the grip, silver embossed head collar and faceted cut end.
  // The physical extent and grip/attack logic are unchanged.
+ if(escort_mode&&(day_slash_timer||day_quake_timer)&&player.z>=4160&&player.z<=5230&&abs_i(player.x)>70)drop=escort_bat_contact_drop(grip,angle,drop);
  enum {N=8,R=6};
  const int dist[R]={-12,9,24,54,77,86},rad[R]={5,7,10,26,34,32};
  const int px[N]={-13,13,28,30,13,-13,-30,-28},py[N]={-30,-30,-14,14,30,30,14,-14};

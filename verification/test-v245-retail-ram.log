@@ -1,0 +1,3 @@
+malice-ps1-v245-bat-contact-study4/build
+PASS retail alloc/load: ELF highest allocated 801f5a78; PT_LOAD end 801f5a78; EXE padded end 801a7000; exact EXE embedded in BIN
+PASS boot metadata: entry 800899e0; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 42360 bytes (not runtime free memory)

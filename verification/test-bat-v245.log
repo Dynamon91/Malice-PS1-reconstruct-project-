@@ -1,0 +1,14 @@
+exe PASS body 963 actual weapon poses; geometry changes 0 wall crossings 0 -> 0; max penetration 0 -> 0; diagnostic/retail physical state exact
+exe PASS body 24 frames; 0 changed
+exe PASS combat 434 actual weapon poses; geometry changes 44 wall crossings 40 -> 0; max penetration 45 -> 0; diagnostic/retail physical state exact
+exe PASS combat 24 frames; 8 changed
+exe PASS BATBENCH 1200 VBlanks updates 171 presses 11 peakbytes 68404 maxpoly 2233 overflow 0 drop 0
+exe PASS all 250 native states and 320 whole-route captures unchanged
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61049 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS body 963 actual weapon poses; geometry changes 0 wall crossings 0 -> 0; max penetration 0 -> 0; diagnostic/retail physical state exact
+cue PASS body 24 frames; 0 changed
+cue PASS combat 434 actual weapon poses; geometry changes 44 wall crossings 40 -> 0; max penetration 45 -> 0; diagnostic/retail physical state exact
+cue PASS combat 24 frames; 8 changed
+cue PASS BATBENCH 1200 VBlanks updates 171 presses 11 peakbytes 68404 maxpoly 2233 overflow 0 drop 0
+cue PASS all 250 native states and 320 whole-route captures unchanged
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61049 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout

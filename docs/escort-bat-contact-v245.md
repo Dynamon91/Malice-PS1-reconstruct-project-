@@ -1,0 +1,7 @@
+# v0.245 — Escort corridor: visual Bat contact with wall
+
+Native testing after body clearance repair showed the shoulder-carried Bat did not cross walls while idle/running, but some attack poses extended visibly through the blue corridor. The fourth trial projects actual ring/lug vertices at the existing forest 5/4 scale and limits visual pitch only when its bounds would cross the panel, preserving grip, model, input, attack timers and hit logic. This is a local visual contact repair, not recovered original animation or collision.
+
+1,397 real sampled states per format (963 ordinary poses exact; 434 attacking/jumping states, 44 visual pose changes including 40 actual wall-crossing frames corrected to zero). Maximum penetration 45→0. All 434 native combat states exact, 8 of 24 combat screenshots changed, all 24 ordinary screenshots exact. Early slower trial rejected; cached trig and pre-expanded ring coordinates reproduce exact geometry at the original 171 updates in 1,200 VBlanks, peak 68,404 bytes, 2,233 polygons, zero drops. All 250 native full route records and 320 whole-route captures exact. Endurance traces IDENTICAL to v0.244, 18,836 updates/14 accesses per format, 61,049 VBlanks. Clean EXE/BIN/CUE byte identical, 839 sectors, linked gap 42,360 bytes (not runtime RAM). Physical hardware not tested.
+
+Reproduce with `tools/test_escort_bat_contact_v245.sh`. [Proof](../verification/test-bat-v245.log).
