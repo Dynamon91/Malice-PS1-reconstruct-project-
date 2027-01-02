@@ -81,11 +81,58 @@ static int day_bird_body_actor_hits(int i,int lower,int x,int y,int z){
  unsigned x2=rx*rx,z2=rz*rz;
  return (unsigned)(dx*dx)*z2<x2*z2-(unsigned)(dz*dz)*x2;
 }
+/* Standing legs are actual narrow tapered frusta. Use the measured
+ * local actor section bounds (16-unit height bands), with a small margin.
+ * The held item is intentionally excluded from physical clearance. */
+static const unsigned char day_leg_actor_bounds[19][4]={
+ {57,56,68,101},{55,53,67,101},{48,46,61,92},{41,38,53,73},
+ {51,27,20,46},{51,0,16,52},{45,18,16,51},{40,45,16,43},
+ {42,44,21,41},{35,35,13,52},{40,41,21,68},{45,46,30,73},
+ {68,68,73,57},{71,70,73,57},{74,73,68,47},{74,73,64,45},
+ {73,75,57,13},{72,72,48,11},{64,63,44,11}
+};
+static int day_leg_segment_actor(Pos a,Pos b,int ra,int rb,int x,int y,int z,int cs,int sn){
+ int h=b.y-a.y;if(h<=0||y<=a.y||y-304>=b.y)return 0;
+ int ax=mul(cs,a.x-x)-mul(sn,a.z-z),az=mul(sn,a.x-x)+mul(cs,a.z-z);
+ int bx=mul(cs,b.x-x)-mul(sn,b.z-z),bz=mul(sn,b.x-x)+mul(cs,b.z-z);
+ int first=clamp((y-b.y)/16,0,18),last=clamp((y-a.y)/16,0,18);
+ for(int i=first;i<=last;i++){
+  int lo=clamp(y-(i+1)*16-a.y,0,h),hi=clamp(y-i*16-a.y,0,h);
+  if(hi<=lo)continue;
+  int lx=ax+(bx-ax)*lo/h,hx=ax+(bx-ax)*hi/h,lz=az+(bz-az)*lo/h,hz=az+(bz-az)*hi/h;
+  int r0=ra+(rb-ra)*lo/h,r1=ra+(rb-ra)*hi/h,rr=((r0>r1?r0:r1)*3+1)/2+3;
+  const unsigned char*q=day_leg_actor_bounds[i];
+  if((lx<hx?lx:hx)<q[1]+rr&&(lx>hx?lx:hx)>-(int)q[0]-rr&&(lz<hz?lz:hz)<q[3]+rr&&(lz>hz?lz:hz)>-(int)q[2]-rr)return 1;
+ }
+ return 0;
+}
+static __attribute__((noinline)) int day_bird_leg_actor_hits(int i,int lower,int x,int y,int z,int heading){
+ int cx=day_bird_sites[i],cz=DAY_BIRD_Z;
+ if(abs_i(x-cx)>270||abs_i(z-cz)>180||y<DAY_CLIFF_Y-380||y>DAY_CLIFF_Y+40)return 0;
+ int top=day_bird_head_at_phase(i,lower),scale=clamp((DAY_CLIFF_Y-top)*4096/300,1100,4096);
+ int base=top+mul(day_bird_profile(lower,235,119),scale),bend=mul(8,isin(g_trace.frames*90+i*950)),cs=icos(heading),sn=isin(heading);
+ for(int q=-1;q<=1;q+=2){
+  Pos hip={cx+q*59,base,cz},foot={cx+q*107,DAY_CLIFF_Y-14,cz+33};
+  Pos knee={cx+q*(125+lower*35/60),base+(foot.y-base)/2,cz-27+bend};
+  if(day_leg_segment_actor(hip,knee,day_bird_profile(lower,15,3),8,x,y,z,cs,sn)||day_leg_segment_actor(knee,foot,8,4,x,y,z,cs,sn))return 1;
+ }
+ return 0;
+}
+static int day_bird_leg_side_block(int x,int y,int z,int heading){
+ if(x<1350||x>2650||z<5350||z>5920)return 0;
+ for(int i=0;i<3;i++)if(day_bird_leg_actor_hits(i,day_bird_lower[i],x,y,z,heading)){
+  if(day_bird_leg_actor_hits(i,day_bird_lower[i],player.x,player.y,player.z,alice_heading)){
+   int dx=x-day_bird_sites[i],dz=z-DAY_BIRD_Z,ox=player.x-day_bird_sites[i],oz=player.z-DAY_BIRD_Z;
+   if(dx*dx+dz*dz>ox*ox+oz*oz)continue;
+  }
+  return 1;
+ }return 0;
+}
 static int day_bird_actor_hits(int i,int lower,int x,int y,int z){
  return day_bird_head_actor_hits(i,lower,x,y,z)||day_bird_body_actor_hits(i,lower,x,y,z);
 }
 static int day_bird_may_lower(int i){
- return !day_bird_actor_hits(i,day_bird_lower[i]+1,player.x,player.y,player.z);
+ return !day_bird_actor_hits(i,day_bird_lower[i]+1,player.x,player.y,player.z)&&!day_bird_leg_actor_hits(i,day_bird_lower[i]+1,player.x,player.y,player.z,alice_heading);
 }
 static int day_bird_side_block(int x,int y,int z){
  if(x<1350||x>2650||z<5350||z>5920)return 0;
@@ -478,18 +525,20 @@ static void day_step(unsigned keys,unsigned pressed){
  int dx=!!(keys&PAD_RIGHT)-!!(keys&PAD_LEFT),dz=!!(keys&PAD_UP)-!!(keys&PAD_DOWN);
  if(pressed&PAD_SELECT)closeup^=1;
  int cs=icos(yaw),sn=isin(yaw);
- int oldx=player.x,oldz=player.z;
+ int oldx=player.x,oldz=player.z;int intended_heading=alice_heading;
+ if(dx||dz){int target=dz>0?(dx>0?512:dx<0?-512:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;intended_heading=(target+yaw)&4095;}
  int nx=clamp(player.x+mul(cs,dx*11)+mul(sn,dz*11),-1700,2700);
  int nz=clamp(player.z-mul(sn,dx*11)+mul(cs,dz*11),-1250,6210);
  int bird_next_y=player.y;
  if(grounded&&day_bird_ground(nx,nz)&&player.y>=DAY_CLIFF_Y-62&&player.y<=DAY_CLIFF_Y+8)bird_next_y=day_bird_nest_support(nx,nz);
  int rootfloor=day_tree_root_height(nx,nz),rootblock=rootfloor<0&&rootfloor<player.y-(grounded?18:8)&&rootfloor<day_tree_root_height(player.x,player.z);
- if(!rootblock&&!day_tree_solid(nx,nz)&&!day_skull_solid(nx,nz)&&!day_exit_solid(nx,nz,player.y)&&!day_marker_solid(nx,nz,player.y)&&(!(dx||dz)||!day_bird_side_block(nx,bird_next_y,nz))&&!((day_cliff_upper(nx,nz)||day_bird_ground(nx,nz))&&player.y>DAY_CLIFF_Y+8)){player.x=nx;player.z=nz;}else g_trace.collisions++;
+ int legblock=(dx||dz)&&day_bird_leg_side_block(nx,bird_next_y,nz,intended_heading);
+ if(!rootblock&&!legblock&&!day_tree_solid(nx,nz)&&!day_skull_solid(nx,nz)&&!day_exit_solid(nx,nz,player.y)&&!day_marker_solid(nx,nz,player.y)&&(!(dx||dz)||!day_bird_side_block(nx,bird_next_y,nz))&&!((day_cliff_upper(nx,nz)||day_bird_ground(nx,nz))&&player.y>DAY_CLIFF_Y+8)){player.x=nx;player.z=nz;}else g_trace.collisions++;
  // Motion follows accepted displacement while grounded, but intended
  // facing and directional airborne poses are retained.
  int moved=player.x!=oldx||player.z!=oldz;
  alice_motion=!!(dx||dz)&&(!grounded||moved||(pressed&PAD_CROSS));
- if(dx||dz){if(alice_motion)steps++;int target=dz>0?(dx>0?512:dx<0?-512:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(target+yaw)&4095;}
+ if(dx||dz){if(alice_motion)steps++;int target=dz>0?(dx>0?512:dx<0?-512:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;if(!legblock||moved)alice_heading=(target+yaw)&4095;}
  if(grounded){
   int floor=day_surface(player.x,player.z,player.y);
   if(day_bird_ground(player.x,player.z)&&player.y>=DAY_CLIFF_Y-62&&player.y<=DAY_CLIFF_Y+8)player.y=day_bird_nest_support(player.x,player.z);

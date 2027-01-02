@@ -1,0 +1,45 @@
+Clean independent checkout with source mtimes 2014-12-01 and TZ=Pacific/Honolulu
+mkdir -p build
+/workspace/scratch/45169a711828/malice-ps1/.toolchain/sdk/PSn00bSDK-0.24-Linux/bin/mipsel-none-elf-gcc -O2 -ffreestanding -fno-builtin -fno-pic -mno-abicalls -mno-gpopt -G0 -msoft-float -march=r3000 -mtune=r3000 -mabi=32 -mno-llsc -fdata-sections -ffunction-sections -I/workspace/scratch/45169a711828/malice-ps1/.toolchain/sdk/PSn00bSDK-0.24-Linux/include/libpsn00b -nostdlib -static -Wl,--gc-sections,-Map,build/calibration.map -T/workspace/scratch/45169a711828/malice-ps1/.toolchain/sdk/PSn00bSDK-0.24-Linux/lib/libpsn00b/ldscripts/exe.ld src/calibration.c -L/workspace/scratch/45169a711828/malice-ps1/.toolchain/sdk/PSn00bSDK-0.24-Linux/lib/libpsn00b/release -Wl,--start-group -lpsxgpu_exe_nogprel -lpsxgte_exe_nogprel -lpsxapi_exe_nogprel -lpsxetc_exe_nogprel -lpsxsio_exe_nogprel -lpsxcd_exe_nogprel -lpsxspu_exe_nogprel -lpsxpress_exe_nogprel -lc_exe_nogprel -lgcc -Wl,--end-group -o build/malice-calibration.elf
+/workspace/scratch/45169a711828/malice-ps1/.toolchain/sdk/PSn00bSDK-0.24-Linux/bin/elf2x build/malice-calibration.elf build/malice-calibration.exe
+PSn00bSDK elf2x - ELF to PS-EXE Converter
+2018-2021 Meido-Tek Productions
+
+pc:8008e16c t_addr:80010000 t_size:1646600
+python3 tools/build_disc_reproducible.py "/workspace/scratch/45169a711828/malice-ps1/.toolchain/sdk/PSn00bSDK-0.24-Linux/bin/mkpsxiso"
+MKPSXISO 2.03 - PlayStation ISO Image Maker
+2017-2022 Meido-Tek Productions (John "Lameguy" Wilbert Villamor/Lameguy64)
+2021-2022 Silent, Chromaryu, G4Vi, and spicyjpeg
+
+Building ISO Image: build/malice-calibration.bin + build/malice-calibration.cue
+Scanning tracks...
+
+  Track #1 data:
+    Identifiers:
+      System       : PLAYSTATION
+      Application  : PLAYSTATION
+      Volume       : MALICE_CALIBRATION
+      Volume Set   : MALICE_CALIBRATION
+      Publisher    : INDEPENDENT_HOMEBREW
+      Data Preparer: PSN00BSDK
+      Creation Date : 2026123014220600+0
+
+    Parsing directory tree...
+      Files Total: 2
+      Directories: 0
+      Total file system size: 1952160 bytes (830 sectors)
+
+Writing ISO
+    Writing files...
+      Packing build/disc-inputs/SYSTEM.CNF... Done.
+      Packing build/disc-inputs/malice-calibration.exe... Done.
+
+    Writing CDDA tracks...
+
+    Writing directories... Ok.
+ISO image generated successfully.
+Total image size: 1952160 bytes (830 sectors)
+282748a9e588dd942db6832787aef7764b668000d20744bdb63ca97b7c900684  malice-ps1-v267-leg-contact-study2/build/malice-calibration.exe
+1362ae8b6f1e1e828544163146d83bb87af6d3e9e6adc29b2d61555f36244c12  malice-ps1-v267-leg-contact-study2/build/malice-calibration.bin
+41d25df1790fc48d365ec07c86b6c97975d250f472fcfb2e1341e6f1a29e3fde  malice-ps1-v267-leg-contact-study2/build/malice-calibration.cue
+PASS EXE/BIN/CUE identical

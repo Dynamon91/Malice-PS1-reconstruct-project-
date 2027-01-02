@@ -1,0 +1,18 @@
+--- a/src/alice_model.h
++++ b/src/alice_model.h
+@@ -8,12 +8,13 @@
+ /* Test-only actual actor-vertex envelope diagnostic; held Bat excluded. */
+ static volatile int headbody[11];
+ static int headbody_active;
++static volatile short legvertices[4096][3];
+ static int headbody_inside(Pos p,int id);static int nestbody_inside(Pos p,int id);
+ static void headbody_begin(void){
+- headbody[0]=g_trace.frames;headbody[1]=0;headbody[2]=headbody[3]=headbody[4]=headbody[5]=headbody[6]=headbody[7]=headbody[8]=headbody[9]=0;
++ headbody[0]=g_trace.frames;headbody[1]=0;headbody[2]=headbody[3]=headbody[4]=headbody[5]=headbody[6]=headbody[7]=headbody[8]=headbody[9]=headbody[10]=0;
+  headbody_active=day_mode&&player.z>=5350&&player.z<=5920&&player.x>=1350&&player.x<=2650;
+ }
+-static void headbody_vertex(Pos p){if(headbody_active){headbody[1]++;int h=player.y-p.y,dx=p.x-player.x,dz=p.z-player.z,r=dx*dx+dz*dz;if(h>headbody[5])headbody[5]=h;if(r>headbody[6])headbody[6]=r;for(int id=0;id<3;id++){if(headbody_inside(p,id))headbody[2+id]++;if(nestbody_inside(p,id))headbody[7+id]++;}}}
++static void headbody_vertex(Pos p){if(headbody_active){int vi=headbody[10];if(vi<4096){legvertices[vi][0]=(short)p.x;legvertices[vi][1]=(short)p.y;legvertices[vi][2]=(short)p.z;headbody[10]=vi+1;}headbody[1]++;int h=player.y-p.y,dx=p.x-player.x,dz=p.z-player.z,r=dx*dx+dz*dz;if(h>headbody[5])headbody[5]=h;if(r>headbody[6])headbody[6]=r;for(int id=0;id<3;id++){if(headbody_inside(p,id))headbody[2+id]++;if(nestbody_inside(p,id))headbody[7+id]++;}}}
+ static Pos alice_local(int x,int y,int z){
+  int c=alice_cs,s=alice_sn;
+  if(wing_mode&&wing_down){int yy=y;y=-25+x/5;x=-yy;}else if(wing_mode&&wing_crouch)y=y*3/4;

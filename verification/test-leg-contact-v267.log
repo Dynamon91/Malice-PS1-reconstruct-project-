@@ -1,0 +1,23 @@
+exe PASS full 322 views 44 local/route phase changes; all route PASS assertions, three platforms and seven keys
+exe PASS birdhead 96 views 95 local/route phase changes; all route PASS assertions, three platforms and seven keys
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe PASS actual diagnostic and retail detour identical, 632 emitted player poses zero head/body envelope hits
+cue PASS full 322 views 44 local/route phase changes; all route PASS assertions, three platforms and seven keys
+cue PASS birdhead 96 views 95 local/route phase changes; all route PASS assertions, three platforms and seven keys
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS actual diagnostic and retail detour identical, 632 emitted player poses zero head/body envelope hits
+PASS native leg-detour route and regression
+malice-ps1-v266-vertex-audit/build/vertex-v266-exe/build/legvertices.bin 692 poses 2358336 submitted vertices 33 robust intersection poses 33 possible intersection poses 2408 robust submitted vertex calls 442 unique points summed per pose
+first possible intersections [(13749, 13748, 1441, -310, 5583, 14, 6, 12, 1), (13750, 13749, 1452, -310, 5583, 14, 6, 12, 1), (13751, 13750, 1463, -310, 5583, 14, 40, 46, 7), (13752, 13751, 1474, -310, 5583, 14, 40, 40, 7), (13753, 13752, 1485, -368, 5583, 14, 113, 127, 22)]
+malice-ps1-v267-leg-vertex-audit2/build/vertex-v267-exe/build/legvertices.bin 632 poses 2153856 submitted vertices 0 robust intersection poses 0 possible intersection poses 0 robust submitted vertex calls 0 unique points summed per pose
+first possible intersections []
+PASS native actor samples; baseline standing/known-folded phases and candidate all phases
+malice-ps1-v266-vertex-audit/build/vertex-v266-cue/build/legvertices.bin 692 poses 2358336 submitted vertices 33 robust intersection poses 33 possible intersection poses 2408 robust submitted vertex calls 442 unique points summed per pose
+first possible intersections [(13749, 13748, 1441, -310, 5583, 14, 6, 12, 1), (13750, 13749, 1452, -310, 5583, 14, 6, 12, 1), (13751, 13750, 1463, -310, 5583, 14, 40, 46, 7), (13752, 13751, 1474, -310, 5583, 14, 40, 40, 7), (13753, 13752, 1485, -368, 5583, 14, 113, 127, 22)]
+malice-ps1-v267-leg-vertex-audit2/build/vertex-v267-cue/build/legvertices.bin 632 poses 2153856 submitted vertices 0 robust intersection poses 0 possible intersection poses 0 robust submitted vertex calls 0 unique points summed per pose
+first possible intersections []
+PASS native actor samples; baseline standing/known-folded phases and candidate all phases
+1e3bdab115c8630af901d9d340529494362d2c0ba6a5b4dab1101ebf4954e6ed  malice-ps1-v266-vertex-audit/build/vertex-v266-cue/build/legvertices.bin
+1e3bdab115c8630af901d9d340529494362d2c0ba6a5b4dab1101ebf4954e6ed  malice-ps1-v266-vertex-audit/build/vertex-v266-exe/build/legvertices.bin
+c98f869d877f29e65f0ee4f10da6abb746a85bacabaa141cb1fbc19ef1687804  malice-ps1-v267-leg-vertex-audit2/build/vertex-v267-cue/build/legvertices.bin
+c98f869d877f29e65f0ee4f10da6abb746a85bacabaa141cb1fbc19ef1687804  malice-ps1-v267-leg-vertex-audit2/build/vertex-v267-exe/build/legvertices.bin
