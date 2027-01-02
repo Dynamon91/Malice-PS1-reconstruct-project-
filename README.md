@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.272`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.273`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,10 +24,10 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.272 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.272/malice-calibration.exe) |
-| v0.272 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.272/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.272/malice-calibration.cue) |
+| v0.273 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.273/malice-calibration.exe) |
+| v0.273 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.273/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.273/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.272/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.273/SHA256SUMS) · [Previous builds](downloads/).
 
 ### First play
 
@@ -37,7 +37,7 @@ Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulat
 
 Area 15 starts with an intentional eclipse introduction: about 22 seconds at 60 Hz, including nearly 8 seconds of black before control returns. Area 5 has an introductory riddle with movement locked for about 17 seconds at 60 Hz. These are timings of the reconstruction, not recovered original timings. Select + Start returns to the title on these routes.
 
-**Current validation:** 242 native route checks per format, 385 native views, exact idle/walk/combat records and 18,836 actual endurance updates. [Bat boss proof](verification/test-bat-boss-v272.log). [Clean build](verification/verify-v272-build.log) confirms reproducible EXE/BIN/CUE.
+**Current validation:** 242 native route checks per format, 442 native views, exact route and camera records and 18,836 actual endurance updates. [Cliff material proof](verification/test-blue-cliff-v273.log). [Clean build](verification/verify-v273-build.log) confirms reproducible EXE/BIN/CUE.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -57,7 +57,7 @@ Seven of seven **documented selector codes** have partial playable studies. This
 
 **Reference audio:** [Unofficial offline jukebox](audio/jukebox/README.md), kept separate from the playable build. Four candidate effects and one unattributed montage excerpt are preserved as supplied reference audio, not an official soundtrack. To listen offline, extract the full project ZIP or repository and open `audio/jukebox/index.html` in your browser, keeping its adjacent audio files in place.
 
-**Latest milestone (v0.272, Bat collar):** Raised blue-silver metal bosses instead of the dark recessed spiral; exact geometry and combat controls. [Evidence notes](docs/bat-boss-v272.md).
+**Latest milestone (v0.273, blue cliffs):** Broad dark indigo strata and irregular shadowed seams, preserving all geometry and collision. [Evidence notes](docs/blue-cliff-v273.md).
 
 **Next:** verify blocked movement in other areas and collision behavior, and continue evidence-guided character, scene and interface refinement. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 

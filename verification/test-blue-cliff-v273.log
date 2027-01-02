@@ -1,0 +1,16 @@
+PASS only local blue cliff dictionary 17 -> 15 entries, 3694 changed words
+exe PASS full 322 views 65 changes 701511 pixels isolated to actual cliff markers; route and camera exact
+exe PASS camera 120 views 119 changes 3186120 pixels isolated to actual cliff markers; route and camera exact
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe
+PASS GPU
+CLIFFVRAM load 1 uploads 1 words 4096 hash c87f48d4 mismatch 0 post 1 words 16384 hash 9299e5f4 mismatch 0
+CLIFFVRAM load 2 uploads 2 words 8192 hash 1c240535 mismatch 0 post 2 words 32768 hash cd711241 mismatch 0
+cue PASS full 322 views 65 changes 701511 pixels isolated to actual cliff markers; route and camera exact
+cue PASS camera 120 views 119 changes 3186120 pixels isolated to actual cliff markers; route and camera exact
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue
+PASS GPU
+CLIFFVRAM load 1 uploads 1 words 4096 hash c87f48d4 mismatch 0 post 1 words 16384 hash 9299e5f4 mismatch 0
+CLIFFVRAM load 2 uploads 2 words 8192 hash 1c240535 mismatch 0 post 2 words 32768 hash cd711241 mismatch 0
+PASS native cliff material and local render regression
