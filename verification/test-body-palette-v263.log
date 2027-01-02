@@ -1,0 +1,6 @@
+751 standing-0-001 source RGB quartiles [[74, 9, 0], [82, 28, 1], [90, 63, 16]] native body pixels 2616 RGB L1 204 -> 104
+753 standing-0-020 source RGB quartiles [[70, 3, 0], [81, 19, 0], [87, 48, 5]] native body pixels 2914 RGB L1 200 -> 56
+753 standing-0-112 source RGB quartiles [[69, 8, 0], [80, 18, 0], [86, 42, 6]] native body pixels 8404 RGB L1 221 -> 142
+759 standing-1-096 source RGB quartiles [[17, 1, 0], [73, 10, 1], [86, 27, 5]] native body pixels 20616 RGB L1 286 -> 102
+759 standing-1-112 source RGB quartiles [[56, 3, 0], [80, 11, 0], [87, 28, 5]] native body pixels 6943 RGB L1 309 -> 80
+improved selected local distances 5 of 5 (approximate non-global)

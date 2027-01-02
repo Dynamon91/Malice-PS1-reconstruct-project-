@@ -1,0 +1,14 @@
+PASS body palette90->87, 4094/4096 expanded RGB555 words changed; every non-body header byte and all geometry/collision code exact
+exe PASS full 322 views 10 body material-only changes 26756 pixels; exact relevant route/packet states
+exe PASS birdhead 96 views 92 body material-only changes 224742 pixels; exact relevant route/packet states
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe PASS 112 exact retail contact stress records
+exe PASS actual GPU 4096 head +12288 adjacent including new body, repeated load exact
+exe PASS all 692 actual emitted player poses zero head and body volume hits, three ceiling attempts unchanged
+cue PASS full 322 views 10 body material-only changes 26756 pixels; exact relevant route/packet states
+cue PASS birdhead 96 views 92 body material-only changes 224742 pixels; exact relevant route/packet states
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS 112 exact retail contact stress records
+cue PASS actual GPU 4096 head +12288 adjacent including new body, repeated load exact
+cue PASS all 692 actual emitted player poses zero head and body volume hits, three ceiling attempts unchanged
+PASS native body material and unchanged collision regression suite
