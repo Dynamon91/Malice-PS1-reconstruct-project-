@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# usage: v264 baseline, v265 candidate, v233 QA checkout, new output path
+set -euo pipefail
+B="$(realpath "$1")";P="$(realpath "$2")";QA="$(realpath "$3")";O="$(realpath -m "$4")";[[ ! -e "$O" ]];mkdir "$O"
+CORE="$(realpath "$P/.toolchain/emulator/pcsx_rearmed_libretro.so")"
+for k in base new bodydiag;do D="$O/$k";mkdir "$D";S="$P"; [[ "$k" == base ]]&&S="$B";cp -a "$S"/{src,tests,tools,Makefile,disc.xml} "$D";ln -s "$(realpath "$S/.toolchain")" "$D/.toolchain";done
+(cd "$O/bodydiag";patch -p1 <"$P/tests/bodyvolume_new-v265.patch")
+compile(){ gcc -O0 -I"$P/.toolchain" "$P/tests/$1" -ldl -lm -o "$O/$2"; }
+compile psx_bird_contact_v260.c old-route
+compile psx_bird_contact_stress_v260.c old-stress
+compile psx_nest_support_route_v265.c new-route
+compile psx_nest_support_stress_v265.c new-stress
+compile psx_nest_body_volume_v265.c body-test
+compile psx_nest_jump_v265.c jump-test
+gcc -O2 -I"$QA/.toolchain" "$QA/tests/psx_endurance_v233.c" -ldl -o "$O/endurance-test"
+for k in base new bodydiag;do D="$O/$k";(cd "$D";make -j1 disc);off=$(awk '/ g_trace$/{print $1;exit}' "$D/build/calibration.map")
+ for f in exe cue;do
+  S="$D/build/malice-calibration.$f"
+  run(){ local T="$D/build/$1";shift;mkdir -p "$T/build/bios";(cd "$T";timeout 900 stdbuf -o0 "$1" "$CORE" "$S" "$off" "${@:2}" >trace.log 2>&1);}
+  case "$k" in
+   base)run "full-v264-$f" "$O/old-route";run "birdhead-v264-$f" "$O/old-route" birdheadmaterial;run "endurance-v264-$f" "$O/endurance-test" 0x75bcd15;run "contactstress-v264-$f" "$O/old-stress" headcontactstress;;
+   new)run "full-v265-$f" "$O/new-route";run "birdhead-v265-$f" "$O/new-route" birdheadmaterial;run "endurance-v265-$f" "$O/endurance-test" 0x75bcd15;run "contactstress-v265-$f" "$O/new-stress" headcontactstress;run "nestjump2-v265-$f" "$O/jump-test" nestjump;;
+   bodydiag)V=$("$D/.toolchain/sdk/PSn00bSDK-0.24-Linux/bin/mipsel-none-elf-nm" "$D/build/malice-calibration.elf"|awk '$3=="headbody"{print $1}');run "bodyvolume-v265-$f" "$O/body-test" headcontactstress "$V";;
+  esac
+ done
+done
+python "$P/tests/check_nest_support_v265.py" "$O/base" "$O/new" "$O/bodydiag"

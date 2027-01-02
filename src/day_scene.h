@@ -73,7 +73,7 @@ static int day_bird_body_actor_hits(int i,int lower,int x,int y,int z){
  if(abs_i(dx)>245||abs_i(dz)>205)return 0;
  int top=day_bird_head_at_phase(i,lower),scale=clamp((DAY_CLIFF_Y-top)*4096/300,1100,4096);
  int hi=top+mul(day_bird_profile(lower,124,34),scale)-mul(25,scale);
- int lo=hi+mul(day_bird_profile(lower,142,103),scale);
+ int lo=hi+mul(day_bird_profile(lower,142,79),scale);
  if(y<=hi||y-310>=lo)return 0;
  int radius=day_bird_profile(lower,106,11),r=hi-y<-145?112:76;
  int rx=radius+r+4,rz=radius*3/4+r+4;
@@ -211,6 +211,43 @@ static __attribute__((noinline)) int day_tree_root_height(int x,int z){
  }
  return h;
 }
+/* Exact shared local nest mesh; all coordinates are generated with the
+ * same integer trig and interpolation as the draw. The topmost local
+ * triangle supports the feet instead of leaving them inside the lip. */
+static short day_nest_shape[4][10][2],day_nest_shape_y[4][10];
+static int day_nest_shape_ready;
+static void day_nest_shape_init(void){
+ if(day_nest_shape_ready)return;
+ static const short rad[]={88,142,111,58},hs[]={0,-55,-57,-7};
+ static const signed char rim[]={0,-3,4,-2,3,-4,2,-3,4,-1};
+ for(int j=0;j<4;j++)for(int i=0;i<10;i++){
+  int a=i*4096/10,r=rad[j]+(i%3-1)*5;
+  day_nest_shape[j][i][0]=mul(r,icos(a));day_nest_shape[j][i][1]=mul(r*7/8,isin(a));
+  day_nest_shape_y[j][i]=hs[j]+((j==1||j==2)?rim[i]:0);
+ }
+ day_nest_shape_ready=1;
+}
+static __attribute__((noinline)) int day_bird_nest_support(int x,int z){
+ if(z<5448||z>5712||x<1470||x>2410)return DAY_CLIFF_Y;
+ int h=0;
+ for(int n=0;n<3;n++){
+  int xx=x-day_bird_sites[n],zz=z-DAY_BIRD_Z;
+  if(abs_i(xx)>148||abs_i(zz)>130)continue;
+  day_nest_shape_init();
+  const short center[2]={0,0};
+  for(int i=0;i<10;i++){
+   int k=(i+1)%10;
+   int q=day_root_triangle_y(xx,zz,center,day_nest_shape[3][i],day_nest_shape[3][k],-7,day_nest_shape_y[3][i],day_nest_shape_y[3][k]);if(q<h)h=q;
+   for(int j=0;j<3;j++){
+    const short*a=day_nest_shape[j][i],*b=day_nest_shape[j][k],*c=day_nest_shape[j+1][i],*d=day_nest_shape[j+1][k];
+    int ya=day_nest_shape_y[j][i],yb=day_nest_shape_y[j][k],yc=day_nest_shape_y[j+1][i],yd=day_nest_shape_y[j+1][k];
+    q=day_root_triangle_y(xx,zz,a,b,c,ya,yb,yc);if(q<h)h=q;
+    q=day_root_triangle_y(xx,zz,c,b,d,yc,yb,yd);if(q<h)h=q;
+   }
+  }
+ }
+ return DAY_CLIFF_Y+h;
+}
 static int day_walk_surface(int x,int z){
  int hill=day_ground_height(x,z),root=day_tree_root_height(x,z);
  return root<hill?root:hill;
@@ -218,7 +255,7 @@ static int day_walk_surface(int x,int z){
 static int day_surface(int x,int z,int y){
  if(day_exit_ground(x,z)&&y<=DAY_EXIT_Y+8)return DAY_EXIT_Y;
  int bi=day_bird_head_at(x,z);if(bi>=0&&y<=day_bird_head(bi)+8)return day_bird_head(bi);
- if(day_bird_ground(x,z)&&y<=DAY_CLIFF_Y+8)return DAY_CLIFF_Y;
+ if(day_bird_ground(x,z)&&y<=DAY_CLIFF_Y+8){int f=day_bird_nest_support(x,z);return y<=f+8?f:DAY_CLIFF_Y;}
  int ci=day_cliff_cap_at(x,z);if(ci>=0&&y<=day_cliff_caps[ci].y+8)return day_cliff_caps[ci].y;
  if(day_cliff_upper(x,z)&&y<=DAY_CLIFF_Y+8)return DAY_CLIFF_Y;
  if(day_cliff_lower(x,z))return 0;
@@ -444,8 +481,10 @@ static void day_step(unsigned keys,unsigned pressed){
  int oldx=player.x,oldz=player.z;
  int nx=clamp(player.x+mul(cs,dx*11)+mul(sn,dz*11),-1700,2700);
  int nz=clamp(player.z-mul(sn,dx*11)+mul(cs,dz*11),-1250,6210);
+ int bird_next_y=player.y;
+ if(grounded&&day_bird_ground(nx,nz)&&player.y>=DAY_CLIFF_Y-62&&player.y<=DAY_CLIFF_Y+8)bird_next_y=day_bird_nest_support(nx,nz);
  int rootfloor=day_tree_root_height(nx,nz),rootblock=rootfloor<0&&rootfloor<player.y-(grounded?18:8)&&rootfloor<day_tree_root_height(player.x,player.z);
- if(!rootblock&&!day_tree_solid(nx,nz)&&!day_skull_solid(nx,nz)&&!day_exit_solid(nx,nz,player.y)&&!day_marker_solid(nx,nz,player.y)&&(!(dx||dz)||!day_bird_side_block(nx,player.y,nz))&&!((day_cliff_upper(nx,nz)||day_bird_ground(nx,nz))&&player.y>DAY_CLIFF_Y+8)){player.x=nx;player.z=nz;}else g_trace.collisions++;
+ if(!rootblock&&!day_tree_solid(nx,nz)&&!day_skull_solid(nx,nz)&&!day_exit_solid(nx,nz,player.y)&&!day_marker_solid(nx,nz,player.y)&&(!(dx||dz)||!day_bird_side_block(nx,bird_next_y,nz))&&!((day_cliff_upper(nx,nz)||day_bird_ground(nx,nz))&&player.y>DAY_CLIFF_Y+8)){player.x=nx;player.z=nz;}else g_trace.collisions++;
  // Motion follows accepted displacement while grounded, but intended
  // facing and directional airborne poses are retained.
  int moved=player.x!=oldx||player.z!=oldz;
@@ -453,7 +492,8 @@ static void day_step(unsigned keys,unsigned pressed){
  if(dx||dz){if(alice_motion)steps++;int target=dz>0?(dx>0?512:dx<0?-512:0):dz<0?(dx>0?1536:dx<0?2560:2048):dx>0?1024:3072;alice_heading=(target+yaw)&4095;}
  if(grounded){
   int floor=day_surface(player.x,player.z,player.y);
-  if(day_on_land(player.x,player.z)&&floor==day_walk_surface(player.x,player.z)&&abs_i(floor-player.y)<=18)player.y=floor;
+  if(day_bird_ground(player.x,player.z)&&player.y>=DAY_CLIFF_Y-62&&player.y<=DAY_CLIFF_Y+8)player.y=day_bird_nest_support(player.x,player.z);
+  else if(day_on_land(player.x,player.z)&&floor==day_walk_surface(player.x,player.z)&&abs_i(floor-player.y)<=18)player.y=floor;
   else if(floor>player.y){grounded=0;vy=0;jump_age=0;}
  }
  if((pressed&PAD_CROSS)&&grounded){
@@ -507,7 +547,7 @@ static void day_step(unsigned keys,unsigned pressed){
  if(day_cliff_upper(player.x,player.z)&&grounded&&player.y==DAY_CLIFF_Y){
   day_cliff_seen=1;if(!(day_keymask&8)){int dx=player.x-DAY_CLIFF_KEY_X,dz=player.z-DAY_CLIFF_KEY_Z;if(dx*dx+dz*dz<85*85)day_take_key(8);}
  }
- if(day_bird_ground(player.x,player.z)&&grounded&&player.y==DAY_CLIFF_Y){
+ if(day_bird_ground(player.x,player.z)&&grounded&&player.y==day_bird_nest_support(player.x,player.z)){
   day_bird_seen=1;
   for(int i=0;i<3;i++){int dx=player.x-day_bird_sites[i],dz=player.z-DAY_BIRD_Z;if(dx*dx+dz*dz<82*82)day_take_key(16u<<i);}
  }

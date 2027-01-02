@@ -26,15 +26,9 @@ static void day_bird_ground_draw(void){
 }
 static void bird_nest(int x,int z){
  Pos rings[4][10];uint16_t old=tpage;tpage=day_bird_nest_page;
- /* C745/C757/C759: deep, angular woven bowls, irregular raised rims.
-  * Retain the outer horizontal footprint and key/ledge positions. */
- static const short rad[]={88,142,111,58},hs[]={0,-55,-57,-7};
- static const signed char rim[]={0,-3,4,-2,3,-4,2,-3,4,-1};
- for(int j=0;j<4;j++)for(int i=0;i<10;i++){
-  int a=i*4096/10,r=rad[j]+(i%3-1)*5;
-  int lift=(j==1||j==2)?rim[i]:0;
-  rings[j][i]=(Pos){x+mul(r,icos(a)),DAY_CLIFF_Y+hs[j]+lift,z+mul(r*7/8,isin(a))};
- }
+ day_nest_shape_init();
+ for(int j=0;j<4;j++)for(int i=0;i<10;i++)
+  rings[j][i]=(Pos){x+day_nest_shape[j][i][0],DAY_CLIFF_Y+day_nest_shape_y[j][i],z+day_nest_shape[j][i][1]};
  for(int j=0;j<3;j++)for(int i=0;i<10;i++){
   int k=(i+1)%10;
   f_texquad(rings[j][i],rings[j][k],rings[j+1][i],rings[j+1][k],0,128+j*21,63,128+(j+1)*21);
@@ -54,7 +48,7 @@ static void bird_body(int x,int z,int head_y,int idx){
  // Preserve above-ground silhouette at every point of the fold.
  int scale=clamp((DAY_CLIFF_Y-top)*4096/300,1100,4096);
  #define BH(v) mul((v),scale)
- int lower=day_bird_lower[idx];int body_y=top+BH(day_bird_profile(lower,124,34)),base=top+BH(day_bird_profile(lower,235,143));
+ int lower=day_bird_lower[idx];int body_y=top+BH(day_bird_profile(lower,124,34)),base=top+BH(day_bird_profile(lower,235,119));
  /* C753–755: differently angled standing heads, dark rounded side.
   * C764–768: lowered heads retain depth rather than collapsing flat.
   * During folding, blend the estimated tilt to zero before support is
@@ -64,7 +58,7 @@ static void bird_body(int x,int z,int head_y,int idx){
  tilt=tilt*(60-(int)day_bird_lower[idx])/60;
  int bend=mul(8,isin(g_trace.frames*90+idx*950));
  Pos b[4][10];short radii[]={day_bird_profile(lower,35,8),day_bird_profile(lower,79,3),day_bird_profile(lower,106,11),65};
- short ry[]={0,day_bird_profile(lower,32,23),day_bird_profile(lower,95,80),day_bird_profile(lower,142,103)};
+ short ry[]={0,day_bird_profile(lower,32,23),day_bird_profile(lower,95,80),day_bird_profile(lower,142,79)};
  uint16_t old=tpage;tpage=day_bird_body_page;
  for(int j=0;j<4;j++)for(int i=0;i<10;i++){
   int a=i*4096/10,r=radii[j];

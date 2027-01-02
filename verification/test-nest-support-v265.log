@@ -1,0 +1,13 @@
+exe PASS full 322 views 8 local changes; 501 measured ground-root states, 93 distinct, max error 1 unit, 413 samples would penetrate mesh at prior fixed root height; route and key/landing state preserved
+exe PASS birdhead 96 views 24 local changes; 501 measured ground-root states, 93 distinct, max error 1 unit, 413 samples would penetrate mesh at prior fixed root height; route and key/landing state preserved
+exe PASS contactstress 143 views 8 local changes; 501 measured ground-root states, 93 distinct, max error 1 unit, 413 samples would penetrate mesh at prior fixed root height; route and key/landing state preserved
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe PASS 692 actual emitted player poses zero head and body volume hits, three ceiling attempts
+cue PASS full 322 views 8 local changes; 501 measured ground-root states, 93 distinct, max error 1 unit, 413 samples would penetrate mesh at prior fixed root height; route and key/landing state preserved
+cue PASS birdhead 96 views 24 local changes; 501 measured ground-root states, 93 distinct, max error 1 unit, 413 samples would penetrate mesh at prior fixed root height; route and key/landing state preserved
+cue PASS contactstress 143 views 8 local changes; 501 measured ground-root states, 93 distinct, max error 1 unit, 413 samples would penetrate mesh at prior fixed root height; route and key/landing state preserved
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS 692 actual emitted player poses zero head and body volume hits, three ceiling attempts
+exe PASS one actual walk-off, jump onto nest lip, all sampled airborne root heights clear, exact landing 1507 -370 5583, one landing/no key
+cue PASS one actual walk-off, jump onto nest lip, all sampled airborne root heights clear, exact landing 1507 -370 5583, one landing/no key
+PASS native shared nest support, retained progression; exact original support and all possible airborne side contacts remain unverified
