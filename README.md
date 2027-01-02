@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.261`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.262`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,10 +24,10 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.261 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.261/malice-calibration.exe) |
-| v0.261 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.261/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.261/malice-calibration.cue) |
+| v0.262 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.262/malice-calibration.exe) |
+| v0.262 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.262/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.262/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.261/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.262/SHA256SUMS) · [Previous builds](downloads/).
 
 ### First play
 
@@ -37,7 +37,7 @@ Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulat
 
 Area 15 starts with an intentional eclipse introduction: about 22 seconds at 60 Hz, including nearly 8 seconds of black before control returns. Area 5 has an introductory riddle with movement locked for about 17 seconds at 60 Hz. These are timings of the reconstruction, not recovered original timings. Select + Start returns to the title on these routes.
 
-**Current validation:** 242 native route checks per format, 418 native views, 1,024 unchanged orbital states, 692 measured collision stress poses with zero head-volume hits and 18,836 actual endurance updates. [Nest material proof](verification/test-nest-weave-v261.log). [Clean build](verification/verify-v261-build.log) confirms reproducible EXE/BIN/CUE.
+**Current validation:** 242 native route checks per format, 311/322 unchanged full-route captures, 692 measured collision stress poses per format with zero head/body envelope hits, and 18,836 actual endurance updates. [Body and camera proof](verification/test-bird-body-v262.log). [Clean build](verification/verify-v262-build.log) confirms reproducible EXE/BIN/CUE.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -57,7 +57,7 @@ Seven of seven **documented selector codes** have partial playable studies. This
 
 **Reference audio:** [Unofficial offline jukebox](audio/jukebox/README.md), kept separate from the playable build. Four candidate effects and one unattributed montage excerpt are preserved as supplied reference audio, not an official soundtrack. To listen offline, extract the full project ZIP or repository and open `audio/jukebox/index.html` in your browser, keeping its adjacent audio files in place.
 
-**Latest milestone (v0.261, nest weave):** Continuous irregular olive-green woven bands, brighter rim and dark interior; geometry, key progression and recent head collision correction unchanged. [Evidence notes](docs/nest-weave-v261.md).
+**Latest milestone (v0.262, nest creatures):** Taller standing pear-like bodies and long legs, body-aware descent/contact and wider normal camera framing. All folded support elevations and route remain reachable. [Evidence notes](docs/nest-body-proportions-v262.md).
 
 **Next:** verify blocked movement in other areas and collision behavior, and continue evidence-guided character, scene and interface refinement. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 

@@ -50,7 +50,7 @@ static void bird_body(int x,int z,int head_y,int idx){
  // Preserve above-ground silhouette at every point of the fold.
  int scale=clamp((DAY_CLIFF_Y-top)*4096/300,1100,4096);
  #define BH(v) mul((v),scale)
- int body_y=top+BH(124),base=top+BH(235);
+ int lower=day_bird_lower[idx];int body_y=top+BH(day_bird_profile(lower,124,34)),base=top+BH(day_bird_profile(lower,235,143));
  /* C753–755: differently angled standing heads, dark rounded side.
   * C764–768: lowered heads retain depth rather than collapsing flat.
   * During folding, blend the estimated tilt to zero before support is
@@ -59,7 +59,8 @@ static void bird_body(int x,int z,int head_y,int idx){
  int tilt=idx==0?-38:idx==1?3:19;
  tilt=tilt*(60-(int)day_bird_lower[idx])/60;
  int bend=mul(8,isin(g_trace.frames*90+idx*950));
- Pos b[4][10];short radii[]={35,79,106,65},ry[]={0,32,95,142};
+ Pos b[4][10];short radii[]={day_bird_profile(lower,35,8),day_bird_profile(lower,79,3),day_bird_profile(lower,106,11),65};
+ short ry[]={0,day_bird_profile(lower,32,23),day_bird_profile(lower,95,80),day_bird_profile(lower,142,103)};
  uint16_t old=tpage;tpage=day_bird_body_page;
  for(int j=0;j<4;j++)for(int i=0;i<10;i++){
   int a=i*4096/10,r=radii[j];
@@ -72,7 +73,7 @@ static void bird_body(int x,int z,int head_y,int idx){
   Pos hip={x+q*59,base,z},foot={x+q*107,DAY_CLIFF_Y-14,z+33};
   int knee_y=base+(foot.y-base)/2;
   Pos knee={x+q*(125+((day_bird_lower[idx]*35)/60)),knee_y,z-27+bend};
-  bird_leg(hip,knee,15,8,0xeecf34);bird_leg(knee,foot,8,4,0xf6a027);
+  bird_leg(hip,knee,day_bird_profile(lower,15,3),8,0xeecf34);bird_leg(knee,foot,8,4,0xf6a027);
   tri(foot,(Pos){foot.x+q*28,foot.y,foot.z+15},(Pos){foot.x+q*7,foot.y-7,foot.z-11},0xf8d94b);
  }
  // Purple neck frill, bent yellow neck, triangular beak and feather tail.

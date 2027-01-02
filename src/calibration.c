@@ -205,6 +205,7 @@ static int escort_cam_radius(int sn,int cs,int d){
 }
 static int day_haze_level(void);
 static int day_cap_camera_weight(void);
+static int day_bird_camera_weight(void);
 static void camera(void){
  int cs=icos(yaw),sn=isin(yaw),cp=forest_mode?3473:3790,sp=forest_mode?2171:1550;
  if(forest_mode&&b_controls){cp=icos(364+look_pitch);sp=isin(364+look_pitch);}
@@ -349,6 +350,7 @@ static void camera(void){
  // C330–370 main conversation: an independently calibrated wider
  // lens and near foreground feline; unaffected cutaways retain their camera.
  int focal=moon_camera_focal;
+ if(day_mode&&!day_intro_tick&&!day_riding&&!day_flycam){int w=day_bird_camera_weight();if(w){cp+=mul(4040-cp,w);sp+=mul(675-sp,w);focal-=mul(55,w);}}
  if(witch_main_dialog()){cs=4096;sn=0;cp=3908;sp=1228;e=(Pos){player.x+15,-330,player.z-410};focal=112;}
  if(focal!=camera_focal){gte_SetGeomScreen(focal);camera_focal=focal;}
  camera_eye=e;

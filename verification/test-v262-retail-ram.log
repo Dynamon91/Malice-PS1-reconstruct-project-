@@ -1,0 +1,6 @@
+malice-ps1-v262-bird-body-proportion-study2/build
+PASS retail alloc/load: ELF highest allocated 801ef110; PT_LOAD end 801ef110; EXE padded end 801a0800; exact EXE embedded in BIN
+PASS boot metadata: entry 8008c6c0; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 69344 bytes (not runtime free memory)
+malice-ps1-v262-clean2/build
+PASS retail alloc/load: ELF highest allocated 801ef110; PT_LOAD end 801ef110; EXE padded end 801a0800; exact EXE embedded in BIN
+PASS boot metadata: entry 8008c6c0; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 69344 bytes (not runtime free memory)

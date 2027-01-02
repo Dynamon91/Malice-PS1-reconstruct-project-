@@ -1,0 +1,20 @@
+PASS geometry and collision byte-identical between final and body-only study; only local camera addition, all texture bytes unchanged
+exe PASS isolated body geometry 96 views, 24 changes/362716 pixels inside creature marker union; 1024 exact physical orbit states
+exe PASS 1024 identical actual camera eye/angle/blocked and physical states, lens/pitch only
+exe PASS 322 whole-route captures: 311 exact, eight local changes, three one-VBlank riddle samples; 263 physical/controller rows exact except 239->232 approach VBlanks
+exe PASS separate timed riddle: all 148 shared exact-tick frames and 158 shared states identical, duration one VBlank variance, input lock/455 updates unchanged
+exe PASS final 1024 orbit states exact, peak106672/114688 zero drops
+exe PASS 112 retail stress records exact except elapsed approach
+exe PASS endurance physical trace exact, two VBlank variance, zero errors
+exe PASS old 692 sampled body-pose states; head hits zero; body intersection poses 386 samples 436700
+exe PASS new 692 sampled body-pose states; head hits zero; body intersection poses 0 samples 0
+cue PASS isolated body geometry 96 views, 24 changes/362716 pixels inside creature marker union; 1024 exact physical orbit states
+cue PASS 1024 identical actual camera eye/angle/blocked and physical states, lens/pitch only
+cue PASS 322 whole-route captures: 311 exact, eight local changes, three one-VBlank riddle samples; 263 physical/controller rows exact except 239->232 approach VBlanks
+cue PASS separate timed riddle: all 148 shared exact-tick frames and 158 shared states identical, duration one VBlank variance, input lock/455 updates unchanged
+cue PASS final 1024 orbit states exact, peak106672/114688 zero drops
+cue PASS 112 retail stress records exact except elapsed approach
+cue PASS endurance physical trace exact, two VBlank variance, zero errors
+cue PASS old 692 sampled body-pose states; head hits zero; body intersection poses 386 samples 436700
+cue PASS new 692 sampled body-pose states; head hits zero; body intersection poses 0 samples 0
+PASS native body geometry, body contact and local camera regression suite

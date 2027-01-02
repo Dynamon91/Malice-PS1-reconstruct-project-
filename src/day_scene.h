@@ -40,15 +40,19 @@ enum {DAY_BIRD_Z=5580};
 static unsigned day_bird_lower[3],day_bird_lands,day_bird_seen;
 static int day_bird_ground(int x,int z){return x>1470&&x<=2610&&z>=5430&&z<=5750;}
 static int day_bird_head_at_phase(int i,int lower){
- int from=DAY_CLIFF_Y-420,to=DAY_CLIFF_Y-(90+(2-i)*64);
+ int from=DAY_CLIFF_Y-740,to=DAY_CLIFF_Y-(90+(2-i)*64);
  return from+(to-from)*lower/60;
 }
 static int day_bird_head(int i){return day_bird_head_at_phase(i,day_bird_lower[i]);}
+/* Standing proportions estimated from C747–759: long legs leave
+ * room for Alice beneath the red pear-like body. Blend to the existing
+ * folded sizes, preserving all three established support elevations. */
+static int day_bird_profile(int lower,int v,int standing_extra){return v+standing_extra*(60-lower)/60;}
 /* Independent local contact estimate. The surviving footage shows keys,
  * then lowered heads, but not the exact lowering trigger or collision map.
  * Pause before descending through the actor; leave normal input available.
  * The fully lowered upper support plane/footprint stays unchanged. */
-static int day_bird_actor_hits(int i,int lower,int x,int y,int z){
+static int day_bird_head_actor_hits(int i,int lower,int x,int y,int z){
  int dx=x-day_bird_sites[i],dz=z-DAY_BIRD_Z;
  if(abs_i(dx)>245||abs_i(dz)>205)return 0;
  int top=day_bird_head_at_phase(i,lower),scale=clamp((DAY_CLIFF_Y-top)*4096/300,1100,4096);
@@ -61,6 +65,24 @@ static int day_bird_actor_hits(int i,int lower,int x,int y,int z){
  if(abs_i(dx)>=rx||abs_i(dz)>=rz)return 0;
  unsigned x2=rx*rx,z2=rz*rz;
  return (unsigned)(dx*dx)*z2 < x2*z2-(unsigned)(dz*dz)*x2;
+}
+/* Estimated body contact, derived from the exact profile ranges used
+ * by bird_body below. Legs and the woven nest have separate residual contact. */
+static int day_bird_body_actor_hits(int i,int lower,int x,int y,int z){
+ int dx=x-day_bird_sites[i],dz=z-DAY_BIRD_Z;
+ if(abs_i(dx)>245||abs_i(dz)>205)return 0;
+ int top=day_bird_head_at_phase(i,lower),scale=clamp((DAY_CLIFF_Y-top)*4096/300,1100,4096);
+ int hi=top+mul(day_bird_profile(lower,124,34),scale)-mul(25,scale);
+ int lo=hi+mul(day_bird_profile(lower,142,103),scale);
+ if(y<=hi||y-310>=lo)return 0;
+ int radius=day_bird_profile(lower,106,11),r=hi-y<-145?112:76;
+ int rx=radius+r+4,rz=radius*3/4+r+4;
+ if(abs_i(dx)>=rx||abs_i(dz)>=rz)return 0;
+ unsigned x2=rx*rx,z2=rz*rz;
+ return (unsigned)(dx*dx)*z2<x2*z2-(unsigned)(dz*dz)*x2;
+}
+static int day_bird_actor_hits(int i,int lower,int x,int y,int z){
+ return day_bird_head_actor_hits(i,lower,x,y,z)||day_bird_body_actor_hits(i,lower,x,y,z);
 }
 static int day_bird_may_lower(int i){
  return !day_bird_actor_hits(i,day_bird_lower[i]+1,player.x,player.y,player.z);
@@ -79,6 +101,16 @@ static int day_bird_ceiling_block(int x,int oldy,int y,int z){
  if(x<1350||x>2650||z<5350||z>5920)return 0;
  for(int i=0;i<3;i++)if(day_bird_actor_hits(i,day_bird_lower[i],x,y,z)&&!day_bird_actor_hits(i,day_bird_lower[i],x,oldy,z))return 1;
  return 0;
+}
+/* C747–751 overhead reveal of the tall standing creatures. Only the
+ * normal lens/pitch ease near the local standing heads. The eye and
+ * requested yaw are not moved, leaving close zoom as the nearer view. */
+static int day_bird_camera_weight(void){
+ if(closeup||player.z<5300||player.z>5750||player.x<1430||player.x>2610)return 0;
+ int w=0;
+ for(int i=0;i<3;i++){int a=clamp((480-abs_i(player.x-day_bird_sites[i]))*4096/300,0,4096);a=a*(60-(int)day_bird_lower[i])/60;if(a>w)w=a;}
+ int z=clamp((player.z-5300)*4096/140,0,4096),x=clamp((player.x-1430)*4096/100,0,4096);
+ return mul(mul(w,z),x);
 }
 static int day_bird_head_at(int x,int z){for(int i=0;i<3;i++){int dx=x-day_bird_sites[i],dz=z-DAY_BIRD_Z;if(day_bird_lower[i]>=60&&dx*dx+dz*dz*9/4<105*105)return i;}return -1;}
 enum {DAY_EXIT_X=1630,DAY_EXIT_Y=-600,DAY_EXIT_FRONT=6050,DAY_EXIT_KEY_Z=6120,DAY_EXIT_BACK=6210};
