@@ -14,6 +14,19 @@ static uint16_t day_alice_facepage,day_alice_blinkpage,day_bat_woodpage,day_bat_
 static unsigned day_hair_material_level;
 /* Local directional head light, set only while rendering the lunar corridor. */
 static int moon_head_light_x,moon_head_light_z;
+/* Reuse the reconstructed local light direction over the existing body
+ * facet rings. Cache only when the world-derived direction changes. */
+static int moon_cloth6[6],moon_cloth8[8],moon_cloth_front;
+static int moon_cloth_last_x=32767,moon_cloth_last_z=32767;
+static __attribute__((noinline)) void moon_cloth_light_update(void){
+ int x=moon_head_light_x,z=moon_head_light_z;
+ if(x==moon_cloth_last_x&&z==moon_cloth_last_z)return;
+ moon_cloth_last_x=x;moon_cloth_last_z=z;
+ for(int i=0;i<6;i++){int a=(i*4096+2048)/6;moon_cloth6[i]=clamp((mul(x,icos(a))+mul(z,isin(a)))*3/4,-16,16);}
+ for(int i=0;i<8;i++){int a=i*512+256;moon_cloth8[i]=clamp((mul(x,icos(a))+mul(z,isin(a)))*3/4,-16,16);}
+ moon_cloth_front=clamp(z*3/4,-16,16);
+}
+
 static uint16_t day_alice_half_lid_page;
 static void day_alice_half_lid_load(void){
  RECT r={896,32,64,32};DrawSync(0);LoadImage(&r,(const uint32_t*)day_alice_half_lid);DrawSync(0);
@@ -295,6 +308,7 @@ static void day_a_cloth_limb(Pos p,Pos q,int r0,int r1){
  }
  for(int i=0;i<N;i++){
   int k=(i+1)%N,shade=112+mul(22,icos(i*683-1024));
+  if(moon_mode)shade+=moon_cloth6[i];
   int u0=(i%3)*31/3,u1=(i%3+1)*31/3;
   day_a_cloth_quad(a[i],a[k],b[i],b[k],u0,u1,0,31,shade);
   day_a_cloth_tri(p,a[k],a[i],(u0+u1)/2,15,u1,0,u0,0,shade);
@@ -315,6 +329,7 @@ static void day_a_sleeve(Pos shoulder){
  }
  for(int k=0;k<N;k++){
   int n=(k+1)%N,shade=118+mul(12,isin(k*512)),u0=32+(k%4)*31/4,u1=32+(k%4+1)*31/4;
+  if(moon_mode)shade+=moon_cloth8[k];
   day_a_cloth_tri(top,r[0][k],r[0][n],(u0+u1)/2,0,u0,7,u1,7,shade);
   for(int j=0;j<R-1;j++)day_a_cloth_quad(r[j][k],r[j][n],r[j+1][k],r[j+1][n],u0,u1,7+j*10,17+j*10,shade);
   day_a_cloth_tri(end,r[R-1][n],r[R-1][k],(u0+u1)/2,31,u1,27,u0,27,shade);
@@ -333,15 +348,16 @@ static void day_a_overalls(int bob,int lean){
  }
  for(int j=0;j<R-1;j++)for(int k=0;k<N;k++){
   int n=(k+1)%N,shade=116+mul(15,isin(k*512+256));
+  if(moon_mode)shade+=moon_cloth8[k];
   int u0=(k%4)*31/4,u1=(k%4+1)*31/4,origin=j==0?32:0;
   int v0=j==0?0:(j-1)*31/3,v1=j==0?31:j*31/3;
   day_a_cloth_quad(ring[j][k],ring[j][n],ring[j+1][k],ring[j+1][n],origin+u0,origin+u1,v0,v1,shade);
  }
  // Simple front bib and two blue straps. Slightly forward of the base mesh.
- day_a_cloth_quad((Pos){12,-106-bob,12+lean*3/4},(Pos){-12,-106-bob,12+lean*3/4},(Pos){12,-89-bob,14+lean/2},(Pos){-12,-89-bob,14+lean/2},2,29,1,25,132);
+ day_a_cloth_quad((Pos){12,-106-bob,12+lean*3/4},(Pos){-12,-106-bob,12+lean*3/4},(Pos){12,-89-bob,14+lean/2},(Pos){-12,-89-bob,14+lean/2},2,29,1,25,132+(moon_mode?moon_cloth_front:0));
  for(int side=-1;side<=1;side+=2){
   int left=side>0?5:12,right=side>0?12:5;
-  day_a_cloth_quad((Pos){side*right,-115-bob,9+lean},(Pos){side*left,-115-bob,10+lean},(Pos){side*right,-106-bob,13+lean*3/4},(Pos){side*left,-106-bob,14+lean*3/4},8,22,0,16,130);
+  day_a_cloth_quad((Pos){side*right,-115-bob,9+lean},(Pos){side*left,-115-bob,10+lean},(Pos){side*right,-106-bob,13+lean*3/4},(Pos){side*left,-106-bob,14+lean*3/4},8,22,0,16,130+(moon_mode?moon_cloth_front:0));
  }
 }
 // Compact chunky C shoe: pale sole, deep blue toe/body and cyan
@@ -444,6 +460,7 @@ static void day_a_forearm(Pos p,Pos q){
  for(int j=0;j<3;j++)for(int i=0;i<N;i++){int ang=i*4096/N;
   r[j][i]=(Pos){center[j].x+mul(radius[j],icos(ang)),center[j].y,center[j].z+mul(radius[j],isin(ang))};}
  for(int i=0;i<N;i++){int n=(i+1)%N,light=190+mul(55,icos(i*683-1024));
+  if(moon_mode&&!(day_hurt_timer&&(day_hurt_timer&4)))light=clamp(light+2*moon_cloth6[i],80,238); // glove uses light+18; avoid RGB overflow
   a_quad(r[0][i],r[0][n],r[1][i],r[1][n],tint(0xebaa72,light));
   a_quad(r[1][i],r[1][n],r[2][i],r[2][n],tint(0xfff5dc,light+18));
  }

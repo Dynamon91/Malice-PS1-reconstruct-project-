@@ -678,7 +678,7 @@ static void moon_corridor(void){
  int gz=clamp((moon_actor_luminance(moon_lighting(player.x,player.z+120))-moon_actor_luminance(moon_lighting(player.x,player.z-120)))/4,-22,22);
  moon_head_light_x=mul(gx,icos(alice_heading))-mul(gz,isin(alice_heading));
  moon_head_light_z=mul(gx,isin(alice_heading))+mul(gz,icos(alice_heading));
- alice_draw_lit((ar<<16)|(ag<<8)|ab);moon_head_light_x=moon_head_light_z=0;day_health_hud();
+ moon_cloth_light_update();alice_draw_lit((ar<<16)|(ag<<8)|ab);moon_head_light_x=moon_head_light_z=0;day_health_hud();
 }
 static void moon_death_fade(void){
  // Insert fade before the scene in OT[0], so it renders after the HUD.

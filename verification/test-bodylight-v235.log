@@ -1,0 +1,9 @@
+PASS forearm/glove all 159 allowed light values cannot overflow any RGB channel
+PASS only lunar directional body clothing/forearm shading; all geometry, textures, eye art, collisions and light field source unchanged; glove light bounded before RGB packing and damage flash guard retained
+full 250 native records
+PASS full 320 views, 22 changed, 16076 pixels all inside true dark/bright body mask; neutral and format exact
+moonbody 835 native records
+PASS 768 actual orbit packet records exact, 3 benchmarks exact
+PASS moonbody 56 views, 56 changed, 56164 pixels all inside true dark/bright body mask; neutral and format exact
+exe PASS actual endurance state exact; last record: PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61010 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS actual endurance state exact; last record: PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61010 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
