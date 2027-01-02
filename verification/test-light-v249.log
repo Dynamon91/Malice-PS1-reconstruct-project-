@@ -1,0 +1,6 @@
+exe PASS light-v249 34 views, 34 changed 558419 pixels entirely inside two actual independent floor-light marker footprints
+exe PASS full-v249 320 views, 12 changed 191078 pixels entirely inside two actual independent floor-light marker footprints
+exe PASS endurance physical states/global peak exact; local area 13 peak polygons 676→669; requested VBlanks +10 PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61059 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS light-v249 34 views, 34 changed 558419 pixels entirely inside two actual independent floor-light marker footprints
+cue PASS full-v249 320 views, 12 changed 191078 pixels entirely inside two actual independent floor-light marker footprints
+cue PASS endurance physical states/global peak exact; local area 13 peak polygons 676→669; requested VBlanks +10 PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61059 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout

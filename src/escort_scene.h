@@ -175,6 +175,20 @@ static void escort_floor(int x0,int x1,int z0,int z1,int h,int mat,int side){
  for(int z=z0;z<z1;z+=120){int zz=clamp(z+120,z0,z1);
   for(int x=x0;x<x1;x+=120){int xx=clamp(x+120,x0,x1);if(!coarse_visible((x+xx)/2,(z+zz)/2,150))continue;
    texture_shade=mat==2?112:mat==4?(z<4490?150:z<4870?150-(z-4490)*80/380:z<5050?70:84+(z-5050)*28/230):95+(int)((x*x+z*13)&31);
+   // C1314–1325: deep almost-black forest floor below the bright
+   // turquoise root; C1329–1338: a modest localized green pool on
+   // the raised mossy ledge. Keep the carved blue stone and later
+   // clearings unchanged. Geometry, collision and texture stay intact.
+   if((mat==0||mat==3)&&z<2440){
+    int noise=(x*x+z*13)&15;
+    if(z<820){
+     texture_shade=31+(noise>>1);
+     if(z>=240&&z<660&&abs_i(x)<280)texture_shade+=9;
+    }else if(z>=1450){
+     int light=abs_i(x+120)+abs_i(z-1740);
+     texture_shade=47+(noise>>1)+clamp((440-light)/20,0,18);
+    }
+   }
    if(mat==4){int flip=((x/120)^(z/120))&1;f_texquad((Pos){x,h,z},(Pos){xx,h,z},(Pos){x,h,zz},(Pos){xx,h,zz},flip?159:128,64,flip?128:159,127);}
    else escort_quad((Pos){x,h,z},(Pos){xx,h,z},(Pos){x,h,zz},(Pos){xx,h,zz},mat);
   }

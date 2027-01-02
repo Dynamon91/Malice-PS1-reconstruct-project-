@@ -1816,3 +1816,11 @@ C1329/1333 show broad curved blue flutes, worn stone highlights and double colla
 1,980 of 2,048 pillar RGB555 words changed. 354 matched views per format, 64 changed and 940,698 changed pixels entirely inside two actual independent marker footprints. All 25 follower route/benchmark records and 250 full control/bird records exact. Actual native GPU 2,048 pillar words and 18,432 adjacent atlas words read back with zero mismatches; hash ce11ad96. Endurance traces IDENTICAL to v0.247, 18,836 updates/14 accesses per format, 61,049 VBlanks, zero GPU errors or watchdog timeout. Clean EXE/BIN/CUE byte identical, 839 sectors, linked gap 42,248 bytes (not runtime RAM). Physical hardware not tested.
 
 See [evidence notes](escort-pillar-material-v248.md).
+
+## v0.249 — Early escort forest: localized dark moss and green pool
+
+C1314–1325 show a dark, almost-black forest floor below the bright turquoise root; C1329–1338 show a localized brighter green pool on the raised mossy ledge. Apply local shade only to the initial grass and ledge floor cells, preserving blue carved stone, later regions, all texture words and geometry. First darker trial was too quantized; final trial retains 8/16 green variation in the early scene. Four approximate local green palette quartile distances improve (134→16, 148→10, 142→12, 162→38); not a whole-game fidelity measure.
+
+354 matched views per format, 46 changed and 749,497 changed pixels entirely inside two actual independent floor-light marker footprints. All 25 follower route/benchmark states exact except local visible polygon counts, and all 250 full control/bird records exact. Actor benchmark sustained 120 updates/600 VBlanks, max 1865 polygons exact. Endurance 18,836 updates/14 accesses per format, physical states and global peak exact; local area 13 peak polygon count 676→669; 61,059 requested VBlanks (+10, about 0.17 seconds); zero GPU errors or watchdog timeout. Clean EXE/BIN/CUE byte identical, 839 sectors, linked gap 41,976 bytes (not runtime RAM). Physical hardware not tested.
+
+See [evidence notes](escort-early-light-v249.md).
