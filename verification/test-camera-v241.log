@@ -1,0 +1,14 @@
+exe PASS escortnpcwall 793 states; actor, follower, controls identical; panel / wall footprint / 12-unit margin crossings (179, 248, 258) -> (0, 0, 0) max orbit eye step 33.14 -> 33.54
+exe PASS escortnpcwall 24 views, 18 changed; both formats exact
+exe PASS escortnpcapproach 396 states; actor, follower, controls identical; panel / wall footprint / 12-unit margin crossings (0, 0, 0) -> (0, 0, 0) max orbit eye step 0 -> 0
+exe PASS escortnpcwallclose 793 states; actor, follower, controls identical; panel / wall footprint / 12-unit margin crossings (130, 172, 182) -> (0, 0, 0) max orbit eye step 16.28 -> 20.0
+exe PASS escortnpcwallclose 24 views, 11 changed; both formats exact
+exe PASS all 250 native states exact, 320 captures 0 changed: []
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61049 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS escortnpcwall 793 states; actor, follower, controls identical; panel / wall footprint / 12-unit margin crossings (179, 248, 258) -> (0, 0, 0) max orbit eye step 33.14 -> 33.54
+cue PASS escortnpcwall 24 views, 18 changed; both formats exact
+cue PASS escortnpcapproach 396 states; actor, follower, controls identical; panel / wall footprint / 12-unit margin crossings (0, 0, 0) -> (0, 0, 0) max orbit eye step 0 -> 0
+cue PASS escortnpcwallclose 793 states; actor, follower, controls identical; panel / wall footprint / 12-unit margin crossings (130, 172, 182) -> (0, 0, 0) max orbit eye step 16.28 -> 20.0
+cue PASS escortnpcwallclose 24 views, 11 changed; both formats exact
+cue PASS all 250 native states exact, 320 captures 0 changed: []
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61049 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
