@@ -1,0 +1,7 @@
+PASS 56 independent accent words, 968 exact duplicate base words; original atlas and geometric/collision sources unchanged
+PASS full 250 records exact; all 320 neutral views identical to base; candidate 75 changed views, 554 pixels exclusively within true accent marker; EXE/CUE identical
+PASS phase 226 records exact; all 224 neutral views identical to base; candidate 168 changed views, 2450 pixels exclusively within true accent marker; EXE/CUE identical
+exe PASS all 336 wedge + 308 final pillar actual native records byte identical; no geometry changed
+exe PASS actual 1024-word tile GPU readback twice and adjacent 128-word boundaries, 4096-word cloth and open face exact; hash 0xf2a91c89
+cue PASS all 336 wedge + 308 final pillar actual native records byte identical; no geometry changed
+cue PASS actual 1024-word tile GPU readback twice and adjacent 128-word boundaries, 4096-word cloth and open face exact; hash 0xf2a91c89

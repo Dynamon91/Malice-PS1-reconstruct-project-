@@ -6,6 +6,7 @@
 #include "day_alice_half_lid_texture.h"
 #include "day_alice_hair_texture.h"
 #include "day_alice_clothing_texture.h"
+#include "day_alice_boot_texture.h"
 static uint16_t day_alice_facepage,day_alice_blinkpage,day_bat_woodpage,day_bat_metalpage,day_alice_hairpage,day_alice_clothingpage;
 /* Independent early daylight palette changes, at the same original
  * hair VRAM coordinates. The later route and all other forms retain
@@ -35,6 +36,7 @@ static void day_alice_load(void){
  LoadImage(&m,(const uint32_t*)day_bat_metal);DrawSync(0);
  LoadImage(&h,(const uint32_t*)day_alice_hair);DrawSync(0);
  LoadImage(&c,(const uint32_t*)day_alice_clothing);DrawSync(0);
+ RECT shoe={704,136,32,32};LoadImage(&shoe,(const uint32_t*)day_alice_boot);DrawSync(0);
  day_alice_facepage=getTPage(2,0,832,256);day_alice_blinkpage=getTPage(2,0,896,256);
  day_bat_woodpage=getTPage(2,0,640,256);day_bat_metalpage=getTPage(2,0,704,256);day_alice_hairpage=getTPage(2,0,960,256);day_alice_clothingpage=getTPage(2,0,960,256);
 }
@@ -337,6 +339,13 @@ static void day_a_overalls(int bob,int lean){
 }
 // Compact chunky C shoe: pale sole, deep blue toe/body and cyan
 // ankle rim, corroborated by the closer user-10/11 stills.
+static __attribute__((noinline)) void day_a_boot_front(Pos a,Pos b,Pos c,Pos d,int shade){
+ uint16_t saved=tpage;int os=texture_shade,ot=texture_tint;
+ tpage=getTPage(2,0,704,0);texture_shade=shade;texture_tint=day_hurt_timer&&(day_hurt_timer&4)?0xff5555:0;
+ ttri(alice_local(a.x,a.y,a.z),alice_local(b.x,b.y,b.z),alice_local(c.x,c.y,c.z),20,136,20,167,0,136);
+ ttri(alice_local(b.x,b.y,b.z),alice_local(d.x,d.y,d.z),alice_local(c.x,c.y,c.z),20,167,0,167,0,136);
+ tpage=saved;texture_shade=os;texture_tint=ot;
+}
 static void day_a_shoe(Pos ankle,int side){
  enum {N=8,R=5};
  const int xx[N]={-10,10,17,18,11,-11,-18,-17};
@@ -358,7 +367,10 @@ static void day_a_shoe(Pos ankle,int side){
   int n=(k+1)%N,front=k>=3&&k<=5;
   int tile=j==0?0:j<=1?1:j==2?(front?1:2):2;
   int u0=tile*16,u1=u0+15,shade=119+mul(13,icos(k*512-1024));
-  if(j==3&&front){
+  if(j==3&&k==4){
+   // The separate texture preserves both original facets and all contact vertices.
+   day_a_boot_front(r[j+1][k],r[j+1][n],r[j][k],r[j][n],shade);
+  }else if(j==3&&front){
    // Keep the deep blue front toe visible below the raised cyan cuff.
    // Shared atlas edge, same two facets, no new texture or geometry.
    day_a_cloth_tri(r[j+1][k],r[j+1][n],r[j][k],40,32,40,63,20,32,shade);

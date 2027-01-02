@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.230`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.231`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,10 +24,10 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.230 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.230/malice-calibration.exe) |
-| v0.230 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.230/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.230/malice-calibration.cue) |
+| v0.231 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.231/malice-calibration.exe) |
+| v0.231 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.231/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.231/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.230/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.231/SHA256SUMS) · [Previous builds](downloads/).
 
 ### First play
 
@@ -37,7 +37,7 @@ Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulat
 
 Area 15 starts with an intentional eclipse introduction: about 22 seconds at 60 Hz, including nearly 8 seconds of black before control returns. Area 5 has an introductory riddle with movement locked for about 17 seconds at 60 Hz. These are timings of the reconstruction, not recovered original timings. Select + Start returns to the title on these routes.
 
-**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed HLE. [v0.230 hair volume proof](verification/test-hair-shell-v230.log) confirms 544 matched views per format, localized head/hair rendering and actual wedge/lunar pillar collision checks. [Clean build](verification/verify-v230-build.log) confirms reproducible EXE/BIN/CUE.
+**Current validation:** 240 native controller-driven checks passed for each format under PCSX-ReARMed HLE. [v0.231 boot detail proof](verification/test-boot-v231.log) confirms 544 matched views per format, exact neutral texture remap, localized accent and unchanged physical route records. [Clean build](verification/verify-v231-build.log) confirms reproducible EXE/BIN/CUE.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -57,7 +57,7 @@ Seven of seven **documented selector codes** have partial playable studies. This
 
 **Reference audio:** [Unofficial offline jukebox](audio/jukebox/README.md), kept separate from the playable build. Four candidate effects and one unattributed montage excerpt are preserved as supplied reference audio, not an official soundtrack. To listen offline, extract the full project ZIP or repository and open `audio/jukebox/index.html` in your browser, keeping its adjacent audio files in place.
 
-**Latest milestone (v0.230, Alice):** Sculpted temple hair volume and angular swept ponytail tips, with existing eye art, animation and native controls retained. [Evidence notes](docs/alice-hair-shell-v230.md).
+**Latest milestone (v0.231, Alice):** Small pale forefoot detail derived from the supplied PS1 visual references, without altering the native mesh, existing eye art, gameplay or collision. [Evidence notes](docs/alice-boot-accent-v231.md).
 
 **Next:** verify blocked movement in other areas and collision behavior, and continue evidence-guided character, scene and interface refinement. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 

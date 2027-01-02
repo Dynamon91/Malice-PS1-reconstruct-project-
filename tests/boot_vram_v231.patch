@@ -1,0 +1,44 @@
+--- a/src/day_alice_model.h
++++ b/src/day_alice_model.h
+@@ -27,6 +27,17 @@
+  const uint16_t *src=level==2?day_alice_hair_warm:level==1?day_alice_hair_half:day_alice_hair;
+  DrawSync(0);LoadImage(&r,(const uint32_t*)src);DrawSync(0);day_hair_material_level=level;
+ }
++static volatile uint32_t bootvram[8];
++static uint16_t bootbuf[4096] __attribute__((aligned(4)));
++static uint16_t bootedge[128] __attribute__((aligned(4)));
++static void bootread(int later){
++ RECT r={704,136,32,32},c={960,320,64,64},f={832,448,64,64};
++ DrawSync(0);StoreImage(&r,(uint32_t*)bootbuf);DrawSync(0);uint32_t h=2166136261u;
++ for(int i=0;i<1024;i++){uint16_t w=bootbuf[i];bootvram[1]+=w!=day_alice_boot[i];h=(h^(w&255))*16777619u;h=(h^(w>>8))*16777619u;}
++ bootvram[4]=h;StoreImage(&c,(uint32_t*)bootbuf);DrawSync(0);for(int i=0;i<4096;i++)bootvram[5]+=bootbuf[i]!=day_alice_clothing[i];
++ StoreImage(&f,(uint32_t*)bootbuf);DrawSync(0);for(int i=0;i<4096;i++)bootvram[6]+=bootbuf[i]!=day_alice_face[i];
++ if(later)bootvram[7]++;
++}
+ static void day_alice_load(void){
+  day_hair_material_level=0;
+  RECT f={832,448,64,64},b={896,448,64,64},w={640,448,64,64},m={704,448,64,64},h={960,448,64,64},c={960,320,64,64};
+@@ -36,7 +47,14 @@
+  LoadImage(&m,(const uint32_t*)day_bat_metal);DrawSync(0);
+  LoadImage(&h,(const uint32_t*)day_alice_hair);DrawSync(0);
+  LoadImage(&c,(const uint32_t*)day_alice_clothing);DrawSync(0);
+- RECT shoe={704,136,32,32};LoadImage(&shoe,(const uint32_t*)day_alice_boot);DrawSync(0);
++ RECT shoe={704,136,32,32},up={704,135,32,1},down={704,168,32,1},left={703,136,1,32},right={736,136,1,32};
++ StoreImage(&up,(uint32_t*)bootedge);DrawSync(0);StoreImage(&down,(uint32_t*)(bootedge+32));DrawSync(0);StoreImage(&left,(uint32_t*)(bootedge+64));DrawSync(0);StoreImage(&right,(uint32_t*)(bootedge+96));DrawSync(0);
++ LoadImage(&shoe,(const uint32_t*)day_alice_boot);DrawSync(0);
++ StoreImage(&up,(uint32_t*)bootbuf);DrawSync(0);for(int i=0;i<32;i++)bootvram[2]+=bootbuf[i]!=bootedge[i];
++ StoreImage(&down,(uint32_t*)bootbuf);DrawSync(0);for(int i=0;i<32;i++)bootvram[2]+=bootbuf[i]!=bootedge[32+i];
++ StoreImage(&left,(uint32_t*)bootbuf);DrawSync(0);for(int i=0;i<32;i++)bootvram[3]+=bootbuf[i]!=bootedge[64+i];
++ StoreImage(&right,(uint32_t*)bootbuf);DrawSync(0);for(int i=0;i<32;i++)bootvram[3]+=bootbuf[i]!=bootedge[96+i];
++ bootvram[0]++;bootread(0);
+  day_alice_facepage=getTPage(2,0,832,256);day_alice_blinkpage=getTPage(2,0,896,256);
+  day_bat_woodpage=getTPage(2,0,640,256);day_bat_metalpage=getTPage(2,0,704,256);day_alice_hairpage=getTPage(2,0,960,256);day_alice_clothingpage=getTPage(2,0,960,256);
+ }
+@@ -340,6 +358,7 @@
+ // Compact chunky C shoe: pale sole, deep blue toe/body and cyan
+ // ankle rim, corroborated by the closer user-10/11 stills.
+ static __attribute__((noinline)) void day_a_boot_front(Pos a,Pos b,Pos c,Pos d,int shade){
++ if(day_mode&&!day_riding&&g_trace.frames>2000&&!bootvram[7])bootread(1);
+  uint16_t saved=tpage;int os=texture_shade,ot=texture_tint;
+  tpage=getTPage(2,0,704,0);texture_shade=shade;texture_tint=day_hurt_timer&&(day_hurt_timer&4)?0xff5555:0;
+  ttri(alice_local(a.x,a.y,a.z),alice_local(b.x,b.y,b.z),alice_local(c.x,c.y,c.z),20,136,20,167,0,136);
