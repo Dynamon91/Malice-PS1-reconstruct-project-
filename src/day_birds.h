@@ -12,11 +12,12 @@ static void day_bird_ground_draw(void){
  texture_tint=0;ground_pass=0;tpage=day_cliff_page;
  for(int x=1470;x<2610;x+=190){
   int xe=clamp(x+190,1470,2610);
-  f_texquad((Pos){x,DAY_CLIFF_Y,5430},(Pos){xe,DAY_CLIFF_Y,5430},(Pos){x,90,5430},(Pos){xe,90,5430},0,64,63,127);
-  f_texquad((Pos){x,DAY_CLIFF_Y,5750},(Pos){xe,DAY_CLIFF_Y,5750},(Pos){x,90,5750},(Pos){xe,90,5750},0,64,63,127);
+  if(camera_eye.z<5430)f_texquad((Pos){x,DAY_CLIFF_Y,5430},(Pos){xe,DAY_CLIFF_Y,5430},(Pos){x,90,5430},(Pos){xe,90,5430},0,64,63,127);
+  if(camera_eye.z>5750)f_texquad((Pos){x,DAY_CLIFF_Y,5750},(Pos){xe,DAY_CLIFF_Y,5750},(Pos){x,90,5750},(Pos){xe,90,5750},0,64,63,127);
  }
- // Outer face of ledge and cliff backdrop.
- f_texquad((Pos){2610,DAY_CLIFF_Y,5430},(Pos){2610,DAY_CLIFF_Y,5750},(Pos){2610,90,5430},(Pos){2610,90,5750},0,64,63,127);
+ // Only exterior-facing sides of this closed ledge: the rear side
+ // must not paint over the walkable upper face in the PS1 ordering table.
+ if(camera_eye.x>2610)f_texquad((Pos){2610,DAY_CLIFF_Y,5430},(Pos){2610,DAY_CLIFF_Y,5750},(Pos){2610,90,5430},(Pos){2610,90,5750},0,64,63,127);
  // The continuous cliff backdrop is drawn by day_exit_draw.
  tpage=old;
  for(int i=0;i<32;i++){

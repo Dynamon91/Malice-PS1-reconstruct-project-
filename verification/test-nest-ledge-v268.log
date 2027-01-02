@@ -1,0 +1,10 @@
+PASS only exterior-facing ledge-side visibility, existing top and support mesh unchanged
+exe PASS full 322 views 14 changes 47613 pixels; top visible 279 -> 46731 all added grass formerly hidden by rear wall, zero loss; route/camera states exact
+exe PASS birdhead 96 views 92 changes 280731 pixels; top visible 47248 -> 321431 all added grass formerly hidden by rear wall, zero loss; route/camera states exact
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe PASS 3 extra key approach jumps, each +1 collision/jump/landing and exact same support, 723 actual actor poses raw identical and zero head/body envelope hits
+cue PASS full 322 views 14 changes 47613 pixels; top visible 279 -> 46731 all added grass formerly hidden by rear wall, zero loss; route/camera states exact
+cue PASS birdhead 96 views 92 changes 280731 pixels; top visible 47248 -> 321431 all added grass formerly hidden by rear wall, zero loss; route/camera states exact
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS 3 extra key approach jumps, each +1 collision/jump/landing and exact same support, 723 actual actor poses raw identical and zero head/body envelope hits
+PASS native ledge visibility and expanded contact regression
