@@ -1,0 +1,16 @@
+PASS independent 2048 RGB555 words, 216 palette entries; unchanged geometry, all other assets and collision
+exe PASS full 322 views 12 changes 106831 pixels isolated to actual bank markers; route exact
+exe PASS 98 actual bank movement and packet records exact, both keys and collision unchanged
+exe PASS bank 25 views 25 changes 447654 pixels isolated to actual bank markers; route exact
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe
+PASS GPU
+SKULLBANKVRAM loads 2 words 4096 hash c7eacb1d mismatch 0 late 1 adjacentwords 7168 hash e6cc6c00 mismatch 0 initial 1
+cue PASS full 322 views 12 changes 106831 pixels isolated to actual bank markers; route exact
+cue PASS 98 actual bank movement and packet records exact, both keys and collision unchanged
+cue PASS bank 25 views 25 changes 447654 pixels isolated to actual bank markers; route exact
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue
+PASS GPU
+SKULLBANKVRAM loads 2 words 4096 hash c7eacb1d mismatch 0 late 1 adjacentwords 7168 hash e6cc6c00 mismatch 0 initial 1
+PASS native skull bank material and local render regression

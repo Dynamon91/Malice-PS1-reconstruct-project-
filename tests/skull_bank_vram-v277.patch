@@ -1,0 +1,46 @@
+--- a/src/day_scene.h
++++ b/src/day_scene.h
+@@ -450,12 +450,31 @@
+ static unsigned day_cliff_leaf_rim_ready;
+ #include "day_creature_cap_texture.h"
+ static uint16_t day_cliff_soil_page;
++/* Test-only GPU readback of independent bank and adjacent existing atlas. */
++static volatile unsigned skullbankvram[10];
++static uint16_t skullbankbuf[2048] __attribute__((aligned(4)));
++static void skullbank_indexed(RECT r,IndexedTexture tex,int primary){
++ DrawSync(0);StoreImage(&r,(uint32_t*)skullbankbuf);DrawSync(0);
++ unsigned n=(unsigned)r.w*r.h;
++ for(unsigned i=0;i<n;i++){unsigned w=skullbankbuf[i];int k=primary?1:5;skullbankvram[k]++;skullbankvram[k+2]+=w!=tex.palette[tex.indices[i]];skullbankvram[k+1]=(skullbankvram[k+1]^(w&255))*16777619u;skullbankvram[k+1]=(skullbankvram[k+1]^(w>>8))*16777619u;}
++}
++static void skullbank_raw(RECT r,const uint16_t *tex){
++ DrawSync(0);StoreImage(&r,(uint32_t*)skullbankbuf);DrawSync(0);
++ for(unsigned i=0;i<(unsigned)r.w*r.h;i++){unsigned w=skullbankbuf[i];skullbankvram[5]++;skullbankvram[7]+=w!=tex[i];skullbankvram[6]=(skullbankvram[6]^(w&255))*16777619u;skullbankvram[6]=(skullbankvram[6]^(w>>8))*16777619u;}
++}
++static void skullbank_readback(int late){
++ if(!skullbankvram[0]){skullbankvram[2]=2166136261u;skullbankvram[6]=2166136261u;}
++ skullbank_indexed((RECT){800,136,64,32},(IndexedTexture)INDEXED_TEXTURE(skull_bank_tex),1);
++ if(late){skullbank_indexed((RECT){672,136,32,32},(IndexedTexture)INDEXED_TEXTURE(day_cliff_leaf_rim),0);skullbank_indexed((RECT){736,136,64,32},(IndexedTexture)INDEXED_TEXTURE(day_terrace_patches),0);}
++ else{skullbank_raw((RECT){768,224,64,32},day_cliff_warm_ground_tex);skullbank_raw((RECT){832,224,64,32},day_cliff_cool_ground_tex);}
++ skullbankvram[0]++;skullbankvram[4]+=late;skullbankvram[8]+=!late;
++}
+ static void day_cliff_soil_load(void){
+  RECT a={768,224,64,32},b={832,224,64,32};
+  LoadImage(&a,(const uint32_t*)day_cliff_warm_ground_tex);DrawSync(0);
+  LoadImage(&b,(const uint32_t*)day_cliff_cool_ground_tex);DrawSync(0);
+  RECT c={640,136,32,32};LoadImage(&c,(const uint32_t*)day_creature_cap_tex);DrawSync(0);
+- RECT sb={800,136,64,32};dialog_upload_indexed(&sb,(IndexedTexture)INDEXED_TEXTURE(skull_bank_tex));
++ RECT sb={800,136,64,32};dialog_upload_indexed(&sb,(IndexedTexture)INDEXED_TEXTURE(skull_bank_tex));skullbank_readback(0);
+  day_cliff_soil_page=getTPage(2,0,768,0);
+ }
+ static void day_load(void){
+--- a/src/day_cliff.h
++++ b/src/day_cliff.h
+@@ -13,7 +13,7 @@
+  * the traversable support plane and collision stay untouched. */
+ static __attribute__((noinline)) void day_cliff_rim_assets(void){
+  if(!day_cliff_leaf_rim_ready){
+-  RECT r={672,136,32,32},p={736,136,64,32};dialog_upload_indexed(&r,(IndexedTexture)INDEXED_TEXTURE(day_cliff_leaf_rim));dialog_upload_indexed(&p,(IndexedTexture)INDEXED_TEXTURE(day_terrace_patches));day_cliff_leaf_rim_ready=1;
++  RECT r={672,136,32,32},p={736,136,64,32};dialog_upload_indexed(&r,(IndexedTexture)INDEXED_TEXTURE(day_cliff_leaf_rim));dialog_upload_indexed(&p,(IndexedTexture)INDEXED_TEXTURE(day_terrace_patches));day_cliff_leaf_rim_ready=1;skullbank_readback(1);
+  }
+ }
+ static __attribute__((noinline)) void day_cliff_leaf_rim_draw(void){

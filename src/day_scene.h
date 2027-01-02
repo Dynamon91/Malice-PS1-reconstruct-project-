@@ -5,6 +5,7 @@
  */
 #include "day_textures.h"
 #include "day_skull_mesh.h"
+#include "day_skull_bank_texture.h"
 #include "day_intro_hut_texture.h"
 #include "day_intro_cone_texture.h"
 #include "day_riddle_font.h"
@@ -454,6 +455,7 @@ static void day_cliff_soil_load(void){
  LoadImage(&a,(const uint32_t*)day_cliff_warm_ground_tex);DrawSync(0);
  LoadImage(&b,(const uint32_t*)day_cliff_cool_ground_tex);DrawSync(0);
  RECT c={640,136,32,32};LoadImage(&c,(const uint32_t*)day_creature_cap_tex);DrawSync(0);
+ RECT sb={800,136,64,32};dialog_upload_indexed(&sb,(IndexedTexture)INDEXED_TEXTURE(skull_bank_tex));
  day_cliff_soil_page=getTPage(2,0,768,0);
 }
 static void day_load(void){
@@ -1915,7 +1917,11 @@ static void day_skull_ground(void){
  for(int z=3460;z<4460;z+=260){
   int ze=z+260;if(ze>4460)ze=4460;
   int l=z<3980?-235:710,r=z<3980?1200:1460;
-  for(int x=l;x<r;x+=260){int xe=x+260;if(xe>r)xe=r;f_texquad((Pos){x,0,z},(Pos){xe,0,z},(Pos){x,0,ze},(Pos){xe,0,ze},0,0,63,63);}
+  for(int x=l;x<r;x+=260){int xe=x+260;if(xe>r)xe=r;
+   if(z<3980){tpage=getTPage(2,0,768,0);int u=32+(x+235)*63/1435,ue=32+(xe+235)*63/1435,v=136+(z-3460)*31/520,ve=136+(ze-3460)*31/520;
+    f_texquad((Pos){x,0,z},(Pos){xe,0,z},(Pos){x,0,ze},(Pos){xe,0,ze},u,v,ue,ve);tpage=groundpage;
+   }else f_texquad((Pos){x,0,z},(Pos){xe,0,z},(Pos){x,0,ze},(Pos){xe,0,ze},0,0,63,63);
+  }
  }
  ground_pass=0;tpage=old;
 }
