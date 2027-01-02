@@ -1,0 +1,3 @@
+malice-ps1-v253-blue-stone-study4/build
+PASS retail alloc/load: ELF highest allocated 801f8bb8; PT_LOAD end 801f8bb8; EXE padded end 801aa000; exact EXE embedded in BIN
+PASS boot metadata: entry 8008a51c; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 29752 bytes (not runtime free memory)

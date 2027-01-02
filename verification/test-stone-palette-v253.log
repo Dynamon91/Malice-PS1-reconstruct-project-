@@ -1,0 +1,3 @@
+actual marked native footprint 2557 RGB quartiles [[8.0, 8.0, 24.0], [8.0, 16.0, 32.0], [16.0, 24.0, 49.0]] -> [[0.0, 0.0, 16.0], [0.0, 8.0, 16.0], [0.0, 8.0, 24.0]]
+PASS source 0 local quartile L1 [20.0, 34.0, 62.0] -> [6.0, 2.0, 5.0]
+PASS source 1 local quartile L1 [19.0, 33.0, 62.0] -> [7.0, 3.0, 5.0]

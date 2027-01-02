@@ -1,0 +1,11 @@
+exe PASS root-v253 34 views 4 stone-only changes 4382 pixels; timing samples 0
+exe PASS full-v253 320 views 2 stone-only changes 4154 pixels; timing samples 3
+exe PASS actual stone body 241 -> 0 of 1310 poses, root zero, retail/diagnostic states exact, three observed landings
+exe PASS endurance outside local area 13 exact, nine extra VBlanks, no errors PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61127 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe PASS actual 2048 stone and 24576 adjacent RGB555 words exact
+cue PASS root-v253 34 views 4 stone-only changes 4382 pixels; timing samples 0
+cue PASS full-v253 320 views 2 stone-only changes 4154 pixels; timing samples 3
+cue PASS actual stone body 241 -> 0 of 1310 poses, root zero, retail/diagnostic states exact, three observed landings
+cue PASS endurance outside local area 13 exact, nine extra VBlanks, no errors PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61127 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS actual 2048 stone and 24576 adjacent RGB555 words exact
+PASS independent timed riddle: 409 native tick-matched images and 455 updates exact; three full route sample differences are one elapsed VBlank

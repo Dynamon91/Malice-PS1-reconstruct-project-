@@ -1,0 +1,46 @@
+--- a/src/escort_scene.h
++++ b/src/escort_scene.h
+@@ -20,21 +20,9 @@
+ enum {ESCORT_END=9100,ESCORT_GEMS=4};
+ static const short escort_gx[]={0,250,-120,180},escort_gz[]={2660,3240,3440,5500};
+ static int escort_gap(int x,int z){return abs_i(x)<=420&&z>2300&&z<2440;}
+-#include "escort_left_stone_clearance.h"
+-static int escort_stone_cell(int x,int z){
+- unsigned lo=stone_rows[z],hi=stone_rows[z+1]-1;
+- while(lo<hi){unsigned mid=(lo+hi)>>1;if(x<=stone_runs[mid*2])hi=mid;else lo=mid+1;}
+- return -(int)stone_runs[lo*2+1];
+-}
+-static __attribute__((noinline)) int escort_stone_floor(int x,int z){
+- if(x<STONE_X0||x>STONE_X0+(STONE_NX-1)*10||z<STONE_Z0||z>STONE_Z0+(STONE_NZ-1)*10)return 0;
+- int ix=(x-STONE_X0)/10,iz=(z-STONE_Z0)/10,j=clamp(ix+1,0,STONE_NX-1),k=clamp(iz+1,0,STONE_NZ-1);
+- int a=escort_stone_cell(ix,iz),b=escort_stone_cell(j,iz),c=escort_stone_cell(ix,k),d=escort_stone_cell(j,k);
+- if(b<a)a=b;if(c<a)a=c;if(d<a)a=d;return a;
+-}
+ static int escort_height(int x,int z){
+  if(z< -250||z>ESCORT_END)return 9999;
+- if(z<820)return abs_i(x)<=560?escort_stone_floor(x,z):9999;
++ if(z<820)return abs_i(x)<=560?0:9999;
+  if(z<1050)return abs_i(x)<=230?-50:9999;
+  if(z<1270)return abs_i(x)<=205?-100:9999;
+  if(z<1450)return abs_i(x)<=190?-150:9999;
+@@ -139,8 +127,7 @@
+  int oldx=player.x,oldz=player.z;
+  int nx=player.x+mul(icos(yaw),dx*10)+mul(isin(yaw),dz*10),nz=player.z-mul(isin(yaw),dx*10)+mul(icos(yaw),dz*10);
+  int h=escort_height(nx,nz);
+- int rootlimit=(nz>=100&&nz<=800)?escort_root_limit(nx,nz):-144;
+- if(escort_player_wall_clear(nx,nz)&&(nz<100||nz>800||(player.y>=rootlimit&&h>=rootlimit))&&((h!=9999&&((grounded&&abs_i(h-player.y)<=7)||(!grounded&&player.y<=h+1)))||(!grounded&&escort_gap(nx,nz)))){
++ if(escort_player_wall_clear(nx,nz)&&(nz<100||nz>800||player.y>=escort_root_limit(nx,nz))&&((h!=9999&&((grounded&&abs_i(h-player.y)<=7)||(!grounded&&player.y<=h+1)))||(!grounded&&escort_gap(nx,nz)))){
+   player.x=nx;player.z=nz;if(grounded)player.y=h;
+  }else if(dx||dz){escort_walls++;g_trace.collisions++;}
+  // Motion follows accepted displacement while grounded, but intended
+@@ -238,8 +225,8 @@
+ /* C1312–1317 shows a low, elongated dark indigo stone beside the
+  * left approach to the turquoise root. Only the visible form is known;
+  * placement and concealed shape are independent candidate estimates.
+- * Support height uses a conservative map from these triangles, not recovered collision data. */
+-static __attribute__((noinline)) void escort_left_stone(void){
++ * Collision is not implemented yet: never publish this visual trial. */
++static void escort_left_stone(void){
+  if(!coarse_visible(-295,90,280))return;
+  static const short vx[8]={-350,-275,-222,-235,-285,-350,-387,-392};
+  static const short vz[8]={-154,-118,-8,152,282,260,131,-22};

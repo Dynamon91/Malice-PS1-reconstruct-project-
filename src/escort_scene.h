@@ -5,6 +5,7 @@
 #include "escort_green_textures.h"
 #include "escort_pillar_texture.h"
 #include "escort_root_texture.h"
+#include "escort_left_stone_texture.h"
 #include "escort_stone_texture.h"
 #include "escort_arch_texture.h"
 #include "escort_final_trunk_texture.h"
@@ -19,9 +20,21 @@ static unsigned escort_leaf_seen,escort_lastlower,escort_lastupper,escort_lastst
 enum {ESCORT_END=9100,ESCORT_GEMS=4};
 static const short escort_gx[]={0,250,-120,180},escort_gz[]={2660,3240,3440,5500};
 static int escort_gap(int x,int z){return abs_i(x)<=420&&z>2300&&z<2440;}
+#include "escort_left_stone_clearance.h"
+static int escort_stone_cell(int x,int z){
+ unsigned lo=stone_rows[z],hi=stone_rows[z+1]-1;
+ while(lo<hi){unsigned mid=(lo+hi)>>1;if(x<=stone_runs[mid*2])hi=mid;else lo=mid+1;}
+ return -(int)stone_runs[lo*2+1];
+}
+static __attribute__((noinline)) int escort_stone_floor(int x,int z){
+ if(x<STONE_X0||x>STONE_X0+(STONE_NX-1)*10||z<STONE_Z0||z>STONE_Z0+(STONE_NZ-1)*10)return 0;
+ int ix=(x-STONE_X0)/10,iz=(z-STONE_Z0)/10,j=clamp(ix+1,0,STONE_NX-1),k=clamp(iz+1,0,STONE_NZ-1);
+ int a=escort_stone_cell(ix,iz),b=escort_stone_cell(j,iz),c=escort_stone_cell(ix,k),d=escort_stone_cell(j,k);
+ if(b<a)a=b;if(c<a)a=c;if(d<a)a=d;return a;
+}
 static int escort_height(int x,int z){
  if(z< -250||z>ESCORT_END)return 9999;
- if(z<820)return abs_i(x)<=560?0:9999;
+ if(z<820)return abs_i(x)<=560?escort_stone_floor(x,z):9999;
  if(z<1050)return abs_i(x)<=230?-50:9999;
  if(z<1270)return abs_i(x)<=205?-100:9999;
  if(z<1450)return abs_i(x)<=190?-150:9999;
@@ -54,6 +67,7 @@ static void escort_load(void){
  RECT finaltrunk={768,384,64,64};dialog_upload(&finaltrunk,(PackedTexture)PACKED_TEXTURE(escort_final_trunk_rle));
  RECT arch={896,384,64,64};dialog_upload(&arch,(PackedTexture)PACKED_TEXTURE(escort_arch_rle));
  RECT g={896,256,64,64};dialog_upload(&g,(PackedTexture)PACKED_TEXTURE(escort_green_rle));escort_green_page=getTPage(2,0,896,256);
+ RECT rock={960,256,32,64};dialog_upload(&rock,(PackedTexture)PACKED_TEXTURE(escort_left_stone_rle));
  RECT p={640,168,256,48};dialog_upload(&p,(PackedTexture)PACKED_TEXTURE(escort_dialog_rle));
  day_alice_load();day_combat_load();escort_reset();
 }
@@ -125,7 +139,8 @@ static void escort_step(unsigned keys,unsigned pressed){
  int oldx=player.x,oldz=player.z;
  int nx=player.x+mul(icos(yaw),dx*10)+mul(isin(yaw),dz*10),nz=player.z-mul(isin(yaw),dx*10)+mul(icos(yaw),dz*10);
  int h=escort_height(nx,nz);
- if(escort_player_wall_clear(nx,nz)&&(nz<100||nz>800||player.y>=escort_root_limit(nx,nz))&&((h!=9999&&((grounded&&abs_i(h-player.y)<=7)||(!grounded&&player.y<=h+1)))||(!grounded&&escort_gap(nx,nz)))){
+ int rootlimit=(nz>=100&&nz<=800)?escort_root_limit(nx,nz):-144;
+ if(escort_player_wall_clear(nx,nz)&&(nz<100||nz>800||(player.y>=rootlimit&&h>=rootlimit))&&((h!=9999&&((grounded&&abs_i(h-player.y)<=7)||(!grounded&&player.y<=h+1)))||(!grounded&&escort_gap(nx,nz)))){
   player.x=nx;player.z=nz;if(grounded)player.y=h;
  }else if(dx||dz){escort_walls++;g_trace.collisions++;}
  // Motion follows accepted displacement while grounded, but intended
@@ -219,6 +234,31 @@ static void escort_floor(int x0,int x1,int z0,int z1,int h,int mat,int side){
    escort_quad((Pos){x,h,z0},(Pos){xx,h,z0},(Pos){x,h+140,z0},(Pos){xx,h+140,z0},mat==4?5:2);}
  }
  texture_shade=128;
+}
+/* C1312–1317 shows a low, elongated dark indigo stone beside the
+ * left approach to the turquoise root. Only the visible form is known;
+ * placement and concealed shape are independent candidate estimates.
+ * Support height uses a conservative map from these triangles, not recovered collision data. */
+static __attribute__((noinline)) void escort_left_stone(void){
+ if(!coarse_visible(-295,90,280))return;
+ static const short vx[8]={-350,-275,-222,-235,-285,-350,-387,-392};
+ static const short vz[8]={-154,-118,-8,152,282,260,131,-22};
+ static const short tx[8]={-332,-284,-263,-271,-299,-344,-359,-361};
+ static const short tz[8]={-92,-67,10,140,214,191,109,-10};
+ static const short ty[8]={-31,-44,-51,-48,-32,-30,-41,-36};
+ Pos rim[8],top[8];for(int i=0;i<8;i++){rim[i]=(Pos){vx[i],0,vz[i]};top[i]=(Pos){tx[i],ty[i],tz[i]};}
+ Pos c={-314,-53,51};
+ uint16_t old=tpage;tpage=getTPage(2,0,960,256);
+ for(int i=0;i<8;i++){int j=(i+1)&7;
+  int u=(top[i].x+392)*31/170,v=(top[i].z+154)*63/436;
+  int uu=(top[j].x+392)*31/170,vv=(top[j].z+154)*63/436;
+  int ru=(rim[i].x+392)*31/170,rv=(rim[i].z+154)*63/436;
+  int rru=(rim[j].x+392)*31/170,rrv=(rim[j].z+154)*63/436;
+  texture_shade=82;ttri(top[i],top[j],c,u,v,uu,vv,14,30);
+  texture_shade=57;ttri(rim[i],rim[j],top[i],ru,rv,rru,rrv,u,v);
+  ttri(rim[j],top[j],top[i],rru,rrv,uu,vv,u,v);
+ }
+ texture_shade=128;tpage=old;
 }
 static void escort_root(void){
  // C1313.5/1314/1314.5: asymmetric root sweeps from a thin
@@ -629,7 +669,7 @@ static void escort_render(void){
  escort_floor(-230,230,820,1050,-50,2,1);escort_floor(-205,205,1050,1270,-100,2,1);escort_floor(-190,190,1270,1450,-150,2,1);
  escort_floor(-420,420,1450,2300,-185,3,1);if(player.z>=1800)escort_late_world();if(player.z>=3700)escort_final_green();if(player.z>=6600)escort_last_world();
  // Do not let the near side of the arch hide Alice after crossing it.
- if(player.z<620||camera_eye.z>550)escort_root();
+ if(player.z<620||camera_eye.z>550){escort_root();escort_left_stone();}
  escort_trunk(-645,730,1050,170);escort_trunk(650,930,1200,195);escort_trunk(-620,1800,1200,145);escort_trunk(650,2100,1180,200);
  escort_column(-280,1250,95,700,110);escort_column(290,1530,30,730,125);escort_column(-370,2050,0,760,140);
  // Moss-covered upper caps and strands, decoration only.

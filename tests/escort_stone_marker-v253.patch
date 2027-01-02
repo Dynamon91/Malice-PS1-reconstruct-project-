@@ -1,0 +1,13 @@
+--- a/src/escort_scene.h
++++ b/src/escort_scene.h
+@@ -254,8 +254,8 @@
+   int uu=(top[j].x+392)*31/170,vv=(top[j].z+154)*63/436;
+   int ru=(rim[i].x+392)*31/170,rv=(rim[i].z+154)*63/436;
+   int rru=(rim[j].x+392)*31/170,rrv=(rim[j].z+154)*63/436;
+-  texture_shade=82;ttri(top[i],top[j],c,u,v,uu,vv,14,30);
+-  texture_shade=57;ttri(rim[i],rim[j],top[i],ru,rv,rru,rrv,u,v);
++  texture_shade=128;ttri(top[i],top[j],c,u,v,uu,vv,14,30);
++  texture_shade=128;ttri(rim[i],rim[j],top[i],ru,rv,rru,rrv,u,v);
+   ttri(rim[j],top[j],top[i],rru,rrv,uu,vv,u,v);
+  }
+  texture_shade=128;tpage=old;
