@@ -1342,3 +1342,11 @@ Native testing after body clearance repair showed the shoulder-carried Bat did n
 1,397 real sampled states per format (963 ordinary poses exact; 434 attacking/jumping states, 44 visual pose changes including 40 actual wall-crossing frames corrected to zero). Maximum penetration 45→0. All 434 native combat states exact, 8 of 24 combat screenshots changed, all 24 ordinary screenshots exact. Early slower trial rejected; cached trig and pre-expanded ring coordinates reproduce exact geometry at the original 171 updates in 1,200 VBlanks, peak 68,404 bytes, 2,233 polygons, zero drops. All 250 native full route records and 320 whole-route captures exact. Endurance traces IDENTICAL to v0.244, 18,836 updates/14 accesses per format, 61,049 VBlanks. Clean EXE/BIN/CUE byte identical, 839 sectors, linked gap 42,360 bytes (not runtime RAM). Physical hardware not tested.
 
 See [evidence notes](escort-bat-contact-v245.md).
+
+## v0.246 — Winged follower: three visible fringed fans and source-local indigo
+
+Repeated supplied PS1 C1336.5–1338.5 and C1349.5–1350.5 shots show three broad blue-purple fringed fans around an upright purple cup. The older fourth fan was explicitly inferred; this interpretation removes it, authors a larger scalloped triad and three narrow teal sepals. Independent source-local indigo rather than near-white. Four orbit palette quartile distances against three approximate source crops improved 908→83, 908→123, 908→115, 859→66; not a whole-game fidelity measure. Exact unseen topology unknown.
+
+378 matched views per format: 81 changed, 77,342 changed pixels entirely within independent magenta marker footprints. All 25 follower route/benchmark records normalized only polygon counts, 963 native camera/player/follower states and 250 full control/bird records exact. Actual geometry axis extent 93, radius 94.05; max 162+93=255<260, preserving the existing corridor clearance. 600-VBlank actor benchmark 120 updates exact, max polygons 1871→1865, zero overflow. Endurance traces IDENTICAL to v0.245, 18,836 updates/14 accesses per format, 61,049 VBlanks, zero GPU errors or watchdog timeout. Clean EXE/BIN/CUE byte identical, 839 sectors, linked gap 42,216 bytes (not runtime RAM). Physical hardware not tested.
+
+See [evidence notes](escort-fan-model-v246.md).

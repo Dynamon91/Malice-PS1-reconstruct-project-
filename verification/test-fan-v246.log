@@ -1,0 +1,9 @@
+PASS independent reconstructed follower horizontal extent 93 radial extent 94.05 within existing corridor clearance
+exe PASS fan-v246 34 views, 29 changed 34141 pixels, actual independent magenta marker footprints isolate the follower
+exe PASS full-v246 320 views, 28 changed 22706 pixels, actual independent magenta marker footprints isolate the follower
+exe PASS body-v246 24 views, 24 changed 20495 pixels, actual independent magenta marker footprints isolate the follower
+exe PASS endurance physical states exact PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61049 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS fan-v246 34 views, 29 changed 34141 pixels, actual independent magenta marker footprints isolate the follower
+cue PASS full-v246 320 views, 28 changed 22706 pixels, actual independent magenta marker footprints isolate the follower
+cue PASS body-v246 24 views, 24 changed 20495 pixels, actual independent magenta marker footprints isolate the follower
+cue PASS endurance physical states exact PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61049 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout

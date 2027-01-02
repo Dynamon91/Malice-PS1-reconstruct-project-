@@ -146,7 +146,7 @@ static void escort_step(unsigned keys,unsigned pressed){
  if(escort_active){
   int tx=clamp(player.x+75,-345,345),tz=clamp(player.z+35,1525,ESCORT_END-30);
   /* The recreated solid inner corridor faces start at x +/-260, z 4340..5050.
-   * The wing tips extend 91 units sideways and forward. Keep its center
+   * The wing tips extend at most 93 units along either horizontal axis. Keep its center
    * inside +/-162 before any tip reaches either wall. This is local
    * follower clearance, not a reconstruction of original quest AI. */
   int inside=escort_npc_z>=4240&&escort_npc_z<=5150;
@@ -210,34 +210,37 @@ static void escort_trunk(int x,int z,int h,int r){
  p[j][i]=(Pos){x+mul(rr,icos(a))+j*25,-j*h/2,z+mul(rr,isin(a))};}
  for(int j=0;j<2;j++)for(int i=0;i<8;i++){int k=(i+1)&7;texture_shade=43+i*7;escort_quad(p[j][i],p[j][k],p[j+1][i],p[j+1][k],1);}texture_shade=128;
 }
-/* C1339.50/1347.25/1350.00: independent flower-like pale
- * follower. The purple center and fringed radial fans are observed;
- * hidden fourth fan and the local mesh are reconstruction estimates.
- * Preserve the existing follower root, bob and flap timing. */
+/* C1336.5–1338.5 and 1349.5–1350.5: three broad fringed fans
+ * are repeatedly visible around the upright purple cup. The older
+ * fourth fan was explicitly inferred; remove it from this interpretation.
+ * Preserve local world root, bob/flap timing and existing escort logic. */
 static void escort_npc_draw(void){
  if(player.z<1250)return;
  int x=escort_npc_x,z=escort_npc_z,h=escort_height(x,z);if(h==9999)h=player.y;
  int y=h-95+mul(10,isin(g_trace.frames*92)),flap=mul(22,isin(g_trace.frames*256));
- // Narrow pointed teal sepals between the broad pale fans.
- for(int i=0;i<4;i++){
-  int sx=(i&1)?-1:1,sz=(i&2)?-1:1;
-  Pos a={x+sx*7,y+7,z+sz*7},b={x+sx*35,y+9-flap/2,z+sz*18},
-      c={x+sx*58,y+10-flap,z+sz*58},d={x+sx*18,y+9-flap/2,z+sz*35};
-  tri(a,b,c,0x327a8c);tri(a,c,d,0x215b72);
+ // Three small pointed teal sepals between the broad indigo fans.
+ static const short sc[3]={2048,2048,-4096},ss[3]={3547,-3547,0};
+ for(int i=0;i<3;i++){
+  int cs=sc[i],sn=ss[i];
+  Pos a={x+mul(7,sn),y+7,z+mul(7,cs)},b={x+mul(60,sn)+mul(13,cs),y+9-flap/2,z+mul(60,cs)-mul(13,sn)},
+      c={x+mul(78,sn),y+10-flap,z+mul(78,cs)},d={x+mul(60,sn)-mul(13,cs),y+9-flap/2,z+mul(60,cs)+mul(13,sn)};
+  tri(a,b,c,0x245d70);tri(a,c,d,0x184558);
  }
- // Independent faceted fan silhouette with alternating outer tips.
- static const short rad[11]={38,64,78,87,83,91,83,87,78,64,38};
- static const short tan[11]={-18,-34,-38,-30,-16,0,16,30,38,34,18};
- static const unsigned petal_col[10]={0x777dce,0x939be9,0xa0a4ee,0x8e92df,0xa5abef,0x9599e4,0xa2a8ec,0x878ed3,0x9396e6,0x7078c8};
- for(int i=0;i<4;i++){
-  // Quarter turns use integer coordinate swaps, not repeated trig.
-  Pos o[11],root={x,y+4,z};
-  if(i==0)root.z+=12;else if(i==1)root.x+=12;else if(i==2)root.z-=12;else root.x-=12;
-  for(int j=0;j<11;j++){
-   int u=tan[j],v=rad[j],dx=i==0?u:i==1?v:i==2?-u:-v,dz=i==0?v:i==1?-u:i==2?-v:u;
-   o[j]=(Pos){x+dx,y+9+(j&1?3:0)-flap*2,z+dz};
+ // Source-local periwinkle in the dark scene, rather than near-white.
+ // Actual horizontal axis extent remains at most 93 units, preserving
+ // the previously verified 162-center corridor clearance.
+ static const short rad[13]={40,63,76,87,83,91,84,91,83,87,76,63,40};
+ static const short tan[13]={-20,-30,-38,-34,-24,-14,0,14,24,34,38,30,20};
+ static const unsigned petal_col[12]={0x26366c,0x293d91,0x3046a8,0x293a92,0x3046ad,0x2d3f9f,0x334ab4,0x2d419e,0x2b3c97,0x3045a5,0x2b3b91,0x26356e};
+ static const short fc[3]={4096,-2048,-2048},fs[3]={0,3547,-3547};
+ for(int i=0;i<3;i++){
+  int cs=fc[i],sn=fs[i];
+  Pos o[13],root={x+mul(10,sn),y+4,z+mul(10,cs)};
+  for(int j=0;j<13;j++){
+   int u=tan[j],v=rad[j],dx=mul(u,cs)+mul(v,sn),dz=mul(v,cs)-mul(u,sn);
+   o[j]=(Pos){x+dx,y+9+(j&1?3:0)-flap*2+(i==1?3:i==2?-3:0),z+dz};
   }
-  for(int j=0;j<10;j++)tri(root,o[j],o[j+1],petal_col[j]);
+  for(int j=0;j<12;j++)tri(root,o[j],o[j+1],petal_col[j]);
  }
  // Small purple cup/center with pale blue rim; hidden underside inferred.
  static const short ox[6]={20,10,-10,-20,-10,10},oz[6]={0,17,17,0,-17,-17};

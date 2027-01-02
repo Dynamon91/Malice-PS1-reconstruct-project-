@@ -1,0 +1,7 @@
+# v0.246 — Winged follower: three visible fringed fans and source-local indigo
+
+Repeated supplied PS1 C1336.5–1338.5 and C1349.5–1350.5 shots show three broad blue-purple fringed fans around an upright purple cup. The older fourth fan was explicitly inferred; this interpretation removes it, authors a larger scalloped triad and three narrow teal sepals. Independent source-local indigo rather than near-white. Four orbit palette quartile distances against three approximate source crops improved 908→83, 908→123, 908→115, 859→66; not a whole-game fidelity measure. Exact unseen topology unknown.
+
+378 matched views per format: 81 changed, 77,342 changed pixels entirely within independent magenta marker footprints. All 25 follower route/benchmark records normalized only polygon counts, 963 native camera/player/follower states and 250 full control/bird records exact. Actual geometry axis extent 93, radius 94.05; max 162+93=255<260, preserving the existing corridor clearance. 600-VBlank actor benchmark 120 updates exact, max polygons 1871→1865, zero overflow. Endurance traces IDENTICAL to v0.245, 18,836 updates/14 accesses per format, 61,049 VBlanks, zero GPU errors or watchdog timeout. Clean EXE/BIN/CUE byte identical, 839 sectors, linked gap 42,216 bytes (not runtime RAM). Physical hardware not tested.
+
+Reproduce with `tools/test_escort_fan_v246.sh`. [Proof](../verification/test-fan-v246.log).
