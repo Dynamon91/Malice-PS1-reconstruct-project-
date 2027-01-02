@@ -1,0 +1,14 @@
+PASS only 4096 of 4096 opaque RGB555 Bat collar words change; common neutral source exact, other textures and geometry unchanged
+exe PASS full 322 views 164 changes 25452 pixels isolated to actual collar marker; native records exact
+exe PASS humanexact 8 views 7 changes 2485 pixels isolated to actual collar marker; native records exact
+exe PASS humanwalk 31 views 31 changes 14453 pixels isolated to actual collar marker; native records exact
+exe PASS combat 24 views 24 changes 2426 pixels isolated to actual collar marker; native records exact
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe PASS GPU collar4096 and adjacent16384 words exact on both loads
+cue PASS full 322 views 164 changes 25452 pixels isolated to actual collar marker; native records exact
+cue PASS humanexact 8 views 7 changes 2485 pixels isolated to actual collar marker; native records exact
+cue PASS humanwalk 31 views 31 changes 14453 pixels isolated to actual collar marker; native records exact
+cue PASS combat 24 views 24 changes 2426 pixels isolated to actual collar marker; native records exact
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS GPU collar4096 and adjacent16384 words exact on both loads
+PASS native Bat boss material and combat regression

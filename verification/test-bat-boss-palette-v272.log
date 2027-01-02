@@ -1,0 +1,5 @@
+upper cast boss 6 706 514 283.8 186.8 [ 53.  83. 111.] [ 74. 105. 131.]
+lower cast boss 2 784 439 217.5 270.0 [ 84. 117. 139.] [57. 80. 98.]
+upper centered boss 4 311 292 183.5 105.5 [ 62. 100. 131.] [ 74.  97. 131.]
+source central bright boss vs surrounding ring contrast 67.6 old/new independent atlas -40.0 55.4
+PASS 2/3 local palette comparisons and raised-boss contrast improve; source crop not exact camera match, not global fidelity
