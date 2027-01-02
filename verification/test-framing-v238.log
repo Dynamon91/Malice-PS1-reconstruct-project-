@@ -1,0 +1,11 @@
+PASS only the reconstructed lunar camera framing changes; existing wall ray geometry and collision source exact
+exe PASS 768 actual eye positions/rays byte identical, no wall or 31-unit envelope crossing, exact orbit state/benchmarks, zero drops; peak 50860 to 51624
+exe PASS mooncam-proof 56 views, 26 changed; close-up/unrelated views retained and EXE/CUE identical
+exe PASS full 320 views, 20 changed; close-up/unrelated views retained and EXE/CUE identical
+exe PASS moonload 9 views, 1 changed; close-up/unrelated views retained and EXE/CUE identical
+exe PASS endurance physical states exact; last record: PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61051 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS 768 actual eye positions/rays byte identical, no wall or 31-unit envelope crossing, exact orbit state/benchmarks, zero drops; peak 50860 to 51624
+cue PASS mooncam-proof 56 views, 26 changed; close-up/unrelated views retained and EXE/CUE identical
+cue PASS full 320 views, 20 changed; close-up/unrelated views retained and EXE/CUE identical
+cue PASS moonload 9 views, 1 changed; close-up/unrelated views retained and EXE/CUE identical
+cue PASS endurance physical states exact; last record: PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61051 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout

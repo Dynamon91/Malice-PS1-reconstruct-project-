@@ -150,6 +150,7 @@ static int witch_camera_adjust(int requested,int dist){
  * The controller yaw remains untouched; only the horizontal camera
  * radius and pitch respond to the first expanded wall contact. */
 static int moon_camera_blocked;
+static unsigned moon_phase; /* state is defined in moon_scene.h */
 typedef struct {short x0,z0,x1,z1;unsigned char guard;} MoonCamWall;
 static const MoonCamWall moon_cam_walls[]={
  {240,-600,240,960,0},{-240,-600,-240,480,0},{-240,-600,240,-600,0},
@@ -269,6 +270,16 @@ static void camera(void){
    moon_camera_focal=clamp(95+d/5,105,155);
    int dy=h-120,len=moon_cam_sqrt(d*d+dy*dy);if(!len)len=1;
    cp=d*4096/len;sp=dy*4096/len;
+  }
+  // C1504--1548: the normal corridor framing is wider, and the
+  // chamber/side passage show a smaller actor against the stone walls.
+  // Retain the requested horizontal eye, pitch, and wall-clearance ray.
+  if(!closeup&&!moon_phase&&moon_zone<=4){
+   if(!moon_camera_blocked){
+    moon_camera_focal=(moon_zone>=1&&moon_zone<=4)?145:174;
+    if(moon_zone<=4){cp=moon_zone?3584:3741;sp=moon_zone?1980:1667;}
+   }
+   else if(moon_zone>=1&&moon_zone<=4)moon_camera_focal=clamp(moon_camera_focal-15,95,140);
   }
   e=(Pos){player.x-mul(sn,d),player.y-h,player.z-mul(cs,d)};
  }

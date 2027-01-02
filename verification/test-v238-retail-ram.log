@@ -1,0 +1,6 @@
+malice-ps1-v238-moon-camera-framing-study4/build
+PASS retail alloc/load: ELF highest allocated 801f4b74; PT_LOAD end 801f4b74; EXE padded end 801a6000; exact EXE embedded in BIN
+PASS boot metadata: entry 80088c84; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 46204 bytes (not runtime free memory)
+malice-ps1-v238-clean/build
+PASS retail alloc/load: ELF highest allocated 801f4b74; PT_LOAD end 801f4b74; EXE padded end 801a6000; exact EXE embedded in BIN
+PASS boot metadata: entry 80088c84; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 46204 bytes (not runtime free memory)
