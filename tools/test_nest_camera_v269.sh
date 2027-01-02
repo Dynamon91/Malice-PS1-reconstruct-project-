@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# usage: v268 baseline, v269 candidate, v233 QA checkout, new output path
+set -euo pipefail
+B="$(realpath "$1")";P="$(realpath "$2")";QA="$(realpath "$3")";O="$(realpath -m "$4")";[[ ! -e "$O" ]];mkdir "$O"
+CORE="$(realpath "$P/.toolchain/emulator/pcsx_rearmed_libretro.so")"
+for k in base new;do D="$O/$k";mkdir "$D";S="$P"; [[ "$k" == base ]]&&S="$B";cp -a "$S"/{src,tests,tools,Makefile,disc.xml} "$D";ln -s "$(realpath "$S/.toolchain")" "$D/.toolchain";done
+mkdir "$O/audit"
+gcc -O0 -I"$P/.toolchain" "$P/tests/psx_nest_camera_v269.c" -ldl -lm -o "$O/camera"
+gcc -O0 -I"$P/.toolchain" "$P/tests/psx_leg_contact_route_v267.c" -ldl -lm -o "$O/route"
+gcc -O2 -I"$QA/.toolchain" "$QA/tests/psx_endurance_v233.c" -ldl -o "$O/endurance-test"
+for k in base new;do D="$O/$k";(cd "$D";make -j1 disc);off=$(awk '/ g_trace$/{print $1;exit}' "$D/build/calibration.map")
+ for f in exe cue;do
+  S="$D/build/malice-calibration.$f"
+  run(){ local T="$1";shift;mkdir -p "$T/build/bios";(cd "$T";timeout 900 stdbuf -o0 "$1" "$CORE" "$S" "$off" "${@:2}" >trace.log 2>&1);}
+  case "$k" in
+   base)run "$D/build/full-v268-$f" "$O/route";run "$O/audit/baseline-$f" "$O/camera" birdheadmaterial;run "$D/build/endurance-v268-$f" "$O/endurance-test" 0x75bcd15;;
+   new)run "$D/build/full-v269-$f" "$O/route";run "$D/build/camera-v269-$f" "$O/camera" birdheadmaterial;run "$D/build/endurance-v269-$f" "$O/endurance-test" 0x75bcd15;;
+  esac
+ done
+done
+python "$P/tests/check_nest_camera_v269.py" "$O/base" "$O/new" "$O/audit"

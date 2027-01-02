@@ -1,0 +1,9 @@
+exe PASS 1024 actual rays, three plane crossings [217, 59, 126] -> [0, 0, 0] corrected 336 max adjacent eye displacement 38.01 -> 51.66 control yaw/root exact
+exe PASS full 322 views 0 changed; normal route and controls exact []
+exe PASS camera 96 views 21 changed; normal route and controls exact ['birdhead-high-0-048.ppm', 'birdhead-high-0-064.ppm', 'birdhead-high-0-080.ppm', 'birdhead-high-1-048.ppm', 'birdhead-high-1-064.ppm', 'birdhead-low-0-048.ppm', 'birdhead-low-0-064.ppm', 'birdhead-low-0-080.ppm', 'birdhead-low-1-064.ppm', 'birdhead-lowered-0-048.ppm']
+exe PASS endurance simulation/peak bytes exact, four per-area peak polygon counters reduced by one PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS 1024 actual rays, three plane crossings [217, 59, 126] -> [0, 0, 0] corrected 336 max adjacent eye displacement 38.01 -> 51.66 control yaw/root exact
+cue PASS full 322 views 0 changed; normal route and controls exact []
+cue PASS camera 96 views 21 changed; normal route and controls exact ['birdhead-high-0-048.ppm', 'birdhead-high-0-064.ppm', 'birdhead-high-0-080.ppm', 'birdhead-high-1-048.ppm', 'birdhead-high-1-064.ppm', 'birdhead-low-0-048.ppm', 'birdhead-low-0-064.ppm', 'birdhead-low-0-080.ppm', 'birdhead-low-1-064.ppm', 'birdhead-lowered-0-048.ppm']
+cue PASS endurance simulation/peak bytes exact, four per-area peak polygon counters reduced by one PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+PASS local camera ray correction and measured smoothness

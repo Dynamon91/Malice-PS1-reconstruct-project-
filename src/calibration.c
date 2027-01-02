@@ -203,6 +203,46 @@ static int escort_cam_radius(int sn,int cs,int d){
  }
  return limit;
 }
+/* Local nest-ledge camera line of sight against the reconstructed
+ * vertical cliff panels. Evaluate the ray to Alice's torso, keeping the
+ * control yaw untouched. Slide the eye along the near side of a panel
+ * rather than letting an exterior view render its solid back face. */
+static int day_ledge_cam_cross(Pos e,int plane,int xmin,int xmax,int ymin,int ymax){
+ int z=player.z,sy=player.y-120;
+ if(z>=plane||e.z<=plane)return 0;
+ int d=e.z-z,t=plane-z;
+ int x=player.x+(e.x-player.x)*t/d,y=sy+(e.y-sy)*t/d;
+ return x>=xmin-30&&x<=xmax+30&&y>=ymin-24&&y<=ymax+24;
+}
+static __attribute__((noinline)) int day_ledge_cam_adjust(Pos*e,int*cs,int*sn,int*cp,int*sp,int*focal){
+ if(player.x<1410||player.x>2660||player.z<5300||player.z>=6020||player.y>-235)return 0;
+ int old=e->z;
+ /* Continuous safe envelope instead of releasing the camera as soon
+  * as the requested ray passes a wall corner. Across the documented
+  * ledge, the back plane remains a constraint; the shorter left
+  * panel blends out over a 240-unit horizontal margin. */
+ int limit=6018;
+ int left=5798+clamp((e->x-1510)*220/240,0,220);
+ if(left<limit)limit=left;
+ if(player.z<5750&&player.y-120>-624){
+  int outside=player.x<1450?1450-player.x:player.x>1840?player.x-1840:0;
+  int lip=player.z-32+outside*2;
+  if(lip<limit)limit=lip;
+ }
+ if(e->z>limit)e->z=limit;
+ /* Fallback exact bounded ray in any edge case outside the envelope. */
+ if(day_ledge_cam_cross(*e,6050,710,2630,-1340,-310))e->z=6018;
+ if(day_ledge_cam_cross(*e,5830,710,1470,-910,-310))e->z=5798;
+ if(player.z<5750&&day_ledge_cam_cross(*e,5750,1450,1840,-600,-310))e->z=player.z-32;
+ if(e->z==old)return 0;
+ int dx=player.x-e->x,dz=player.z-e->z,d=moon_cam_sqrt(dx*dx+dz*dz);
+ if(d){*sn=dx*4096/d;*cs=dz*4096/d;}
+ int dy=player.y-120-e->y;if(dy<120)dy=120;
+ int len=moon_cam_sqrt(d*d+dy*dy);if(!len)len=1;
+ *cp=d*4096/len;*sp=dy*4096/len;
+ int lens=clamp(105+d/5,105,185);if(lens<*focal)*focal=lens;
+ return 1;
+}
 static int day_haze_level(void);
 static int day_cap_camera_weight(void);
 static int day_bird_camera_weight(void);
@@ -351,6 +391,7 @@ static void camera(void){
  // lens and near foreground feline; unaffected cutaways retain their camera.
  int focal=moon_camera_focal;
  if(day_mode&&!day_intro_tick&&!day_riding&&!day_flycam){int w=day_bird_camera_weight();if(w){cp+=mul(4040-cp,w);sp+=mul(675-sp,w);focal-=mul(55,w);}}
+ if(day_mode&&!day_intro_tick&&!day_riding&&!day_flycam&&day_ledge_cam_adjust(&e,&cs,&sn,&cp,&sp,&focal))day_camera_blocked=1;
  if(witch_main_dialog()){cs=4096;sn=0;cp=3908;sp=1228;e=(Pos){player.x+15,-330,player.z-410};focal=112;}
  if(focal!=camera_focal){gte_SetGeomScreen(focal);camera_focal=focal;}
  camera_eye=e;
