@@ -1,0 +1,2 @@
+PASS 65 nondegenerate triangles, 51 vertices, 14 coincident top edges, 17 bottom edges, 4 open joins only at connections to later bank
+PASS all points within support rectangle, no added walkable plane; y 0..147 below existing top, ends meet water at y150

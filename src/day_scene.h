@@ -1911,6 +1911,51 @@ static void day_bone_render(void){
   day_leaf_tri((Pos){DAY_BONE_X,DAY_BONE_Y+28,DAY_BONE_Z+145},r[7][i],r[7][k],0x98621e,bone_light[7][i],bone_light[7][k]);}
  if(!(day_keymask&2))day_key_model(DAY_BONE_X,DAY_BONE_Y-84,DAY_BONE_KEY_Z);
 }
+/* C696–708: the visible skull bank has a rounded sloping edge
+ * meeting the water. Keep the existing playable top footprint and y=0
+ * exactly; all decorative bottom vertices are strictly inside the bank.
+ * A two-ring, blue-green slope prevents a thin floating rectangular edge. */
+static void day_skull_bank_slope_edge(int x,int z,int xe,int ze,int dx,int dz){
+ if(!coarse_visible((x+xe)/2,(z+ze)/2,260))return;
+ int u=32+(x+235)*63/1435,ue=32+(xe+235)*63/1435,v=136+(z-3460)*31/520,ve=136+(ze-3460)*31/520;
+ int us=clamp(32+(x+dx+235)*63/1435,32,95),ues=clamp(32+(xe+dx+235)*63/1435,32,95);
+ int vs=clamp(136+(z+dz-3460)*31/520,136,167),ves=clamp(136+(ze+dz-3460)*31/520,136,167);
+ Pos a={x,0,z},b={xe,0,ze},c={x+dx/3,58,z+dz/3},d={xe+dx/3,58,ze+dz/3};
+ Pos e={x+dx,147,z+dz},f={xe+dx,147,ze+dz};
+ unsigned top=0x808080,mid=0x527f89,bot=0x234d69;
+ day_lit_tri(a,b,c,u,v,ue,ve,u,v,top,top,mid);
+ day_lit_tri(b,d,c,ue,ve,ue,ve,u,v,top,mid,mid);
+ day_lit_tri(c,d,e,u,v,ue,ve,us,vs,mid,mid,bot);
+ day_lit_tri(d,f,e,ue,ve,ues,ves,us,vs,mid,bot,bot);
+}
+/* Close the triangular joins where two inset faces meet. The top
+ * corner is retained exactly; the bevel joins the same lower edge points. */
+static void day_skull_bank_corner(int x,int z,int dx,int dz,int ex,int ez){
+ if(!coarse_visible(x,z,100))return;
+ int u=32+(x+235)*63/1435,v=136+(z-3460)*31/520;
+ int u1=clamp(32+(x+dx+235)*63/1435,32,95),v1=clamp(136+(z+dz-3460)*31/520,136,167);
+ int u2=clamp(32+(x+ex+235)*63/1435,32,95),v2=clamp(136+(z+ez-3460)*31/520,136,167);
+ Pos a={x,0,z},b={x+dx/3,58,z+dz/3},c={x+ex/3,58,z+ez/3};
+ Pos d={x+dx,147,z+dz},e={x+ex,147,z+ez};
+ day_lit_tri(a,b,c,u,v,u,v,u,v,0x808080,0x527f89,0x527f89);
+ day_lit_tri(b,d,c,u,v,u1,v1,u,v,0x527f89,0x234d69,0x527f89);
+ day_lit_tri(c,d,e,u,v,u1,v1,u2,v2,0x527f89,0x234d69,0x234d69);
+}
+static __attribute__((noinline)) void day_skull_bank_slopes(void){
+ uint16_t old=tpage;int oc=cull_back,og=ground_pass;
+ tpage=getTPage(2,0,768,0);cull_back=0;ground_pass=0;
+ // Front edge, left/right, and only the exposed part of the rear edge.
+ static const short front[]={-235,25,285,545,805,1065,1200};
+ for(int i=0;i<6;i++)day_skull_bank_slope_edge(front[i],3460,front[i+1],3460,0,38);
+ for(int z=3460;z<3980;z+=260){
+  day_skull_bank_slope_edge(-235,z,-235,z+260,35,0);
+  day_skull_bank_slope_edge(1200,z,1200,z+260,-35,0);
+ }
+ static const short back[]={-235,25,285,545,710};
+ for(int i=0;i<4;i++)day_skull_bank_slope_edge(back[i],3980,back[i+1],3980,0,-38);
+ day_skull_bank_corner(-235,3460,0,38,35,0);day_skull_bank_corner(1200,3460,0,38,-35,0);day_skull_bank_corner(-235,3980,0,-38,35,0);
+ tpage=old;cull_back=oc;ground_pass=og;
+}
 static void day_skull_ground(void){
  if(player.z<2500)return;
  uint16_t old=tpage;tpage=groundpage;ground_pass=2;
@@ -1923,7 +1968,7 @@ static void day_skull_ground(void){
    }else f_texquad((Pos){x,0,z},(Pos){xe,0,z},(Pos){x,0,ze},(Pos){xe,0,ze},0,0,63,63);
   }
  }
- ground_pass=0;tpage=old;
+ ground_pass=0;tpage=old;day_skull_bank_slopes();
 }
 static Pos skull_pos(int i){
  int x=skull_xy[i][0],y=skull_xy[i][1];

@@ -1,0 +1,10 @@
+PASS only local decorative skirt and corner joins added; top geometry, asset and collision unchanged
+exe PASS full 322 views 12 changes 62133 pixels isolated to actual new slope marker; route exact
+exe PASS 98 actual bank movement records exact except packets, both keys and collision unchanged
+exe PASS bank 25 views 25 changes 161212 pixels isolated to actual new slope marker; route exact
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS full 322 views 12 changes 62133 pixels isolated to actual new slope marker; route exact
+cue PASS 98 actual bank movement records exact except packets, both keys and collision unchanged
+cue PASS bank 25 views 25 changes 161212 pixels isolated to actual new slope marker; route exact
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+PASS native bank slope geometry and local render regression

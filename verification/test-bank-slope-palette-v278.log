@@ -1,0 +1,4 @@
+698 bank-036 20726 3194 727.0 256.0 [26. 93. 93.] [  8. 178. 238.] [ 57. 121. 106.]
+708 bank-052 15200 1182 620.0 503.0 [21. 82. 78.] [115. 161. 106.] [ 90. 153.  98.]
+696 bank-072 32477 1889 836.0 556.0 [13. 66. 39.] [164. 170.  98.] [ 98. 153.  90.]
+PASS 3 approximate local source palette comparisons improve; unmatched source camera and geometry
