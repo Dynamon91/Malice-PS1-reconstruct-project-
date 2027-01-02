@@ -1,0 +1,7 @@
+# v0.264 — Nest creatures: deeper angular woven bowls
+
+C745, C757 and C759 show a distinct raised woven rim and dark bowl opening rather than a flattened woven disc. The independently estimated decagonal bowl retains the outer horizontal radius 142 and inner rim radius 111; tapered base radius 100→88, outer rim depth 31→55 and inner rim 32→57 along with subtle ±4-unit asymmetric relief. Geometry retains 30 textured quads and ten inner triangles, all materials and creature/level geometry unchanged. The actual original mesh and collision dimensions are unknown. This pass only changes nest geometry: actor contact with the rim remains a separate unresolved issue, not claimed fixed.
+
+Per format, 322 full views (14 changes, 26,131 pixels) and 96 orbital views (91 changes, 177,590 pixels), all 203,721 changed pixels confined to the actual rendered nest geometry markers. All 263 full route records and 1,130 targeted controller/camera records match when the expected render-only clipping packet size is omitted; all 1,024 orbital states, key progression and 112 retail contact stress records are unchanged. Packet peak 106,672 of 114,688 bytes, zero drops. Endurance traces IDENTICAL to v0.263: 18,836 updates, 14 accesses, 61,182 VBlanks without GPU errors or watchdog timeout. Clean EXE/BIN/CUE identical; 826 sectors; linked geometric gap 69,312 bytes (not runtime RAM). Physical hardware not tested.
+
+Reproduce with `tools/test_nest_shape_v264.sh`; actual-marker isolation and route regression tests included. [Proof](../verification/test-nest-shape-v264.log).

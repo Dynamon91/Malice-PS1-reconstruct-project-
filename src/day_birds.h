@@ -26,16 +26,20 @@ static void day_bird_ground_draw(void){
 }
 static void bird_nest(int x,int z){
  Pos rings[4][10];uint16_t old=tpage;tpage=day_bird_nest_page;
- static const short rad[]={100,142,111,58},hs[]={0,-31,-32,-4};
+ /* C745/C757/C759: deep, angular woven bowls, irregular raised rims.
+  * Retain the outer horizontal footprint and key/ledge positions. */
+ static const short rad[]={88,142,111,58},hs[]={0,-55,-57,-7};
+ static const signed char rim[]={0,-3,4,-2,3,-4,2,-3,4,-1};
  for(int j=0;j<4;j++)for(int i=0;i<10;i++){
   int a=i*4096/10,r=rad[j]+(i%3-1)*5;
-  rings[j][i]=(Pos){x+mul(r,icos(a)),DAY_CLIFF_Y+hs[j],z+mul(r*7/8,isin(a))};
+  int lift=(j==1||j==2)?rim[i]:0;
+  rings[j][i]=(Pos){x+mul(r,icos(a)),DAY_CLIFF_Y+hs[j]+lift,z+mul(r*7/8,isin(a))};
  }
  for(int j=0;j<3;j++)for(int i=0;i<10;i++){
   int k=(i+1)%10;
   f_texquad(rings[j][i],rings[j][k],rings[j+1][i],rings[j+1][k],0,128+j*21,63,128+(j+1)*21);
  }
- tpage=old;for(int i=0;i<10;i++)tri((Pos){x,DAY_CLIFF_Y-3,z},rings[3][i],rings[3][(i+1)%10],0x121d09);
+ tpage=old;for(int i=0;i<10;i++)tri((Pos){x,DAY_CLIFF_Y-7,z},rings[3][i],rings[3][(i+1)%10],0x121d09);
 }
 static void bird_leg(Pos a,Pos b,int ra,int rb,unsigned color){
  Pos p[4]={{a.x-ra,a.y,a.z-ra},{a.x+ra,a.y,a.z-ra},{a.x+ra,a.y,a.z+ra},{a.x-ra,a.y,a.z+ra}};

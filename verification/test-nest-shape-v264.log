@@ -1,0 +1,10 @@
+PASS only nest mesh changed, same 10 sectors, same outer and inner radii, 30 quads + 10 interior triangles, deeper taper
+exe PASS full 322 views 14 nest-only changes 26131 pixels; route and camera states exact, clipping packets bounded
+exe PASS birdhead 96 views 91 nest-only changes 177590 pixels; route and camera states exact, clipping packets bounded
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe PASS 112 exact retail contact stress records
+cue PASS full 322 views 14 nest-only changes 26131 pixels; route and camera states exact, clipping packets bounded
+cue PASS birdhead 96 views 91 nest-only changes 177590 pixels; route and camera states exact, clipping packets bounded
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS 112 exact retail contact stress records
+PASS native nest geometry; actor-nest lip contact is separate and not claimed fixed
