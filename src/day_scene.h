@@ -1707,6 +1707,20 @@ static void day_leaf_clump(int x,int z,int scale,int seed){
 }
 /* C715/C728: broad folded leaves on the later grassy bank. Centers
  * and dimensions are visual estimates; existing land/foe rules unchanged. */
+/* Low serrated rim around the observed pale patches. Fixed native
+ * folded leaves, independent approximate locations, no collision. */
+#include "day_later_meadow_fringe.h"
+static __attribute__((noinline)) void day_meadow_fringe_draw(void){
+ if(player.z<3500)return;
+ int vis[2]={coarse_visible(980,4110,240),coarse_visible(1295,4306,200)};
+ for(unsigned i=0;i<sizeof meadow_fringe/sizeof meadow_fringe[0];i++){
+  const short*p=meadow_fringe[i];if(!vis[p[0]])continue;
+  Pos a={p[1],p[2],p[3]},b={p[4],p[5],p[6]},m={p[7],p[8],p[9]},tip={p[10],p[11],p[12]};
+  unsigned hi=i&1?0x0d9445:0x0f7838;
+  day_leaf_tri(a,m,tip,0x031a0b,0x075c25,hi);
+  day_leaf_tri(b,tip,m,0x04180d,0x09552b,0x0b3820);
+ }
+}
 static void day_late_leaf_clump(int x,int z,int scale,int seed){
  if(!day_skull_bank(x,z)||!coarse_visible(x,z,135))return;
  for(int j=0;j<6;j++){
@@ -1747,6 +1761,7 @@ static void day_leaf_border(void){
  }
  day_leaf_clump(DAY_TREE_X-325,DAY_TREE_Z-166,68,23);
  if(player.z>3500){
+  day_meadow_fringe_draw();
   day_late_leaf_clump(815,4150,80,31);
   day_late_leaf_clump(1365,4080,75,35);
   day_late_leaf_clump(1350,4350,88,39);

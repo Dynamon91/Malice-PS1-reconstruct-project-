@@ -1,0 +1,10 @@
+PASS 54 folded blades 108 triangles inside established support; y -18 .. -1 ; no collision or terrain change
+exe PASS full 322 views 11 changes 8558 pixels isolated to actual fringe marker; route exact
+exe PASS 98 actual movement records exact except packets; actual independent actor omission 67513 visible actor pixels exact, no occlusion
+exe PASS bank 25 views 25 changes 8214 pixels isolated to actual fringe marker; route exact
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS full 322 views 11 changes 8558 pixels isolated to actual fringe marker; route exact
+cue PASS 98 actual movement records exact except packets; actual independent actor omission 67513 visible actor pixels exact, no occlusion
+cue PASS bank 25 views 25 changes 8214 pixels isolated to actual fringe marker; route exact
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61182 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+PASS native meadow fringe geometry, actor visibility and local render regression
