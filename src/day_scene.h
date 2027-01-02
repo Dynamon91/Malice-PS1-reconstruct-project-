@@ -39,10 +39,46 @@ static const short day_bird_sites[]={1630,1940,2250};
 enum {DAY_BIRD_Z=5580};
 static unsigned day_bird_lower[3],day_bird_lands,day_bird_seen;
 static int day_bird_ground(int x,int z){return x>1470&&x<=2610&&z>=5430&&z<=5750;}
-static int day_bird_head(int i){
- // Standing long legs; after local key pickup, crouch to a platform height.
- int from=DAY_CLIFF_Y-420, to=DAY_CLIFF_Y-(90+(2-i)*64);
- return from+(to-from)*(int)day_bird_lower[i]/60;
+static int day_bird_head_at_phase(int i,int lower){
+ int from=DAY_CLIFF_Y-420,to=DAY_CLIFF_Y-(90+(2-i)*64);
+ return from+(to-from)*lower/60;
+}
+static int day_bird_head(int i){return day_bird_head_at_phase(i,day_bird_lower[i]);}
+/* Independent local contact estimate. The surviving footage shows keys,
+ * then lowered heads, but not the exact lowering trigger or collision map.
+ * Pause before descending through the actor; leave normal input available.
+ * The fully lowered upper support plane/footprint stays unchanged. */
+static int day_bird_actor_hits(int i,int lower,int x,int y,int z){
+ int dx=x-day_bird_sites[i],dz=z-DAY_BIRD_Z;
+ if(abs_i(dx)>245||abs_i(dz)>205)return 0;
+ int top=day_bird_head_at_phase(i,lower),scale=clamp((DAY_CLIFF_Y-top)*4096/300,1100,4096);
+ int tilt=abs_i((i==0?-38:i==1?3:19)*(60-lower)/60);
+ int hi=top-tilt-5,lo=top+clamp(mul(99,scale)-10,20,62)+tilt+8;
+ if(y<=(lower>=60?top+8:hi)||y-310>=lo)return 0;
+ /* Upper hair has a larger envelope than legs/torso; use generous
+  * section bounds and a widened elliptical head footprint. */
+ int r=hi-y<-145?112:76,rx=127+r+4,rz=85+r+4;
+ if(abs_i(dx)>=rx||abs_i(dz)>=rz)return 0;
+ unsigned x2=rx*rx,z2=rz*rz;
+ return (unsigned)(dx*dx)*z2 < x2*z2-(unsigned)(dz*dz)*x2;
+}
+static int day_bird_may_lower(int i){
+ return !day_bird_actor_hits(i,day_bird_lower[i]+1,player.x,player.y,player.z);
+}
+static int day_bird_side_block(int x,int y,int z){
+ if(x<1350||x>2650||z<5350||z>5920)return 0;
+ for(int i=0;i<3;i++)if(day_bird_actor_hits(i,day_bird_lower[i],x,y,z)){
+  if(day_bird_actor_hits(i,day_bird_lower[i],player.x,y,player.z)){
+   int dx=x-day_bird_sites[i],dz=z-DAY_BIRD_Z,ox=player.x-day_bird_sites[i],oz=player.z-DAY_BIRD_Z;
+   if(dx*dx+dz*dz>ox*ox+oz*oz)continue;
+  }
+  return 1;
+ }return 0;
+}
+static int day_bird_ceiling_block(int x,int oldy,int y,int z){
+ if(x<1350||x>2650||z<5350||z>5920)return 0;
+ for(int i=0;i<3;i++)if(day_bird_actor_hits(i,day_bird_lower[i],x,y,z)&&!day_bird_actor_hits(i,day_bird_lower[i],x,oldy,z))return 1;
+ return 0;
 }
 static int day_bird_head_at(int x,int z){for(int i=0;i<3;i++){int dx=x-day_bird_sites[i],dz=z-DAY_BIRD_Z;if(day_bird_lower[i]>=60&&dx*dx+dz*dz*9/4<105*105)return i;}return -1;}
 enum {DAY_EXIT_X=1630,DAY_EXIT_Y=-600,DAY_EXIT_FRONT=6050,DAY_EXIT_KEY_Z=6120,DAY_EXIT_BACK=6210};
@@ -362,7 +398,7 @@ static void day_step(unsigned keys,unsigned pressed){
  if(day_nest_state==1){day_nest_tick=clamp((int)((unsigned)VSync(-1)-day_nest_start),0,DAY_NEST_LENGTH);if(day_nest_tick>=DAY_NEST_LENGTH){day_nest_state=2;day_nest_clears++;}}
 
  day_flycam=day_invited&&day_mush_here(player.x,player.z);
- if(day_cap_pulse)day_cap_pulse--;for(int i=0;i<3;i++){if(day_cliff_flash[i])day_cliff_flash[i]--;if((day_keymask&(16u<<i))&&day_bird_lower[i]<60)day_bird_lower[i]++;}
+ if(day_cap_pulse)day_cap_pulse--;for(int i=0;i<3;i++){if(day_cliff_flash[i])day_cliff_flash[i]--;if((day_keymask&(16u<<i))&&day_bird_lower[i]<60&&day_bird_may_lower(i))day_bird_lower[i]++;}
  if(day_slash_timer)day_slash_timer--;
  if(day_quake_timer)day_quake_timer--;
  if(day_enemy_timer)day_enemy_timer--;
@@ -377,7 +413,7 @@ static void day_step(unsigned keys,unsigned pressed){
  int nx=clamp(player.x+mul(cs,dx*11)+mul(sn,dz*11),-1700,2700);
  int nz=clamp(player.z-mul(sn,dx*11)+mul(cs,dz*11),-1250,6210);
  int rootfloor=day_tree_root_height(nx,nz),rootblock=rootfloor<0&&rootfloor<player.y-(grounded?18:8)&&rootfloor<day_tree_root_height(player.x,player.z);
- if(!rootblock&&!day_tree_solid(nx,nz)&&!day_skull_solid(nx,nz)&&!day_exit_solid(nx,nz,player.y)&&!day_marker_solid(nx,nz,player.y)&&!((day_cliff_upper(nx,nz)||day_bird_ground(nx,nz))&&player.y>DAY_CLIFF_Y+8)){player.x=nx;player.z=nz;}else g_trace.collisions++;
+ if(!rootblock&&!day_tree_solid(nx,nz)&&!day_skull_solid(nx,nz)&&!day_exit_solid(nx,nz,player.y)&&!day_marker_solid(nx,nz,player.y)&&(!(dx||dz)||!day_bird_side_block(nx,player.y,nz))&&!((day_cliff_upper(nx,nz)||day_bird_ground(nx,nz))&&player.y>DAY_CLIFF_Y+8)){player.x=nx;player.z=nz;}else g_trace.collisions++;
  // Motion follows accepted displacement while grounded, but intended
  // facing and directional airborne poses are retained.
  int moved=player.x!=oldx||player.z!=oldz;
@@ -394,7 +430,7 @@ static void day_step(unsigned keys,unsigned pressed){
   if(day_launch){day_boosts++;day_cap_pulse=12;}
  }
  if(!grounded){
-  int oldy=player.y;player.y+=vy;vy+=2;jump_age++;
+  int oldy=player.y;if(vy<0&&day_bird_ceiling_block(player.x,oldy,oldy+vy,player.z)){vy=0;g_trace.collisions++;}player.y+=vy;vy+=2;jump_age++;
   if(-player.y>peak)peak=-player.y;
   int floor=day_surface(player.x,player.z,oldy);
   if(day_launch&&day_mush_here(player.x,player.z)&&player.y<-148){

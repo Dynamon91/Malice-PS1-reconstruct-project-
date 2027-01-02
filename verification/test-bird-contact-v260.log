@@ -1,0 +1,20 @@
+PASS final geometry byte-identical to geometry-only trial; collision changes confined to day_scene, texture bytes exact
+exe PASS isolated geometry-only old-route comparison 96 views, 94 local changes/142625 pixels, 1024 exact orbit states
+exe PASS 306/320 phase-aligned route images exact, 14 local area changes; 237 unchanged original controller assertions and five revised/new local checks
+exe PASS actual keys/side contact, all three support elevations and seventh key route
+exe PASS final 1024 camera states, packet peak106672 of114688, zero drops
+exe PASS endurance physical trace exact, 61179->61180 VBlanks, no errors
+exe PASS baseline 199/443 sampled poses and 58584 vertex samples inside conservative head volume
+exe PASS contactbody 584 sampled poses, zero envelope vertex hits; observed height298, radial squared10874
+exe PASS contactstress 692 sampled poses, zero envelope vertex hits; observed height298, radial squared10874
+exe PASS three actual attempted vertical jumps under paused heads safely blocked; same retail/diagnostic root state
+cue PASS isolated geometry-only old-route comparison 96 views, 94 local changes/142625 pixels, 1024 exact orbit states
+cue PASS 306/320 phase-aligned route images exact, 14 local area changes; 237 unchanged original controller assertions and five revised/new local checks
+cue PASS actual keys/side contact, all three support elevations and seventh key route
+cue PASS final 1024 camera states, packet peak106672 of114688, zero drops
+cue PASS endurance physical trace exact, 61179->61180 VBlanks, no errors
+cue PASS baseline 199/443 sampled poses and 58584 vertex samples inside conservative head volume
+cue PASS contactbody 584 sampled poses, zero envelope vertex hits; observed height298, radial squared10874
+cue PASS contactstress 692 sampled poses, zero envelope vertex hits; observed height298, radial squared10874
+cue PASS three actual attempted vertical jumps under paused heads safely blocked; same retail/diagnostic root state
+PASS native bird profile and contact regression suite

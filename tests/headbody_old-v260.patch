@@ -1,0 +1,60 @@
+--- a/src/day_scene.h
++++ b/src/day_scene.h
+@@ -44,6 +44,14 @@
+  int from=DAY_CLIFF_Y-420, to=DAY_CLIFF_Y-(90+(2-i)*64);
+  return from+(to-from)*(int)day_bird_lower[i]/60;
+ }
++static int headbody_inside(Pos p,int id){
++ int x=day_bird_sites[id],top=day_bird_head(id),scale=clamp((DAY_CLIFF_Y-top)*4096/300,1100,4096);
++ int h=mul(54,scale),bottom=mul(60,scale),tilt=0,rlow=107;
++ int dx=p.x-x,dz=p.z-DAY_BIRD_Z,dy=p.y-top-tilt*dx/127;
++ if(abs_i(dx)>129||abs_i(dz)>87||dy<=0||dy>=bottom+3)return 0;
++ int rim=mul(12,scale),r=dy<=rim?81+46*dy/(rim?rim:1):dy<=h?127+(rlow-127)*(dy-rim)/(h-rim?h-rim:1):rlow*(bottom+3-dy)/(bottom+3-h);
++ return dx*dx*4+dz*dz*9<r*r*4;
++}
+ static int day_bird_head_at(int x,int z){for(int i=0;i<3;i++){int dx=x-day_bird_sites[i],dz=z-DAY_BIRD_Z;if(day_bird_lower[i]>=60&&dx*dx+dz*dz*9/4<105*105)return i;}return -1;}
+ enum {DAY_EXIT_X=1630,DAY_EXIT_Y=-600,DAY_EXIT_FRONT=6050,DAY_EXIT_KEY_Z=6120,DAY_EXIT_BACK=6210};
+ static unsigned day_exit_seen,day_exit_entered,day_exit_land;
+--- a/src/alice_model.h
++++ b/src/alice_model.h
+@@ -5,11 +5,20 @@
+  * Coordinates are local units; y increases downwards; +z is forward.
+  */
+ static int alice_heading=0,alice_motion,alice_cs,alice_sn,alice_blink;
++/* Test-only actual actor-vertex envelope diagnostic; held Bat excluded. */
++static volatile int headbody[6];
++static int headbody_active;
++static int headbody_inside(Pos p,int id);
++static void headbody_begin(void){
++ headbody[0]=g_trace.frames;headbody[1]=0;headbody[2]=headbody[3]=headbody[4]=0;
++ headbody_active=day_mode&&player.z>=5350&&player.z<=5920&&player.x>=1350&&player.x<=2650;
++}
++static void headbody_vertex(Pos p){if(headbody_active){headbody[1]++;for(int id=0;id<3;id++)if(headbody_inside(p,id))headbody[2+id]++;}}
+ static Pos alice_local(int x,int y,int z){
+  int c=alice_cs,s=alice_sn;
+  if(wing_mode&&wing_down){int yy=y;y=-25+x/5;x=-yy;}else if(wing_mode&&wing_crouch)y=y*3/4;
+  if(forest_mode){x=x*5/4;y=y*5/4;z=z*5/4;}
+- return (Pos){player.x+mul(c,x)+mul(s,z),player.y+y,player.z-mul(s,x)+mul(c,z)};
++ Pos q={player.x+mul(c,x)+mul(s,z),player.y+y,player.z-mul(s,x)+mul(c,z)};headbody_vertex(q);return q;
+ }
+ static unsigned tint(unsigned rgb,int light){
+  return ((((rgb>>16)&255)*light/256)<<16)|((((rgb>>8)&255)*light/256)<<8)|((rgb&255)*light/256);
+@@ -130,7 +139,7 @@
+   // locally, retaining the 5/4 model scale and restoring scene mode.
+   int was_forest=forest_mode;
+   if(day_mode&&day_riding==1&&depth(player)>600)forest_mode=2;
+-  day_a_body(walk,bob,hair);forest_mode=was_forest;cull_back=0;return;
++  headbody_begin();day_a_body(walk,bob,hair);headbody_active=0;forest_mode=was_forest;cull_back=0;return;
+  }
+  if(day_mode&&day_slash_timer)arm=mul(56,isin(day_slash_timer*2048/16));
+  if(day_mode&&day_quake_timer)arm=-mul(43,isin(day_quake_timer*2048/22));
+--- a/src/day_alice_model.h
++++ b/src/day_alice_model.h
+@@ -596,5 +596,5 @@
+   day_a_shoe(ankle,side);
+   a_limb((Pos){ankle.x,ankle.y-8,ankle.z},(Pos){ankle.x,ankle.y-5,ankle.z},10,12,0xf0e9ce);
+  }
+- if(!sand_mode&&!fire_mode)day_a_bat(grip,angle,drop);
+-}
++ headbody_active=0;if(!sand_mode&&!fire_mode)day_a_bat(grip,angle,drop);
++}

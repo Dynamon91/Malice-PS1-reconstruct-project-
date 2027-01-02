@@ -1,0 +1,6 @@
+malice-ps1-v260-bird-head-contact-study4/build
+PASS retail alloc/load: ELF highest allocated 801eed00; PT_LOAD end 801eed00; EXE padded end 801a0800; exact EXE embedded in BIN
+PASS boot metadata: entry 8008c2d4; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 70384 bytes (not runtime free memory)
+malice-ps1-v260-clean4/build
+PASS retail alloc/load: ELF highest allocated 801eed00; PT_LOAD end 801eed00; EXE padded end 801a0800; exact EXE embedded in BIN
+PASS boot metadata: entry 8008c2d4; EXE stack fields 00000000/00000000; disc STACK 801ffff0; geometric gap 70384 bytes (not runtime free memory)

@@ -42,12 +42,22 @@ static void bird_leg(Pos a,Pos b,int ra,int rb,unsigned color){
  Pos q[4]={{b.x-rb,b.y,b.z-rb},{b.x+rb,b.y,b.z-rb},{b.x+rb,b.y,b.z+rb},{b.x-rb,b.y,b.z+rb}};
  for(int i=0;i<4;i++){int j=(i+1)&3;quad(p[i],p[j],q[i],q[j],i&1?color:((color&0xfefefe)>>1)+((color&0xfcfcfc)>>2));}
 }
+static short bird_head_cos[12],bird_head_sin[12];
+static int bird_head_angles_ready;
 static void bird_body(int x,int z,int head_y,int idx){
+ if(!bird_head_angles_ready){for(int i=0;i<12;i++){int a=i*4096/12;bird_head_cos[i]=icos(a);bird_head_sin[i]=isin(a);}bird_head_angles_ready=1;}
  int top=head_y;
  // Preserve above-ground silhouette at every point of the fold.
  int scale=clamp((DAY_CLIFF_Y-top)*4096/300,1100,4096);
  #define BH(v) mul((v),scale)
  int body_y=top+BH(124),base=top+BH(235);
+ /* C753–755: differently angled standing heads, dark rounded side.
+  * C764–768: lowered heads retain depth rather than collapsing flat.
+  * During folding, blend the estimated tilt to zero before support is
+  * enabled. All lowered upper-ring/support coordinates remain exact. */
+ int head_depth=clamp(BH(99)-10,20,62);
+ int tilt=idx==0?-38:idx==1?3:19;
+ tilt=tilt*(60-(int)day_bird_lower[idx])/60;
  int bend=mul(8,isin(g_trace.frames*90+idx*950));
  Pos b[4][10];short radii[]={35,79,106,65},ry[]={0,32,95,142};
  uint16_t old=tpage;tpage=day_bird_body_page;
@@ -67,15 +77,17 @@ static void bird_body(int x,int z,int head_y,int idx){
  }
  // Purple neck frill, bent yellow neck, triangular beak and feather tail.
  intro_frustum(x,body_y-BH(13),z,42,27,BH(17),28,21,8,0x6528a9,0x9b60df);
- Pos na={x,body_y-BH(25),z},nb={x+18,top+BH(55),z+22},nc={x-12,top+BH(33),z-5};
+ int neck_end=top+head_depth+3;
+ Pos na={x,body_y-BH(25),z},nb={x+18,(body_y-BH(25)+neck_end)/2,z+22},nc={x-12,neck_end,z-5};
  bird_leg(na,nb,8,5,0xfbd43d);bird_leg(nb,nc,5,5,0xeab52b);
  for(int i=0;i<3;i++){int dz=10+i*8;tri((Pos){x+80,body_y+BH(60),z+33},(Pos){x+130+i*12,body_y+BH(24),z+dz},(Pos){x+107,body_y+BH(70),z+51},i&1?0x6626b7:0x903bca);}
  // Flattened broad head, mix of red/green and purple/blue radial motifs.
  Pos h[3][12];int uv[2][12][2];Pos c={x,top-5,z};
  for(int j=0;j<3;j++)for(int i=0;i<12;i++){
-  int a=i*4096/12,rx=j==0?81:j==1?127:107;
-  h[j][i]=(Pos){x+mul(rx,icos(a)),top+BH(j==0?0:j==1?12:54),z+mul(rx*2/3,isin(a))};
-  if(j<2){uv[j][i][0]=15+mul(j?14:9,icos(a));uv[j][i][1]=143+mul(j?14:9,isin(a));}
+  int cs=bird_head_cos[i],sn=bird_head_sin[i],rx=j==0?81:j==1?127:107+((i*5)%9)-4;
+  int off=j==0?0:j==1?BH(12):head_depth+((i*3)%7)-3;
+  h[j][i]=(Pos){x+mul(rx,cs),top+off+mul(tilt*rx/127,cs),z+mul(rx*2/3,sn)};
+  if(j<2){uv[j][i][0]=15+mul(j?14:9,cs);uv[j][i][1]=143+mul(j?14:9,sn);}
  }
  tpage=day_bird_head_page;
  for(int i=0;i<12;i++){int j=(i+1)%12;
@@ -83,11 +95,11 @@ static void bird_body(int x,int z,int head_y,int idx){
   ttri(h[0][i],h[1][i],h[0][j],uv[0][i][0],uv[0][i][1],uv[1][i][0],uv[1][i][1],uv[0][j][0],uv[0][j][1]);
   ttri(h[1][i],h[1][j],h[0][j],uv[1][i][0],uv[1][i][1],uv[1][j][0],uv[1][j][1],uv[0][j][0],uv[0][j][1]);
   f_texquad(h[1][i],h[1][j],h[2][i],h[2][j],i*63/12,160,j?j*63/12:63,191);
-  tri((Pos){x,top+BH(60),z},h[2][j],h[2][i],i&1?0x48371c:0x30391d);
+  tri((Pos){x,top+head_depth+5,z},h[2][j],h[2][i],i&1?0x48371c:0x30391d);
  }
  tpage=old;
- tri((Pos){x-105,top+BH(20),z-35},(Pos){x-150,top+BH(28),z-15},(Pos){x-119,top+BH(105),z-20},0xd13b20);
- tri((Pos){x-105,top+BH(20),z-35},(Pos){x-119,top+BH(105),z-20},(Pos){x-104,top+BH(18),z+10},0x9c1e19);
+ tri((Pos){x-105,top+BH(20)-tilt*105/127,z-35},(Pos){x-150,top+BH(28)-tilt*150/127,z-15},(Pos){x-119,top+BH(105)-tilt*119/127,z-20},0xd13b20);
+ tri((Pos){x-105,top+BH(20)-tilt*105/127,z-35},(Pos){x-119,top+BH(105)-tilt*119/127,z-20},(Pos){x-104,top+BH(18)-tilt*104/127,z+10},0x9c1e19);
  #undef BH
 }
 static void day_bird_draw(void){
