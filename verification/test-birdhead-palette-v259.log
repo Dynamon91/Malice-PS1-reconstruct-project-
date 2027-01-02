@@ -1,0 +1,6 @@
+753 standing-1-001 source RGB quartiles [[18, 1, 0], [22, 17, 1], [31, 52, 56]] native head pixels 3037 RGB L1 650 -> 232
+755 standing-1-005 source RGB quartiles [[17, 1, 0], [23, 16, 2], [38, 54, 39]] native head pixels 2743 RGB L1 658 -> 256
+762 lowered-1-048 source RGB quartiles [[19, 16, 69], [35, 30, 130], [65, 61, 172]] native head pixels 5364 RGB L1 473 -> 177
+764 lowered-1-112 source RGB quartiles [[39, 31, 46], [70, 53, 129], [147, 107, 196]] native head pixels 2813 RGB L1 326 -> 186
+768 low-1-080 source RGB quartiles [[48, 34, 45], [74, 55, 120], [145, 100, 189]] native head pixels 1574 RGB L1 331 -> 108
+PASS all five selected approximate local colour distances improve; not a whole-game score

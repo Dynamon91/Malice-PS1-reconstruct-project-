@@ -1,0 +1,13 @@
+PASS 4096 old/new RGB555 head words changed; every non-head word byte-identical
+PASS geometry, support and collision sources exact; changes only UV and material
+exe PASS full 320 views 10 head-only changes 22280 pixels
+exe orbit packet peak 104456 -> 105320 of 114688 bytes; zero drops
+exe PASS birdhead 96 views 94 head-only changes 331523 pixels
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61179 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe PASS actual GPU 4096 head + 12288 adjacent words, exact across two loads
+cue PASS full 320 views 10 head-only changes 22280 pixels
+cue orbit packet peak 104456 -> 105320 of 114688 bytes; zero drops
+cue PASS birdhead 96 views 94 head-only changes 331523 pixels
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61179 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS actual GPU 4096 head + 12288 adjacent words, exact across two loads
+PASS native bird head material regression suite

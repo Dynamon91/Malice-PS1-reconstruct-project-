@@ -6,7 +6,7 @@
 
 **An independent, ongoing reconstruction of Argonaut Games’ cancelled original PlayStation prototype**
 
-`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.258`
+`PS1 / MIPS R3000A` · `GPU + GTE` · `Work-in-progress v0.259`
 
 [Download](#downloads) · [Coverage](#project-status) · [Build from source](#build-from-source) · [References](#historical-references)
 
@@ -24,10 +24,10 @@ The goal is to preserve the observed original art direction, models, textures, m
 
 | Build | File |
 |---|---|
-| v0.258 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.258/malice-calibration.exe) |
-| v0.258 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.258/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.258/malice-calibration.cue) |
+| v0.259 PS-X EXE | [Download executable](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.259/malice-calibration.exe) |
+| v0.259 disc image | [BIN](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.259/malice-calibration.bin) + [CUE](https://raw.githubusercontent.com/Dynamon91/Malice-PS1-reconstruct-project-/main/downloads/v0.259/malice-calibration.cue) |
 
-Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.258/SHA256SUMS) · [Previous builds](downloads/).
+Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulator. Alternatively load the PS-X EXE directly if supported. The files are generated homebrew, not the original game. [SHA-256 checksums](downloads/v0.259/SHA256SUMS) · [Previous builds](downloads/).
 
 ### First play
 
@@ -37,7 +37,7 @@ Place BIN and CUE in the same folder and load the CUE in a compatible PS1 emulat
 
 Area 15 starts with an intentional eclipse introduction: about 22 seconds at 60 Hz, including nearly 8 seconds of black before control returns. Area 5 has an introductory riddle with movement locked for about 17 seconds at 60 Hz. These are timings of the reconstruction, not recovered original timings. Select + Start returns to the title on these routes.
 
-**Current validation:** 240 native route checks per format, 440 native views, 1,280 unchanged orbit states, 409 exact fixed-tick riddle frames and 18,836 actual endurance updates per format, no GPU errors or watchdog timeout. [Marker native proof](verification/test-cliff-marker-v258.log). [Clean build](verification/verify-v258-build.log) confirms reproducible EXE/BIN/CUE.
+**Current validation:** 240 native route checks per format, 416 native views, 1,024 unchanged orbit states and 18,836 actual endurance updates per format, no GPU errors or watchdog timeout. [Head material proof](verification/test-birdhead-v259.log). [Clean build](verification/verify-v259-build.log) confirms reproducible EXE/BIN/CUE.
 
 Real PlayStation hardware validation is still pending. A separate [independent emulator smoke](docs/independent-core-smoke.md) remains unresolved with Beetle PSX/OpenBIOS; regular test results refer to PCSX-ReARMed.
 
@@ -57,7 +57,7 @@ Seven of seven **documented selector codes** have partial playable studies. This
 
 **Reference audio:** [Unofficial offline jukebox](audio/jukebox/README.md), kept separate from the playable build. Four candidate effects and one unattributed montage excerpt are preserved as supplied reference audio, not an official soundtrack. To listen offline, extract the full project ZIP or repository and open `audio/jukebox/index.html` in your browser, keeping its adjacent audio files in place.
 
-**Latest milestone (v0.258, terrace marker):** Tapered leaning support, deeper irregular bowl and local collision fixes verified through real controller approaches and long stability tests. [Evidence notes](docs/terrace-marker-v258.md).
+**Latest milestone (v0.259, nest creature heads):** Cobalt-blue, dark olive and copper materials replace flat purple sides; original reconstructed geometry, control and support unchanged. [Evidence notes](docs/nest-head-material-v259.md).
 
 **Next:** verify blocked movement in other areas and collision behavior, and continue evidence-guided character, scene and interface refinement. The reconstruction remains partial. Exact original models, assets and unrecorded scenes are unknown.
 

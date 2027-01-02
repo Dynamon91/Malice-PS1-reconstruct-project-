@@ -75,15 +75,15 @@ static void bird_body(int x,int z,int head_y,int idx){
  for(int j=0;j<3;j++)for(int i=0;i<12;i++){
   int a=i*4096/12,rx=j==0?81:j==1?127:107;
   h[j][i]=(Pos){x+mul(rx,icos(a)),top+BH(j==0?0:j==1?12:54),z+mul(rx*2/3,isin(a))};
-  if(j<2){uv[j][i][0]=31+mul(j?30:19,icos(a));uv[j][i][1]=159+mul(j?30:19,isin(a));}
+  if(j<2){uv[j][i][0]=15+mul(j?14:9,icos(a));uv[j][i][1]=143+mul(j?14:9,isin(a));}
  }
  tpage=day_bird_head_page;
  for(int i=0;i<12;i++){int j=(i+1)%12;
-  ttri(c,h[0][i],h[0][j],31,159,uv[0][i][0],uv[0][i][1],uv[0][j][0],uv[0][j][1]);
+  ttri(c,h[0][i],h[0][j],15,143,uv[0][i][0],uv[0][i][1],uv[0][j][0],uv[0][j][1]);
   ttri(h[0][i],h[1][i],h[0][j],uv[0][i][0],uv[0][i][1],uv[1][i][0],uv[1][i][1],uv[0][j][0],uv[0][j][1]);
   ttri(h[1][i],h[1][j],h[0][j],uv[1][i][0],uv[1][i][1],uv[1][j][0],uv[1][j][1],uv[0][j][0],uv[0][j][1]);
-  quad(h[1][i],h[1][j],h[2][i],h[2][j],i&1?0x76438e:0x4c376d);
-  tri((Pos){x,top+BH(60),z},h[2][j],h[2][i],0x734322);
+  f_texquad(h[1][i],h[1][j],h[2][i],h[2][j],i*63/12,160,j?j*63/12:63,191);
+  tri((Pos){x,top+BH(60),z},h[2][j],h[2][i],i&1?0x48371c:0x30391d);
  }
  tpage=old;
  tri((Pos){x-105,top+BH(20),z-35},(Pos){x-150,top+BH(28),z-15},(Pos){x-119,top+BH(105),z-20},0xd13b20);
