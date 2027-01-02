@@ -1,0 +1,8 @@
+PASS only lunar directional head shading, all model geometry, textures, collisions and light field source unchanged
+full 250 native records
+PASS full 320 views, 22 changed, 24078 pixels all inside true dark/bright head mask; neutral and format exact
+moonhead 835 native records
+PASS 768 actual orbit packet records exact, 3 benchmarks exact
+PASS moonhead 56 views, 56 changed, 116687 pixels all inside true dark/bright head mask; neutral and format exact
+exe PASS actual endurance state exact; last record: PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 60999 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS actual endurance state exact; last record: PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 60999 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout

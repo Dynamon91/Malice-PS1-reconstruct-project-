@@ -649,6 +649,7 @@ static void moon_final_room(void){
  moon_twisted_pillar(1370,2240,71);moon_twisted_pillar(1550,2520,59);
  moon_pink_draw();moon_hazard_draw();
 }
+static int moon_actor_luminance(unsigned c){return (((c>>16)&255)+2*((c>>8)&255)+(c&255))/4;}
 static void moon_corridor(void){
  uint16_t old=tpage;tpage=moon_page;cull_back=0;
  moon_floor(-240,-600,240,960);moon_floor(-1120,480,-240,960);moon_floor(-1480,360,-1120,1080);moon_floor(-1450,1080,-1110,2420);
@@ -669,7 +670,15 @@ static void moon_corridor(void){
  // Source C1504--1548: actor crosses warm pools and deep shadow.
  unsigned al=moon_lighting(player.x,player.z);
  int ar=clamp(68+((al>>16)&255)*62/255,0,130),ag=clamp(60+((al>>8)&255)*73/255,0,133),ab=clamp(72+(al&255)*73/255,0,145);
- alice_draw_lit((ar<<16)|(ag<<8)|ab);day_health_hud();
+ /* C1504--1548: side of the actor receives the adjacent warm/green
+  * pool while the opposite side stays dim. Approximate the directional
+  * component from the existing continuous local light field, not camera yaw.
+  * No extra primitives, textures, or collision changes. */
+ int gx=clamp((moon_actor_luminance(moon_lighting(player.x+120,player.z))-moon_actor_luminance(moon_lighting(player.x-120,player.z)))/4,-22,22);
+ int gz=clamp((moon_actor_luminance(moon_lighting(player.x,player.z+120))-moon_actor_luminance(moon_lighting(player.x,player.z-120)))/4,-22,22);
+ moon_head_light_x=mul(gx,icos(alice_heading))-mul(gz,isin(alice_heading));
+ moon_head_light_z=mul(gx,isin(alice_heading))+mul(gz,icos(alice_heading));
+ alice_draw_lit((ar<<16)|(ag<<8)|ab);moon_head_light_x=moon_head_light_z=0;day_health_hud();
 }
 static void moon_death_fade(void){
  // Insert fade before the scene in OT[0], so it renders after the HUD.

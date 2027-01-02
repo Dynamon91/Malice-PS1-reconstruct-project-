@@ -1246,3 +1246,11 @@ A stability-focused validation milestone requested by the project owner. Source 
 Each format independently completed 42 area entries, 56,595 actual game updates, 184,134 emulated VBlanks, peak packet storage 70,712/114,688 bytes and maximum 2,080 polygons, zero packet drops, overflow or watchdog timeout. Normal Continue was exercised 3 times per format. All seed traces are identical across EXE/BIN-CUE. 240 controller-route checks per format were already performed on the identical v0.232 binary; clean independent rebuild remains exact, 837 sectors, linked gap 48,008 bytes (not runtime RAM). This test samples reachable flows; it cannot establish that every input sequence or physical PS1 hardware will be crash-free. Tested PCSX-ReARMed HLE only.
 
 See [evidence notes](stability-endurance-v233.md).
+
+## v0.234 — Lunar corridor: world-oriented directional head lighting
+
+Source C1504–1548 documents bright warm/green pools and deep shadows, while supplied stills 10/11 show directional character illumination. The new independently authored interpretation samples the existing continuous local floor light field at ±120 world units, transforms its bounded luminance gradient into actor-local orientation, and modulates only the existing head shell face/hair/forehead band facet shading. Light follows the location and heading, not camera yaw. This is a local approximation, not the original lighting code; all model geometry, textures, eye art, gameplay, collision and lighting field source stay unchanged. Damage flash overrides remain intact. No additional GPU primitives or packets.
+
+240 controller route checks per format with 250 records exactly unchanged; 56 targeted corridor views and 320 full views per format, 78 changed (56 targeted and 22 full), 140,765 changed pixels confined to the actual neutral-versus-dark OR neutral-versus-bright head marker. Neutral renders match v0.232 exactly, EXE/CUE views identical. 768 actual orbit packet records and three 600-VBlank benchmarks (120/150/150 updates) exactly unchanged; all drops zero. New endurance gate per format: 18,836 actual updates, 14 area entries incl re-entry, state/peak exact against v0.233 seed, 60,999 VBlanks (+2), no GPU errors/timeout. Independent clean EXE/BIN/CUE byte identical. Physical hardware not tested.
+
+See [evidence notes](moon-head-light-v234.md).

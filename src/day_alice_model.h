@@ -12,6 +12,8 @@ static uint16_t day_alice_facepage,day_alice_blinkpage,day_bat_woodpage,day_bat_
  * hair VRAM coordinates. The later route and all other forms retain
  * their original texture and local shade. */
 static unsigned day_hair_material_level;
+/* Local directional head light, set only while rendering the lunar corridor. */
+static int moon_head_light_x,moon_head_light_z;
 static uint16_t day_alice_half_lid_page;
 static void day_alice_half_lid_load(void){
  RECT r={896,32,64,32};DrawSync(0);LoadImage(&r,(const uint32_t*)day_alice_half_lid);DrawSync(0);
@@ -113,6 +115,9 @@ static void day_a_head_pose(int bob,int lean){
   int n=(i+1)%N,face=i==15||i<9,shade=100+mul(24,icos(i*256-1024));
   int u0=(i%8)*63/8,u1=(i%8+1)*63/8,fu0=day_face_u(i),fu1=day_face_u(n);
   int fshade=118+mul(10,isin(i*256+128));
+  if(moon_mode){int d=clamp(mul(moon_head_light_x,icos(i*256+128))+mul(moon_head_light_z,isin(i*256+128)),-22,22);
+   fshade=clamp(fshade+d,55,155);shade=clamp(shade+d*3/4,50,145);
+  }
   int old=cull_back;cull_back=0;
   day_a_hair_tri(top,ring[0][i],ring[0][n],(u0+u1)/2,0,u0,11,u1,11,shade);
   cull_back=old;
