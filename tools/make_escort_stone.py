@@ -5,19 +5,22 @@ from pack_texture import write_packed
 im=Image.new('RGB',(64,64));words=[]
 def clamp(x,a,b):return max(a,min(b,x))
 def slab(x,y):
- # One large worn irregular slate slab per 120-unit floor cell.
- # Seams are opaque very dark rather than transparent.
- d=min(x,31-x,y/2,31.5-y/2)
- shape=d-.7*math.sin(y*.19)-.65*math.cos(x*.46)
- bevel=clamp((shape-1.0)/5.5,0,1)
- patch=math.sin(x*.31+y*.15)+.6*math.cos(x*.48-y*.11)+.4*math.sin((x//3)*.8+(y//4)*.7)
- center=(.5+.5*math.sin(x*.071+y*.044+1.1))
- glow=bevel*(.36+.55*center)+.08*patch*bevel
- moss=max(0,math.sin(x*.13+y*.08+2.7)+.42*math.cos(y*.25-x*.3)-.8)*bevel
- r=6+round(glow*80-moss*16)
- g=13+round(glow*98+moss*8)
- b=27+round(glow*126-moss*28)
- return r,g,b
+ # C1400/1405: rounded irregular deep-blue plates, asymmetric
+ # surfaces with a subdued cool sheen and softer moss/worn pockets.
+ # Independent RGB555 art; silhouettes of the traversable cells unchanged.
+ u=x-15.5;v=y*.5-15.75
+ left=x-1.6*math.sin(y*.12+1.0)-.7*math.sin(y*.28)
+ right=31-x-1.3*math.sin(y*.14+3.1)
+ near=y*.5-1.2*math.sin(x*.31+1.3)
+ far=31.5-y*.5-1.1*math.sin(x*.35+.6)
+ m=min(left,right,near,far)
+ shoulder=clamp((m-.45)/6.7,0,1)
+ patch=math.sin(x*.22+y*.12+2.7)+.62*math.cos(x*.41-y*.13)+.35*math.sin(x*.71+y*.29)
+ dome=clamp(1-(u*u*.90+v*v*1.04)/500,0,1)
+ glow=shoulder*clamp(.24+.54*dome+.10*patch,0,1)
+ streak=max(0,math.sin(x*.17-y*.10+1.3)-.35)*shoulder*.45
+ moss=max(0,math.sin(x*.13+y*.08+2.7)+.42*math.cos(y*.25-x*.3)-.85)*shoulder
+ return (round(4+42*glow+10*streak-11*moss),round(9+67*glow+14*streak+8*moss),round(24+115*glow+16*streak-19*moss))
 def block(x,y):
  # C1400 and C1405: large uneven blue-green slate blocks, thick
  # rounded irregular seams and broad patches reflecting the local light.

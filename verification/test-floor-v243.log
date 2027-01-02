@@ -1,0 +1,9 @@
+PASS 1722 floor RGB555 words changed; 2048 wall words exact; actual expected VRAM hash 09ea6423
+exe PASS floor-v243 24 views, 24 changed 290007 pixels entirely inside two actual independent marker footprints
+exe PASS full-v243 320 views, 15 changed 24539 pixels entirely inside two actual independent marker footprints
+exe PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61049 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+exe PASS actual GPU 4096 stone words, 18432 adjacent words exact ESCORTWALLVRAM count 1 hash 09ea6423 bad 0 adjacent 0
+cue PASS floor-v243 24 views, 24 changed 290007 pixels entirely inside two actual independent marker footprints
+cue PASS full-v243 320 views, 15 changed 24539 pixels entirely inside two actual independent marker footprints
+cue PASS identical endurance trace PASS STRESS seed 123456789 14 area entries incl re-entry, 18836 actual updates, 61049 requested VBlanks, 18848 video frames, peakbytes 70712 maxpoly 1654 no GPU errors or watchdog timeout
+cue PASS actual GPU 4096 stone words, 18432 adjacent words exact ESCORTWALLVRAM count 1 hash 09ea6423 bad 0 adjacent 0
