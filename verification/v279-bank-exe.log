@@ -1,0 +1,239 @@
+found 0 BIOS file(s) in 'build/bios'
+Starting PCSX-ReARMed r26l-178-ge18c574 (cc 9.4.0 64bit pic ssse3 lightrec gpu=neon)
+build time: Dec 30 2026 07:13:55
+9 cpu core(s) detected
+Regular mmap to address 0x10000000 succeeded
+Regular mmap to address 0x10200000 succeeded
+Regular mmap to address 0x10400000 succeeded
+Regular mmap to address 0x10600000 succeeded
+Regular mmap to address 0x2fc00000 succeeded
+Regular mmap to address 0x10800000 succeeded
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+selected BIOS 'hle' not found, using auto
+No BIOS files found.
+Core PCSX-ReARMed r26 e18c574 extensions bin|cue|img|mdf|pbp|toc|cbn|m3u|chd|iso|exe
+Using PIXEL_FORMAT 2
+plugin: /builtin_gpu
+plugin: /builtin_spu
+Plugins loaded.
+Loaded CD Image: /workspace/scratch/45169a711828/malice-ps1-v279-later-meadow-study2/build/malice-calibration.exe[+cue] (1665024 bytes).
+Track 01 DATA  - Start 00:02:00, Length 00:11:12
+End 00:13:12 (sector 987)
+non memcard1 config?non memcard2 config?Lightrec RAM usage: IR 0 KiB, CODE 0 KiB, MIPS 0 KiB, TOTAL 2705 KiB, avg. IPI 0.000000
+Memory map is sub-par. Emitted code will be slow.
+Using 32-bit LUT
+HLE BIOS initialized.
+note: running with HLE BIOS, expect compatibility problems
+----------------------------------------------------------
+PASS boot after 36 emu frames, trace 10 initial 0,0,0 polys499 video 320x240
+PASS V2 native title route traverses pillar, bridge, ramp, orb and beam
+PASS V2 24-second title phase and blinking upper demo label
+PASS V2 attract loops to New Game with no packet overflow
+PASS C selector shows 6 observed subcontinent values, 4 type/level examples, 16 area values
+PASS C title attract, selector row and observed code, unavailable guard, Continue preview
+move z 240 -> 680 pad=0 frames 2906 polys 455
+jump y -130 jumps 1 vy -2
+PASS jump/landing and orbit yaw 960, frames 2986, overflow 0
+PASS obstacle collision x 319 z 790 blocked 25 ticks
+PASS 600 emulated VBlanks, game ticks 300 max polygons 755, packet overflow 0
+PASS zoom and 3 model angles, yaw 2048
+PASS held-out camera view at player x187 z226
+PASS forest close-trunk approach and turn, x374 z292 clip events13499 polys438 overflow0
+PASS forest stability 600 VBlanks, updates 200 max polygons1070 overflow0
+warning approach x1001 z1106 flag1
+PASS striped barrier collision and warning at x1001 z1326
+PASS B double jump: quick tap peak 282, late tap peak 202
+PASS B L1 camera behind heading 1024
+PASS B R2 modifier: square/circle orbit, X distance, triangle lookaround
+PASS B square kick pose (no mushroom enemy yet)
+PASS B normal face blink frame 4483
+PASS B mode returns to separate A controls
+PASS A sandbox returns to C UI preview
+PASS C selector 6/1/2 loads partial cat forest
+PASS C cat flip lands; 5/5 distinct crystals collected mask 1f x-528 z883
+PASS C cat 600 VBlanks 600 ticks max 424 polys overflow 0
+PASS C cat reset restores five crystals
+PASS C cutaway duration 510 emulated VBlanks
+PASS C nest camera, caption, bird silhouette, freeze and return x0 z2500 mask 26, max 565 polys
+PASS C later clearing crystal collected, x176 z3501 mask 66, one nest visit
+witch path x176 z5415 mask 3e6
+PASS C witch 600 VBlanks, updates 300 max polygons 1315 overflow 0
+PASS C spore and mushroom cutaway 540 VBlanks, page9 auto return, player frozen
+PASS C eleven observed main dialogue pages, input freeze, return x0 z6108 mask 7e6
+PASS C circle startle and square swipe distinct edge-triggered actions
+PASS C witch doorway solid, no repeated dialogue at door x0 z6680
+PASS C witch revisit missing-ingredients response, quest not invented
+mushroom launch x-638 z6097 y0
+mushroom first x-836 z6097 y-80 landings 1
+mushroom second x-1056 z6097 y-155 landings 2
+mushroom third x-1221 z6207 y-225 landings 3
+PASS C three ascending mushroom landings (-80,-155,-225), walk off to ground
+side route x-4268 z5954 mask1ffe6
+PASS C side route, ivy arch and six additional pickups
+pond first x-4587 z5954 y-18 landings 1
+pond second x-4972 z5954 y-18 landings 2
+pond cluster x-5214 z5954 y-18
+pond cap x-5423 z5954 y-108 landings 3
+PASS C pond edge contact, two lily pads, and raised blue platform
+PASS C pond 600 VBlanks, updates 300 max polygons 929 overflow 0
+PASS C reset clears extension gems, nest script and witch pages
+PASS C trunk collision and camera turn x-561 z850
+PASS C return to title then A restores terrain atlas
+PASS C selector 6/1/5 loads riddle intro
+PASS C intro first riddle caption and normal-input lock
+PASS C intro second riddle caption and camera pullback
+PASS C timed cinematic returns to normal tutorial without extra game state
+PASS C three observed Bat tutorial pages and input freeze
+PASS C Square slash misses behind Alice
+PASS C Square forward hit on provisional creature
+PASS C Circle proximity quake reaches behind Alice
+day gem x-165 z611 mask1
+CAM gem yaw=0 angle=3264 eye=343,-498,457 blocked=1
+PASS C daylight gem and tree collision
+day cap x781 z611 y-68 landings1
+PASS C jump onto red cap from shore
+PASS C ride invitation and input lock on cap
+PASS C daylight 600 VBlanks updates 120 max polygons 1372 overflow 0
+PASS C boosted cap jump catches flying creature
+HAZE early tick=108 level=43 cutoff=2620 columns=0 tiles=41
+FLY pose 3 phase=2044 tip=114 span=436 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 4 phase=2469 tip=-136 span=510 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 5 phase=2894 tip=-280 span=206 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 6 phase=3319 tip=-290 span=64 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 7 phase=3744 tip=-260 span=270 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 0 phase=73 tip=-78 span=556 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 1 phase=923 tip=235 span=26 polys=72 grip=0 wings=3 hash=b85f9dfc
+FLY pose 2 phase=1348 tip=215 span=48 polys=74 grip=0 wings=3 hash=b85f9dfc
+FLY 74 distinct update samples, eight phase bins, tip -293..236 span 4..570 max polygons 82, exact grip
+HAZE transition 47 updates maximum step 127 of 4096, max polygons 1265
+HAZE flight tick=400 level=4096 cutoff=720 columns=3 tiles=1
+PASS C attached flight toward islands under normal input
+PASS C release above first island
+FERNS landing mask=f polys=126 far=0 camera=1560,-730,1320
+PASS C first island touchdown and fourth crystal
+key island x2214 z1600 y-180 index2 keys1 lands2
+PASS C jump across gap to adjacent key island
+PASS C unique local key pickup and HUD count
+return island x1939 z1600 y-230 index1 lands3
+PASS C return jump to first island retains key
+west island x1466 z1721 y-270 index4 lands4
+PASS C westward jump to third local cap
+PASS C local void safety reset (provisional)
+PASS C ride state resets with stage
+day ledge x-110 z963 y-55 nest0
+PASS C jump onto branch-side ledge behind tree
+PASS C landing on red lobes triggers local effect
+nest clear x-231 z963 y-85 state2 lands2 clears1
+PASS C white crescent effect and empty wicker opening
+PASS C empty nest persists during camera orbit
+hill center x319 z2250 y-129 mask34 seen1
+hill end x440 z2371 y-96 mask74
+PASS C behind-tree route and three yellow mound crystals
+bone x440 z3339 y-30 keys1 mask2 land1 page5
+PASS C cold shore-to-bone key collection count 1
+skull bank x440 z3581 y0 key1 seen1
+PASS C key caption permits moving and jump to skull bank
+PASS C attempted eye approach leaves unverified socket key untouched
+BANK 0 frame 12918 root 440 0 3636 hp 5 key 2 yaw 0 bytes 52816 drop 0
+BANK 1 frame 12919 root 440 0 3636 hp 5 key 2 yaw 0 bytes 52816 drop 0
+BANK 2 frame 12920 root 451 0 3636 hp 5 key 2 yaw 0 bytes 52648 drop 0
+BANK 3 frame 12921 root 462 0 3636 hp 5 key 2 yaw 0 bytes 52744 drop 0
+BANK 4 frame 12922 root 473 0 3636 hp 5 key 2 yaw 0 bytes 52832 drop 0
+BANK 5 frame 12923 root 484 0 3636 hp 5 key 2 yaw 0 bytes 52832 drop 0
+BANK 6 frame 12924 root 495 0 3636 hp 5 key 2 yaw 0 bytes 52792 drop 0
+BANK 7 frame 12925 root 506 0 3636 hp 5 key 2 yaw 0 bytes 52452 drop 0
+BANK 8 frame 12926 root 517 0 3636 hp 5 key 2 yaw 0 bytes 52564 drop 0
+BANK 9 frame 12927 root 528 0 3636 hp 5 key 2 yaw 0 bytes 52408 drop 0
+BANK 10 frame 12928 root 539 0 3636 hp 5 key 2 yaw 0 bytes 52068 drop 0
+BANK 11 frame 12929 root 550 0 3636 hp 5 key 2 yaw 0 bytes 52268 drop 0
+BANK 12 frame 12930 root 561 0 3636 hp 5 key 2 yaw 0 bytes 52316 drop 0
+BANK 13 frame 12931 root 572 0 3636 hp 5 key 2 yaw 0 bytes 52188 drop 0
+BANK 14 frame 12932 root 583 0 3636 hp 5 key 2 yaw 0 bytes 52296 drop 0
+BANK 15 frame 12933 root 594 0 3636 hp 5 key 2 yaw 0 bytes 52188 drop 0
+BANK 16 frame 12934 root 605 0 3636 hp 5 key 2 yaw 0 bytes 51964 drop 0
+BANK 17 frame 12935 root 616 0 3636 hp 5 key 2 yaw 0 bytes 51696 drop 0
+BANK 18 frame 12936 root 627 0 3636 hp 5 key 2 yaw 0 bytes 51868 drop 0
+BANK 19 frame 12937 root 638 0 3636 hp 5 key 2 yaw 0 bytes 51604 drop 0
+BANK 20 frame 12938 root 649 0 3636 hp 5 key 2 yaw 0 bytes 51404 drop 0
+BANK 21 frame 12939 root 660 0 3636 hp 5 key 2 yaw 0 bytes 51264 drop 0
+BANK 22 frame 12940 root 671 0 3636 hp 5 key 2 yaw 0 bytes 51292 drop 0
+BANK 23 frame 12941 root 682 0 3636 hp 5 key 2 yaw 0 bytes 51176 drop 0
+BANK 24 frame 12942 root 693 0 3636 hp 5 key 2 yaw 0 bytes 50892 drop 0
+BANK 25 frame 12943 root 704 0 3636 hp 5 key 2 yaw 0 bytes 50868 drop 0
+BANK 26 frame 12944 root 715 0 3636 hp 5 key 2 yaw 0 bytes 50888 drop 0
+BANK 27 frame 12945 root 726 0 3636 hp 5 key 2 yaw 0 bytes 50624 drop 0
+BANK 28 frame 12946 root 737 0 3636 hp 5 key 2 yaw 0 bytes 50508 drop 0
+BANK 29 frame 12947 root 748 0 3636 hp 5 key 2 yaw 0 bytes 50408 drop 0
+BANK 30 frame 12948 root 759 0 3636 hp 5 key 2 yaw 0 bytes 50452 drop 0
+BANK 31 frame 12949 root 770 0 3636 hp 5 key 2 yaw 0 bytes 50544 drop 0
+BANK 32 frame 12950 root 781 0 3636 hp 5 key 2 yaw 0 bytes 50368 drop 0
+BANK 33 frame 12951 root 792 0 3636 hp 5 key 2 yaw 0 bytes 50120 drop 0
+BANK 34 frame 12952 root 803 0 3636 hp 5 key 2 yaw 0 bytes 49852 drop 0
+BANK 35 frame 12953 root 814 0 3636 hp 5 key 2 yaw 0 bytes 49856 drop 0
+BANK 36 frame 12954 root 825 0 3636 hp 5 key 2 yaw 0 bytes 49496 drop 0
+BANK 37 frame 12955 root 836 0 3636 hp 5 key 2 yaw 0 bytes 49228 drop 0
+BANK 38 frame 12956 root 847 0 3636 hp 5 key 2 yaw 0 bytes 48868 drop 0
+BANK 39 frame 12957 root 858 0 3636 hp 5 key 2 yaw 0 bytes 46688 drop 0
+BANK 40 frame 12958 root 869 0 3636 hp 5 key 2 yaw 0 bytes 46476 drop 0
+BANK 41 frame 12959 root 880 0 3636 hp 5 key 2 yaw 0 bytes 46364 drop 0
+BANK 42 frame 12960 root 891 0 3636 hp 5 key 2 yaw 0 bytes 46084 drop 0
+BANK 43 frame 12961 root 902 0 3636 hp 5 key 2 yaw 0 bytes 45920 drop 0
+BANK 44 frame 12962 root 913 0 3636 hp 5 key 2 yaw 0 bytes 45724 drop 0
+BANK 45 frame 12963 root 924 0 3636 hp 5 key 2 yaw 0 bytes 45452 drop 0
+BANK 46 frame 12964 root 935 0 3636 hp 5 key 2 yaw 0 bytes 45248 drop 0
+BANK 47 frame 12965 root 946 0 3636 hp 5 key 2 yaw 0 bytes 45160 drop 0
+BANK 48 frame 12966 root 957 0 3636 hp 5 key 2 yaw 0 bytes 44988 drop 0
+BANK 49 frame 12967 root 968 0 3636 hp 5 key 2 yaw 0 bytes 44652 drop 0
+BANK 50 frame 12968 root 979 0 3636 hp 5 key 2 yaw 0 bytes 44572 drop 0
+BANK 51 frame 12969 root 990 0 3636 hp 5 key 2 yaw 0 bytes 44504 drop 0
+BANK 52 frame 12971 root 1001 0 3636 hp 5 key 2 yaw 0 bytes 44260 drop 0
+BANK 53 frame 12972 root 1001 0 3636 hp 5 key 2 yaw 0 bytes 44280 drop 0
+BANK 54 frame 12973 root 1001 0 3647 hp 5 key 2 yaw 0 bytes 44284 drop 0
+BANK 55 frame 12974 root 1001 0 3658 hp 5 key 2 yaw 0 bytes 44408 drop 0
+BANK 56 frame 12975 root 1001 0 3669 hp 5 key 2 yaw 0 bytes 44240 drop 0
+BANK 57 frame 12976 root 1001 0 3680 hp 5 key 2 yaw 0 bytes 44328 drop 0
+BANK 58 frame 12977 root 1001 0 3691 hp 5 key 2 yaw 0 bytes 43792 drop 0
+BANK 59 frame 12978 root 1001 0 3702 hp 5 key 2 yaw 0 bytes 43344 drop 0
+BANK 60 frame 12979 root 1001 0 3713 hp 5 key 2 yaw 0 bytes 43180 drop 0
+BANK 61 frame 12980 root 1001 0 3724 hp 5 key 2 yaw 0 bytes 42948 drop 0
+BANK 62 frame 12981 root 1001 0 3735 hp 5 key 2 yaw 0 bytes 42384 drop 0
+BANK 63 frame 12982 root 1001 0 3746 hp 5 key 2 yaw 0 bytes 42288 drop 0
+BANK 64 frame 12983 root 1001 0 3757 hp 5 key 2 yaw 0 bytes 42540 drop 0
+BANK 65 frame 12984 root 1001 0 3768 hp 5 key 2 yaw 0 bytes 42208 drop 0
+BANK 66 frame 12985 root 1001 0 3779 hp 5 key 2 yaw 0 bytes 42380 drop 0
+BANK 67 frame 12986 root 1001 0 3790 hp 5 key 2 yaw 0 bytes 42196 drop 0
+BANK 68 frame 12987 root 1001 0 3801 hp 5 key 2 yaw 0 bytes 42392 drop 0
+BANK 69 frame 12988 root 1001 0 3812 hp 5 key 2 yaw 0 bytes 48996 drop 0
+BANK 70 frame 12989 root 1001 0 3823 hp 5 key 2 yaw 0 bytes 48860 drop 0
+BANK 71 frame 12990 root 1001 0 3834 hp 5 key 2 yaw 0 bytes 48924 drop 0
+BANK 72 frame 12991 root 1001 0 3845 hp 5 key 2 yaw 0 bytes 48716 drop 0
+BANK 73 frame 12992 root 1001 0 3856 hp 5 key 2 yaw 0 bytes 48556 drop 0
+BANK 74 frame 12993 root 1001 0 3867 hp 5 key 2 yaw 0 bytes 54248 drop 0
+BANK 75 frame 12994 root 1001 0 3878 hp 5 key 2 yaw 0 bytes 54324 drop 0
+BANK 76 frame 12995 root 1001 0 3889 hp 5 key 2 yaw 0 bytes 54424 drop 0
+BANK 77 frame 12996 root 1001 0 3900 hp 5 key 2 yaw 0 bytes 54032 drop 0
+BANK 78 frame 12997 root 1001 0 3911 hp 5 key 2 yaw 0 bytes 54084 drop 0
+BANK 79 frame 12998 root 1001 0 3922 hp 5 key 2 yaw 0 bytes 53980 drop 0
+BANK 80 frame 12999 root 1001 0 3933 hp 5 key 2 yaw 0 bytes 53908 drop 0
+BANK 81 frame 13000 root 1001 0 3944 hp 5 key 2 yaw 0 bytes 53832 drop 0
+BANK 82 frame 13001 root 1001 0 3955 hp 5 key 2 yaw 0 bytes 53744 drop 0
+BANK 83 frame 13002 root 1001 0 3966 hp 5 key 2 yaw 0 bytes 53364 drop 0
+BANK 84 frame 13003 root 1001 0 3977 hp 5 key 2 yaw 0 bytes 53348 drop 0
+BANK 85 frame 13004 root 1001 0 3988 hp 5 key 2 yaw 0 bytes 53232 drop 0
+BANK 86 frame 13005 root 1001 0 3999 hp 5 key 2 yaw 0 bytes 53216 drop 0
+BANK 87 frame 13006 root 1001 0 4010 hp 5 key 2 yaw 0 bytes 53276 drop 0
+BANK 88 frame 13007 root 1001 0 4021 hp 5 key 2 yaw 0 bytes 52956 drop 0
+BANK 89 frame 13008 root 1001 0 4032 hp 5 key 6 yaw 0 bytes 53452 drop 0
+BANK 90 frame 13009 root 1001 0 4043 hp 5 key 6 yaw 0 bytes 53396 drop 0
+BANK 91 frame 13010 root 1001 0 4054 hp 5 key 6 yaw 0 bytes 53404 drop 0
+BANK 92 frame 13011 root 1001 0 4065 hp 5 key 6 yaw 0 bytes 53688 drop 0
+BANK 93 frame 13012 root 1001 0 4076 hp 5 key 6 yaw 0 bytes 53360 drop 0
+BANK 94 frame 13013 root 1001 0 4087 hp 5 key 6 yaw 0 bytes 53228 drop 0
+BANK 95 frame 13014 root 1001 0 4098 hp 5 key 6 yaw 0 bytes 53452 drop 0
+BANK 96 frame 13015 root 1001 0 4109 hp 5 key 6 yaw 0 bytes 53268 drop 0
+BANK 97 frame 13019 root 1001 0 4120 hp 5 key 6 yaw 0 bytes 53236 drop 0
+grass key x1001 z4120 y0 keys2 mask6 pickups2
+PASS C second observed grass key and no duplicate on idle
+PASS bankwalk real controller key route records 98
+Lightrec RAM usage: IR 443 KiB, CODE 2234 KiB, MIPS 436 KiB, TOTAL 5819 KiB, avg. IPI 5.113781

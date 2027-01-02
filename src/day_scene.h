@@ -6,6 +6,7 @@
 #include "day_textures.h"
 #include "day_skull_mesh.h"
 #include "day_skull_bank_texture.h"
+#include "day_later_meadow_texture.h"
 #include "day_intro_hut_texture.h"
 #include "day_intro_cone_texture.h"
 #include "day_riddle_font.h"
@@ -456,6 +457,7 @@ static void day_cliff_soil_load(void){
  LoadImage(&b,(const uint32_t*)day_cliff_cool_ground_tex);DrawSync(0);
  RECT c={640,136,32,32};LoadImage(&c,(const uint32_t*)day_creature_cap_tex);DrawSync(0);
  RECT sb={800,136,64,32};dialog_upload_indexed(&sb,(IndexedTexture)INDEXED_TEXTURE(skull_bank_tex));
+ RECT lm={864,136,32,32},lc={640,130,256,1};LoadImage(&lm,(const uint32_t*)later_meadow_words);DrawSync(0);LoadImage(&lc,(const uint32_t*)later_meadow_clut);DrawSync(0);
  day_cliff_soil_page=getTPage(2,0,768,0);
 }
 static void day_load(void){
@@ -1956,6 +1958,17 @@ static __attribute__((noinline)) void day_skull_bank_slopes(void){
  day_skull_bank_corner(-235,3460,0,38,35,0);day_skull_bank_corner(1200,3460,0,38,-35,0);day_skull_bank_corner(-235,3980,0,-38,35,0);
  tpage=old;cull_back=oc;ground_pass=og;
 }
+/* 64-pixel 8-bit meadow in the same 32-word VRAM allocation. The
+ * separate palette at y130 avoids overlap with the horizon CLUT at y128. */
+static void day_later_meadow_tri(Pos a,Pos b,Pos c,int u0,int v0,int u1,int v1,int u2,int v2){
+ short xy[6] __attribute__((aligned(4)));int z;if(!project(a,b,c,xy,&z))return;
+ if(cull_back&&((xy[2]-xy[0])*(xy[5]-xy[1])-(xy[3]-xy[1])*(xy[4]-xy[0]))<=0)return;
+ if(next+sizeof(POLY_FT3)>db[active].packets+PACKET_LEN){g_trace.overflow++;return;}
+ POLY_FT3*p=(POLY_FT3*)next;setPolyFT3(p);
+ if(texture_tint)setRGB0(p,texture_tint>>16,(texture_tint>>8)&255,texture_tint&255);else setRGB0(p,texture_shade,texture_shade,texture_shade);
+ setXY3(p,xy[0],xy[1],xy[2],xy[3],xy[4],xy[5]);setUV3(p,u0,v0,u1,v1,u2,v2);
+ p->tpage=getTPage(1,0,832,0);p->clut=getClut(640,130);addPrim(db[active].ot+clamp(z+450,1,OT_LEN-1),p);next+=sizeof(*p);g_trace.polys++;
+}
 static void day_skull_ground(void){
  if(player.z<2500)return;
  uint16_t old=tpage;tpage=groundpage;ground_pass=2;
@@ -1965,7 +1978,9 @@ static void day_skull_ground(void){
   for(int x=l;x<r;x+=260){int xe=x+260;if(xe>r)xe=r;
    if(z<3980){tpage=getTPage(2,0,768,0);int u=32+(x+235)*63/1435,ue=32+(xe+235)*63/1435,v=136+(z-3460)*31/520,ve=136+(ze-3460)*31/520;
     f_texquad((Pos){x,0,z},(Pos){xe,0,z},(Pos){x,0,ze},(Pos){xe,0,ze},u,v,ue,ve);tpage=groundpage;
-   }else f_texquad((Pos){x,0,z},(Pos){xe,0,z},(Pos){x,0,ze},(Pos){xe,0,ze},0,0,63,63);
+   }else{int u=64+(x-710)*63/750,ue=64+(xe-710)*63/750,v=136+(z-3980)*31/480,ve=136+(ze-3980)*31/480;
+    Pos a={x,0,z},b={xe,0,z},c={x,0,ze},d={xe,0,ze};
+    day_later_meadow_tri(a,b,c,u,v,ue,v,u,ve);day_later_meadow_tri(b,d,c,ue,v,ue,ve,u,ve);}
   }
  }
  ground_pass=0;tpage=old;day_skull_bank_slopes();

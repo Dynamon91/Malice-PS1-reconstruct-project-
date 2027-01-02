@@ -1,0 +1,41 @@
+--- a/src/day_scene.h
++++ b/src/day_scene.h
+@@ -451,13 +451,26 @@
+ static unsigned day_cliff_leaf_rim_ready;
+ #include "day_creature_cap_texture.h"
+ static uint16_t day_cliff_soil_page;
++/* Test-only VRAM exact readback of 8-bit meadow, CLUT, adjacent bank and horizon. */
++static volatile unsigned meadowvram[10];
++static uint16_t meadowbuf[2048] __attribute__((aligned(4)));
++static void meadow_raw(RECT r,const uint16_t *src,int k){
++ DrawSync(0);StoreImage(&r,(uint32_t*)meadowbuf);DrawSync(0);for(unsigned i=0;i<(unsigned)r.w*r.h;i++){unsigned w=meadowbuf[i];meadowvram[k]++;meadowvram[k+2]+=w!=src[i];meadowvram[k+1]=(meadowvram[k+1]^(w&255))*16777619u;meadowvram[k+1]=(meadowvram[k+1]^(w>>8))*16777619u;}
++}
++static void meadow_readback(int late){
++ if(!meadowvram[0]){meadowvram[2]=2166136261u;meadowvram[6]=2166136261u;}
++ meadow_raw((RECT){864,136,32,32},later_meadow_words,1);meadow_raw((RECT){640,130,256,1},later_meadow_clut,1);meadow_raw((RECT){640,128,256,1},day_horizon_clut,5);
++ RECT r={800,136,64,32};DrawSync(0);StoreImage(&r,(uint32_t*)meadowbuf);DrawSync(0);
++ for(unsigned i=0;i<2048;i++){unsigned w=meadowbuf[i];meadowvram[5]++;meadowvram[7]+=w!=skull_bank_tex_palette[skull_bank_tex_indices[i]];meadowvram[6]=(meadowvram[6]^(w&255))*16777619u;meadowvram[6]=(meadowvram[6]^(w>>8))*16777619u;}
++ meadowvram[0]++;meadowvram[4]+=late;meadowvram[8]+=!late;
++}
+ static void day_cliff_soil_load(void){
+  RECT a={768,224,64,32},b={832,224,64,32};
+  LoadImage(&a,(const uint32_t*)day_cliff_warm_ground_tex);DrawSync(0);
+  LoadImage(&b,(const uint32_t*)day_cliff_cool_ground_tex);DrawSync(0);
+  RECT c={640,136,32,32};LoadImage(&c,(const uint32_t*)day_creature_cap_tex);DrawSync(0);
+  RECT sb={800,136,64,32};dialog_upload_indexed(&sb,(IndexedTexture)INDEXED_TEXTURE(skull_bank_tex));
+- RECT lm={864,136,32,32},lc={640,130,256,1};LoadImage(&lm,(const uint32_t*)later_meadow_words);DrawSync(0);LoadImage(&lc,(const uint32_t*)later_meadow_clut);DrawSync(0);
++ RECT lm={864,136,32,32},lc={640,130,256,1};LoadImage(&lm,(const uint32_t*)later_meadow_words);DrawSync(0);LoadImage(&lc,(const uint32_t*)later_meadow_clut);DrawSync(0);meadow_readback(0);
+  day_cliff_soil_page=getTPage(2,0,768,0);
+ }
+ static void day_load(void){
+--- a/src/day_cliff.h
++++ b/src/day_cliff.h
+@@ -13,7 +13,7 @@
+  * the traversable support plane and collision stay untouched. */
+ static __attribute__((noinline)) void day_cliff_rim_assets(void){
+  if(!day_cliff_leaf_rim_ready){
+-  RECT r={672,136,32,32},p={736,136,64,32};dialog_upload_indexed(&r,(IndexedTexture)INDEXED_TEXTURE(day_cliff_leaf_rim));dialog_upload_indexed(&p,(IndexedTexture)INDEXED_TEXTURE(day_terrace_patches));day_cliff_leaf_rim_ready=1;
++  RECT r={672,136,32,32},p={736,136,64,32};dialog_upload_indexed(&r,(IndexedTexture)INDEXED_TEXTURE(day_cliff_leaf_rim));dialog_upload_indexed(&p,(IndexedTexture)INDEXED_TEXTURE(day_terrace_patches));day_cliff_leaf_rim_ready=1;meadow_readback(1);
+  }
+ }
+ static __attribute__((noinline)) void day_cliff_leaf_rim_draw(void){
