@@ -300,8 +300,10 @@ static void day_a_cloth_limb(Pos p,Pos q,int r0,int r1){
 // untextured sphere. The shoulder/arm joint positions are unchanged.
 static void day_a_sleeve(Pos shoulder){
  enum {N=8,R=3};
- const int rr[R]={9,13,11},yy[R]={-8,0,10};
- Pos r[R][N],top={shoulder.x,shoulder.y-15,shoulder.z},end={shoulder.x,shoulder.y+13,shoulder.z};
+ // Stills 10/11: the pale sleeve is a broad, angular puff with a
+ // small tapered lower edge (shoulder and elbow joints remain fixed).
+ const int rr[R]={10,16,12},yy[R]={-9,1,13};
+ Pos r[R][N],top={shoulder.x,shoulder.y-15,shoulder.z},end={shoulder.x,shoulder.y+15,shoulder.z};
  for(int j=0;j<R;j++)for(int k=0;k<N;k++){
   int ang=k*512;
   r[j][k]=(Pos){shoulder.x+mul(rr[j],icos(ang)),shoulder.y+yy[j],shoulder.z+mul(rr[j],isin(ang))};

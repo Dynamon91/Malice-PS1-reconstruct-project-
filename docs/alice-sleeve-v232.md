@@ -1,0 +1,9 @@
+# v0.232 — Alice: fuller angular pale sleeves
+
+Supplied PS1 stills 10 and 11 show a broad pale puff sleeve with an angular taper. The existing closed 8-sided sleeve shell is slightly widened (radii 9/13/11 to 10/16/12) and the lower ring extends 3 units; shoulder and elbow joints remain unchanged. No new triangles, cloth/boot/eye art, animation, or collision source changes. The result is an independently authored interpretation, not a recovered mesh.
+
+240 native controller checks per format, 9 flyer records and front phase record, and 224 actual fixed-root poses at sixteen directions (226 phase records) remain exact after normalizing render-only packet/polygon counts. Phase packet counts change at all 224 poses from −320 to +96 bytes, zero drops. 544 matched views per format: 320 full views (199 changed, 18,120 pixels) and 224 phase views (all changed, 28,126 pixels); all 46,246 altered pixels within actual rendered old/new sleeve marker union; EXE/CUE views identical.
+
+Four fire wedge routes per format retain all 84 actual route records each (normalized render counts against v0.231); retail/diagnostic states exact, 148 sampled poses (146 active), 497,568 repeated transformed vertex calls with zero strictly interior. Both lunar final pillars retain 308 actual retail and diagnostic route records, normalized state exact against v0.231; 306 direct active poses and 353 supplemental surrounding poses with zero interior. Two direct poses with no vertex calls rechecked at nearby stationary angles 227 and 246 with 3,714 calls each, zero inside. These tests are local, not exhaustive. Independent clean EXE/BIN/CUE byte identical; 837 disc sectors, linked gap 48,008 bytes (not runtime RAM). Tested PCSX-ReARMed HLE, not physical hardware.
+
+Reproduce with `tools/test_sleeve_v232.sh` using v0.231 and v0.232 checkouts. [Proof](../verification/test-sleeve-v232.log).
