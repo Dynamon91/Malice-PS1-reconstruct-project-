@@ -136,15 +136,8 @@ static void day_a_head_pose(int bob,int lean){
   if(face)day_a_face_tri(chin,ring[R-1][n],ring[R-1][i],(fu0+fu1)/2,fu1,fu0,bob,fshade);
   else day_a_hair_tri(chin,ring[R-1][n],ring[R-1][i],(u0+u1)/2,63,u1,61,u0,61,shade);
  }
- // Narrow swept locks sit behind the projected eye surface.
- for(int side=-1;side<=1;side+=2){
-  Pos a={side*24,-181-bob,8+lean},b={side*31,-171-bob,1+lean},
-      c={side*29,-153-bob,10+lean},d={side*30,-144-bob,2+lean},e={side*34,-158-bob,1+lean};
-  int old=cull_back;cull_back=0;
-  day_a_hair_tri(a,b,c,8,2,49,10,14,43,127);
-  day_a_hair_tri(b,e,c,49,10,58,39,14,43,108);
-  day_a_hair_tri(c,e,d,14,43,58,39,30,63,103);cull_back=old;
- }
+ // The temple lock now wraps the closed textured shell instead of
+ // drawing three intersecting, detached side triangles.
  alice_blink=savedblink;
 }
 static void day_a_head(int bob){day_a_head_pose(bob,0);}

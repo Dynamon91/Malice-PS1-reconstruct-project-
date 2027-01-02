@@ -1,0 +1,16 @@
+PASS only temple material and removal of six detached side triangles; shell and gameplay source unchanged, eye colors preserved
+PASS full 250 native records equal after normalizing render-only packet/polygon counts
+PASS full 320 views / format; 219 changed; 15906 pixels all within actual face marker union; EXE / CUE exact
+PASS phase 226 native records equal after normalizing render-only packet/polygon counts
+phase packet changes 224 range -192 -192 zero drops
+PASS phase 224 views / format; 218 changed; 35575 pixels all within actual face marker union; EXE / CUE exact
+exe PASS wedge 148 poses/146 active, 497568 repeated vertex calls, zero strict interior; all routes normalized exact
+exe unsampled pose ('two-west-orbit', 224) rechecked at nearby angle ('two-west-orbit', 227) 3714 calls, zero inside
+exe unsampled pose ('two-west-orbit', 240) rechecked at nearby angle ('two-west-orbit', 246) 3714 calls, zero inside
+exe PASS pillar 308 direct poses (306 active), 353 supplementary poses, no strict interior; actual retail and diagnostic state records match
+exe PASS actual strip, adjacent open and closed face readback exact; LIDVRAM loads 1 bad-strip 0 bad-upper 0 bad-lower 0 hash 2aba7ca2 bad-face 0 bad-blink 0 later 1
+cue PASS wedge 148 poses/146 active, 497568 repeated vertex calls, zero strict interior; all routes normalized exact
+cue unsampled pose ('two-west-orbit', 224) rechecked at nearby angle ('two-west-orbit', 227) 3714 calls, zero inside
+cue unsampled pose ('two-west-orbit', 240) rechecked at nearby angle ('two-west-orbit', 246) 3714 calls, zero inside
+cue PASS pillar 308 direct poses (306 active), 353 supplementary poses, no strict interior; actual retail and diagnostic state records match
+cue PASS actual strip, adjacent open and closed face readback exact; LIDVRAM loads 1 bad-strip 0 bad-upper 0 bad-lower 0 hash 2aba7ca2 bad-face 0 bad-blink 0 later 1
